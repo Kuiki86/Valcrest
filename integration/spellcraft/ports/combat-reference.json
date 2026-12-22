@@ -171,6 +171,33 @@
    "quote#source": "function quote(id,harmony,rank,options){\n const p=catalog.get(id);\n if(!p?.form)return sc.quoteFusion(id,harmony,rank,options);\n if(!Number.isInteger(rank)||rank<1||rank>5)throw Error('INVALID_RANK');\n return sc.inspect(p.core).mana;\n}"
   },
   "calls": {
+   "quote[\"form:015:flaeche\",50,1,{\"master\":false}]": {
+    "r": 8
+   },
+   "quote[\"form:015:flaeche\",50,2,{\"master\":false}]": {
+    "r": 8
+   },
+   "quote[\"form:015:flaeche\",50,3,{\"master\":false}]": {
+    "r": 8
+   },
+   "quote[\"form:015:flaeche\",50,4,{\"master\":false}]": {
+    "r": 8
+   },
+   "quote[\"form:016:flaeche\",50,1,{\"master\":false}]": {
+    "r": 2
+   },
+   "quote[\"form:016:flaeche\",50,2,{\"master\":false}]": {
+    "r": 2
+   },
+   "quote[\"form:016:flaeche\",50,3,{\"master\":false}]": {
+    "r": 2
+   },
+   "quote[\"form:016:flaeche\",50,4,{\"master\":false}]": {
+    "r": 2
+   },
+   "quote[\"pair:002:009\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
    "quote[\"pair:002:018\",50,1,{\"master\":false}]": {
     "r": 5
    },
@@ -207,6 +234,30 @@
    "quote[\"pair:002:ERK-03\",50,4,{\"master\":false}]": {
     "r": 6
    },
+   "quote[\"pair:004:009\",50,2,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:004:015\",50,1,{\"master\":false}]": {
+    "r": 14
+   },
+   "quote[\"pair:004:015\",50,2,{\"master\":false}]": {
+    "r": 14
+   },
+   "quote[\"pair:004:019\",50,1,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:004:019\",50,2,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:004:019\",50,3,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:004:019\",50,4,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:004:ERK-01:ALT-071\",50,1,{\"master\":false}]": {
+    "r": 10
+   },
    "quote[\"pair:004:ERK-02\",50,1,{\"master\":false}]": {
     "r": 11
    },
@@ -218,6 +269,33 @@
    },
    "quote[\"pair:004:ERK-02\",50,4,{\"master\":false}]": {
     "r": 10
+   },
+   "quote[\"pair:004:heiligeslicht\",50,1,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:006:012\",50,1,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:006:012\",50,2,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:006:012\",50,3,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:006:012\",50,4,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:006:016\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:006:016\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:006:016\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:006:016\",50,4,{\"master\":false}]": {
+    "r": 6
    },
    "quote[\"pair:008:ERK-01\",50,1,{\"master\":false}]": {
     "r": 5
@@ -231,6 +309,21 @@
    "quote[\"pair:008:ERK-01\",50,4,{\"master\":false}]": {
     "r": 4
    },
+   "quote[\"pair:009:015\",50,2,{\"master\":false}]": {
+    "r": 11
+   },
+   "quote[\"pair:009:016\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:016\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:016\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:016\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
    "quote[\"pair:009:ERK-01\",50,1,{\"master\":false}]": {
     "r": 5
    },
@@ -242,6 +335,39 @@
    },
    "quote[\"pair:009:ERK-01\",50,4,{\"master\":false}]": {
     "r": 4
+   },
+   "quote[\"pair:009:ERK-02\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:009:heiligeslicht\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:heiligeslicht\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:heiligeslicht\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:heiligeslicht\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:todesgriff\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:009:todesgriff\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:009:todesgriff\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:009:todesgriff\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:trugbild\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:009:zeitriss\",50,2,{\"master\":false}]": {
+    "r": 6
    },
    "quote[\"pair:011:018\",50,1,{\"master\":false}]": {
     "r": 9
@@ -266,6 +392,21 @@
    },
    "quote[\"pair:011:ERK-02\",50,4,{\"master\":false}]": {
     "r": 9
+   },
+   "quote[\"pair:011:schwebefeld\",50,1,{\"master\":false}]": {
+    "r": 11
+   },
+   "quote[\"pair:012:018:ALT-029\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:012:018:ALT-029\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:012:018:ALT-029\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:012:018:ALT-029\",50,4,{\"master\":false}]": {
+    "r": 5
    },
    "quote[\"pair:012:018:ALT-051\",50,1,{\"master\":false}]": {
     "r": 6
@@ -303,6 +444,42 @@
    "quote[\"pair:012:sturmruf\",50,4,{\"master\":false}]": {
     "r": 5
    },
+   "quote[\"pair:015:ERK-01:ALT-036\",50,1,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:ERK-01:ALT-036\",50,2,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:ERK-01:ALT-036\",50,3,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:ERK-01:ALT-036\",50,4,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:ERK-01:ALT-066\",50,1,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:ERK-01:ALT-066\",50,2,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:ERK-01:ALT-066\",50,3,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:ERK-01:ALT-066\",50,4,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:G-034\",50,1,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:015:G-034\",50,2,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:015:G-034\",50,3,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:015:G-034\",50,4,{\"master\":false}]": {
+    "r": 9
+   },
    "quote[\"pair:015:frostsplitter\",50,1,{\"master\":false}]": {
     "r": 10
    },
@@ -316,6 +493,66 @@
     "r": 11
    },
    "quote[\"pair:016:arkanschild\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:funke\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:funke\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:funke\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:funke\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:hexblitz:ALT-043\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:016:hexblitz:ALT-043\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:016:hexblitz:ALT-043\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:016:hexblitz:ALT-043\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:hexblitz:ALT-047\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:016:hexblitz:ALT-047\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:016:hexblitz:ALT-047\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:016:hexblitz:ALT-047\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:natur_heilung\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:natur_heilung\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:natur_heilung\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:natur_heilung\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:steinhaut\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:steinhaut\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:steinhaut\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:steinhaut\",50,4,{\"master\":false}]": {
     "r": 4
    },
    "quote[\"pair:016:zeitschleife\",50,1,{\"master\":false}]": {
@@ -368,6 +605,42 @@
    },
    "quote[\"pair:018:tiergeist\",50,4,{\"master\":false}]": {
     "r": 5
+   },
+   "quote[\"pair:019:lebensband\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:lebensband\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:lebensband\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:lebensband\",50,4,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:natur_heilung\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:natur_heilung\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:natur_heilung\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:natur_heilung\",50,4,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:verwirrung\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:verwirrung\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:verwirrung\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:verwirrung\",50,4,{\"master\":false}]": {
+    "r": 6
    },
    "quote[\"pair:ERK-01:ERK-02\",50,1,{\"master\":false}]": {
     "r": 5
@@ -428,6 +701,21 @@
    },
    "quote[\"pair:ERK-01:trugbild\",50,4,{\"master\":false}]": {
     "r": 3
+   },
+   "quote[\"pair:ERK-02:ERK-03\",50,2,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:ERK-02:G-034\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:ERK-02:G-034\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:ERK-02:G-034\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:ERK-02:G-034\",50,4,{\"master\":false}]": {
+    "r": 5
    },
    "quote[\"pair:ERK-02:hexblitz\",50,1,{\"master\":false}]": {
     "r": 6
@@ -524,6 +812,30 @@
    },
    "quote[\"pair:G-023:trugbild\",50,4,{\"master\":false}]": {
     "r": 6
+   },
+   "quote[\"pair:G-034:arkanschild\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:arkanschild\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:arkanschild\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:arkanschild\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:kraftstoss\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:kraftstoss\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:kraftstoss\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:kraftstoss\",50,4,{\"master\":false}]": {
+    "r": 5
    },
    "quote[\"pair:arkanschild:blutpakt\",50,1,{\"master\":false}]": {
     "r": 4
@@ -633,6 +945,30 @@
    "quote[\"pair:arkanschild:loafluch\",50,4,{\"master\":false}]": {
     "r": 4
    },
+   "quote[\"pair:arkanschild:runenwall\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:runenwall\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:runenwall\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:runenwall\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:segensklinge\",50,1,{\"master\":false}]": {
+    "r": 3
+   },
+   "quote[\"pair:arkanschild:segensklinge\",50,2,{\"master\":false}]": {
+    "r": 3
+   },
+   "quote[\"pair:arkanschild:segensklinge\",50,3,{\"master\":false}]": {
+    "r": 3
+   },
+   "quote[\"pair:arkanschild:segensklinge\",50,4,{\"master\":false}]": {
+    "r": 3
+   },
    "quote[\"pair:arkanschild:steinhaut\",50,1,{\"master\":false}]": {
     "r": 4
    },
@@ -644,6 +980,69 @@
    },
    "quote[\"pair:arkanschild:steinhaut\",50,4,{\"master\":false}]": {
     "r": 4
+   },
+   "quote[\"pair:feuerball:leichenexplosion\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:feuerball:leichenexplosion\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:feuerball:leichenexplosion\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:feuerball:leichenexplosion\",50,4,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:giftklinge:leichenexplosion\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:giftklinge:leichenexplosion\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:giftklinge:leichenexplosion\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:giftklinge:leichenexplosion\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:heiligeslicht:natur_heilung\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:heiligeslicht:umlenkfeld\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:heiligeslicht:umlenkfeld\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:heiligeslicht:umlenkfeld\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:heiligeslicht:umlenkfeld\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:hexblitz:kraftzug\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:hexblitz:kraftzug\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:hexblitz:kraftzug\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:hexblitz:kraftzug\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:schwerefeld:umlenkfeld\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:schwerefeld:umlenkfeld\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:schwerefeld:umlenkfeld\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:schwerefeld:umlenkfeld\",50,4,{\"master\":false}]": {
+    "r": 5
    },
    "quote[\"pair:zeitriss:zeitschleife\",50,1,{\"master\":false}]": {
     "r": 6
@@ -5396,6 +5795,25 @@
      "fixedForm": null
     }
    },
+   "inspect[\"009\"]": {
+    "r": {
+     "id": "009",
+     "name": "Arkane Siegelrune",
+     "mana": 3,
+     "school": "Runenmagie",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "runenwall",
+       2
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": "beruehrung"
+    }
+   },
    "inspect[\"010\"]": {
     "r": {
      "id": "010",
@@ -5405,6 +5823,25 @@
      "status": "concept_approved",
      "requirements": [],
      "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"011\"]": {
+    "r": {
+     "id": "011",
+     "name": "Sphärenwanderung",
+     "mana": 8,
+     "school": "Eldritch",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "leerenblick",
+       5
+      ]
+     ],
+     "minCharacterLevel": 10,
      "execution": "not_implemented",
      "modifierPolicy": "pending",
      "fixedForm": null
@@ -5576,6 +6013,44 @@
      "execution": "not_implemented",
      "modifierPolicy": "pending",
      "fixedForm": null
+    }
+   },
+   "inspect[\"leichenexplosion\"]": {
+    "r": {
+     "id": "leichenexplosion",
+     "name": "Leichenexplosion",
+     "mana": 3,
+     "school": "Voodoo / Nekromantie",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "todesgriff",
+       3
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "fixedForm": "flaeche"
+    }
+   },
+   "inspect[\"tiersprache\"]": {
+    "r": {
+     "id": "tiersprache",
+     "name": "Tiersprache",
+     "mana": 2,
+     "school": "Naturmagie",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "tiergeist",
+       2
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "local_world_combat",
+     "modifierPolicy": "pending",
+     "fixedForm": "selbst"
     }
    }
   }

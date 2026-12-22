@@ -40,7 +40,7 @@ function spellcraftCommandTurn(e){const x=e.scCommand;if(!x)return false;delete 
   case 'schweig':e.scSilent=C().round;clog(`${e.name} verstummt: keine Spezialfähigkeit in diesem Zug.`);return false;
   case 'schlaf':clog(`${e.name} schläft.`);return true;
  }return false}
-const spellcraftSilenced=e=>e?.scSilent!=null&&e.scSilent===C()?.round||(typeof spellcraftInNullzone==='function'&&spellcraftInNullzone(e));
+const spellcraftSilenced=e=>e?.scSilent!=null&&e.scSilent===C()?.round||(typeof spellcraftInNullzone==='function'&&spellcraftInNullzone(e))||spellcraftFieldSilenced(e);
 /* ============ Decision 71: Illusionen (illusion_engine) ============
    Trugzwilling: engine decoys (1, rank V 2) for 3 rounds; each decoy takes one
    enemy attack like the game's own decoys (author). Schleier (variant V-024,
@@ -218,7 +218,7 @@ function spellcraftConstructStep(c,u,t,steps){for(let i=0;i<steps;i++){if(Math.m
 const spellcraftAdj=(u,t)=>Math.max(Math.abs(u.x-t.x),Math.abs(u.y-t.y))<=Math.max(1,t.sz||1);
 function spellcraftEyeSee(c){const k=c.scConstruct,u=spellcraftConstructUnit(c),r=spellcraftConstructRules(c).radius;for(const t of alive().filter(x=>Math.max(Math.abs(x.x-u.x),Math.abs(x.y-u.y))<=r)){if(!t.scInsight?.veil){t.scInsight??={};t.scInsight.veil=true;clog(`${k.name} – ${t.name}: ${spellcraftVeilText(t)}.`)}}
  if(k.effect==='luminousEye'&&k.blindRound!==c.round){const t=target();if(t&&t.hp>0&&Math.max(Math.abs(t.x-u.x),Math.abs(t.y-u.y))<=r&&t.tier!=='boss'){k.blindRound=c.round;const res=spellcraftPlagueResists(t,k.rank);if(res.resisted)clog(`${k.name}: ${t.name} widersteht dem Licht (${res.txt}).`);else{spellcraftEnemyWrite(t,'blinded','set',1);clog(`${k.name}: ${t.name} ist geblendet (${res.txt}).`)}}}}
-function spellcraftConstructStrike(c,u,t){const k=c.scConstruct,q=spellcraftConstructRules(c);hitEnemy(t,dice(q.dice,q.sides),k.element,{src:k.name});
+function spellcraftConstructStrike(c,u,t){const k=c.scConstruct,q=spellcraftConstructRules(c);hitEnemy(t,dice(q.dice,q.sides)+(k.titan||0),k.element,{src:k.name});
  if(t.hp>0&&k.effect==='slow'){spellcraftEnemyWrite(t,'slowed','set',2);clog(`${t.name} ist verlangsamt.`)}
  if(t.hp>0&&k.effect==='dispel'&&(t.veil||t.shield>0)){const lim=k.rank+1,res=spellcraftPlagueResists(t,k.rank);if(!res.resisted){if(t.veil&&t.veil.level<=lim){delete t.veil;clog(`Die Bannklinge zerreißt den Schleier von ${t.name}.`)}else if(t.shield>0&&(SPELLCRAFT_TIER_STRENGTH[t.tier]??1)<=lim){t.shield=0;clog(`Die Bannklinge löscht den Schild von ${t.name}.`)}}}}
 // Automatic action at the end of the hero's turn.
@@ -226,12 +226,12 @@ function spellcraftConstructAct(c){const k=c?.scConstruct;if(!k||!spellcraftCons
  if(k.base==='008'){const t=target();if(t)spellcraftConstructStep(c,u,t,q.movement);spellcraftEyeSee(c);return}
  if(k.base==='006'){const g=c.en.find(x=>x.heldBy===u.id);if(g&&g.hp>0&&spellcraftAdj(u,g)){spellcraftConstructStrike(c,u,g);return}if(g){delete g.heldBy;delete g.heldKind}}
  const t=target()&&target().hp>0?target():alive()[0];if(!t)return;spellcraftConstructStep(c,u,t,q.movement);if(!spellcraftAdj(u,t))return;
- if(k.base==='006'){if(t.tier==='boss'||c.en.some(x=>x.heldBy===u.id)){spellcraftConstructStrike(c,u,t);return}const res=spellcraftPlagueResists(t,k.rank);if(res.resisted){clog(`${k.name}: ${t.name} entwindet sich dem Griff (${res.txt}).`);return}t.heldBy=u.id;t.heldKind='grip';clog(`${k.name} packt ${t.name} (${res.txt}). Gehaltene Gegner bewegen sich nicht.`);return}
+ if(k.base==='006'){if(t.tier==='boss'||c.en.some(x=>x.heldBy===u.id)){spellcraftConstructStrike(c,u,t);return}const res=spellcraftPlagueResists(t,k.rank+(k.titan||0));if(res.resisted){clog(`${k.name}: ${t.name} entwindet sich dem Griff (${res.txt}).`);return}t.heldBy=u.id;t.heldKind='grip';clog(`${k.name} packt ${t.name} (${res.txt}). Gehaltene Gegner bewegen sich nicht.`);return}
  spellcraftConstructStrike(c,u,t)}
 // Held enemy: escape attempt at its turn (engine: failed check costs d4-1 damage).
 // Held enemy: escape attempt at its turn (engine: failed check costs d4-1 damage).
 function spellcraftHeldTurn(e){const c=C(),k=c?.scConstruct,u=spellcraftConstructUnit(c);if(!u||e.heldBy!==u.id||!spellcraftConstructActive(c)){delete e.heldBy;delete e.heldKind;return}
- const res=spellcraftPlagueResists(e,k.rank);if(res.resisted){delete e.heldBy;delete e.heldKind;clog(`${e.name} reißt sich aus dem Griff los (${res.txt}).`);return}
+ const res=spellcraftPlagueResists(e,k.rank+(k.titan||0));if(res.resisted){delete e.heldBy;delete e.heldKind;clog(`${e.name} reißt sich aus dem Griff los (${res.txt}).`);return}
  const d=1+rnd(4);if(d>1){clog(`${e.name} zerrt am Griff.`);hitEnemy(e,d-1,'arkan',{src:k.name})}else clog(`${e.name} zerrt vergeblich am Griff.`)}
 const spellcraftHeld=e=>!!e?.heldBy;
 function spellcraftConstructEnd(c,msg){const k=c?.scConstruct;if(!k)return;allyRemove(c,spellcraftConstructUnit(c));delete c.scConstruct;clog(msg??`${k.name} vergeht.`)}
@@ -289,7 +289,7 @@ const spellcraftSummonKey=profile=>profile.startsWith('pair:G-026:')?profile.sli
 function spellcraftSummonOriginal(profile){const L=H().level,key=spellcraftSummonKey(profile),b=SPELLCRAFT_SUMMON_BASE[key]??SPELLCRAFT_SUMMON_BASE.elemental,fu=spellcraftCombatEngines().summon.fusions?.[profile];
  return {hp:b.hp,ac:11+Math.floor(L/3)+(b.elite?1:0),atk:2+Math.floor(L/3)+(b.elite?1:0),dice:b.dice,db:0,movement:b.movement,element:b.element??fu?.element??'phys'}}
 const spellcraftSummonLabel=profile=>SPELLCRAFT_SUMMON_NAMES[profile]??spellcraftCombatEngines().summon.fusions?.[profile]?.name??'Beschwörung';
-function spellcraftSummonCast(discoveryId,e,cost,choice){const c=C(),S2=spellcraftCombatEngines().summon;if(c.scImpulse){clog('Du konzentrierst dich bereits auf ein Impulsfeld.');return false}if(spellcraftSignalConcentration(c)){clog('Du hältst bereits ein Sphärenpeilnetz.');return false}if(c.scSummon||c.scConstruct){clog('Du hältst bereits eine Beschwörung oder ein Konstrukt (Konzentration).');return false}if(spellcraftInNullzone('hero')){clog('In der Nullzone gelingt keine Beschwörung.');return false}
+function spellcraftSummonCast(discoveryId,e,cost,choice){if(e.effectId===SPELLCRAFT_CORPSE.raise&&typeof choice==='string'&&choice.startsWith('corpse:'))return spellcraftCorpseRaise(discoveryId,e,cost,choice);const c=C(),S2=spellcraftCombatEngines().summon;if(c.scAstral){clog('Dein Geist wandert; mehr Konzentration bleibt dir nicht.');return false}if(c.scImpulse){clog('Du konzentrierst dich bereits auf ein Impulsfeld.');return false}if(spellcraftSignalConcentration(c)){clog('Du hältst bereits ein Sphärenpeilnetz.');return false}if(c.scSummon||c.scConstruct){clog('Du hältst bereits eine Beschwörung oder ein Konstrukt (Konzentration).');return false}if(spellcraftInNullzone('hero')){clog('In der Nullzone gelingt keine Beschwörung.');return false}
  const fusion=e.family==='summonFusion',opts=fusion?[e.effectId]:spellcraftSummonOptions(e),profile=opts.includes(choice)?choice:opts[opts.length-1];if(!profile)return false;const cell=spellcraftConstructCell(c);if(!cell){clog('Kein freies Feld neben dir.');return false}
  if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
  const key=spellcraftSummonKey(profile),o=spellcraftSummonOriginal(profile),pct=S2.pct[e.rank-1],sc=v=>Math.round(v*pct/100),hp=Math.max(1,sc(o.hp)),label=spellcraftSummonLabel(profile),howl=key==='wolf'&&e.rank>=3;
@@ -426,3 +426,158 @@ function spellcraftImpulseAdjust(x,y){
  f.center={x,y};f.lastShift=c.round;clog('Ätherischer Impuls: Das Zentrum wandert um ein Feld.');return true
 }
 function spellcraftImpulseTick(c){if(c?.scImpulse&&(--c.scImpulse.remaining<=0||H().hp<=0)){delete c.scImpulse;clog('Das Impulsfeld erlischt.')}}
+
+/* Decision 86 (author 21.12.): Arkane Siegelrune 009 in combat and adventure,
+   seal variants as in the engine (rune_permission, fusion_rules.seal/observeSeal).
+   Engine rules: touch, one seal per object, structure +10 % per rank, grants for
+   persons from rank II and groups from rank III, the owner may always open.
+   Variants: alarm (the owner notices tampering), veil (invisible unless found by
+   magic), timer (nobody but the owner before the set time, up to rank days),
+   banWard (dispelling is harder by the rank), signature (the owner learns who
+   opened it). Self-decided: at most 32 seals; seals on arena objects without a
+   lasting location end with the combat; grants are names the player writes. */
+const SPELLCRAFT_SEAL_FUSIONS=Object.freeze({
+ 'pair:002:009':{effect:'alarm',label:'Wächtersiegel: meldet dir jeden Öffnungsversuch',quotes:[5,5,5,5]},
+ 'pair:009:trugbild':{effect:'veil',label:'Verborgenes Siegel: für andere unsichtbar',quotes:[4,4,4,4]},
+ 'pair:009:zeitriss':{effect:'timer',label:'Zeitschloss: bleibt bis zur gesetzten Zeit zu',quotes:[6,6,6,5]},
+ 'pair:004:009':{effect:'banWard',label:'Bannsiegel: schwer zu bannen',quotes:[9,9,9,9]},
+ 'pair:009:ERK-02':{effect:'signature',label:'Erkennungssiegel: verrät dir, wer es öffnet',quotes:[6,6,6,5]}});
+const SPELLCRAFT_SEAL_MAX=32,SPELLCRAFT_SEAL_CORE_MANA=3;
+const SPELLCRAFT_SEAL_TEXT={alarm:'Wächtersiegel: Wird das Siegel angetastet, spürt der Held es sofort, wo immer er ist.',veil:'Verborgenes Siegel: Für andere unsichtbar, bis jemand es mit Magie aufspürt.',timer:'Zeitschloss',banWard:'Bannsiegel: Bannversuche dagegen sind um den Rang erschwert.',signature:'Erkennungssiegel: Wer es öffnet, ist dem Helden danach bekannt.'};
+const spellcraftSeals=()=>S?.spellcraft?.seals&&typeof S.spellcraft.seals==='object'?S.spellcraft.seals:{};
+const spellcraftSealSite=a=>a?.locationId?'loc:'+a.locationId:'arena:'+(a?.seed??'x');
+function spellcraftSealOf(o,a=S?.combat?.g?.combat2){if(!o||!a)return null;const site=spellcraftSealSite(a);return Object.values(spellcraftSeals()).find(x=>x.target?.kind==='object'&&x.target.site===site&&x.target.instanceId===o.instanceId)??null}
+function spellcraftSealEffect(e){return e?.family==='sealFusion'?SPELLCRAFT_SEAL_FUSIONS[e.effectId]?.effect??null:null}
+function spellcraftSealTargets(e,c=C()){const a=c?.g?.combat2;if(!a||c.scNull&&spellcraftInNullzone('hero')||c.spellcraftForm||H().hp<=0)return [];
+ return a.objects.filter(o=>spellcraftWardLive(o)&&!o.artifact&&Number.isSafeInteger(spellcraftStructureHp(o))&&spellcraftStructureHp(o)>0&&cheb(...c.g.h,o.x,o.y)<=1&&!spellcraftSealOf(o,a)&&!spellcraftSignalNull(c,{x:o.x,y:o.y}))}
+function spellcraftSealNew(e,target,extra={}){const id='seal-'+uid(),now=gCombat2WorldMinute()??0,effect=spellcraftSealEffect(e);
+ S.spellcraft.seals??={};S.spellcraft.seals[id]={id,spell:e.effectId,name:e.name,effect,rank:e.rank,target,at:now,grants:extra.grants??[],...(effect==='timer'?{opensAt:now+extra.lockMinutes}:{})};return S.spellcraft.seals[id]}
+function spellcraftSealGrants(text,rank){if(rank<2||typeof text!=='string')return [];return text.split(',').map(x=>x.trim().slice(0,40)).filter(Boolean).slice(0,8).map(subject=>({kind:rank>=3?'personOrGroup':'person',subject}))}
+function spellcraftSealLockOk(e,minutes){return spellcraftSealEffect(e)!=='timer'||Number.isSafeInteger(minutes)&&minutes>=1&&minutes<=1440*e.rank}
+function spellcraftSealCast(discoveryId,e,cost,choice){const c=C(),a=c?.g?.combat2;let x={};try{x=typeof choice==='string'?JSON.parse(choice):{}}catch{x={}}
+ const o=a&&spellcraftSealTargets(e,c).find(v=>v.instanceId===x.objectId);
+ if(!o){clog(e.name+': Berühre ein unversehrtes Objekt neben dir, das noch kein Siegel trägt.');return false}
+ if(Object.keys(spellcraftSeals()).length>=SPELLCRAFT_SEAL_MAX){clog(e.name+': Du hältst bereits '+SPELLCRAFT_SEAL_MAX+' Siegel.');return false}
+ const minutes=x.minutes??60;if(!spellcraftSealLockOk(e,minutes)){clog(e.name+': Ungültige Sperrzeit.');return false}
+ if(!payCost({mana:cost,hpCost:0},null))return false;spellcraftVeilBreak();
+ const spec=globalThis.ValcrestEnvironment.objects[o.objectId];spellcraftSealNew(e,{kind:'object',site:spellcraftSealSite(a),instanceId:o.instanceId,name:spec.name},{lockMinutes:minutes});
+ clog(`${e.name}: ${spec.name} ist versiegelt (Struktur ${spellcraftStructureMax(o)}).`);return true}
+// Story seals: a thing in the current scene, named by the player.
+function spellcraftSealStoryCast(e,cost,choice){const h=H();let x={};try{x=typeof choice==='string'?JSON.parse(choice):{}}catch{return null}
+ if(x.remove){const sl=spellcraftSeals()[x.remove];if(!sl)return null;delete S.spellcraft.seals[x.remove];return {kind:'free',say:`Ich hebe mein Siegel auf ${sl.target.name} auf.`,text:`Ich hebe mein Siegel auf ${sl.target.name} auf. [Vom Spiel bestätigt: Der Held löst sein eigenes Siegel auf „${sl.target.name}“. Kein Mana. Erfinde keine weiteren Folgen.]`}}
+ const name=typeof x.name==='string'?x.name.trim().slice(0,60):'';if(!name||!spellcraftSealLockOk(e,x.minutes??60)||h.mana<cost)return null;
+ if(Object.keys(spellcraftSeals()).length>=SPELLCRAFT_SEAL_MAX){toast('Du hältst bereits '+SPELLCRAFT_SEAL_MAX+' Siegel.');return null}
+ if(Object.values(spellcraftSeals()).some(v=>v.target.kind==='story'&&v.target.district===S.loc&&v.target.name.toLowerCase()===name.toLowerCase())){toast('Darauf liegt schon dein Siegel.');return null}
+ h.mana-=cost;const sl=spellcraftSealNew(e,{kind:'story',district:S.loc,scene:String(S.scene?.ort??'').slice(0,80),name},{grants:spellcraftSealGrants(x.grants,e.rank),lockMinutes:x.minutes??60});
+ return {kind:'free',_sbr:{kind:'cast',resource:'mana',cost},say:`Ich versiegele ${name}.`,text:`Ich versiegele ${name}. [Vom Spiel bestätigt: Der Held legt „${e.name}“ (Rang ${['I','II','III','IV','V'][e.rank-1]}) durch Berührung auf „${name}“. Kosten bereits bezahlt: ${cost} Mana. ${spellcraftSealRule(sl)} Gilt nur für einen Gegenstand, den der Held hier wirklich berühren kann (Tür, Truhe, Kiste, Buch, Behälter); sonst misslingt das Wirken ohne Folgen. Ziehe kein weiteres Mana ab.]`}}
+function spellcraftSealRule(sl){const now=gCombat2WorldMinute()??0,who=sl.grants.length?' Berechtigt: '+sl.grants.map(g=>g.subject).join(', ')+'.':'';
+ const timer=sl.effect==='timer'?(sl.opensAt>now?` Zeitschloss: niemand außer dem Helden öffnet es vor Ablauf (noch etwa ${Math.ceil((sl.opensAt-now)/60)} Stunden).`:' Das Zeitschloss ist abgelaufen.'):'';
+ return `VERBINDLICH: Das Siegel hält das Objekt geschlossen; nur der Held${sl.grants.length?' und Berechtigte':''} öffnen es, andere scheitern ohne Gewalt oder Bannmagie.${who}${timer}${sl.effect&&sl.effect!=='timer'?' '+SPELLCRAFT_SEAL_TEXT[sl.effect]:''}`}
+function spellcraftSealDM(){const here=Object.values(spellcraftSeals()).filter(v=>v.target.kind==='story'&&v.target.district===S.loc);if(!here.length)return '';
+ return '\nSIEGEL DES HELDEN AN DIESEM ORT (vom Spiel verwaltet; nur anwenden, wenn die Szene den Gegenstand betrifft): '+here.map(v=>`„${v.target.name}“${v.target.scene?' ('+v.target.scene+')':''} – ${spellcraftSealRule(v)}`).join(' | ');}
+function spellcraftSealCombatStart(){for(const [k,v] of Object.entries(spellcraftSeals()))if(v.target.kind==='object'&&v.target.site.startsWith('arena:'))delete S.spellcraft.seals[k]}
+// Zerfallsrune: the bound damage hits at the end of the round (next round start).
+function spellcraftDecayTick(c){const a=c?.g?.combat2,E=globalThis.ValcrestEnvironment,P=globalThis.ValcrestEnvironmentPersistence;if(!a||!E)return;let changed=false;
+ for(const o of a.objects){const r=o.decayRune;if(!r)continue;delete o.decayRune;const hp=spellcraftStructureHp(o);
+  if(!spellcraftWardLive(o)||!Number.isSafeInteger(hp)||hp<=0||spellcraftSignalNull(c,{x:o.x,y:o.y}))continue;
+  const amount=Math.max(0,spellcraftFracture(o,r.amount)-(o.preservation?.points||0));o.hp=Math.max(0,hp-amount);changed=true;
+  if(!o.hp){o.state='destroyed';o.salvageForbidden=true;const sl=spellcraftSealOf(o,a);if(sl)delete S.spellcraft.seals[sl.id]}else if(o.state==='intact')o.state='damaged';
+  clog(`Die Zerfallsrune entlädt sich: ${E.objects[o.objectId].name} verliert ${hp-o.hp} Strukturpunkte${o.hp?'.':' und zerfällt.'}`)}
+ if(changed){a.terrain=E.terrain(a.objects);c.g.t=a.terrain;spellcraftWardReconcile(c);if(a.locationId&&P)S.combatEnvironment=P.store(S.combatEnvironment,a,gCombat2WorldMinute())}}
+
+/* Decision 87 (author 21.12.): Sphärenwanderung 011 in adventure and combat,
+   Sphärensprung in combat (told in the adventure), the other wandering fusions
+   narrative. Engine spatial_engine: 5 rounds in combat, 30 world minutes (rank V
+   120), range 100/200/500/1000/2000 m; rank II through metal and to spirits,
+   III casting from the projection, IV traces and rifts; the body stays targetable
+   and cannot act physically; ends on defeat, in a Nullzone or after its time.
+   Jump: 2/3/4/5 fields, sight line, free field, not through a Nullzone.
+   Self-decided: in combat the spirit's view is narrated (no hidden enemies exist
+   in the arena), spells from rank III are cast from the body's field, returning
+   is free. */
+const SPELLCRAFT_SPATIAL=Object.freeze({core:'011',mana:8,rangeMeters:[100,200,500,1000,2000],worldMinutes:[30,30,30,30,120],rounds:5,
+ jump:{id:'pair:011:schwebefeld',quotes:[11,11,11,11]},
+ narrative:{'pair:011:trugbild':{label:'Schleierwanderung: verborgene Astralgestalt',text:'Die Astralgestalt ist für gewöhnliche und magische Sinne verschleiert; nur mächtige Geisterseher können sie bemerken.',quotes:[9,9,9,9]},
+  'pair:011:tiergeist':{label:'Seelenwanderung: Wanderung mit dem Tiergeist',text:'Der Geist wandert im Einklang mit Tiergeistern und kann deren Spuren und Stimmungen wahrnehmen; keine Wiederbelebung, keine Kontrolle über Tiere.',quotes:[10,10,10,10]},
+  'pair:009:011':{label:'Sphärenanker: Rückkehr zu deinem Siegel',text:'Der Geist ist an ein eigenes Siegel des Helden gebunden und kehrt jederzeit sicher dorthin zurück; der Körper bleibt, wo er ist.',quotes:[11,11,11,10]},
+  'pair:002:011':{label:'Wächterwanderung: der Geist hält Wache',text:'Der Geist bleibt an einem Ort und hält Wache; er meldet dem Helden, wer kommt und geht, greift aber nicht ein.',quotes:[10,10,10,10]},
+  'pair:011:zeitriss':{label:'Zeitwanderung: Spuren der Vergangenheit',text:'Der Geist sieht schwache Nachbilder dessen, was an diesem Ort kürzlich geschah (Stunden, nicht Jahre); Bilder ohne Ton, ohne Gedanken und ohne Namen.',quotes:[11,11,11,10]}}});
+const spellcraftAstral=(c=S?.combat)=>c?.scAstral??null;
+const SPELLCRAFT_ASTRAL_BODY=new Set(['atk','fist','wmT','gmove','useC','use','gbarrel','parley','rc11Discharge','rc11Artifact','rc11ChronometricUse','ability','charge','unleash']);
+const SPELLCRAFT_ASTRAL_CAST=new Set(['corpsePick','jumpPick','fieldPick','cmdPick','castPick','castNow','castCharge','rc11PrismCast','chainCast','soundPick','personalPick','formPick','illuPick','bannPick','nullPick','revealPick','reveal','sealPick','structurePick','summonPick','wardPick','impulsePick','signalPick']);
+function spellcraftAstralBlocks(a){const x=spellcraftAstral();if(!x)return false;if(SPELLCRAFT_ASTRAL_BODY.has(a))return true;return x.rank<3&&(SPELLCRAFT_ASTRAL_CAST.has(a)||a==='personalCast')}
+function spellcraftAstralCast(discoveryId,e,cost){const c=C();if(!c?.g)return false;
+ if(c.scAstral){clog('Dein Geist wandert bereits.');return false}if(spellcraftInNullzone('hero')){clog(e.name+': In einer Nullzone löst sich kein Geist.');return false}
+ if(c.scImpulse||c.scSummon||c.scConstruct||spellcraftSignalConcentration(c)){clog('Du hältst bereits eine Konzentrationswirkung.');return false}
+ if(!payCost({mana:cost,hpCost:0},null))return false;
+ c.scAstral={discoveryId,rank:e.rank,remaining:SPELLCRAFT_SPATIAL.rounds,round:c.round};
+ clog(`${e.name}: Dein Geist löst sich (${SPELLCRAFT_SPATIAL.rounds} Runden). Dein Körper bleibt reglos und angreifbar${e.rank>=3?'; zaubern kannst du weiter':''}.`);return true}
+function spellcraftAstralEnd(c,why){if(!c?.scAstral)return;delete c.scAstral;clog('Dein Geist kehrt in den Körper zurück'+(why?' ('+why+')':'')+'.')}
+function spellcraftAstralTick(c){const x=c?.scAstral;if(!x)return;if(H().hp<=0)return spellcraftAstralEnd(c,'besiegt');if(spellcraftInNullzone('hero'))return spellcraftAstralEnd(c,'Nullzone');if(--x.remaining<=0)spellcraftAstralEnd(c,'Zeit abgelaufen')}
+function spellcraftJumpTargets(e,c=C()){if(!c?.g||c.spellcraftForm||spellcraftAstral(c)||H().hp<=0)return [];const hc=H().hc||{};if(hc.stunned||hc.frozen||hc.rooted||c.scRooted)return [];const [hx,hy]=c.g.h,r=e.rank+1,out=[];
+ if(spellcraftInNullzone('hero'))return [];
+ for(let x=hx-r;x<=hx+r;x++)for(let y=hy-r;y<=hy+r;y++){if(x===hx&&y===hy||!inG(x,y)||!gFree(x,y)||cheb(hx,hy,x,y)>r||spellcraftSignalNull(c,{x,y}))continue;
+  if(c.g.combat2){const l=gCombat2Line(c.g.h,[x,y],'spell');if(!l||l.blocked)continue}out.push([x,y])}
+ return out}
+function spellcraftJumpCast(discoveryId,e,cost,choice){const c=C(),m=typeof choice==='string'&&/^(\d+),(\d+)$/.exec(choice);const to=m&&spellcraftJumpTargets(e,c).find(([x,y])=>x===+m[1]&&y===+m[2]);
+ if(!to){clog(e.name+': Ziel außer Reichweite, ohne Sicht oder besetzt.');return false}if(!payCost({mana:cost,hpCost:0},null))return false;spellcraftVeilBreak();
+ const from=c.g.h;c.g.h=[to[0],to[1]];if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',from,c.g.h,1,'hero');clog(`${e.name}: Du trittst durch einen Riss und erscheinst ${cheb(from[0],from[1],to[0],to[1])} Felder weiter.`);return true}
+function spellcraftSpatialStory(e,cost,how,x){const h=H();if(h.mana<cost){toast(`Nicht genug Mana für ${e.name}: braucht ${cost}, du hast ${h.mana}.`);return null}
+ const say=how||`Ich wirke ${e.name}.`,R=['I','II','III','IV','V'][e.rank-1];
+ if(e.family==='spatial'){h.mana-=cost;spellcraftCoreUse(x);const i=e.rank-1;
+  return {kind:'spellcraftStory',say,text:`${say} [Vom Spiel bestätigt: Der Held wirkt „${e.name}“ (Rang ${R}). Sein Geist löst sich etwa ${SPELLCRAFT_SPATIAL.worldMinutes[i]} Minuten lang vom Körper und reist bis zu ${SPELLCRAFT_SPATIAL.rangeMeters[i]} Meter weit; er sieht und hört, kann aber nichts berühren oder bewegen. Der Körper bleibt reglos und schutzlos zurück. ${e.rank>=2?'Der Geist durchdringt auch Metall und nimmt Geister wahr. ':'Metall und Geister bleiben ihm verschlossen. '}${e.rank>=4?'Er erkennt magische Spuren und Risse. ':''}Nullzonen und Bannkreise kann er nicht betreten. Kosten bereits bezahlt: ${cost} Mana. SPOILER-GRENZE (verbindlich): Beschreibe nur, was an den erreichbaren Orten tatsächlich zu sehen ist. ${SPELLCRAFT_STORY_GUARD}]`}}
+ if(e.effectId===SPELLCRAFT_SPATIAL.jump.id){h.mana-=cost;return {kind:'free',_sbr:{kind:'cast',resource:'mana',cost},say,text:`${say} [Vom Spiel bestätigt: Der Held springt durch einen Sphärenriss bis zu ${2*(e.rank+1)} Meter weit an eine Stelle, die er sieht und frei erreichen könnte (keine Wände, keine geschlossenen Türen, keine Fernportale). Kosten bereits bezahlt: ${cost} Mana. Ziehe kein weiteres Mana ab.]`}}
+ const n=SPELLCRAFT_SPATIAL.narrative[e.effectId];if(!n)return null;
+ if(e.effectId==='pair:009:011'&&!Object.keys(spellcraftSeals()).length){toast('Der Sphärenanker braucht eines deiner Siegel.');return null}
+ h.mana-=cost;return {kind:'spellcraftStory',say,text:`${say} [Vom Spiel bestätigt: Der Held wirkt „${e.name}“ (Rang ${R}), eine Sphärenwanderung: Sein Geist löst sich etwa ${SPELLCRAFT_SPATIAL.worldMinutes[e.rank-1]} Minuten lang vom schutzlosen Körper, Reichweite bis ${SPELLCRAFT_SPATIAL.rangeMeters[e.rank-1]} Meter. ${n.text} Kosten bereits bezahlt: ${cost} Mana. Keine Spielwerte erfinden. SPOILER-GRENZE (verbindlich): Beschreibe nur, was tatsächlich zu sehen ist. ${SPELLCRAFT_STORY_GUARD}]`}}
+
+/* Decision 88 (author 21.12.): corpse spells. A defeated enemy leaves a corpse
+   on its field until the end of the combat (no obstacle); bosses, elite and quest
+   creatures never do. The defeated enemy itself (c.en, hp 0) is the record;
+   scCorpse holds only what spells did to it (spent, consecrated, claimed).
+   Leichenexplosion as corpse_burst: range rank+3, radius ceil(rank/2),
+   ceil(rank/2) d8 + rank shadow, poison and disease for 2 rounds, everyone in the
+   radius including the hero. Author for the variants: Methan fire damage and
+   burning 2 rounds, Korrosion nature damage and one stage of corrosion.
+   Totenhebung V-027: a corpse within 3 fields rises as the Knochenwächter's
+   variant with its own values, at most 20/35/50/70 HP by rank.
+   Totenweihe and Totenbann: touch; a consecrated corpse is closed to every
+   corpse spell, a claimed one to everybody but the hero.
+   Self-decided: disease is slowed (as decision 78), enemies resist the
+   conditions as with Seuchenfluch, undead and constructs are immune to poison and
+   disease; constructs, spirits, elementals and creatures called by a boss leave no
+   corpse; corrosion on the hero is one stage of the slime's acid (at most III). */
+const SPELLCRAFT_CORPSE=Object.freeze({core:'leichenexplosion',mana:3,requirements:[['todesgriff',3]],raise:'pair:G-026:todesgriff',raiseHp:[20,35,50,70],raiseRange:3,
+ fusions:{'pair:feuerball:leichenexplosion':{effect:'methane',label:'Methanexplosion: Feuer und Brennen',quotes:[6,6,6,6]},'pair:giftklinge:leichenexplosion':{effect:'corrosive',label:'Korrosionsexplosion: zersetzt Rüstung und Waffen',quotes:[4,4,4,4]},
+  'pair:009:heiligeslicht':{effect:'consecrate',label:'Totenweihe: schützt eine Leiche vor Leichenzaubern',quotes:[5,5,5,5]},'pair:009:todesgriff':{effect:'claim',label:'Totenbann: beansprucht eine Leiche für dich',quotes:[6,6,6,5]}}});
+const spellcraftCorpseEffect=e=>e?.family==='corpse'?'burst':SPELLCRAFT_CORPSE.fusions[e?.effectId]?.effect??null;
+const spellcraftCorpseRules=rank=>({count:Math.ceil(rank/2),bonus:rank,radius:Math.ceil(rank/2),range:rank+3});
+const spellcraftIsCorpse=e=>!!e&&e.hp<=0&&Number.isInteger(e.x)&&Number.isInteger(e.y)&&e.tier==='normal'&&!e.boss&&!e.summon&&!e.quest&&!e.fled&&!e.yielded&&!spellcraftEnemyConstruct(e)&&!e.construct&&!/geist|gespenst|phantom|elementar/i.test(e.name)&&e.scCorpse!=='spent';
+const spellcraftCorpses=c=>(c?.en??[]).filter(spellcraftIsCorpse);
+function spellcraftCorpseTargets(e,c=C(),raise=false){if(!c?.g||c.spellcraftForm||H().hp<=0||spellcraftInNullzone('hero'))return [];const fx=raise?'raise':spellcraftCorpseEffect(e);if(!fx)return [];
+ const touch=fx==='consecrate'||fx==='claim',range=touch?1:raise?SPELLCRAFT_CORPSE.raiseRange:spellcraftCorpseRules(e.rank).range;
+ return spellcraftCorpses(c).filter(t=>t.scCorpse!=='consecrated'&&!(fx==='claim'&&t.scCorpse==='claimed')&&cheb(...c.g.h,t.x,t.y)<=range&&!spellcraftInNullzone(t)&&(cheb(...c.g.h,t.x,t.y)===0||!gCombat2Line(c.g.h,[t.x,t.y],'spell')?.blocked)&&(!raise||t.max<=SPELLCRAFT_CORPSE.raiseHp[e.rank-1]&&!!spellcraftCorpseCell(c,t)))}
+// The risen stands on the corpse's field or a free one next to it, at most 3 fields from the hero.
+function spellcraftCorpseCell(c,t){return [[t.x,t.y],...gNb(t.x,t.y)].find(([x,y])=>gFree(x,y)&&cheb(...c.g.h,x,y)<=SPELLCRAFT_CORPSE.raiseRange&&!spellcraftInNullzone({x,y}))??null}
+const spellcraftCorpseChoice=(e,c,choice,raise)=>typeof choice==='string'&&choice.startsWith('corpse:')?spellcraftCorpseTargets(e,c,raise).find(t=>'corpse:'+t.id===choice):null;
+function spellcraftCorpseCast(discoveryId,e,cost,choice){const c=C(),t=spellcraftCorpseChoice(e,c,choice),fx=spellcraftCorpseEffect(e);
+ if(!t){clog(e.name+': Keine geeignete Leiche in Reichweite und Sicht.');return false}if(!payCost({mana:cost,hpCost:0},null))return false;spellcraftVeilBreak();
+ if(fx==='consecrate'){t.scCorpse='consecrated';clog(`${e.name}: ${t.name} ruht unter deinem Siegel; kein Leichenzauber erreicht den Leichnam.`);return true}
+ if(fx==='claim'){t.scCorpse='claimed';clog(`${e.name}: Der Leichnam von ${t.name} gehört deinem Bann.`);return true}
+ t.scCorpse='spent';const q=spellcraftCorpseRules(e.rank),amount=dice(q.count,8)+q.bonus,el=fx==='methane'?'feuer':fx==='corrosive'?'natur':'schatten',src=e.name,at=p=>cheb(p.x,p.y,t.x,t.y)<=q.radius&&!spellcraftInNullzone(p);
+ clog(`${src}: Der Leichnam von ${t.name} birst (${amount} ${EL[el][0]}-Schaden, Radius ${q.radius}).`);
+ for(const u of c.en.filter(x=>x.hp>0&&eCells(x).some(([x1,y1])=>at({x:x1,y:y1})))){hitEnemy(u,amount,el,{src});if(u.hp<=0)continue;
+  if(fx==='corrosive'){spellcraftCorrosionApply(u);continue}if(fx==='burst'&&(u.undead||u.construct))continue;const r=spellcraftPlagueResists(u,e.rank);if(r.resisted){clog(`${u.name} widersteht den Folgen (${r.txt}).`);continue}
+  if(fx==='methane'){spellcraftEnemyWrite(u,'burning','max',2);clog(`${u.name} brennt.`)}else{spellcraftEnemyWrite(u,'poisoned','max',2);spellcraftEnemyWrite(u,'slowed','max',2);clog(`${u.name} ist vergiftet und krank (verlangsamt).`)}}
+ for(const a of [...allyAll(c)].filter(a=>a.hp!=null&&at(a))){if(!allyHurt(c,a,amount,el,{name:src}))continue;if(fx==='methane')allyCond(c,a,'burning',2);else if(fx==='burst'){allyCond(c,a,'poisoned',2);allyCond(c,a,'slowed',2)}}
+ const [hx,hy]=c.g.h;if(at({x:hx,y:hy})){hurtHero(amount,el,null);clog(`Die Explosion trifft auch dich.`);
+  if(H().hp>0){if(fx==='methane')heroCond('burning',2);else if(fx==='burst'){heroCond('poisoned',2);heroCond('slowed',2)}else{c.acid=Math.min(3,(c.acid||0)+1);c.heroCorr={level:c.acid,remaining:3};clog(`☣ Deine Rüstung zersetzt sich: RK −${c.acid}.`)}}}
+ return true}
+// V-027: own values of the dead creature, scaled like every summoning, undead like the Knochenwächter.
+function spellcraftCorpseRaise(discoveryId,e,cost,choice){const c=C(),S2=spellcraftCombatEngines().summon,t=spellcraftCorpseChoice(e,c,choice,true);
+ if(c.scImpulse||c.scSummon||c.scConstruct||c.scAstral||spellcraftSignalConcentration(c)){clog('Du hältst bereits eine Konzentrationswirkung.');return false}
+ if(!t){clog(e.name+': Keine geeignete Leiche in Reichweite.');return false}const cell=spellcraftCorpseCell(c,t);if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
+ const back=t.scCorr?.level||0,o={hp:t.max,ac:t.ac+back,atk:t.atk,dice:[...(t.dmg??[1,4])],db:(t.db||0)+back,movement:3,element:'schatten'},pct=S2.pct[e.rank-1],sc=v=>Math.round(v*pct/100),hp=Math.max(1,sc(o.hp)),label='Untoter: '+t.name;t.scCorpse='spent';
+ const al=allyAdd(c,{kind:'summon',name:label,x:cell[0],y:cell[1],hp,max:hp,ac:sc(o.ac),atk:sc(o.atk),movement:Math.max(1,sc(o.movement))});
+ c.scSummon={allyId:al.id,discoveryId,signalInstance:(c.scSignalSourceSerial=(c.scSignalSourceSerial||0)+1),name:e.name,profile:SPELLCRAFT_CORPSE.raise,key:'todesgriff',label,fusion:true,raised:true,rank:e.rank,pct,cmd:'attack',remaining:S2.duration[e.rank-1],original:o};
+ clog(`${e.name}: ${t.name} erhebt sich als Untoter an deiner Seite (${hp} LP, ${c.scSummon.remaining} Runden).`);return true}

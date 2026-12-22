@@ -1087,3 +1087,158 @@ Selbst festgelegt (bitte prüfen):
 Zurückgestellt (brauchen andere Familien oder Regelfragen): Siegelbrecher und Zerfallsrune (Runen/Siegel 009), Resonanzbruch, die Formen Erosionsfeld und Rekonstruktionsfeld, die Materialfusionen von 016 (Schweißung, Kristall, Organisch, Feinmechanik, Runen, Galvanisch, Hextech).
 
 Tests: `personal-combat.contract.cjs` (+6), `story-spells.contract.cjs` (+1), `tests/spellbook-ui.cjs` (neue Familien in den Zauberbuchzeilen). Neue Fusionspreise sind als Referenzwerte aufgezeichnet.
+
+## 86 · Arkane Siegelrune, Siegelvarianten, Siegelbrecher, Zerfallsrune (21.12.2026, Autor: „Kampf + Abenteuer“, „Wie die Engine“, „Ja, wie Vorschlag“)
+
+Vom Autor festgelegt:
+- Die Arkane Siegelrune (009) wirkt im Kampf und im Abenteuer. Sie wird im Runenmagie-Unterricht nach der Wächterrune gelehrt, sobald Runenwall Rang II erreicht (Registervoraussetzung); Mana 3.
+- Die Siegelvarianten wirken wie in der Engine (`rune_permission`, `fusion_rules.seal`/`observeSeal`):
+  - Wächtersiegel: Alarm beim Antasten.
+  - Verborgenes Siegel: unsichtbar, bis Magie es aufspürt.
+  - Zeitschloss: bis zur gesetzten Zeit öffnet nur der Held; höchstens Rang Tage.
+  - Bannsiegel: Bannen ist um den Rang erschwert.
+  - Erkennungssiegel: der Held erfährt, wer es geöffnet hat.
+  - Mana laut Fusionspreis: 5, 4, 6, 9 und 6 (Rang IV beim Zeit- und Erkennungssiegel 5).
+- Siegelbrecher zerstört nur Zaubersiegel, nie Siegel der Haupthandlung. Die Zerfallsrune legt den Desintegrationsschaden auf ein Objekt; er löst am Ende der Runde aus.
+
+Aus der Engine übernommen:
+- Berührung, ein Siegel je Objekt, nicht in einer Nullzone.
+- Struktur +10 % je Rang.
+- Berechtigte: Personen ab Rang II, Gruppen ab Rang III. Der Eigentümer öffnet immer und hebt sein Siegel kostenlos auf.
+- Siegelbrecher (14 Mana) und Zerfallsrune (11 Mana, Rang IV 10) mit den Würfeln von 015 und dem Materialrang.
+
+Umsetzung:
+- Im Kampf versiegelt der Held ein Objekt neben sich.
+- Im Abenteuer nennt der Spieler den Gegenstand (Tür, Truhe …) und die Berechtigten. Das Spiel speichert das Siegel am Ort und gibt es dem Spielleiter dort als verbindliche Regel mit; der Spielleiter erzählt Alarm, Öffner und Unsichtbarkeit.
+- Den Ablauf des Zeitschlosses rechnet das Spiel.
+- Siegelbrecher im Abenteuer: eigenes Siegel (das Spiel entfernt es) oder ein fremdes gewöhnliches Zaubersiegel bis Stärke Rang+1, das der Spielleiter erzählt.
+
+Selbst festgelegt (bitte prüfen):
+- Höchstens 32 Siegel gleichzeitig.
+- Siegel auf Objekten einer Arena ohne festen Ort enden mit dem nächsten Kampf; an festen Orten bleiben sie gespeichert. Zusatzstruktur über dem Grundwert geht beim Verlassen des Ortes verloren, das Siegel selbst bleibt.
+- Berechtigte sind Namen, die der Spieler einträgt (bis 8); ab Rang III darf ein Name auch eine Gruppe sein.
+- Die Siegelrune gibt im Abenteuer Kern-XP (echte gespeicherte Wirkung).
+- Sperrzeiten zur Auswahl: 1 und 8 Stunden, 1 bis 4 Tage (bis Rang Tage).
+
+Zurückgestellt (andere Familien): Totenweihe und Totenbann (Leichen), Sphärenanker (Raum 011), Runenrekonstruktion (Materialfusionen 016), Ätherischer Peilsender (Signale).
+
+Tests: `personal-combat.contract.cjs` (+3), `story-spells.contract.cjs` (+1), `lesson-order.contract.cjs` (+1), `tests/spellbook-ui.cjs`.
+
+## 87 · Sphärenwanderung und Sphärensprung (21.12.2026, Autor: „Abenteuer + Kampf“, „Rang IV + Stufe 10“, „Ja, Kampf + Abenteuer erzählt“, „Erzählerisch“)
+
+Vom Autor festgelegt:
+- Sphärenwanderung (011, Eldritch nach Leerenblick) wirkt im Abenteuer und im Kampf.
+  - Im Abenteuer erkundet der Geist über den Spielleiter mit Spoilergrenze, wie beim Späherauge.
+  - Im Kampf wandert der Geist 5 Runden; der Körper kann nicht handeln, bleibt aber angreifbar.
+- Voraussetzung: Leerenblick Rang IV statt V (die Spielränge enden bei IV, wie bei der Nullzone) und Stufe 10.
+- Sphärensprung springt im Kampf 2/3/4/5 Felder mit freier Sicht auf ein freies Feld; im Abenteuer wird er erzählt.
+- Schleier-, Seelen-, Wächter- und Zeitwanderung sowie der Sphärenanker sind erzählte Wanderungen mit festen Grenzen und dem Preis aus der Fusionsformel.
+
+Aus der Engine (`spatial_engine`):
+- Mana 8, Sprung 11.
+- Reichweite 100/200/500/1000/2000 m, 30 Minuten (Rang V 120).
+- Ab Rang II durch Metall und zu Geistern; ab Rang III zaubern aus der Wanderung; ab Rang IV Spuren und Risse.
+- Die Wanderung endet bei Niederlage, in einer Nullzone oder nach ihrer Zeit.
+- Kein Sprung in oder durch eine Nullzone, nicht wenn betäubt, gefroren oder verwurzelt.
+
+Selbst festgelegt (bitte prüfen):
+- Im Kampf wird die Sicht des Geistes erzählt; die Arena kennt keine verborgenen Gegner.
+- Zauber ab Rang III wirken vom Feld des Körpers aus.
+- Zurückrufen ist eine freie Aktion.
+- Die Wanderung ist eine Konzentrationswirkung: nicht zusammen mit Impuls, Beschwörung, Konstrukt oder Signal.
+- Der Sphärenanker verlangt mindestens ein eigenes Siegel.
+- Die erzählten Wanderungen erscheinen nicht im Kampfmenü.
+- Die Zeit im Abenteuer läuft wie beim Späherauge nicht automatisch weiter.
+
+Tests: `personal-combat.contract.cjs` (+2), `story-spells.contract.cjs` (+1), `lesson-order.contract.cjs` (+1), `tests/spellbook-ui.cjs`.
+
+## 88 · Leichenzauber (22.12.2026, Autor: „Ja“, „Ja, wie Engine“, „Ja, wie Vorschlag“, „Hebung als Verbündeter“)
+
+Vom Autor festgelegt:
+- Besiegte Gegner hinterlassen bis zum Kampfende eine Leiche auf ihrem Feld (☠). Sie ist kein Hindernis und nur für Leichenzauber da. Bosse, Elite und Questwesen hinterlassen nie eine.
+- Leichenexplosion (Nekromantie, ab Todesgriff III, 3 Mana) wie die Engine: Reichweite Rang + 3, Radius 1/1/2/2, Schaden 1/1/2/2 W8 + Rang, dazu Gift und Krankheit für 2 Runden. Sie trifft auch den Helden und Verbündete.
+- Methanexplosion (6 Mana): Feuerschaden und Brennen für 2 Runden statt Gift. Korrosionsexplosion (4 Mana): Naturschaden und eine Stufe Korrosion (Entscheidung 85).
+- Totenhebung (V-027): Der Knochenwächter kann statt des Skeletts eine Leiche im Umkreis von 3 Feldern erheben, höchstens 20/35/50/70 LP je Rang. Sie kämpft mit ihren eigenen, nach Rang verkleinerten Werten als untoter Verbündeter. Preis des Knochenwächters.
+- Totenweihe (5 Mana) sperrt eine Leiche für jeden Leichenzauber. Totenbann (6 Mana, Rang IV 5) beansprucht sie für den Helden. Beide wirken durch Berührung.
+- Im Abenteuer sind alle Leichenzauber erzählerisch.
+
+Selbst festgelegt (bitte prüfen):
+- Krankheit bedeutet verlangsamt (wie bei der Riesenratte).
+- Gegner widerstehen Gift, Krankheit und Brennen wie beim Seuchenfluch; Untote und Konstrukte sind gegen Gift und Krankheit immun. Die Korrosion der Korrosionsexplosion wirkt ohne Widerstandswurf, wie die Korrosion aus 85.
+- Konstrukte, Geister, Elementare und von einem Boss gerufene Wesen hinterlassen keine Leiche.
+- Korrosion am Helden zählt wie eine Stufe Ätzschleim (höchstens III).
+- Der Totenbann hat im Kampf noch keinen Gegenspieler, weil kein Gegner Leichenzauber wirkt.
+
+Tests: `personal-combat.contract.cjs` (+3), `story-spells.contract.cjs` (+1), `lesson-order.contract.cjs` (Reihenfolge Nekromantie), `tests/spellbook-ui.cjs`; Klicktest in Chromium.
+
+## 89 · Kraftfelder, Schall und Barriere (22.12.2026, Autor: „Beide wie Engine“, „Alle wie Engine“)
+
+Vom Autor festgelegt, Werte aus der Engine (Rang I/II/III/IV):
+- Gravitationsfeld (6 Mana, Rang IV 5): Quadrat mit Kantenlänge Rang, bis 5 Felder entfernt, Rang + 1 Runden. Es schiebt jeden Gegner darin einmal je Runde bis zu Rang Felder in die gewählte Richtung.
+- Polaritätsfeld (5 Mana): Reichweite Rang + 2, Rang + 1 Runden. Es zieht Metallträger und lose Metallobjekte 1/2/2/3 Felder an oder stößt sie ab.
+- Stillefeld (5 Mana): Radius Rang, Rang + 1 Runden. Es dämpft Schall um 25/50/75/100 %. Gegner darin zaubern nicht, nutzen keine Spezialfähigkeiten und rufen keine Verstärkung (wie beim Befehl „Schweig“ und in der Nullzone).
+- Echolot (6 Mana, Rang IV 5): ortet Gegner im Umkreis Rang + 2 und meldet ihre Schleier.
+- Sonic Boom (5 Mana): Kegel in eine von vier Richtungen, Reichweite Rang + 1, 2/3/4/5 W6 Schaden, Rückstoß 1/2/2/3 Felder. Hörende Gegner, die nicht widerstehen, sind 1/1/2/2 Runden desorientiert (−2 auf Angriffe).
+- Arkane Barriere (4 Mana): gerade Wand aus Rang Feldern, höchstens 4 Felder entfernt, 12/18/24/30 gemeinsame Stabilität, 2/3/4/5 Runden. Sie blockiert Weg und Sicht für alle; versperrte Gegner greifen sie an.
+- Widerstand wie beim Ätherischen Impuls, Bosse werden nicht bewegt. Gravitation, Polarität, Stille und Barriere sind Konzentrationswirkungen. Im Abenteuer sind alle erzählerisch.
+
+Selbst festgelegt (bitte prüfen):
+- Die Felder bewegen keine großen Gegner (mehrere Felder) und wirken nur auf Gegner, wie der Impuls.
+- Metallträger erkennt das Spiel am Namen (Wache, Ritter, Soldat, Söldner, Golem, Hextech …) sowie an der Art Konstrukt. Unzerstörbare, geschützte und versiegelte Objekte bleiben stehen.
+- Im Stillefeld kann der Held weiter zaubern, nur Sonic Boom und Echolot gelingen dort nicht.
+- Im Kampf gegen eine Barriere zählt jeder Treffer einmal gegen die gemeinsame Stabilität; Zustände wirken nicht auf sie.
+
+Umsetzung: neues Modul `data/app/04d-spellcraft-felder.js`; die Barriere nutzt das Verbündetenmodell (Entscheidung 81).
+
+Tests: `personal-combat.contract.cjs` (+6), `story-spells.contract.cjs` (+1), `tests/spellbook-ui.cjs`; Klicktest in Chromium.
+
+## 90 · Rituale und Einzelzauber (22.12.2026, Autor: „Ja, das Spiel rechnet“, „Vorschlag“)
+
+Vom Autor festgelegt, Werte aus der Engine (Rang I/II/III/IV):
+- Fluchbrechung (10 Mana, 30/20/10/5 Minuten): löst einen bekannten Fluch auf der eigenen Ausrüstung bis Stärke Rang + 1. Probe gegen 12 + doppelte Fluchstärke, mit Rang − 1 Bonus. Nach einem Fehlschlag ist dieser Fluch 24 Stunden gesperrt.
+- Heilritual (4 Mana, Rang Kräuter, 60/45/30/15 Minuten): lindert die Krankheit des Helden um 1/2/3/5 Stufen oder eine Verletzung um Rang Tage. Probe gegen 12 + Krankheitsstufe oder 12 + Dauer der Verletzung.
+- An anderen Personen oder fremden Gegenständen erzählt der Spielleiter das Ritual.
+- Tiersprache (2 Mana, Druidentum ab Tiergeist II, 5/10/20/30 Minuten) und Lichtlenkung (5 Mana, Rang IV 4) erzählt der Spielleiter mit festen Grenzen.
+- Titanenhand (7 Mana): Die Ätherische Hand erhält + Rang auf Griff und Schaden, solange sie besteht.
+- Gemeinschaft des Lebens (6 Mana): Beschwörung oder Ätherische Hand trägt einen Teil des Schadens am Helden.
+
+Selbst festgelegt (bitte prüfen):
+- Proben: Arkanes Wissen für die Fluchbrechung, Medizin für das Heilritual.
+- Fluchstärke nach Seltenheit des Gegenstands: ungewöhnlich 1, selten 2, darüber 3. Unbekannte Flüche zeigt das Ritual nie an.
+- Ausrüstung mit festem Fluch, die der Tempel reinigen kann, wird durch die Fluchbrechung genauso gereinigt; ihre Kraft bleibt.
+- Gemeinschaft des Lebens: 20/30/40/50 % des Schadens für 3/4/5/6 Runden, vor allen Schilden, ohne weitere Umleitung.
+- Rituale, Tiersprache und Lichtlenkung erscheinen nicht im Kampfmenü.
+
+Umsetzung: neues Modul `data/app/04e-spellcraft-rituale.js`.
+
+Damit bleiben von den Familien: die Signalfusionen, die Materialfusionen von 016, Resonanzbruch, Erosionsfeld und Rekonstruktionsfeld sowie die Segen- und Aura-Fusionen von 004, 012 und 019. Die zehn klassischen Fusionen (Feuersturm, Seelenfrost …) sind im Spiel schon vorhanden.
+
+Tests: `personal-combat.contract.cjs` (+2), `story-spells.contract.cjs` (+3), `lesson-order.contract.cjs` (Druidentum), `tests/spellbook-ui.cjs`.
+
+## 91 · Auren, Materialfusionen, Strukturfelder, Ortung (22.12.2026, Autor: viermal „wie Vorschlag“) – Familien vollständig
+
+Vom Autor festgelegt:
+- Auren (Engine: Umkreis Rang + 1, Rang + 2 Runden, keine Konzentration) wirken auf den Helden und Verbündete, immer nur eine gleichzeitig:
+  - Autorität (6 Mana, Rang IV 5): Gegner im Umkreis −Rang auf Angriffe.
+  - Vergeltung (3): Nahkämpfer, die treffen, erleiden Rang Schaden.
+  - Läuterung (10): 10 % je Rang gegen Zustände.
+  - Erneuerung (6): Rang LP je Runde.
+  - Entschlossenheit (6): 15 % je Rang gegen Furcht und Wahnsinn.
+- Materialfusionen von 016 reparieren nur ihr Material, dafür ohne Rangsperre und mit +2 je Rang: Schweißung und Galvanische Rekonstruktion Metall (auch Rüstung und Schild), Kristallrekonstruktion Kristall, Glas und Stein, Organische Regeneration Holz, Stroh und Stoff, Feinmechanik Metall, Hextech-Instandsetzung Hextech. Runenrekonstruktion frischt ein eigenes Siegel auf ihren Rang auf.
+- Resonanzbruch (9): Desintegration gegen Glas, Kristall und Stein durch Schall.
+- Erosionsfeld (8) und Rekonstruktionsfeld (2): ein Wurf, verteilt auf bis zu Rang + 1 Objekte.
+- Bruchpunktanalyse (10): Der nächste Strukturangriff auf das Objekt macht 50 % mehr Schaden.
+- Arkane Präzision (10) ist erzählerisch, weil Objekte im Spiel keine Bauteile haben.
+- Sichere Fluchanalyse (10, 10 Minuten) zeigt gefahrlos auch verborgene Flüche der eigenen Ausrüstung.
+- Alle Ortungsfusionen erzählt der Spielleiter mit Spoilergrenze; Richtungsgenauigkeit und Spurenalter nennt das Spiel nach den Engine-Regeln des Rangs.
+
+Selbst festgelegt (bitte prüfen):
+- Eine neue Aura ersetzt die alte. Der Vergeltungsschaden ist Licht.
+- Resonanzbruch hat keine Rangsperre für Stein und Kristall; er gelingt nicht in einem Stillefeld.
+- Strukturfelder treffen zuerst das gewählte Objekt, dann die nächsten in Reichweite.
+- Peilsender: höchstens Rang Peilzeichen für Rang Tage, gesetzt durch Berührung; das Spiel speichert sie.
+- Artefaktresonanz braucht einen eigenen Gegenstand als Muster.
+
+Stand der Familien: Jede Fusion und Form des Katalogs hat jetzt eine Bindung im Spiel. Ohne eigene Bindung bleiben nur die Einträge, die das Spiel schon anders führt: Schleier (Trugzwilling), Totenhebung (Knochenwächter, 88) und die zehn klassischen Fusionen.
+
+Umsetzung: neues Modul `data/app/04f-spellcraft-auren.js`. Tests: `personal-combat.contract.cjs` (+3), `story-spells.contract.cjs` (+3), `tests/spellbook-ui.cjs`; Klicktest in Chromium.

@@ -7,7 +7,7 @@ const {ref}=require('./combat-reference.cjs');// adopted reference values (decis
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..'),h=require(path.join(root,'tests/helpers/host.cjs'));
 const shield=ref('shield_engine'),fusion=ref('fusion_engine');
-const names=["newGame", "startCombat", "C", "H", "hurtHero", "heroTurnStart", "payCost", "spellcraftPersonalSpells", "spellcraftPersonalCast", "spellcraftPersonalCost", "persistInit", "persistValid", "rc11EffectiveStat", "maxHp", "spellcraftVitalitySettle", "heroCond", "rc11ForcedHeroMove", "rc11MoveBudget", "spellcraftLightContact", "enemyTurn", "inG", "gFree", "attack", "weaponsInBag", "IT", "spellcraftFormOptions", "spellcraftFormAttack", "spellcraftFormBlocks", "gReach", "gk", "coreRank", "spellcraftPersonalRank", "spellcraftSceneAvoid", "spellcraftInNullzone", "spellcraftBannOptions", "rc11EnemySpellBlocked", "roleAct", "chkBonus", "maxMana", "spellcraftReactionExpire", "PATHS", "SUBAB", "subName", "rc11DuelCounter", "spellcraftPersonalKnown", "spellcraftFamilyLabel", "EL", "elMult", "spellcraftCommandList", "hitEnemy", "dHero", "spellcraftConstructAct", "spellcraftHeldTurn", "spellcraftConstructTick", "gMk", "spellcraftTakeDecoy", "gMoveEnemyToward", "spellcraftSummonAct", "spellcraftSummonCommand", "spellcraftSummonTick", "spellcraftSummonOriginal", "spellcraftSummonOptions", "spellcraftShadowAura", "spellcraftGhostDistracts", "spellcraftWardMove", "spellcraftWardRemote", "spellcraftWardRelease", "spellcraftWardReconcile", "spellcraftWardTargets", "spellcraftWardInteract", "gHeroMove", "gCombat2Action", "gCombat2Remember", "spellcraftSignalTick", "spellcraftSignalObserve", "spellcraftSignalPulse", "spellcraftSignalKnown", "spellcraftSignalConcentration", "spellcraftSignalLearnItem", "spellcraftImpulseResolve", "spellcraftImpulseAdjust", "spellcraftImpulseActive", "spellcraftImpulseResists", "spellcraftImpulseTick", "spellcraftImpulseCell", "gPush", "mkEnemy", "spellcraftEnemyHears", "spellcraftSoundPropagation", "spellcraftSoundCast", "spellcraftSoundAnchor", "spellcraftStructureTargets", "spellcraftConstructUnit", "spellcraftSummonUnit", "allyAll", "allyCond", "allyHurt", "allyAttacked", "allyTargetFor", "allyHeldTurn", "alliesAct", "spellcraftDisEnemyTargets", "spellcraftRepairItems", "spellcraftCorrosionTick", "spellcraftHeroCorrosionTick", "spellcraftStructureHp", "spellcraftStructureMax", "combatRun", "spellcraftStorySpells", "spellcraftStoryCast"];
+const names=["newGame", "startCombat", "C", "H", "hurtHero", "heroTurnStart", "payCost", "spellcraftPersonalSpells", "spellcraftPersonalCast", "spellcraftPersonalCost", "persistInit", "persistValid", "rc11EffectiveStat", "maxHp", "spellcraftVitalitySettle", "heroCond", "rc11ForcedHeroMove", "rc11MoveBudget", "spellcraftLightContact", "enemyTurn", "inG", "gFree", "attack", "weaponsInBag", "IT", "spellcraftFormOptions", "spellcraftFormAttack", "spellcraftFormBlocks", "gReach", "gk", "coreRank", "spellcraftPersonalRank", "spellcraftSceneAvoid", "spellcraftInNullzone", "spellcraftBannOptions", "rc11EnemySpellBlocked", "roleAct", "chkBonus", "maxMana", "spellcraftReactionExpire", "PATHS", "SUBAB", "subName", "rc11DuelCounter", "spellcraftPersonalKnown", "spellcraftFamilyLabel", "EL", "elMult", "spellcraftCommandList", "hitEnemy", "dHero", "spellcraftConstructAct", "spellcraftHeldTurn", "spellcraftConstructTick", "gMk", "spellcraftTakeDecoy", "gMoveEnemyToward", "spellcraftSummonAct", "spellcraftSummonCommand", "spellcraftSummonTick", "spellcraftSummonOriginal", "spellcraftSummonOptions", "spellcraftShadowAura", "spellcraftGhostDistracts", "spellcraftWardMove", "spellcraftWardRemote", "spellcraftWardRelease", "spellcraftWardReconcile", "spellcraftWardTargets", "spellcraftWardInteract", "gHeroMove", "gCombat2Action", "gCombat2Remember", "spellcraftSignalTick", "spellcraftSignalObserve", "spellcraftSignalPulse", "spellcraftSignalKnown", "spellcraftSignalConcentration", "spellcraftSignalLearnItem", "spellcraftImpulseResolve", "spellcraftImpulseAdjust", "spellcraftImpulseActive", "spellcraftImpulseResists", "spellcraftImpulseTick", "spellcraftImpulseCell", "gPush", "mkEnemy", "spellcraftEnemyHears", "spellcraftSoundPropagation", "spellcraftSoundCast", "spellcraftSoundAnchor", "spellcraftStructureTargets", "spellcraftConstructUnit", "spellcraftSummonUnit", "allyAll", "allyCond", "allyHurt", "allyAttacked", "allyTargetFor", "allyHeldTurn", "alliesAct", "spellcraftDisEnemyTargets", "spellcraftRepairItems", "spellcraftCorrosionTick", "spellcraftHeroCorrosionTick", "spellcraftStructureHp", "spellcraftStructureMax", "combatRun", "spellcraftStorySpells", "spellcraftStoryCast", "spellcraftSealTargets", "spellcraftSealOf", "spellcraftSeals", "spellcraftDecayTick", "spellcraftJumpTargets", "spellcraftFormBlocks", "spellcraftAstralBlocks", "spellcraftCorpses", "spellcraftCorpseTargets", "spellcraftFieldResolve", "spellcraftFieldSilenced", "spellcraftBoomTargets", "spellcraftFieldAnchor", "gCombat2Line", "allyStatus", "spellcraftFieldStatus", "rc11EnemySpells", "spellcraftConstructStrike", "spellcraftFusionAbsorb", "spellcraftAuraMalus", "spellcraftAuraResist", "spellcraftAuraRetaliate", "heroCond"];
 const vitality=ref('vitality_engine');
 const strengthening=ref('strengthening_engine'),sc=ref('spellcraft');
 const entry=(effectId,rank=1,family='elementShield')=>({schemaVersion:1,experimental:true,effectId,name:'Test',family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
@@ -1015,6 +1015,172 @@ test('Haltbarkeit: slime acid corrodes worn armour 2 % per stage and round; at 0
  c.heroCorr={level:3,remaining:3};g.combatRun('roundStart',c);A.equal(arm.dur,94);
  arm.dur=2;c.heroCorr={level:1,remaining:1};g.combatRun('roundStart',c);A.equal(arm.dur,0);A.equal(c.heroCorr,undefined);
  A.ok(g.spellcraftRepairItems().includes(arm));roll(g,1);A.equal(g.spellcraftPersonalCast('rep','item:'+arm.uid),true);A.ok(arm.dur>0,'repaired in combat');
+});
+
+// Decision 86: Arkane Siegelrune, seal variants, Siegelbrecher, Zerfallsrune.
+function sealSetup(rank=1){const x=fusionStructure(rank),{s}=x;s.spellcraft.personal.seal={schemaVersion:1,source:'lesson',experimental:false,effectId:'009',name:'Arkane Siegelrune',family:'seal',rank};
+ for(const id of ['pair:002:009','pair:009:trugbild','pair:009:zeitriss','pair:004:009','pair:009:ERK-02'])s.spellcraft.personal[id]={...entry(id,rank,'sealFusion')};
+ for(const id of ['pair:004:015','pair:009:015'])s.spellcraft.personal[id]={...entry(id,rank,'structureFusion')};return x}
+test('Siegelrune: touch only, one seal per object, structure +10 % per rank, registry mana and core XP',()=>{
+ const {g,c,hero,object}=sealSetup(2),cast=(k,id,m)=>g.spellcraftPersonalCast(k,JSON.stringify({objectId:id,minutes:m}));
+ A.equal(g.spellcraftPersonalCost(g.S().spellcraft.personal.seal),sc.inspect('009').mana);
+ for(const id of ['pair:002:009','pair:009:trugbild','pair:009:zeitriss','pair:004:009','pair:009:ERK-02','pair:004:015','pair:009:015'])A.equal(g.spellcraftPersonalCost(g.S().spellcraft.personal[id]),fusion.quote(id,50,2,{master:false}),id);
+ A.deepEqual(g.spellcraftSealTargets({rank:2},c).map(o=>o.instanceId).sort(),['crate','hextech','metal','mirror'],'adjacent intact objects only; quest and hidden objects never');
+ const mana=hero.mana;A.equal(cast('seal','wall'),false);A.equal(cast('seal','pillar'),false,'not in touch range');A.equal(hero.mana,mana);
+ A.equal(cast('seal','crate'),true);A.equal(hero.mana,mana-3);A.equal(hero.coreXp['009'],1);A.equal(g.spellcraftStructureMax(object('crate')),9,'8 + 20 %');
+ A.equal(cast('pair:002:009','crate'),false,'one seal per object');
+ A.equal(cast('pair:009:zeitriss','metal',3000),false,'rank II: at most two days');A.equal(cast('pair:009:zeitriss','metal',2880),true);
+ const t=Object.values(g.spellcraftSeals()).find(v=>v.effect==='timer');A.equal(t.opensAt-t.at,2880);
+ c.scNull={center:[1,3],stationary:true,radius:1,remaining:2};A.equal(cast('seal','mirror'),false,'not inside a Nullzone');
+});
+test('Siegelbrecher hits only sealed objects and removes the seal; Zerfallsrune releases its damage at round end',()=>{
+ const {g,c,object}=sealSetup(1);roll(g,1);g.spellcraftPersonalCast('seal',JSON.stringify({objectId:'crate'}));
+ A.equal(g.spellcraftPersonalCast('pair:004:015','mirror'),false,'no seal on the mirror');
+ A.equal(g.spellcraftPersonalCast('pair:004:015','crate'),true);A.equal(Object.keys(g.spellcraftSeals()).length,0);A.equal(object('crate').hp,0);
+ A.equal(g.spellcraftPersonalCast('pair:009:015','metal'),false,'metal needs rank III');A.equal(g.spellcraftPersonalCast('pair:009:015','mirror'),true);
+ A.equal(object('mirror').hp,1,'nothing happens before the end of the round');A.equal(g.spellcraftPersonalCast('pair:009:015','mirror'),false,'one rune per object');
+ g.combatRun('roundStart',c);A.equal(object('mirror').hp,0);A.equal(object('mirror').state,'destroyed');A.equal(object('mirror').decayRune,undefined);
+});
+test('seals on a lasting location stay in the save; seals on a passing arena end with the next combat',()=>{
+ const {g,c,s}=sealSetup(1);c.g.combat2.locationId='ARK-001';g.spellcraftPersonalCast('seal',JSON.stringify({objectId:'crate'}));
+ const v=Object.values(g.spellcraftSeals())[0];A.equal(v.target.site,'loc:ARK-001');A.equal(JSON.parse(JSON.stringify(s)).spellcraft.seals[v.id].rank,1);
+ s.spellcraft.seals.tmp={id:'tmp',spell:'009',rank:1,target:{kind:'object',site:'arena:9',instanceId:'x',name:'Kiste'},grants:[]};g.combatRun('combatStart',c);
+ A.equal(s.spellcraft.seals.tmp,undefined);A.ok(s.spellcraft.seals[v.id]);
+});
+
+// Decision 87: Sphärenwanderung and Sphärensprung in combat.
+function spatialSetup(rank=1){const x=wardSetup(rank),{s}=x;s.spellcraft.personal.W={schemaVersion:1,source:'lesson',experimental:false,effectId:'011',name:'Sphärenwanderung',family:'spatial',rank};
+ s.spellcraft.personal.J={...entry('pair:011:schwebefeld',rank,'spatialFusion')};s.spellcraft.personal.Z={...entry('pair:011:zeitriss',rank,'spatialFusion')};return x}
+test('Sphärenwanderung: registry mana, 5 rounds, the body cannot act, spells from rank III, ends in a Nullzone or on return',()=>{
+ let {g,c,hero}=spatialSetup(1);const mana=hero.mana;A.equal(g.spellcraftPersonalCost(g.S().spellcraft.personal.W),sc.inspect('011').mana);
+ A.equal(g.spellcraftPersonalCast('W'),true);A.equal(hero.mana,mana-8);A.equal(hero.coreXp['011'],1);A.equal(c.scAstral.remaining,5);A.equal(g.spellcraftPersonalCast('W'),false,'already wandering');
+ for(const a of ['atk','gmove','useC','castPick','personalCast'])A.equal(g.spellcraftFormBlocks(a),true,a);A.equal(g.spellcraftFormBlocks('tab'),false);
+ for(let i=0;i<4;i++)g.combatRun('roundStart',c);A.ok(c.scAstral);g.combatRun('roundStart',c);A.equal(c.scAstral,undefined,'5 rounds');
+ ({g,c}=spatialSetup(3));g.spellcraftPersonalCast('W');A.equal(g.spellcraftAstralBlocks('castPick'),false,'rank III casts');A.equal(g.spellcraftAstralBlocks('atk'),true);
+ c.scNull={center:[...c.g.h],stationary:true,radius:1,remaining:2};g.combatRun('roundStart',c);A.equal(c.scAstral,undefined,'Nullzone ends it');
+});
+test('Sphärensprung: rank+1 fields, free field with sight, not into a Nullzone, quote from the fusion engine',()=>{
+ const {g,c,hero}=spatialSetup(1);A.equal(g.spellcraftPersonalCost(g.S().spellcraft.personal.J),fusion.quote('pair:011:schwebefeld',50,1,{master:false}));
+ const t=g.spellcraftJumpTargets({rank:1},c);A.ok(t.length>0);A.ok(t.every(([x,y])=>Math.max(Math.abs(x-1),Math.abs(y-3))<=2&&g.gFree(x,y)));
+ A.equal(g.spellcraftPersonalCast('J','4,0'),false,'too far');const [x,y]=t[0],mana=hero.mana;A.equal(g.spellcraftPersonalCast('J',x+','+y),true);A.deepEqual([...c.g.h],[x,y]);A.equal(hero.mana,mana-11);
+ A.equal(g.spellcraftPersonalCast('Z'),false,'narrative wanderings do nothing in combat');
+ g.spellcraftPersonalCast('W');A.equal(g.spellcraftJumpTargets({rank:1},c).length,0,'not while the spirit wanders');
+});
+
+// Decision 88: corpse spells.
+function corpseSetup(rank=1){const g=h.load(names),c=h.combat(g,[{name:'Räuber',level:3,tier:'normal'},{name:'Wache',level:3,tier:'normal'},{name:'Hauptmann',level:3,tier:'elite'}]),s=g.S(),hero=g.H();
+ g.U().sim=false;c.g.t={};c.g.cp=null;delete c.g.z;delete c.g.combat2;c.g.h=[0,4];hero.mana=200;hero.coreXp={};hero.hp=60;
+ const [dead,foe,elite]=c.en;Object.assign(dead,{x:2,y:2,hp:0});Object.assign(foe,{x:3,y:2,hp:300,max:300,atk:-99});Object.assign(elite,{x:4,y:0,hp:300,max:300,atk:-99});
+ s.spellcraft={revision:0,personal:{L:{schemaVersion:1,source:'lesson',experimental:false,effectId:'leichenexplosion',name:'Leichenexplosion',family:'corpse',rank}}};
+ for(const id of ['pair:feuerball:leichenexplosion','pair:giftklinge:leichenexplosion','pair:009:heiligeslicht','pair:009:todesgriff'])s.spellcraft.personal[id]={...entry(id,rank,'corpseFusion')};
+ s.spellcraft.personal.K={...entry('pair:G-026:todesgriff',rank,'summonFusion')};return {g,c,s,hero,dead,foe,elite}}
+test('Leichen: only defeated ordinary enemies leave one; it blocks nothing; spells use it once',()=>{
+ const {g,c,hero,dead,foe,elite}=corpseSetup(1);A.deepEqual(g.spellcraftCorpses(c).map(e=>e.id),[dead.id]);A.equal(g.gFree(2,2),true,'no obstacle');
+ for(const flags of [{summon:1},{fled:true},{yielded:true},{tier:'boss'},{construct:true},{name:'Feuerelementar'}]){const old={...dead};Object.assign(dead,flags);A.equal(g.spellcraftCorpses(c).length,0,JSON.stringify(flags));for(const k of Object.keys(flags))if(k in old)dead[k]=old[k];else delete dead[k]}
+ elite.hp=0;A.equal(g.spellcraftCorpses(c).length,1,'elite leaves none');elite.hp=300;
+ const mana=hero.mana;roll(g,1);A.equal(g.spellcraftPersonalCast('L','corpse:'+foe.id),false,'the living are no corpse');A.equal(hero.mana,mana);
+ A.equal(g.spellcraftPersonalCast('L','corpse:'+dead.id),true);A.equal(hero.mana,mana-sc.inspect('leichenexplosion').mana);A.equal(hero.coreXp.leichenexplosion,1);
+ A.ok(foe.hp<300);A.ok(foe.cond.poisoned&&foe.cond.slowed,'poison and disease');A.equal(elite.hp,300,'outside the radius');A.equal(hero.hp,60,'hero out of the radius');
+ A.equal(g.spellcraftPersonalCast('L','corpse:'+dead.id),false,'spent');
+});
+test('Leichenexplosion hits the hero in the radius; Methan burns, Korrosion corrodes; quotes from the fusion engine',()=>{
+ let x=corpseSetup(1);for(const id of ['pair:feuerball:leichenexplosion','pair:giftklinge:leichenexplosion','pair:009:heiligeslicht','pair:009:todesgriff'])for(let r=1;r<=4;r++)A.equal(x.g.spellcraftPersonalCost({family:'corpseFusion',effectId:id,rank:r}),fusion.quote(id,50,r,{master:false}),id+r);
+ x.c.g.h=[1,2];roll(x.g,1);x.g.spellcraftPersonalCast('L','corpse:'+x.dead.id);A.ok(x.hero.hp<60,'own spell hurts the hero');A.ok(x.hero.hc.poisoned&&x.hero.hc.slowed);
+ x=corpseSetup(1);roll(x.g,1);x.g.spellcraftPersonalCast('pair:feuerball:leichenexplosion','corpse:'+x.dead.id);A.ok(x.foe.hp<300);A.ok(x.foe.cond.burning);A.equal(x.foe.cond.poisoned,undefined);
+ x=corpseSetup(1);const ac=x.foe.ac;roll(x.g,1);x.g.spellcraftPersonalCast('pair:giftklinge:leichenexplosion','corpse:'+x.dead.id);A.equal(x.foe.scCorr.level,1);A.equal(x.foe.ac,ac-1);
+ x=corpseSetup(1);x.foe.undead=true;roll(x.g,1);x.g.spellcraftPersonalCast('L','corpse:'+x.dead.id);A.equal(x.foe.cond.poisoned,undefined,'undead immune');
+});
+test('Totenhebung raises the dead as an undead ally with its own scaled values; Totenweihe closes and Totenbann claims a corpse by touch',()=>{
+ let {g,c,dead}=corpseSetup(1);A.ok(dead.max<=20);A.equal(g.spellcraftPersonalCast('K','corpse:'+dead.id),true);
+ const u=g.spellcraftSummonUnit(c);A.deepEqual([u.x,u.y],[2,2]);A.equal(u.hp,Math.round(dead.max*c.scSummon.pct/100));A.equal(c.scSummon.key,'todesgriff');A.equal(g.allyCond(c,u,'poisoned',2),false,'undead');A.equal(g.spellcraftCorpses(c).length,0);
+ g.alliesAct(c);
+ ({g,c,dead}=corpseSetup(1));dead.max=21;A.equal(g.spellcraftPersonalCast('K','corpse:'+dead.id),false,'rank I: at most 20 HP');
+ ({g,c,dead}=corpseSetup(1));A.equal(g.spellcraftPersonalCast('pair:009:heiligeslicht','corpse:'+dead.id),false,'touch');c.g.h=[1,2];
+ A.equal(g.spellcraftPersonalCast('pair:009:todesgriff','corpse:'+dead.id),true);A.equal(g.spellcraftCorpseTargets({family:'corpse',rank:1},c).length,1,'claimed stays usable for the hero');
+ A.equal(g.spellcraftPersonalCast('pair:009:heiligeslicht','corpse:'+dead.id),true);A.equal(g.spellcraftPersonalCast('L','corpse:'+dead.id),false);A.equal(g.spellcraftPersonalCast('K','corpse:'+dead.id),false);
+});
+
+// Decision 89: fields, sound and barrier.
+const FIELD={gravity:'pair:schwerefeld:umlenkfeld',polarity:'pair:hexblitz:kraftzug',silence:'pair:G-034:arkanschild',echo:'pair:ERK-02:G-034',boom:'pair:G-034:kraftstoss',barrier:'pair:arkanschild:runenwall'};
+function fieldSetup(rank=1,arena=false){const g=h.load(names),c=h.combat(g,[{name:'Räuber',level:1,tier:'normal'},{name:'Stadtwache',level:1,tier:'normal'}]),s=g.S(),hero=g.H(),E=g.window.ValcrestEnvironment;
+ g.U().sim=false;c.g.t={};c.g.cp=null;delete c.g.z;delete c.g.combat2;c.g.h=[0,4];hero.mana=200;hero.coreXp={};
+ const [a,b]=c.en;Object.assign(a,{x:2,y:2,hp:300,max:300,atk:-99,ranged:false});Object.assign(b,{x:4,y:0,hp:300,max:300,atk:-99,ranged:false});
+ if(arena){const objects=[E.instantiate('pipe',2,1,'pipe')];c.g.combat2={seed:9,tiles:Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)})),objects,terrain:E.terrain(objects),zones:[]};c.g.t=c.g.combat2.terrain}
+ s.spellcraft={revision:0,personal:{}};for(const id of Object.values(FIELD))s.spellcraft.personal[id]={...entry(id,rank,'fieldFusion')};
+ s.spellcraft.personal.S={...coreEntry('G-026','summon'),rank:1};return {g,c,s,hero,a,b,cast:(k,x)=>g.spellcraftPersonalCast(FIELD[k],x)}}
+test('Felder: quotes from the fusion engine; one concentration at a time',()=>{
+ const {g,c,cast}=fieldSetup(1);for(const id of Object.values(FIELD))for(let r=1;r<=4;r++)A.equal(g.spellcraftPersonalCost({family:'fieldFusion',effectId:id,rank:r}),fusion.quote(id,50,r,{master:false}),id+r);
+ A.equal(cast('silence','at:2:3'),true);A.equal(cast('gravity','east:2:2'),false,'already concentrating');A.equal(g.spellcraftPersonalCast('S','rat'),false,'no summoning beside it');
+ for(let i=0;i<2;i++)g.combatRun('roundStart',c);A.equal(c.scField,undefined,'rank I: two rounds');A.equal(g.spellcraftPersonalCast('S','rat'),true);A.equal(cast('gravity','east:2:2'),false,'not beside a summoning');
+});
+test('Gravitationsfeld pushes a unit once per round until it leaves the square; bosses and resisting units stay',()=>{
+ let {g,c,a,cast}=fieldSetup(2);g.math.random=()=>.001;A.equal(cast('gravity','east:2:2'),true);A.deepEqual([a.x,a.y],[4,2],'two steps through the 2 x 2 field');A.equal(g.spellcraftFieldResolve(c,a),false,'outside now');
+ ({g,c,a,cast}=fieldSetup(1));g.math.random=()=>.999;cast('gravity','east:2:2');A.deepEqual([a.x,a.y],[2,2],'resisted');A.equal(g.spellcraftFieldResolve(c,a),false,'once per round');
+ ({g,c,a,cast}=fieldSetup(1));a.tier='boss';g.math.random=()=>.001;cast('gravity','east:2:2');A.deepEqual([a.x,a.y],[2,2]);
+ A.equal(fieldSetup(3).cast('gravity','east:4:4'),false,'the whole square lies in the arena');
+});
+test('Polaritätsfeld moves metal wearers and loose metal only',()=>{
+ let {g,c,a,b,cast}=fieldSetup(2);g.math.random=()=>.001;A.equal(cast('polarity','pull:2:2'),true);A.deepEqual([a.x,a.y],[2,2],'the robber wears no metal');A.deepEqual([b.x,b.y],[3,1],'the guard is pulled next to the pole');
+ ({g,c,cast}=fieldSetup(1,true));g.math.random=()=>.999;A.equal(cast('polarity','push:1:1'),true,'free sight');const o=c.g.combat2.objects[0];A.deepEqual([o.x,o.y],[3,1],'the pipe slides one field');A.ok(c.g.t['3,1']&&!c.g.t['2,1'],'terrain follows');
+});
+test('Stillefeld silences enemy spells and sound; Echolot reports veils; no sound out of the field',()=>{
+ const {g,c,a,s,cast}=fieldSetup(1);a.veil={type:Object.keys(g.EL)[0],level:1};A.equal(cast('echo'),true);A.equal(a.scInsight.veil,true);
+ A.equal(cast('silence','at:2:3'),true);A.equal(g.spellcraftFieldSilenced(a),true);a.role='heiler';const sp=g.rc11EnemySpells(a)[0];A.ok(sp);A.equal(g.rc11EnemySpellBlocked(a,sp.id),true);
+ a.x=4;a.y=4;A.equal(g.spellcraftFieldSilenced(a),false);A.equal(g.spellcraftSoundPropagation(c,{x:0,y:4},{x:4,y:0}).strength,75,'rank I damps by a quarter');
+ c.g.h=[2,3];A.equal(cast('boom','north'),false,'no sound inside');
+});
+test('Sonic Boom: cone, damage, push and disorientation',()=>{
+ let {g,c,a,b,cast}=fieldSetup(1);c.g.h=[2,4];roll(g,1);A.deepEqual(g.spellcraftBoomTargets({rank:1},c,'north').map(e=>e.id),[a.id]);A.deepEqual(g.spellcraftBoomTargets({rank:1},c,'east'),[]);
+ A.equal(cast('boom','up'),false);A.equal(cast('boom','north'),true);A.equal(a.hp,298,'2W6 minimum');A.deepEqual([a.x,a.y],[2,1]);A.equal(a.scDisorient,1);A.equal(b.hp,300);g.combatRun('roundStart',c);A.equal(a.scDisorient,undefined);
+});
+test('Arkane Barriere: straight wall, blocks fields and sight, one shared stability, breaks as a whole',()=>{
+ const {g,c,a,cast}=fieldSetup(3,true);a.x=1;a.y=1;A.equal(cast('barrier','h:3:3'),false,'leaves the arena');A.equal(g.gCombat2Line([1,4],[1,0],'ranged').blocked,false);
+ A.equal(cast('barrier','h:0:2'),true);const w=g.allyAll(c);A.equal(w.length,3);A.ok(w.every(x=>x.hp===24));A.equal(g.gFree(1,2),false);A.equal(g.gCombat2Line([1,4],[1,0],'ranged').blocked,true,'no sight');
+ g.allyHurt(c,w[1],10,'phys',{name:'Probe'});A.deepEqual(w.map(x=>x.hp),[14,14,14]);A.equal(g.allyCond(c,w[0],'burning',2),false);A.ok(g.spellcraftFieldStatus(c).includes('14/24'));A.equal(g.allyStatus(c).length,0);
+ g.combatRun('enemyPhaseStart',c);A.equal(g.allyTargetFor(a,true)?.kind,'barrier','a blocked enemy attacks the wall');
+ g.allyHurt(c,w[0],14,'phys',{name:'Probe'});A.equal(g.allyAll(c).length,0);A.equal(c.scField,undefined);A.equal(g.gFree(1,2),true);
+});
+
+// Decision 90: Titanenhand and Gemeinschaft des Lebens in combat.
+test('Titanenhand strengthens a living Ätherische Hand only: grip and damage +rank',()=>{
+ const {g,c,s,hero}=constructSetup('006','construct',[{name:'Räuber',level:1,tier:'normal'}]);s.spellcraft.personal.T={...entry('pair:006:012',3,'single')};
+ for(const id of ['pair:006:012','pair:019:lebensband','pair:heiligeslicht:umlenkfeld'])for(let r=1;r<=4;r++)A.equal(g.spellcraftPersonalCost({family:'single',effectId:id,rank:r}),fusion.quote(id,50,r,{master:false}),id+r);
+ const mana=hero.mana;A.equal(g.spellcraftPersonalCast('T'),false,'no hand');A.equal(hero.mana,mana);g.spellcraftPersonalCast('K');A.equal(g.spellcraftPersonalCast('T'),true);A.equal(c.scConstruct.titan,3);A.equal(g.spellcraftPersonalCast('T'),false);
+ const e=c.en[0],hp=e.hp;roll(g,1);g.spellcraftConstructStrike(c,g.spellcraftConstructUnit(c),e);const q=g.window.ValcrestSpellcraftCombat.constructs.cores['006'].rules[c.scConstruct.rank-1];A.equal(hp-e.hp,q.dice+3,'minimum roll + 3');
+});
+test('Gemeinschaft des Lebens: the ally takes its share before every shield, ends after its rounds',()=>{
+ const {g,c,s}=summonSetup(2,[{name:'Räuber',level:1,tier:'normal'}]);s.spellcraft.personal.G={...entry('pair:019:lebensband',2,'single')};A.equal(g.spellcraftPersonalCast('G'),false,'no partner');
+ g.spellcraftPersonalCast('B','wolf');A.equal(g.spellcraftPersonalCast('G'),true);const u=g.spellcraftSummonUnit(c),hp=u.hp;A.equal(g.spellcraftFusionAbsorb(c,10),7,'30 %');A.equal(u.hp,hp-3);A.equal(g.spellcraftFusionAbsorb(c,1),1);
+ for(let i=0;i<4;i++)g.combatRun('roundStart',c);A.equal(c.scSharing,undefined);A.equal(g.spellcraftFusionAbsorb(c,10),10);
+});
+
+// Decision 91: auras, material repair, resonance, structure fields, fracture.
+const AURA={presence:'pair:012:018:ALT-029',retaliation:'pair:arkanschild:segensklinge',status:'pair:004:019',healing:'pair:019:natur_heilung',fear:'pair:019:verwirrung'};
+function auraSetup(rank){const x=summonSetup(2,[{name:'Räuber',level:1,tier:'normal'}]);for(const id of Object.values(AURA))x.s.spellcraft.personal[id]={...entry(id,rank,'aura')};x.c.g.t={};x.c.g.cp=null;delete x.c.g.z;delete x.c.g.combat2;x.c.g.h=[2,2];Object.assign(x.c.en[0],{x:2,y:1});x.hero.mana=300;return {...x,e:x.c.en[0],aura:k=>x.g.spellcraftPersonalCast(AURA[k])}}
+test('Auren: engine radius and duration, one at a time, quotes; presence, retaliation, resistance, healing for hero and allies',()=>{
+ const {g,c,hero,e,aura}=auraSetup(2);for(const id of Object.values(AURA))for(let r=1;r<=4;r++)A.equal(g.spellcraftPersonalCost({family:'aura',effectId:id,rank:r}),fusion.quote(id,50,r,{master:false}),id+r);
+ A.equal(aura('presence'),true);A.equal(c.scAura.remaining,4);A.equal(g.spellcraftAuraMalus(e),2);e.y=6;e.x=6;A.equal(g.spellcraftAuraMalus(e),0,'radius 3');Object.assign(e,{x:2,y:1});
+ aura('retaliation');A.equal(g.spellcraftAuraMalus(e),0,'the new aura replaces the old');const hp=e.hp;g.spellcraftAuraRetaliate(e);A.ok(e.hp<hp);e.ranged=true;const h2=e.hp;g.spellcraftAuraRetaliate(e);A.equal(e.hp,h2);e.ranged=false;
+ aura('status');A.equal(g.spellcraftAuraResist('burning'),20);g.math.random=()=>.15;A.equal(g.heroCond('poisoned',2),false,'15 < 20 %');aura('fear');A.equal(g.spellcraftAuraResist('feared'),30);A.equal(g.spellcraftAuraResist('burning'),0);
+ g.spellcraftPersonalCast('B','wolf');const u=g.spellcraftSummonUnit(c);u.hp=1;hero.hp=1;aura('healing');g.combatRun('roundStart',c);A.equal(hero.hp,3);A.equal(u.hp,3);
+ for(let i=0;i<3;i++)g.combatRun('roundStart',c);A.equal(c.scAura,undefined);
+ c.scNull={center:[2,2],stationary:true,radius:1,remaining:2};A.equal(aura('presence'),false,'not in a Nullzone');
+});
+function lastStructure(rank){const x=structureSetup(rank),{s}=x;for(const id of ['pair:016:funke','pair:016:steinhaut','pair:009:016','pair:015:G-034','pair:015:ERK-01:ALT-066','pair:015:ERK-01:ALT-036','form:015:flaeche','form:016:flaeche'])s.spellcraft.personal[id]={...entry(id,rank,'structureFusion')};
+ s.spellcraft.personal.seal={schemaVersion:1,source:'lesson',experimental:false,effectId:'009',name:'Arkane Siegelrune',family:'seal',rank:1};x.hero.mana=300;return x}
+test('material repair: +2 per rank on its own material without the material rank; weld mends armour; rune refreshes a seal',()=>{
+ let {g,s,object}=lastStructure(1);for(const id of ['pair:016:funke','pair:016:hexblitz:ALT-043','pair:016:hexblitz:ALT-047','pair:016:steinhaut','pair:016:natur_heilung','pair:006:016','pair:009:016','pair:015:G-034','pair:015:ERK-01:ALT-066','pair:015:ERK-01:ALT-036','form:015:flaeche','form:016:flaeche'])for(let r=1;r<=4;r++)A.equal(g.spellcraftPersonalCost({family:'structureFusion',effectId:id,rank:r}),fusion.quote(id,50,r,{master:false}),id+r);
+ roll(g,1);A.equal(g.spellcraftPersonalCast('rep','metal'),false,'016 needs rank III for metal');A.equal(g.spellcraftPersonalCast('pair:016:steinhaut','metal'),false);A.equal(g.spellcraftPersonalCast('pair:016:funke','metal'),true);A.equal(object('metal').hp,3+2+2,'2W6 minimum + 2');
+ const def=Object.keys(g.IT).find(k=>g.IT[k].k==='ruestung'&&g.IT[k].ac),it={uid:'arm1',def,placed:true,bonus:{dmg:0,ac:0},x:0,y:0,dur:50};s.inv.items.push(it);A.equal(g.spellcraftPersonalCast('pair:016:steinhaut','item:arm1'),false);A.equal(g.spellcraftPersonalCast('pair:016:funke','item:arm1'),true);A.equal(it.dur,54);
+ g.spellcraftPersonalCast('seal',JSON.stringify({objectId:'crate'}));s.spellcraft.personal['pair:009:016'].rank=2;A.equal(g.spellcraftPersonalCast('pair:009:016','mirror'),false,'no seal');A.equal(g.spellcraftPersonalCast('pair:009:016','crate'),true);A.equal(Object.values(g.spellcraftSeals())[0].rank,2);A.equal(object('crate').hp,Math.min(g.spellcraftStructureMax(object('crate')),15));
+});
+test('Resonanzbruch, Bruchpunkt and the two structure fields share the engine budget',()=>{
+ let {g,c,object}=lastStructure(1);const E=g.window.ValcrestEnvironment;roll(g,1);c.g.h=[3,2];c.g.combat2.objects.push(E.instantiate('pillar',3,1,'pillar'));
+ A.equal(g.spellcraftPersonalCast('dis','pillar'),false);A.equal(g.spellcraftPersonalCast('pair:015:ERK-01:ALT-036','pillar'),false,'told only');A.equal(g.spellcraftPersonalCast('pair:015:G-034','pillar'),true,'sound reaches stone at rank I');A.equal(object('pillar')?.hp??c.g.combat2.objects.at(-1).hp,18);
+ ({g,c}=lastStructure(2));roll(g,1);c.g.h=[3,2];const p=E.instantiate('pillar',3,1,'pillar'),q=E.instantiate('statue',4,2,'statue');c.g.combat2.objects.push(p,q);
+ A.equal(g.spellcraftPersonalCast('pair:015:ERK-01:ALT-066','pillar'),true);A.equal(p.scFracture,true);g.spellcraftPersonalCast('dis','pillar');A.equal(p.hp,30-18,'12 x 1.5');A.equal(p.scFracture,undefined);
+ A.equal(g.spellcraftPersonalCast('form:015:flaeche','pillar'),true);A.equal(p.hp,0,'12 of the budget');A.equal(q.hp??25,25,'nothing left');
+ q.hp=20;q.state='damaged';A.equal(g.spellcraftPersonalCast('form:016:flaeche','statue'),true);A.equal(q.hp,23,'3W6 minimum');
 });
 
 // One actor model: summoned creatures and constructs are engine actors (c.allies).
