@@ -246,18 +246,24 @@ function spellcraftWardCast(sourceId,e,cost,choice){
  let v;try{v=JSON.parse(choice)}catch{return false}
  if(!v||!['any','friendly','hostile'].includes(v.filter))return false;
  const q=R.rules(e.rank),net=v.networkId;
- const delay=v.delay??0;if(!Number.isSafeInteger(delay)||delay<0||delay>10080||delay&&!q.condition)return false;// decision 93: rank V arms a rune later (engine: up to 7 days)
+ const delay=v.delay??0;if(!Number.isSafeInteger(delay)||delay<0||delay>10080||delay&&!q.condition||(v.when||v.creature)&&!q.condition||![undefined,null,'','night','day'].includes(v.when)||![undefined,null,'','undead','construct'].includes(v.creature))return false;// decision 93: rank V arms a rune later (engine: up to 7 days)
  if((!q.filter&&v.filter!=='any')||(net!==null&&(!q.network||!['1','2','3','4'].includes(net))))return false;
  spellcraftWardReconcile(c);
  const o=spellcraftWardTargets(c).find(x=>x.instanceId===v.objectId);if(!o||spellcraftWardRows().length>=q.limit){clog('Keine freie, berührbare Runenbindung (Ranglimit oder Objekt).');return false}
  if(H().mana<cost){clog('Nicht genug Mana.');return false}
  const scope=spellcraftWardScope(c,true);if(!scope||!payCost({mana:cost,hpCost:0},null))return false;
  const sc=S.spellcraft;sc.wardSerial=(sc.wardSerial||0)+1;
- const w={id:'ward-'+sc.wardSerial,sourceId,rank:e.rank,filter:v.filter,networkId:net,objectId:o.instanceId,objectType:o.objectId,...scope,armedAt:gCombat2WorldMinute()+delay};
+ const w={id:'ward-'+sc.wardSerial,sourceId,rank:e.rank,filter:v.filter,networkId:net,objectId:o.instanceId,objectType:o.objectId,...scope,armedAt:gCombat2WorldMinute()+delay,...(v.when?{when:v.when}:{}),...(v.creature?{creature:v.creature}:{})};
  (sc.wardRunes??=[]).push(w);
  clog('Wächterrune '+w.id.slice(5)+' an '+globalThis.ValcrestEnvironment.objects[o.objectId].name+' gebunden'+(delay?'; sie wird in '+spellcraftWardDelayText(delay)+' scharf':'')+'.');return true;
 }
 const spellcraftWardDelayText=m=>m%1440===0?(m/1440)+(m===1440?' Tag':' Tagen'):(m/60)+(m===60?' Stunde':' Stunden');
+// Decision 94 (author 22.12.: „Nur bei Nacht“, „Nur Untote oder Konstrukte“): conditions of a
+// rank V rune for its own alarm. The owner's remote and network trigger is not bound to them.
+const spellcraftWardNight=()=>{const h=Math.floor(((S.min??420)%1440)/60);return h>=22||h<6};
+function spellcraftWardCondition(w,mode,who){if(mode!=='enter')return true;if(w.when&&(w.when==='night')!==spellcraftWardNight())return false;if(!w.creature)return true;if(!who||typeof who!=='object')return false;
+ return w.creature==='undead'?!!who.undead||who.kind==='summon'&&C()?.scSummon?.key==='todesgriff':who.kind==='construct'||who.kind!=='summon'&&spellcraftEnemyConstruct(who)}
+const spellcraftWardConditionText=w=>[w.when==='night'?'nur nachts':w.when==='day'?'nur tagsüber':'',w.creature==='undead'?'nur Untote':w.creature==='construct'?'nur Konstrukte':'',w.armedAt>(gCombat2WorldMinute()??0)?'noch nicht scharf':''].filter(Boolean).join(' · ');
 function spellcraftWardAlarm(c,scope,w,mode){
  const sc=S.spellcraft;
  sc.wardEvent=(sc.wardEvent||0)+1;
@@ -267,11 +273,11 @@ function spellcraftWardAlarm(c,scope,w,mode){
  if(c)clog(text);else toast(text);
 }
 // One successful host event can notify a given network only once. No recursive triggering.
-function spellcraftWardNotify(c,records,mode,relation,scope=spellcraftWardScope(c),prior=[]){
+function spellcraftWardNotify(c,records,mode,relation,scope=spellcraftWardScope(c),prior=[],who=null){
  const R=spellcraftCombatEngines()?.ward;if(!R||!scope)return false;
  const groups=new Set();let hit=false;
  for(const w of records){
-  if(!spellcraftWardSource(w)||!spellcraftWardMatches(w,scope)||w.armedAt>(gCombat2WorldMinute()??0))continue;
+  if(!spellcraftWardSource(w)||!spellcraftWardMatches(w,scope)||w.armedAt>(gCombat2WorldMinute()??0)||!spellcraftWardCondition(w,mode,who))continue;
   const current=spellcraftWardObject(w,c,scope),o=current&&!spellcraftWardIntact(current)?prior.find(p=>p.instanceId===w.objectId&&p.objectId===w.objectType):current;
   if(!spellcraftWardLive(o)||spellcraftWardSuppressed(c,o))continue;
   if(!R.modeAllowed(w.rank,mode,{entered:mode==='enter',owner:true,networkId:w.networkId,networkConfirmed:mode==='network'})||!R.filterAllowed(w.filter,relation))continue;
@@ -285,14 +291,14 @@ function spellcraftWardMove(c,relation,from,to,size=1,who=null){
  if(!spellcraftWardRows().length||U.sim||!from||!to)return;
  const scope=spellcraftWardScope(c);if(!scope)return;
  const covers=(p,o)=>o.x>=p[0]&&o.x<p[0]+size&&o.y>=p[1]&&o.y<p[1]+size;
- spellcraftWardNotify(c,spellcraftWardRows().filter(w=>{const o=spellcraftWardObject(w,c,scope);return o&&covers(to,o)&&!covers(from,o)}),'enter',relation,scope);
+ spellcraftWardNotify(c,spellcraftWardRows().filter(w=>{const o=spellcraftWardObject(w,c,scope);return o&&covers(to,o)&&!covers(from,o)}),'enter',relation,scope,[],who);
 }
 const spellcraftWardSeenInteractions=new WeakSet();
-function spellcraftWardInteract(c,relation,events,prior=[]){
+function spellcraftWardInteract(c,relation,events,prior=[],who=null){
  if(!spellcraftWardRows().length||U.sim||!Array.isArray(events)||spellcraftWardSeenInteractions.has(events))return;
  spellcraftWardSeenInteractions.add(events);
  const ids=new Set(events.map(e=>e.instanceId).filter(Boolean));
- spellcraftWardNotify(c,spellcraftWardRows().filter(w=>ids.has(w.objectId)),'enter',relation,spellcraftWardScope(c),prior);
+ spellcraftWardNotify(c,spellcraftWardRows().filter(w=>ids.has(w.objectId)),'enter',relation,spellcraftWardScope(c),prior,who);
  spellcraftWardReconcile(c);
 }
 function spellcraftWardRemote(id,group=false){
