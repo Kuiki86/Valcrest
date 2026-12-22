@@ -785,18 +785,58 @@ function fskModal(){const c=fskCfg(),d=typeof dmxCfg==='function'?dmxCfg():null,
  return`<h2>FSK-18-Szenenmodell</h2><p class="small">Romantische und erotische Szenen kann ein ungefiltertes Modell bei OpenRouter übernehmen. Der Haupt-DM erzählt danach mit einer jugendfreien Zusammenfassung weiter und sieht die Szene selbst nie.</p>${S&&S.mature?'':'<p class="err small">Der reife Modus (18+) ist bei diesem Helden aus. Schalte ihn im Menü „Held“ ein.</p>'}
  <label class="row" style="gap:10px"><input type="checkbox" id="fskOn" ${c.on?'checked':''} style="width:22px;height:22px"> <span>Szenenmodell verwenden</span></label>
  <label class="row small" style="gap:10px;margin-top:8px"><input type="checkbox" id="fskAge" ${c.age?'checked':''} style="width:20px;height:20px"> Ich bin volljährig.</label>
+ <div class="row" style="margin-top:12px"><button class="pri" data-a="fskConnect">${fskKey()?'Neu mit OpenRouter verbinden':'Mit OpenRouter verbinden'}</button></div>
+ <p class="small mute" style="margin:4px 0 0">Anmelden oder Konto anlegen bei OpenRouter, dann kommt der Key von selbst zurück und das passende Modell wird eingestellt. Kein Kopieren nötig.</p>
+ ${U.fskMsg&&U.fskTop?`<p class="small"><b>${esc(U.fskMsg)}</b></p>`:''}
  <p class="small" style="margin:12px 0 4px">OpenRouter-Key${reuse?' (leer lassen: der Key des Haupt-DM wird verwendet)':''}</p><div class="row" style="flex-wrap:nowrap;gap:6px"><input id="fskKeyIn" type="password" autocomplete="off" placeholder="sk-or-…" value="${esc(c.key||'')}" style="flex:1">${fskKey()?'<button data-a="fskCopy" title="Gespeicherten OpenRouter-Key kopieren">Kopieren</button>':''}</div>
  <p class="small" style="margin:12px 0 4px">Erzählweise</p><select id="fskIntIn">${[1,2,3].map(i=>`<option value="${i}"${fskInt()===i?' selected':''}>${FSK_INT[i].n}</option>`).join('')}</select>
  <p class="small" style="margin:12px 0 4px">Modell</p><input id="fskModelIn" type="text" autocomplete="off" placeholder="${FSK_DEF_MODEL}" value="${esc(c.model||'')}">
- <p class="small mute">Standard: ${FSK_DEF_MODEL} (kostenlos, begrenzte Anfragen pro Tag; freie Modelle können Eingaben protokollieren). Jedes andere OpenRouter-Modell ist möglich.</p>
- ${U.fskMsg?`<p class="small">${esc(U.fskMsg)}</p>`:''}
+ <p class="small mute">Standard: ${FSK_DEF_MODEL} (kostenlos, begrenzte Anfragen pro Tag; freie Modelle können Eingaben protokollieren). Jedes andere OpenRouter-Modell ist möglich. Ist das Modell nicht mehr verfügbar, sucht das Spiel selbst ein passendes freies.</p>
+ ${fskKey()?'<div class="row"><button class="sm" data-a="fskAutoModel">Modell automatisch wählen</button></div>':''}
+ ${U.fskMsg&&!U.fskTop?`<p class="small">${esc(U.fskMsg)}</p>`:''}
  <div class="row"><button class="pri" data-a="fskSave">Speichern</button><button data-a="fskTest">Testen</button><button data-a="close">Schließen</button></div>`}
 function fskReadForm(){const g=id=>document.getElementById(id);const c=fskCfg();c.on=!!(g('fskOn')&&g('fskOn').checked);c.age=!!(g('fskAge')&&g('fskAge').checked);c.key=String((g('fskKeyIn')||{}).value||'').trim();c.model=String((g('fskModelIn')||{}).value||'').trim();c.int=Math.min(3,Math.max(1,Number((g('fskIntIn')||{}).value)||2));if(c.key&&!/^sk-or-/.test(c.key)){U.fskMsg='Das ist kein OpenRouter-Key (er beginnt mit „sk-or-“).';return null}if(c.on&&!c.age){U.fskMsg='Bitte bestätige, dass du volljährig bist.';return null}fskSaveCfg(c);return c}
-async function fskCall(messages,max){const key=fskKey();if(!key)throw{message:'Kein OpenRouter-Key für das Szenenmodell eingerichtet.'};let r;
- try{r=await dmxReq({prov:'openrouter',key},'chat/completions',{model:fskModel(),messages,max_tokens:max||1800,temperature:0.9})}catch(e){throw{message:'Keine Verbindung zu OpenRouter.'}}
- if(!r.ok)throw await dmxErrOf(r);const j=await r.json();if(j.error)throw{message:String(j.error.message||'Fehler beim Szenenmodell')};const ch=j.choices&&j.choices[0];return String((ch&&ch.message&&ch.message.content)||'').trim()}
-async function fskTest(){const c=fskReadForm();if(!c){modal(fskModal());return}U.fskMsg='Teste '+fskModel()+' …';modal(fskModal());
+async function fskCall(messages,max,again){const key=fskKey();if(!key)throw{message:'Kein OpenRouter-Key für das Szenenmodell eingerichtet.'};let r;const model=fskModel();
+ try{r=await dmxReq({prov:'openrouter',key},'chat/completions',{model,messages,max_tokens:max||1800,temperature:0.9})}catch(e){throw{message:'Keine Verbindung zu OpenRouter.'}}
+ if(!r.ok){const er=await dmxErrOf(r);/* free models disappear often: pick another suitable one once and retry */
+  if(!again&&er&&(er.code==='model'||/not a valid model|no endpoints found/i.test(String(er.raw||er.message||'')))){const m=await fskAutoModel(key,model).catch(()=>null);if(m&&m!==model){try{toast('Szenenmodell: '+model+' ist nicht mehr verfügbar. Weiter mit '+m+'.')}catch(_){}return fskCall(messages,max,true)}}throw er}const j=await r.json();if(j.error)throw{message:String(j.error.message||'Fehler beim Szenenmodell')};const ch=j.choices&&j.choices[0];return String((ch&&ch.message&&ch.message.content)||'').trim()}
+async function fskTest(){U.fskTop=false;const c=fskReadForm();if(!c){modal(fskModal());return}U.fskMsg='Teste '+fskModel()+' …';modal(fskModal());
  try{const t=await fskCall([{role:'user',content:'Antworte nur mit: bereit'}],10);U.fskMsg=t?'Verbindung steht: '+fskModel()+' antwortet.':'Das Modell hat leer geantwortet.'}catch(e){U.fskMsg=(e&&e.message)||'Test fehlgeschlagen.'}modal(fskModal())}
+/*FSKAUTO*/ /* One-tap setup: OpenRouter's OAuth PKCE flow creates a key for this app and sends it back,
+   then a suitable free uncensored model is chosen from the key's model list. */
+const FSK_OAUTH='valcrest-fsk18-oauth',FSK_MODEL_RX=/venice|dolphin|uncensor|abliterat/i;
+const fskB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const fskCallback=()=>location.origin+location.pathname;
+// Picks the model for the scene: the standard model if offered, else another free uncensored one.
+// Returns the chosen id ('' = standard) or null if none fits; avoid = model that just failed.
+function fskPickModel(ids,avoid){const free=ids.filter(i=>/:free$/.test(i)&&i!==avoid);
+ if(free.includes(FSK_DEF_MODEL))return FSK_DEF_MODEL;return free.filter(i=>FSK_MODEL_RX.test(i)).sort().pop()||null}
+async function fskAutoModel(key,avoid){let ids=[];try{ids=await dmxModels('openrouter',key)}catch(e){throw e}
+ const m=fskPickModel(ids,avoid);if(m==null)return null;const c=fskCfg();c.model=m===FSK_DEF_MODEL?'':m;fskSaveCfg(c);return m}
+async function fskConnect(){U.fskTop=true;const c=fskReadForm();if(!c){modal(fskModal());return}
+ if(!c.age){U.fskMsg='Bitte bestätige zuerst, dass du volljährig bist.';U.fskTop=true;modal(fskModal());return}
+ if(!(window.crypto&&crypto.subtle)){U.fskMsg='Dieser Browser kann die Anmeldung nicht absichern. Öffne das Spiel über https.';modal(fskModal());return}
+ const v=fskB64(crypto.getRandomValues(new Uint8Array(32))),st=fskB64(crypto.getRandomValues(new Uint8Array(12)));
+ const ch=fskB64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+ try{localStorage.setItem(FSK_OAUTH,JSON.stringify({v,st,t:Date.now()}))}catch(e){}
+ try{if(typeof save==='function'&&S)save();if(typeof flush==='function')await flush()}catch(e){}
+ location.href='https://openrouter.ai/auth?'+new URLSearchParams({callback_url:fskCallback(),code_challenge:ch,code_challenge_method:'S256',state:st,key_label:'Chroniken von Valcrest – Szenenmodell'})}
+// Called once at start: finishes the sign-in when OpenRouter sent us back with ?code=…
+async function fskOauthReturn(){let q;try{q=new URLSearchParams(location.search)}catch(e){return false}const code=q.get('code');if(!code)return false;
+ let p=null;try{p=JSON.parse(localStorage.getItem(FSK_OAUTH)||'null')}catch(e){}
+ try{history.replaceState(null,'',fskCallback()+location.hash)}catch(e){}
+ if(!p||p.st!==q.get('state'))return false;
+ try{localStorage.removeItem(FSK_OAUTH)}catch(e){}
+ const done=m=>{U.fskMsg=m;U.fskTop=true;modal(fskModal());return true};
+ if(Date.now()-p.t>15*60000)return done('Die Anmeldung hat zu lange gedauert. Bitte noch einmal verbinden.');
+ let key='';try{const r=await fetch('https://openrouter.ai/api/v1/auth/keys',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,code_verifier:p.v,code_challenge_method:'S256'})});
+  const j=await r.json().catch(()=>({}));key=String(j.key||'')}catch(e){return done('Keine Verbindung zu OpenRouter. Bitte noch einmal verbinden.')}
+ if(!/^sk-or-/.test(key))return done('OpenRouter hat keinen Key geschickt. Bitte noch einmal verbinden.');
+ const c=fskCfg();c.key=key;c.on=true;c.age=true;fskSaveCfg(c);
+ let m=null;try{m=await fskAutoModel(key)}catch(e){}
+ return done(m?'Verbunden. Key gespeichert, Modell: '+m+'.':'Verbunden und Key gespeichert. Ein freies Szenenmodell wurde gerade nicht gefunden; das Standardmodell bleibt eingestellt.')}
+async function fskAutoModelAct(){U.fskTop=false;const key=fskKey();U.fskMsg='Suche passendes Modell …';modal(fskModal());
+ try{const m=await fskAutoModel(key);U.fskMsg=m?'Modell eingestellt: '+m+'.':'Gerade ist kein passendes freies Modell verfügbar.'}catch(e){U.fskMsg=(e&&e.message)||'Modellliste nicht erreichbar.'}modal(fskModal())}
 /*FSKMIN*/// Jugendschutz im Code, nicht nur im Prompt: Figuren mit Hinweis auf Minderjährigkeit (Kanon, Rolle, Notiz) sind nie wählbar.
 const FSK_MINOR=/\b(kind|kinder\w*|bandenkind\w*|straßenkind\w*|gossenkind\w*|waise\w*|junge|mädchen|knabe|knappe\w*|schüler\w*|schülerin\w*|lehrling\w*|novizin?|rekrut\w*|minderjährig\w*|teenager|halbwüchsig\w*)\b|\((?:[0-9]|1[0-7])\)|\b(?:[0-9]|1[0-7])[- ]?jährig/i;
 // Wer laut Szene da ist. Das Spiel speichert die Liste als S.scene.anw (Zustand: zst); „anwesend“/„zustand“ heißen die Felder nur in der DM-Antwort. Der Held zählt nicht mit.
