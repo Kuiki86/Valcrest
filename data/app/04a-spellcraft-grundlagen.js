@@ -323,7 +323,7 @@ function spellcraftSignalStations(c,radius){
 function spellcraftSignalCast(discoveryId,e,cost,choice){
  const c=C(),P=spellcraftCombatEngines().signal?.profiles[e.effectId],q=P?.rules[e.rank-1];if(!c||!q||U.sim||!choice)return false;
  spellcraftSignalReconcile(c);
- if(P.concentration&&(c.scSummon||c.scConstruct||c.scImpulse||spellcraftSignalConcentration(c))){clog('Du hältst bereits eine Konzentrationswirkung.');return false}
+ if(P.concentration&&(c.scField||c.scAstral||c.scSummon||c.scConstruct||c.scImpulse||spellcraftSignalConcentration(c))){clog('Du hältst bereits eine Konzentrationswirkung.');return false}
  let v;try{v=JSON.parse(choice)}catch{return false}
  const n=P.kind==='network'?2:1,available=spellcraftSignalStations(c,q.radius),known=spellcraftSignalKnown(c),ids=new Set(known.map(x=>x.id));
  if(!v||!Array.isArray(v.stations)||v.stations.length!==n||new Set(v.stations.map(p=>p?.x+','+p?.y)).size!==n||!v.stations.every(p=>available.some(a=>a.x===p?.x&&a.y===p?.y)))return false;
@@ -400,6 +400,7 @@ function spellcraftPersonalFamilyOk(e,E){if(!e||!E||!Number.isSafeInteger(e.rank
  if(e.family==='structure')return e.rank<=4&&Object.hasOwn(E.structure?.cores??{},e.effectId)&&e.experimental===false&&['lesson','shop'].includes(e.source);
  if(e.family==='structureFusion')return e.rank<=4&&Object.hasOwn(SPELLCRAFT_STRUCTURE_FUSIONS,e.effectId);
  if(e.family==='corrosion')return e.rank<=4&&e.effectId===SPELLCRAFT_CORROSION.id;
+ if(e.family==='fieldFusion')return e.rank<=4&&Object.hasOwn(SPELLCRAFT_FIELDS,e.effectId);
  if(e.family==='corpse')return e.rank<=4&&e.effectId===SPELLCRAFT_CORPSE.core&&e.experimental===false&&['lesson','shop'].includes(e.source);
  if(e.family==='corpseFusion')return e.rank<=4&&Object.hasOwn(SPELLCRAFT_CORPSE.fusions,e.effectId);
  if(e.family==='spatial')return e.rank<=4&&e.effectId==='011'&&e.experimental===false&&['lesson','shop'].includes(e.source);
@@ -439,6 +440,7 @@ function spellcraftFamilyLabel(e){const E=spellcraftCombatEngines();switch(e.fam
  case 'signalFusion':return E.signal.profiles[e.effectId]?.kind==='network'?'Peilnetz: unsicherer Bereich einer bekannten Signatur':'Frühwarnsystem: magischer Eintritt';
  case 'structure':return e.effectId==='015'?'Desintegration: Strahl gegen Gegner und Strukturen':'Rekonstruktion: repariert Strukturen und Ausrüstung';
  case 'structureFusion':{const f=SPELLCRAFT_STRUCTURE_FUSIONS[e.effectId];return f?.effect==='shield'?'stellt deinen Elementschild wieder her':f?.effect==='preserve'?'repariert und bewahrt eine Struktur':'zersetzt '+({heat:'Holz, Stroh und Stoff durch Hitze',brittle:'Glas, Kristall und Stein durch Kälte',electrolysis:'Metall',decouple:'Hextech',decay:'Holz, Stroh und Stoff durch Zeit',sealBreak:'Zaubersiegel und das versiegelte Objekt',delayed:'ein Objekt am Ende der Runde'})[f?.effect]}
+ case 'fieldFusion':return SPELLCRAFT_FIELDS[e.effectId]?.label??'Kraftfeld';
  case 'corpse':return 'lässt eine Leiche explodieren';
  case 'corpseFusion':return SPELLCRAFT_CORPSE.fusions[e.effectId]?.label??'Leichenzauber';
  case 'spatial':return 'Sphärenwanderung: dein Geist verlässt den Körper';
@@ -465,7 +467,7 @@ function spellcraftFamilyLabel(e){const E=spellcraftCombatEngines();switch(e.fam
  case 'tracking':return 'Ortung bekannter Ziele';
  }return ''}
 function spellcraftPersonalSpells(){const x=S?.spellcraft?.personal,E=spellcraftCombatEngines();return x&&E?Object.entries(x).filter(([,e])=>spellcraftPersonalFamilyOk(e,E)):[]}
-function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.family==='structure'?E.structure.cores[e.effectId].mana:e.family==='structureFusion'?SPELLCRAFT_STRUCTURE_FUSIONS[e.effectId].quotes[e.rank-1]:e.family==='corrosion'?SPELLCRAFT_CORROSION.quotes[e.rank-1]:e.family==='seal'?SPELLCRAFT_SEAL_CORE_MANA:e.family==='corpse'?SPELLCRAFT_CORPSE.mana:e.family==='corpseFusion'?SPELLCRAFT_CORPSE.fusions[e.effectId].quotes[e.rank-1]:e.family==='spatial'?SPELLCRAFT_SPATIAL.mana:e.family==='spatialFusion'?(e.effectId===SPELLCRAFT_SPATIAL.jump.id?SPELLCRAFT_SPATIAL.jump.quotes:SPELLCRAFT_SPATIAL.narrative[e.effectId].quotes)[e.rank-1]:e.family==='sealFusion'?SPELLCRAFT_SEAL_FUSIONS[e.effectId].quotes[e.rank-1]:e.family==='acoustic'?E.acoustic.mana:e.family==='impulse'?E.impulse.mana:e.family==='ward'?E.ward.mana:e.family==='strengthening'?E.strengthening.coreMana:e.family==='vitality'?E.vitality.coreMana:e.family==='transformation'?E.transformation.coreMana:e.family==='sensor'||e.family==='analysis'||e.family==='tracking'?E.insight.cores[e.effectId].mana:e.family==='command'?E.imperative.coreMana:e.family==='double'||e.family==='scene'?E.illusion.cores[e.effectId].mana:e.family==='nullzone'?E.control.ranks[e.rank-1].mana:e.family==='infection'?E.infection.mana:e.family==='construct'?E.constructs.cores[e.effectId].mana:e.family==='summon'?E.summon.mana:E.quotes[e.effectId][e.rank-1]}
+function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.family==='structure'?E.structure.cores[e.effectId].mana:e.family==='structureFusion'?SPELLCRAFT_STRUCTURE_FUSIONS[e.effectId].quotes[e.rank-1]:e.family==='corrosion'?SPELLCRAFT_CORROSION.quotes[e.rank-1]:e.family==='seal'?SPELLCRAFT_SEAL_CORE_MANA:e.family==='fieldFusion'?SPELLCRAFT_FIELDS[e.effectId].quotes[e.rank-1]:e.family==='corpse'?SPELLCRAFT_CORPSE.mana:e.family==='corpseFusion'?SPELLCRAFT_CORPSE.fusions[e.effectId].quotes[e.rank-1]:e.family==='spatial'?SPELLCRAFT_SPATIAL.mana:e.family==='spatialFusion'?(e.effectId===SPELLCRAFT_SPATIAL.jump.id?SPELLCRAFT_SPATIAL.jump.quotes:SPELLCRAFT_SPATIAL.narrative[e.effectId].quotes)[e.rank-1]:e.family==='sealFusion'?SPELLCRAFT_SEAL_FUSIONS[e.effectId].quotes[e.rank-1]:e.family==='acoustic'?E.acoustic.mana:e.family==='impulse'?E.impulse.mana:e.family==='ward'?E.ward.mana:e.family==='strengthening'?E.strengthening.coreMana:e.family==='vitality'?E.vitality.coreMana:e.family==='transformation'?E.transformation.coreMana:e.family==='sensor'||e.family==='analysis'||e.family==='tracking'?E.insight.cores[e.effectId].mana:e.family==='command'?E.imperative.coreMana:e.family==='double'||e.family==='scene'?E.illusion.cores[e.effectId].mana:e.family==='nullzone'?E.control.ranks[e.rank-1].mana:e.family==='infection'?E.infection.mana:e.family==='construct'?E.constructs.cores[e.effectId].mana:e.family==='summon'?E.summon.mana:E.quotes[e.effectId][e.rank-1]}
 // Decision 65: learned or bought Spellcraft cores rise like native cores.
 // Each successful cast of the core gives one core XP (hero.coreXp, the native
 // store read by coreXP/coreLv/coreRank); the rank is the native mastery
@@ -475,14 +477,14 @@ function spellcraftPersonalRank(e){return SPELLCRAFT_CORE_FAMILIES.includes(e?.f
 function spellcraftCoreUse(e){if(!SPELLCRAFT_CORE_FAMILIES.includes(e?.family))return;const h=H(),a=coreRank(e.effectId);h.coreXp??={};h.coreXp[e.effectId]=(h.coreXp[e.effectId]||0)+1;const b=coreRank(e.effectId);
  if(b>a){const t=`${e.name}: Meisterschaft „${SPM[b][1]}“ (Rang ${['I','I','II','III','IV'][b]})`;if(S.combat)clog('✦ '+t);toast(t)}}
 function spellcraftPersonalCast(discoveryId,choice){const row=spellcraftPersonalSpells().find(([k])=>k===discoveryId);if(!C()||!row)return false;
- if(!['structure','structureFusion','corrosion','seal','sealFusion','spatial','spatialFusion','corpse','corpseFusion'].includes(row[1].family)&&!(row[1].family==='double'&&choice==='veil'))spellcraftVeilBreak();
+ if(!['structure','structureFusion','corrosion','seal','sealFusion','spatial','spatialFusion','corpse','corpseFusion','fieldFusion'].includes(row[1].family)&&!(row[1].family==='double'&&choice==='veil'))spellcraftVeilBreak();
  if(C().spellcraftForm){clog('In Tiergestalt kannst du nicht zaubern.');return false}
  if(C().scNull){clog('Solange deine Nullzone besteht, kannst du nicht zaubern.');return false}
  const done=spellcraftPersonalCastRun(discoveryId,{...row[1],rank:spellcraftPersonalRank(row[1])},choice);if(done){spellcraftCoreUse(row[1]);if(row[1].family!=='signalFusion'&&typeof spellcraftSignalPulse==='function')spellcraftSignalPulse(C(),'hero',C()?.g?.h)}return done}
 // Actual native arena event. Sound itself does not damage, reveal targets, or impose a status.
 function spellcraftSoundAnchor(c,x,y,rank){return !!c?.g&&Number.isInteger(x)&&Number.isInteger(y)&&inG(x,y)&&cheb(...c.g.h,x,y)<=spellcraftCombatEngines().acoustic.geometry.coreRange(rank)}
 function spellcraftSoundMedium(c){return c?.g?.medium!==false} // Current Valcrest arenas have air/water; only explicit host absence suppresses sound.
-function spellcraftSoundPropagation(c,a,b,strength=100){return spellcraftCombatEngines().acoustic.geometry.propagate(a,b,{medium:spellcraftSoundMedium(c),strength,blocked:p=>['deckung','fass'].includes(gTer(p.x,p.y))||c.g.combat2?.tiles?.some(t=>t.x===p.x&&t.y===p.y&&t.blocked===true)===true});}
+function spellcraftSoundPropagation(c,a,b,strength=100){return spellcraftCombatEngines().acoustic.geometry.propagate(a,b,{medium:spellcraftSoundMedium(c),strength,silence:typeof spellcraftSilenceFields==='function'?spellcraftSilenceFields(c):[],blocked:p=>['deckung','fass'].includes(gTer(p.x,p.y))||c.g.combat2?.tiles?.some(t=>t.x===p.x&&t.y===p.y&&t.blocked===true)===true});}
 // Native enemy profiles carry the explicit capability. The legacy type classifier handles old saves without inferring from elements.
 function spellcraftEnemyConstruct(e){return e.construct===true||e.konstrukt===true||GTYPES.find(([k])=>k==='typ_konstrukt')?.[1].test(String(e.name||''))===true}
 function spellcraftEnemyHears(e){if(typeof e.hearing==='boolean')return e.hearing;return !(e.undead||e.untot||UNDEAD_RE.test(String(e.name||''))||spellcraftEnemyConstruct(e));}
@@ -495,6 +497,8 @@ function spellcraftSoundCast(id,e,cost,choice){const c=C(),m=typeof choice==='st
  gCombat2ActionHighlight(c,{kind:'spell',name:e.name,element:'arkan',target:p.strength>0?'Schallpunkt '+(x+1)+'/'+(y+1):'Schallausbreitung blockiert',result:'sound'});
  return true}
 function spellcraftPersonalCastRun(discoveryId,e,choice){const c=C(),E=spellcraftCombatEngines(),cost=spellcraftPersonalCost(e);
+ if(c.scField&&SPELLCRAFT_CONCENTRATION_FAMILIES.includes(e.family)){clog('Du hältst bereits eine Konzentrationswirkung: '+SPELLCRAFT_FIELD_NAMES[c.scField.type]+'.');return false}
+ if(e.family==='fieldFusion')return spellcraftFieldCast(discoveryId,e,cost,choice);
  if(e.family==='acoustic')return spellcraftSoundCast(discoveryId,e,cost,choice);
  if(e.family==='signalFusion')return spellcraftSignalCast(discoveryId,e,cost,choice);
  if(e.family==='structure'||e.family==='structureFusion')return spellcraftStructureCast(e,cost,choice);

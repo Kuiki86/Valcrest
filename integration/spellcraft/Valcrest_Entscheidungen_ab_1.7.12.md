@@ -1170,3 +1170,24 @@ Selbst festgelegt (bitte prüfen):
 - Der Totenbann hat im Kampf noch keinen Gegenspieler, weil kein Gegner Leichenzauber wirkt.
 
 Tests: `personal-combat.contract.cjs` (+3), `story-spells.contract.cjs` (+1), `lesson-order.contract.cjs` (Reihenfolge Nekromantie), `tests/spellbook-ui.cjs`; Klicktest in Chromium.
+
+## 89 · Kraftfelder, Schall und Barriere (22.12.2026, Autor: „Beide wie Engine“, „Alle wie Engine“)
+
+Vom Autor festgelegt, Werte aus der Engine (Rang I/II/III/IV):
+- Gravitationsfeld (6 Mana, Rang IV 5): Quadrat mit Kantenlänge Rang, bis 5 Felder entfernt, Rang + 1 Runden. Es schiebt jeden Gegner darin einmal je Runde bis zu Rang Felder in die gewählte Richtung.
+- Polaritätsfeld (5 Mana): Reichweite Rang + 2, Rang + 1 Runden. Es zieht Metallträger und lose Metallobjekte 1/2/2/3 Felder an oder stößt sie ab.
+- Stillefeld (5 Mana): Radius Rang, Rang + 1 Runden. Es dämpft Schall um 25/50/75/100 %. Gegner darin zaubern nicht, nutzen keine Spezialfähigkeiten und rufen keine Verstärkung (wie beim Befehl „Schweig“ und in der Nullzone).
+- Echolot (6 Mana, Rang IV 5): ortet Gegner im Umkreis Rang + 2 und meldet ihre Schleier.
+- Sonic Boom (5 Mana): Kegel in eine von vier Richtungen, Reichweite Rang + 1, 2/3/4/5 W6 Schaden, Rückstoß 1/2/2/3 Felder. Hörende Gegner, die nicht widerstehen, sind 1/1/2/2 Runden desorientiert (−2 auf Angriffe).
+- Arkane Barriere (4 Mana): gerade Wand aus Rang Feldern, höchstens 4 Felder entfernt, 12/18/24/30 gemeinsame Stabilität, 2/3/4/5 Runden. Sie blockiert Weg und Sicht für alle; versperrte Gegner greifen sie an.
+- Widerstand wie beim Ätherischen Impuls, Bosse werden nicht bewegt. Gravitation, Polarität, Stille und Barriere sind Konzentrationswirkungen. Im Abenteuer sind alle erzählerisch.
+
+Selbst festgelegt (bitte prüfen):
+- Die Felder bewegen keine großen Gegner (mehrere Felder) und wirken nur auf Gegner, wie der Impuls.
+- Metallträger erkennt das Spiel am Namen (Wache, Ritter, Soldat, Söldner, Golem, Hextech …) sowie an der Art Konstrukt. Unzerstörbare, geschützte und versiegelte Objekte bleiben stehen.
+- Im Stillefeld kann der Held weiter zaubern, nur Sonic Boom und Echolot gelingen dort nicht.
+- Im Kampf gegen eine Barriere zählt jeder Treffer einmal gegen die gemeinsame Stabilität; Zustände wirken nicht auf sie.
+
+Umsetzung: neues Modul `data/app/04d-spellcraft-felder.js`; die Barriere nutzt das Verbündetenmodell (Entscheidung 81).
+
+Tests: `personal-combat.contract.cjs` (+6), `story-spells.contract.cjs` (+1), `tests/spellbook-ui.cjs`; Klicktest in Chromium.

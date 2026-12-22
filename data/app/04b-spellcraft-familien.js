@@ -40,7 +40,7 @@ function spellcraftCommandTurn(e){const x=e.scCommand;if(!x)return false;delete 
   case 'schweig':e.scSilent=C().round;clog(`${e.name} verstummt: keine Spezialfähigkeit in diesem Zug.`);return false;
   case 'schlaf':clog(`${e.name} schläft.`);return true;
  }return false}
-const spellcraftSilenced=e=>e?.scSilent!=null&&e.scSilent===C()?.round||(typeof spellcraftInNullzone==='function'&&spellcraftInNullzone(e));
+const spellcraftSilenced=e=>e?.scSilent!=null&&e.scSilent===C()?.round||(typeof spellcraftInNullzone==='function'&&spellcraftInNullzone(e))||spellcraftFieldSilenced(e);
 /* ============ Decision 71: Illusionen (illusion_engine) ============
    Trugzwilling: engine decoys (1, rank V 2) for 3 rounds; each decoy takes one
    enemy attack like the game's own decoys (author). Schleier (variant V-024,
@@ -504,7 +504,7 @@ const SPELLCRAFT_SPATIAL=Object.freeze({core:'011',mana:8,rangeMeters:[100,200,5
   'pair:011:zeitriss':{label:'Zeitwanderung: Spuren der Vergangenheit',text:'Der Geist sieht schwache Nachbilder dessen, was an diesem Ort kürzlich geschah (Stunden, nicht Jahre); Bilder ohne Ton, ohne Gedanken und ohne Namen.',quotes:[11,11,11,10]}}});
 const spellcraftAstral=(c=S?.combat)=>c?.scAstral??null;
 const SPELLCRAFT_ASTRAL_BODY=new Set(['atk','fist','wmT','gmove','useC','use','gbarrel','parley','rc11Discharge','rc11Artifact','rc11ChronometricUse','ability','charge','unleash']);
-const SPELLCRAFT_ASTRAL_CAST=new Set(['corpsePick','jumpPick','cmdPick','castPick','castNow','castCharge','rc11PrismCast','chainCast','soundPick','personalPick','formPick','illuPick','bannPick','nullPick','revealPick','reveal','sealPick','structurePick','summonPick','wardPick','impulsePick','signalPick']);
+const SPELLCRAFT_ASTRAL_CAST=new Set(['corpsePick','jumpPick','fieldPick','cmdPick','castPick','castNow','castCharge','rc11PrismCast','chainCast','soundPick','personalPick','formPick','illuPick','bannPick','nullPick','revealPick','reveal','sealPick','structurePick','summonPick','wardPick','impulsePick','signalPick']);
 function spellcraftAstralBlocks(a){const x=spellcraftAstral();if(!x)return false;if(SPELLCRAFT_ASTRAL_BODY.has(a))return true;return x.rank<3&&(SPELLCRAFT_ASTRAL_CAST.has(a)||a==='personalCast')}
 function spellcraftAstralCast(discoveryId,e,cost){const c=C();if(!c?.g)return false;
  if(c.scAstral){clog('Dein Geist wandert bereits.');return false}if(spellcraftInNullzone('hero')){clog(e.name+': In einer Nullzone löst sich kein Geist.');return false}

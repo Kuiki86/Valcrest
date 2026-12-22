@@ -480,6 +480,18 @@
    "quote[\"pair:ERK-01:trugbild\",50,4,{\"master\":false}]": {
     "r": 3
    },
+   "quote[\"pair:ERK-02:G-034\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:ERK-02:G-034\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:ERK-02:G-034\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:ERK-02:G-034\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
    "quote[\"pair:ERK-02:hexblitz\",50,1,{\"master\":false}]": {
     "r": 6
    },
@@ -575,6 +587,30 @@
    },
    "quote[\"pair:G-023:trugbild\",50,4,{\"master\":false}]": {
     "r": 6
+   },
+   "quote[\"pair:G-034:arkanschild\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:arkanschild\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:arkanschild\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:arkanschild\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:kraftstoss\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:kraftstoss\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:kraftstoss\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:kraftstoss\",50,4,{\"master\":false}]": {
+    "r": 5
    },
    "quote[\"pair:arkanschild:blutpakt\",50,1,{\"master\":false}]": {
     "r": 4
@@ -684,6 +720,18 @@
    "quote[\"pair:arkanschild:loafluch\",50,4,{\"master\":false}]": {
     "r": 4
    },
+   "quote[\"pair:arkanschild:runenwall\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:runenwall\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:runenwall\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:runenwall\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
    "quote[\"pair:arkanschild:steinhaut\",50,1,{\"master\":false}]": {
     "r": 4
    },
@@ -719,6 +767,30 @@
    },
    "quote[\"pair:giftklinge:leichenexplosion\",50,4,{\"master\":false}]": {
     "r": 4
+   },
+   "quote[\"pair:hexblitz:kraftzug\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:hexblitz:kraftzug\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:hexblitz:kraftzug\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:hexblitz:kraftzug\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:schwerefeld:umlenkfeld\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:schwerefeld:umlenkfeld\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:schwerefeld:umlenkfeld\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:schwerefeld:umlenkfeld\",50,4,{\"master\":false}]": {
+    "r": 5
    },
    "quote[\"pair:zeitriss:zeitschleife\",50,1,{\"master\":false}]": {
     "r": 6

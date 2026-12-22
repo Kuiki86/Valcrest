@@ -162,3 +162,6 @@ test('decision 88: corpse spells are narrative casts outside combat (decision 69
  const {g,h}=setup({L:personal('leichenexplosion','corpse'),W:fusionEntry('pair:009:heiligeslicht','corpseFusion')});A.deepEqual(g.spellcraftStorySpells().map(([k])=>k).sort(),['L','W']);
  const m=h.mana,r=g.spellcraftStoryCast('L');A.equal(h.mana,m-3);A.ok(r.text.includes('nur erzählerisch'));
 });
+test('decision 89: fields, sound and barrier are narrative casts outside combat (decision 69)',()=>{
+ const {g,h}=setup({F:fusionEntry('pair:arkanschild:runenwall','fieldFusion')});const m=h.mana,r=g.spellcraftStoryCast('F');A.equal(h.mana,m-4);A.ok(r.text.includes('nur erzählerisch'));
+});
