@@ -1329,15 +1329,15 @@ Offen: Der Versand eigener Entdeckungen an die Entwickler ist nicht eingerichtet
 
 Tests: `native-study.contract.mjs` (jeder freigegebene Zauber mit drei Aufgabenvarianten), `nexus-native-save.test.cjs`, `native-nexus-story-browser.cjs` (Chromium und WebKit).
 
-## 96 · Rätselthemen für die übrigen 45 Nexus-Zauber (22.12.2026, Vorschlag, Abnahme durch den Autor offen)
+## 96 · Rätselthemen für die übrigen 45 Nexus-Zauber (22.12.2026, vom Autor freigegeben)
 
-- Für die 45 Zauber aus Entscheidung 95, denen Rätselthemen fehlten, gibt es jetzt Vorschläge: je Zauber zwei Fachgebiete mit einem Satz, warum sie dazugehören (`nexus-late-binding-research.cjs`). Zahl der Tafeln, Stufen und Lehren bleiben gleich.
+- Für die 45 Zauber aus Entscheidung 95, denen Rätselthemen fehlten, gibt es jetzt Themen: je Zauber zwei Fachgebiete mit einem Satz, warum sie dazugehören (`nexus-late-binding-research.cjs`). Zahl der Tafeln, Stufen und Lehren bleiben gleich.
 - Benutzt werden nur bestätigte Runen und Verbindungen des vorhandenen Katalogs. Jedes Lernziel nennt seine Grenze; Spielwerte ändern sich nicht.
 - Wo es für eine Aufgabenart keine bestätigten Verbindungen gibt, tritt eine Tafel gleicher Stufe an ihre Stelle. Das steht im Lernziel.
 - Bei Sphärenkonter und Seelenwanderung haben zwei Tafeln der Stufe V denselben Inhalt in verschiedener Aufgabenart, weil längere bestätigte Wege fehlen.
-- Die Vorschläge sind nicht freigegeben. Das Nexus würfelt diese 45 Zauber erst nach der Abnahme aus.
+- Freigegeben am 22.12.2026. Damit kann das Nexus alle 203 Zauber auswürfeln.
 
-Tests: `nexus-late-binding-research.test.cjs` und `native-study.contract.mjs` (nimmt die Vorschläge als Kandidaten auf).
+Tests: `nexus-late-binding-research.test.cjs` und `native-study.contract.mjs` (jeder Zauber mit drei Aufgabenvarianten).
 
 ## 97 · Der Lehrmeister und der Magische Zirkel (22.12.2026, Autor: „Lehrmeister fragen lassen, ob der neu entdeckte Zauber zur Prüfung an den Magischen Zirkel geschickt werden soll“)
 
