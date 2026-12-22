@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "status": "published",
-  "count": 40,
+  "count": 41,
   "books": [
     {
       "id": "book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",
@@ -311,6 +311,13 @@
       "title": "Herbarium Valcrestis X – Hortus Alchemicus",
       "series": "herbarium-valcrestis",
       "file": "texts/herbarium-valcrestis/10_Hortus_Alchemicus.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-bestiarium-valcrestis.01-bestiae-silvestres",
+      "title": "Bestiarium Valcrestis I – Bestiae Silvestres",
+      "series": "bestiarium-valcrestis",
+      "file": "texts/bestiarium-valcrestis/01_Bestiae_Silvestres.md",
       "pageCount": 19
     }
   ]

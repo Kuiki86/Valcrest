@@ -1691,7 +1691,7 @@ function vcFolioMount(q){
    placement shows at most three covers; reading is neutral: no EP, spell, quest or
    research unlock. Placements are matched on the district and the scene place. */
 const LIB_BASE='data/books/bibliotheca-valcrestis/';
-const LIB_SERIES=Object.freeze({'chronica-magorum':{n:'Chronica Magorum',bg:'#1c2b4f',fg:'#e0bd63',sig:'✦'},'liber-prohibitus':{n:'Liber Prohibitus',bg:'#2b0c12',fg:'#c8414a',sig:'✕'},'chronica-obscura':{n:'Chronica Obscura',bg:'#1d2e26',fg:'#b8955c',sig:'☾'},'herbarium-valcrestis':{n:'Herbarium Valcrestis',bg:'#344b35',fg:'#cdb47c',sig:'❦'}});
+const LIB_SERIES=Object.freeze({'chronica-magorum':{n:'Chronica Magorum',bg:'#1c2b4f',fg:'#e0bd63',sig:'✦'},'liber-prohibitus':{n:'Liber Prohibitus',bg:'#2b0c12',fg:'#c8414a',sig:'✕'},'chronica-obscura':{n:'Chronica Obscura',bg:'#1d2e26',fg:'#b8955c',sig:'☾'},'herbarium-valcrestis':{n:'Herbarium Valcrestis',bg:'#344b35',fg:'#cdb47c',sig:'❦'},'bestiarium-valcrestis':{n:'Bestiarium Valcrestis',bg:'#354332',fg:'#d8c395',sig:'♞'}});
 // Open shelves of the academy library; the forbidden tower and sealed stock are excluded.
 const LIB_ARK_SHELF=['arkanum',/^(?!.*(verboten|bücherturm|versiegelt)).*(bibliothek|lesesaal|archivstelle)/];
 // Alchemy kitchens and sick rooms exist in several districts ('*' = every district).
@@ -1737,7 +1737,8 @@ const LIB_BOOKS=Object.freeze([
  {id:"book-herbarium-valcrestis.07-catalysatores",s:'herbarium-valcrestis',n:'VII',t:"Catalysatores",f:"texts/herbarium-valcrestis/07_Catalysatores.md",p:[LIB_ALCHEMY,['arkanum',/vergleichslabor|testlabor/],['gildenring',/berufsausbildung/],LIB_ARK_SHELF]},
  {id:"book-herbarium-valcrestis.08-flora-venenata",s:'herbarium-valcrestis',n:'VIII',t:"Flora Venenata",f:"texts/herbarium-valcrestis/08_Flora_Venenata.md",p:[LIB_ALCHEMY,LIB_HOSPITAL,['hain',/giftigen pflanzen/],['arkanum',/quarantänehaus/],['hafen',/leichenschauhaus/],LIB_ARK_SHELF]},
  {id:"book-herbarium-valcrestis.09-flora-obscura",s:'herbarium-valcrestis',n:'IX',t:"Flora Obscura",f:"texts/herbarium-valcrestis/09_Flora_Obscura.md",p:[LIB_ALCHEMY,['arkanum',/altes archiv|nachtbibliothek|kuriositätenkabinett|gescheiterten experimente/],['hain',/irrlichter/],['gosse',/verlorenen dinge/],LIB_ARK_SHELF]},
- {id:"book-herbarium-valcrestis.10-hortus-alchemicus",s:'herbarium-valcrestis',n:'X',t:"Hortus Alchemicus",f:"texts/herbarium-valcrestis/10_Hortus_Alchemicus.md",p:[LIB_ALCHEMY,['arkanum',/gewächshaus|elementargärten/],['tempel',/kräutergarten/],['steinbezirk',/garten der bürger/],['kronhuegel',/gartenterrassen|rosengarten/],['hain',/obstgärten|beobachtungsstellen|kräuterfrau/],LIB_ARK_SHELF]}
+ {id:"book-herbarium-valcrestis.10-hortus-alchemicus",s:'herbarium-valcrestis',n:'X',t:"Hortus Alchemicus",f:"texts/herbarium-valcrestis/10_Hortus_Alchemicus.md",p:[LIB_ALCHEMY,['arkanum',/gewächshaus|elementargärten/],['tempel',/kräutergarten/],['steinbezirk',/garten der bürger/],['kronhuegel',/gartenterrassen|rosengarten/],['hain',/obstgärten|beobachtungsstellen|kräuterfrau/],LIB_ARK_SHELF]},
+ {id:"book-bestiarium-valcrestis.01-bestiae-silvestres",s:'bestiarium-valcrestis',n:'I',t:"Bestiae Silvestres",f:"texts/bestiarium-valcrestis/01_Bestiae_Silvestres.md",p:[['gildenring',/buchhändler/]]}
 ]);
 const LIB_BY=Object.freeze(Object.fromEntries(LIB_BOOKS.map(b=>[b.id,b])));
 const LIB_RX_SEARCH=/(such|stöber|umseh|umschau|(sehe?|schaue?) mich um|recherch|blätter|regal|bücher|\bbuch\b|lektüre|lesestoff|schmöker|schriften|folianten)/i;
