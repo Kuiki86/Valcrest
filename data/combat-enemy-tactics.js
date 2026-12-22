@@ -3,7 +3,7 @@
 "use strict";
 function profile(e){if(["heiler","beschwoerer"].includes(e.role))return "mage";return e.ranged?"archer":"soldier";}
 function lightPreference(e){return ["dark","light","neutral"].includes(e.lightPreference)?e.lightPreference:e.el==="schatten"?"dark":e.el==="licht"?"light":"neutral";}
-function plan({arena,grid,enemies,enemy,heroHp,legalMove,dark=false}){
+function plan({arena,grid,enemies,enemy,heroHp,legalMove,dark=false,perception=null,heroVisible=true}){
 if(!arena||!enemy||enemy.hp<=0||enemy.tier==="boss"||enemy.charging||enemy.summon||(enemy.sz||1)!==1||!Number.isInteger(enemy.x)||!Number.isInteger(enemy.y)||heroHp<=0)return null;
 const ctx=B.context(arena,grid,enemies,0),actor={id:enemy.id,x:enemy.x,y:enemy.y,hp:enemy.hp,actions:1,waterCharges:0},target={id:"hero",x:grid.h[0],y:grid.h[1],hp:heroHp};
 const allies=enemies.filter(e=>e!==enemy&&e.hp>0&&Number.isInteger(e.x)&&Number.isInteger(e.y));
@@ -45,6 +45,15 @@ const gain=(level-current)*(pref==="light"?1:-1);
 if(gain>=0.25&&(!best||gain>best.gain))best={type:"move",...p,gain,reason:"lighting"};
 }
 if(best)return best;
+}
+// Hearing is an optional observation, never a target order. Existing attacks,
+// environmental actions and repositioning retain precedence. An unseen hero
+// allows the AI to investigate only a legal, non-hazardous adjacent step.
+if(!heroVisible&&!enemy.scHeld&&!enemy.scWeb&&!enemy.scRooted&&perception?.kind==='sound'&&enemy.hearing!==false&&perception.strength>0&&Number.isInteger(perception.x)&&Number.isInteger(perception.y)&&attack<=0&&typeof legalMove==='function'){
+ const distance=p=>Math.max(Math.abs(p.x-perception.x),Math.abs(p.y-perception.y));
+ const hazards=new Set((arena.zones||[]).filter(z=>z.duration>0&&['fire','electric','arcaneDischarge','shards','ice','oil'].includes(z.type)).map(cell));
+ const options=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const p={x:actor.x+dx,y:actor.y+dy};if(distance(p)<distance(actor)&&legalMove(p.x,p.y)&&!hazards.has(cell(p)))options.push(p);}
+ options.sort((a,b)=>distance(a)-distance(b)||a.y-b.y||a.x-b.x);if(options.length)return {type:'move',...options[0],reason:'sound'};
 }
 return null;
 }

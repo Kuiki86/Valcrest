@@ -13,7 +13,7 @@ with sync_playwright() as pw:
             page.locator('#n2-type').select_option(str(i));page.locator('#n2-tier').select_option('5');page.locator('#n2-seed').fill('17');page.locator('#n2-load').click()
             sol=page.evaluate('i=>Nexus2.solve(Nexus2.generate(i,5,17)).solutions[0]',i)
             for k,v in sol.items():
-                field=page.locator(f'#n2-board g[data-key="{k}"]');field.focus();field.press('Enter');page.locator('#n2-palette').select_option(v);page.locator('#n2-apply').click()
+                field=page.locator(f'#n2-board g[data-key="{k}"]');field.focus();field.press('Enter');page.locator(f'#n2-rack [data-aspect="{v}"]').click()
             # Diagnostic cases include a prefilled fault; remove any not part of the solution.
             for k in page.evaluate('i=>Object.keys(Nexus2.generate(i,5,17).initial)',i):
                 if k not in sol:
@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         first=page.locator('#n2-board .nexus-editable').first
         if width==385: first.tap()
         else: first.click()
-        page.locator('#n2-palette').select_option(index=1);page.locator('#n2-apply').click();assert 'Tafeln 1/' in page.locator('#n2-meter').inner_text();page.locator('#n2-undo').click();assert 'Tafeln 0/' in page.locator('#n2-meter').inner_text();page.locator('#n2-zoom').fill('200');assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        aspect=page.evaluate('()=>{const p=Nexus2.generate(0,1,17);return Object.values(p.slots)[0].allowed[0]}');page.locator(f'#n2-rack [data-aspect="{aspect}"]').click();assert 'Tafeln 1/' in page.locator('#n2-meter').inner_text();page.locator('#n2-undo').click();assert 'Tafeln 0/' in page.locator('#n2-meter').inner_text();board=page.locator('#n2-board');board.scroll_into_view_if_needed();old=board.get_attribute('viewBox');board.hover();page.mouse.wheel(0,-500);page.wait_for_timeout(100);assert board.get_attribute('viewBox')!=old;page.locator('#n2-fit').click();assert board.get_attribute('viewBox')==old;assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         rows.append({'type':'undo/touch/zoom','width':width,'status':'PASS'})
         for task in ['OPT-002','OPT-014','MEC-014','MEC-015','ELE-005','ELE-008','ELE-016']:
             page.locator('#lesson').select_option(task)

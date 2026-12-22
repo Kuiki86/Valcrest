@@ -33,7 +33,7 @@ const err=(s,m)=>({status:s,headers:{...cors,'content-type':'application/json'},
   const alt=await browser.newPage();await alt.goto('http://127.0.0.1:8765/version.json');await alt.evaluate(()=>{localStorage.setItem('valcrest.dmNeu.benchmark.v1','alt');localStorage.setItem('valcrest.test','bleibt')});await alt.goto('http://127.0.0.1:8765/index.html');
   assert.deepEqual(await alt.evaluate(()=>[localStorage.getItem('valcrest.dmNeu.benchmark.v1'),localStorage.getItem('valcrest.test')]),[null,'bleibt']);await alt.close();
   const g=await open(false,(r,n)=>n===1?err(503,'The model is overloaded.'):ok);
-  await g.p.evaluate(()=>{modal(dmxBenchModal())});
+  await g.p.evaluate(()=>{S={...(S||{}),hero:{...(S?.hero||{}),name:'admin_dev'}};modal(dmxBenchModal())});
   await g.p.locator('[data-a="dmxBenchBundled"]').click();await g.p.locator('#mbox').filter({hasText:'78/78 Anfragen geladen'}).waitFor();
   g.p.once('dialog',d=>d.accept());await g.p.locator('[data-a="dmxBenchRun"]').click();await g.p.locator('#v40BenchStatus').filter({hasText:'2/78 Antworten lokal gespeichert'}).waitFor();
   assert.equal(g.rq.length,3);assert.ok(g.rq.every(r=>!r.schema));

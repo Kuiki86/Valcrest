@@ -32,7 +32,7 @@ jobs:
           mkdir -p _site/integration/squire
           cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json} _site/integration/squire/
           for f in practical-exams.mjs learning-access.mjs wild-martial-lessons.json wild-lessons.json church-curriculum.json philosophy-curriculum.json; do cmp "integration/squire/$f" "_site/integration/squire/$f"; done
-          cp integration/squire/book-catalog.mjs _site/integration/squire/
+          cp integration/squire/book-catalog.mjs integration/squire/book-special-editions.mjs _site/integration/squire/
           test -s _site/data/books/liber-duodecim/manifest.json
           (cd _site/assets/ui_v2/books && sha256sum -c SHA256SUMS.txt)
           mkdir -p _site/dm-v40-quality
