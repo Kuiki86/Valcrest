@@ -48,7 +48,7 @@ export function mountVigil(root,{base,passed,onPassed,onBack,seed,mentor='Dein M
    const u=Math.min(W,H),ax=ALTAR[0]*W,ay=ALTAR[1]*H,K=pics.kapelle,z=Math.max(W/K.width,H/K.height),kx=(W-K.width*z)/2,ky=(H-K.height*z)*.4,hall=q=>q.drawImage(K,kx,ky,K.width*z,K.height*z);
    if(!night||night.width!==Math.round(W)||night.height!==Math.round(H)){night=d.createElement('canvas');shine=d.createElement('canvas');night.width=shine.width=Math.round(W);night.height=shine.height=Math.round(H);const q=night.getContext('2d');hall(q);q.globalCompositeOperation='multiply';q.fillStyle='#232c55';q.fillRect(0,0,W,H);q.globalCompositeOperation='source-over';q.fillStyle='rgba(6,8,20,.28)';q.fillRect(0,0,W,H)}
    c.drawImage(night,0,0,W,H);
-   const lamp=[ax,ay-u*.06],on=g.aim&&!g.dim&&g.phase==='wache'&&g.status==='active',q=shine.getContext('2d');dawn=g.status==='passed'?Math.min(1,dawn+dt*(calm?9:.7)):0;
+   const lamp=[ax,ay-u*.1],on=g.aim&&!g.dim&&g.phase==='wache'&&g.status==='active',q=shine.getContext('2d');dawn=g.status==='passed'?Math.min(1,dawn+dt*(calm?9:.7)):0;
    q.globalCompositeOperation='source-over';q.clearRect(0,0,W,H);
    const glow=q.createRadialGradient(ax,ay,0,ax,ay,u*(.16+.05*g.candles));glow.addColorStop(0,'rgba(0,0,0,.9)');glow.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=glow;q.fillRect(0,0,W,H);
    if(on){const a=Math.atan2(g.aim[1]-ALTAR[1],g.aim[0]-ALTAR[0]),w2=SPREAD+g.wide,P=q=>[(ALTAR[0]+Math.cos(q)*REACH)*W,(ALTAR[1]+Math.sin(q)*REACH)*H],R=Math.max(1,Math.hypot(REACH*W*Math.cos(a),REACH*H*Math.sin(a)));
@@ -56,7 +56,14 @@ export function mountVigil(root,{base,passed,onPassed,onBack,seed,mentor='Dein M
    if(dawn){q.fillStyle='rgba(0,0,0,'+dawn+')';q.fillRect(0,0,W,H)}
    q.globalCompositeOperation='source-in';hall(q);c.drawImage(shine,0,0,W,H);
    const aw=u*.36;c.drawImage(pics.altar,ax-aw/2,ay-aw*.62,aw,aw);
-   for(let i=0;i<Math.max(g.candles,CANDLES);i++){const k=Math.max(g.candles,CANDLES),x=ax+(i-(k-1)/2)*u*.062,y=ay-u*.045,lit=i<g.candles;c.fillStyle=lit?'#f3e6c6':'#6b6356';c.fillRect(x-u*.008,y-u*.045,u*.016,u*.045);if(lit){const f=calm?0:Math.sin(clock*9+i*2)*u*.003;c.fillStyle='#ffb347';c.beginPath();c.ellipse(x+f*.5,y-u*.06,u*.008,u*.018+f,0,0,7);c.fill();c.fillStyle='#fff3c4';c.beginPath();c.ellipse(x,y-u*.056,u*.004,u*.009,0,0,7);c.fill()}}
+   // The candles stand along the slanted top of the altar, smaller towards its far end; the far ones come first.
+   const all=Math.max(g.candles,CANDLES);for(let i=all-1;i>=0;i--){const t=.1+.8*(all>1?i/(all-1):.5),x=ax-aw/2+(.243+.502*t)*aw,y=ay-aw*.62+(.438-.118*t)*aw,e=u*(1.08-.24*t)*(all>5?.85:1),lit=i<g.candles,h=e*(.05+.008*(i*7%3)),r=e*.0095;
+    c.fillStyle='rgba(20,10,4,.4)';c.beginPath();c.ellipse(x+r*1.1,y+r*.35,r*2.5,r*.95,-.24,0,7);c.fill();
+    c.fillStyle='#8a5f28';c.beginPath();c.ellipse(x,y+r*.3,r*2,r*.85,0,0,7);c.fill();c.fillStyle='#e3b95f';c.beginPath();c.ellipse(x,y,r*2,r*.8,0,0,7);c.fill();
+    const wax=c.createLinearGradient(x-r,0,x+r,0);wax.addColorStop(0,lit?'#fff8e2':'#8b8376');wax.addColorStop(.55,lit?'#f0dfb8':'#6f685d');wax.addColorStop(1,lit?'#c4a673':'#4d473f');c.fillStyle=wax;c.beginPath();c.moveTo(x-r,y-h);c.lineTo(x-r,y);c.ellipse(x,y,r,r*.4,0,Math.PI,0,true);c.lineTo(x+r,y-h);c.fill();c.beginPath();c.ellipse(x+r*.55,y-h*.72,r*.3,h*.22,0,0,7);c.fill();
+    c.fillStyle=lit?'#ffe9b0':'#7d766a';c.beginPath();c.ellipse(x,y-h,r,r*.42,0,0,7);c.fill();c.strokeStyle='#2a1c10';c.lineWidth=Math.max(1,r*.28);c.beginPath();c.moveTo(x,y-h);c.lineTo(x,y-h-r*.9);c.stroke();
+    if(lit){const f=calm?0:Math.sin(clock*9+i*2)*e*.003,q=y-h-r*.7,l=c.createRadialGradient(x,q-e*.014,0,x,q-e*.014,e*.055);l.addColorStop(0,'rgba(255,200,100,.55)');l.addColorStop(1,'rgba(255,170,70,0)');c.fillStyle=l;c.beginPath();c.arc(x,q-e*.014,e*.055,0,7);c.fill();
+     for(const [k,col] of [[1,'#ffb347'],[.55,'#fff3c4']]){const m=e*.034*k+f,v=r*.95*k;c.fillStyle=col;c.beginPath();c.moveTo(x+f,q-m);c.bezierCurveTo(x+v*.5,q-m*.6,x+v,q-m*.3,x,q);c.bezierCurveTo(x-v,q-m*.3,x-v*.5,q-m*.6,x+f,q-m);c.fill()}}}
    for(const o of g.fading??[]){if(!ash.some(q=>q.id===o.id))ash.push({...o,fade:1})}for(const o of ash){o.fade-=dt*2.2;o.y-=dt*.05;wisp(o,o.x*W,o.y*H,u*(o.gone==='driven'?1+(1-o.fade)*.6:1))}ash=ash.filter(o=>o.fade>0);if(g.fading)g.fading=[];
    for(const o of [...g.list].sort((a,b)=>a.y-b.y))wisp(o,o.x*W,o.y*H,u);
    // strength of the light
