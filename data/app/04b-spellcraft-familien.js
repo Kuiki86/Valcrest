@@ -484,3 +484,49 @@ function spellcraftDecayTick(c){const a=c?.g?.combat2,E=globalThis.ValcrestEnvir
   if(!o.hp){o.state='destroyed';o.salvageForbidden=true;const sl=spellcraftSealOf(o,a);if(sl)delete S.spellcraft.seals[sl.id]}else if(o.state==='intact')o.state='damaged';
   clog(`Die Zerfallsrune entlädt sich: ${E.objects[o.objectId].name} verliert ${hp-o.hp} Strukturpunkte${o.hp?'.':' und zerfällt.'}`)}
  if(changed){a.terrain=E.terrain(a.objects);c.g.t=a.terrain;spellcraftWardReconcile(c);if(a.locationId&&P)S.combatEnvironment=P.store(S.combatEnvironment,a,gCombat2WorldMinute())}}
+
+/* Decision 87 (author 21.12.): Sphärenwanderung 011 in adventure and combat,
+   Sphärensprung in combat (told in the adventure), the other wandering fusions
+   narrative. Engine spatial_engine: 5 rounds in combat, 30 world minutes (rank V
+   120), range 100/200/500/1000/2000 m; rank II through metal and to spirits,
+   III casting from the projection, IV traces and rifts; the body stays targetable
+   and cannot act physically; ends on defeat, in a Nullzone or after its time.
+   Jump: 2/3/4/5 fields, sight line, free field, not through a Nullzone.
+   Self-decided: in combat the spirit's view is narrated (no hidden enemies exist
+   in the arena), spells from rank III are cast from the body's field, returning
+   is free. */
+const SPELLCRAFT_SPATIAL=Object.freeze({core:'011',mana:8,rangeMeters:[100,200,500,1000,2000],worldMinutes:[30,30,30,30,120],rounds:5,
+ jump:{id:'pair:011:schwebefeld',quotes:[11,11,11,11]},
+ narrative:{'pair:011:trugbild':{label:'Schleierwanderung: verborgene Astralgestalt',text:'Die Astralgestalt ist für gewöhnliche und magische Sinne verschleiert; nur mächtige Geisterseher können sie bemerken.',quotes:[9,9,9,9]},
+  'pair:011:tiergeist':{label:'Seelenwanderung: Wanderung mit dem Tiergeist',text:'Der Geist wandert im Einklang mit Tiergeistern und kann deren Spuren und Stimmungen wahrnehmen; keine Wiederbelebung, keine Kontrolle über Tiere.',quotes:[10,10,10,10]},
+  'pair:009:011':{label:'Sphärenanker: Rückkehr zu deinem Siegel',text:'Der Geist ist an ein eigenes Siegel des Helden gebunden und kehrt jederzeit sicher dorthin zurück; der Körper bleibt, wo er ist.',quotes:[11,11,11,10]},
+  'pair:002:011':{label:'Wächterwanderung: der Geist hält Wache',text:'Der Geist bleibt an einem Ort und hält Wache; er meldet dem Helden, wer kommt und geht, greift aber nicht ein.',quotes:[10,10,10,10]},
+  'pair:011:zeitriss':{label:'Zeitwanderung: Spuren der Vergangenheit',text:'Der Geist sieht schwache Nachbilder dessen, was an diesem Ort kürzlich geschah (Stunden, nicht Jahre); Bilder ohne Ton, ohne Gedanken und ohne Namen.',quotes:[11,11,11,10]}}});
+const spellcraftAstral=(c=S?.combat)=>c?.scAstral??null;
+const SPELLCRAFT_ASTRAL_BODY=new Set(['atk','fist','wmT','gmove','useC','use','gbarrel','parley','rc11Discharge','rc11Artifact','rc11ChronometricUse','ability','charge','unleash']);
+const SPELLCRAFT_ASTRAL_CAST=new Set(['cmdPick','castPick','castNow','castCharge','rc11PrismCast','chainCast','soundPick','personalPick','formPick','illuPick','bannPick','nullPick','revealPick','reveal','sealPick','structurePick','summonPick','wardPick','impulsePick','signalPick']);
+function spellcraftAstralBlocks(a){const x=spellcraftAstral();if(!x)return false;if(SPELLCRAFT_ASTRAL_BODY.has(a))return true;return x.rank<3&&(SPELLCRAFT_ASTRAL_CAST.has(a)||a==='personalCast')}
+function spellcraftAstralCast(discoveryId,e,cost){const c=C();if(!c?.g)return false;
+ if(c.scAstral){clog('Dein Geist wandert bereits.');return false}if(spellcraftInNullzone('hero')){clog(e.name+': In einer Nullzone löst sich kein Geist.');return false}
+ if(c.scImpulse||c.scSummon||c.scConstruct||spellcraftSignalConcentration(c)){clog('Du hältst bereits eine Konzentrationswirkung.');return false}
+ if(!payCost({mana:cost,hpCost:0},null))return false;
+ c.scAstral={discoveryId,rank:e.rank,remaining:SPELLCRAFT_SPATIAL.rounds,round:c.round};
+ clog(`${e.name}: Dein Geist löst sich (${SPELLCRAFT_SPATIAL.rounds} Runden). Dein Körper bleibt reglos und angreifbar${e.rank>=3?'; zaubern kannst du weiter':''}.`);return true}
+function spellcraftAstralEnd(c,why){if(!c?.scAstral)return;delete c.scAstral;clog('Dein Geist kehrt in den Körper zurück'+(why?' ('+why+')':'')+'.')}
+function spellcraftAstralTick(c){const x=c?.scAstral;if(!x)return;if(H().hp<=0)return spellcraftAstralEnd(c,'besiegt');if(spellcraftInNullzone('hero'))return spellcraftAstralEnd(c,'Nullzone');if(--x.remaining<=0)spellcraftAstralEnd(c,'Zeit abgelaufen')}
+function spellcraftJumpTargets(e,c=C()){if(!c?.g||c.spellcraftForm||spellcraftAstral(c)||H().hp<=0)return [];const hc=H().hc||{};if(hc.stunned||hc.frozen||hc.rooted||c.scRooted)return [];const [hx,hy]=c.g.h,r=e.rank+1,out=[];
+ if(spellcraftInNullzone('hero'))return [];
+ for(let x=hx-r;x<=hx+r;x++)for(let y=hy-r;y<=hy+r;y++){if(x===hx&&y===hy||!inG(x,y)||!gFree(x,y)||cheb(hx,hy,x,y)>r||spellcraftSignalNull(c,{x,y}))continue;
+  if(c.g.combat2){const l=gCombat2Line(c.g.h,[x,y],'spell');if(!l||l.blocked)continue}out.push([x,y])}
+ return out}
+function spellcraftJumpCast(discoveryId,e,cost,choice){const c=C(),m=typeof choice==='string'&&/^(\d+),(\d+)$/.exec(choice);const to=m&&spellcraftJumpTargets(e,c).find(([x,y])=>x===+m[1]&&y===+m[2]);
+ if(!to){clog(e.name+': Ziel außer Reichweite, ohne Sicht oder besetzt.');return false}if(!payCost({mana:cost,hpCost:0},null))return false;spellcraftVeilBreak();
+ const from=c.g.h;c.g.h=[to[0],to[1]];if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',from,c.g.h,1,'hero');clog(`${e.name}: Du trittst durch einen Riss und erscheinst ${cheb(from[0],from[1],to[0],to[1])} Felder weiter.`);return true}
+function spellcraftSpatialStory(e,cost,how,x){const h=H();if(h.mana<cost){toast(`Nicht genug Mana für ${e.name}: braucht ${cost}, du hast ${h.mana}.`);return null}
+ const say=how||`Ich wirke ${e.name}.`,R=['I','II','III','IV','V'][e.rank-1];
+ if(e.family==='spatial'){h.mana-=cost;spellcraftCoreUse(x);const i=e.rank-1;
+  return {kind:'spellcraftStory',say,text:`${say} [Vom Spiel bestätigt: Der Held wirkt „${e.name}“ (Rang ${R}). Sein Geist löst sich etwa ${SPELLCRAFT_SPATIAL.worldMinutes[i]} Minuten lang vom Körper und reist bis zu ${SPELLCRAFT_SPATIAL.rangeMeters[i]} Meter weit; er sieht und hört, kann aber nichts berühren oder bewegen. Der Körper bleibt reglos und schutzlos zurück. ${e.rank>=2?'Der Geist durchdringt auch Metall und nimmt Geister wahr. ':'Metall und Geister bleiben ihm verschlossen. '}${e.rank>=4?'Er erkennt magische Spuren und Risse. ':''}Nullzonen und Bannkreise kann er nicht betreten. Kosten bereits bezahlt: ${cost} Mana. SPOILER-GRENZE (verbindlich): Beschreibe nur, was an den erreichbaren Orten tatsächlich zu sehen ist. ${SPELLCRAFT_STORY_GUARD}]`}}
+ if(e.effectId===SPELLCRAFT_SPATIAL.jump.id){h.mana-=cost;return {kind:'free',_sbr:{kind:'cast',resource:'mana',cost},say,text:`${say} [Vom Spiel bestätigt: Der Held springt durch einen Sphärenriss bis zu ${2*(e.rank+1)} Meter weit an eine Stelle, die er sieht und frei erreichen könnte (keine Wände, keine geschlossenen Türen, keine Fernportale). Kosten bereits bezahlt: ${cost} Mana. Ziehe kein weiteres Mana ab.]`}}
+ const n=SPELLCRAFT_SPATIAL.narrative[e.effectId];if(!n)return null;
+ if(e.effectId==='pair:009:011'&&!Object.keys(spellcraftSeals()).length){toast('Der Sphärenanker braucht eines deiner Siegel.');return null}
+ h.mana-=cost;return {kind:'spellcraftStory',say,text:`${say} [Vom Spiel bestätigt: Der Held wirkt „${e.name}“ (Rang ${R}), eine Sphärenwanderung: Sein Geist löst sich etwa ${SPELLCRAFT_SPATIAL.worldMinutes[e.rank-1]} Minuten lang vom schutzlosen Körper, Reichweite bis ${SPELLCRAFT_SPATIAL.rangeMeters[e.rank-1]} Meter. ${n.text} Kosten bereits bezahlt: ${cost} Mana. Keine Spielwerte erfinden. SPOILER-GRENZE (verbindlich): Beschreibe nur, was tatsächlich zu sehen ist. ${SPELLCRAFT_STORY_GUARD}]`}}

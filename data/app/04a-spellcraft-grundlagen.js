@@ -399,6 +399,8 @@ function spellcraftPersonalFamilyOk(e,E){if(!e||!E||!Number.isSafeInteger(e.rank
  if(e.family==='structure')return e.rank<=4&&Object.hasOwn(E.structure?.cores??{},e.effectId)&&e.experimental===false&&['lesson','shop'].includes(e.source);
  if(e.family==='structureFusion')return e.rank<=4&&Object.hasOwn(SPELLCRAFT_STRUCTURE_FUSIONS,e.effectId);
  if(e.family==='corrosion')return e.rank<=4&&e.effectId===SPELLCRAFT_CORROSION.id;
+ if(e.family==='spatial')return e.rank<=4&&e.effectId==='011'&&e.experimental===false&&['lesson','shop'].includes(e.source);
+ if(e.family==='spatialFusion')return e.rank<=4&&(e.effectId===SPELLCRAFT_SPATIAL.jump.id||Object.hasOwn(SPELLCRAFT_SPATIAL.narrative,e.effectId));
  if(e.family==='seal')return e.rank<=4&&e.effectId==='009'&&e.experimental===false&&['lesson','shop'].includes(e.source);
  if(e.family==='sealFusion')return e.rank<=4&&Object.hasOwn(SPELLCRAFT_SEAL_FUSIONS,e.effectId);
  if(e.family==='ward')return e.rank<=4&&e.effectId===E.ward?.core&&e.experimental===false&&['lesson','shop'].includes(e.source);
@@ -434,6 +436,8 @@ function spellcraftFamilyLabel(e){const E=spellcraftCombatEngines();switch(e.fam
  case 'signalFusion':return E.signal.profiles[e.effectId]?.kind==='network'?'Peilnetz: unsicherer Bereich einer bekannten Signatur':'Frühwarnsystem: magischer Eintritt';
  case 'structure':return e.effectId==='015'?'Desintegration: Strahl gegen Gegner und Strukturen':'Rekonstruktion: repariert Strukturen und Ausrüstung';
  case 'structureFusion':{const f=SPELLCRAFT_STRUCTURE_FUSIONS[e.effectId];return f?.effect==='shield'?'stellt deinen Elementschild wieder her':f?.effect==='preserve'?'repariert und bewahrt eine Struktur':'zersetzt '+({heat:'Holz, Stroh und Stoff durch Hitze',brittle:'Glas, Kristall und Stein durch Kälte',electrolysis:'Metall',decouple:'Hextech',decay:'Holz, Stroh und Stoff durch Zeit',sealBreak:'Zaubersiegel und das versiegelte Objekt',delayed:'ein Objekt am Ende der Runde'})[f?.effect]}
+ case 'spatial':return 'Sphärenwanderung: dein Geist verlässt den Körper';
+ case 'spatialFusion':return e.effectId===SPELLCRAFT_SPATIAL.jump.id?'Sphärensprung: Sprung durch einen Riss':SPELLCRAFT_SPATIAL.narrative[e.effectId]?.label??'Wanderung';
  case 'seal':return 'versiegelt einen Gegenstand für dich und Berechtigte';
  case 'sealFusion':return SPELLCRAFT_SEAL_FUSIONS[e.effectId]?.label??'Siegel';
  case 'corrosion':return 'zersetzt Rüstung und Waffe eines Gegners';
@@ -456,17 +460,17 @@ function spellcraftFamilyLabel(e){const E=spellcraftCombatEngines();switch(e.fam
  case 'tracking':return 'Ortung bekannter Ziele';
  }return ''}
 function spellcraftPersonalSpells(){const x=S?.spellcraft?.personal,E=spellcraftCombatEngines();return x&&E?Object.entries(x).filter(([,e])=>spellcraftPersonalFamilyOk(e,E)):[]}
-function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.family==='structure'?E.structure.cores[e.effectId].mana:e.family==='structureFusion'?SPELLCRAFT_STRUCTURE_FUSIONS[e.effectId].quotes[e.rank-1]:e.family==='corrosion'?SPELLCRAFT_CORROSION.quotes[e.rank-1]:e.family==='seal'?SPELLCRAFT_SEAL_CORE_MANA:e.family==='sealFusion'?SPELLCRAFT_SEAL_FUSIONS[e.effectId].quotes[e.rank-1]:e.family==='acoustic'?E.acoustic.mana:e.family==='impulse'?E.impulse.mana:e.family==='ward'?E.ward.mana:e.family==='strengthening'?E.strengthening.coreMana:e.family==='vitality'?E.vitality.coreMana:e.family==='transformation'?E.transformation.coreMana:e.family==='sensor'||e.family==='analysis'||e.family==='tracking'?E.insight.cores[e.effectId].mana:e.family==='command'?E.imperative.coreMana:e.family==='double'||e.family==='scene'?E.illusion.cores[e.effectId].mana:e.family==='nullzone'?E.control.ranks[e.rank-1].mana:e.family==='infection'?E.infection.mana:e.family==='construct'?E.constructs.cores[e.effectId].mana:e.family==='summon'?E.summon.mana:E.quotes[e.effectId][e.rank-1]}
+function spellcraftPersonalCost(e){const E=spellcraftCombatEngines();return e.family==='structure'?E.structure.cores[e.effectId].mana:e.family==='structureFusion'?SPELLCRAFT_STRUCTURE_FUSIONS[e.effectId].quotes[e.rank-1]:e.family==='corrosion'?SPELLCRAFT_CORROSION.quotes[e.rank-1]:e.family==='seal'?SPELLCRAFT_SEAL_CORE_MANA:e.family==='spatial'?SPELLCRAFT_SPATIAL.mana:e.family==='spatialFusion'?(e.effectId===SPELLCRAFT_SPATIAL.jump.id?SPELLCRAFT_SPATIAL.jump.quotes:SPELLCRAFT_SPATIAL.narrative[e.effectId].quotes)[e.rank-1]:e.family==='sealFusion'?SPELLCRAFT_SEAL_FUSIONS[e.effectId].quotes[e.rank-1]:e.family==='acoustic'?E.acoustic.mana:e.family==='impulse'?E.impulse.mana:e.family==='ward'?E.ward.mana:e.family==='strengthening'?E.strengthening.coreMana:e.family==='vitality'?E.vitality.coreMana:e.family==='transformation'?E.transformation.coreMana:e.family==='sensor'||e.family==='analysis'||e.family==='tracking'?E.insight.cores[e.effectId].mana:e.family==='command'?E.imperative.coreMana:e.family==='double'||e.family==='scene'?E.illusion.cores[e.effectId].mana:e.family==='nullzone'?E.control.ranks[e.rank-1].mana:e.family==='infection'?E.infection.mana:e.family==='construct'?E.constructs.cores[e.effectId].mana:e.family==='summon'?E.summon.mana:E.quotes[e.effectId][e.rank-1]}
 // Decision 65: learned or bought Spellcraft cores rise like native cores.
 // Each successful cast of the core gives one core XP (hero.coreXp, the native
 // store read by coreXP/coreLv/coreRank); the rank is the native mastery
 // 0-IV, at least I (native-mastery-min-1). Rank V stays out for now.
-const SPELLCRAFT_CORE_FAMILIES=['strengthening','vitality','transformation','analysis','sensor','tracking','command','double','scene','nullzone','infection','construct','summon','impulse','ward','structure','acoustic','seal'];
+const SPELLCRAFT_CORE_FAMILIES=['strengthening','vitality','transformation','analysis','sensor','tracking','command','double','scene','nullzone','infection','construct','summon','impulse','ward','structure','acoustic','seal','spatial'];
 function spellcraftPersonalRank(e){return SPELLCRAFT_CORE_FAMILIES.includes(e?.family)?Math.max(1,e.rank,coreRank(e.effectId)):e.rank}
 function spellcraftCoreUse(e){if(!SPELLCRAFT_CORE_FAMILIES.includes(e?.family))return;const h=H(),a=coreRank(e.effectId);h.coreXp??={};h.coreXp[e.effectId]=(h.coreXp[e.effectId]||0)+1;const b=coreRank(e.effectId);
  if(b>a){const t=`${e.name}: Meisterschaft „${SPM[b][1]}“ (Rang ${['I','I','II','III','IV'][b]})`;if(S.combat)clog('✦ '+t);toast(t)}}
 function spellcraftPersonalCast(discoveryId,choice){const row=spellcraftPersonalSpells().find(([k])=>k===discoveryId);if(!C()||!row)return false;
- if(!['structure','structureFusion','corrosion','seal','sealFusion'].includes(row[1].family)&&!(row[1].family==='double'&&choice==='veil'))spellcraftVeilBreak();
+ if(!['structure','structureFusion','corrosion','seal','sealFusion','spatial','spatialFusion'].includes(row[1].family)&&!(row[1].family==='double'&&choice==='veil'))spellcraftVeilBreak();
  if(C().spellcraftForm){clog('In Tiergestalt kannst du nicht zaubern.');return false}
  if(C().scNull){clog('Solange deine Nullzone besteht, kannst du nicht zaubern.');return false}
  const done=spellcraftPersonalCastRun(discoveryId,{...row[1],rank:spellcraftPersonalRank(row[1])},choice);if(done){spellcraftCoreUse(row[1]);if(row[1].family!=='signalFusion'&&typeof spellcraftSignalPulse==='function')spellcraftSignalPulse(C(),'hero',C()?.g?.h)}return done}
@@ -491,6 +495,8 @@ function spellcraftPersonalCastRun(discoveryId,e,choice){const c=C(),E=spellcraf
  if(e.family==='structure'||e.family==='structureFusion')return spellcraftStructureCast(e,cost,choice);
  if(e.family==='corrosion')return spellcraftCorrosionCast(discoveryId,e,cost,choice);
  if(e.family==='seal'||e.family==='sealFusion')return spellcraftSealCast(discoveryId,e,cost,choice);
+ if(e.family==='spatial')return spellcraftAstralCast(discoveryId,e,cost);
+ if(e.family==='spatialFusion')return e.effectId===SPELLCRAFT_SPATIAL.jump.id&&spellcraftJumpCast(discoveryId,e,cost,choice);
  if(e.family==='ward')return spellcraftWardCast(discoveryId,e,cost,choice);
  if(e.family==='vitality'||e.family==='vitalityFusion')return spellcraftVitalityCast(discoveryId,e,cost);
  if(e.family==='transformation'||e.family==='transformationFusion')return spellcraftFormCast(discoveryId,e,cost,choice);

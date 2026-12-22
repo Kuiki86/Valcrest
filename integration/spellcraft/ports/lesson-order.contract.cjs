@@ -63,7 +63,7 @@ test('a breakthrough teaches the simplest unknown core of the school',()=>{
 
 test('decision 61: Spellcraft cores in lessons are exactly the integrated families; learned as personal spells',()=>{
  const g=game(),E=globalThis.ValcrestSpellcraftCombat;
- A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[...Object.keys(E.structure.cores),E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core,E.impulse.core,E.ward.core,'009',E.acoustic.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
+ A.deepEqual(Object.keys(g.PROF_SPELLCRAFT),[...Object.keys(E.structure.cores),E.strengthening.core,E.vitality.core,E.transformation.core,...Object.keys(E.insight.cores),E.imperative.core,...Object.keys(E.illusion.cores),E.control.core,E.infection.core,...Object.keys(E.constructs.cores),E.summon.core,E.impulse.core,E.ward.core,'009','011',E.acoustic.core]);A.equal(g.PROF_SPELLCRAFT['G-023'].family,'transformation');A.equal(g.PROF_SPELLCRAFT['019'].family,'vitality');A.deepEqual([...g.PROF_SCHOOLS.licht[2]],['segensklinge','heiligeslicht','019']);
  A.equal(g.PROF_SPELLCRAFT['012'].family,'strengthening');A.deepEqual([...g.PROF_SCHOOLS.verz[2]],['verwirrung','012','018','005']);
  const h=g.H();h.cores=h.cores.filter(x=>x!=='verwirrung');
  g.profLessonReward('verz');A.ok(h.cores.includes('verwirrung'));
@@ -185,6 +185,14 @@ test('decision 86: Arkane Siegelrune 009 follows 002 in Runenmagie once Runenwal
  h.coreXp.runenwall=30;A.equal(g.spellcraftCoreReady('009'),true);g.profLessonReward('runen');
  const e=g.S().spellcraft.personal['lesson-009'];A.equal(e.family,'seal');A.equal(e.source,'lesson');A.equal(e.experimental,false);
  A.deepEqual(JSON.parse(JSON.stringify(g.spellcraftCoreInfo('009'))),{mana:sc.inspect('009').mana,requirements:sc.inspect('009').requirements});
+});
+
+test('decision 87: Sphärenwanderung 011 in Eldritch after Leerenblick, at native rank IV (registry V) and character level 10',()=>{
+ const g=game(),h=g.H();if(!h.cores.includes('leerenblick'))h.cores.push('leerenblick');h.coreXp={...(h.coreXp||{}),leerenblick:150};
+ const info=g.spellcraftCoreInfo('011');A.equal(info.mana,sc.inspect('011').mana);A.equal(info.minLevel,sc.inspect('011').minCharacterLevel);A.deepEqual(JSON.parse(JSON.stringify(sc.inspect('011').requirements)),[['leerenblick',5]]);A.deepEqual(JSON.parse(JSON.stringify(info.requirements)),[['leerenblick',4]]);
+ h.level=9;A.equal(g.spellcraftCoreReady('011'),false,'level 10');h.level=10;A.equal(g.spellcraftCoreReady('011'),true);
+ h.coreXp.leerenblick=74;A.equal(g.spellcraftCoreReady('011'),false,'Leerenblick III');h.coreXp.leerenblick=150;
+ g.profLessonReward('eldritch');A.equal(g.S().spellcraft.personal['lesson-011'].family,'spatial');
 });
 
 test('Schallweben is a separate secret Wispel lesson from Kraftstoß II only',()=>{

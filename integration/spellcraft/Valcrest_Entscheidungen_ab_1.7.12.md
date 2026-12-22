@@ -1123,3 +1123,31 @@ Selbst festgelegt (bitte prüfen):
 Zurückgestellt (andere Familien): Totenweihe und Totenbann (Leichen), Sphärenanker (Raum 011), Runenrekonstruktion (Materialfusionen 016), Ätherischer Peilsender (Signale).
 
 Tests: `personal-combat.contract.cjs` (+3), `story-spells.contract.cjs` (+1), `lesson-order.contract.cjs` (+1), `tests/spellbook-ui.cjs`.
+
+## 87 · Sphärenwanderung und Sphärensprung (21.12.2026, Autor: „Abenteuer + Kampf“, „Rang IV + Stufe 10“, „Ja, Kampf + Abenteuer erzählt“, „Erzählerisch“)
+
+Vom Autor festgelegt:
+- Sphärenwanderung (011, Eldritch nach Leerenblick) wirkt im Abenteuer und im Kampf.
+  - Im Abenteuer erkundet der Geist über den Spielleiter mit Spoilergrenze, wie beim Späherauge.
+  - Im Kampf wandert der Geist 5 Runden; der Körper kann nicht handeln, bleibt aber angreifbar.
+- Voraussetzung: Leerenblick Rang IV statt V (die Spielränge enden bei IV, wie bei der Nullzone) und Stufe 10.
+- Sphärensprung springt im Kampf 2/3/4/5 Felder mit freier Sicht auf ein freies Feld; im Abenteuer wird er erzählt.
+- Schleier-, Seelen-, Wächter- und Zeitwanderung sowie der Sphärenanker sind erzählte Wanderungen mit festen Grenzen und dem Preis aus der Fusionsformel.
+
+Aus der Engine (`spatial_engine`):
+- Mana 8, Sprung 11.
+- Reichweite 100/200/500/1000/2000 m, 30 Minuten (Rang V 120).
+- Ab Rang II durch Metall und zu Geistern; ab Rang III zaubern aus der Wanderung; ab Rang IV Spuren und Risse.
+- Die Wanderung endet bei Niederlage, in einer Nullzone oder nach ihrer Zeit.
+- Kein Sprung in oder durch eine Nullzone, nicht wenn betäubt, gefroren oder verwurzelt.
+
+Selbst festgelegt (bitte prüfen):
+- Im Kampf wird die Sicht des Geistes erzählt; die Arena kennt keine verborgenen Gegner.
+- Zauber ab Rang III wirken vom Feld des Körpers aus.
+- Zurückrufen ist eine freie Aktion.
+- Die Wanderung ist eine Konzentrationswirkung: nicht zusammen mit Impuls, Beschwörung, Konstrukt oder Signal.
+- Der Sphärenanker verlangt mindestens ein eigenes Siegel.
+- Die erzählten Wanderungen erscheinen nicht im Kampfmenü.
+- Die Zeit im Abenteuer läuft wie beim Späherauge nicht automatisch weiter.
+
+Tests: `personal-combat.contract.cjs` (+2), `story-spells.contract.cjs` (+1), `lesson-order.contract.cjs` (+1), `tests/spellbook-ui.cjs`.

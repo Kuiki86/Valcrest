@@ -291,6 +291,9 @@
    "quote[\"pair:011:ERK-02\",50,4,{\"master\":false}]": {
     "r": 9
    },
+   "quote[\"pair:011:schwebefeld\",50,1,{\"master\":false}]": {
+    "r": 11
+   },
    "quote[\"pair:012:018:ALT-051\",50,1,{\"master\":false}]": {
     "r": 6
    },
@@ -5448,6 +5451,25 @@
      "status": "concept_approved",
      "requirements": [],
      "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"011\"]": {
+    "r": {
+     "id": "011",
+     "name": "Sphärenwanderung",
+     "mana": 8,
+     "school": "Eldritch",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "leerenblick",
+       5
+      ]
+     ],
+     "minCharacterLevel": 10,
      "execution": "not_implemented",
      "modifierPolicy": "pending",
      "fixedForm": null

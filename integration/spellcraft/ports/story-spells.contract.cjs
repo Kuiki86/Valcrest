@@ -150,3 +150,12 @@ test('decision 86: seals in the adventure are kept by the game, told to the DM a
  const k=Object.values(g.spellcraftSeals()).find(x=>x.effect==='alarm').id,b=g.spellcraftStoryCast('B','','seal:'+k);A.equal(g.spellcraftSeals()[k],undefined);A.equal(h.mana,before-fusion.quote('pair:004:015',50,1,{master:false}));
  const f=g.spellcraftStoryCast('B','','foreign');A.ok(f.text.includes('Haupthandlung bleiben unberührt'));A.equal(g.spellcraftStoryCast('B','','seal:nope'),null);
 });
+test('decision 87: Sphärenwanderung scouts with the spoiler limit; the jump and the other wanderings are told; the anchor needs a seal',()=>{
+ const {g,s,h}=setup({W:personal('011','spatial',2),J:fusionEntry('pair:011:schwebefeld','spatialFusion',1),A:fusionEntry('pair:009:011','spatialFusion',1),T:fusionEntry('pair:011:zeitriss','spatialFusion',1)},{'011':30});
+ A.deepEqual(g.spellcraftStorySpells().map(([k])=>k).sort(),['A','J','T','W']);
+ const m=h.mana,w=g.spellcraftStoryCast('W');A.equal(h.mana,m-sc.inspect('011').mana);A.ok(w.text.includes('200 Meter')&&w.text.includes('durchdringt auch Metall')&&w.text.includes('SPOILER-GRENZE'));
+ const j=g.spellcraftStoryCast('J');A.ok(j.text.includes('4 Meter'));A.equal(h.mana,m-sc.inspect('011').mana-fusion.quote('pair:011:schwebefeld',50,1,{master:false}));
+ A.equal(g.spellcraftStoryCast('A'),null,'no seal, no anchor');s.spellcraft.seals={x:{id:'x',target:{kind:'story',district:'gosse',name:'Truhe'},grants:[]}};A.ok(g.spellcraftStoryCast('A').text.includes('Siegel'));
+ A.ok(g.spellcraftStoryCast('T').text.includes('Nachbilder'));
+});
+
