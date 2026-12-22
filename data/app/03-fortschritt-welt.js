@@ -295,7 +295,31 @@ const vcHomeHere=()=>S.loc===homeLoc()&&(!vcPlace()?S.safe===true:/\b(eigene[snr
 const vcSleepPlace=()=>vcHomeHere()?'home':S.safe&&/zimmer|kammer|camp|lagerplatz|schlafstelle|schlafplatz|bett|liege|verschlag|schlafsaal/.test(vcPlace())?'provided':null;
 const canSleep=()=>!S.combat&&!S.heist?.on&&!!vcSleepPlace();
 const vcHeistHere=()=>!S.combat&&!S.heist?.on&&(vcHomeHere()||/kneipe|taverne|schankraum|wirtshaus|gasthaus|steinkrug/.test(vcPlace())&&!/vor |straße|strasse|platz|gasse/.test(vcPlace()));
-const vcWorkshopHere=()=>!S.combat&&!!WORKSHOP[S.loc]&&/zauberwerkstatt|magierwerkstatt|magielabor|arkan(?:es|e)? labor|hextech[ -]?labor|werkstatt der magier|runenaltar|weihewerkstatt|steinkreis|schattenzirkel/.test(vcPlace())&&!/verlassen|geschlossen|zerstört/.test(vcPlace());
+// The existing district workshop registry is the authority for proper place
+// names. The parenthesized school scope is UI metadata, not part of a room.
+function spellcraftWorkshopName(loc){return String(WSN[loc]||'').replace(/\s+\([^)]*\)$/,'').trim();}
+const vcWorkshopHere=()=>{
+ const place=vcPlace().normalize('NFC').trim().replace(/\s+/g,' ');
+ if(S.combat||!WORKSHOP[S.loc]||!place||/verlassen|geschlossen|zerstört/.test(place)||/^(?:vor|vorplatz|außerhalb|neben|gegenüber|auf dem weg|auf der straße|in der nähe|vor der tür|vor dem eingang|hof vor|platz vor)\b/.test(place))return false;
+ // A specific registered facility belongs to its actual district; generic
+ // historical room descriptions remain accepted as before.
+ const registered=Object.keys(WSN).find(loc=>[WSN[loc],spellcraftWorkshopName(loc)].some(name=>name.toLowerCase()===place));
+ if(registered)return registered===S.loc;
+ return /zauberwerkstatt|magierwerkstatt|magielabor|arkan(?:es|e)? labor|hextech[ -]?labor|werkstatt der magier|runenaltar|weihewerkstatt|steinkreis|schattenzirkel/.test(place);
+};
+// A normal narrative request, not a second travel/teaching authority. No
+// location, mentor, time, entitlement, or inventory is set by this action.
+function spellcraftWorkshopVisitAvailable(){
+ return U.screen==='game'&&U.view==='story'&&[1,2,3].includes(U.slot)&&!!S?.persist?.run_id&&!!WORKSHOP[S.loc]&&!!spellcraftWorkshopName(S.loc)&&
+  !S.combat&&!S.suspendedCombat&&!S.persistPending&&!S.pending&&!S.talk&&!U.busy&&!U.play&&!U.saveConflict&&!U.hausWahl&&!S.flags?.hauswahl&&
+  !S.heist?.on&&!S.rc11Narrative?.vision&&!spellcraftReviewPaused()&&!spellcraftResearchEntryAvailable();
+}
+function spellcraftRequestWorkshopVisit(){
+ if(!spellcraftWorkshopVisitAvailable()||!spellcraftWorldActionAllowed()||$('#modal').classList.contains('on'))return false;
+ const place=spellcraftWorkshopName(S.loc),inside=vcWorkshopHere();
+ const say=inside?'Ich frage hier nach einem verfügbaren Lehrmeister für die Forschungswerkstatt.':'Ich suche '+place+' auf und frage nach einem verfügbaren Lehrmeister.';
+ dm({kind:'free',text:say,say});return true;
+}
 /*M5A*/IT.decke={n:'Trockene Wolldecke',ab:'Dk',k:'werkzeug',sh:[[0,0],[1,0]],tags:['Decke'],v:1,pd:'Eine zusätzliche, trockene Decke für kalte Nächte. Wird nicht verbraucht.'};
 const restPlace=()=>S.loc+(S.safe?':sicher':'');
 const restOk=()=>!S.combat&&!S.heist?.on&&(!!vcSleepPlace()||S.safe||vcHeistHere());
@@ -414,7 +438,7 @@ function envFor(hint){const g=s=>/öl|fackel|kerze|feuer|lampe|glut|ofen|pulver/
 function useEnv(i){const c=C(),x=(c.env||[])[i];if(!x||x.used)return false;x.used=1;const t=target();const r=check(x.all?'Athletik':'Akrobatik',x.all?'STR':'GES',12+Math.floor(H().level/4));clog(`Umgebung – ${x.n}: ${r.txt}`);
  if(r.ok){const tg=x.all?alive():[t].filter(Boolean);for(const e of tg)hitEnemy(e,(dice(x.d[0],x.d[1])+Math.floor(H().level/2))*(x.all?.75:1)*(r.n===20?2:1),x.el,{src:x.n,cond:x.cond||undefined})}else clog('Es misslingt – der Moment ist vorbei.');return true}
 function gCombat2Context(){const c=C(),b=globalThis.ValcrestInteractionBridge;if(!c?.g?.combat2||!b||c.charging)return null;return b.context(c.g.combat2,c.g,c.en,0);}
-function gCombat2Action(action){const c=C(),b=globalThis.ValcrestInteractionBridge,ctx=gCombat2Context();if(!ctx||!b)return false;const r=b.execute(ctx,action);if(!r.ok){clog(gCombat2Reason(r.reason));return false;}c.g.combat2=r.state;c.g.t=r.state.terrain;gCombat2Log(r.events);return true;}
+function gCombat2Action(action){const c=C(),b=globalThis.ValcrestInteractionBridge,ctx=gCombat2Context();if(!ctx||!b)return false;const r=b.execute(ctx,action);if(!r.ok){clog(gCombat2Reason(r.reason));return false;}const prior=c.g.combat2.objects;c.g.combat2=r.state;c.g.t=r.state.terrain;gCombat2Log(r.events);if(typeof spellcraftWardInteract==='function')spellcraftWardInteract(c,'friendly',r.events,prior);return true;}
 function gCombat2Reason(reason){return ({outOfReach:'Das Objekt ist nicht erreichbar.',missingTarget:'Kein passendes Objekt vorhanden.',noReachableTarget:'Kein passendes Objekt erreichbar.',requiresWater:'Du benötigst Wasser.',blockedDestination:'Das Zielfeld ist blockiert.',blockedRoute:'Der Weg darf nicht versperrt werden.',insufficientActions:'Keine Aktion verfügbar.',noOil:'Das Fass enthält kein verfügbares Öl.'})[reason]||'Diese Aktion ist derzeit nicht möglich.';}
 function gCombat2Buttons(options){return options.map(o=>'<button class="bt-item" data-a="combat2Act" data-v="'+esc(o.action.type)+'" data-id="'+esc(o.action.targetId)+'"><span>'+esc(o.objectName||o.name)+' ('+(o.x+1)+'/'+(o.y+1)+') – '+esc(o.label||globalThis.ValcrestInteractionBridge.labels[o.action.type])+'</span><span class="bt-cost">1 Aktion</span></button>').join('');}
 function envRow(){const c=C();const ctx=gCombat2Context();if(ctx){const options=globalThis.ValcrestInteractionBridge.options(ctx);return '<div class="small mute" style="margin:10px 0 6px">Umgebung nutzen</div><div class="bt-list">'+(options.length?gCombat2Buttons(options):'<span class="small mute">Keine erreichbare Objektaktion.</span>')+'</div>';}const l=(c.env||[]).map((x,i)=>[x,i]).filter(([x])=>!x.used);if(!l.length)return'';return`<div class="small mute" style="margin:10px 0 6px">Umgebung nutzen</div><div class="row">${l.map(([x,i])=>`<button class="sm" data-a="envUse" data-i="${i}">${esc(x.n)} <span class="small mute">${x.all?'alle':'Ziel'}${x.cond?' · '+COND[x.cond]:''}</span></button>`).join('')}</div>`}
@@ -819,7 +843,7 @@ function bossAct(e){const B=BOSSDEF[e.boss];if(!B)return false;const c=C(),L=e.L
  switch(e.boss){
   case'klinge':if(e.ambush){e.ambush=0;const got=hurtHero(Math.round((dice(e.dmg[0],e.dmg[1])+e.db)*2),'schatten',e);gCombat2EnemyHighlight(c,e,got>0?'hit':'blocked','power','schatten','Schattenstich');clog(`🗡 ${e.name} bricht aus den Schatten hervor: ${got} Schaden!`);if(heroCond('poisoned',3,e))gCombat2EnemyHighlight(c,e,'poison','power','schatten','Giftstich');return true}if(e.bc%3===1){e.ambush=1;gCombat2EnemyHighlight(c,e,'ambush','power','schatten','Schattenvorbereitung');clog(`⚠ ${e.name} verschmilzt mit den Schatten. Nächste Runde kommt ein vernichtender Stich – schütze dich oder betäube ihn!`);return true}return false;
   case'pirat':if(e.bc%4===2){const got=hurtHero(dice(3,8)+L,'blitz',e);gCombat2EnemyHighlight(c,e,got>0?'hit':'blocked','power','blitz','Sturmfrucht');clog(`⚡ ${e.name} entfesselt die Kraft der Sturmfrucht: ${got} Blitzschaden!`);return true}if(e.bc%3===0&&(e.sum||0)<3){e.sum=(e.sum||0)+1;bossSummon(e,'Enterpirat',Math.max(1,L-2),.7);return true}return false;
-  case'blob':{const r=2+Math.floor(L/3);if(e.hp<e.max){e.hp=Math.min(e.max,e.hp+r);gCombat2EnemyHighlight(c,e,'heal','power',e.el,'Regeneration',e.name);clog(`${e.name} regeneriert ${r} LP.`)}if(!e.split&&e.hp<e.max/2){e.split=1;const before=c.en.length;bossSummon(e,'Schleimklumpen',Math.max(1,L-3),.5);bossSummon(e,'Schleimklumpen',Math.max(1,L-3),.5);if(c.en.length>before)gCombat2EnemyHighlight(c,e,'split','power',e.el,'Schleimteilung',e.name);clog(`${e.name} spaltet sich!`)}if(e.bc%2===0&&(c.acid||0)<3){c.acid=(c.acid||0)+1;gCombat2EnemyHighlight(c,e,'corrode','power','natur','Ätzender Schleim');clog(`☣ Ätzender Schleim zerfrisst deine Rüstung: RK −${c.acid}.`)}return false}
+  case'blob':{const r=2+Math.floor(L/3);if(e.hp<e.max){e.hp=Math.min(e.max,e.hp+r);gCombat2EnemyHighlight(c,e,'heal','power',e.el,'Regeneration',e.name);clog(`${e.name} regeneriert ${r} LP.`)}if(!e.split&&e.hp<e.max/2){e.split=1;const before=c.en.length;bossSummon(e,'Schleimklumpen',Math.max(1,L-3),.5);bossSummon(e,'Schleimklumpen',Math.max(1,L-3),.5);if(c.en.length>before)gCombat2EnemyHighlight(c,e,'split','power',e.el,'Schleimteilung',e.name);clog(`${e.name} spaltet sich!`)}if(e.bc%2===0&&(c.acid||0)<3){c.acid=(c.acid||0)+1;c.heroCorr={level:c.acid,remaining:3};gCombat2EnemyHighlight(c,e,'corrode','power','natur','Ätzender Schleim');clog(`☣ Ätzender Schleim zerfrisst deine Rüstung: RK −${c.acid}.`)}return false}
   case'mech':if(!e.eject&&e.hp<e.max/2){e.eject=1;const pilot=bossSummon(e,'Professor Ignaz Kurbelkopf',L,.6);if(pilot){pilot.ranged=true;gCombat2EnemyHighlight(c,e,'eject','power',e.el,'Mech-Ausstieg',pilot.name);}clog('Die Kuppel des Mechs zerspringt – der Professor springt fluchend heraus und feuert mit einer Hextech-Pistole!')}if(e.bc%3===0){const got=hurtHero(dice(2,10)+L,'feuer',e);gCombat2EnemyHighlight(c,e,got>0?'hit':'blocked','power','feuer','Kanonensalve');clog(`💥 Kanonensalve des Mechs: ${got} Feuerschaden!`);return true}return false;
   case'orc':if((e.rage||0)<6){e.rage=(e.rage||0)+1;e.db++;gCombat2EnemyHighlight(c,e,'rage','power',e.el,'Raserei',e.name);clog(`${e.name} gerät tiefer in Raserei (Schaden +${e.rage}).`)}if(!e.w1&&e.hp<e.max*.6){e.w1=1;bossSummon(e,'Ork-Krieger',Math.max(1,L-2));bossSummon(e,'Ork-Krieger',Math.max(1,L-2));return true}if(!e.w2&&e.hp<e.max*.3){e.w2=1;bossSummon(e,'Ork-Schamane',Math.max(1,L-2));return true}return false}
  return false}

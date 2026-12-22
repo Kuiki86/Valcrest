@@ -1,0 +1,6377 @@
+{
+ "controlled_constructs": {
+  "values": {
+   "rules#source": "function rules(spell,rank){if(hybrids.has(spell))spell=WEAPON;if(eye(spell))spell=EYE;ok(spells.includes(spell)&&int(rank,1,5),'INVALID_CONSTRUCT_RANK');let k=rank-1;if(spell===HAND)return {count:rank===5?2:1,hp:[15,20,25,30,40][k],dice:[3,3,4,4,5][k],sides:8,movement:[3,4,4,5,6][k],range:[5,6,7,8,10][k],duration:[4,4,5,5,6][k],minutes:[5,10,15,20,30][k]};if(spell===EYE)return {count:rank===5?2:1,movement:4,rangeMeters:[25,50,100,200,500][k],radius:5,duration:5,minutes:rank===5?60:15};return {count:rank===5?2:1,dice:[2,3,3,3,4][k],sides:[8,6,8,8,8][k],movement:[3,3,4,4,5][k],range:rank+5,duration:[3,3,4,4,5][k]};}"
+  },
+  "calls": {
+   "rules[\"006\",1]": {
+    "r": {
+     "count": 1,
+     "hp": 15,
+     "dice": 3,
+     "sides": 8,
+     "movement": 3,
+     "range": 5,
+     "duration": 4,
+     "minutes": 5
+    }
+   },
+   "rules[\"006\",2]": {
+    "r": {
+     "count": 1,
+     "hp": 20,
+     "dice": 3,
+     "sides": 8,
+     "movement": 4,
+     "range": 6,
+     "duration": 4,
+     "minutes": 10
+    }
+   },
+   "rules[\"006\",3]": {
+    "r": {
+     "count": 1,
+     "hp": 25,
+     "dice": 4,
+     "sides": 8,
+     "movement": 4,
+     "range": 7,
+     "duration": 5,
+     "minutes": 15
+    }
+   },
+   "rules[\"006\",4]": {
+    "r": {
+     "count": 1,
+     "hp": 30,
+     "dice": 4,
+     "sides": 8,
+     "movement": 5,
+     "range": 8,
+     "duration": 5,
+     "minutes": 20
+    }
+   },
+   "rules[\"006\",5]": {
+    "r": {
+     "count": 2,
+     "hp": 40,
+     "dice": 5,
+     "sides": 8,
+     "movement": 6,
+     "range": 10,
+     "duration": 6,
+     "minutes": 30
+    }
+   },
+   "rules[\"008\",1]": {
+    "r": {
+     "count": 1,
+     "movement": 4,
+     "rangeMeters": 25,
+     "radius": 5,
+     "duration": 5,
+     "minutes": 15
+    }
+   },
+   "rules[\"008\",2]": {
+    "r": {
+     "count": 1,
+     "movement": 4,
+     "rangeMeters": 50,
+     "radius": 5,
+     "duration": 5,
+     "minutes": 15
+    }
+   },
+   "rules[\"008\",3]": {
+    "r": {
+     "count": 1,
+     "movement": 4,
+     "rangeMeters": 100,
+     "radius": 5,
+     "duration": 5,
+     "minutes": 15
+    }
+   },
+   "rules[\"008\",4]": {
+    "r": {
+     "count": 1,
+     "movement": 4,
+     "rangeMeters": 200,
+     "radius": 5,
+     "duration": 5,
+     "minutes": 15
+    }
+   },
+   "rules[\"008\",5]": {
+    "r": {
+     "count": 2,
+     "movement": 4,
+     "rangeMeters": 500,
+     "radius": 5,
+     "duration": 5,
+     "minutes": 60
+    }
+   },
+   "rules[\"010\",1]": {
+    "r": {
+     "count": 1,
+     "dice": 2,
+     "sides": 8,
+     "movement": 3,
+     "range": 6,
+     "duration": 3
+    }
+   },
+   "rules[\"010\",2]": {
+    "r": {
+     "count": 1,
+     "dice": 3,
+     "sides": 6,
+     "movement": 3,
+     "range": 7,
+     "duration": 3
+    }
+   },
+   "rules[\"010\",3]": {
+    "r": {
+     "count": 1,
+     "dice": 3,
+     "sides": 8,
+     "movement": 4,
+     "range": 8,
+     "duration": 4
+    }
+   },
+   "rules[\"010\",4]": {
+    "r": {
+     "count": 1,
+     "dice": 3,
+     "sides": 8,
+     "movement": 4,
+     "range": 9,
+     "duration": 4
+    }
+   },
+   "rules[\"010\",5]": {
+    "r": {
+     "count": 2,
+     "dice": 4,
+     "sides": 8,
+     "movement": 5,
+     "range": 10,
+     "duration": 5
+    }
+   }
+  }
+ },
+ "fusion_engine": {
+  "values": {
+   "quote#source": "function quote(id,harmony,rank,options){\n const p=catalog.get(id);\n if(!p?.form)return sc.quoteFusion(id,harmony,rank,options);\n if(!Number.isInteger(rank)||rank<1||rank>5)throw Error('INVALID_RANK');\n return sc.inspect(p.core).mana;\n}"
+  },
+  "calls": {
+   "quote[\"form:015:flaeche\",50,1,{\"master\":false}]": {
+    "r": 8
+   },
+   "quote[\"form:015:flaeche\",50,2,{\"master\":false}]": {
+    "r": 8
+   },
+   "quote[\"form:015:flaeche\",50,3,{\"master\":false}]": {
+    "r": 8
+   },
+   "quote[\"form:015:flaeche\",50,4,{\"master\":false}]": {
+    "r": 8
+   },
+   "quote[\"form:016:flaeche\",50,1,{\"master\":false}]": {
+    "r": 2
+   },
+   "quote[\"form:016:flaeche\",50,2,{\"master\":false}]": {
+    "r": 2
+   },
+   "quote[\"form:016:flaeche\",50,3,{\"master\":false}]": {
+    "r": 2
+   },
+   "quote[\"form:016:flaeche\",50,4,{\"master\":false}]": {
+    "r": 2
+   },
+   "quote[\"pair:002:009\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:002:018\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:002:018\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:002:018\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:002:018\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:002:ERK-02\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:002:ERK-02\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:002:ERK-02\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:002:ERK-02\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:002:ERK-03\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:002:ERK-03\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:002:ERK-03\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:002:ERK-03\",50,4,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:004:009\",50,2,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:004:015\",50,1,{\"master\":false}]": {
+    "r": 14
+   },
+   "quote[\"pair:004:015\",50,2,{\"master\":false}]": {
+    "r": 14
+   },
+   "quote[\"pair:004:019\",50,1,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:004:019\",50,2,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:004:019\",50,3,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:004:019\",50,4,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:004:ERK-01:ALT-071\",50,1,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:004:ERK-02\",50,1,{\"master\":false}]": {
+    "r": 11
+   },
+   "quote[\"pair:004:ERK-02\",50,2,{\"master\":false}]": {
+    "r": 11
+   },
+   "quote[\"pair:004:ERK-02\",50,3,{\"master\":false}]": {
+    "r": 11
+   },
+   "quote[\"pair:004:ERK-02\",50,4,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:004:heiligeslicht\",50,1,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:006:012\",50,1,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:006:012\",50,2,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:006:012\",50,3,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:006:012\",50,4,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:006:016\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:006:016\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:006:016\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:006:016\",50,4,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:008:ERK-01\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:008:ERK-01\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:008:ERK-01\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:008:ERK-01\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:009:015\",50,2,{\"master\":false}]": {
+    "r": 11
+   },
+   "quote[\"pair:009:016\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:016\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:016\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:016\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:009:ERK-01\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:ERK-01\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:ERK-01\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:ERK-01\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:009:ERK-02\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:009:heiligeslicht\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:heiligeslicht\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:heiligeslicht\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:heiligeslicht\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:todesgriff\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:009:todesgriff\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:009:todesgriff\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:009:todesgriff\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:009:trugbild\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:009:zeitriss\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:011:018\",50,1,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:011:018\",50,2,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:011:018\",50,3,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:011:018\",50,4,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:011:ERK-02\",50,1,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:011:ERK-02\",50,2,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:011:ERK-02\",50,3,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:011:ERK-02\",50,4,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:011:schwebefeld\",50,1,{\"master\":false}]": {
+    "r": 11
+   },
+   "quote[\"pair:012:018:ALT-029\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:012:018:ALT-029\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:012:018:ALT-029\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:012:018:ALT-029\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:012:018:ALT-051\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:012:018:ALT-051\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:012:018:ALT-051\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:012:018:ALT-051\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:012:ERK-01\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:012:ERK-01\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:012:natur_heilung\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:012:natur_heilung\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:012:steinhaut\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:012:steinhaut\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:012:sturmruf\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:012:sturmruf\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:015:ERK-01:ALT-036\",50,1,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:ERK-01:ALT-036\",50,2,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:ERK-01:ALT-036\",50,3,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:ERK-01:ALT-036\",50,4,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:ERK-01:ALT-066\",50,1,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:ERK-01:ALT-066\",50,2,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:ERK-01:ALT-066\",50,3,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:ERK-01:ALT-066\",50,4,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:G-034\",50,1,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:015:G-034\",50,2,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:015:G-034\",50,3,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:015:G-034\",50,4,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:015:frostsplitter\",50,1,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:funke\",50,1,{\"master\":false}]": {
+    "r": 10
+   },
+   "quote[\"pair:015:giftklinge\",50,1,{\"master\":false}]": {
+    "r": 9
+   },
+   "quote[\"pair:015:hexblitz\",50,1,{\"master\":false}]": {
+    "r": 11
+   },
+   "quote[\"pair:016:arkanschild\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:funke\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:funke\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:funke\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:funke\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:hexblitz:ALT-043\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:016:hexblitz:ALT-043\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:016:hexblitz:ALT-043\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:016:hexblitz:ALT-043\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:hexblitz:ALT-047\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:016:hexblitz:ALT-047\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:016:hexblitz:ALT-047\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:016:hexblitz:ALT-047\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:natur_heilung\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:natur_heilung\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:natur_heilung\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:natur_heilung\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:steinhaut\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:steinhaut\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:steinhaut\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:steinhaut\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:016:zeitschleife\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:018:G-034\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:018:G-034\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:018:G-034\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:018:G-034\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:018:hast\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:018:hast\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:018:hast\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:018:hast\",50,4,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:018:loafluch\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:018:loafluch\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:018:loafluch\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:018:loafluch\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:018:tiergeist\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:018:tiergeist\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:018:tiergeist\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:018:tiergeist\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:019:lebensband\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:lebensband\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:lebensband\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:lebensband\",50,4,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:natur_heilung\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:natur_heilung\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:natur_heilung\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:natur_heilung\",50,4,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:verwirrung\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:verwirrung\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:verwirrung\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:019:verwirrung\",50,4,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:ERK-01:ERK-02\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:ERK-01:ERK-02\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:ERK-01:ERK-02\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:ERK-01:ERK-02\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:ERK-01:heiligeslicht\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:ERK-01:heiligeslicht\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:ERK-01:heiligeslicht\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:ERK-01:heiligeslicht\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:ERK-01:natur_heilung\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:ERK-01:natur_heilung\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:ERK-01:natur_heilung\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:ERK-01:natur_heilung\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:ERK-01:steinhaut\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:ERK-01:steinhaut\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:ERK-01:steinhaut\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:ERK-01:steinhaut\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:ERK-01:trugbild\",50,1,{\"master\":false}]": {
+    "r": 3
+   },
+   "quote[\"pair:ERK-01:trugbild\",50,2,{\"master\":false}]": {
+    "r": 3
+   },
+   "quote[\"pair:ERK-01:trugbild\",50,3,{\"master\":false}]": {
+    "r": 3
+   },
+   "quote[\"pair:ERK-01:trugbild\",50,4,{\"master\":false}]": {
+    "r": 3
+   },
+   "quote[\"pair:ERK-02:ERK-03\",50,2,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:ERK-02:G-034\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:ERK-02:G-034\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:ERK-02:G-034\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:ERK-02:G-034\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:ERK-02:hexblitz\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:ERK-02:hexblitz\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:ERK-02:hexblitz\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:ERK-02:hexblitz\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:ERK-02:natur_heilung\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:ERK-02:natur_heilung\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:ERK-02:natur_heilung\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:ERK-02:natur_heilung\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:ERK-02:trugbild\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:ERK-02:trugbild\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:ERK-02:trugbild\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:ERK-02:trugbild\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:ERK-03:natur_heilung\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:ERK-03:natur_heilung\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:ERK-03:natur_heilung\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:ERK-03:natur_heilung\",50,4,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:G-023:natur_heilung\",50,1,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:G-023:natur_heilung\",50,2,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:G-023:natur_heilung\",50,3,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:G-023:natur_heilung\",50,4,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:G-023:steinhaut\",50,1,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:G-023:steinhaut\",50,2,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:G-023:steinhaut\",50,3,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:G-023:steinhaut\",50,4,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:G-023:sturmruf\",50,1,{\"master\":false}]": {
+    "r": 8
+   },
+   "quote[\"pair:G-023:sturmruf\",50,2,{\"master\":false}]": {
+    "r": 8
+   },
+   "quote[\"pair:G-023:sturmruf\",50,3,{\"master\":false}]": {
+    "r": 8
+   },
+   "quote[\"pair:G-023:sturmruf\",50,4,{\"master\":false}]": {
+    "r": 7
+   },
+   "quote[\"pair:G-023:trugbild\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:G-023:trugbild\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:G-023:trugbild\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:G-023:trugbild\",50,4,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:G-034:arkanschild\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:arkanschild\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:arkanschild\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:arkanschild\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:kraftstoss\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:kraftstoss\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:kraftstoss\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:G-034:kraftstoss\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:arkanschild:blutpakt\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:blutpakt\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:blutpakt\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:blutpakt\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:dornen\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:arkanschild:dornen\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:arkanschild:dornen\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:arkanschild:dornen\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:frostsplitter\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:frostsplitter\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:frostsplitter\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:frostsplitter\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:funke\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:funke\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:funke\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:funke\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:funkenkugel\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:funkenkugel\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:funkenkugel\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:funkenkugel\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:heiligeslicht\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:heiligeslicht\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:heiligeslicht\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:heiligeslicht\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:klingensturm\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:klingensturm\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:klingensturm\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:klingensturm\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:leerenblick\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:arkanschild:leerenblick\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:arkanschild:leerenblick\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:arkanschild:leerenblick\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:loafluch\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:loafluch\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:loafluch\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:loafluch\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:runenwall\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:runenwall\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:runenwall\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:runenwall\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:segensklinge\",50,1,{\"master\":false}]": {
+    "r": 3
+   },
+   "quote[\"pair:arkanschild:segensklinge\",50,2,{\"master\":false}]": {
+    "r": 3
+   },
+   "quote[\"pair:arkanschild:segensklinge\",50,3,{\"master\":false}]": {
+    "r": 3
+   },
+   "quote[\"pair:arkanschild:segensklinge\",50,4,{\"master\":false}]": {
+    "r": 3
+   },
+   "quote[\"pair:arkanschild:steinhaut\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:steinhaut\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:steinhaut\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:arkanschild:steinhaut\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:feuerball:leichenexplosion\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:feuerball:leichenexplosion\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:feuerball:leichenexplosion\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:feuerball:leichenexplosion\",50,4,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:giftklinge:leichenexplosion\",50,1,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:giftklinge:leichenexplosion\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:giftklinge:leichenexplosion\",50,3,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:giftklinge:leichenexplosion\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:heiligeslicht:natur_heilung\",50,2,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:heiligeslicht:umlenkfeld\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:heiligeslicht:umlenkfeld\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:heiligeslicht:umlenkfeld\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:heiligeslicht:umlenkfeld\",50,4,{\"master\":false}]": {
+    "r": 4
+   },
+   "quote[\"pair:hexblitz:kraftzug\",50,1,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:hexblitz:kraftzug\",50,2,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:hexblitz:kraftzug\",50,3,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:hexblitz:kraftzug\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:schwerefeld:umlenkfeld\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:schwerefeld:umlenkfeld\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:schwerefeld:umlenkfeld\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:schwerefeld:umlenkfeld\",50,4,{\"master\":false}]": {
+    "r": 5
+   },
+   "quote[\"pair:zeitriss:zeitschleife\",50,1,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:zeitriss:zeitschleife\",50,2,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:zeitriss:zeitschleife\",50,3,{\"master\":false}]": {
+    "r": 6
+   },
+   "quote[\"pair:zeitriss:zeitschleife\",50,4,{\"master\":false}]": {
+    "r": 6
+   }
+  }
+ },
+ "fusion_rules": {
+  "values": {
+   "insightLimits#source": "function insightLimits(p,rank){\n const area=p.cores[0]==='ERK-02';\n return {remote:p.effect==='knownLife',range:area?2+rank:1,subjects:area?rank+1:1};\n}",
+   "modifiers#source": "function modifiers(s,k,h){\n ok(h?.authorized===true&&s.actors[k]?.hp>0,'INVALID_MODIFIER_TARGET');\n const b=require('./strengthening_engine').active(s,k),v=s.vitality?.[k],result={};\n if(b?.effect==='GES')result.movement=b.rank;\n if(b?.effect==='grip')result.handStrength=b.rank;\n if(b?.effect==='INT')result.mentalCheck=b.rank;\n if(!v||v.suppressed||require('./nullzone_engine').contains(s,s.actors[k].position))return result;\n if(v.effect==='steadfast')Object.assign(result,{stunResistance:v.rank,pushResistance:v.rank});\n if(v.effect==='light'&&h.undeadContact===true)result.lightDamage=v.rank;\n if(v.effect==='sharing'&&h.shares){\n  ok(h.redirected===false,'RECURSIVE_DAMAGE');\n  const members=Object.values(s.vitality).filter(t=>t.effect==='sharing'&&t.link===v.link&&!t.suppressed&&s.actors[t.targetId].hp>0);\n  result.shares=require('./vitality_engine').validateShares(h.amount,h.shares,members.map(x=>x.targetId));\n }\n return result;\n}"
+  },
+  "calls": {
+   "insightLimits[{\"cores\":[\"ERK-01\",\"008\"],\"effect\":\"microstructure\"},1]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"008\"],\"effect\":\"microstructure\"},2]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"008\"],\"effect\":\"microstructure\"},3]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"008\"],\"effect\":\"microstructure\"},4]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"009\"],\"effect\":\"script\"},1]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"009\"],\"effect\":\"script\"},2]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"009\"],\"effect\":\"script\"},3]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"009\"],\"effect\":\"script\"},4]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"heiligeslicht\"],\"effect\":\"spectrum\"},1]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"heiligeslicht\"],\"effect\":\"spectrum\"},2]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"heiligeslicht\"],\"effect\":\"spectrum\"},3]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"heiligeslicht\"],\"effect\":\"spectrum\"},4]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"natur_heilung\"],\"effect\":\"vitals\"},1]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"natur_heilung\"],\"effect\":\"vitals\"},2]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"natur_heilung\"],\"effect\":\"vitals\"},3]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"natur_heilung\"],\"effect\":\"vitals\"},4]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"steinhaut\"],\"effect\":\"fatigue\"},1]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"steinhaut\"],\"effect\":\"fatigue\"},2]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"steinhaut\"],\"effect\":\"fatigue\"},3]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"steinhaut\"],\"effect\":\"fatigue\"},4]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"trugbild\"],\"effect\":\"illusion\"},1]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"trugbild\"],\"effect\":\"illusion\"},2]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"trugbild\"],\"effect\":\"illusion\"},3]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-01\",\"trugbild\"],\"effect\":\"illusion\"},4]": {
+    "r": {
+     "remote": false,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"011\"],\"effect\":\"rift\"},1]": {
+    "r": {
+     "remote": false,
+     "range": 3,
+     "subjects": 2
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"011\"],\"effect\":\"rift\"},2]": {
+    "r": {
+     "remote": false,
+     "range": 4,
+     "subjects": 3
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"011\"],\"effect\":\"rift\"},3]": {
+    "r": {
+     "remote": false,
+     "range": 5,
+     "subjects": 4
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"011\"],\"effect\":\"rift\"},4]": {
+    "r": {
+     "remote": false,
+     "range": 6,
+     "subjects": 5
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"ERK-01\"],\"effect\":\"outline\"},1]": {
+    "r": {
+     "remote": false,
+     "range": 3,
+     "subjects": 2
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"ERK-01\"],\"effect\":\"outline\"},2]": {
+    "r": {
+     "remote": false,
+     "range": 4,
+     "subjects": 3
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"ERK-01\"],\"effect\":\"outline\"},3]": {
+    "r": {
+     "remote": false,
+     "range": 5,
+     "subjects": 4
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"ERK-01\"],\"effect\":\"outline\"},4]": {
+    "r": {
+     "remote": false,
+     "range": 6,
+     "subjects": 5
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"hexblitz\"],\"effect\":\"hextech\"},1]": {
+    "r": {
+     "remote": false,
+     "range": 3,
+     "subjects": 2
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"hexblitz\"],\"effect\":\"hextech\"},2]": {
+    "r": {
+     "remote": false,
+     "range": 4,
+     "subjects": 3
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"hexblitz\"],\"effect\":\"hextech\"},3]": {
+    "r": {
+     "remote": false,
+     "range": 5,
+     "subjects": 4
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"hexblitz\"],\"effect\":\"hextech\"},4]": {
+    "r": {
+     "remote": false,
+     "range": 6,
+     "subjects": 5
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"natur_heilung\"],\"effect\":\"life\"},1]": {
+    "r": {
+     "remote": false,
+     "range": 3,
+     "subjects": 2
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"natur_heilung\"],\"effect\":\"life\"},2]": {
+    "r": {
+     "remote": false,
+     "range": 4,
+     "subjects": 3
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"natur_heilung\"],\"effect\":\"life\"},3]": {
+    "r": {
+     "remote": false,
+     "range": 5,
+     "subjects": 4
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"natur_heilung\"],\"effect\":\"life\"},4]": {
+    "r": {
+     "remote": false,
+     "range": 6,
+     "subjects": 5
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"trugbild\"],\"effect\":\"veilTrace\"},1]": {
+    "r": {
+     "remote": false,
+     "range": 3,
+     "subjects": 2
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"trugbild\"],\"effect\":\"veilTrace\"},2]": {
+    "r": {
+     "remote": false,
+     "range": 4,
+     "subjects": 3
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"trugbild\"],\"effect\":\"veilTrace\"},3]": {
+    "r": {
+     "remote": false,
+     "range": 5,
+     "subjects": 4
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-02\",\"trugbild\"],\"effect\":\"veilTrace\"},4]": {
+    "r": {
+     "remote": false,
+     "range": 6,
+     "subjects": 5
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-03\",\"natur_heilung\"],\"effect\":\"knownLife\"},1]": {
+    "r": {
+     "remote": true,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-03\",\"natur_heilung\"],\"effect\":\"knownLife\"},2]": {
+    "r": {
+     "remote": true,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-03\",\"natur_heilung\"],\"effect\":\"knownLife\"},3]": {
+    "r": {
+     "remote": true,
+     "range": 1,
+     "subjects": 1
+    }
+   },
+   "insightLimits[{\"cores\":[\"ERK-03\",\"natur_heilung\"],\"effect\":\"knownLife\"},4]": {
+    "r": {
+     "remote": true,
+     "range": 1,
+     "subjects": 1
+    }
+   }
+  }
+ },
+ "illusion_engine": {
+  "values": {
+   "rules#source": "(spell,rank)=>{ok(int(rank,1,5)&&[DOUBLE,VEIL,SCENE].includes(spell),'INVALID_ILLUSION_RANK');return {rounds:spell===SCENE?5:3,worldMinutes:spell===SCENE?(rank===5?1440:60):10,side:spell===SCENE?(rank===5?7:rank>=3?5:3):1,range:spell===SCENE?6:null,decoys:spell===DOUBLE?(rank===5?2:1):0,channels:spell===SCENE?['visual',...(rank>=2?['sound']:[]),...(rank>=3?['smell','temperature']:[]),...(rank>=4?['touch']:[])]:spell===DOUBLE?['visual',...(rank>=3?['speech']:[])]:['visual'],stealth:spell===VEIL?rank:0,decoyMovement:spell===DOUBLE&&rank>=2,decoySpeech:spell===DOUBLE&&rank>=3,sensoryRelay:spell===DOUBLE&&rank>=4};}"
+  },
+  "calls": {
+   "rules[\"001\",1]": {
+    "r": {
+     "rounds": 3,
+     "worldMinutes": 10,
+     "side": 1,
+     "range": null,
+     "decoys": 1,
+     "channels": [
+      "visual"
+     ],
+     "stealth": 0,
+     "decoyMovement": false,
+     "decoySpeech": false,
+     "sensoryRelay": false
+    }
+   },
+   "rules[\"001\",2]": {
+    "r": {
+     "rounds": 3,
+     "worldMinutes": 10,
+     "side": 1,
+     "range": null,
+     "decoys": 1,
+     "channels": [
+      "visual"
+     ],
+     "stealth": 0,
+     "decoyMovement": true,
+     "decoySpeech": false,
+     "sensoryRelay": false
+    }
+   },
+   "rules[\"001\",3]": {
+    "r": {
+     "rounds": 3,
+     "worldMinutes": 10,
+     "side": 1,
+     "range": null,
+     "decoys": 1,
+     "channels": [
+      "visual",
+      "speech"
+     ],
+     "stealth": 0,
+     "decoyMovement": true,
+     "decoySpeech": true,
+     "sensoryRelay": false
+    }
+   },
+   "rules[\"001\",4]": {
+    "r": {
+     "rounds": 3,
+     "worldMinutes": 10,
+     "side": 1,
+     "range": null,
+     "decoys": 1,
+     "channels": [
+      "visual",
+      "speech"
+     ],
+     "stealth": 0,
+     "decoyMovement": true,
+     "decoySpeech": true,
+     "sensoryRelay": true
+    }
+   },
+   "rules[\"001\",5]": {
+    "r": {
+     "rounds": 3,
+     "worldMinutes": 10,
+     "side": 1,
+     "range": null,
+     "decoys": 2,
+     "channels": [
+      "visual",
+      "speech"
+     ],
+     "stealth": 0,
+     "decoyMovement": true,
+     "decoySpeech": true,
+     "sensoryRelay": true
+    }
+   },
+   "rules[\"007\",1]": {
+    "r": {
+     "rounds": 5,
+     "worldMinutes": 60,
+     "side": 3,
+     "range": 6,
+     "decoys": 0,
+     "channels": [
+      "visual"
+     ],
+     "stealth": 0,
+     "decoyMovement": false,
+     "decoySpeech": false,
+     "sensoryRelay": false
+    }
+   },
+   "rules[\"007\",2]": {
+    "r": {
+     "rounds": 5,
+     "worldMinutes": 60,
+     "side": 3,
+     "range": 6,
+     "decoys": 0,
+     "channels": [
+      "visual",
+      "sound"
+     ],
+     "stealth": 0,
+     "decoyMovement": false,
+     "decoySpeech": false,
+     "sensoryRelay": false
+    }
+   },
+   "rules[\"007\",3]": {
+    "r": {
+     "rounds": 5,
+     "worldMinutes": 60,
+     "side": 5,
+     "range": 6,
+     "decoys": 0,
+     "channels": [
+      "visual",
+      "sound",
+      "smell",
+      "temperature"
+     ],
+     "stealth": 0,
+     "decoyMovement": false,
+     "decoySpeech": false,
+     "sensoryRelay": false
+    }
+   },
+   "rules[\"007\",4]": {
+    "r": {
+     "rounds": 5,
+     "worldMinutes": 60,
+     "side": 5,
+     "range": 6,
+     "decoys": 0,
+     "channels": [
+      "visual",
+      "sound",
+      "smell",
+      "temperature",
+      "touch"
+     ],
+     "stealth": 0,
+     "decoyMovement": false,
+     "decoySpeech": false,
+     "sensoryRelay": false
+    }
+   },
+   "rules[\"007\",5]": {
+    "r": {
+     "rounds": 5,
+     "worldMinutes": 1440,
+     "side": 7,
+     "range": 6,
+     "decoys": 0,
+     "channels": [
+      "visual",
+      "sound",
+      "smell",
+      "temperature",
+      "touch"
+     ],
+     "stealth": 0,
+     "decoyMovement": false,
+     "decoySpeech": false,
+     "sensoryRelay": false
+    }
+   },
+   "rules[\"V-024\",1]": {
+    "r": {
+     "rounds": 3,
+     "worldMinutes": 10,
+     "side": 1,
+     "range": null,
+     "decoys": 0,
+     "channels": [
+      "visual"
+     ],
+     "stealth": 1,
+     "decoyMovement": false,
+     "decoySpeech": false,
+     "sensoryRelay": false
+    }
+   },
+   "rules[\"V-024\",2]": {
+    "r": {
+     "rounds": 3,
+     "worldMinutes": 10,
+     "side": 1,
+     "range": null,
+     "decoys": 0,
+     "channels": [
+      "visual"
+     ],
+     "stealth": 2,
+     "decoyMovement": false,
+     "decoySpeech": false,
+     "sensoryRelay": false
+    }
+   },
+   "rules[\"V-024\",3]": {
+    "r": {
+     "rounds": 3,
+     "worldMinutes": 10,
+     "side": 1,
+     "range": null,
+     "decoys": 0,
+     "channels": [
+      "visual"
+     ],
+     "stealth": 3,
+     "decoyMovement": false,
+     "decoySpeech": false,
+     "sensoryRelay": false
+    }
+   },
+   "rules[\"V-024\",4]": {
+    "r": {
+     "rounds": 3,
+     "worldMinutes": 10,
+     "side": 1,
+     "range": null,
+     "decoys": 0,
+     "channels": [
+      "visual"
+     ],
+     "stealth": 4,
+     "decoyMovement": false,
+     "decoySpeech": false,
+     "sensoryRelay": false
+    }
+   },
+   "rules[\"V-024\",5]": {
+    "r": {
+     "rounds": 3,
+     "worldMinutes": 10,
+     "side": 1,
+     "range": null,
+     "decoys": 0,
+     "channels": [
+      "visual"
+     ],
+     "stealth": 5,
+     "decoyMovement": false,
+     "decoySpeech": false,
+     "sensoryRelay": false
+    }
+   }
+  }
+ },
+ "imperative_engine": {
+  "values": {
+   "SPELL": "018",
+   "rules#source": "function rules(rank){ok(int(rank,1,5),'INVALID_RANK');return {range:rank+2,commands:unlock.slice(0,rank).flat(),immunityRounds:2};}"
+  },
+  "calls": {
+   "rules[1]": {
+    "r": {
+     "range": 3,
+     "commands": [
+      "halt",
+      "komm"
+     ],
+     "immunityRounds": 2
+    }
+   },
+   "rules[2]": {
+    "r": {
+     "range": 4,
+     "commands": [
+      "halt",
+      "komm",
+      "flieh",
+      "knie"
+     ],
+     "immunityRounds": 2
+    }
+   },
+   "rules[3]": {
+    "r": {
+     "range": 5,
+     "commands": [
+      "halt",
+      "komm",
+      "flieh",
+      "knie",
+      "lass-fallen",
+      "schweig"
+     ],
+     "immunityRounds": 2
+    }
+   },
+   "rules[4]": {
+    "r": {
+     "range": 6,
+     "commands": [
+      "halt",
+      "komm",
+      "flieh",
+      "knie",
+      "lass-fallen",
+      "schweig",
+      "oeffne",
+      "schliesse",
+      "sieh-weg"
+     ],
+     "immunityRounds": 2
+    }
+   },
+   "rules[5]": {
+    "r": {
+     "range": 7,
+     "commands": [
+      "halt",
+      "komm",
+      "flieh",
+      "knie",
+      "lass-fallen",
+      "schweig",
+      "oeffne",
+      "schliesse",
+      "sieh-weg",
+      "schlaf"
+     ],
+     "immunityRounds": 2
+    }
+   }
+  }
+ },
+ "impulse_geometry": {
+  "values": {
+   "net#source": "function net(activeFields,p){\n let east=0,west=0,north=0,south=0;\n for(const e of activeFields){const q=rules(e.rank);if(distance(p,e.center)>q.radius||distance(p,e.center)===0)continue;\n  if(!['pull','push'].includes(e.mode)||![e.center.x,e.center.y,p.x,p.y].every(v=>Number.isInteger(v)&&v>=0&&v<=31))throw Error('INVALID_FORCE_DIRECTION');\n  const sign=e.mode==='pull'?-1:1,x=Math.sign(p.x-e.center.x)*sign,y=Math.sign(p.y-e.center.y)*sign;\n  if(x>0)east=Math.max(east,q.budget);if(x<0)west=Math.max(west,q.budget);if(y>0)south=Math.max(south,q.budget);if(y<0)north=Math.max(north,q.budget);\n }\n return {x:east-west,y:south-north};\n}",
+   "rules#source": "function rules(rank){\n if(!Number.isInteger(rank)||rank<1||rank>5)throw Error('INVALID_RANK');\n return {radius:[2,2,3,3,4][rank-1],range:rank+4,budget:[1,1,2,2,3][rank-1],duration:[4,4,5,5,6][rank-1]};\n}"
+  },
+  "calls": {
+   "net[[],{\"x\":0,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":0,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":0,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":0,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":0,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":0,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":0,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":0,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":0,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":0,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":1,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":1,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":1,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":1,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":1,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":1,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":1,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":1,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":1,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":1,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":2,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":2,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":2,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":2,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":2,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":2,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":2,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":2,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":2,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":2,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":3,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":3,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":3,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":3,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":3,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":3,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":3,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":3,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":3,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":3,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":4,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":4,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":4,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":4,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":4,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":4,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":4,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":4,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":4,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":4,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":5,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":5,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":5,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":5,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":5,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":5,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":5,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":5,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":5,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":5,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":6,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":6,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":6,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":6,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":6,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":6,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":6,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":6,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":6,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":6,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":7,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":7,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":7,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":7,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":7,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":7,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":7,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":7,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":7,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":7,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":8,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":8,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":8,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":8,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":8,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":8,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":8,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":8,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":8,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":8,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":9,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":9,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":9,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":9,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":9,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":9,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":9,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":9,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":9,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[],{\"x\":9,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":3,\"center\":{\"x\":3,\"y\":3},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":2,\"y\":4},\"mode\":\"push\"},{\"rank\":1,\"center\":{\"x\":5,\"y\":4},\"mode\":\"push\"}],{\"x\":4,\"y\":4}]": {
+    "r": {
+     "x": 2,
+     "y": 2
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":0,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":0,\"y\":1}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":0,\"y\":2}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":0,\"y\":3}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":0,\"y\":4}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":0,\"y\":5}]": {
+    "r": {
+     "x": 3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":0,\"y\":6}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":0,\"y\":7}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":0,\"y\":8}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":0,\"y\":9}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":1,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":1,\"y\":1}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":1,\"y\":2}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":1,\"y\":3}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":1,\"y\":4}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":1,\"y\":5}]": {
+    "r": {
+     "x": 3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":1,\"y\":6}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":1,\"y\":7}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":1,\"y\":8}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":1,\"y\":9}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":2,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":2,\"y\":1}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":2,\"y\":2}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":2,\"y\":3}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":2,\"y\":4}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":2,\"y\":5}]": {
+    "r": {
+     "x": 3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":2,\"y\":6}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":2,\"y\":7}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":2,\"y\":8}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":2,\"y\":9}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":3,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":3,\"y\":1}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":3,\"y\":2}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":3,\"y\":3}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":3,\"y\":4}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":3,\"y\":5}]": {
+    "r": {
+     "x": 3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":3,\"y\":6}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":3,\"y\":7}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":3,\"y\":8}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":3,\"y\":9}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":4,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":4,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":4,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":4,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":4,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":4,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":4,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":4,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":4,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":4,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":5,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":5,\"y\":1}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":5,\"y\":2}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":5,\"y\":3}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":5,\"y\":4}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":5,\"y\":5}]": {
+    "r": {
+     "x": -3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":5,\"y\":6}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":5,\"y\":7}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":5,\"y\":8}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":5,\"y\":9}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":6,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":6,\"y\":1}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":6,\"y\":2}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":6,\"y\":3}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":6,\"y\":4}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":6,\"y\":5}]": {
+    "r": {
+     "x": -3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":6,\"y\":6}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":6,\"y\":7}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":6,\"y\":8}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":6,\"y\":9}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":7,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":7,\"y\":1}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":7,\"y\":2}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":7,\"y\":3}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":7,\"y\":4}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":7,\"y\":5}]": {
+    "r": {
+     "x": -3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":7,\"y\":6}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":7,\"y\":7}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":7,\"y\":8}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":7,\"y\":9}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":8,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":8,\"y\":1}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":8,\"y\":2}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":8,\"y\":3}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":8,\"y\":4}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":8,\"y\":5}]": {
+    "r": {
+     "x": -3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":8,\"y\":6}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":8,\"y\":7}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":8,\"y\":8}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":8,\"y\":9}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":9,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":9,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":9,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":9,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":9,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":9,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":9,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":9,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":9,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"pull\"}],{\"x\":9,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":1}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":2}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":3}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":4}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":5}]": {
+    "r": {
+     "x": -3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":6}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":7}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":8}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":9}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":1}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":2}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":3}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":4}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":5}]": {
+    "r": {
+     "x": -3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":6}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":7}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":8}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":9}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":1}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":2}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":3}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":4}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":5}]": {
+    "r": {
+     "x": -3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":6}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":7}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":8}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":9}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":1}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":2}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":3}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":4}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":5}]": {
+    "r": {
+     "x": -3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":6}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":7}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":8}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":9}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":1}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":2}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":3}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":4}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":5}]": {
+    "r": {
+     "x": 3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":6}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":7}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":8}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":9}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":1}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":2}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":3}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":4}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":5}]": {
+    "r": {
+     "x": 3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":6}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":7}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":8}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":9}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":1}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":2}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":3}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":4}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":5}]": {
+    "r": {
+     "x": 3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":6}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":7}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":8}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":9}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":1}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":2}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":3}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":4}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":5}]": {
+    "r": {
+     "x": 3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":6}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":7}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":8}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":9}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"},{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":1}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":2}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":3}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":4}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":5}]": {
+    "r": {
+     "x": -3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":6}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":7}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":8}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":0,\"y\":9}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":1}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":2}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":3}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":4}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":5}]": {
+    "r": {
+     "x": -3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":6}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":7}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":8}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":1,\"y\":9}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":1}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":2}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":3}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":4}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":5}]": {
+    "r": {
+     "x": -3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":6}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":7}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":8}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":2,\"y\":9}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":1}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":2}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":3}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":4}]": {
+    "r": {
+     "x": -3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":5}]": {
+    "r": {
+     "x": -3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":6}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":7}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":8}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":3,\"y\":9}]": {
+    "r": {
+     "x": -3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":4,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":1}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":2}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":3}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":4}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":5}]": {
+    "r": {
+     "x": 3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":6}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":7}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":8}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":5,\"y\":9}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":1}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":2}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":3}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":4}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":5}]": {
+    "r": {
+     "x": 3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":6}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":7}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":8}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":6,\"y\":9}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":1}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":2}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":3}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":4}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":5}]": {
+    "r": {
+     "x": 3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":6}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":7}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":8}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":7,\"y\":9}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":1}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":2}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":3}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":4}]": {
+    "r": {
+     "x": 3,
+     "y": -3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":5}]": {
+    "r": {
+     "x": 3,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":6}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":7}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":8}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":8,\"y\":9}]": {
+    "r": {
+     "x": 3,
+     "y": 3
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":0}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":1}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":2}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":3}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":4}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":5}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":6}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":7}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":8}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "net[[{\"rank\":5,\"center\":{\"x\":4,\"y\":5},\"mode\":\"push\"}],{\"x\":9,\"y\":9}]": {
+    "r": {
+     "x": 0,
+     "y": 0
+    }
+   },
+   "rules[0]": {
+    "err": "INVALID_RANK"
+   },
+   "rules[1.5]": {
+    "err": "INVALID_RANK"
+   },
+   "rules[1]": {
+    "r": {
+     "radius": 2,
+     "range": 5,
+     "budget": 1,
+     "duration": 4
+    }
+   },
+   "rules[2]": {
+    "r": {
+     "radius": 2,
+     "range": 6,
+     "budget": 1,
+     "duration": 4
+    }
+   },
+   "rules[3]": {
+    "r": {
+     "radius": 3,
+     "range": 7,
+     "budget": 2,
+     "duration": 5
+    }
+   },
+   "rules[4]": {
+    "r": {
+     "radius": 3,
+     "range": 8,
+     "budget": 2,
+     "duration": 5
+    }
+   },
+   "rules[5]": {
+    "r": {
+     "radius": 4,
+     "range": 9,
+     "budget": 3,
+     "duration": 6
+    }
+   },
+   "rules[6]": {
+    "err": "INVALID_RANK"
+   },
+   "rules[null]": {
+    "err": "INVALID_RANK"
+   }
+  }
+ },
+ "infection_engine": {
+  "values": {
+   "rules#source": "function rules(rank){ok(int(rank,1,5),'INVALID_INFECTION_RANK');const k=rank-1;return {initial:[[1,6],[2,6],[2,6],[3,6],[3,6]][k],periodic:[[1,4],[1,4],[1,6],[1,6],[2,4]][k],chance:[20,25,30,35,40][k],duration:[5,5,6,7,8][k]};}"
+  },
+  "calls": {
+   "rules[1]": {
+    "r": {
+     "initial": [
+      1,
+      6
+     ],
+     "periodic": [
+      1,
+      4
+     ],
+     "chance": 20,
+     "duration": 5
+    }
+   },
+   "rules[2]": {
+    "r": {
+     "initial": [
+      2,
+      6
+     ],
+     "periodic": [
+      1,
+      4
+     ],
+     "chance": 25,
+     "duration": 5
+    }
+   },
+   "rules[3]": {
+    "r": {
+     "initial": [
+      2,
+      6
+     ],
+     "periodic": [
+      1,
+      6
+     ],
+     "chance": 30,
+     "duration": 6
+    }
+   },
+   "rules[4]": {
+    "r": {
+     "initial": [
+      3,
+      6
+     ],
+     "periodic": [
+      1,
+      6
+     ],
+     "chance": 35,
+     "duration": 7
+    }
+   },
+   "rules[5]": {
+    "r": {
+     "initial": [
+      3,
+      6
+     ],
+     "periodic": [
+      2,
+      4
+     ],
+     "chance": 40,
+     "duration": 8
+    }
+   }
+  }
+ },
+ "perception_engine": {
+  "values": {
+   "rules#source": "function rules(rank){ok(int(rank,1,5),'INVALID_RANK');let i=rank-1;return {sensorRadius:[3,4,5,6,8][i],sensorWorld:[10,25,50,100,200][i],sensorRounds:[3,4,5,6,8][i],sensorMinutes:[5,10,15,30,60][i],traceMinutes:[1,5,30,120,1440][i],trackRadius:[4,6,8,12,16][i],trackWorld:[50,150,500,2000,10000][i],trackRounds:[2,3,4,5,6][i],trackMinutes:[2,5,10,15,30][i],angle:[45,25,10,5,1][i],maskPct:[20,35,50,65,80][i]};}"
+  },
+  "calls": {
+   "rules[1]": {
+    "r": {
+     "sensorRadius": 3,
+     "sensorWorld": 10,
+     "sensorRounds": 3,
+     "sensorMinutes": 5,
+     "traceMinutes": 1,
+     "trackRadius": 4,
+     "trackWorld": 50,
+     "trackRounds": 2,
+     "trackMinutes": 2,
+     "angle": 45,
+     "maskPct": 20
+    }
+   },
+   "rules[2]": {
+    "r": {
+     "sensorRadius": 4,
+     "sensorWorld": 25,
+     "sensorRounds": 4,
+     "sensorMinutes": 10,
+     "traceMinutes": 5,
+     "trackRadius": 6,
+     "trackWorld": 150,
+     "trackRounds": 3,
+     "trackMinutes": 5,
+     "angle": 25,
+     "maskPct": 35
+    }
+   },
+   "rules[3]": {
+    "r": {
+     "sensorRadius": 5,
+     "sensorWorld": 50,
+     "sensorRounds": 5,
+     "sensorMinutes": 15,
+     "traceMinutes": 30,
+     "trackRadius": 8,
+     "trackWorld": 500,
+     "trackRounds": 4,
+     "trackMinutes": 10,
+     "angle": 10,
+     "maskPct": 50
+    }
+   },
+   "rules[4]": {
+    "r": {
+     "sensorRadius": 6,
+     "sensorWorld": 100,
+     "sensorRounds": 6,
+     "sensorMinutes": 30,
+     "traceMinutes": 120,
+     "trackRadius": 12,
+     "trackWorld": 2000,
+     "trackRounds": 5,
+     "trackMinutes": 15,
+     "angle": 5,
+     "maskPct": 65
+    }
+   },
+   "rules[5]": {
+    "r": {
+     "sensorRadius": 8,
+     "sensorWorld": 200,
+     "sensorRounds": 8,
+     "sensorMinutes": 60,
+     "traceMinutes": 1440,
+     "trackRadius": 16,
+     "trackWorld": 10000,
+     "trackRounds": 6,
+     "trackMinutes": 30,
+     "angle": 1,
+     "maskPct": 80
+    }
+   }
+  }
+ },
+ "port:catalog": {
+  "values": {
+   "operation#source": "id=>structuredClone(supported.get(id))"
+  },
+  "calls": {
+   "operation[\"pair:008:ERK-01\"]": {
+    "r": {
+     "name": "Sphärenmikroskopie",
+     "origin": "ALT-068",
+     "group": "wave6",
+     "family": "insight",
+     "effect": "microstructure",
+     "status": "concept_approved",
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "cores": [
+      "ERK-01",
+      "008"
+     ],
+     "id": "pair:008:ERK-01"
+    }
+   },
+   "operation[\"pair:009:ERK-01\"]": {
+    "r": {
+     "name": "Entschlüsselung",
+     "origin": "ALT-067",
+     "group": "wave6",
+     "family": "insight",
+     "effect": "script",
+     "status": "concept_approved",
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "cores": [
+      "ERK-01",
+      "009"
+     ],
+     "id": "pair:009:ERK-01"
+    }
+   },
+   "operation[\"pair:011:ERK-02\"]": {
+    "r": {
+     "name": "Sphärenblick",
+     "origin": "ALT-076",
+     "group": "wave6",
+     "family": "insight",
+     "effect": "rift",
+     "status": "concept_approved",
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "cores": [
+      "ERK-02",
+      "011"
+     ],
+     "id": "pair:011:ERK-02"
+    }
+   },
+   "operation[\"pair:019:arkanschild\"]": {
+    "r": {
+     "name": "Lebensbastion",
+     "origin": "ALT-060",
+     "group": "wave6",
+     "family": "vitality",
+     "effect": "bastion",
+     "status": "concept_approved",
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "cores": [
+      "019",
+      "arkanschild"
+     ],
+     "id": "pair:019:arkanschild"
+    }
+   },
+   "operation[\"pair:019:heiligeslicht\"]": {
+    "r": {
+     "name": "Segen des Lichts",
+     "origin": "ALT-059",
+     "group": "wave6",
+     "family": "vitality",
+     "effect": "light",
+     "status": "concept_approved",
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "cores": [
+      "019",
+      "heiligeslicht"
+     ],
+     "id": "pair:019:heiligeslicht"
+    }
+   },
+   "operation[\"pair:019:steinhaut\"]": {
+    "r": {
+     "name": "Segen der Standhaftigkeit",
+     "origin": "ALT-058",
+     "group": "wave6",
+     "family": "vitality",
+     "effect": "steadfast",
+     "status": "concept_approved",
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "cores": [
+      "019",
+      "steinhaut"
+     ],
+     "id": "pair:019:steinhaut"
+    }
+   },
+   "operation[\"pair:ERK-01:ERK-02\"]": {
+    "r": {
+     "name": "Sphärenradar",
+     "origin": "ALT-072",
+     "group": "wave6",
+     "family": "insight",
+     "effect": "outline",
+     "status": "concept_approved",
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "cores": [
+      "ERK-02",
+      "ERK-01"
+     ],
+     "id": "pair:ERK-01:ERK-02"
+    }
+   },
+   "operation[\"pair:ERK-01:heiligeslicht\"]": {
+    "r": {
+     "name": "Spektralanalyse",
+     "origin": "ALT-064",
+     "group": "wave6",
+     "family": "insight",
+     "effect": "spectrum",
+     "status": "concept_approved",
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "cores": [
+      "ERK-01",
+      "heiligeslicht"
+     ],
+     "id": "pair:ERK-01:heiligeslicht"
+    }
+   },
+   "operation[\"pair:ERK-01:natur_heilung\"]": {
+    "r": {
+     "name": "Vitalanalyse",
+     "origin": "ALT-069",
+     "group": "wave6",
+     "family": "insight",
+     "effect": "vitals",
+     "status": "concept_approved",
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "cores": [
+      "ERK-01",
+      "natur_heilung"
+     ],
+     "id": "pair:ERK-01:natur_heilung"
+    }
+   },
+   "operation[\"pair:ERK-01:steinhaut\"]": {
+    "r": {
+     "name": "Struktursicht",
+     "origin": "ALT-065",
+     "group": "wave6",
+     "family": "insight",
+     "effect": "fatigue",
+     "status": "concept_approved",
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "cores": [
+      "ERK-01",
+      "steinhaut"
+     ],
+     "id": "pair:ERK-01:steinhaut"
+    }
+   },
+   "operation[\"pair:ERK-01:trugbild\"]": {
+    "r": {
+     "name": "Illusionsanalyse",
+     "origin": "ALT-070",
+     "group": "wave6",
+     "family": "insight",
+     "effect": "illusion",
+     "status": "concept_approved",
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "cores": [
+      "ERK-01",
+      "trugbild"
+     ],
+     "id": "pair:ERK-01:trugbild"
+    }
+   },
+   "operation[\"pair:ERK-02:hexblitz\"]": {
+    "r": {
+     "name": "Hextech-Sensorik",
+     "origin": "ALT-075",
+     "group": "wave6",
+     "family": "insight",
+     "effect": "hextech",
+     "status": "concept_approved",
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "cores": [
+      "ERK-02",
+      "hexblitz"
+     ],
+     "id": "pair:ERK-02:hexblitz"
+    }
+   },
+   "operation[\"pair:ERK-02:natur_heilung\"]": {
+    "r": {
+     "name": "Lebenssinn",
+     "origin": "ALT-074",
+     "group": "wave6",
+     "family": "insight",
+     "effect": "life",
+     "status": "concept_approved",
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "cores": [
+      "ERK-02",
+      "natur_heilung"
+     ],
+     "id": "pair:ERK-02:natur_heilung"
+    }
+   },
+   "operation[\"pair:ERK-02:trugbild\"]": {
+    "r": {
+     "name": "Blick durch den Schleier",
+     "origin": "ALT-073",
+     "group": "wave6",
+     "family": "insight",
+     "effect": "veilTrace",
+     "status": "concept_approved",
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "cores": [
+      "ERK-02",
+      "trugbild"
+     ],
+     "id": "pair:ERK-02:trugbild"
+    }
+   },
+   "operation[\"pair:ERK-03:natur_heilung\"]": {
+    "r": {
+     "name": "Ruf des Lebens",
+     "origin": "ALT-077",
+     "group": "wave6",
+     "family": "insight",
+     "effect": "knownLife",
+     "status": "concept_approved",
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "cores": [
+      "ERK-03",
+      "natur_heilung"
+     ],
+     "id": "pair:ERK-03:natur_heilung"
+    }
+   }
+  }
+ },
+ "reaction_engine": {
+  "values": {
+   "COUNTER": "pair:004:ERK-02",
+   "REDIRECT": "pair:011:umlenkfeld"
+  },
+  "calls": {}
+ },
+ "rune_permission": {
+  "values": {
+   "rules#source": "function rules(rank){ok(int(rank,1,5),'INVALID_RANK');return runeRules.rules(rank);}"
+  },
+  "calls": {
+   "rules[1]": {
+    "r": {
+     "limit": 1,
+     "remote": false,
+     "filter": false,
+     "network": false,
+     "condition": false,
+     "structurePct": 10
+    }
+   },
+   "rules[2]": {
+    "r": {
+     "limit": 2,
+     "remote": true,
+     "filter": false,
+     "network": false,
+     "condition": false,
+     "structurePct": 20
+    }
+   },
+   "rules[3]": {
+    "r": {
+     "limit": 3,
+     "remote": true,
+     "filter": true,
+     "network": false,
+     "condition": false,
+     "structurePct": 30
+    }
+   },
+   "rules[4]": {
+    "r": {
+     "limit": 4,
+     "remote": true,
+     "filter": true,
+     "network": true,
+     "condition": false,
+     "structurePct": 40
+    }
+   },
+   "rules[5]": {
+    "r": {
+     "limit": 5,
+     "remote": true,
+     "filter": true,
+     "network": true,
+     "condition": true,
+     "structurePct": 50
+    }
+   }
+  }
+ },
+ "shield_engine": {
+  "values": {
+   "absorb#source": "function absorb(s,damage,element,delivery){if(!valid(s)||!int(damage,0,1000000))throw Error('INVALID_SHIELD_DAMAGE');let [n,d]=element===s.element?[[2,1],[5,2],[3,1],[4,1]][s.rank-1]:element==='phys'&&((s.element==='erde'&&delivery==='melee')||(s.element==='wind'&&delivery==='projectile'))?[3,2]:[1,1];const absorbed=Math.min(damage,Math.floor(s.points*n/d)),spent=Math.ceil(absorbed*d/n);return {absorbed,spent,remaining:damage-absorbed,points:s.points-spent};}",
+   "make#source": "function make(spellId,rank,id){if(!Object.hasOwn(profiles,spellId)||!int(rank,1,4))throw Error('INVALID_SHIELD_PROFILE');return {id,spellId,rank,element:profiles[spellId],points:[10,14,18,22][rank-1],remaining:rank+1};}",
+   "profiles": {
+    "pair:arkanschild:funke": "feuer",
+    "pair:arkanschild:frostsplitter": "frost",
+    "pair:arkanschild:funkenkugel": "blitz",
+    "pair:arkanschild:steinhaut": "erde",
+    "pair:arkanschild:klingensturm": "wind",
+    "pair:arkanschild:dornen": "natur",
+    "pair:arkanschild:heiligeslicht": "licht",
+    "pair:arkanschild:loafluch": "schatten",
+    "pair:arkanschild:blutpakt": "blut",
+    "pair:arkanschild:leerenblick": "leere"
+   },
+   "valid#source": "function valid(s){return s&&typeof s.id==='string'&&Object.hasOwn(profiles,s.spellId)&&s.element===profiles[s.spellId]&&int(s.rank,1,4)&&int(s.points,1,[10,14,18,22][s.rank-1])&&int(s.remaining,1,s.rank+1)&&(s.specialRound==null||int(s.specialRound,1,Number.MAX_SAFE_INTEGER));}"
+  },
+  "calls": {
+   "absorb[{\"id\":\"x\",\"spellId\":\"pair:arkanschild:funke\",\"rank\":1,\"element\":\"feuer\",\"points\":10,\"remaining\":2},15,\"feuer\"]": {
+    "r": {
+     "absorbed": 15,
+     "spent": 8,
+     "remaining": 0,
+     "points": 2
+    }
+   },
+   "absorb[{\"id\":\"x\",\"spellId\":\"pair:arkanschild:funke\",\"rank\":1,\"element\":\"feuer\",\"points\":10,\"remaining\":2},3,\"feuer\"]": {
+    "r": {
+     "absorbed": 3,
+     "spent": 2,
+     "remaining": 0,
+     "points": 8
+    }
+   },
+   "absorb[{\"id\":\"x\",\"spellId\":\"pair:arkanschild:funke\",\"rank\":1,\"element\":\"feuer\",\"points\":10,\"remaining\":2},6,\"feuer\"]": {
+    "r": {
+     "absorbed": 6,
+     "spent": 3,
+     "remaining": 0,
+     "points": 7
+    }
+   },
+   "absorb[{\"id\":\"x\",\"spellId\":\"pair:arkanschild:funke\",\"rank\":1,\"element\":\"feuer\",\"points\":7,\"remaining\":2},20,\"frost\"]": {
+    "r": {
+     "absorbed": 7,
+     "spent": 7,
+     "remaining": 13,
+     "points": 0
+    }
+   },
+   "absorb[{\"id\":\"x\",\"spellId\":\"pair:arkanschild:steinhaut\",\"rank\":2,\"element\":\"erde\",\"points\":14,\"remaining\":3},30,\"phys\",\"melee\"]": {
+    "r": {
+     "absorbed": 21,
+     "spent": 14,
+     "remaining": 9,
+     "points": 0
+    }
+   },
+   "make[\"pair:arkanschild:blutpakt\",1,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:blutpakt",
+     "rank": 1,
+     "element": "blut",
+     "points": 10,
+     "remaining": 2
+    }
+   },
+   "make[\"pair:arkanschild:blutpakt\",4,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:blutpakt",
+     "rank": 4,
+     "element": "blut",
+     "points": 22,
+     "remaining": 5
+    }
+   },
+   "make[\"pair:arkanschild:dornen\",1,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:dornen",
+     "rank": 1,
+     "element": "natur",
+     "points": 10,
+     "remaining": 2
+    }
+   },
+   "make[\"pair:arkanschild:dornen\",4,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:dornen",
+     "rank": 4,
+     "element": "natur",
+     "points": 22,
+     "remaining": 5
+    }
+   },
+   "make[\"pair:arkanschild:frostsplitter\",1,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:frostsplitter",
+     "rank": 1,
+     "element": "frost",
+     "points": 10,
+     "remaining": 2
+    }
+   },
+   "make[\"pair:arkanschild:frostsplitter\",4,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:frostsplitter",
+     "rank": 4,
+     "element": "frost",
+     "points": 22,
+     "remaining": 5
+    }
+   },
+   "make[\"pair:arkanschild:funke\",1,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:funke",
+     "rank": 1,
+     "element": "feuer",
+     "points": 10,
+     "remaining": 2
+    }
+   },
+   "make[\"pair:arkanschild:funke\",4,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:funke",
+     "rank": 4,
+     "element": "feuer",
+     "points": 22,
+     "remaining": 5
+    }
+   },
+   "make[\"pair:arkanschild:funkenkugel\",1,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:funkenkugel",
+     "rank": 1,
+     "element": "blitz",
+     "points": 10,
+     "remaining": 2
+    }
+   },
+   "make[\"pair:arkanschild:funkenkugel\",4,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:funkenkugel",
+     "rank": 4,
+     "element": "blitz",
+     "points": 22,
+     "remaining": 5
+    }
+   },
+   "make[\"pair:arkanschild:heiligeslicht\",1,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:heiligeslicht",
+     "rank": 1,
+     "element": "licht",
+     "points": 10,
+     "remaining": 2
+    }
+   },
+   "make[\"pair:arkanschild:heiligeslicht\",4,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:heiligeslicht",
+     "rank": 4,
+     "element": "licht",
+     "points": 22,
+     "remaining": 5
+    }
+   },
+   "make[\"pair:arkanschild:klingensturm\",1,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:klingensturm",
+     "rank": 1,
+     "element": "wind",
+     "points": 10,
+     "remaining": 2
+    }
+   },
+   "make[\"pair:arkanschild:klingensturm\",4,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:klingensturm",
+     "rank": 4,
+     "element": "wind",
+     "points": 22,
+     "remaining": 5
+    }
+   },
+   "make[\"pair:arkanschild:leerenblick\",1,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:leerenblick",
+     "rank": 1,
+     "element": "leere",
+     "points": 10,
+     "remaining": 2
+    }
+   },
+   "make[\"pair:arkanschild:leerenblick\",4,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:leerenblick",
+     "rank": 4,
+     "element": "leere",
+     "points": 22,
+     "remaining": 5
+    }
+   },
+   "make[\"pair:arkanschild:loafluch\",1,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:loafluch",
+     "rank": 1,
+     "element": "schatten",
+     "points": 10,
+     "remaining": 2
+    }
+   },
+   "make[\"pair:arkanschild:loafluch\",4,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:loafluch",
+     "rank": 4,
+     "element": "schatten",
+     "points": 22,
+     "remaining": 5
+    }
+   },
+   "make[\"pair:arkanschild:steinhaut\",1,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:steinhaut",
+     "rank": 1,
+     "element": "erde",
+     "points": 10,
+     "remaining": 2
+    }
+   },
+   "make[\"pair:arkanschild:steinhaut\",2,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:steinhaut",
+     "rank": 2,
+     "element": "erde",
+     "points": 14,
+     "remaining": 3
+    }
+   },
+   "make[\"pair:arkanschild:steinhaut\",4,\"x\"]": {
+    "r": {
+     "id": "x",
+     "spellId": "pair:arkanschild:steinhaut",
+     "rank": 4,
+     "element": "erde",
+     "points": 22,
+     "remaining": 5
+    }
+   },
+   "valid[{\"id\":\"sc-D1-1\",\"spellId\":\"pair:arkanschild:funke\",\"rank\":1,\"element\":\"feuer\",\"points\":10,\"remaining\":2}]": {
+    "r": true
+   }
+  }
+ },
+ "signal_fusion_engine": {
+  "values": {
+   "rules#source": "function rules(spell,rank){ok(spells.includes(spell)&&int(rank,1,4),'INVALID_SIGNAL_FUSION');const q=p.rules(rank);return {duration:policies[spell].kind==='warning'?q.sensorRounds:q.trackRounds,radius:policies[spell].kind==='warning'?q.sensorRadius:q.trackRadius,traceMinutes:q.traceMinutes,angle:q.angle};}"
+  },
+  "calls": {
+   "rules[\"pair:002:ERK-02\",1]": {
+    "r": {
+     "duration": 3,
+     "radius": 3,
+     "traceMinutes": 1,
+     "angle": 45
+    }
+   },
+   "rules[\"pair:002:ERK-02\",2]": {
+    "r": {
+     "duration": 4,
+     "radius": 4,
+     "traceMinutes": 5,
+     "angle": 25
+    }
+   },
+   "rules[\"pair:002:ERK-02\",3]": {
+    "r": {
+     "duration": 5,
+     "radius": 5,
+     "traceMinutes": 30,
+     "angle": 10
+    }
+   },
+   "rules[\"pair:002:ERK-02\",4]": {
+    "r": {
+     "duration": 6,
+     "radius": 6,
+     "traceMinutes": 120,
+     "angle": 5
+    }
+   },
+   "rules[\"pair:002:ERK-03\",1]": {
+    "r": {
+     "duration": 2,
+     "radius": 4,
+     "traceMinutes": 1,
+     "angle": 45
+    }
+   },
+   "rules[\"pair:002:ERK-03\",2]": {
+    "r": {
+     "duration": 3,
+     "radius": 6,
+     "traceMinutes": 5,
+     "angle": 25
+    }
+   },
+   "rules[\"pair:002:ERK-03\",3]": {
+    "r": {
+     "duration": 4,
+     "radius": 8,
+     "traceMinutes": 30,
+     "angle": 10
+    }
+   },
+   "rules[\"pair:002:ERK-03\",4]": {
+    "r": {
+     "duration": 5,
+     "radius": 12,
+     "traceMinutes": 120,
+     "angle": 5
+    }
+   }
+  }
+ },
+ "spellcraft": {
+  "values": {
+   "inspect#source": "function inspect(id){const x=cores.get(id)||legacy.get(id)||pairs.get(id)||source.areaForms.find(x=>x.id===id)||origins.get(id)||source.pendingProfiles.find(x=>x.audit_id===id)||source.variants.find(x=>x.id===id);return x?structuredClone(x):null}"
+  },
+  "calls": {
+   "inspect[\"001\"]": {
+    "r": {
+     "id": "001",
+     "name": "Trugzwilling",
+     "mana": 5,
+     "school": "Illusion",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "trugbild",
+       3
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"002\"]": {
+    "r": {
+     "id": "002",
+     "name": "Wächterrune",
+     "mana": 2,
+     "school": "Runenmagie",
+     "status": "concept_approved",
+     "requirements": [],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"003\"]": {
+    "r": {
+     "id": "003",
+     "name": "Seuchenfluch",
+     "mana": 4,
+     "school": "Voodoo / Nekromantie",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "todesgriff",
+       3
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": "beruehrung"
+    }
+   },
+   "inspect[\"004\"]": {
+    "r": {
+     "id": "004",
+     "name": "Arkane Nullzone",
+     "mana": 8,
+     "school": "Bannmagie",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "arkanschild",
+       5
+      ]
+     ],
+     "minCharacterLevel": 10,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"005\"]": {
+    "r": {
+     "id": "005",
+     "name": "Ätherischer Impuls",
+     "mana": 4,
+     "school": "Verzauberung",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "verwirrung",
+       3
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"006\"]": {
+    "r": {
+     "id": "006",
+     "name": "Ätherische Hand",
+     "mana": 5,
+     "school": "Kraftwirken",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "kraftstoss",
+       3
+      ],
+      [
+       "kraftzug",
+       3
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"007\"]": {
+    "r": {
+     "id": "007",
+     "name": "Sphärentrug",
+     "mana": 6,
+     "school": "Illusion",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "trugbild",
+       4
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"008\"]": {
+    "r": {
+     "id": "008",
+     "name": "Ätherisches Späherauge",
+     "mana": 3,
+     "school": "Erkenntnis",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "jaegermal",
+       2
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"009\"]": {
+    "r": {
+     "id": "009",
+     "name": "Arkane Siegelrune",
+     "mana": 3,
+     "school": "Runenmagie",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "runenwall",
+       2
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": "beruehrung"
+    }
+   },
+   "inspect[\"010\"]": {
+    "r": {
+     "id": "010",
+     "name": "Arkane Waffenschöpfung",
+     "mana": 5,
+     "school": "Beschwörung",
+     "status": "concept_approved",
+     "requirements": [],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"011\"]": {
+    "r": {
+     "id": "011",
+     "name": "Sphärenwanderung",
+     "mana": 8,
+     "school": "Eldritch",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "leerenblick",
+       5
+      ]
+     ],
+     "minCharacterLevel": 10,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"012\"]": {
+    "r": {
+     "id": "012",
+     "name": "Arkane Stärkung",
+     "mana": 3,
+     "school": "Verzauberung",
+     "status": "concept_approved",
+     "requirements": [],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"015\"]": {
+    "r": {
+     "id": "015",
+     "name": "Arkane Desintegration",
+     "mana": 8,
+     "school": "Verwandlung",
+     "status": "concept_approved",
+     "requirements": [],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": "strahl"
+    }
+   },
+   "inspect[\"016\"]": {
+    "r": {
+     "id": "016",
+     "name": "Arkane Rekonstruktion",
+     "mana": 2,
+     "school": "Verwandlung",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "steinhaut",
+       1
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": "beruehrung"
+    }
+   },
+   "inspect[\"018\"]": {
+    "r": {
+     "id": "018",
+     "name": "Imperativer Impuls",
+     "mana": 3,
+     "school": "Verzauberung",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "verwirrung",
+       2
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"019\"]": {
+    "r": {
+     "id": "019",
+     "name": "Segen der Vitalität",
+     "mana": 4,
+     "status": "concept_approved",
+     "requirements": [],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"ERK-01\"]": {
+    "r": {
+     "id": "ERK-01",
+     "name": "Arkane Analyse",
+     "mana": 2,
+     "status": "concept_approved",
+     "requirements": [],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"ERK-02\"]": {
+    "r": {
+     "id": "ERK-02",
+     "name": "Sphärensensorik",
+     "mana": 3,
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "ERK-01",
+       1
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": "selbst"
+    }
+   },
+   "inspect[\"ERK-03\"]": {
+    "r": {
+     "id": "ERK-03",
+     "name": "Sphärenortung",
+     "mana": 4,
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "ERK-02",
+       2
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"G-023\"]": {
+    "r": {
+     "id": "G-023",
+     "name": "Gestaltwandlung",
+     "mana": 5,
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "tiergeist",
+       3
+      ],
+      [
+       "steinhaut",
+       2
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": "selbst"
+    }
+   },
+   "inspect[\"G-026\"]": {
+    "r": {
+     "id": "G-026",
+     "name": "Wesenbeschwörung",
+     "mana": 6,
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "rattenschwarm",
+       3
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "not_implemented",
+     "modifierPolicy": "pending",
+     "fixedForm": null
+    }
+   },
+   "inspect[\"leichenexplosion\"]": {
+    "r": {
+     "id": "leichenexplosion",
+     "name": "Leichenexplosion",
+     "mana": 3,
+     "school": "Voodoo / Nekromantie",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "todesgriff",
+       3
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "local_combat",
+     "modifierPolicy": "pending",
+     "fixedForm": "flaeche"
+    }
+   },
+   "inspect[\"tiersprache\"]": {
+    "r": {
+     "id": "tiersprache",
+     "name": "Tiersprache",
+     "mana": 2,
+     "school": "Naturmagie",
+     "status": "concept_approved",
+     "requirements": [
+      [
+       "tiergeist",
+       2
+      ]
+     ],
+     "minCharacterLevel": null,
+     "execution": "local_world_combat",
+     "modifierPolicy": "pending",
+     "fixedForm": "selbst"
+    }
+   }
+  }
+ },
+ "strengthening_engine": {
+  "values": {
+   "rules#source": "function rules(rank){ok(int(rank,1,5),'INVALID_RANK');return {bonus:[2,2,4,4,6][rank-1],rounds:[2,3,3,4,5][rank-1],minutes:rank};}",
+   "variants": [
+    "STR",
+    "GES",
+    "KON",
+    "INT",
+    "WEI",
+    "CHA"
+   ]
+  },
+  "calls": {
+   "rules[1]": {
+    "r": {
+     "bonus": 2,
+     "rounds": 2,
+     "minutes": 1
+    }
+   },
+   "rules[2]": {
+    "r": {
+     "bonus": 2,
+     "rounds": 3,
+     "minutes": 2
+    }
+   },
+   "rules[3]": {
+    "r": {
+     "bonus": 4,
+     "rounds": 3,
+     "minutes": 3
+    }
+   },
+   "rules[4]": {
+    "r": {
+     "bonus": 4,
+     "rounds": 4,
+     "minutes": 4
+    }
+   },
+   "rules[5]": {
+    "r": {
+     "bonus": 6,
+     "rounds": 5,
+     "minutes": 5
+    }
+   }
+  }
+ },
+ "structure_engine": {
+  "values": {
+   "DIS": "015",
+   "REPAIR": "016",
+   "rule#source": "function rule(spell,rank){ok(spells.includes(spell)&&int(rank,1,spell===RESONANCE?4:5),'INVALID_STRUCTURE_RANK');if(spell===DIS)return {dice:[6,6,7,8,8][rank-1],sides:rank===5?10:8,range:5+rank,multiplier:2};if(spell===REPAIR)return {dice:[2,3,4,4,6][rank-1],sides:rank>=4?8:6,range:1,multiplier:1};return {dice:rank,sides:6,range:rank+2,multiplier:1};}"
+  },
+  "calls": {
+   "rule[\"015\",1]": {
+    "r": {
+     "dice": 6,
+     "sides": 8,
+     "range": 6,
+     "multiplier": 2
+    }
+   },
+   "rule[\"015\",2]": {
+    "r": {
+     "dice": 6,
+     "sides": 8,
+     "range": 7,
+     "multiplier": 2
+    }
+   },
+   "rule[\"015\",3]": {
+    "r": {
+     "dice": 7,
+     "sides": 8,
+     "range": 8,
+     "multiplier": 2
+    }
+   },
+   "rule[\"015\",4]": {
+    "r": {
+     "dice": 8,
+     "sides": 8,
+     "range": 9,
+     "multiplier": 2
+    }
+   },
+   "rule[\"016\",1]": {
+    "r": {
+     "dice": 2,
+     "sides": 6,
+     "range": 1,
+     "multiplier": 1
+    }
+   },
+   "rule[\"016\",2]": {
+    "r": {
+     "dice": 3,
+     "sides": 6,
+     "range": 1,
+     "multiplier": 1
+    }
+   },
+   "rule[\"016\",3]": {
+    "r": {
+     "dice": 4,
+     "sides": 6,
+     "range": 1,
+     "multiplier": 1
+    }
+   },
+   "rule[\"016\",4]": {
+    "r": {
+     "dice": 4,
+     "sides": 8,
+     "range": 1,
+     "multiplier": 1
+    }
+   }
+  }
+ },
+ "summon_engine": {
+  "values": {
+   "profiles": {
+    "rat": {
+     "rank": 1,
+     "selectionWeight": 10,
+     "size": "small"
+    },
+    "wolf": {
+     "rank": 2,
+     "selectionWeight": 20,
+     "size": "medium"
+    },
+    "spider": {
+     "rank": 3,
+     "selectionWeight": 35,
+     "size": "medium"
+    },
+    "bear": {
+     "rank": 4,
+     "selectionWeight": 50,
+     "size": "large"
+    }
+   }
+  },
+  "calls": {}
+ },
+ "summon_scaling": {
+  "values": {
+   "pct#source": "rank=>{ok(int(rank,1,5),'INVALID_SUMMON_RANK');return 50+10*rank;}"
+  },
+  "calls": {
+   "pct[1,0,[1,2,3,4,5]]": {
+    "r": 60
+   },
+   "pct[2,1,[1,2,3,4,5]]": {
+    "r": 70
+   },
+   "pct[3,2,[1,2,3,4,5]]": {
+    "r": 80
+   },
+   "pct[4,3,[1,2,3,4,5]]": {
+    "r": 90
+   },
+   "pct[5,4,[1,2,3,4,5]]": {
+    "r": 100
+   }
+  }
+ },
+ "temporal_engine": {
+  "values": {
+   "STASIS": "pair:zeitriss:zeitschleife"
+  },
+  "calls": {}
+ },
+ "transformation_engine": {
+  "values": {
+   "ARMOR": "pair:G-023:steinhaut",
+   "CORE": "G-023",
+   "SHADOW": "pair:G-023:trugbild",
+   "WILD": "pair:G-023:natur_heilung",
+   "WIND": "pair:G-023:sturmruf",
+   "profile#source": "function profile(form){ok(own(profiles,form),'INVALID_ANIMAL_FORM');return cl(profiles[form]);}",
+   "rules#source": "function rules(rank){ok(int(rank,1,5),'INVALID_TRANSFORM_RANK');return {duration:[3,4,5,6,8][rank-1],worldMinutes:[10,20,30,45,60][rank-1]};}"
+  },
+  "calls": {
+   "profile[\"bear\"]": {
+    "r": {
+     "rank": 4,
+     "movement": 4,
+     "size": "large",
+     "STR": 6,
+     "GES": -2,
+     "stealth": -4,
+     "perception": 2,
+     "dice": 3,
+     "sides": 8,
+     "flight": false
+    }
+   },
+   "profile[\"cat\"]": {
+    "r": {
+     "rank": 1,
+     "movement": 5,
+     "size": "tiny",
+     "STR": -6,
+     "GES": 4,
+     "stealth": 5,
+     "perception": 2,
+     "dice": 1,
+     "sides": 4,
+     "flight": false
+    }
+   },
+   "profile[\"raven\"]": {
+    "r": {
+     "rank": 3,
+     "movement": 8,
+     "size": "tiny",
+     "STR": -8,
+     "GES": 4,
+     "stealth": 3,
+     "perception": 5,
+     "dice": 1,
+     "sides": 4,
+     "flight": true
+    }
+   },
+   "profile[\"wolf\"]": {
+    "r": {
+     "rank": 2,
+     "movement": 6,
+     "size": "medium",
+     "STR": 2,
+     "GES": 2,
+     "stealth": 2,
+     "perception": 4,
+     "dice": 2,
+     "sides": 6,
+     "flight": false
+    }
+   },
+   "rules[1]": {
+    "r": {
+     "duration": 3,
+     "worldMinutes": 10
+    }
+   },
+   "rules[2]": {
+    "r": {
+     "duration": 4,
+     "worldMinutes": 20
+    }
+   },
+   "rules[3]": {
+    "r": {
+     "duration": 5,
+     "worldMinutes": 30
+    }
+   },
+   "rules[4]": {
+    "r": {
+     "duration": 6,
+     "worldMinutes": 45
+    }
+   },
+   "rules[5]": {
+    "r": {
+     "duration": 8,
+     "worldMinutes": 60
+    }
+   }
+  }
+ },
+ "vitality_engine": {
+  "values": {
+   "rules#source": "function rules(rank){ok(int(rank,1,5),'INVALID_RANK');return {bonus:[5,8,12,16,20][rank-1],targets:[3,3,4,4,5][rank-1],duration:[5,6,7,8,10][rank-1]};}"
+  },
+  "calls": {
+   "rules[1]": {
+    "r": {
+     "bonus": 5,
+     "targets": 3,
+     "duration": 5
+    }
+   },
+   "rules[2]": {
+    "r": {
+     "bonus": 8,
+     "targets": 3,
+     "duration": 6
+    }
+   },
+   "rules[3]": {
+    "r": {
+     "bonus": 12,
+     "targets": 4,
+     "duration": 7
+    }
+   },
+   "rules[4]": {
+    "r": {
+     "bonus": 16,
+     "targets": 4,
+     "duration": 8
+    }
+   },
+   "rules[5]": {
+    "r": {
+     "bonus": 20,
+     "targets": 5,
+     "duration": 10
+    }
+   }
+  }
+ }
+}
