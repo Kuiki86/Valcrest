@@ -54,10 +54,39 @@ async function open(page,id){
    await picker.locator('[data-admin-lab-picker]').waitFor({timeout:30000});
    A.equal(await picker.locator('#vc-admin-task option').count(),135);
    const auditPhone=viewport.width<480;
-   const tasks=auditPhone?await picker.locator('#vc-admin-task option').evaluateAll(os=>os.map(o=>o.value).filter(v=>/^[A-Z]{3}-\d{3}$/.test(v))):['ARC-001','MEC-001','ELE-006','OPT-001','ALC-007','THE-012','MAT-014','VIT-016'];
+   const tasks=auditPhone?await picker.locator('#vc-admin-task option').evaluateAll(os=>os.map(o=>o.value).filter(v=>/^[A-Z]{3}-\d{3}$/.test(v))):['ARC-001','ARC-002','MEC-001','ELE-006','OPT-001','ALC-007','THE-012','MAT-014','VIT-016'];
    for(const task of tasks){
     await picker.locator('#vc-admin-task').selectOption(task);
     await picker.locator('body[data-admin-lab-task="'+task+'"]').waitFor();
+    if(task==='ARC-002'){
+     const canvas=picker.locator('[data-potency-draw]');
+     await canvas.scrollIntoViewIfNeeded();
+     const box=await canvas.boundingBox();
+     A.ok(box&&box.width>100);
+     const trace=async cycles=>{
+      const point=i=>[box.x+1+(box.width-2)*i/72,box.y+box.height*(.5-.3*Math.sin(2*Math.PI*cycles*i/72))];
+      await q.mouse.move(...point(0));await q.mouse.down();
+      for(let i=1;i<=72;i++)await q.mouse.move(...point(i));
+      await q.mouse.up();
+     };
+     await trace(2);
+     A.equal(await picker.locator('[data-potency-amplitude]').isDisabled(),true);
+     await picker.locator('#submit').click();
+     A.match(await picker.locator('#notice').textContent(),/Stimme zuerst/);
+     // A new draw after scroll uses the updated on-screen geometry.
+     await canvas.scrollIntoViewIfNeeded();
+     Object.assign(box,await canvas.boundingBox());
+     await trace(3);
+     A.match(await picker.locator('[data-potency-result]').textContent(),/Resonanz stimmt/);
+     await picker.locator('[data-potency-plus]').click();
+     A.equal(await picker.locator('[data-potency-amplitude]').inputValue(),'2');
+     await picker.locator('#submit').click();
+     A.match(await picker.locator('#notice').textContent(),/^Gut gemacht\./);
+     A.equal(await picker.locator('#vc-admin-approve').isEnabled(),true);
+     await picker.locator('#vc-admin-task').evaluate(el=>({width:el.ownerDocument.documentElement.scrollWidth,inner:el.ownerDocument.defaultView.innerWidth})).then(x=>A.ok(x.width<=x.inner+2));
+     console.log('PASS drawn Arkane Potenz '+viewport.width+'×'+viewport.height);
+     continue;
+    }
     A.ok(await picker.locator('#goal').isVisible());
     A.ok(await picker.locator('#visual').isVisible());
     A.ok(await picker.locator('#controls select').first().isVisible());

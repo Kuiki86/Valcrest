@@ -10,6 +10,130 @@
  const integer=x=>Number.isSafeInteger(x)&&x>=0;
  const must=(v,c)=>{if(!v)throw Error(c);};
  const hide=n=>{if(n)n.style.display='none';};
+ // ARC-002: local musical skill exercise in front of the unchanged, approved
+ // amplitude/energy model. Neither waveform samples nor audio state enter a save
+ // or the host receipt; the original amplitude remains independently checked.
+ let potencyGame=null;
+ function potencyReady(){return p.taskId!=='ARC-002'||potencyGame?.ready()===true;}
+ function installPotencyGame(){
+  const spec=p,cycles=spec.practice?3:2+(spec.seed>>>0)%4,windowSeconds=1/110;
+  const panel=document.createElement('section');panel.dataset.potencyGame='true';
+  panel.className='vc-potency-panel';
+  const create=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+  const button=(label,action)=>{const b=create('button',label);b.type='button';b.onclick=action;return b;};
+  const goal=create('p','Stimme die Lehrsphäre auf den Referenzton ein. Bringe danach ihre Energie auf den geforderten Wert.');
+  const toneRow=create('div',undefined,'vc-potency-buttons'),toneStatus=create('p','Ton nur auf Wunsch · leise Hörprobe','small');
+  let audio=null,playing=null,points=[],detected=null,showGuide=false,pointer=null,matched=false,disposed=false;
+  async function listen(n,amp){
+   if(disposed||!n||$('submit').disabled)return;
+   try{
+    const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error('audio unsupported');
+    audio??=new Audio();await audio.resume();if(disposed||document.hidden)return;
+    stopTone();const oscillator=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;
+    oscillator.type='sine';oscillator.frequency.value=n*110;
+    const level=.035*Math.max(1,Math.min(6,amp))/6;
+    gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(level,now+.03);
+    gain.gain.setValueAtTime(level,now+.8);gain.gain.linearRampToValueAtTime(0,now+.95);
+    oscillator.connect(gain);gain.connect(audio.destination);playing=oscillator;
+    oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();if(playing===oscillator)playing=null;};
+    oscillator.start(now);oscillator.stop(now+.96);
+    toneStatus.textContent='Hörprobe läuft · Tonhöhe = Frequenz, Ausschlag = Signalpotenz.';
+   }catch{toneStatus.textContent='Ton nicht verfügbar. Verwende die optische Messspur.'}
+  }
+  function stopTone(){if(playing){try{playing.stop()}catch{}playing=null}}
+  const listenTarget=button('Referenzton hören',()=>listen(cycles,spec.ref));
+  const listenOwn=button('Eigene Welle hören',()=>listen(detected,a.amplitude));
+  const reveal=button('Messspur einblenden',()=>{showGuide=!showGuide;reveal.textContent=showGuide?'Messspur ausblenden':'Messspur einblenden';paint()});
+  toneRow.append(listenTarget,listenOwn,reveal);
+  const drawHeading=create('h3','1 · Frequenz auf die Runenrolle zeichnen');
+  const instructions=create('p','Von links nach rechts zeichnen: abwechselnd Berge und Täler. Die Rolle zeigt immer '+(windowSeconds*1000).toFixed(2).replace('.',',')+' ms. Engere Wellen bedeuten höhere Tonhöhe.');
+  const canvas=create('canvas');canvas.width=700;canvas.height=260;canvas.dataset.potencyDraw='true';
+  canvas.setAttribute('aria-label','Zeichenfeld für eine Schwingung. Alternativ die Frequenz mit den darunterliegenden Tasten einstellen.');
+  canvas.style.cssText='display:block;width:100%;height:auto;aspect-ratio:700/260;touch-action:none;border:1px solid #a68a58;border-radius:8px;background:#111b20';
+  const result=create('p','Noch keine Welle gezeichnet.','vc-potency-result');result.setAttribute('aria-live','polite');result.dataset.potencyResult='true';
+  const accessible=create('details');accessible.append(create('summary','Alternative Eingabe ohne Zeichnen'));
+  const keys=create('div',undefined,'vc-potency-buttons');
+  for(const n of [2,3,4,5]){const b=button(n+' Schwingungen',()=>{if($('submit').disabled)return;points=Array.from({length:161},(_,i)=>[i/160,.5-.30*Math.sin(2*Math.PI*n*i/160)]);finishTrace();});b.dataset.potencyCycles=n;keys.append(b)}
+  accessible.append(keys);
+  const erase=button('Welle löschen',()=>{if($('submit').disabled)return;points=[];detected=null;matched=false;update();emitChange();});
+  const ampHeading=create('h3','2 · Potenz des Energiekristalls');
+  const ampIntro=create('p','Bei gleicher Frequenz und gleichem Medium gilt: E/E₀ = (A/A₀)².');
+  const target=create('p','Referenzpotenz A₀ = '+spec.ref+' · Sollenergie: '+spec.ratioNumerator+'/'+spec.ratioDenominator+' der Referenz.');
+  const amp=create('input');amp.type='range';amp.min='1';amp.max='6';amp.step='1';amp.value=String(a.amplitude);amp.dataset.potencyAmplitude='true';amp.setAttribute('aria-label','Potenz des Kristalls (Amplitude)');
+  const ampOut=create('output');ampOut.setAttribute('aria-live','polite');ampOut.dataset.potencyEnergy='true';
+  const meter=create('div',undefined,'vc-potency-meter'),bar=create('div'),mark=create('div');meter.setAttribute('aria-hidden','true');meter.append(bar,mark);
+  const ampRow=create('div',undefined,'vc-potency-amp');
+  const changeAmp=value=>{
+   if(!matched||$('submit').disabled)return;
+   const control=$('controls').querySelector('select');if(!control)return;
+   control.value=String(value);control.dispatchEvent(new Event('change',{bubbles:true}));update();
+  };
+  const lower=button('−',()=>changeAmp(Math.max(1,a.amplitude-1))),higher=button('+',()=>changeAmp(Math.min(6,a.amplitude+1)));
+  lower.setAttribute('aria-label','Potenz verringern');higher.setAttribute('aria-label','Potenz erhöhen');
+  lower.dataset.potencyMinus='true';higher.dataset.potencyPlus='true';
+  amp.oninput=()=>changeAmp(Number(amp.value));ampRow.append(lower,amp,higher);
+  panel.append(goal,toneRow,toneStatus,drawHeading,instructions,canvas,result,erase,accessible,ampHeading,ampIntro,target,ampRow,meter,ampOut);
+  const style=create('style');style.textContent=`
+   body.vc-potency-active #controls,body.vc-potency-active #visual,body.vc-potency-active #goal,body.vc-potency-active #readout{display:none!important}
+   .vc-potency-panel{margin:8px 0;padding:10px;min-width:0;background:#211e18;border:1px solid #a68a58;border-radius:8px;color:#f4efe5;overflow-wrap:anywhere}
+   .vc-potency-panel h3{margin:14px 0 5px;color:#e7c68a;font:600 1.08rem Georgia,serif}
+   .vc-potency-panel p{margin:5px 0}
+   .vc-potency-buttons,.vc-potency-amp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0;min-width:0}
+   .vc-potency-buttons button{flex:1 1 125px;min-height:44px}
+   .vc-potency-panel button,.vc-potency-panel summary{min-height:44px;touch-action:manipulation}
+   .vc-potency-amp input{flex:1;min-width:90px;max-width:100%;accent-color:#e7c68a;min-height:44px}
+   .vc-potency-amp button{min-width:44px}.vc-potency-result{color:#f4d69a;font-weight:600}
+   .vc-potency-meter{position:relative;height:22px;border:1px solid #a68a58;border-radius:5px;background:#111b20;overflow:hidden}
+   .vc-potency-meter>div:first-child{height:100%;background:linear-gradient(90deg,#347c80,#8fe0dc)}
+   .vc-potency-meter>div:last-child{position:absolute;top:0;bottom:0;width:3px;background:#e7c68a}
+   @media(max-width:480px){.vc-potency-panel{padding:7px}.vc-potency-buttons button{flex-basis:100%}}
+  `;document.head.append(style);document.body.classList.add('vc-potency-active');$('goal').after(panel);
+  function paint(){
+   const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;if(!ctx)return;
+   ctx.clearRect(0,0,w,h);ctx.fillStyle='#111b20';ctx.fillRect(0,0,w,h);
+   ctx.strokeStyle='#38545a';ctx.lineWidth=1;
+   for(let i=0;i<=10;i++){ctx.beginPath();ctx.moveTo(i*w/10,0);ctx.lineTo(i*w/10,h);ctx.stroke()}
+   ctx.strokeStyle='#a68a58';ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();
+   const trace=(arr,color,width)=>{if(!arr.length)return;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();arr.forEach(([x,y],i)=>i?ctx.lineTo(x*w,y*h):ctx.moveTo(x*w,y*h));ctx.stroke()};
+   if(showGuide)trace(Array.from({length:201},(_,i)=>[i/200,.5-.30*Math.sin(2*Math.PI*cycles*i/200)]),'#d0b477',2);
+   trace(points,matched?'#abf2cc':'#83e3e3',4);
+  }
+  function identify(){
+   if(points.length<12||points[0][0]>.12||points.at(-1)[0]<.88)return null;
+   // Resample by horizontal position rather than event timing. Fit both sine
+   // and cosine so starting phase and drawing speed do not determine pitch.
+   const N=96,samples=[];let j=0;
+   for(let i=0;i<N;i++){const x=i/(N-1);while(j+1<points.length&&points[j+1][0]<x)j++;
+    const [x0,y0]=points[j],q=points[j+1];
+    samples.push(!q||x<=x0?y0:y0+(q[1]-y0)*Math.min(1,(x-x0)/Math.max(.00001,q[0]-x0)));}
+   const mean=samples.reduce((u,v)=>u+v,0)/N,ys=samples.map(y=>y-mean),power=ys.reduce((u,y)=>u+y*y,0);
+   if(power/N<.0064)return null;
+   const fits=[2,3,4,5].map(n=>{let s=0,c=0;ys.forEach((y,i)=>{const x=2*Math.PI*n*i/(N-1);s+=y*Math.sin(x);c+=y*Math.cos(x)});return {n,score:2*(s*s+c*c)/(N*power)}});
+   fits.sort((u,v)=>v.score-u.score);return fits[0].score>=.63?fits[0].n:null;
+  }
+  function emitChange(){panel.dispatchEvent(new Event('change',{bubbles:true}));put('notice','');}
+  function finishTrace(){detected=identify();matched=detected===cycles;update();emitChange();}
+  function xy(e){const b=canvas.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),Math.max(0,Math.min(1,(e.clientY-b.top)/b.height))]}
+  canvas.addEventListener('pointerdown',e=>{if(pointer!==null||$('submit').disabled)return;pointer=e.pointerId;canvas.setPointerCapture(e.pointerId);points=[xy(e)];detected=null;matched=false;update();emitChange();e.preventDefault();});
+  canvas.addEventListener('pointermove',e=>{if(e.pointerId!==pointer)return;const q=xy(e);if(q[0]>points.at(-1)[0]+.001&&points.length<1000)points.push(q);paint();e.preventDefault();});
+  canvas.addEventListener('pointerup',e=>{if(e.pointerId!==pointer)return;const q=xy(e);if(q[0]>points.at(-1)[0])points.push(q);pointer=null;finishTrace();});
+  canvas.addEventListener('pointercancel',e=>{if(e.pointerId===pointer){pointer=null;points=[];detected=null;matched=false;update();emitChange()}});
+  function update(){
+   listenOwn.disabled=detected===null||$('submit').disabled;
+   result.textContent=matched?'Resonanz stimmt! '+detected+' Schwingungen · '+detected*110+' Hz. Stelle nun die Potenz ein.':detected===null?'Zeichne eine vollständige, regelmäßige Welle über die Rolle.':detected+' Schwingungen · '+detected*110+' Hz: '+(detected<cycles?'Ton zu tief. Zeichne mehr Berge und Täler.':'Ton zu hoch. Zeichne weniger Berge und Täler.');
+   const v=a.amplitude,energy=v*v/(spec.ref*spec.ref),wanted=spec.ratioNumerator/spec.ratioDenominator,max=36/(spec.ref*spec.ref);
+   amp.value=String(v);amp.disabled=!matched||$('submit').disabled;lower.disabled=amp.disabled||v===1;higher.disabled=amp.disabled||v===6;
+   ampOut.textContent=matched?'A = '+v+' · Energie: '+Number(energy.toFixed(2))+'-fach der Referenz.':'Der Kristall reagiert erst bei passender Frequenz.';
+   bar.style.width=(matched?100*energy/max:0)+'%';mark.style.left=Math.min(99,100*wanted/max)+'%';
+   paint();
+  }
+  function reset(){points=[];detected=null;matched=false;pointer=null;update();}
+  const resetButton=$('reset');resetButton.addEventListener('click',reset);
+  const mute=()=>{if(document.hidden)stopTone()};window.addEventListener('pagehide',stopTone);document.addEventListener('visibilitychange',mute);
+  const observer=new MutationObserver(update);observer.observe($('submit'),{attributes:true,attributeFilter:['disabled']});
+  const api={ready:()=>matched&&p===spec,dispose:()=>{disposed=true;observer.disconnect();stopTone();audio?.close().catch(()=>{});resetButton.removeEventListener('click',reset);window.removeEventListener('pagehide',stopTone);document.removeEventListener('visibilitychange',mute);panel.remove();style.remove();document.body.classList.remove('vc-potency-active');if(potencyGame===api)potencyGame=null;}};
+  update();return api;
+ }
  // Original approved art; only static backgrounds and static UI parts are
  // reused here. Reserve instrument sets are not substitutes for live models.
  function installArt(taskId){
@@ -99,7 +223,8 @@
   // Observe only replacement of control rows, not generated outputs: no
   // recursive redraws or additional model writes.
   enhance();
-  return ()=>{obs.disconnect();visual.removeEventListener('scroll',rememberScroll,true);for(const wrapper of visual.querySelectorAll('.vc-scene-scroll'))wrapper.replaceWith(...wrapper.childNodes);for(const n of visual.querySelectorAll('.vc-scene-note'))n.remove();banner.remove();style.remove();bench?.remove();document.body.classList.remove('vc-lab-art');for(const n of main.querySelectorAll('.vc-rune-controls,.vc-result-seal'))n.remove();};
+  const resonance=taskId==='ARC-002'?(potencyGame=installPotencyGame()):null;
+  return ()=>{resonance?.dispose();obs.disconnect();visual.removeEventListener('scroll',rememberScroll,true);for(const wrapper of visual.querySelectorAll('.vc-scene-scroll'))wrapper.replaceWith(...wrapper.childNodes);for(const n of visual.querySelectorAll('.vc-scene-note'))n.remove();banner.remove();style.remove();bench?.remove();document.body.classList.remove('vc-lab-art');for(const n of main.querySelectorAll('.vc-rune-controls,.vc-result-seal'))n.remove();};
  }
  function mount({launch,submitAnswer,requestHelp,newId,onClose=()=>{}}){
   const scalarKey={weigh:'slot',mirror:'slot',nodeRead:'other'}[launch?.scalar];
@@ -168,6 +293,7 @@
   }
   action.onclick=async()=>{
    if(!live()||pending||finished)return;
+   if(!potencyReady()){notice.textContent='Stimme zuerst die magische Frequenz ein.';return;}
    pending=true;update();notice.textContent='Die Werkstatt prüft deine Stellung …';
    try{
     const requestId=newId();must(id(requestId),'HOSTED_ARCANE_REQUEST');
@@ -256,7 +382,7 @@
   $('mentor').textContent=mentorName;
   $('mode').textContent='Angeleitete Übung · keine Prüfungskosten oder Forschungs-EP';
   $('submit').textContent='Übung überprüfen';
-  $('submit').onclick=()=>{const result=M.check(p,a);put('notice',(result.ok?'Gut gemacht. ':'Noch nicht ganz. ')+result.feedback);};
+  $('submit').onclick=()=>{if(!potencyReady()){put('notice','Stimme zuerst die magische Frequenz ein.');return;}const result=M.check(p,a);put('notice',(result.ok?'Gut gemacht. ':'Noch nicht ganz. ')+result.feedback);};
   const nav=document.createElement('div');nav.className='lesson-nav';
   const make=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;return b;};
   const back=make('Zur Vorlesung',()=>show(false)),practiceBtn=make('Zur Übung',()=>show(true)),exam=make('Forschungsprüfung beginnen',onExam),exit=make('Zurück zur Werkstatt',onClose);
@@ -378,7 +504,7 @@
    title.textContent=L[task].name;
    $('mode').textContent='Einfaches Lehrbeispiel · Admin-Abnahme';
    $('submit').textContent='Übung überprüfen';
-   $('submit').onclick=()=>{if(!active())return;const result=M.check(p,a);solved=result.ok;refresh();put('notice',(result.ok?'Gut gemacht. ':'Noch nicht ganz. ')+result.feedback);};
+   $('submit').onclick=()=>{if(!active())return;if(!potencyReady()){solved=false;refresh();put('notice','Stimme zuerst die magische Frequenz ein.');return;}const result=M.check(p,a);solved=result.ok;refresh();put('notice',(result.ok?'Gut gemacht. ':'Noch nicht ganz. ')+result.feedback);};
    removeArt=installArt(task);
    (read?lecture:bank).style.display='';refresh();
    // An edited or reset answer must be checked again before acceptance.

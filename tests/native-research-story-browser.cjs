@@ -84,7 +84,41 @@ async function verifyDisciplineEntrances(page){
    A.equal(await lab.evaluate(()=>p.seed),attempt.seed);
    const answer=await lab.evaluate(controls=>{const solution=M.solve(p)[0];return controls.flatMap(c=>c.kind==='sequence'?solution[c.key]:[solution[c.key]]).map(String)},attempt.structured.controls);
    A.equal(await frame.locator('#controls select').count(),answer.length,id+' original controls');
-   for(let i=0;i<answer.length;i++)await frame.locator('#controls select').nth(i).selectOption(answer[i]);
+   if(id==='ARC-002'){
+    const canvas=frame.locator('[data-potency-draw]'),amp=frame.locator('[data-potency-amplitude]');
+    const target=2+(attempt.seed>>>0)%4;
+    const trace=async cycles=>{
+     await canvas.scrollIntoViewIfNeeded();
+     const box=await canvas.boundingBox();A.ok(box&&box.width>100);
+     const point=i=>[box.x+1+(box.width-2)*i/72,box.y+box.height*(.5-.3*Math.sin(2*Math.PI*cycles*i/72))];
+     await page.mouse.move(...point(0));await page.mouse.down();
+     for(let i=1;i<=72;i++)await page.mouse.move(...point(i));
+     await page.mouse.up();
+    };
+    const setAmp=async value=>{
+     const current=Number(await amp.inputValue());
+     for(let i=0;i<Math.abs(value-current);i++)await frame.locator(value>current?'[data-potency-plus]':'[data-potency-minus]').click();
+     A.equal(Number(await amp.inputValue()),value);
+    };
+    await trace(target===2?3:2);
+    A.equal(await amp.isDisabled(),true);
+    await frame.locator('#submit').click();
+    A.match(await frame.locator('#notice').textContent(),/Stimme zuerst/);
+    A.deepEqual(await nativeProgress(page,id),launched,'wrong frequency must not reach host or mutate save');
+    await trace(target);
+    A.match(await frame.locator('[data-potency-result]').textContent(),/Resonanz stimmt/);
+    A.equal(await amp.isEnabled(),true);
+    const good=Number(answer[0]),wrong=good===1?2:1;
+    await setAmp(wrong);await frame.locator('#submit').click();
+    await frame.locator('#notice').filter({hasText:'Noch nicht richtig.'}).waitFor({timeout:30000});
+    await page.waitForFunction(()=>!saving&&!dirty);
+    const rejected=await nativeProgress(page,id);
+    A.equal(rejected.award,null);A.equal(rejected.attempts[0].status,'open');
+    A.equal(rejected.minutes,launched.minutes);A.deepEqual(rejected.mats,launched.mats);
+    await setAmp(good);
+   }else{
+    for(let i=0;i<answer.length;i++)await frame.locator('#controls select').nth(i).selectOption(answer[i]);
+   }
    await frame.locator('#submit').click();
    await frame.locator('#notice').filter({hasText:'Forschungsprüfung bestätigt.'}).waitFor({timeout:30000});
    await frame.getByRole('button',{name:'Versuch schließen',exact:true}).click();
