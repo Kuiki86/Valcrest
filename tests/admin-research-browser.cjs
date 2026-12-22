@@ -167,8 +167,8 @@ async function open(page,id){
    await lesson.getByRole('button',{name:'Zur Übung',exact:true}).click();
    A.ok(await lesson.locator('#goal').isVisible());A.ok(await lesson.locator('#visual svg.chart').first().isVisible());
    const control=lesson.locator('#controls select').first();await control.selectOption({index:0});
-   const firstValue=await control.inputValue();await lesson.locator('.vc-rune-controls button').nth(1).click();A.notEqual(await control.inputValue(),firstValue);
-   A.ok(await lesson.locator('.vc-bench-art').isVisible());
+   const firstValue=await control.inputValue();await lesson.locator('.vct-chip').nth(1).click();A.notEqual(await control.inputValue(),firstValue);
+   A.ok(await lesson.locator('.vct-chip.on').first().isVisible());
    await lesson.getByRole('button',{name:'Übung überprüfen',exact:true}).click();
    const taught=await snapshot(q);for(const k of ['run','minutes','mana','mats','xp','cores','personal','awards','attempts','discovery'])A.deepEqual(taught[k],original[k],'teaching neutral '+k);
    await lesson.getByRole('button',{name:'Zurück zur Werkstatt',exact:true}).click();

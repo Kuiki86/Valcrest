@@ -20,6 +20,27 @@ def call(kind,request):
     return result
 def value(x):
     return str(x).lower() if isinstance(x,bool) else str(x)
+def drag(page,a,b):
+    a.scroll_into_view_if_needed();p=a.bounding_box();q=b.bounding_box()
+    page.mouse.move(p['x']+p['width']/2,p['y']+p['height']/2);page.mouse.down()
+    page.mouse.move(q['x']+q['width']/2,q['y']+q['height']/2,steps=5);page.mouse.up()
+def fill(page,values):
+    # Answer the way players do: chips and wheels by tap, pieces by dragging.
+    fields=page.locator('#controls select')
+    slots=page.evaluate("[...document.querySelectorAll('#controls select')].map(s=>{const shell=s.closest('.vct-shell');return shell?[...shell.querySelectorAll('select')].indexOf(s):null})")
+    for i,x in enumerate(values):
+        v=value(x)
+        if slots[i] is None:
+            page.locator(f'[data-vct-field="{i}"][data-vct-value="{v}"]').click()
+        else:
+            shell=page.locator('.vct-shell').nth(page.evaluate("i=>[...document.querySelectorAll('.vct-shell')].indexOf(document.querySelectorAll('#controls select')[i].closest('.vct-shell'))",i))
+            piece=shell.locator(f'[data-vct-piece="{v}"]');slot=shell.locator(f'[data-vct-slot="{slots[i]}"]')
+            if fields.nth(i).input_value()==v: continue
+            if 'used' in piece.get_attribute('class').split():
+                n=page.evaluate("v=>[...document.querySelectorAll('.vct-shell select')].findIndex(s=>s.value===v)",v)
+                piece=shell.locator(f'[data-vct-slot="{n}"]')
+            drag(page,piece,slot)
+        assert fields.nth(i).input_value()==v,(i,v,fields.nth(i).input_value())
 count=0
 wrong_count=0
 try:
@@ -51,15 +72,18 @@ try:
                     page.wait_for_function("document.getElementById('hints').textContent.includes('Lehrmeister')")
                     values=case['values']
                     assert page.locator('#controls select').count()==len(values),(launch,'control count')
+                    layout=page.evaluate('''()=>({wide:document.documentElement.scrollWidth-innerWidth,
+                      small:[...document.querySelectorAll('.vct-chip,.vct-step,.vct-nudge,.vct-tile,.vct-slot')].filter(n=>{const r=n.getBoundingClientRect();return r.width&&(r.height<44||r.width<40)}).length,
+                      bare:[...document.querySelectorAll('#controls select')].filter(s=>!s.closest('.vct-field,.vct-beneath')).length,
+                      drawers:document.querySelectorAll('.vc-advanced-experiment').length})''')
+                    assert layout=={'wide':0,'small':0,'bare':0,'drawers':1},(launch,layout)
                     if full and case['wrongValues'] is not None:
-                        for i,x in enumerate(case['wrongValues']):
-                            page.locator('#controls select').nth(i).select_option(value(x))
+                        fill(page,case['wrongValues'])
                         page.locator('#submit').click()
                         page.wait_for_function("document.getElementById('notice').textContent.startsWith('Noch nicht richtig.')")
                         assert not page.locator('#submit').is_disabled()
                         wrong_count+=1
-                    for i,x in enumerate(values):
-                        page.locator('#controls select').nth(i).select_option(value(x))
+                    fill(page,values)
                     page.locator('#submit').click()
                     page.wait_for_function("document.getElementById('notice').textContent==='Forschungsprüfung bestätigt.'")
                     assert page.locator('#submit').is_disabled()
