@@ -1376,3 +1376,14 @@ Tests: `oculus-venatoris.test.mjs`, `squire-oculus-browser.cjs` (Chromium am Des
 Selbst festgelegt (bitte prüfen): EP, Meisterschaft, Ehre und die Werte der beiden Techniken. Vorhandene Techniken und der Doppelschuss des Waldläufers bleiben unverändert.
 
 Tests: `bogenpruefung.test.mjs` (jede Aufgabe steht von selbst und ist lösbar), `bogentechnik.test.cjs`, `squire-bow-browser.cjs`.
+
+## 100 · Jägerhandwerk: Feuer, Reaktion, Waldlauf (22.12.2026, Autor: „Feuermachen durch Hin- und Herreiben, Reaktionsschießen auf Scheiben, die aufploppen, ein Subway-Surfers-artiges Spiel zum Ausweichen“)
+
+- **Feuerbohren:** Hin- und Herreiben in gleichmäßigem Tempo erhitzt das Holz, zu schnell rutscht die Spindel durch. Danach die Glut anpusten und die Flamme im hellen Bereich halten. Feuchtes Holz und Böen erschweren die Stufen II und III.
+- **Reaktionsschießen:** Strohpuppen tauchen kurz hinter Deckungen auf. Kameraden mit blauem Schild dürfen nicht getroffen werden; drei solche Treffer beenden die Prüfung.
+- **Waldlauf:** drei Wege, wischen zum Ausweichen, Springen und Rutschen. Drei Stürze beenden die Prüfung. Jede Strecke ist passierbar.
+- Belohnung nur beim ersten Bestehen: 20, 40 und 60 EP und je 1 Ehre. Stufe III gibt dauerhaft Überleben +1 (Feuer), Initiative +1 (Reaktion) oder Athletik +1 (Lauf).
+
+Selbst festgelegt (bitte prüfen): EP, Ehre, die drei Boni und die Schwierigkeit.
+
+Tests: `jagdspiele.test.mjs` (alle Strecken und Folgen sind schaffbar), `squire-hunt-browser.cjs`.

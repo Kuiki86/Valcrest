@@ -1,11 +1,12 @@
 'use strict';
 const A=require('node:assert/strict');
 const {chromium,webkit,devices}=require('playwright');
+const legacyPage=require('./helpers/legacy-settled.cjs');
 const root='http://127.0.0.1:8765/';
 const entry='details.offers [data-a="devLehre"]',panelId='#vc-native-research-workshop';
 const disciplines=['ARC','MEC','ELE','OPT','ALC','THE','MAT','VIT'];
 async function seed(page,name){
- await page.goto(root+'legacy/index.html');await page.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);
+ await legacyPage.watch(page);await page.goto(root+'legacy/index.html');await page.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);
  await page.locator('[data-a="create"][data-n="1"]').click();
  await page.evaluate(async name=>{
   dm=()=>{};tutOpen=()=>{};
@@ -13,7 +14,7 @@ async function seed(page,name){
   closeModal();S.log=[{who:'dm',text:'Du bist in der Gosse angekommen.'}];
   S.scene={loc:S.loc,ort:'Gasse'};S.present=[];render();save();await flush();
  },name);
- await page.waitForFunction(()=>!saving&&!dirty);
+ await page.waitForFunction(()=>!saving&&!dirty);await legacyPage.settled(page);
  await page.goto(root+'index.html');await page.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);
  await resume(page);
 }

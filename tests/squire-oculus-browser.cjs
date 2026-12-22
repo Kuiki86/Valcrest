@@ -26,7 +26,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',ocu=k=>'[data-ocu="'+k+'"
    };
    const play=async(stage,mode,seed)=>{await p.evaluate(s=>{window.__seed=s},seed);await press(p.locator(ocu(mode+stage)));await state('active');return mod.createRound(data,stage,mode,seed,0)};
    const solve=async r=>{for(const k of r.targets){await tapAt(...point(r,k));await p.locator('[data-target="'+k+'"].ok').waitFor({timeout:5000})}await state('passed')};
-   const hero=()=>p.evaluate(()=>({xp:H().xp+1000*H().level,ehre:S.lanze?.ehre??0,wahr:permSk('Wahrnehmung'),ueb:permSk('Überleben'),done:oculusPassed()}));
+   const hero=()=>p.evaluate(()=>({xp:H().xp+Array.from({length:H().level-1},(_,i)=>xpNeed(i+1)).reduce((a,b)=>a+b,0),ehre:S.lanze?.ehre??0,wahr:permSk('Wahrnehmung'),ueb:permSk('Überleben'),done:oculusPassed()}));
    await open();A.equal(await p.locator(ocu('exam2')).isDisabled(),true);
    const h0=await hero();await solve(await play(1,'practice',3));A.deepEqual(await hero(),h0,'practice grants nothing');await p.screenshot({path:out+label+'-uebung.png'});await press(p.locator(ocu('menu')));
    // four misses are allowed, the fifth ends the examination
