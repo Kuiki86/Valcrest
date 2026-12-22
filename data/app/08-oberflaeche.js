@@ -196,8 +196,44 @@ function ilIndex(){const key=S.mature?1:0;if(ILX&&ILX.k===key)return ILX;const m
  ILX={k:key,map,re:names.length?new RegExp('(?<![\\p{L}\\p{N}])('+names.join('|')+')(e|es|s|n|en|er|em)?(?![\\p{L}])','giu'):null};return ILX}
 function linkItems(html){const ix=ilIndex();if(!ix.re)return html;const seen=new Set();
  return html.split(/(<[^>]+>)/).map(part=>part.startsWith('<')?part:part.replace(ix.re,(m,n,suf)=>{const k=ix.map[n.toLowerCase()];if(!k||seen.has(k))return m;seen.add(k);return`<button type="button" class="ilink" data-a="itemInfo" data-v="${k}" aria-label="${esc(IT[k].n)}: Infos anzeigen">${m}</button>`})).join('')}
-/*A5*/function linkNpcs(html){const ns=Object.keys(S.npcs||{}).filter(n=>n.length>=3).sort((a,b)=>b.length-a.length);if(!ns.length)return html;const re=new RegExp('(^|[^\\p{L}])('+ns.map(n=>esc(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?=[^\\p{L}]|$)','gu');const seen=new Set();let depth=0;
- return html.split(/(<[^>]+>)/).map(part=>{if(part.startsWith('<')){if(/^<button\b/i.test(part))depth++;else if(/^<\/button>/i.test(part))depth=Math.max(0,depth-1);return part}if(depth)return part;return part.replace(re,(m,pre,n)=>{const k=ns.find(x=>esc(x)===n);if(!k||seen.has(k))return m;seen.add(k);return`${pre}<button type="button" class="ilink npcl" data-a="npcInfo" data-n="${n}" aria-label="${n}: Figur anzeigen">${n}</button>`})}).join('')}
+/*A5*/
+/* Links the first mention of each known figure (S.npcs) in already escaped story HTML.
+   Text inside existing <button> elements (e.g. item links) is left alone.
+   The matcher is rebuilt only when the set of figure names changes: before, every call
+   (each DM entry on every redraw) sorted all names, compiled a new RegExp and searched
+   the name list linearly per match, i.e. O(N log N + N) per entry for N figures. */
+let NPCLX=null;
+function npcLinkIndex(){
+ const names=Object.keys(S.npcs||{}).filter(n=>n.length>=3);
+ const key=names.join('\u0001');
+ if(NPCLX&&NPCLX.key===key)return NPCLX;
+ // Longest names first, so "Mara Stein" wins over "Mara" at the same position.
+ const sorted=[...names].sort((a,b)=>b.length-a.length);
+ const byEscaped=new Map(sorted.map(n=>[esc(n),n]));
+ const alternatives=[...byEscaped.keys()].map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+ const re=alternatives.length?new RegExp('(^|[^\\p{L}])('+alternatives.join('|')+')(?=[^\\p{L}]|$)','gu'):null;
+ NPCLX={key,re,byEscaped};
+ return NPCLX;
+}
+function linkNpcs(html){
+ const {re,byEscaped}=npcLinkIndex();
+ if(!re)return html;
+ const linked=new Set();let buttonDepth=0;
+ return html.split(/(<[^>]+>)/).map(part=>{
+  if(part.startsWith('<')){
+   if(/^<button\b/i.test(part))buttonDepth++;
+   else if(/^<\/button>/i.test(part))buttonDepth=Math.max(0,buttonDepth-1);
+   return part;
+  }
+  if(buttonDepth)return part;
+  return part.replace(re,(match,before,escapedName)=>{
+   const name=byEscaped.get(escapedName);
+   if(!name||linked.has(name))return match;
+   linked.add(name);
+   return`${before}<button type="button" class="ilink npcl" data-a="npcInfo" data-n="${escapedName}" aria-label="${escapedName}: Figur anzeigen">${escapedName}</button>`;
+  });
+ }).join('');
+}
 function npcInfoModal(n){const v=S.npcs[n];if(!v)return'';const pr=(v.praef||[]).filter(p=>p.known);return`<h2 style="display:flex;gap:10px;align-items:center">${avatar(n,48)}${esc(n)}</h2><p class="small mute">${esc(v.role||'')}${v.role?' · ':''}${stageOf(v)}</p>${pr.length?`<p class="small">Vorlieben: ${esc(pr.map(p=>(p.v>0?'mag ':p.v<0?'mag nicht ':'')+p.w).join(', '))}</p>`:''}${(v.mem||[]).length?`<p class="small mute">${esc(v.mem.slice(-3).join(' · '))}</p>`:''}<div class="row">${S.combat?'':`<button data-a="talkGo" data-n="${esc(n)}">Ansprechen</button>`}<button data-a="close">Schließen</button></div>`}
 const VC_UW_ITEM_ICONS={"uw_amethyst_violett_gold":"assets/clothing/items/uw_amethyst_violett_gold.webp","uw_riemchen":"assets/clothing/items/uw_riemchen.webp","uw_elfenbein_gold_mondsichel":"assets/clothing/items/uw_elfenbein_gold_mondsichel.webp","uw_elfenbein_rueschenkorsage":"assets/clothing/items/uw_elfenbein_rueschenkorsage.webp","uw_elfenbein_satin":"assets/clothing/items/uw_elfenbein_satin.webp","uw_lavendel":"assets/clothing/items/uw_lavendel.webp","uw_gothic_schwarz":"assets/clothing/items/uw_gothic_schwarz.webp","uw_nachtblau":"assets/clothing/items/uw_nachtblau.webp","uw_schwarz_gold":"assets/clothing/items/uw_schwarz_gold.webp","uw_weinrot":"assets/clothing/items/uw_weinrot.webp","uw_elfenbein_gold":"assets/clothing/items/uw_elfenbein_gold.webp","uw_schwarzer_neckholder":"assets/clothing/items/uw_schwarzer_neckholder.webp","uw_standard":"assets/clothing/items/uw_standard.webp","uw_crop":"assets/clothing/items/uw_crop.webp","uw_weisse_rueschen":"assets/clothing/items/uw_weisse_rueschen.webp","uw_standard_schwarz_gold":"assets/clothing/items/uw_standard_schwarz_gold.webp","uw_rotes_samtherz":"assets/clothing/items/uw_rotes_samtherz.webp","uw_marineblau_blumenborte":"assets/clothing/items/uw_marineblau_blumenborte.webp","uw_indigo_schnuerung":"assets/clothing/items/uw_indigo_schnuerung.webp","uw_weisse_pfotenversion":"assets/clothing/items/uw_weisse_pfotenversion.webp","uw_schwarzer_katzen_cutout":"assets/clothing/items/uw_schwarzer_katzen_cutout.webp","uw_schwarze_spitze":"assets/clothing/items/uw_schwarze_spitze.webp","uw_saphir_schwarz_silber":"assets/clothing/items/uw_saphir_schwarz_silber.webp","uw_schnallengewand_schwarz":"assets/clothing/items/uw_schnallengewand_schwarz.webp","unter_leinen":"assets/clothing/items/uw_standard.webp"};
 function itemPic(def){const d=IT[def];if(d.k==='unter'){if(!(S.mature||d.jf||bodyG()==='m'))return null;const g=bodyG();return(g==='w'&&VC_UW_ITEM_ICONS[def])||(g==='w'&&window.VC_ASSETS?.uw[def])||(d.uwk&&imgUrl(d.uwk+'_'+g))||(d.uw&&imgUrl('char_uw_'+d.uw+'_'+g))||null}return globalThis.VC_RC11_ASSETS?.itemPath(def)||imgUrl('item_'+def)||(d.img&&imgUrl('item_'+d.img))||'img/item-placeholder.webp'}

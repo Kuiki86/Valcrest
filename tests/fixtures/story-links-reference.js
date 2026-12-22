@@ -1,0 +1,6 @@
+// Reference: linkNpcs and spkNames as on main before 22.12.2026 (copied verbatim, renamed).
+function oldLinkNpcs(html){const ns=Object.keys(S.npcs||{}).filter(n=>n.length>=3).sort((a,b)=>b.length-a.length);if(!ns.length)return html;const re=new RegExp('(^|[^\\p{L}])('+ns.map(n=>esc(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?=[^\\p{L}]|$)','gu');const seen=new Set();let depth=0;
+ return html.split(/(<[^>]+>)/).map(part=>{if(part.startsWith('<')){if(/^<button\b/i.test(part))depth++;else if(/^<\/button>/i.test(part))depth=Math.max(0,depth-1);return part}if(depth)return part;return part.replace(re,(m,pre,n)=>{const k=ns.find(x=>esc(x)===n);if(!k||seen.has(k))return m;seen.add(k);return`${pre}<button type="button" class="ilink npcl" data-a="npcInfo" data-n="${n}" aria-label="${n}: Figur anzeigen">${n}</button>`})}).join('')}
+function oldSpkNames(skip){const list=[...new Set([...Object.keys(S.npcs||{}),...(((S.scene||{}).anwesend)||[]).map(a=>a&&a.wer).filter(Boolean)])].filter(n=>n&&n.length>=3&&n!==skip);
+ const tok=new Map();for(const n of list)for(const w of n.split(/\s+/)){const k=w.replace(/[^\p{L}'-]/gu,'');if(k.length<3||SPK_TITLE.has(k.toLowerCase()))continue;tok.set(k,tok.has(k)&&tok.get(k)!==n?null:n)}
+ return list.map(n=>[n,[n,...[...tok].filter(([k,v])=>v===n&&k!==n).map(([k])=>k)]])}
