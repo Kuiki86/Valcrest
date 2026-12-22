@@ -434,6 +434,9 @@ async function verifyPaidLevelTwo(page){
    await page.waitForFunction(()=>S.loc==='arkanum'&&S.scene?.ort==='Zauberwerkstatt');
    await verifyWorkshopVisit(page);
    // The registered workshop place reached by the visit is also the Nexus's place.
+   // Decision 101: closed for a hero without a mage's path, open with one.
+   A.equal(await page.evaluate(()=>spellcraftNexusHere()),false);
+   await page.evaluate(async()=>{H().multi=[{o:'novize',i:0}];render();save();await flush()});await page.waitForFunction(()=>!saving&&!dirty);
    A.equal(await page.evaluate(()=>spellcraftNexusHere()),true);await ensureNexusToday(page);
    const before=await state(page);
    A.equal(before.discovery,null);A.equal(before.award,null);A.equal(before.attempts.length,0);
