@@ -1354,6 +1354,29 @@ Behobener Fehler: Wer Bindungsessenz besaß, konnte das Zauberbuch nicht öffnen
 
 Tests: `magic-circle.contract.mjs`.
 
+## 98 · Oculus Venatoris: Wimmelbild-Prüfung für Jäger (22.12.2026, Autor: „Wimmelbild, dann Bogen“, „Du übernimmst alles“, Belohnung „Beides“)
+
+- Die Entwürfe #221 und #230 gehen darin auf. Eingang bleibt: Silberne Lanze, Liber Disciplinae, Natur- und Überlebenskunde.
+- Statt 16 einzelner Figuren gibt es neun gemalte Suchbilder (je drei zu Lichtung, Herbstwald und Nebel), dazu gespiegelt, mit acht Tieren und fünf Pflanzen.
+- Stufe I nennt fünf Funde beim Namen, Stufe II beschreibt die Pflanzen, Stufe III beschreibt alle sieben Funde. Prüfungszeit 90, 90 und 100 Sekunden, erlaubt sind 4, 3 und 3 Fehlgriffe. Üben geht ohne Zeit und mit Hinweisen.
+- Belohnung nur beim ersten Bestehen: 30, 60 und 100 EP und je 2 Ehre. Stufe III schaltet das „Auge des Jägers“ frei: Wahrnehmung und Überleben dauerhaft +1.
+
+Selbst festgelegt (bitte prüfen): Zeiten, Fehlgriffe, EP, Ehre und der Bonus. Eine Prüfung kostet keine Spielzeit und kann beliebig oft wiederholt werden.
+
+Tests: `oculus-venatoris.test.mjs`, `squire-oculus-browser.cjs` (Chromium am Desktop und Handy, WebKit am iPad).
+
+## 99 · Meisterschuss: die Bogenprüfung (22.12.2026, Autor: „eine Angry-Birds-mäßige Prüfung“, Belohnung „Beides“, „nur Lehren über die Meister“)
+
+- Das Arcane Nexus ist der Weg des Magiers. Jäger, Krieger und Paladine lernen bei ihren Meistern und haben eigene Prüfungen ohne Runentafeln. Den Meisterschuss und das Suchbild stellt Kira Falkenaug, die Meisterschützin der Lanze.
+- Neun Aufgaben in drei Stufen mit eigener Physik: Flugbahn, kippende Stapel, Seile, Pulverfässer, rollende Fässer, Wind. Vier Pfeilarten: Pfeil, schwerer Pfeil, Brandpfeil, Dreifachpfeil.
+- Gezielt wird wie mit einer Schleuder: Sehne mit dem Finger zurückziehen und loslassen (Autor: „nicht über Slider, sondern wie bei Angry Birds“). Mit Tastatur gehen Pfeiltasten und Eingabe. Eine Prüfung besteht aus den drei Aufgaben einer Stufe; ein Fehlversuch ist erlaubt.
+- Belohnung nur beim ersten Bestehen: 30, 60 und 100 EP, 10, 15 und 20 Punkte Meisterschaft mit Bogen und Armbrust, je 2 Ehre.
+- Freigeschaltete Techniken, zusätzlich zu den bestehenden Rängen: Stufe II „Doppelschuss auf zwei Ziele“ (zwei Gegner, je −2 Treffer, nicht in zwei Zügen hintereinander), Stufe III „Pfeilregen“ (statt Angriff, einmal pro Kampf, 1W6 auf bis zu vier Gegner).
+
+Selbst festgelegt (bitte prüfen): EP, Meisterschaft, Ehre und die Werte der beiden Techniken. Vorhandene Techniken und der Doppelschuss des Waldläufers bleiben unverändert.
+
+Tests: `bogenpruefung.test.mjs` (jede Aufgabe steht von selbst und ist lösbar), `bogentechnik.test.cjs`, `squire-bow-browser.cjs`.
+
 ## 103 · Touch-Bedienung für alle Lehrbänke, Oberfläche für Handy und Tablet (22.12.2026, Autor)
 
 Wunsch: „Arc003 muss auf touch steuerung umgebaut werden teile über Leiste per drag and drop reinziehbar“ und „Generell ui prüfen und auf touch umstellen und auf handy und tablet anpassen“.

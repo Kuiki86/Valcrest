@@ -1018,6 +1018,10 @@ const WMT={
   {id:'schildstoss',n:'Schildstoß',d:'Nahkampfwurf mit STÄ: 1W4 physisch und 25 % Verlangsamt',run:(it,t)=>{if(C().g&&dHero(t)>1){clog('Zu weit für einen Schildstoß.');return false}const n=1+rnd(20),tot=n+md(rc11EffectiveStat(H(),'STR'))+prof();if(n===20||(n!==1&&tot>=t.ac)){e2x(t,dice(1,4)+md(rc11EffectiveStat(H(),'STR')),'phys','Schildstoß');e2cond(t,'slowed',.25,'Schildstoß')}else clog(`Schildstoß verfehlt (${tot} gegen RK ${t.ac}).`);return true}},
   {id:'bastion',n:'Bastion',d:'Statt Angriff: 6 Schild und +1 RK bis zum nächsten Zug',stance:1,run:()=>{wmShield(6);C().tAC2={v:1,r:C().round};return true}}]};
 // Signaturen (Meisterhaft, gemeinsam einmal pro Kampf)
+// Prüfungstechniken der Silbernen Lanze (Entscheidung 99): zusätzlich zu den Rängen, je bestandener Stufe des Meisterschusses.
+const WMP={fern:[
+ {id:'zweiziel',n:'Doppelschuss auf zwei Ziele',d:'Zwei Pfeile auf zwei verschiedene Gegner, je −2 Treffer',cd2:1,stage:2,legal:(w,t)=>alive().length>1,run:(it,t)=>{const o=alive().filter(e=>e!==t).sort((a,b)=>a.hp-b.hp)[0];attack(it,{hitB:-2});if(o&&o.hp>0&&C()){const c=C(),old=c.target;c.target=o.id;try{attack(it,{hitB:-2,noDouble:true,src:'Doppelschuss auf zwei Ziele'})}finally{if(C()===c&&alive().some(e=>e.id===old))c.target=old}}return true}},
+ {id:'pfeilregen',n:'Pfeilregen',d:'Statt Angriff, einmal pro Kampf: 1W6 physisch auf bis zu vier Gegner',once:1,stage:3,run:(it,t)=>{[t,...alive().filter(e=>e!==t)].slice(0,4).forEach(e=>e2x(e,dice(1,6),'phys','Pfeilregen'));return true}}]};
 const WSIG={
  dolch:['Lückenstecher','Bei Vorteil +1W6 physisch',(it,t)=>attack(it,{advDie:[1,6]})],
  kurzschwert:['Schneller Wechsel','Treffer: +2 RK gegen nächsten Nahkampfangriff',(it,t)=>attack(it,{onHit:()=>wmTAC(2,{melee:1})})],
@@ -1062,9 +1066,10 @@ function wmList(w,t){const c=C(),d=IT[w.def],wc=wclass(w.def);if(!wc||!t)return[
  if(r>=1&&T[0])out.push(['I',T[0]]);if(r>=2&&T[1])out.push(['II',T[1]]);
  if(r>=3&&WSIG[w.def])out.push(['S',{id:'sig_'+w.def,n:WSIG[w.def][0],d:WSIG[w.def][1],run:WSIG[w.def][2],stance:WSIG[w.def][3]}]);
  if(r>=4&&T[2])out.push(['M',T[2]]);
- return out.map(([k,x])=>{let why='';c.wmU=c.wmU||{};if(k==='S'&&c.wmSig)why='Signatur in diesem Kampf verbraucht';else if(k==='M'&&c.wmMaster)why='Meistertechnik in diesem Kampf verbraucht';else if((k==='I'||k==='II')&&c.wmU[wc+k]===c.round)why='diese Runde schon genutzt';else if(x.cd2&&c.wmU[x.id]===c.round-1)why='nicht in zwei Zügen hintereinander';else if(!ok(x))why=x.pos&&!c.g?'braucht Positionsdaten':'Voraussetzung fehlt';return{k,x,why,w,wc}})}
+ for(const x of WMP[wc]||[])if(S.lanze?.bogen?.[x.stage])out.push(['P',x]);
+ return out.map(([k,x])=>{let why='';c.wmU=c.wmU||{};if(k==='S'&&c.wmSig)why='Signatur in diesem Kampf verbraucht';else if(k==='M'&&c.wmMaster)why='Meistertechnik in diesem Kampf verbraucht';else if((k==='I'||k==='II')&&c.wmU[wc+k]===c.round)why='diese Runde schon genutzt';else if(x.once&&c.wmU[x.id])why='in diesem Kampf verbraucht';else if(k==='P'&&c.wmU[x.id]===c.round)why='diese Runde schon genutzt';else if(x.cd2&&c.wmU[x.id]===c.round-1)why='nicht in zwei Zügen hintereinander';else if(!ok(x))why=x.pos&&!c.g?'braucht Positionsdaten':'Voraussetzung fehlt';return{k,x,why,w,wc}})}
 function wmButtons(ws,t){if(!t)return'';const sh=S.inv.items.filter(i=>i.placed&&IT[i.def].k==='schild');const L=[...ws,...sh].flatMap(w=>wmList(w,t));if(!L.length)return'';
- return`<div class="small mute" style="margin:6px 2px 2px">Waffentechniken</div>`+L.map(o=>`<button class="bt-item" data-a="wmT" data-u="${o.w.uid}" data-t="${o.x.id}" ${o.why?'disabled':''} title="${esc(o.x.d)}"><span>${{I:'Ⅰ',II:'Ⅱ',S:'✦',M:'★'}[o.k]} ${esc(o.x.n)}</span><span class="bt-cost">${esc(o.why||o.x.d)}</span></button>`).join('')}
+ return`<div class="small mute" style="margin:6px 2px 2px">Waffentechniken</div>`+L.map(o=>`<button class="bt-item" data-a="wmT" data-u="${o.w.uid}" data-t="${o.x.id}" ${o.why?'disabled':''} title="${esc(o.x.d)}"><span>${{I:'Ⅰ',II:'Ⅱ',S:'✦',M:'★',P:'➶'}[o.k]} ${esc(o.x.n)}</span><span class="bt-cost">${esc(o.why||o.x.d)}</span></button>`).join('')}
 function wmRun(uid,tid){const c=C(),w=S.inv.items.find(i=>i.uid===uid),t=target();if(!c||!w||!t)return false;const o=wmList(w,t).find(o=>o.x.id===tid);if(!o||o.why)return false;
  if(!o.x.stance&&tid!=='schildstoss'&&(IT[w.def].ammo&&!M().ammo[w.uid]))return false;
  const hb=c.wmHitT;const r=o.x.run(w,t);if(r===false)return false;e2('tech',{id:tid,w,t,hit:c.wmHitT!==hb}); // ungültig: keine Kosten

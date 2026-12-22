@@ -28,10 +28,10 @@ jobs:
           set -euo pipefail
           mkdir -p _site
           cp -a index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png .nojekyll assets audio data img _site/
-          # Publish only the six files consumed by the native Squire practice slice.
+          # Publish only the files consumed by the native Squire practice slice.
           mkdir -p _site/integration/squire
-          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json} _site/integration/squire/
-          for f in practical-exams.mjs learning-access.mjs wild-martial-lessons.json wild-lessons.json church-curriculum.json philosophy-curriculum.json; do cmp "integration/squire/$f" "_site/integration/squire/$f"; done
+          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json,oculus-venatoris.mjs,bogenpruefung.mjs,bogenpruefung-ansicht.mjs,wurfphysik.mjs} _site/integration/squire/
+          for f in practical-exams.mjs learning-access.mjs wild-martial-lessons.json wild-lessons.json church-curriculum.json philosophy-curriculum.json oculus-venatoris.mjs bogenpruefung.mjs bogenpruefung-ansicht.mjs wurfphysik.mjs; do cmp "integration/squire/$f" "_site/integration/squire/$f"; done
           cp integration/squire/book-catalog.mjs integration/squire/book-special-editions.mjs _site/integration/squire/
           test -s _site/data/books/liber-duodecim/manifest.json
           (cd _site/assets/ui_v2/books && sha256sum -c SHA256SUMS.txt)
