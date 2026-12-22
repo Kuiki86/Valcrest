@@ -164,7 +164,7 @@ async function play(page,profile){
  await press(reader.locator('[data-a="tab"][data-v="story"]'));
  await page.reload();await page.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);
  await press(page.locator('[data-a="continue"][data-n="1"]').first());
- await page.waitForFunction(()=>U.screen==='game');
+ await page.waitForFunction(()=>U.screen==='game'&&!U.busy); // a click during the short recovery after loading is ignored
  A.deepEqual(await state(),after);
  await press(page.locator(entry).first());
  await ready();A.equal(await page.locator(finish).isDisabled(),true);
@@ -183,7 +183,7 @@ async function play(page,profile){
    // Actual pinned older main source creates the save; no invented schema.
    await ready(page,root+'legacy/index.html');await seed(page,'admin_dev');
    await ready(page,root+'index.html');await page.locator('[data-a="continue"][data-n="1"]').first().click();
-   await page.waitForFunction(()=>U.screen==='game');
+   await page.waitForFunction(()=>U.screen==='game'&&!U.busy); // a click during the short recovery after loading is ignored
    await play(page,profile);A.deepEqual(errors,[]);
    await ctx.close();
    const other=await b.newContext({...profile,viewport,serviceWorkers:'block'});
