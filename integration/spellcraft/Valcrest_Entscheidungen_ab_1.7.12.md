@@ -1434,3 +1434,14 @@ Tests: `hosted-arcane-browser.contract.py` löst alle 120 Lehrbänke über die T
 Selbst festgelegt (bitte prüfen): Belohnung wie bei den anderen Jägerspielen (20/40/60 EP, je 1 Ehre); Stufe III gibt Tierkunde +1 bzw. Natur +1.
 
 Tests: `jagdspiele.test.mjs`, `squire-hunt-browser.cjs`.
+
+## 105 · Nachtwache (22.12.2026, Autor: Vorschlag bestätigt mit „Ja top so“)
+
+- Prüfung im kirchlichen Teil des Liber Disciplinae. Der Knappe hält am Altar das Licht: mit dem Finger lenken, loslassen sammelt neue Kraft. Schatten löschen Kerzen, Seelen dürfen nicht verbrannt werden und stärken das Licht, wenn sie ankommen.
+- Stufe II bringt huschende Schatten, Stufe III Masken: Schatten mit dem Gesicht einer Seele, die sich erst im Licht verraten.
+- Zwischen den Wellen steht je eine von fünf Gewissensfragen. Jede Antwort nennt ihren Preis, keine gilt als richtig oder falsch.
+- Die Antworten einer bestandenen Prüfung werden vermerkt, damit die spätere Eid- und Krisenregel für Paladine darauf aufbauen kann. Bis dahin wirken sie nur innerhalb der Wache.
+
+Selbst festgelegt (bitte prüfen): die fünf Fragen und ihre Texte, 30/60/100 EP, je 2 Ehre, Stufe III Religion +1.
+
+Tests: `nachtwache.test.mjs`, `squire-vigil-browser.cjs`.
