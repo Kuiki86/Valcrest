@@ -1338,3 +1338,18 @@ Tests: `native-study.contract.mjs` (jeder freigegebene Zauber mit drei Aufgabenv
 - Die Vorschläge sind nicht freigegeben. Das Nexus würfelt diese 45 Zauber erst nach der Abnahme aus.
 
 Tests: `nexus-late-binding-research.test.cjs` und `native-study.contract.mjs` (nimmt die Vorschläge als Kandidaten auf).
+
+## 97 · Der Lehrmeister und der Magische Zirkel (22.12.2026, Autor: „Lehrmeister fragen lassen, ob der neu entdeckte Zauber zur Prüfung an den Magischen Zirkel geschickt werden soll“)
+
+- Ist eine eigene Entdeckung fertig erforscht und führt sie zu keinem bestehenden Zauber, fragt der Lehrmeister beim nächsten Besuch der Forschungswerkstatt, ob er sie dem Magischen Zirkel zur Prüfung schicken soll. Nach einem Nexus-Auftrag geht das auch direkt über „Dem Lehrmeister davon berichten“.
+- „Ja“ öffnet den fertigen Brief als vorausgefülltes GitHub-Formular. Der Spieler sendet ihn mit seinem eigenen Konto ab und bestätigt das im Spiel. Das Spiel selbst sendet nichts und enthält keinen Zugangsschlüssel.
+- Der Brief enthält nur Name, Art, Schule, Kerne und Wirkungsidee der Entdeckung. Der Spieler kann ihn vorher lesen.
+
+Selbst festgelegt (bitte prüfen):
+- „Noch nicht“ heißt: Der Lehrmeister fragt an einem anderen Spieltag wieder. Nach dem Absenden fragt er nur erneut, wenn die Entdeckung überarbeitet wurde.
+- Auch zwei Kerne ohne gemeinsame Fusion dürfen vorgelegt werden; die kleine Belohnung aus Entscheidung 92 bleibt.
+- Es gibt dafür weder Belohnung noch Kosten.
+
+Behobener Fehler: Wer Bindungsessenz besaß, konnte das Zauberbuch nicht öffnen.
+
+Tests: `magic-circle.contract.mjs`.
