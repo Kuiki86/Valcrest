@@ -1286,7 +1286,7 @@ function kDuelEnd(win){const c=C(),d=c.duel,h=H(),ch=[],L=LZ(),ms=mySchool();S.c
  else{S.lturn.done=1;if(win){L.wins++;lzPts(ms,40,ch);lzEhre(5,ch);gainXP(150,ch);addRep('Silberne Lanze',5);const it=makeItem(pick(['langschwert','turmschild','speer','kettenhemd']),2);S.inv.items.push(it);autoPlace(it);ch.push(['Turnierpreis: '+itemName(it),1]);S.memory.push('Der Held hat das Lanzenturnier gewonnen.');txt=`Lanzenturnier gewonnen! Finale gegen ${d.name}.`}else{lzPts(ms,5,ch);txt=`Im Finale des Lanzenturniers gegen ${d.name} unterlegen.`}}
  S.log.push({who:'sys',text:txt,chips:ch});save();render();dm({kind:'duel',text:txt,combatFinale:gCombat2Finale(c)})}
 function lanzeApply(j,ch){if(!knappeL())return;const L=LZ();if(j.ehre){const v=clamp(Math.round(num(j.ehre)),-10,10);if(v){lzEhre(v,ch);if(v>0)lzPts(mySchool(),v,null)}}if(j.gunst&&HOUSES[j.gunst]&&!L.gunst){L.gunst=j.gunst;court().houses[j.gunst]=(court().houses[j.gunst]||0)+5;ch.push(['Gunst von '+HOUSES[j.gunst][0],1])}if(j.ritterschlag===true&&!L.ritter&&STY().arc.act>=2){L.ritter=true;L.ehre=Math.max(L.ehre,90);ch.push(['Ritterschlag!',1])}}
-function lanzeFx(m){if(!knappeL()||!S.lanze)return;const L=S.lanze;for(let i=1;i<=L.rank;i++)addFx(m,LRANKS[i][3]);if(L.horse.bond>=30)m.init+=1;if(L.horse.bond>=60)m.init+=1;if(L.oculus?.[3])for(const k of['Wahrnehmung','Überleben'])m.checks[k]=(m.checks[k]||0)+1;if(L.jagd?.feuer?.[3])m.checks['Überleben']=(m.checks['Überleben']||0)+1;if(L.jagd?.schuss?.[3])m.init+=1;if(L.jagd?.lauf?.[3])m.checks.Athletik=(m.checks.Athletik||0)+1}
+function lanzeFx(m){if(!knappeL()||!S.lanze)return;const L=S.lanze;for(let i=1;i<=L.rank;i++)addFx(m,LRANKS[i][3]);if(L.horse.bond>=30)m.init+=1;if(L.horse.bond>=60)m.init+=1;if(L.oculus?.[3])for(const k of['Wahrnehmung','Überleben'])m.checks[k]=(m.checks[k]||0)+1;if(L.jagd?.feuer?.[3])m.checks['Überleben']=(m.checks['Überleben']||0)+1;if(L.jagd?.schuss?.[3])m.init+=1;if(L.jagd?.faehrte?.[3])m.checks.Tierkunde=(m.checks.Tierkunde||0)+1;if(L.wache?.[3])m.checks.Religion=(m.checks.Religion||0)+1;if(L.jagd?.korb?.[3])m.checks.Natur=(m.checks.Natur||0)+1;if(L.jagd?.lauf?.[3])m.checks.Athletik=(m.checks.Athletik||0)+1}
 function lanzeCard(){if(!knappeL())return'';const L=LZ(),ms=mySchool(),mx=Math.max(1,...Object.values(L.pts));const nx=LRANKS[L.rank+1];
  return`<div class="card"><h3>Silberne Lanze</h3><p class="small" style="margin:0 0 6px">Rang <b>${LRANKS[L.rank][0]}</b> · Ehre <b>${L.ehre}</b>${nx?` · nächster Rang ${nx[0]}: Ehre ${nx[1]}, Stufe ${nx[2]}${L.rank+1===3?', Ritterschlag':''}`:''}<br>Dienstherr: ${esc(L.knight[0])} · Pferd: ${esc(L.horse.n)} (Bindung ${L.horse.bond})${L.gunst?' · Gunst: '+HOUSES[L.gunst][0]:''} · Turniersiege: ${L.wins}</p>${Object.entries(L.pts).map(([k,v])=>`<div class="small" style="display:grid;grid-template-columns:8.5em 1fr 2.5em;gap:8px;align-items:center;margin-bottom:4px"><span style="${k===ms?'font-weight:600':''}">${schoolName(k)}</span><div class="bar"><i style="width:${v/mx*100}%;background:${k===ms?'var(--gold)':k===LRIV[ms]?'var(--blood)':'var(--hex)'}"></i></div><span style="text-align:right">${v}</span></div>`).join('')}<p class="small mute" style="margin:6px 0 0">Am Monatsende holt die stärkste Schule den Wimpel. Lanzenturniere am 5., 15. und 25.</p></div>`}
 
@@ -1880,7 +1880,8 @@ function squirePracticeRender(q){
   if(q.section==='philosophy')body+='<p class="small mute">Lesestudium der sechs philosophischen Folianten. Keine Inventargegenstände, geheimen Seiten oder Meisterschaftsfreigaben.</p>';
   if(q.section==='practice')body+='<p data-squire-progress>Vermerkte Übungen: <b>'+q.engine.ids.filter(squirePracticeKnown).length+' / '+q.engine.ids.length+'</b></p>';
   if(q.section==='practice')body+='<div class="row">'+btn('duell:open','Waffengang – Zweikampf mit den Meistern ('+duelPassed().length+'/3)')+btn('bogen:open','Meisterschuss – Bogenprüfung im Gelände ('+bowPassed().length+'/3)')+'</div>';
-  if(q.section==='wild')body+='<div class="row">'+btn('jagd:open','Jägerhandwerk – Feuer, Reaktion, Waldlauf ('+['feuer','schuss','lauf'].reduce((n,k)=>n+huntPassed(k).length,0)+'/9)')+btn('oculus:open','Oculus Venatoris – Prüfung im Suchbild ('+oculusPassed().length+'/3)')+'</div>';
+  if(q.section==='wild')body+='<div class="row">'+btn('jagd:open','Jägerhandwerk – Feuer, Reaktion, Waldlauf, Fährten, Sammelkorb ('+Object.keys(HUNT_GAIN).reduce((n,k)=>n+huntPassed(k).length,0)+'/15)')+btn('oculus:open','Oculus Venatoris – Prüfung im Suchbild ('+oculusPassed().length+'/3)')+'</div>';
+  if(q.section==='church')body+='<div class="row">'+btn('wache:open','Nachtwache – Licht gegen die Schatten ('+vigilPassed().length+'/3)')+'</div>';
   if(q.section==='church')body+='<p class="small mute">Grundwissen zur freien Lektüre. Meisterschaftslehren bleiben bis zur Freigabe ihrer Voraussetzungen gesperrt.</p>';
   body+='<p>Wähle eine Lehre der Silbernen Lanze.</p><div class="opts">'+q.lessons.filter(l=>l.section===q.section).map(l=>'<button class="opt" data-a="lz" data-v="'+esc('disciplinae:lesson:'+l.id)+'"><span><b>'+esc(l.title)+'</b><br><span class="small mute">'+esc(l.subject)+(l.section==='practice'&&squirePracticeKnown(l.id)?' · Vermerkt':'')+'</span></span></button>').join('')+'</div>';
  }else{
@@ -1924,6 +1925,7 @@ function squirePracticeAction(v){
  if(!q?.engine||q.owner!==S||!$('#modal').classList.contains('on')||!$('#mbox').querySelector('[data-squire-practice="active"]'))return;
  const op=v.slice('disciplinae:'.length);
  if(op==='duell:open'){if(q.section==='practice'&&!q.lesson)void squireDuelOpen(q);return;}
+ if(op==='wache:open'){if(q.section==='church'&&!q.lesson)void squireVigilOpen(q);return;}
  if(op==='jagd:open'){if(q.section==='wild'&&!q.lesson)void squireHuntOpen(q);return;}
  if(op==='bogen:open'){if(q.section==='practice'&&!q.lesson)void squireBowOpen(q);return;}
  if(op==='oculus:open'){if(q.section==='wild'&&!q.lesson)void squireOculusOpen(q);return;}
@@ -2032,7 +2034,7 @@ async function hextechOpen(){
  }catch(e){if(root.isConnected)root.textContent='Die Maschine ist derzeit nicht verfügbar.';}
 }
 /* Jägerhandwerk (decision 100): fire, quick shooting, forest run; division as above. */
-const HUNT_EP=[20,40,60],HUNT_GAIN={feuer:'Sicheres Feuer: Überleben dauerhaft +1.',schuss:'Schnelle Hand: Initiative dauerhaft +1.',lauf:'Leichter Fuß: Athletik dauerhaft +1.'};
+const HUNT_EP=[20,40,60],HUNT_GAIN={feuer:'Sicheres Feuer: Überleben dauerhaft +1.',schuss:'Schnelle Hand: Initiative dauerhaft +1.',lauf:'Leichter Fuß: Athletik dauerhaft +1.',faehrte:'Fährtenleser: Tierkunde dauerhaft +1.',korb:'Kundiger Sammler: Natur dauerhaft +1.'};
 const huntPassed=k=>[1,2,3].filter(n=>S?.lanze?.jagd?.[k]?.[n]);
 function squireHuntReward(q,kind,stage,round,name){
  if(q!==squirePracticeSession||q.owner!==S||!squirePracticeAllowed()||!Object.hasOwn(HUNT_GAIN,kind)||![1,2,3].includes(stage)||round?.status!=='passed'||round.game!==kind||round.stage!==stage)return'Der Spielstand hat sich geändert. Diese Prüfung zählt nicht.';
@@ -2054,6 +2056,32 @@ async function squireHuntOpen(q){
   if(q!==squirePracticeSession||!root.isConnected||!$('#modal').classList.contains('on'))return;
   view.mountHunts(root,{mentor:MENTORS.kira[0],base:document.baseURI,passed:huntPassed,seed:()=>crypto.getRandomValues(new Uint32Array(1))[0],onPassed:(kind,stage,round)=>squireHuntReward(q,kind,stage,round,rules.GAMES[kind].name),
    onBack:()=>{if(q===squirePracticeSession&&q.owner===S){q.section='wild';q.lesson=null;squirePracticeRender(q)}}});
+ }catch(e){if(root.isConnected)root.textContent='Die Prüfung ist derzeit nicht verfügbar.';}
+}
+/* Nachtwache (decision 105): vigil against the shadows. The choices are noted for the later oath
+ * and crisis rules; they have no effect outside the vigil. */
+const VIGIL_EP=[30,60,100];
+const vigilPassed=()=>[1,2,3].filter(n=>S?.lanze?.wache?.[n]);
+function squireVigilReward(q,stage,round){
+ if(q!==squirePracticeSession||q.owner!==S||!squirePracticeAllowed()||![1,2,3].includes(stage)||round?.status!=='passed'||round.game!=='wache'||round.stage!==stage)return'Der Spielstand hat sich geändert. Diese Prüfung zählt nicht.';
+ if(vcSaveFork(lkey(q.slot))||saveGuard(lkey(q.slot)))return'Spielstandkonflikt. Bitte neu laden.';
+ if(vigilPassed().includes(stage))return'Bestanden. Die Belohnung dieser Stufe hast du schon erhalten.';
+ const ch=[],r=tx('squire-vigil:'+stage,{stage},()=>{
+  if(stage>1&&!vigilPassed().includes(stage-1))throw Error('VIGIL_ORDER');
+  const L=LZ();(L.wache??={})[stage]={tag:S.day,wahl:round.choices.filter(x=>/^[a-z]+:[a-z]+$/.test(x)).slice(0,3)};gainXP(VIGIL_EP[stage-1],ch);lzEhre(2,ch);return {stage};
+ },{rev:S.persist.revision});
+ if(r.status!=='ok')return'Die Prüfung konnte nicht gespeichert werden. Bitte öffne die Werkstatt erneut.';
+ q.revision=S.persist.revision;U.mc=null;save();
+ const text='Nachtwache: Prüfung '+['I','II','III'][stage-1]+' bestanden.',gain=stage===3?' Standhaft im Glauben: Religion dauerhaft +1.':'';S.log.push({who:'sys',text:text+gain});return text+' '+ch.map(c=>c[0]).join(' · ')+(gain?' ·'+gain:'');
+}
+async function squireVigilOpen(q){
+ modal('<h2>Nachtwache</h2><div data-squire-practice="active" data-squire-vigil><p>Wird geladen …</p></div><div class="row"><button data-a="close">Schließen</button></div>');
+ const root=$('#mbox').querySelector('[data-squire-vigil]');
+ try{
+  const view=await import(new URL('integration/squire/nachtwache-ansicht.mjs',document.baseURI).href);
+  if(q!==squirePracticeSession||!root.isConnected||!$('#modal').classList.contains('on'))return;
+  view.mountVigil(root,{mentor:MENTORS.aldric[0],base:document.baseURI,passed:vigilPassed,seed:()=>crypto.getRandomValues(new Uint32Array(1))[0],onPassed:(stage,round)=>squireVigilReward(q,stage,round),
+   onBack:()=>{if(q===squirePracticeSession&&q.owner===S){q.section='church';q.lesson=null;squirePracticeRender(q)}}});
  }catch(e){if(root.isConnected)root.textContent='Die Prüfung ist derzeit nicht verfügbar.';}
 }
 /* Waffengang (decision 102): duel with the masters; division as above. */

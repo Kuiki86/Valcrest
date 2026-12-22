@@ -21,3 +21,18 @@ test('forest run: every course has a way through for a late runner, standing sti
  for(let st=1;st<=3;st++)for(let seed=0;seed<200;seed++){const g=run(st,seed);A.equal(g.status,'passed',st+' '+seed+' '+g.falls);A.equal(g.falls,0,st+' '+seed);A.ok(g.t<g.s.seconds+8&&g.t>g.s.seconds-8,'time '+g.t);A.ok(g.rows.every(w=>new Set(w.row.map(b=>b.lane)).size===w.row.length&&!(w.row.length===3&&w.row.every(b=>b.kind==='dicht'))))}
  let failed=0;for(let seed=0;seed<60;seed++)failed+=run(3,seed,false).status==='failed';A.ok(failed>55);
 });
+// decision 104
+function follow(stage,seed,{name=true,stray=false,speed=.55}={}){const g=J.tracking(stage,seed);let q=0,rest=0;while(g.status==='active'){const T=g.trails[g.at];if(g.phase==='raten'){J.nameTrack(g,name?T.kind:T.options.find(o=>o!==T.kind&&!g.out.includes(o)));q=0;rest=30;continue}
+  if(rest-->0){J.trackStep(g,null);continue}if(g.held){q=g.p;rest=10;continue}q=Math.min(J.TRAIL-1,q+speed*(stray?2:1));const p=stray&&g.p>30?[T.path[g.p][0]>.5?.05:.95,T.path[g.p][1]]:T.path[Math.floor(q)];J.trackStep(g,p)}return g}
+test('tracks: every trail can be followed and named in time; straying, wrong names and waiting fail',()=>{
+ for(let st=1;st<=3;st++)for(let seed=0;seed<200;seed++){const g=follow(st,seed);A.equal(g.status,'passed',st+' '+seed+' '+g.message);A.equal(g.bad,0);A.ok(g.t<g.s.seconds*.5);
+  A.equal(new Set(g.trails.map(t=>t.kind)).size,3);for(const T of g.trails){A.equal(T.cross.length,g.s.cross);A.ok(T.cross.every(c=>c.kind!==T.kind));A.equal(new Set(T.options).size,g.s.options);A.ok(T.options.includes(T.kind));A.ok(T.path.every(([x,y])=>x>=.05&&x<=.95&&y>0&&y<1))}
+  if(st>1)A.equal(follow(st,seed,{name:false}).status,'failed')}
+ for(let seed=0;seed<30;seed++)A.equal(follow(2,seed,{stray:true}).status,'failed');
+ const g=J.tracking(1,1);while(g.status==='active')J.trackStep(g,null);A.equal(g.status,'failed');A.equal(J.nameTrack(g,'fuchs'),null);
+});
+function gather(stage,seed,think){const g=J.basket(stage,seed);while(g.status==='active'){if(g.t-g.at>1)J.sortFind(g,think(g.finds[g.card]));J.basketStep(g)}return g}
+test('basket: knowing the finds passes, taking all, leaving all or waiting does not',()=>{
+ for(let st=1;st<=3;st++)for(let seed=0;seed<200;seed++){const g=gather(st,seed,f=>f.take);A.equal(g.status,'passed');A.equal(g.right,g.s.count);A.equal(gather(st,seed,()=>true).status,'failed');A.equal(gather(st,seed,()=>false).status,'failed');A.ok(g.finds.some(f=>!J.FUNDE[f.id].good));if(st<3)A.ok(g.finds.every(f=>!f.spoiled))}
+ const g=J.basket(1,1);while(g.status==='active')J.basketStep(g);A.equal(g.right,0);A.equal(g.status,'failed');
+});

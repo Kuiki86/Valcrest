@@ -1424,6 +1424,29 @@ Offen: Der Bauteilwähler der Baukammer (nur Admin-Ansicht) ist noch eine Auswah
 
 Tests: `hosted-arcane-browser.contract.py` löst alle 120 Lehrbänke über die Touch-Bedienung; `touch-ui-browser.cjs`; `admin-research-browser.cjs`.
 
+## 104 · Fährte lesen und Sammelkorb (22.12.2026, Autor: „für die Lehren ohne Minigames … passende und spaßige Minigames recherchieren und bauen“)
+
+- Beide Spiele gehören zum Jägerhandwerk (jetzt 15 Prüfungen) und decken die Lehren „Die Sprache der Spuren“, „Das Revier des Tieres“, „Die Speisekammer der Natur“ und „Die verborgene Gefahr“ ab.
+- **Fährte lesen:** Mit dem Finger einer Spur folgen, während das Licht nur wenig zeigt und andere Tiere kreuzen. Am Ende das Tier an Abdruck und Zeichen bestimmen: Hirsch, Wildschwein, Hase, Fuchs, Wolf, Rabe. Stufe III hat ähnliche Fährten und Stellen ohne Abdruck.
+- **Sammelkorb:** Funde nach rechts in den Korb oder nach links wischen. Stufe II bringt Doppelgänger (Heidelbeere/Tollkirsche, Steinpilz/Fliegenpilz, Bärlauch/Maiglöckchen), Stufe III verdorbene Funde. Drei gefährliche Funde im Korb beenden die Prüfung.
+- Jede Rückmeldung nennt das Merkmal, an dem man Tier oder Pflanze erkennt.
+
+Selbst festgelegt (bitte prüfen): Belohnung wie bei den anderen Jägerspielen (20/40/60 EP, je 1 Ehre); Stufe III gibt Tierkunde +1 bzw. Natur +1.
+
+Tests: `jagdspiele.test.mjs`, `squire-hunt-browser.cjs`.
+
+## 105 · Nachtwache (22.12.2026, Autor: Vorschlag bestätigt mit „Ja top so“)
+
+- Prüfung im kirchlichen Teil des Liber Disciplinae. Der Knappe hält am Altar das Licht: mit dem Finger lenken, loslassen sammelt neue Kraft. Schatten löschen Kerzen, Seelen dürfen nicht verbrannt werden und stärken das Licht, wenn sie ankommen.
+- Der Raum ist eine selbst gemalte Kapelle (`tools/wimmelbild/kapelle.py`): nachts dunkel, das Licht deckt das Gold auf, am Morgen erstrahlt sie ganz.
+- Stufe II bringt huschende Schatten, Stufe III Masken: Schatten mit dem Gesicht einer Seele, die sich erst im Licht verraten.
+- Zwischen den Wellen steht je eine von fünf Gewissensfragen. Jede Antwort nennt ihren Preis, keine gilt als richtig oder falsch.
+- Die Antworten einer bestandenen Prüfung werden vermerkt, damit die spätere Eid- und Krisenregel für Paladine darauf aufbauen kann. Bis dahin wirken sie nur innerhalb der Wache.
+
+Selbst festgelegt (bitte prüfen): die fünf Fragen und ihre Texte, 30/60/100 EP, je 2 Ehre, Stufe III Religion +1.
+
+Tests: `nachtwache.test.mjs`, `squire-vigil-browser.cjs`.
+
 ## 106 · Die erste Sphärenwelle: Ringe legen (23.12.2026, Autor)
 
 Wunsch des Autors: Die Ausgangswelle zieht einmal langsam über den Tisch, Lichtblitze zeigen die Plätze, dann erscheinen Ringe von unten. Die eigene Welle darf einmal getestet werden, beim zweiten Mal müssen die Ringe stimmen. Falsche Ringe lassen sie wie einen Blitz zerreißen, richtige führen beide Wellen in Resonanz: Berge und Täler wachsen, die Farben vermischen sich.
