@@ -2003,6 +2003,34 @@ async function squireBowOpen(q){
    onBack:()=>{if(q===squirePracticeSession&&q.owner===S){q.section='practice';q.lesson=null;squirePracticeRender(q)}}});
  }catch(e){if(root.isConnected)root.textContent='Die Prüfung ist derzeit nicht verfügbar.';}
 }
+/* Hextech machine (decision 107): twelve momentum puzzles for mages in the workshop.
+ * Every solved puzzle is checked again from the player's own machine before it counts. */
+const HEXTECH_EP=[10,15,25];
+const hextechPassed=()=>Object.keys(S?.hextech??{});
+function hextechHere(){return spellcraftNexusMage()&&vcWorkshopHere()&&spellcraftResearchEntryAvailable();}
+function hextechFx(m){if(hextechPassed().length>=12)m.checks['Arkanes Wissen']=(m.checks['Arkanes Wissen']||0)+1;}
+function hextechReward(owner,slot,mod,data,round){
+ const L=data.RAETSEL.find(r=>r.id===round?.raetsel);
+ if(owner!==S||slot!==(U.slot||1)||!hextechHere()||!L||round.status!=='passed')return'Der Spielstand hat sich geändert. Dieses Rätsel zählt nicht.';
+ if(vcSaveFork(lkey(slot))||saveGuard(lkey(slot)))return'Spielstandkonflikt. Bitte neu laden.';
+ if(hextechPassed().includes(L.id))return'Gelöst. Die Belohnung hast du schon erhalten.';
+ const used={};for(const p of round.parts)used[p.type]=(used[p.type]??0)+1;
+ if(Object.entries(used).some(([k,n])=>n>(L.parts[k]??0))||mod.run(L,round.parts.map(p=>({type:p.type,x:p.x,y:p.y,dir:p.dir}))).status!=='passed')return'Diese Maschine ließ sich nicht bestätigen.';
+ const ch=[],r=tx('hextech:'+L.id,{raetsel:L.id},()=>{(S.hextech??={})[L.id]=S.day;gainXP(HEXTECH_EP[L.stufe-1],ch);return {raetsel:L.id};},{rev:S.persist.revision});
+ if(r.status!=='ok')return'Das Rätsel konnte nicht gespeichert werden. Bitte öffne die Werkstatt erneut.';
+ U.mc=null;save();const all=hextechPassed().length>=12?' '+(H().gender==='w'?'Meisterin':'Meister')+' der Maschine: Arkanes Wissen dauerhaft +1.':'';
+ S.log.push({who:'sys',text:'Hextech-Maschine: „'+L.title+'“ gelöst.'+all});return ch.map(c=>c[0]).join(' · ')+all;
+}
+async function hextechOpen(){
+ if(!hextechHere()||U.busy||$('#modal').classList.contains('on'))return;const owner=S,slot=U.slot||1;
+ modal('<h2>Hextech-Maschine</h2><div data-hextech><p>Wird geladen …</p></div><div class="row"><button data-a="close">Schließen</button></div>');
+ const root=$('#mbox').querySelector('[data-hextech]');
+ try{
+  const [view,mod,data]=await Promise.all([import(new URL('integration/spellcraft/ports/hextech-maschine-ansicht.mjs',document.baseURI).href),import(new URL('integration/spellcraft/ports/hextech-maschine.mjs',document.baseURI).href),import(new URL('integration/spellcraft/ports/hextech-raetsel.mjs',document.baseURI).href)]);
+  if(owner!==S||!root.isConnected||!$('#modal').classList.contains('on'))return;
+  view.mountMachine(root,{mentor:String(S.present?.[0]||'Mutter Wispel').split(',')[0],base:document.baseURI,passed:hextechPassed,onPassed:(id,round)=>hextechReward(owner,slot,mod,data,round),onBack:()=>{closeModal();render();}});
+ }catch(e){if(root.isConnected)root.textContent='Die Maschine ist derzeit nicht verfügbar.';}
+}
 /* Jägerhandwerk (decision 100): fire, quick shooting, forest run; division as above. */
 const HUNT_EP=[20,40,60],HUNT_GAIN={feuer:'Sicheres Feuer: Überleben dauerhaft +1.',schuss:'Schnelle Hand: Initiative dauerhaft +1.',lauf:'Leichter Fuß: Athletik dauerhaft +1.'};
 const huntPassed=k=>[1,2,3].filter(n=>S?.lanze?.jagd?.[k]?.[n]);
