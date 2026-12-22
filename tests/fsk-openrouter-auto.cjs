@@ -21,7 +21,7 @@ const ctx={localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=Stri
  dmxReq:async(c,p,body)=>{fetches.push({p,body});const r=chatReplies.shift();return r},
  fetch:async(u,o)=>{fetches.push({u,o});return{json:async()=>({key:'sk-or-v1-neu'})}}};
 vm.createContext(ctx);
-vm.runInContext(src.slice(a,b)+';globalThis.api={fskErrText,fskPickModel,fskAutoModel,fskConnect,fskOauthReturn,fskCall,fskModal,fskCfg,fskModel,FSK_DEF_MODEL,FSK_OAUTH};',ctx);
+vm.runInContext(src.slice(a,b)+';globalThis.api={fskTest,fskErrText,fskPickModel,fskAutoModel,fskConnect,fskOauthReturn,fskCall,fskModal,fskCfg,fskModel,FSK_DEF_MODEL,FSK_OAUTH};',ctx);
 const api=ctx.api,DEF=api.FSK_DEF_MODEL;
 (async()=>{
  // Model choice: standard model when offered, otherwise another free uncensored one, never a paid or ordinary one.
@@ -71,5 +71,11 @@ const api=ctx.api,DEF=api.FSK_DEF_MODEL;
  chatReplies=[{ok:false,err:{code:'model',raw:'No endpoints found matching your data policy (Free model training)',message:'x'}}];
  await assert.rejects(api.fskCall([{role:'user',content:'x'}],10),e=>e.code==='policy'&&/openrouter\.ai\/settings\/privacy/.test(e.message));
  assert.equal(fetches.length,before+1,'only the one chat request, no repick');
+ // The test button then shows the warning and a direct link to the setting; the game never changes it itself.
+ form.fskKeyIn.value='sk-or-v1-neu';form.fskModelIn.value='a/venice-b:free';
+ chatReplies=[{ok:false,err:{code:'model',raw:'No endpoints found matching your data policy',message:'x'}}];
+ await api.fskTest();assert.match(modalHtml,/Bevor du das erlaubst/);assert.match(modalHtml,/href="https:\/\/openrouter\.ai\/settings\/privacy"/);
+ chatReplies=[{ok:true,json:async()=>({choices:[{message:{content:'bereit'}}]})}];
+ await api.fskTest();assert.doesNotMatch(modalHtml,/Bevor du das erlaubst/);assert.match(modalHtml,/Verbindung steht/);
  console.log('FSK OpenRouter: Anmeldung mit einem Tipp, Key und Modell automatisch, Modellwechsel bei Ausfall');
 })().catch(e=>{console.error(e);process.exit(1)});
