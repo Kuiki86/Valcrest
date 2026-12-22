@@ -1214,3 +1214,31 @@ Umsetzung: neues Modul `data/app/04e-spellcraft-rituale.js`.
 Damit bleiben von den Familien: die Signalfusionen, die Materialfusionen von 016, Resonanzbruch, Erosionsfeld und Rekonstruktionsfeld sowie die Segen- und Aura-Fusionen von 004, 012 und 019. Die zehn klassischen Fusionen (Feuersturm, Seelenfrost …) sind im Spiel schon vorhanden.
 
 Tests: `personal-combat.contract.cjs` (+2), `story-spells.contract.cjs` (+3), `lesson-order.contract.cjs` (Druidentum), `tests/spellbook-ui.cjs`.
+
+## 91 · Auren, Materialfusionen, Strukturfelder, Ortung (22.12.2026, Autor: viermal „wie Vorschlag“) – Familien vollständig
+
+Vom Autor festgelegt:
+- Auren (Engine: Umkreis Rang + 1, Rang + 2 Runden, keine Konzentration) wirken auf den Helden und Verbündete, immer nur eine gleichzeitig:
+  - Autorität (6 Mana, Rang IV 5): Gegner im Umkreis −Rang auf Angriffe.
+  - Vergeltung (3): Nahkämpfer, die treffen, erleiden Rang Schaden.
+  - Läuterung (10): 10 % je Rang gegen Zustände.
+  - Erneuerung (6): Rang LP je Runde.
+  - Entschlossenheit (6): 15 % je Rang gegen Furcht und Wahnsinn.
+- Materialfusionen von 016 reparieren nur ihr Material, dafür ohne Rangsperre und mit +2 je Rang: Schweißung und Galvanische Rekonstruktion Metall (auch Rüstung und Schild), Kristallrekonstruktion Kristall, Glas und Stein, Organische Regeneration Holz, Stroh und Stoff, Feinmechanik Metall, Hextech-Instandsetzung Hextech. Runenrekonstruktion frischt ein eigenes Siegel auf ihren Rang auf.
+- Resonanzbruch (9): Desintegration gegen Glas, Kristall und Stein durch Schall.
+- Erosionsfeld (8) und Rekonstruktionsfeld (2): ein Wurf, verteilt auf bis zu Rang + 1 Objekte.
+- Bruchpunktanalyse (10): Der nächste Strukturangriff auf das Objekt macht 50 % mehr Schaden.
+- Arkane Präzision (10) ist erzählerisch, weil Objekte im Spiel keine Bauteile haben.
+- Sichere Fluchanalyse (10, 10 Minuten) zeigt gefahrlos auch verborgene Flüche der eigenen Ausrüstung.
+- Alle Ortungsfusionen erzählt der Spielleiter mit Spoilergrenze; Richtungsgenauigkeit und Spurenalter nennt das Spiel nach den Engine-Regeln des Rangs.
+
+Selbst festgelegt (bitte prüfen):
+- Eine neue Aura ersetzt die alte. Der Vergeltungsschaden ist Licht.
+- Resonanzbruch hat keine Rangsperre für Stein und Kristall; er gelingt nicht in einem Stillefeld.
+- Strukturfelder treffen zuerst das gewählte Objekt, dann die nächsten in Reichweite.
+- Peilsender: höchstens Rang Peilzeichen für Rang Tage, gesetzt durch Berührung; das Spiel speichert sie.
+- Artefaktresonanz braucht einen eigenen Gegenstand als Muster.
+
+Stand der Familien: Jede Fusion und Form des Katalogs hat jetzt eine Bindung im Spiel. Ohne eigene Bindung bleiben nur die Einträge, die das Spiel schon anders führt: Schleier (Trugzwilling), Totenhebung (Knochenwächter, 88) und die zehn klassischen Fusionen.
+
+Umsetzung: neues Modul `data/app/04f-spellcraft-auren.js`. Tests: `personal-combat.contract.cjs` (+3), `story-spells.contract.cjs` (+3), `tests/spellbook-ui.cjs`; Klicktest in Chromium.

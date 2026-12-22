@@ -480,7 +480,7 @@ function spellcraftSealCombatStart(){for(const [k,v] of Object.entries(spellcraf
 function spellcraftDecayTick(c){const a=c?.g?.combat2,E=globalThis.ValcrestEnvironment,P=globalThis.ValcrestEnvironmentPersistence;if(!a||!E)return;let changed=false;
  for(const o of a.objects){const r=o.decayRune;if(!r)continue;delete o.decayRune;const hp=spellcraftStructureHp(o);
   if(!spellcraftWardLive(o)||!Number.isSafeInteger(hp)||hp<=0||spellcraftSignalNull(c,{x:o.x,y:o.y}))continue;
-  const amount=Math.max(0,r.amount-(o.preservation?.points||0));o.hp=Math.max(0,hp-amount);changed=true;
+  const amount=Math.max(0,spellcraftFracture(o,r.amount)-(o.preservation?.points||0));o.hp=Math.max(0,hp-amount);changed=true;
   if(!o.hp){o.state='destroyed';o.salvageForbidden=true;const sl=spellcraftSealOf(o,a);if(sl)delete S.spellcraft.seals[sl.id]}else if(o.state==='intact')o.state='damaged';
   clog(`Die Zerfallsrune entlädt sich: ${E.objects[o.objectId].name} verliert ${hp-o.hp} Strukturpunkte${o.hp?'.':' und zerfällt.'}`)}
  if(changed){a.terrain=E.terrain(a.objects);c.g.t=a.terrain;spellcraftWardReconcile(c);if(a.locationId&&P)S.combatEnvironment=P.store(S.combatEnvironment,a,gCombat2WorldMinute())}}

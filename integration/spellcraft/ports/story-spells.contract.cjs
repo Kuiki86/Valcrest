@@ -9,7 +9,7 @@ const A=require('node:assert/strict'),test=require('node:test'),path=require('no
 const root=path.resolve(__dirname,'../../..'),host=require(path.join(root,'tests/helpers/host.cjs'));
 const fusion=ref('fusion_engine'),sc=ref('spellcraft'),transformation=ref('transformation_engine');
 const names=['newGame','H','C','IT','CURSES','buildPrompt','chkBonus','rc11EffectiveStat','castOutside','startCombat','advMin','spellcraftStoryVeil',
- 'spellcraftStoryCast','spellcraftStorySpells','spellcraftStoryFormDM','spellcraftStorySettle','spellcraftFormBlocks','spellcraftPersonalSpells','SPELLCRAFT_STORY_GUARD','spellcraftSeals','spellcraftSealDM','spellcraftRitualCurses','INJ','gCombat2WorldMinute'];
+ 'spellcraftStoryCast','spellcraftStorySpells','spellcraftStoryFormDM','spellcraftStorySettle','spellcraftFormBlocks','spellcraftPersonalSpells','SPELLCRAFT_STORY_GUARD','spellcraftSeals','spellcraftSealDM','spellcraftRitualCurses','INJ','gCombat2WorldMinute','spellcraftTags'];
 const personal=(effectId,family,rank=1)=>({schemaVersion:1,source:'lesson',experimental:false,effectId,name:'Test '+effectId,family,rank});
 const fusionEntry=(effectId,family,rank=1)=>({schemaVersion:1,experimental:true,effectId,name:'Test '+effectId,family,rank,discoveryRevision:1,catalogRevision:'x',profileDigest:'x',grantRequestId:'g1'});
 function setup(entries={},xp={}){
@@ -183,4 +183,22 @@ test('decision 90: Tiersprache and Lichtlenkung are told with fixed limits; Tita
  const {g,h}=setup({T:personal('tiersprache','speech',2),L:fusionEntry('pair:heiligeslicht:umlenkfeld','single',2),H:fusionEntry('pair:006:012','single',1)},{tiersprache:30});A.deepEqual(g.spellcraftStorySpells().map(([k])=>k).sort(),['H','L','T']);
  const m=h.mana,t=g.spellcraftStoryCast('T');A.equal(h.mana,m-sc.inspect('tiersprache').mana);A.ok(t.text.includes('10 Minuten')&&t.text.includes('keine Kontrolle'));A.equal(h.coreXp.tiersprache,31);
  A.ok(g.spellcraftStoryCast('L').text.includes('2 Spiegelpunkte'));A.ok(g.spellcraftStoryCast('H').text.includes('nur erzählerisch'));
+});
+test('decision 91: curse sight reveals a hidden curse of the own equipment and nothing else',()=>{
+ const {g,s,h}=setup({C:fusionEntry('pair:004:ERK-01:ALT-071','curseSight')});const def=Object.keys(g.IT).find(k=>g.IT[k].k==='ruestung'&&!g.IT[k].curse),it={uid:'c1',def,rar:2,bonus:{dmg:0,ac:0},x:0,y:0,curse:{id:1,known:0,last:null,n:0}};s.inv.items.push(it,{uid:'c2',def,rar:2,bonus:{dmg:0,ac:0},x:0,y:0});
+ const m=h.mana,r=g.spellcraftStoryCast('C','','c1');A.equal(r.kind,'analysis');A.equal(h.mana,m-fusion.quote('pair:004:ERK-01:ALT-071',50,1,{master:false}));A.equal(it.curse.known,1);A.equal(it.curse.n,0,'not triggered');A.ok(r.lines[0].includes(g.CURSES[0][1]));
+ A.ok(g.spellcraftStoryCast('C','','c2').lines[0].includes('kein Fluch'));A.equal(g.spellcraftStoryCast('C','','nope'),null);
+});
+test('decision 91: tracking is told with the spoiler limit; the Peilsender keeps rank marks for rank days',()=>{
+ const {g,s,h}=setup({K:fusionEntry('pair:ERK-02:ERK-03','locate',2),P:fusionEntry('pair:009:ERK-03','locate',1),R:fusionEntry('pair:ERK-01:ERK-03','locate',1)});A.deepEqual(g.spellcraftStorySpells().map(([k])=>k).sort(),['K','P','R']);
+ let m=h.mana;const k=g.spellcraftStoryCast('K');A.equal(h.mana,m-fusion.quote('pair:ERK-02:ERK-03',50,2,{master:false}));A.ok(k.text.includes('SPOILER-GRENZE')&&/auf etwa \d+(\.\d+)?° genau/.test(k.text)&&!/undefined|NaN/.test(k.text));
+ A.equal(g.spellcraftStoryCast('P','',JSON.stringify({name:'  '})),null);g.spellcraftStoryCast('P','',JSON.stringify({name:'Mantel des Boten'}));const t=Object.values(g.spellcraftTags())[0];A.equal(t.name,'Mantel des Boten');
+ m=h.mana;A.equal(g.spellcraftStoryCast('P','',JSON.stringify({name:'Karren'})),null,'rank I: one mark');A.equal(h.mana,m);A.ok(g.spellcraftStoryCast('P','',JSON.stringify({seek:t.id})).text.includes('Mantel des Boten'));
+ s.day+=1;s.min+=1;A.equal(Object.keys(g.spellcraftTags()).length,0,'gone after a day');A.equal(g.spellcraftStoryCast('R','','item:nope'),null);A.ok(g.spellcraftStoryCast('R','','item:'+s.inv.items[0].uid).text.includes('erfinde keinen'));
+});
+test('decision 91: material repair in the adventure: armour and seals by the game, the rest told',()=>{
+ const {g,s,h}=setup({W:fusionEntry('pair:016:funke','structureFusion',2),N:fusionEntry('pair:009:016','structureFusion',2),P:fusionEntry('pair:015:ERK-01:ALT-036','structureFusion',1),X:fusionEntry('pair:015:funke','structureFusion',1)});A.deepEqual(g.spellcraftStorySpells().map(([k])=>k).sort(),['N','P','W']);
+ const def=Object.keys(g.IT).find(k=>g.IT[k].k==='ruestung'&&g.IT[k].ac),it={uid:'arm1',def,placed:true,bonus:{dmg:0,ac:0},x:0,y:0,dur:10};s.inv.items.push(it);A.equal(g.spellcraftStoryCast('W','','item:arm1').kind,'repair');A.ok(it.dur>=17);
+ s.spellcraft.seals={x:{id:'x',rank:1,target:{kind:'story',district:s.loc,name:'Truhe'},grants:[]}};A.equal(g.spellcraftStoryCast('N','','seal:x').kind,'repair');A.equal(s.spellcraft.seals.x.rank,2);A.equal(g.spellcraftStoryCast('N','','seal:x'),null);
+ A.ok(g.spellcraftStoryCast('W','','scene').text.includes('nur Metall'));A.ok(g.spellcraftStoryCast('P').text.includes('Bauteil'));
 });
