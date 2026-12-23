@@ -82,7 +82,7 @@ export function trackStep(g,finger){
 export function nameTrack(g,kind){
  const T=g.trails[g.at];if(g.status!=='active'||g.phase!=='raten'||!T.options.includes(kind)||g.out.includes(kind))return null;
  if(kind!==T.kind){g.out.push(kind);wrong(g,'Nein. '+TIERE[kind].name+': '+TIERE[kind].print+'.');return false}
- const text='Richtig, '+TIERE[kind].name+': '+TIERE[kind].print+'.';g.at++;g.p=0;g.phase='folgen';g.held=true;g.message=text+' Weiter zur nächsten Fährte.';if(g.at>=g.trails.length){g.at=g.trails.length-1;g.status='passed';g.message=text+' Alle drei Fährten gelesen.'}return true;
+ const text='Richtig, '+TIERE[kind].name+': '+TIERE[kind].print+'.';g.at++;g.p=0;g.phase='folgen';g.held=true;g.message=text+' Weiter zur nächsten Fährte.';if(g.at>=g.trails.length){g.at=g.trails.length-1;g.status='passed';g.message=text+(g.trails.length>1?' Alle drei Fährten gelesen.':'')}return true;
 }
 // ---- the basket: every find is taken or left
 export const FUNDE=F({

@@ -1779,3 +1779,17 @@ Tests: `beutewort.test.mjs` (gute und schlechte Spielweisen, Gift, Vorschau glei
 Selbst festgelegt (bitte prüfen): Regeln, Zeiten, Figuren, Sprüche und Belohnungen.
 
 Tests: `leerehand.test.mjs` (gute und schlechte Spielweisen, jeder Angreifer lässt sich weich lenken), `squire-virtue-browser.cjs`.
+
+## 133 · Die große Feldprüfung (23.12.2026, Freigabe des Autors 19:14)
+
+- Drei Tage allein im Tal, zur Jägerlehre „Die große Feldprüfung“. Auf einer Karte mit zehn Orten reicht das Tageslicht für vier Aufgaben (in Stufe III am zweiten Tag für drei, am letzten Tag immer für zwei).
+- Fährte, Sammeln, Feuer, Schießen und Heimweg spielen kurze Fassungen des Jägerhandwerks (Entscheidungen 100 und 104). Wasser, Himmel, Lager und Vorratsprüfung kosten nur Licht.
+- **Folgen:** Wasser ist erst abgekocht oder oberhalb der Quelle geschöpft sicher. Giftiges im Korb schlägt nachts zu, wenn man den Vorrat nicht prüft. Die Mulde läuft bei Regen voll, der alte Baum bricht im Sturm, das Dach braucht für den Sturm eine zweite Lage. Nachts kommt ein Tier: Gegen Fuchs und Wildschwein hilft es, den Vorrat hochzuhängen, gegen den Wolf das Feuer.
+- Unter 50 Kraft zittern die Hände, und die kurzen Spiele werden schwerer.
+- **Der Bericht:** Am Ende fragt die Meisterin nach fünf Gefahren. Gelöste zählen am meisten, eine ehrliche Antwort zählt immer, Prahlen kostet einen Punkt.
+- Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Überleben +1. Gespeichert unter `S.lanze.proben`.
+- Damit haben alle 56 Lehren ein Spiel.
+
+Selbst festgelegt (bitte prüfen): Karte, Orte, Zahlen, Folgen, Texte und Belohnungen.
+
+Tests: `feldpruefung.test.mjs` (mit Plan, planlos, untätig, prahlend; jede kurze Fassung ist auch müde lösbar), `squire-field-browser.cjs` (ganze Reise über die sichtbaren Knöpfe).
