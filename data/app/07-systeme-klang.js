@@ -1441,7 +1441,7 @@ function vcC2LightMap(arena,dark){const L=globalThis.ValcrestCombatLighting;if(!
 /* Combat Visuals C: approved manifest sprites in their own depth-sorted layer outside the clipped tiles. Purely graphic: occupancy, hit areas and rules stay in the tiles. */
 /* Vereiste und brennende Felder: eigene Bodentexturen mit Alpha, eine Lage über den Kacheln (assets/combat2/effects, erzeugt mit
    tools/eistextur.py und tools/gluttextur.py). Je vier Bilder, gespiegelt acht, fest je Feld; sie greifen über die Feldkante,
-   damit Nachbarfelder zusammenwachsen. Flammen, Funken und Rauch zeichnet FeldFeuer (08b). */
+   damit Nachbarfelder zusammenwachsen. Flammen, Funken, Rauch, Eisnebel und Glitzern zeichnet FeldFeuer (08b). */
 const BODEN_FUS={seelenfrost:'eis',feuersturm:'feuer',lavastrom:'lava',heiligfeuer:'heilig'};
 const bodenZelle=v=>{const f=v.effects.find(e=>e.type==='fire'),z=f||v.effects.find(e=>e.type==='ice');return z||v.objects.some(o=>!o.dead&&!o.part&&(o.type==='ice'||o.type==='water'&&o.state==='Gefroren'))?{art:f?'feuer':'eis',aus:!!z&&z.duration<2}:null};
 // Kisten und andere Gegenstände, die in der Kachel selbst gezeichnet sind, stehen auf dem Boden: dort liegt die Textur in der Kachel unter ihnen.
@@ -1453,10 +1453,11 @@ function bodenFelder(arena,fus){const V=globalThis.ValcrestCombatVisual,GD=gDims
  return[...F.values()]}
 /* Eiskristalle auf vereisten Feldern (Bogen 4 x 2, tools/eiskristalle.py): obere Reihe hohe Gruppen für den Seelenreif,
    untere Reihe kleine Brocken. Sie stehen an den Feldecken, damit die Feldmitte für Figuren und Anzeigen frei bleibt. */
-const eisKristalle=F=>F.filter(b=>b.art==='eis'&&!b.innen).flatMap(b=>{const n=(b.x*5+b.y*11+b.x*b.y*7)%16,p=gPos(b.x,b.y),l=+/left:([\d.]+)/.exec(p)[1],o=+/top:([\d.]+)/.exec(p)[1],k=(i,dx,dy,w,f)=>({o:o+dy*20,h:`<span class="kris${b.aus?' aus':''}" style="left:calc(${l}% + var(--gt-w,20%)*${dx});top:calc(${o}% + var(--gt-h,18.5%)*${dy});--kr:${w};--kf:${f?-1:1};background-position:${i%4*100/3}% ${i>3?100:0}%"></span>`});
-  return b.reif?[k(n%4,n&1?-.16:.16,-.12,.44,n&1),k(4+n%4,n&1?.17:-.17,.18,.3,n&4)]:[k(4+n%4,n&1?.2:-.2,-.04,.34,n&2),...(n%3?[]:[k(4+(n+2)%4,n&1?-.1:.1,.24,.26,n&4)])]}).sort((a,b)=>a.o-b.o).map(k=>k.h).join('');
+const kristallOrte=b=>{const n=(b.x*5+b.y*11+b.x*b.y*7)%16;return b.innen?[]:b.reif?[[n%4,n&1?-.16:.16,-.12,.44,n&1],[4+n%4,n&1?.17:-.17,.18,.3,n&4]]:[[4+n%4,n&1?.2:-.2,-.04,.34,n&2],...(n%3?[]:[[4+(n+2)%4,n&1?-.1:.1,.24,.26,n&4]])]};
+const feldOrt=b=>{const p=gPos(b.x,b.y);return{l:+/left:([\d.]+)/.exec(p)[1],o:+/top:([\d.]+)/.exec(p)[1]}};
+const eisKristalle=F=>F.filter(b=>b.art==='eis').flatMap(b=>{const{l,o}=feldOrt(b);return kristallOrte(b).map(([i,dx,dy,w,f])=>({o:o+dy*20,h:`<span class="kris${b.aus?' aus':''}" style="left:calc(${l}% + var(--gt-w,20%)*${dx});top:calc(${o}% + var(--gt-h,18.5%)*${dy});--kr:${w};--kf:${f?-1:1};background-position:${i%4*100/3}% ${i>3?100:0}%"></span>`}))}).sort((a,b)=>a.o-b.o).map(k=>k.h).join('');
 const bodenLayer=F=>F.filter(b=>!b.innen).map(b=>bodenBild(b.x,b.y,b,gPos(b.x,b.y))).join('')+eisKristalle(F);
-const feuerDaten=F=>{const L=F.filter(b=>b.art!=='eis').map(b=>{const p=gPos(b.x,b.y);return{l:+/left:([\d.]+)/.exec(p)[1],o:+/top:([\d.]+)/.exec(p)[1],art:b.art,...(b.aus?{aus:1}:{})}});if(L.length)setTimeout(()=>FeldFeuer.start(),0);return L.length?JSON.stringify(L):''};
+const feuerDaten=F=>{const L=F.map(b=>({...feldOrt(b),art:b.art,...(b.aus?{aus:1}:{}),...(b.art==='eis'?{k:kristallOrte(b).map(([i,dx,dy,w])=>[dx,dy,w,i<4?1:0])}:{})}));if(L.length)setTimeout(()=>FeldFeuer.start(),0);return L.length?JSON.stringify(L):''};
 function bodenNeu(ps,alt){const F=bodenFelder(ps.combat2,ps.fus),h=bodenLayer(F),l=$('.gb-in .bodfl'),c=$('.gb-in .feuerfl');if(l&&h!==bodenLayer(bodenFelder(alt?.combat2,alt?.fus)))l.innerHTML=h;if(c)c.dataset.f=feuerDaten(F)}
 function vcC2SpriteLayer(arena){const A=globalThis.ValcrestCombatAssets,V=globalThis.ValcrestCombatVisual;if(!arena||!A||!V)return'';let out='';
  const GD=gDims();for(let y=0;y<GD.height;y++)for(let x=0;x<GD.width;x++){const v=V.cell(arena,x,y);if(!v)continue;v.objects.forEach((o,oi)=>{const p=!o.dead&&A.path(o.type),g=o.geometry;if(!p||!g||o.part)return;
