@@ -13,7 +13,7 @@ fight(){S.loc='steinbezirk';U.view='story';startCombat([{name:'Wache',level:3,ti
 ids(){return {tech:[...Object.values(WMT).flat(),...Object.values(WMP).flat()].map(x=>x.id).concat(Object.keys(WSIG).map(k=>'sig_'+k)),cores:Object.keys(CORES),sc:Object.keys(PROF_SPELLCRAFT)}},
 own(l){const seen=new Map(),bad=[];for(const n of l){const d=KFX.D[n];if(!d){bad.push(n+' fehlt');continue}const s=String(d.draw);if(seen.has(s))bad.push(n+' = '+seen.get(s));seen.set(s,n)}return bad},
 all(){return Object.keys(KFX.D)},
-measure(q){const [n,form]=q.split('@');KFX.manual=true;KFX.list=[];KFX.exp=1;const c=C(),d=KFX.D[n],core=n[0]==='c'?n.slice(2):n[0]==='x'&&form,el=core?CORES[core].el:'licht',lead=KFX.play({fx:n,el,r:3,aura:'healing',form,...(n[0]==='x'&&form?{core:form}:{}),ids:d.self?[]:c.en.map(e=>e.id)});let white=0,hid=0,seen=0,ground=0,below=0,k=0;const L=[];
+measure(q,ev0){const [n,form]=q.split('@');KFX.manual=true;KFX.list=[];KFX.exp=1;const c=C(),d=KFX.D[n],core=n[0]==='c'?n.slice(2):n[0]==='x'&&form,el=core?CORES[core].el:'licht',lead=KFX.play(ev0||{fx:n,el,r:3,aura:'healing',form,...(n[0]==='x'&&form?{core:form}:{}),ids:d.self?[]:c.en.map(e=>e.id)});let white=0,hid=0,seen=0,ground=0,below=0,k=0;const L=[];
  while(KFX.list.length&&k<110){KFX.step(1/30);k++;const cv=KFX.fc,W=cv.width,Y=Math.round(KFX.bot*KFX.d),q=cv.getContext('2d').getImageData(0,0,W,cv.height).data;let w=0,h=0,l=0,N=0;for(let i=0;i<q.length;i+=16){const a=q[i+3]/255;if((i>>2)/W>=Y+1){if(a>.02)below++;continue}N++;if(!a)continue;const v=(q[i]*.2126+q[i+1]*.7152+q[i+2]*.0722)/255;l+=v*a;if(a>.75)h++;if(a>.7&&v>.86)w++}white=Math.max(white,w/N);hid=Math.max(hid,h/N);seen=Math.max(seen,l/N);L.push(l/N);const g=KFX.bc.getContext('2d').getImageData(0,0,W,Y).data;let b=0;for(let i=0;i<g.length;i+=16)if(g[i+3]>60&&Math.max(g[i],g[i+1],g[i+2])>140)b++;ground=Math.max(ground,b/N)}
  let last=L[0]||0,dir=0;const T=[];for(let i=1;i<L.length;i++){const f=L[i]-last,s=Math.sign(f);if(Math.abs(f)>.02){if(s!==dir){T.push(i);dir=s}last=L[i]}else if(s===dir)last=L[i]}
  const flash=Math.max(0,...T.map(t=>T.filter(x=>x>=t&&x<t+30).length/2));KFX.step(1/30);const r={lead,white,hid,seen,ground,below,flash,open:KFX.list.length,k};KFX.manual=false;return r},
@@ -23,6 +23,7 @@ tech(id){this.fight();const c=C(),sig=id.startsWith('sig_')?id.slice(4):null;con
  const mM=M;const t=c.en[0];c.moved=0;c.wmHitT={id:t.id,r:c.round};c.wmSpellR=c.round;t.shield=5;S.lanze={bogen:{2:1,3:1},duell:{2:1,3:1}};H().mast={[wc]:{lvl:12,xp:0}};if(id==='distanz'){t.x=3;t.y=2}
  const keep=attack;let rr;try{if(IT[def].ammo){const r0=M;globalThis.__m=1;M=function(){const m=r0();m.ammo={...m.ammo,[w.uid]:m.ammo[w.uid]||S.inv.items[1]};return m}}const old=Math.random;Math.random=()=>.93;try{const o=wmList(w,t).find(o=>o.x.id===id);rr=this.rec(()=>wmRun(w.uid,id));rr.why=o?o.why:'nicht gelistet'}finally{Math.random=old}}finally{M=mM}return rr},
 core(k,form){this.fight();const c=C(),old=Math.random;H().hp=5;H().korr=0;c.hasteUsed=0;const f=form||(['heal','shield','haste','levit','deflect'].includes(CORES[k].k)?'selbst':CORES[k].k==='coat'?'waffe':'geschoss');Math.random=()=>.93;try{return this.rec(()=>{cast({id:'t',name:CORES[k].n,core:k,form:f,runes:[],traits:[],amp:0},0);return true})}finally{Math.random=old}},
+fusion(k,f,i){const r=this.core(k,f),ev=r.fx[i];if(!ev)throw Error(k+' '+f+' '+i);render();return this.measure('c:'+k,ev)},
 miss(){this.fight();C().en[0].ac=999;const old=Math.random;Math.random=()=>.3;try{return this.rec(()=>{cast({id:'t',name:'x',core:'funke',form:'geschoss',runes:[],traits:[],amp:0},0);return true})}finally{Math.random=old}},
 aura(id){this.fight();const c=C(),h=H();h.mana=500;h.hp=5;delete c.scAura;delete h.spellcraftVitality;const v=SPELLCRAFT_AURAS[id];S.spellcraft=S.spellcraft||{};S.spellcraft.personal={x:{effectId:id,family:v?'aura':'vitalityFusion',rank:2,name:'Test',source:'lesson',experimental:false}};const r=this.rec(()=>spellcraftPersonalCast('x'));r.puls=v?this.rec(()=>{spellcraftAuraTick(c);clog('x')}).fx:[];r.want=v?'a:'+v.effect:'v:'+h.spellcraftVitality?.effect;return r},
 holyIds(){return {auras:Object.keys(SPELLCRAFT_AURAS),vit:Object.entries(spellcraftCombatEngines().vitality.fusions).filter(([,f])=>['light','steadfast','bastion'].includes(f)).map(([k])=>k)}},
@@ -53,9 +54,11 @@ async function open(browser,reduced){
   // Blendschutz: Weißanteil, Verdeckung, Hell-Dunkel-Wechsel, freie LP-Tafeln
   // Dazu jeder Schadenskern in jeder Form; Drache, Schlange und Wirbel mit dem Kern, aus dem sie geformt sind
   const dmg=await page.evaluate(()=>Object.keys(CORES).filter(k=>!KFX.D['c:'+k].self));
+  // Fusionskerne laufen durch den echten Zauber: Weg, Wanderung und jeder einzelne Sturzflug
+  const fus=await page.evaluate(()=>Object.keys(FUSF)),fusEv=(await page.evaluate(()=>Object.entries(FUSF).map(([k,f])=>[k,FUSM[f.muster][1]]))).flatMap(([k,n])=>[...['geschoss','strahl','kegel','flaeche','beruehrung'].map(f=>[k,f,0]),...Array.from({length:n},(_,i)=>[k,'drache',i])]);
   const mix=dmg.flatMap(k=>[...['strahl','kegel','flaeche','beruehrung'].map(f=>'c:'+k+'@'+f),...['drache','schlange','wirbel'].map(f=>'x:'+f+'@'+k)]);
-  for(const n of [...await page.evaluate(()=>window.__kfx.all()),...mix]){
-   const r=await page.evaluate(n=>window.__kfx.measure(n),n);
+  for(const n of [...await page.evaluate(()=>window.__kfx.all()),...mix.filter(n=>!fus.some(k=>n==='x:drache@'+k||n.startsWith('c:'+k+'@'))),...fusEv]){
+   const r=typeof n==='string'?await page.evaluate(n=>window.__kfx.measure(n),n):await page.evaluate(([k,f,i])=>window.__kfx.fusion(k,f,i),n);
    assert.ok(n==='a:puls'?r.lead===0:r.lead>150&&r.lead<1200,n+': Einschlagzeit '+r.lead);
    assert.ok(r.seen>.0015||r.ground>.002,n+': sichtbar '+r.seen+' / Boden '+r.ground);
    assert.ok(r.white<.06,n+': höchstens 6 % fast weiße Fläche, war '+r.white.toFixed(3));
@@ -77,7 +80,7 @@ async function open(browser,reduced){
    if(r.hits.length)assert.deepEqual(r.fx[0].ids,r.hits,k+': Ziele');else assert.equal(r.fx[0].self,1,k+': wirkt auf den Helden');
   }
   for(const f of ['geschoss','strahl','kegel','flaeche','beruehrung']){const r=await page.evaluate(f=>window.__kfx.core('feuersturm',f),f);assert.equal(r.fx[0].fx,'c:feuersturm');assert.equal(r.fx[0].form,f,'Form '+f+' am Ereignis')}
-  {const r=await page.evaluate(()=>window.__kfx.core('feuersturm','drache'));assert.equal(r.fx[0].core,'feuersturm','Drache kennt seinen Kern')}
+  {const r=await page.evaluate(()=>window.__kfx.core('feuersturm','drache'));assert.equal(r.fx.length,2);assert.ok(r.fx.every(v=>v.fx==='x:sturz'&&v.path.length>1),'Feuersturm-Drache stürzt zweimal')}{const r=await page.evaluate(()=>window.__kfx.core('funke','drache'));assert.equal(r.fx[0].fx,'x:drache');assert.equal(r.fx[0].core,'funke','Drache kennt seinen Kern')}
   const forms={falle:'x:falle',waffe:'x:waffe',wirbel:'x:wirbel',schlange:'x:schlange',drache:'x:drache',flaeche:'c:funke'};
   for(const [f,want] of Object.entries(forms)){const r=await page.evaluate(f=>window.__kfx.core('funke',f),f);assert.deepEqual(r.fx.map(x=>x.fx),[want],'Form '+f)}
   // Heilige Kräfte: Auren, Segen und die Fähigkeiten von Paladin und Bannerträger
