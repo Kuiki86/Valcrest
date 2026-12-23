@@ -1793,3 +1793,19 @@ Tests: `leerehand.test.mjs` (gute und schlechte Spielweisen, jeder Angreifer lä
 Selbst festgelegt (bitte prüfen): Karte, Orte, Zahlen, Folgen, Texte und Belohnungen.
 
 Tests: `feldpruefung.test.mjs` (mit Plan, planlos, untätig, prahlend; jede kurze Fassung ist auch müde lösbar), `squire-field-browser.cjs` (ganze Reise über die sichtbaren Knöpfe).
+
+## 134 · Gelebte Tugend (23.12.2026, Auftrag „Gelebte Tugend und der gefallene Paladin“, Teil A, Freigabe des Autors 19:59)
+
+- Gilt für alle Knappen, auch Ritter und Jäger. Sechs Tugenden von 0 bis 100, Start 50, kein Verfall. Grundlage ist der vorhandene Planer `virtue-projection.mjs`; `virtue-deeds.mjs` ergänzt die feste Liste von 19 Taten.
+- Kleine Tat +3, große Tat +6, kleiner Bruch −4, schwerer Bruch −10. Je Tugend und Tag höchstens 6 Punkte, außer bei schweren Brüchen.
+- Der DM nennt nur eine Tat aus der Liste. Unbekannte Taten und Zahlen werden verworfen. Jede Tat gehört zu einem gebuchten Zug und zählt auch nach Laden und erneutem Versuch einmal.
+- **Vorwarnung:** Eine senkende Option trägt „Das widerspricht deinem Eid“. Bei Freitext fragt das Spiel nach. Optionen ohne Kennzeichnung und verlorene Proben senken nie.
+- **Heilige Magie (Wunsch des Autors 19:59):** Der Durchschnitt aller sechs Tugenden stärkt Lichtschaden und Heilung durch Licht: ab 60 um 5 %, ab 70 um 10 %, ab 80 um 15 %.
+- Ab 75 begegnen Figuren dem Helden respektvoller, bis 25 misstrauisch. Tugend gibt keine EP und keine Ehre.
+- Karte unter Held → Welt, Erklärung über den i-Knopf. `admin_dev` kann die Werte dort setzen.
+- Gespeichert unter `S.lanze.tugend`. Alte Spielstände starten mit 50.
+- **Für Teil B entschieden:** In der Krise zählt der Durchschnitt der drei niedrigsten Tugenden statt aller sechs, weil die Schwellen des Auftrags sonst erst nach 5, 10 und 15 schweren Brüchen greifen.
+
+Selbst festgelegt (bitte prüfen): die Stufen des Bonus; welche Tat klein, groß oder schwer ist. Abweichung vom Auftrag: Je Szene zählen höchstens eine gute Tat und ein Bruch statt nur einer Tat. Sonst könnte eine kleine gute Tat einen schweren Bruch in derselben Szene verdecken.
+
+Tests: `virtue-deeds.test.mjs` (Grenzen, Wiederholung, Bonus), `squire-tugend-browser.cjs` (echte Züge mit ersetztem Modell, 320 und 390 Pixel).

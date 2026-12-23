@@ -24,7 +24,7 @@ function spellcraftAuraRetaliate(e,a=null){const n=e.ranged||e.hp<=0?0:spellcraf
 function spellcraftAuraCast(discoveryId,e,cost){const c=C(),q=SPELLCRAFT_AURAS[e.effectId];if(!c?.g||c.spellcraftForm||spellcraftInNullzone('hero')){clog(e.name+': Hier gelingt der Zauber nicht.');return false}
  if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}if(c.scAura)clog(`${SPELLCRAFT_AURAS[c.scAura.effectId].name} weicht der neuen Aura.`);
  c.scAura={discoveryId,effectId:e.effectId,effect:q.effect,rank:e.rank,remaining:2+e.rank};clog(`${e.name}: Die Aura umgibt dich (Radius ${e.rank+1}, ${2+e.rank} Runden).`);return true}
-function spellcraftAuraTick(c){const a=c?.scAura;if(!a)return;if(a.remaining>1&&spellcraftAuraOn(a.effect))fxOpen('a:puls',{self:1,aura:a.effect,r:a.rank+1,ids:[]});const n=spellcraftAuraOn('healing');
+function spellcraftAuraTick(c){const a=c?.scAura;if(!a)return;if(a.remaining>1&&spellcraftAuraOn(a.effect))fxOpen('a:puls',{self:1,aura:a.effect,r:a.rank+1,ids:[]});const n=heiligHeilung(spellcraftAuraOn('healing'));
  if(n){if(H().hp<maxHp()){healHero(n);clog(`Segen der Erneuerung: Du erhältst ${n} LP.`)}for(const u of allyAll(c))if(u.kind!=='barrier'&&u.hp!=null&&u.hp<u.max&&spellcraftAuraOn('healing',u.x,u.y))u.hp=Math.min(u.max,u.hp+n)}
  if(--a.remaining<=0){delete c.scAura;clog(`${SPELLCRAFT_AURAS[a.effectId].name} verblasst.`)}}
 combatOn('roundStart',spellcraftAuraTick);

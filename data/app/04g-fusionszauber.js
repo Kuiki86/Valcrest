@@ -63,7 +63,7 @@ function fusDrache(pz){spellcraftDeferredPreflight(pz);spellcraftAdvancePrefligh
 // Einmal je Gegnerphase, bevor die Gegner handeln
 function fusTick(){const c=C();if(!c?.fusF?.length)return;const lv=Math.floor(H().level/4),old=U.e2in;U.e2in=1;try{
   for(const e of alive()){const z=c.fusF.find(z=>eCells(e).some(([x,y])=>x===z.x&&y===z.y));if(!z||!FUSF[z.core])continue;const f=FUSF[z.core];hitEnemy(e,dice(...f.d)+lv,z.el,{src:f.n,cond:f.cond});if(f.trank)healHero(f.trank)}
-  const [hx,hy]=c.g.h,w=c.fusF.find(z=>FUSF[z.core]?.heil&&cheb(z.x,z.y,hx,hy)<=1);if(w&&H().hp>0&&H().hp<maxHp()){const n=dice(...FUSF[w.core].heil);healHero(n);clog(`${FUSF[w.core].n}: Die Wärme heilt dich um ${n} LP.`)}
+  const [hx,hy]=c.g.h,w=c.fusF.find(z=>FUSF[z.core]?.heil&&cheb(z.x,z.y,hx,hy)<=1);if(w&&H().hp>0&&H().hp<maxHp()){const n=w.el==='licht'?heiligHeilung(dice(...FUSF[w.core].heil)):dice(...FUSF[w.core].heil);healHero(n);clog(`${FUSF[w.core].n}: Die Wärme heilt dich um ${n} LP.`)}
  }finally{U.e2in=old}
  c.fusF=c.fusF.map(z=>({...z,left:z.left-1})).filter(z=>z.left>0)}
 /* ---------- Anzeige ---------- */
