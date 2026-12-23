@@ -24,7 +24,10 @@ const VcLight=(()=>{
   const lamp=(x,y,color=GOLD,on=1)=>{c.save();c.fillStyle=brass(x-13,y-13,x+13,y+13);c.beginPath();c.arc(x,y,14,0,7);c.fill();c.fillStyle=on>0?'#fff':'#28241e';c.beginPath();c.arc(x,y,8,0,7);c.fill();c.restore();if(on>0)glow(x,y,40,color,.4+.5*on)};
   const screen=(x,y,h)=>{c.save();c.fillStyle=brass(x-5,0,x+5,0);c.beginPath();c.roundRect(x-5,y-h,10,2*h,3);c.fill();c.fillStyle='#f4efe5';c.fillRect(x-5,y-h+5,4,2*h-10);c.restore()};
   const crystal=(x,y,r,color,a=.5)=>{c.save();c.translate(x,y);c.beginPath();for(let i=0;i<6;i++){const q=i*Math.PI/3-Math.PI/2;c.lineTo(Math.cos(q)*r*(i%3?.75:1.15),Math.sin(q)*r*(i%3?.9:1.2))}c.closePath();c.globalAlpha=a;c.fillStyle=color;c.fill();c.globalAlpha=1;c.strokeStyle='#ffffffb0';c.lineWidth=1.6;c.stroke();c.beginPath();c.moveTo(0,-r*1.2);c.lineTo(0,r*1.2);c.moveTo(-r*.65,-r*.45);c.lineTo(0,0);c.lineTo(r*.65,-r*.45);c.strokeStyle='#ffffff55';c.stroke();c.restore()};
-  return {c,beam,glow,star,brass,text,mirror,lens,lamp,screen,crystal,t:state.t};
+  // a caption: green fits, red does not; a gauge with an optional white mark for the limit
+  const label=(s,x,y,ok,size=16)=>text(s,x,y,size,ok===true?'#b8f5b0':ok===false?'#ffb79a':'#f6e1b5');
+  const bar=(x,y,w,f,color,name,mark)=>{c.save();c.fillStyle='#070a14d0';c.strokeStyle='#c79a4a';c.lineWidth=2;c.beginPath();c.roundRect(x,y,w,18,8);c.fill();c.stroke();c.fillStyle=color;c.beginPath();c.roundRect(x+3,y+3,Math.max(2,(w-6)*Math.max(0,Math.min(1,f))),12,5);c.fill();if(mark!=null){c.fillStyle='#fff';c.fillRect(x+3+(w-6)*Math.min(1,mark)-1.5,y-4,3,26)}c.restore();text(name,x+w/2,y+37,15)};
+  return {c,beam,glow,star,brass,text,label,bar,mirror,lens,lamp,screen,crystal,t:state.t};
  }
  const cell=(x,y)=>[60+74*x,48+61*y];
  // tap: field index -> next value; drag: value from a point of the picture
