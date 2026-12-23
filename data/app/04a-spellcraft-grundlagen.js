@@ -529,6 +529,8 @@ function spellcraftCoreUse(e){if(!e?.effectId)return;const h=H(),a=coreRank(e.ef
 const SPELLCRAFT_FX_FOE=['structure','structureFusion','corrosion','analysis','insight','tracking','command','commandFusion','stasis','infection','bann'];
 function spellcraftFx(v,e,choice){if(!v)return;fxClose(v);const c=C(),x=typeof choice==='string'?choice:'',m=/(?:^|:)(\d+):(\d+)$/.exec(x);
  if(e.family==='structureFusion')v.fx=spellcraftStructureSpec(e)?.effect==='repair'?'s:016':'s:015';
+ if(e.family==='aura'&&c?.scAura){v.holy='a:'+c.scAura.effect;v.r=c.scAura.rank+1;v.self=1;return}
+ if(e.family==='vitalityFusion')v.holy='v:'+H().spellcraftVitality?.effect;
  if(e.family==='elementShield')v.el=c?.spellcraftShield?.element||'arkan';
  let oid=x;if(x[0]==='{'){try{oid=JSON.parse(x).objectId}catch(_){}}const ob=oid&&c?.g?.combat2?.objects?.find(q=>q.instanceId===oid)||c?.en.find(q=>q.id===x&&q.hp<=0&&q.x!=null);
  if(ob)v.cell=[ob.x,ob.y];if(m)v.cell=[+m[1],+m[2]];if(/^(pull|push):/.test(x))v.mode=x.slice(0,4);

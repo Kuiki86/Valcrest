@@ -421,7 +421,7 @@ function cast0(sp,charged,mult=1,queued=false){sfx('spell');if(!queued&&!U.sim)s
  if(co.implode)for(const e of alive())if((!direct||reached.has(e))&&e.charging){e.charging=0;clog(`Die Implosion reißt ${e.name} aus dem Aufladen!`)}}
 
 // Gestalten (Wirbelsturm, Schlange, Drache) zeigen ihren Effekt in jeder Runde, in der sie wirken.
-function tickPersist(pz){const v=fxOpen('x:'+({all:'wirbel',hunt:'schlange'}[pz.mode]||'drache'),{el:pz.raw?pz.raw.el:CORES[pz.sp.core].el});try{tickPersist0(pz)}finally{fxClose(v);if(v&&!v.ids.length)fxDrop(v)}}
+function tickPersist(pz){const v=fxOpen(pz.raw?{Rattenflut:'c:rattenschwarm','Untoter Diener':'c:todesgriff'}[pz.raw.name]||'x:stoss':'x:'+({all:'wirbel',hunt:'schlange'}[pz.mode]||'drache'),{el:pz.raw?pz.raw.el:CORES[pz.sp.core].el});try{tickPersist0(pz)}finally{fxClose(v);if(v&&!v.ids.length)fxDrop(v)}}
 function tickPersist0(pz){spellcraftDeferredPreflight(pz);spellcraftAdvancePreflight();if(pz.raw){const al=alive();pz.left--;if(!al.length)return;const r=pz.raw;const roll=()=>dice(r.d[0],r.d[1])+(r.b||0);if(pz.mode==='all')for(const e of al)hitEnemy(e,roll(),r.el,{src:r.name,cond:r.cond});else if(pz.mode==='hunt'){const e=al.slice().sort((a,b)=>a.hp-b.hp)[0];hitEnemy(e,roll(),r.el,{src:r.name+' jagt '+e.name})}else{const t=target()||al[0];hitEnemy(t,roll(),r.el,{src:r.name})}return}
  const co=CORES[pz.sp.core],st=spellStats(pz.sp),m=M(),al=alive();pz.left--;if(!al.length)return;const roll=()=>dice(st.d,st.s)+m.spellDmg;const fn=FORMS[pz.sp.form].n.split(' ')[0];const opt={cond:co.cond,src:pz.sp.name+' ('+fn+')',tr:pz.sp.traits||[],bind:(pz.sp.runes||[]).includes('bindung')};
  if(pz.mode==='all')for(const e of al)hitEnemy(e,roll()*pz.pw,co.el,opt);
@@ -442,7 +442,7 @@ function rbTake(owner,root,kind){const c=C();if(!c)return false;c.rb=c.rb||{};co
 function heroCond(k,n,source=null){const m=M(),c0=C();if(k==='stunned'&&c0?.rc11B22Memory>=5&&globalThis.VC_RC11?.activeArmor(S.inv.items,'B22')){clog('Eiserne Unsterblichkeit: Betäubung verhindert.');return false;}e2('condHero',{k});if(Math.random()*100<Math.min(100,m.condRes+(typeof spellcraftAuraResist==='function'?spellcraftAuraResist(k):0)+(source==='illusion'&&globalThis.VC_RC11?.activeArmor(S.inv.items,'C18')?15:0)+(globalThis.VC_RC11?.armorConditionResistance(S.inv.items,k)||0)+rc11CreatureBonus(source).conditionResistance+(c0?.rc11B22Memory>=5&&globalThis.VC_RC11?.activeArmor(S.inv.items,'B22')?10:0)+(k==='stunned'&&typeof spellcraftSteadfastPct==='function'?spellcraftSteadfastPct():0))){clog('Du widerstehst: '+COND[k]+'.');e2('condResisted',{k,hero:1});return false}{const c=C(),a=globalThis.VC_RC11,items=S.inv.items;if(c&&k==='poisoned'&&n>0&&!c.rc11A20&&a?.activeArmor(items,'A20')){c.rc11A20=true;n--;}if(c&&a?.activeArmor(items,'B24')&&n>0&&Math.random()<.1)n--;if(n<=0)return false;spellcraftHeroStatusWrite(k,'set',n);}return true}
 function bestWeapon(ranged){const m=M();const ws=weaponsInBag().filter(w=>!IT[w.def].ammo||m.ammo[w.uid]);if(ranged){const r=ws.find(w=>IT[w.def].tags.includes('Feuerwaffe')||IT[w.def].tags.includes('Fernwaffe'));if(r)return r}return ws[0]||null}
 function useAbility(){const c=C(),h=H(),sn=subName();if(!c||!sn||c.used)return;const id=SUBAB[sn][2],nm=SUBAB[sn][3],L=h.level;
- heroAct(()=>{const t=target(),w=bestWeapon(['kugelhagel','zielschuss','doppelschuss'].includes(id));c.used=1;clog(`Fähigkeit: ${nm}!`);if(FORBAB.includes(id))addKorr(1);
+ heroAct(()=>{const t=target(),w=bestWeapon(['kugelhagel','zielschuss','doppelschuss'].includes(id));c.used=1;if(id==='banner')fxOpen('f:banner',{self:1,ids:[]});clog(`Fähigkeit: ${nm}!`);if(FORBAB.includes(id))addKorr(1);
   const needW=['hinrichtung','kugelhagel','zielschuss','schattenschritt','blutopfer','gottschlag','klingenwirbel','doppelschuss'];if(needW.includes(id)&&!w){clog('Dafür brauchst du eine Waffe im Rucksack.');c.used=0;return false}
   switch(id){
    case'riposte':c.counter=2;break;
@@ -456,7 +456,7 @@ function useAbility(){const c=C(),h=H(),sn=subName();if(!c||!sn||c.used)return;c
    case'blutopfer':h.hp=Math.max(1,h.hp-5);attack(w,{extra:[3,6],el:'blut',src:nm});break;
    case'puppenfluch':if(t){spellcraftEnemyWrite(t,"cursed",'set',3);spellcraftEnemyWrite(t,"poisoned",'set',3);hitEnemy(t,dice(2,6)+L,'schatten',{src:nm})}break;
    case'rattenflut':c.persist=c.persist||[];const rf={raw:{d:[1,6],b:Math.ceil(L/2),el:'natur',name:'Rattenflut'},left:3,mode:'all'};c.persist.push(rf);tickPersist(rf);break;
-   case'gottschlag':attack(w,{extra:[3,8],el:'licht',src:nm});break;
+   case'gottschlag':{const v=fxOpen('f:gottschlag',{el:'licht'});if(attack(w,{extra:[3,8],el:'licht',src:nm})===false)fxDrop(v);else fxClose(v);break}
    case'banner':c.buff={dmg:2,ac:2,r:3};break;
    case'klingenwirbel':attack(w,{all:true,allMult:.8,src:nm});break;
    case'glutklinge':c.coat={n:4,d:1,s:8,el:'feuer'};break;
