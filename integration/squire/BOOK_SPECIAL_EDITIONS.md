@@ -30,4 +30,18 @@ Der wiederverwendbare Anker `ark-forbidden-library` ist an den kanonischen Ort `
 - Die Planungsfunktion liefert nur eine geprüfte Absicht für die bestehende Host-Transaktion. Sie schreibt keinen Spielstand und vergibt selbst keine Belohnung.
 - Der Host muss Besitz, Ausgabe, Ort/Zugang, aktuellen Spielstand-Revisionstand und native Belohnungs-ID bestätigen und die vorhandene einmalige Quittung atomar verwenden. Es wird kein zweiter Speicher oder Reward-Engine angelegt.
 - Unbekannte Belohnungs-IDs, falsche Ausgaben, fehlender Besitz, veraltete Revisionen und doppelte Quittungen schlagen fehl.
-- Noch sind keine Sonderausgabe, Belohnung oder Weltplatzierung eingetragen. Das Modul ist für diese spätere Auswahl vorbereitet, nicht als produktive Vergabe freigeschaltet.
+
+## Produktiver Stand (23.12.2026)
+
+| Ausgabe | Fundort | Echo |
+|---|---|---|
+| Liber Prohibitus III, alte Abschrift | Verbotener Bücherturm (ARK-054, erst nach Entdeckung) | Schattenschritt |
+| Chronica Magorum III, alte Abschrift | Königliche Schatzkammer (KRH-040) | Flammenseele |
+| Herbarium VIII, alte Abschrift | Garten der giftigen Pflanzen (HAI-024) | Giftzahn |
+
+- Voraussetzung ist, dass die gewöhnliche Ausgabe schon einmal geöffnet wurde. Deren Leseansicht nennt das Gerücht (`rumor`).
+- Die Abschrift wird am Fundort gelesen, nicht ins Inventar gelegt. Ein Kapitel zählt, wenn das Ende jedes seiner Absätze angezeigt wurde. Der Fortschritt steht in `S.libEd`.
+- Die Vergabe läuft über `libFinish` in `data/app/03-fortschritt-welt.js`: Planung durch `planFirstRead`, Buchung mit `tx`, dauerhafte Quittung im Wissensregister (`mastery`), Echo über `offerEcho`.
+- Freigeschaltet ist nur die Belohnungsart `echo`. Skills bleiben an eine praktische Prüfung gebunden (`docs/buecher/INTEGRATIONSREGELN.md`).
+- Wer das Echo schon trägt oder im Seelenbuch hat, findet die Abschrift nicht.
+- Eine weitere Echo-Ausgabe braucht nur Einträge in `special-editions.json`; `scenePattern` des Fundorts wird mit dem Ort der Szene verglichen.
