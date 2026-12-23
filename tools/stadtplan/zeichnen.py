@@ -139,6 +139,21 @@ for k, (g, kind) in D['grounds'].items():
 # streets
 ST = hx('#f1e5c3')
 shade_ground(); cliffs()
+# grounds of the Arkanum: stray lanes go, every destination gets a way that starts at the academy gate (plan coordinates)
+def way(q, w): return LineString([W_ for W_ in lane(q)]).buffer(w/2)
+def lane(q):
+    P = [np.array(p, float) for p in q]; o = []
+    for i in range(len(P)-1):
+        p0, p1, p2, p3 = P[max(i-1, 0)], P[i], P[i+1], P[min(i+2, len(P)-1)]
+        for t in np.linspace(0, 1, 6, endpoint=False): o.append(tuple(.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t**3)))
+    return o+[tuple(P[-1])]
+WEGE = unary_union([way([(764,458),(760.5,447),(765,436),(769.5,426),(776,419)], 5.2),                              # town, gate, bridge
+    way([(769,427),(767,413),(768,400),(773,386),(773,369),(767,360),(757,356)], 2.8), way([(768,400),(762,399)], 2.2), way([(773,381),(768,381)], 2.2), way([(773,369),(768,369)], 2.2),   # beds, greenhouses, arena
+    way([(719,289.5),(725,293),(724,306),(725,324),(730,341),(742,352)], 3),                                              # river bridge to the arena
+    way([(769,428),(785,431),(806,429),(831,431.5),(858,429),(877,424),(887,421)], 2.8), way([(897,444),(894,435),(892,427)], 2.8),   # south shore, menagerie, lane to the town
+    way([(905,417),(917,405),(923,389),(924,372)], 2.4)]).difference(river)
+fill(unary_union([b.buffer(1.5) for d, b in D['blocks'] if d == 'arkanum']).intersection(box(700, 255, 731, 365)).difference(D['grounds']['academy'][0]), LAWN); WALD = box(738, 100, 900, 158); fill(D['roadpoly'][1].buffer(3.2).intersection(WALD).difference(river.buffer(9)).difference(D['grounds']['academy'][0]), LAWN)
+D['roadpoly'][1] = D['roadpoly'][1].difference(box(742, 100, 900, 166)).difference(box(918, 396, 940, 418)).union(WEGE)
 for r in (1, 2, 3): line(D['roadpoly'][r], INK, .75, .5)
 for r in (1, 2, 3): fill(D['roadpoly'][r], ST)
 for k, (g, kind) in D['grounds'].items():
@@ -193,7 +208,7 @@ def gate(x, y, rot, name):
 # landmarks need free ground: collect their footprints first
 LM = {}; ZF = []
 GR1 = GR; GR = {k: v[0] for k, v in D['grounds0'].items()}   # landmarks are drawn in draft coordinates, zone by zone
-exec(open('landmarken.py', encoding='utf8').read())
+exec(open('landmarken.py', encoding='utf8').read()); FOOT.extend([WEGE, box(700, 262, 731, 362)])
 taken = unary_union([f.buffer(1.0) for f in FOOT]); pt = prep(taken)
 kept = []
 for d, p in D['houses']:
