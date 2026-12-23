@@ -1649,3 +1649,14 @@ Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
 Selbst festgelegt (bitte prüfen): Kristallwerte 1, 2, 3, 4, 6, 8 und 12 Ω mit ihren Farben, Reihenfolge der Stufen.
 
 Tests: `mana-labyrinth.test.cjs` (14 Stufen mit je 200 Labyrinthen), `hosted-arcane-browser.contract.py`.
+
+## 125 · Der wahre Name, das Rosenfenster, das reine Wasser (23.12.2026, aus den Vorschlägen für Lehren ohne eigenes Spiel)
+
+- **Der wahre Name** (Dämonologie, Exorzismus): Zeugnisse lesen, daraus den Namen des Schattens aus Silben legen und aussprechen. Genau ein Name passt zu allen Zeugnissen, keines ist überflüssig. Ein falscher Name löscht eine von drei Kerzen und verrät, wie viele Silben richtig sitzen. Später verdeckt der Schatten Zeugnisse (antippen wischt ihn fort) und vertauscht Silben. Ziel ist, den Menschen zu befreien, nicht ihn zu bekämpfen.
+- **Das Rosenfenster** (Theologie): Fensterringe mit dem Finger drehen, bis das Sonnenlicht durch alle Öffnungen auf den Altar fällt. Manche Ringe ziehen andere mit, in Stufe III wandert die Sonne. Jedes Fenster ist lösbar.
+- **Das reine Wasser** (Überleben, WILD-L05): die Quelle an ihren Zeichen beurteilen, den Filter von grob nach fein schichten, dann abkochen und die Hitze im richtigen Bereich halten. Vergiftetes Wasser ist weder durch Filter noch durch Feuer zu retten.
+- Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Religion, Einblick oder Medizin +1. Gespeichert unter `S.lanze.proben`, alte Spielstände laden unverändert.
+
+Selbst festgelegt (bitte prüfen): Silben, Zeugen, Zeiten, Zahl der Kerzen und Versuche, Belohnungen, der zwölfstrahlige Stern auf dem Altar.
+
+Tests: `glaubensproben.test.mjs` (Eindeutigkeit der Namen, Lösbarkeit aller Fenster, Filterregeln), `squire-trials-browser.cjs`.
