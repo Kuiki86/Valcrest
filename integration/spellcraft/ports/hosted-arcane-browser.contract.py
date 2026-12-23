@@ -69,7 +69,7 @@ try:
             errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
             page.expose_function('vcReviewSubmit',lambda q:call('submit',q))
             page.expose_function('vcReviewHelp',lambda q:call('help',q))
-            page.set_content(html);page.add_script_tag(path=str(ports/'hosted-light-chamber.js'));[page.add_script_tag(path=str(ports/f)) for f in ('hosted-spark-chamber.js','hosted-heat-chamber.js','hosted-brew-chamber.js','hosted-forge-chamber.js','hosted-garden-chamber.js')];page.add_script_tag(path=str(ports/'hosted-arcane-presenter.js'))
+            page.set_content(html);page.add_script_tag(path=str(ports/'hosted-light-chamber.js'));[page.add_script_tag(path=str(ports/f)) for f in ('hosted-spark-chamber.js','hosted-heat-chamber.js','hosted-brew-chamber.js','hosted-forge-chamber.js','hosted-garden-chamber.js','hosted-force-chamber.js')];page.add_script_tag(path=str(ports/'hosted-arcane-presenter.js'))
             for case in cases:
                 launch=case['launch']
                 try:
@@ -99,8 +99,13 @@ try:
                         page.wait_for_function("document.getElementById('notice').textContent.startsWith('Noch nicht richtig.')")
                         assert not page.locator('#submit').is_disabled()
                         wrong_count+=1
-                    if launch['taskId'].startswith(('OPT-','ELE-','THE-','ALC-','MAT-','VIT-')) and launch['taskId']!='OPT-001':
+                    if launch['taskId'].startswith(('OPT-','ELE-','THE-','ALC-','MAT-','VIT-','MEC-')) and launch['taskId']!='OPT-001':
                         page.locator('.vcl canvas').wait_for()
+                    if launch['taskId']=='MEC-008': # aiming: one drag of the handle sets both speeds
+                        page.wait_for_timeout(200);box=page.locator('.vcl canvas').bounding_box();k=box['width']/640
+                        now=[float(page.locator('#controls select').nth(i).input_value()) for i in (0,1)];aim=(6,15) if now!=[6,15] else (4,10)
+                        page.mouse.move(box['x']+(60+now[0]*15)*k,box['y']+(300-now[1]*7)*k);page.mouse.down();page.mouse.move(box['x']+(60+aim[0]*15)*k,box['y']+(300-aim[1]*7)*k,steps=5);page.mouse.up()
+                        assert [float(page.locator('#controls select').nth(i).input_value()) for i in (0,1)]==list(aim)
                     if launch['taskId']=='ELE-001': # a tap on a section lays the bridge there, a tap on the seal closes it
                         box=page.locator('.vcl canvas').bounding_box();k=box['width']/640
                         page.mouse.click(box['x']+450*k,box['y']+110*k);assert page.locator('#controls select').first.input_value()=='3'

@@ -1618,3 +1618,11 @@ Tests: `spiegelkammer.test.cjs` (14 Stufen mit je 200 Kammern), `hosted-arcane-b
 Selbst festgelegt (bitte prüfen): Zahlenwerte, die sechs Rätsel, 30 EP, Freischaltung nach Kammer IV.
 
 Tests: `hextech-maschine.test.mjs`, `hextech-maschine-browser.cjs`.
+
+## 122 · Wuchtkammer für Mechanica (23.12.2026, wie 108, 114 bis 118; Autor: „für die Lehren ohne Minigames passende und spaßige Minigames“)
+
+- Alle 15 Mechanica-Lehren auf einer gemeinsamen Bühne: Waage und Hebel zum Ziehen, drei Zugwege, Kran und Hydraulik, Auflagedruck und Tauchtiefe, Zahnräder, Fallturm, Zielschuss, vier Stoßbahnen, Brücke, Kettenreaktion, Ätherische Hand, Schwerefeld, Gildenmaschine, Meisterwerk.
+- Beim Zielschuss und am Hebel stellt ein einziger Zug mit dem Finger zwei Werte zugleich.
+- Alle Zahlen kommen aus den unveränderten Lehren; Aufgabe und Prüfung bleiben gleich.
+
+Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
