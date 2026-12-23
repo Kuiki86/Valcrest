@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "status": "published",
-  "count": 30,
+  "count": 41,
   "books": [
     {
       "id": "book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",
@@ -242,6 +242,83 @@
       "series": "chronica-obscura",
       "file": "texts/chronica-obscura/Chronica_Obscura_X_Die_Chronik_der_ungeschriebenen_Dinge.md",
       "pageCount": 17
+    },
+    {
+      "id": "book-herbarium-valcrestis.01-herba-medicinalis",
+      "title": "Herbarium Valcrestis I – Herba Medicinalis",
+      "series": "herbarium-valcrestis",
+      "file": "texts/herbarium-valcrestis/01_Herba_Medicinalis.md",
+      "pageCount": 20
+    },
+    {
+      "id": "book-herbarium-valcrestis.02-flora-silvestris",
+      "title": "Herbarium Valcrestis II – Flora Silvestris",
+      "series": "herbarium-valcrestis",
+      "file": "texts/herbarium-valcrestis/02_Flora_Silvestris.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-herbarium-valcrestis.03-radices-et-fungi",
+      "title": "Herbarium Valcrestis III – Radices et Fungi",
+      "series": "herbarium-valcrestis",
+      "file": "texts/herbarium-valcrestis/03_Radices_et_Fungi.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-herbarium-valcrestis.04-flora-aquatica",
+      "title": "Herbarium Valcrestis IV – Flora Aquatica",
+      "series": "herbarium-valcrestis",
+      "file": "texts/herbarium-valcrestis/04_Flora_Aquatica.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-herbarium-valcrestis.05-flora-extremis",
+      "title": "Herbarium Valcrestis V – Flora Extremis",
+      "series": "herbarium-valcrestis",
+      "file": "texts/herbarium-valcrestis/05_Flora_Extremis.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-herbarium-valcrestis.06-herba-arcana",
+      "title": "Herbarium Valcrestis VI – Herba Arcana",
+      "series": "herbarium-valcrestis",
+      "file": "texts/herbarium-valcrestis/06_Herba_Arcana.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-herbarium-valcrestis.07-catalysatores",
+      "title": "Herbarium Valcrestis VII – Catalysatores",
+      "series": "herbarium-valcrestis",
+      "file": "texts/herbarium-valcrestis/07_Catalysatores.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-herbarium-valcrestis.08-flora-venenata",
+      "title": "Herbarium Valcrestis VIII – Flora Venenata",
+      "series": "herbarium-valcrestis",
+      "file": "texts/herbarium-valcrestis/08_Flora_Venenata.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-herbarium-valcrestis.09-flora-obscura",
+      "title": "Herbarium Valcrestis IX – Flora Obscura",
+      "series": "herbarium-valcrestis",
+      "file": "texts/herbarium-valcrestis/09_Flora_Obscura.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-herbarium-valcrestis.10-hortus-alchemicus",
+      "title": "Herbarium Valcrestis X – Hortus Alchemicus",
+      "series": "herbarium-valcrestis",
+      "file": "texts/herbarium-valcrestis/10_Hortus_Alchemicus.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-bestiarium-valcrestis.01-bestiae-silvestres",
+      "title": "Bestiarium Valcrestis I – Bestiae Silvestres",
+      "series": "bestiarium-valcrestis",
+      "file": "texts/bestiarium-valcrestis/01_Bestiae_Silvestres.md",
+      "pageCount": 19
     }
   ]
 }
