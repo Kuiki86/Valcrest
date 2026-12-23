@@ -59,7 +59,7 @@ const {chromium}=require('playwright');
   assert.deepEqual(r.books,['book-chronica-obscura.chronica-obscura-iv-die-stunde-die-niemals-endete']);
   r=await search('steinbezirk','Öffentliche Bibliothek','Ich suche in den Regalen.');
   assert.equal(r.books.length,3);
-  const stein=['book-chronica-magorum.02-die-magierin-die-niemals-siegte','book-chronica-magorum.06-der-garten-der-tausend-jahre','book-chronica-magorum.09-der-baumeister-der-unendlichkeit','book-chronica-obscura.chronica-obscura-iv-die-stunde-die-niemals-endete'];
+  const stein=['book-chronica-magorum.02-die-magierin-die-niemals-siegte','book-chronica-magorum.06-der-garten-der-tausend-jahre','book-chronica-magorum.09-der-baumeister-der-unendlichkeit','book-chronica-obscura.chronica-obscura-iv-die-stunde-die-niemals-endete','book-herbarium-valcrestis.01-herba-medicinalis'];
   assert(r.books.every(id=>stein.includes(id)),JSON.stringify(r.books));
   r=await search('arkanum','Bibliothek der ungelebten Geschichten','Ich durchsuche die Regale.');
   assert.equal(r.books[0],'book-chronica-obscura.chronica-obscura-viii-der-spiegel-der-ungelebten-leben','own placement first');
@@ -87,7 +87,7 @@ const {chromium}=require('playwright');
 
   // Every book file loads and splits into chapters.
   const all=await page.evaluate(async()=>{const bad=[];for(const b of LIB_BOOKS){const r=await fetch(new URL(LIB_BASE+b.f,document.baseURI));const t=r.ok?await r.text():'';const c=r.ok?libChapters(t,b.t):[];if(!r.ok||c.length<3||c.some(x=>!x.text.trim()))bad.push(b.id+':'+r.status+':'+c.length)}return {n:LIB_BOOKS.length,bad}});
-  assert.equal(all.n,30);assert.deepEqual(all.bad,[]);
+  assert.equal(all.n,41);assert.deepEqual(all.bad,[]);
   // Every book has its pictogram cover, and the shown covers are decoded images.
   const covers=await page.evaluate(async()=>{const bad=[];for(const b of LIB_BOOKS){const r=await fetch(new URL(libCoverSrc(b),document.baseURI));if(!r.ok||!/^<svg/.test((await r.text()).trim()))bad.push(libCoverSrc(b))}return bad});
   assert.deepEqual(covers,[]);
