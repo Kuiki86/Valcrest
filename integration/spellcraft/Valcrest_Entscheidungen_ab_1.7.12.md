@@ -1423,3 +1423,14 @@ Technik: Die gesicherten Laborquellen, Modelle, Aufgaben und Prüfungen sind unv
 Offen: Der Bauteilwähler der Baukammer (nur Admin-Ansicht) ist noch eine Auswahlliste.
 
 Tests: `hosted-arcane-browser.contract.py` löst alle 120 Lehrbänke über die Touch-Bedienung; `touch-ui-browser.cjs`; `admin-research-browser.cjs`.
+
+## 104 · Fährte lesen und Sammelkorb (22.12.2026, Autor: „für die Lehren ohne Minigames … passende und spaßige Minigames recherchieren und bauen“)
+
+- Beide Spiele gehören zum Jägerhandwerk (jetzt 15 Prüfungen) und decken die Lehren „Die Sprache der Spuren“, „Das Revier des Tieres“, „Die Speisekammer der Natur“ und „Die verborgene Gefahr“ ab.
+- **Fährte lesen:** Mit dem Finger einer Spur folgen, während das Licht nur wenig zeigt und andere Tiere kreuzen. Am Ende das Tier an Abdruck und Zeichen bestimmen: Hirsch, Wildschwein, Hase, Fuchs, Wolf, Rabe. Stufe III hat ähnliche Fährten und Stellen ohne Abdruck.
+- **Sammelkorb:** Funde nach rechts in den Korb oder nach links wischen. Stufe II bringt Doppelgänger (Heidelbeere/Tollkirsche, Steinpilz/Fliegenpilz, Bärlauch/Maiglöckchen), Stufe III verdorbene Funde. Drei gefährliche Funde im Korb beenden die Prüfung.
+- Jede Rückmeldung nennt das Merkmal, an dem man Tier oder Pflanze erkennt.
+
+Selbst festgelegt (bitte prüfen): Belohnung wie bei den anderen Jägerspielen (20/40/60 EP, je 1 Ehre); Stufe III gibt Tierkunde +1 bzw. Natur +1.
+
+Tests: `jagdspiele.test.mjs`, `squire-hunt-browser.cjs`.
