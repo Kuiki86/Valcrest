@@ -321,7 +321,7 @@ const VcWave=(()=>{
    VcTouch.install($('controls'),()=>M.evaluate(p,a).measurement?.edges);
    VcTouch.tidy(visual,$('controls'),drawerOpen);
    // The Nexus preview borrows this discipline's art while another task stays loaded.
-   if(prefix==='OPT'&&p.taskId===taskId&&typeof VcLight!=='undefined'&&VcLight.tasks.includes(taskId)){
+   if(p.taskId===taskId&&typeof VcLight!=='undefined'&&VcLight.has(taskId)){
     const selects=[...$('controls').querySelectorAll('select')];
     if(selects.length&&(light?.spec!==p||light.selects[0]!==selects[0])){if(light?.spec!==p){light?.dispose();light=VcLight.mount({p,selects,before:$('controls'),busy:()=>$('submit').disabled,read:()=>{const r=M.evaluate(p,a);return {p,a,ok:r.ok,d:r.diagram,m:r.measurement};}});}else light.rewire(selects);if(light)light.selects=selects;}
     // The chamber shows what the schematic drawings showed; tables stay, drawings join the drawer.
@@ -335,7 +335,8 @@ const VcWave=(()=>{
     $('readout').classList.toggle('vcw-raw',true);
    }
   }
-  if(prefix==='OPT'&&typeof VcLight==='undefined'&&VcAdapterUrl){const s=document.createElement('script');s.src=new URL('hosted-light-chamber.js',VcAdapterUrl).href;s.onload=()=>{if(!style.isConnected)return;style.textContent+=VcLight.css;enhance();};document.head.append(s);}
+  const chambers={OPT:[],ELE:['hosted-spark-chamber.js']}[prefix];
+  if(chambers&&typeof VcLight==='undefined'&&VcAdapterUrl){const queue=['hosted-light-chamber.js',...chambers],next=()=>{if(!style.isConnected)return;const file=queue.shift();if(!file){style.textContent+=VcLight.css;enhance();return;}const s=document.createElement('script');s.src=new URL(file,VcAdapterUrl).href;s.onload=next;document.head.append(s);};next();}
   const obs=new MutationObserver(()=>{enhance();const text=notice.textContent;
    const good=/^(Forschungsprüfung bestätigt\.|Gut gemacht\.|Übung gelöst\.)/.test(text),bad=/^(Prüfung nicht bestanden\.|Noch nicht ganz\.)/.test(text);
    const old=notice.previousElementSibling?.classList.contains('vc-result-seal')?notice.previousElementSibling:null;

@@ -81,15 +81,18 @@ const VcLight=(()=>{
   'OPT-013':{draw(b,{p,a,m}){const {c}=b,U=26,O=[320+a.position*U*1.6,96+a.depth*26],n=[['Links',m.Links,120],['Rechts',m.Rechts,320],['Drittes Fenster',typeof m['Drittes Fenster']==='number'?m['Drittes Fenster']:null,520]];b.star(...O,13,'#c9a8ff');c.save();c.globalAlpha=.85;b.crystal(O[0],O[1],20,'#c9a8ff',.45);c.restore();
     n.forEach(([name,v,x],i)=>{const y=292,X=q=>x+q*11.5;c.fillStyle='rgba(8,12,24,.8)';c.strokeStyle=b.brass(x,y-40,x,y+40);c.lineWidth=4;c.beginPath();c.roundRect(x-88,y-36,176,72,10);c.fill();c.stroke();const ok=v===p.marks[i];c.strokeStyle='#ffffff55';c.lineWidth=1;c.beginPath();for(let q=-6;q<=6;q++){c.moveTo(X(q),y+16);c.lineTo(X(q),y+(q?21:25))}c.stroke();c.strokeStyle=ok?'#8df0a2':GOLD;c.lineWidth=2.4;c.setLineDash([4,3]);c.beginPath();c.arc(X(p.marks[i]),y-2,13,0,7);c.stroke();c.setLineDash([]);if(v!=null){b.beam([O,[X(v),y-2]],'#c9a8ff',1.8,.7);b.star(X(v),y-2,6,'#c9a8ff')}else b.text('dunkel',x,y+4,16,'#8fa6cc');b.text(name,x,y+58,15)})},drag:[{field:0,hit:(x,y,{a})=>Math.hypot(x-320-a.position*41.6,y-96-a.depth*26)<56,value:x=>(x-320)/41.6}],tap:()=>[{field:2,at:[520,292],r:80}]}
  };
+ // Other disciplines bring their own scenes and hall (Decision 114).
+ const HALLS={OPT:['n2-background-OPT.webp','Lichtkammer']};
+ const add=(scenes,art,name)=>{for(const [id,s] of Object.entries(scenes)){SCENES[id]=s;HALLS[id.slice(0,3)]=[art,name]}};
  function mount({p,read,selects,before,busy}){
-  const scene=SCENES[p.taskId];if(!scene)return null;const box=document.createElement('div'),cv=document.createElement('canvas'),c=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  box.className='vcl';cv.setAttribute('role','img');cv.setAttribute('aria-label','Lichtkammer. Alle Bauteile lassen sich auch über die Felder darunter einstellen.');box.append(cv);before.before(box);const hall=new Image();hall.src='visuals/lab-art/n2-background-OPT.webp';
+  const scene=SCENES[p.taskId];if(!scene)return null;const [art,name]=HALLS[p.taskId.slice(0,3)];const box=document.createElement('div'),cv=document.createElement('canvas'),c=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  box.className='vcl';cv.setAttribute('role','img');cv.setAttribute('aria-label',name+'. Alle Bauteile lassen sich auch über die Felder darunter einstellen.');box.append(cv);before.before(box);const hall=new Image();hall.src='visuals/lab-art/'+art;
   let over=false,last=null,drag=null,seen='',burst=0;const state={t:0,motes:Array.from({length:46},(_,i)=>({x:(i*137)%W,y:(i*89)%H,s:.4+(i%5)*.2,q:i}))};
   const write=(field,index)=>{const s=selects[field];if(!s||busy()||index<0||index>=s.options.length||index===s.selectedIndex)return;s.selectedIndex=index;s.dispatchEvent(new Event('change',{bubbles:true}))};
   const nearest=(field,v)=>{let k=0,m=1e9;[...selects[field].options].forEach((o,i)=>{const d=Math.abs(Number(o.value)-v);if(d<m){m=d;k=i}});return k};
   const at=e=>{const b=cv.getBoundingClientRect();return [(e.clientX-b.left)/b.width*W,(e.clientY-b.top)/b.height*H]};
   cv.addEventListener('pointerdown',e=>{if(busy())return;const [x,y]=at(e),now=read(),g=(scene.drag??[]).find(q=>q.hit(x,y,now));if(g){drag={id:e.pointerId,g};cv.setPointerCapture?.(e.pointerId);return}
-   const s=scene.tap(p).filter(q=>Math.hypot(q.at[0]-x,q.at[1]-y)<q.r).sort((q,z)=>Math.hypot(q.at[0]-x,q.at[1]-y)-Math.hypot(z.at[0]-x,z.at[1]-y))[0];if(s)write(s.field,(selects[s.field].selectedIndex+1)%selects[s.field].options.length)});
+   const s=scene.tap(p).filter(q=>Math.hypot(q.at[0]-x,q.at[1]-y)<q.r).sort((q,z)=>Math.hypot(q.at[0]-x,q.at[1]-y)-Math.hypot(z.at[0]-x,z.at[1]-y))[0];if(s)write(s.field,s.index??(s.step?selects[s.field].selectedIndex+s.step:(selects[s.field].selectedIndex+1)%selects[s.field].options.length))});
   cv.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId)write(drag.g.field,nearest(drag.g.field,drag.g.value(...at(e))))});for(const t of ['pointerup','pointercancel'])cv.addEventListener(t,()=>{drag=null});
   const loop=now=>{if(over||!box.isConnected)return;requestAnimationFrame(loop);if(last===null)last=now;const dt=Math.min(.1,(now-last)/1000);last=now;state.t+=calm?dt*.25:dt;const r=Math.min(2,devicePixelRatio||1),w=cv.clientWidth;if(!w)return;const h=Math.round(w*H/W);if(cv.width!==Math.round(w*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}const z=cv.width/W;c.setTransform(z,0,0,z,0,0);
    if(hall.complete&&hall.naturalWidth){const q=Math.max(W/hall.naturalWidth,H/hall.naturalHeight);c.drawImage(hall,(W-hall.naturalWidth*q)/2,(H-hall.naturalHeight*q)/2,hall.naturalWidth*q,hall.naturalHeight*q)}else{c.fillStyle='#10121c';c.fillRect(0,0,W,H)}
@@ -100,5 +103,5 @@ const VcLight=(()=>{
   requestAnimationFrame(loop);return {spec:p,rewire(list){selects=list},dispose(){over=true;box.remove()}};
  }
  const css=`.vcl{margin:8px 0}.vcl canvas{display:block;width:100%;aspect-ratio:640/400;border:1px solid #a68a58;border-radius:10px;background:#10121c;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}@media(max-width:719px){.vcl{position:sticky;top:0;z-index:4}}`;
- return Object.freeze({mount,css,tasks:Object.keys(SCENES)});
+ return Object.freeze({mount,css,add,has:id=>!!SCENES[id]});
 })();
