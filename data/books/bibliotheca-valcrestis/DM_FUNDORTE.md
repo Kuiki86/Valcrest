@@ -79,6 +79,10 @@ Lehrwerk der Magistra Livia Thalwen (Arkanum). Alle zehn Bände stehen in jeder 
 
 Brauwirkungen in den Büchern sind Überlieferung, keine Spielregeln; reale Pflanzen sind keine Anleitung zur Anwendung.
 
+## Alte Abschriften (Sonderausgaben)
+
+Drei seltene Exemplare: Liber Prohibitus III im Verbotenen Bücherturm, Chronica Magorum III in der Königlichen Schatzkammer, Herbarium VIII im Garten der giftigen Pflanzen. Das Spiel bietet sie erst an, wenn die gewöhnliche Ausgabe gelesen wurde, und bucht die Belohnung selbst. Der Zugang zur Schatzkammer muss erzählerisch verdient sein.
+
 ## Bestiarium Valcrestis
 
 | Band | Fundort | DM-Hinweis |
