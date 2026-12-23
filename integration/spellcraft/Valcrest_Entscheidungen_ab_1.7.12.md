@@ -1753,3 +1753,16 @@ Tests: `meisterproben.test.mjs` (Lösbarkeit, kluge und blinde Spielweisen), `sq
 Selbst festgelegt (bitte prüfen): Regeln, Zeiten, Texte, Ritualschritte, Belohnungen und die Zuordnung der Lehren.
 
 Tests: `kirchenproben.test.mjs` (Eindeutigkeit der Folgen und Hände, gute und schlechte Spielweisen), `squire-rites-browser.cjs`.
+
+## 131 · Beute des Waldes und Mut zum Widerspruch (23.12.2026, Wunsch des Autors 16:44)
+
+- **Die Beute des Waldes** (Jägerlehre „Die Beute des Waldes“): Funde vom Tisch an den passenden Ort ziehen: räuchern, spannen, trocknen, Truhe oder Grube. Frisches verdirbt, Verdorbenes steckt den Rest an. Ab Stufe II liegt Giftiges dazwischen, die Eibe ist dann immer dabei, in Stufe III auch Doppelgänger wie Knollenblätterpilz neben Champignon. Antippen nennt nur die Merkmale, nicht das Urteil. Gift am falschen Ort kostet ein Leben und verdirbt, was dort hängt.
+- **Mut zum Widerspruch** (gleichnamige Tugendlehre): Waffenmeister Brakk behauptet mit voller Überzeugung etwas Falsches. Der Held baut seine Antwort aus seinen Fertigkeiten. Eine Fertigkeit stärkt die nächste, zum Beispiel Etikette vor Geschichte oder Einblick vor Überzeugen. Brakk soll zur Einsicht kommen, ohne sein Gesicht zu verlieren. Schreien allein führt nie zum Ziel.
+- Die eigenen Fertigkeitswerte des Helden stärken die jeweiligen Worte. Alle Stufen sind auch ohne sie zu schaffen.
+- Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Überleben oder Überzeugen +1. Gespeichert unter `S.lanze.proben`.
+- Damit haben 54 von 56 Lehren ein Spiel. Offen: „Die große Feldprüfung“ und „Die Kraft des Nicht-Erzwingens“ (Entwürfe liegen beim Autor).
+- Die Merkmale der Pflanzen sind Spielwissen und kein Bestimmungsbuch.
+
+Selbst festgelegt (bitte prüfen): Regeln, Zeiten, Brakks Behauptungen und Antworten, Stärke der Verbindungen, Belohnungen.
+
+Tests: `beutewort.test.mjs` (gute und schlechte Spielweisen, Gift, Vorschau gleich Ergebnis), `squire-courage-browser.cjs`.
