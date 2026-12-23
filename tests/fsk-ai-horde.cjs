@@ -1,6 +1,6 @@
 'use strict';
 // AI Horde als Anbieter des Szenenmodells: Modellauswahl nach Worker-Freigabe, Warteschlange, Zeitlimit, Abbruch,
-// Anbieterwechsel, keine Kosten, unveränderte feste Grenzen. Das Netz ist nachgestellt, nichts geht hinaus.
+// keine Kosten, unveränderte feste Grenzen. Das Netz ist nachgestellt, nichts geht hinaus.
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const app=f=>fs.readFileSync(path.join(__dirname,'..','data','app',f),'utf8');
@@ -12,14 +12,14 @@ const wait=(u,o)=>new Promise((_,no)=>o.signal&&o.signal.addEventListener('abort
 const ctx={setTimeout:(f,ms)=>setTimeout(f,ms===3000?1:ms),clearTimeout,AbortController,Promise,encodeURIComponent,
  localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)}},document:{getElementById:id=>form[id]||null},U:{},toast:m=>toasts.push(m),esc:s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),
  render(){},save(){},modal(h){html=h},closeModal(){},advMin(){},dm(){},bodyG:()=>'m',H:()=>({name:'Aldo'}),devIsHero:()=>ctx.S.hero.name==='admin_dev',stageOf:v=>v.rom?'Romanze':'Freund',DIST:{hafen:{n:'Hafen'}},
- dmxCfg:()=>null,dmxErrOf:async()=>({message:'x'}),dmxReq:async(c,p,b)=>{orq.push(b);return json({choices:[{message:{content:'OpenRouter-Szene.'}}]})},VSQ:{npc:{fips:['Fips','Läufer (Kind)']}},
+ dmxCfg:()=>null,dmxReq:async(c,p,b)=>{orq.push(b);return json({})},VSQ:{npc:{fips:['Fips','Läufer (Kind)']}},
  S:{hero:{name:'Aldo'},mature:true,loc:'hafen',min:1300,log:[],memory:['Mira rettete den Helden am Kai.','Fips stahl Mira einen Apfel.','Ein Sturm zog auf.'],npcs:{Mira:{rel:60,rom:1,role:'Schankwirtin',note:'spöttisch, warmherzig'}},scene:{anw:[{wer:'Mira'}]},combat:null},
  fetch:async(u,o={})=>{net.push({u,o});if(down)throw new Error('offline');u=u.replace('https://aihorde.net/api/v2/','');
   if(u.startsWith('workers'))return json(workers);if(u.startsWith('status/models'))return json(stats);
   if(o.method==='DELETE')return json({});if(u==='generate/chat/async')return post?post(o):json({id:'job-1',kudos:0},202);
   const s=script.length>1?script.shift():script[0];return s==='hang'?wait(u,o):typeof s==='function'?s():json(s)}};
 vm.createContext(ctx);
-vm.runInContext(src.slice(a)+';globalThis.api={fskReady,fskStart,fskCall,fskModal,fskReadForm,fskSetProv,fskhModelsOf,fskhPlan,fskhFree,fskhLoad,fskCancel,fskWaitBar,fskLabel,fskOutBad,fskMessages,fskhBenchRun,fskhWait,FSK_SPLIT};',ctx);
+vm.runInContext(src.slice(a)+';globalThis.api={fskReady,fskStart,fskCall,fskModal,fskReadForm,fskRetry,fskToDm,fskBar,fskOwns,fskhModelsOf,fskhPlan,fskhFree,fskhLoad,fskCancel,fskWaitBar,fskLabel,fskOutBad,fskMessages,fskhBenchRun,fskhWait,FSK_SPLIT};',ctx);
 const api=ctx.api,cfg=x=>{store['valcrest-fsk18']=JSON.stringify({on:true,age:true,prov:'horde',...x})},get=()=>JSON.parse(store['valcrest-fsk18']);
 const done=(t,o={})=>({done:true,faulted:false,generations:[{message:{content:t},finish_reason:'stop',model:'k/RPBizkit-Gemma4-v2-26B',state:'ok',...o}]});
 const reset=()=>{ctx.U={};ctx.S.log=[];delete ctx.S.fskOpen;toasts.length=net.length=orq.length=0;post=null;down=false};
@@ -46,12 +46,10 @@ const jobs=()=>net.filter(x=>x.u.endsWith('chat/async')),dels=()=>net.filter(x=>
  const job=jobs()[0],b=JSON.parse(job.o.body);assert.equal(job.o.headers.apikey,'0000000000');assert.equal(b.horde.trusted_workers,true);assert.equal(b.horde.context_fit,'grow','Grenzen im Prompt werden nie weggekürzt');assert.equal(b.reasoning_effort,'none');
  const sys=b.messages[0].content,usr=b.messages[1].content;for(const x of [/18 oder älter/,/einvernehmlich/,/Keine Minderjährigen/,/Entscheidungen des Helden trifft nur der Spieler/])assert.match(sys,x);
  assert.match(usr,/Rolle: Schankwirtin/);assert.match(usr,/Verhältnis zum Helden: Romanze/);assert.match(usr,/spöttisch/);assert.match(usr,/rettete den Helden/);assert.doesNotMatch(usr,/Fips|Sturm/,'nur passende Erinnerungen, keine mit Kindern');assert.match(usr,/festen Grenzen gelten weiter/);
- // Fortsetzung nach Anbieterwechsel: OpenRouter bekommt den bisherigen Text; der Horde-Schlüssel und Key bleiben getrennt.
- store['valcrest-fsk18']=JSON.stringify({on:true,age:true,prov:'openrouter',key:'sk-or-x',hkey:'hordeSchluessel1'});net.length=0;await api.fskStart('Mira','weiter');
- assert.equal(orq.length,1);assert.equal(orq[0].messages[2].content,'Szene.');assert.equal(net.length,0);assert.doesNotMatch(JSON.stringify(orq),/hordeSchluessel1/);
- cfg({key:'sk-or-x',hkey:'hordeSchluessel1'});script=[done('Weiter.')];await api.fskStart('Mira','');assert.equal(jobs()[0].o.headers.apikey,'hordeSchluessel1');assert.doesNotMatch(JSON.stringify(net),/sk-or-x/);
+ // Fortsetzung: Der eigene Horde-Schlüssel geht mit, ein alter OpenRouter-Key nie.
+ cfg({key:'sk-or-x',hkey:'hordeSchluessel1'});script=[done('Weiter.')];await api.fskStart('Mira','');assert.equal(jobs().at(-1).o.headers.apikey,'hordeSchluessel1');assert.doesNotMatch(JSON.stringify(net),/sk-or-x/);
  // Fehler: Meldung, Protokoll sauber, kein zweiter Versuch, kein stiller Wechsel zu OpenRouter, Spiel bleibt bedienbar.
- const fail=async(rx,o={})=>{await api.fskStart('Mira','');assert.match(toasts.at(-1),rx);assert.equal(ctx.S.log.length,0);assert.equal(ctx.U.busy,false);assert.equal(ctx.U.fskRun,null);assert.equal(ctx.S.fskOpen,undefined);assert.equal(orq.length,0);assert.ok(jobs().length<=1);assert.equal(dels().length,o.del||0)};
+ const fail=async(rx,o={})=>{await api.fskStart('Mira','');assert.match(ctx.U.fskFail.msg,rx);assert.match(api.fskBar(),/fskRetry.*fskToDm/);assert.equal(ctx.S.log.length,0);assert.equal(ctx.U.busy,false);assert.equal(ctx.U.fskRun,null);assert.equal(ctx.S.fskOpen,undefined);assert.equal(orq.length,0);assert.ok(jobs().length<=1);assert.equal(dels().length,o.del||0)};
  cfg({key:'sk-or-x'});
  for(const[rc,st,rx]of[['CorruptPrompt',400,/abgelehnt/],['TimeoutIP',403,/vorübergehend/],['KudosUpfront',403,/zu voll/],['TooManyPrompts',429,/überlastet/],['InvalidAPIKey',401,/Schlüssel nicht/],['',500,/Fehler \(500\)/]]){reset();post=()=>json({rc,message:'x'},st);await fail(rx)}
  reset();down=true;await fail(/Keine Verbindung/);
@@ -64,20 +62,23 @@ const jobs=()=>net.filter(x=>x.u.endsWith('chat/async')),dels=()=>net.filter(x=>
  for(const t of ['Sie ist sechzehn Jahre alt.','Ein 15-jähriges Wesen.','Fips sieht zu.']){reset();script=[done(t)];await fail(/feste Grenze/)}
  for(const t of ['Mira ist 32 Jahre alt.','Vor zehn Jahren kam sie her.','Ein kleiner Kuss am Hafen.'])assert.equal(api.fskOutBad(t),false,t);
  // Abbrechen und Zeitlimit löschen den Auftrag bei der Horde.
- reset();script=['hang'];p=api.fskStart('Mira','');await new Promise(r=>setTimeout(r,20));api.fskCancel();await p;assert.match(toasts.at(-1),/Abgebrochen/);assert.equal(dels().length,1);assert.equal(ctx.U.busy,false);assert.equal(ctx.S.log.length,0);
- reset();script=['hang'];p=api.fskStart('Mira','');await new Promise(r=>setTimeout(r,20));ctx.U.fskRun.ctl.abort();await p;assert.match(toasts.at(-1),/innerhalb von 5 Minuten/);assert.equal(dels().length,1);
+ reset();script=['hang'];p=api.fskStart('Mira','');await new Promise(r=>setTimeout(r,20));api.fskCancel();await p;assert.match(ctx.U.fskFail.msg,/Abgebrochen/);assert.equal(dels().length,1);assert.equal(ctx.U.busy,false);assert.equal(ctx.S.log.length,0);
+ reset();script=['hang'];p=api.fskStart('Mira','');await new Promise(r=>setTimeout(r,20));ctx.U.fskRun.ctl.abort();await p;assert.match(ctx.U.fskFail.msg,/innerhalb von 5 Minuten/);assert.equal(dels().length,1);
+ // Nach einem Fehlschlag bleibt der Text beim 18+-Erzähler; „Erneut versuchen“ sendet denselben Wunsch, sonst übernimmt der Spielleiter.
+ reset();down=true;await api.fskStart('Mira','am Kamin');assert.equal(api.fskOwns(),'Mira');down=false;script=[done('Klappt.')];await api.fskRetry();assert.equal(ctx.S.log.at(-1).text,'Klappt.');assert.match(JSON.parse(jobs().at(-1).o.body).messages[1].content,/am Kamin/);assert.equal(ctx.U.fskFail,null);
+ reset();down=true;await api.fskStart('Mira','am Kamin');ctx.dmCalls=[];ctx.dm=a=>ctx.dmCalls.push(a);api.fskToDm();assert.equal(ctx.dmCalls[0].text,'am Kamin');assert.equal(ctx.U.fskFail,null);
  // Kurze Aussetzer der Statusabfrage werden überbrückt.
  reset();let k=0;script=[()=>{if(k++<3)throw new Error('kurz weg');return json(done('Da.'))}];await api.fskStart('Mira','');assert.equal(ctx.S.log.at(-1).text,'Da.');
  // Jugendschutz: keine Anfrage bei Kindern in Szene oder Wunsch.
  reset();await api.fskStart('Mira','mit einem Kind');await api.fskStart('Fips','');ctx.S.scene={anw:[{wer:'Mira'},{wer:'Fips'}]};await api.fskStart('Mira','');assert.equal(net.length,0);ctx.S.scene={anw:[{wer:'Mira'}]};
  // Einstellungen: Anbieterwechsel behält die Angaben des anderen, Datenschutz steht da, Vergleich nur für admin_dev, Namen aus dem Netz sind maskiert.
- workers.push(W('k/<img src=x>-24B-heretic'));reset();Object.assign(form,{fskOn:{checked:true},fskAge:{checked:true},fskIntIn:{value:'3'},fskProbeIn:{value:''},fskTabuIn:{value:'keine Fesseln'},fskKeyIn:{value:'sk-or-x'},fskModelIn:{value:'a/b'}});
- store['valcrest-fsk18']='{}';form.fskHorde=1;await api.fskSetProv('horde');let c=get();assert.equal(c.prov,'horde');assert.equal(c.key,'sk-or-x');assert.equal(c.model,'a/b');assert.match(html,/fremden, freiwilligen Person/);assert.doesNotMatch(html,/<img|fskhBench|fskKeyIn/);assert.match(html,/passende Modelle/);
- delete form.fskKeyIn;delete form.fskModelIn;Object.assign(form,{fskhModelIn:{value:'k/Magnum-12B'},fskhKeyIn:{value:''},fskhLenIn:{value:'1800'},fskhWaitIn:{value:'120'}});c=api.fskReadForm();assert.equal(c.hmodel,'k/Magnum-12B');assert.equal(c.key,'sk-or-x');assert.equal(c.hlen,1800);assert.equal(api.fskhWait(),120);assert.match(api.fskLabel(),/AI Horde, Magnum-12B/);
+ workers.push(W('k/<img src=x>-24B-heretic'));reset();Object.assign(form,{fskOn:{checked:true},fskAge:{checked:true},fskIntIn:{value:'3'},fskProbeIn:{value:''},fskTabuIn:{value:'keine Fesseln'}});
+ store['valcrest-fsk18']='{}';form.fskHorde=1;await api.fskhLoad();let c=get();assert.equal(c.prov,undefined,'erst Speichern schaltet die Horde ein');assert.match(html,/fremden, freiwilligen Person/);assert.doesNotMatch(html,/<img|fskhBench|fskKeyDel/);assert.match(html,/passende Modelle/);
+ Object.assign(form,{fskhModelIn:{value:'k/Magnum-12B'},fskhKeyIn:{value:''},fskhLenIn:{value:'1800'},fskhWaitIn:{value:'120'}});c=api.fskReadForm();assert.equal(c.hmodel,'k/Magnum-12B');assert.equal(c.prov,'horde');assert.equal(c.hlen,1800);assert.equal(api.fskhWait(),120);assert.match(api.fskLabel(),/AI Horde, Magnum-12B/);
  assert.match(api.fskMessages('Mira','')[0].content,/kommt in keiner Szene vor.*keine Fesseln/);form.fskhKeyIn.value='sk-or-falsch-hier';assert.equal(api.fskReadForm(),null,'OpenRouter-Key geht nie an die Horde');form.fskhKeyIn.value='';
  await api.fskhBenchRun();assert.equal(jobs().length,0);ctx.S.hero.name='admin_dev';assert.match(api.fskModal(),/fskhBench/);
  script=[done('Das Feuer knistert, und Mira lacht.')];await api.fskhBenchRun();assert.ok(ctx.U.fskhBench.length>=2);assert.ok(jobs().every(x=>!/erotisch|explizit/i.test(x.o.body)),'Vergleich nutzt eine harmlose Probe');assert.match(ctx.U.fskhBench[0].r,/Wörter/);
  // Eingeschlossen: unterbrochene Szene verschwindet beim Laden.
  assert.match(app('02-speicher-dm.js'),/if\(e\.who==='fsk'&&e\.live\)\{log\.splice\(i,1\)/);
- console.log('AI Horde: Auswahl nach Worker-Freigabe, Warteschlange, Abbruch, Zeitlimit, Anbieterwechsel, Fehler ohne Kosten, feste Grenzen');
+ console.log('AI Horde: Auswahl nach Worker-Freigabe, Warteschlange, Abbruch, Zeitlimit, erneuter Versuch, Fehler ohne Kosten, feste Grenzen');
 })().catch(e=>{console.error(e);process.exit(1)});
