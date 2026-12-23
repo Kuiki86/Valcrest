@@ -12,7 +12,7 @@ Stand 23.12.2026. Eingebaut ist nur die Standardausgabe zum Lesen. Alles unter �
 | Talente und Skills | Tierkunde und Überleben gibt es. „Fährtenkunde“ und „Rudelverständnis“ gibt es nicht. |
 | Echo | „Ruf der Wildnis“ ist nur ein Konzept (KPJ-19 im Ritter-Jäger-Plan, Verweis auf Tiergeist), kein registriertes Echo. |
 | Orte | Die Gasse der Buchhändler gibt es. Jägergilde, Jagdmeister, Lehrmeisterbibliothek und Verlassene Waldhütte gibt es nicht. |
-| Sonderausgaben | `special-editions.json` ist vorbereitet, aber nicht für Vergaben freigeschaltet. |
+| Sonderausgaben | Vergabe ist nur für Echos freigeschaltet (`integration/squire/BOOK_SPECIAL_EDITIONS.md`); für das Bestiarium ist nichts eingetragen. |
 
 Tiere in der Beobachtungsübung: Hirsch, Wolf, Wildschwein, Fuchs, Hase, Igel, Eule, Rabe.
 
