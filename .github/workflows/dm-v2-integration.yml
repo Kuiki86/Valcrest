@@ -28,6 +28,7 @@ jobs:
       - run: node tests/dm-ersatzmodell.cjs
       - run: node tests/kampf-statt-probe.cjs
       - run: node tests/fsk18-szenenmodell.cjs
+      - run: node tests/dm-geruch.cjs
       - run: node tests/fsk-openrouter-auto.cjs
       - run: node tests/dm-v40-quality-test.cjs
       - run: node tests/dm-v40-response-audit-test.cjs

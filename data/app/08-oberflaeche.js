@@ -1007,6 +1007,8 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'fskAutoModel':fskAutoModelAct();return;
  case 'fskScene':modal(fskSceneModal());return;
  case 'fskRun':fskRun();return;
+ case 'fskMore':{const w=fskOpenWho();if(w)fskStart(w,'');return}
+ case 'fskEnd':fskEnd();return;
  case 'devBordell':devBordell();return;
  case 'devPruegel':devPruegel();return;
  case 'devManuscript':void devOpenManuscript();return;
