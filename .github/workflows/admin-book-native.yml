@@ -11,6 +11,8 @@ on:
       - 'tests/buecher-fundorte-browser.cjs'
       - 'tests/herbarium-browser.cjs'
       - 'tests/bestiarium-browser.cjs'
+      - 'tests/sonderausgaben-browser.cjs'
+      - 'integration/squire/book-special-editions.mjs'
       - 'tests/admin-materials-browser.cjs'
       - 'sw.js'
       - '.github/workflows/admin-book-native.yml'
@@ -39,7 +41,7 @@ jobs:
           stage="$(mktemp -d)"
           cp -a index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png .nojekyll assets audio data img "$stage/"
           mkdir -p "$stage/integration/squire"
-          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json,book-catalog.mjs,oculus-venatoris.mjs,bogenpruefung.mjs,bogenpruefung-ansicht.mjs,wurfphysik.mjs,jagdspiele.mjs,jagdspiele-ansicht.mjs,waffengang.mjs,waffengang-ansicht.mjs,tjost.mjs,tjost-ansicht.mjs,kirchenspiele.mjs,kirchenspiele-ansicht.mjs,wildnisspiele.mjs,wildnisspiele-ansicht.mjs,nachtwache.mjs,nachtwache-ansicht.mjs} "$stage/integration/squire/"
+          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json,book-catalog.mjs,book-special-editions.mjs,oculus-venatoris.mjs,bogenpruefung.mjs,bogenpruefung-ansicht.mjs,wurfphysik.mjs,jagdspiele.mjs,jagdspiele-ansicht.mjs,waffengang.mjs,waffengang-ansicht.mjs,tjost.mjs,tjost-ansicht.mjs,kirchenspiele.mjs,kirchenspiele-ansicht.mjs,wildnisspiele.mjs,wildnisspiele-ansicht.mjs,nachtwache.mjs,nachtwache-ansicht.mjs} "$stage/integration/squire/"
           legacy="$stage/legacy"
           mkdir -p "$legacy/data"
           for name in assets audio img integration; do ln -s "$stage/$name" "$legacy/$name"; done
@@ -58,6 +60,7 @@ jobs:
           node tests/buecher-fundorte-browser.cjs
           node tests/herbarium-browser.cjs
           node tests/bestiarium-browser.cjs
+          node tests/sonderausgaben-browser.cjs
 
       - name: Upload reader visual checks
         if: always()
