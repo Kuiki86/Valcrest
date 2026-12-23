@@ -1520,6 +1520,70 @@ Selbst festgelegt (bitte prüfen): Plätze, Lagen und Ziele, Zuordnung der Pfeil
 
 Tests: `integration/squire/wildnisspiele.test.mjs`, `tests/squire-wild-browser.cjs`. Die neueren Prüfungen laufen in einem eigenen CI-Auftrag („exams“).
 
+## 112 · Alchemistenlabor: Molekülgitter und Laborwache (23.12.2026, Autor: „chemhex … wäre ein gutes Spiel zu Molekülbindungen“, „Chemistry survival, ein weiteres Minispiel für Chemistry“)
+
+- Für Magier in der Werkstatt, neben der Hextech-Maschine und im Zauberbuch.
+- **Molekülgitter** (eigenes Spiel auf Sechseckfeldern, 15 Rätsel in drei Kammern): Atome aus der Schale ziehen. Jedes Element hat so viele Arme, wie es Bindungen eingeht (H 1, O 2, N 3, C 4). Bindungen entstehen selbst, auch doppelte und dreifache. Offene Arme kreisen als Funken um das Atom. Von Wasserstoff über Ethanol und Dimethylether (gleiche Atome, anderer Stoff) bis zum Benzolring.
+- **Laborwache** (Überlebensspiel, drei Stufen): Säureschlamm, Laugenschlamm, Glutling, Fettteufel, Rostkäfer und Weißbrenner kriechen auf den Versuch zu. Lauge, Säure, Wasser oder Sand wirken wie in der Wirklichkeit; Wasser auf brennendes Fett oder Magnesium macht es schlimmer. Zwischen den Wellen eine von drei Hilfen wählen.
+- Rätsel einmal 10/15/25 EP je Kammer, alle fünfzehn: Natur +1. Wache einmal 20/40/60 EP je Stufe, Stufe III: Medizin +1. Jedes Molekül wird vor der Belohnung nachgerechnet.
+
+Selbst festgelegt (bitte prüfen): Auswahl der Moleküle, Namen der Wesen, Tempo, Belohnungen, Zugang nur für Magier. Die Alchemica-Lehren bleiben unverändert.
+
+Tests: `integration/spellcraft/ports/alchemie.test.mjs`, `tests/alchemie-browser.cjs`.
+
+## 113 · Die Versuchung: vierte Nachtwache (23.12.2026, Autor: Paladin „und gefallener Paladin“, „Nach und nach, letzte Wahl beim Spieler“)
+
+- Nach den drei Wachen öffnet sich eine vierte. Zwischendurch erscheint eine rote Glut, und eine Stimme bietet Macht an. Wer sie antippt, hat sieben Sekunden lang ein breiteres, unerschöpfliches Licht. Jedes Mal schwindet ein Drittel des Eides.
+- Ohne die Macht ist die Wache schwer, aber gut zu schaffen. Mit ihr gelingt sie fast immer. Beides besteht.
+- Wer etwas genommen hat, entscheidet am Morgen selbst: die Macht ablegen oder behalten.
+- Wie in PALADIN_CRISIS.md und FALLEN_PATHS.md festgelegt, lässt nichts davon den Helden fallen. Anzahl der Gaben und letzte Wahl werden nur in `S.lanze.wache` vermerkt. Der Weg des Gefallenen selbst bleibt offen, bis der Autor ihn freigibt.
+- Belohnung einmal 100 EP und 2 Ehre, unabhängig von der Wahl.
+
+Selbst festgelegt (bitte prüfen): Worte der Stimme, Dauer und Preis der Macht, gleiche Belohnung für beide Wege.
+
+Tests: `integration/squire/nachtwache.test.mjs`, `tests/squire-vigil-browser.cjs`.
+
+## 114 · Funkenkammer für Electrica (23.12.2026, Autor: „schaue dir alle Spiele nochmal an, vom Magier, sie sollen Spaß machen, das UI funktional und überschaubar“)
+
+- Alle 16 Electrica-Lehren bekommen wie Optica (108) eine gemeinsame Bühne: Ätherzellen, leuchtende Leitungen mit fließenden Funken, glühende Hemmsteine, Lampen, Magnete, Spulen, Wandler, Lehrvogel und Wächterherz.
+- Alle Ströme, Spannungen und Kräfte stammen aus den Messwerten der unveränderten Lehren. Je größer der Strom, desto dichter und schneller die Funken.
+- Bauteile lassen sich im Bild antippen, die Prüfladung und die Ladungsmarke ziehen. Die Felder darunter bleiben als zweite Bedienung.
+- Die alten Schaltpläne liegen in „Weitere Experimente und Messreihen“.
+
+Technik: `hosted-light-chamber.js` nimmt jetzt Szenen weiterer Fächer auf, `hosted-spark-chamber.js` liefert die für Electrica.
+
+Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
+
+## 115 · Glutkammer für Thermica (23.12.2026, wie 108 und 114)
+
+- Alle 12 Thermica-Lehren auf einer gemeinsamen Bühne: Feuer und Thermometer, schmelzendes Eis, Mischgefäße, Haus mit sichtbaren Wärmeverlusten, dehnende Stange, Dämmplatten, kreisende Luft, Strahlung mit Schirm, Dampfkreislauf, Feuer und Frost, Wärmenetz und Wärmemaschine.
+- Wärme fließt als glühende Funken: je größer die Leistung, desto mehr und schneller. Alle Zahlen kommen aus den unveränderten Lehren.
+- Antippen und Ziehen im Bild, Felder darunter als zweite Bedienung, alte Zeichnungen in „Weitere Experimente und Messreihen“.
+
+Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
+
+## 116 · Braukammer für Alchemica (23.12.2026, wie 108, 114 und 115)
+
+- Alle 18 Alchemica-Lehren auf einer gemeinsamen Bühne: Teilchen in Bewegung, Sieb, Magnet und Abdampfen, Waage, Lösen und Kristalle, ausgeglichene Gleichungen mit gezählten Atomen, Verdünnen, Destillieren, Ionen, Elektronenaustausch, galvanische Zelle, Elektrolyse, Rost, Katalysator als niedrigerer Berg, Reaktionskette, Trennspuren und Reinheit.
+- Mengen werden mit Minus und Plus direkt im Bild gestellt. Alle Zahlen kommen aus den unveränderten Lehren.
+- Die Spiele aus Entscheidung 112 (Molekülgitter, Laborwache) bleiben davon getrennt und freiwillig.
+
+Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
+
+## 117 · Schmiedekammer für Materia (23.12.2026, wie 108, 114 bis 116)
+
+- Alle 14 Materia-Lehren auf einer gemeinsamen Bühne: Waage und Dichte, Kristallmuster, Hammer auf Oberfläche und Halterung, Lastfäden, Seil unter Zug, Kerbe im Glas, Legierungstiegel, Risse, Gefäß mit Ersatzteilen, Bindungen lösen, Wärmebehandlung, Verbundschichten, Ionengitter und die Hextech-Brücke als Meisterstück.
+- Alle Zahlen kommen aus den unveränderten Lehren, Bauteile lassen sich im Bild antippen.
+
+Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
+
+## 118 · Gartenkammer für Vitalis (23.12.2026, wie 108, 114 bis 117)
+
+- Alle 16 Vitalis-Lehren auf einer gemeinsamen Bühne: Pflanzen, die sichtbar wachsen oder welken, Bestimmungskarten, Wurzeln, Gewächshaus, Stoffkreislauf, Osmose, Zellbaukasten, Zellatmung, Gleichgewicht, Nervenleitung, Beuger und Strecker, Nachbarpflanzen, Schutzphasen und Gartenjahre.
+- Alle Zahlen kommen aus den unveränderten Lehren, Teile und Mengen lassen sich im Bild stellen.
+
+Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
+
 ## 119 · Hextech-Maschine: Schwungwerk (23.12.2026, Autor: „Beschleunigungsringe, trampolinartige Maschinen, Kugeln mit viel oder wenig Masse, die abprallen, Wippen oder Räder, wo Kugeln reinpassen, wie beim Spiel Slotter“)
 
 - Vierte Kammer mit sechs Rätseln, offen nach drei gelösten Rätseln der Schwungkammer. Die zwölf bisherigen Rätsel bleiben unverändert.
@@ -1554,6 +1618,37 @@ Tests: `spiegelkammer.test.cjs` (14 Stufen mit je 200 Kammern), `hosted-arcane-b
 Selbst festgelegt (bitte prüfen): Zahlenwerte, die sechs Rätsel, 30 EP, Freischaltung nach Kammer IV.
 
 Tests: `hextech-maschine.test.mjs`, `hextech-maschine-browser.cjs`.
+
+## 122 · Wuchtkammer für Mechanica (23.12.2026, wie 108, 114 bis 118; Autor: „für die Lehren ohne Minigames passende und spaßige Minigames“)
+
+- Alle 15 Mechanica-Lehren auf einer gemeinsamen Bühne: Waage und Hebel zum Ziehen, drei Zugwege, Kran und Hydraulik, Auflagedruck und Tauchtiefe, Zahnräder, Fallturm, Zielschuss, vier Stoßbahnen, Brücke, Kettenreaktion, Ätherische Hand, Schwerefeld, Gildenmaschine, Meisterwerk.
+- Beim Zielschuss und am Hebel stellt ein einziger Zug mit dem Finger zwei Werte zugleich.
+- Alle Zahlen kommen aus den unveränderten Lehren; Aufgabe und Prüfung bleiben gleich.
+
+Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
+
+## 123 · Sphärenkammer für Arcana (23.12.2026, wie 122; Autor außerdem am 23.12.: farbige Runenringe)
+
+- 17 Arcana-Lehren auf einer gemeinsamen Bühne: Potenz, Beziehungsnetz, Versatz, Verstärkung und Auslöschung mit Zeigern, Spektrum, Resonanz, Trugbild, wanderndes Bewusstsein, Runenlaternen, Verdampfung, Funktionsplatten, Gegenrune, Nullzone und die drei Meisterprüfungen. „Die erste Sphärenwelle“ behält ihr Ringspiel (105).
+- Farbe bedeutet Takt: Im Spektrum und bei der Gegenrune gehört zu jeder Frequenz dieselbe Runenfarbe.
+- Viele Lehren lassen sich mit einem einzigen Zug lösen, der zwei Werte zugleich stellt (Zeigerspitze, Farbrune, Trugbild).
+- Alle Zahlen kommen aus den unveränderten Lehren; Aufgabe und Prüfung bleiben gleich. Damit hat jede Lehre der Magier eine Kammer oder ein Spiel.
+
+Selbst festgelegt (bitte prüfen): die vier Runenfarben (1 Hz rot, 2 Hz gold, 3 Hz grün, 4 Hz blau).
+
+Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
+
+## 124 · Mana-Labyrinth für die Inhibitoren (23.12.2026, Autor: „ein Feld mit Gängen, die wie ein Labyrinth wirken … verschiedene Inhibitorkristalle … um den richtigen Widerstand herzustellen“)
+
+- Freies Spiel neben den Lehren ELE-002, 003, 005 und 007: Inhibitorkristalle in die Fassungen der Gänge ziehen, dann Start. Immer neue Labyrinthe, jedes nachweislich lösbar.
+- **Passt der Widerstand:** Das Mana füllt den Gang türkis und das Herz erwacht. **Zu klein:** Das Mana wird weiß und zerstäubt in Partikel. **Zu groß:** Es wird rot, und der Strahl wird umso schmaler, je größer der Widerstand ist.
+- Hintereinander zählen die Kristalle zusammen, nebeneinander teilen sich die Gänge das Mana. Ein leerer Seitengang ist nur selbst versperrt. Blinde Gänge führen ins Leere.
+- Labyrinth 1 und 2 nennen den gesuchten Widerstand. Ab 3 stehen nur Druck (V) und Bedarf (A) da, der Widerstand ist selbst zu bestimmen; nach zwei Fehlversuchen gibt es einen Rat.
+- Keine Belohnung, nichts wird gespeichert. Die Lehren ELE-002 und ELE-005 zeigen ihren Stromkreis jetzt ebenfalls als Gang mit denselben Farben; Aufgabe und Prüfung bleiben unverändert.
+
+Selbst festgelegt (bitte prüfen): Kristallwerte 1, 2, 3, 4, 6, 8 und 12 Ω mit ihren Farben, Reihenfolge der Stufen.
+
+Tests: `mana-labyrinth.test.cjs` (14 Stufen mit je 200 Labyrinthen), `hosted-arcane-browser.contract.py`.
 
 ## 128 · Fusionszauber mit eigenen Formen (23.12.2026, Autor: „beim Drachen könnte der Drache in einem X-Pattern Dive Bombs machen und in seiner Flugbahn alles in Brand setzen, Hauptschaden bleibt x Mittelpunkt“, „an den Ideen orientieren, dass besondere Fusionskerne auch noch Besonderheiten bekommen“)
 

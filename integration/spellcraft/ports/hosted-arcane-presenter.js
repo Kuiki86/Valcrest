@@ -338,9 +338,11 @@ const VcWave=(()=>{
    VcTouch.install($('controls'),()=>M.evaluate(p,a).measurement?.edges);
    VcTouch.tidy(visual,$('controls'),drawerOpen);
    // The Nexus preview borrows this discipline's art while another task stays loaded.
-   if(prefix==='OPT'&&p.taskId===taskId&&typeof VcLight!=='undefined'&&VcLight.tasks.includes(taskId)){
+   if(p.taskId===taskId&&typeof VcLight!=='undefined'&&VcLight.has(taskId)){
     const selects=[...$('controls').querySelectorAll('select')];
     if(selects.length&&(light?.spec!==p||light.selects[0]!==selects[0])){if(light?.spec!==p){light?.dispose();light=VcLight.mount({p,selects,before:$('controls'),busy:()=>$('submit').disabled,read:()=>{const r=M.evaluate(p,a);return {p,a,ok:r.ok,d:r.diagram,m:r.measurement};}});}else light.rewire(selects);if(light)light.selects=selects;}
+    // Where parts are dragged into slots, a chamber that stays on top would cover the slots on a phone.
+    document.querySelector('.vcl')?.classList.toggle('vcl-frei',!!$('controls').querySelector('.vct-shell'));
     // The chamber shows what the schematic drawings showed; tables stay, drawings join the drawer.
     const drawer=visual.querySelector('.vc-advanced-experiment'),lab=visual.querySelector(':scope > .deep-lab');if(light&&drawer){if(lab){lab.before(drawer);drawer.append(lab);}for(const n of [...visual.children])if(n!==drawer&&(n.tagName==='svg'||n.querySelector?.('svg')||n.classList.contains('vc-scene-note')))drawer.append(n);if(visual.lastChild!==drawer)visual.append(drawer);}
    }
@@ -352,7 +354,8 @@ const VcWave=(()=>{
     $('readout').classList.toggle('vcw-raw',true);
    }
   }
-  if(prefix==='OPT'&&typeof VcLight==='undefined'&&VcAdapterUrl){const s=document.createElement('script');s.src=new URL('hosted-light-chamber.js',VcAdapterUrl).href;s.onload=()=>{if(!style.isConnected)return;style.textContent+=VcLight.css;enhance();};document.head.append(s);}
+  const chambers={OPT:[],ELE:['hosted-spark-chamber.js','hosted-mana-maze.js'],THE:['hosted-heat-chamber.js'],ALC:['hosted-brew-chamber.js'],MAT:['hosted-forge-chamber.js'],VIT:['hosted-garden-chamber.js'],MEC:['hosted-force-chamber.js'],ARC:['hosted-sphere-chamber.js']}[prefix];
+  if(chambers&&typeof VcLight==='undefined'&&VcAdapterUrl){const queue=['hosted-light-chamber.js',...chambers],next=()=>{if(!style.isConnected)return;const file=queue.shift();if(!file){style.textContent+=VcLight.css;enhance();return;}const s=document.createElement('script');s.src=new URL(file,VcAdapterUrl).href;s.onload=next;document.head.append(s);};next();}
   const obs=new MutationObserver(()=>{enhance();const text=notice.textContent;
    const good=/^(Forschungsprüfung bestätigt\.|Gut gemacht\.|Übung gelöst\.)/.test(text),bad=/^(Prüfung nicht bestanden\.|Noch nicht ganz\.)/.test(text);
    const old=notice.previousElementSibling?.classList.contains('vc-result-seal')?notice.previousElementSibling:null;

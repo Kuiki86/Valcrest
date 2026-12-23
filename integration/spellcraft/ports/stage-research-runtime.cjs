@@ -35,6 +35,14 @@ for(const u of new Set(appImports))esm(path.join(root,u));
 // 3. Hosted presenter adapter and the original laboratory page.
 copy(path.join(__dirname,'hosted-arcane-presenter.js'));
 copy(path.join(__dirname,'hosted-light-chamber.js'));
+copy(path.join(__dirname,'hosted-spark-chamber.js'));
+copy(path.join(__dirname,'hosted-mana-maze.js'));
+copy(path.join(__dirname,'hosted-heat-chamber.js'));
+copy(path.join(__dirname,'hosted-brew-chamber.js'));
+copy(path.join(__dirname,'hosted-forge-chamber.js'));
+copy(path.join(__dirname,'hosted-garden-chamber.js'));
+copy(path.join(__dirname,'hosted-force-chamber.js'));
+copy(path.join(__dirname,'hosted-sphere-chamber.js'));
 const core=path.join(root,'integration/arcane-research/core'),html=fs.readFileSync(path.join(core,'index.html'),'utf8');
 copy(path.join(core,'index.html'));
 for(const m of html.matchAll(/<(?:script|link)[^>]+(?:src|href)="([^"]+)"/g))if(!/^[a-z]+:/i.test(m[1]))copy(path.join(core,m[1]));

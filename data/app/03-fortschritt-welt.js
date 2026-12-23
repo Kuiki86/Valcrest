@@ -1975,7 +1975,7 @@ function squirePracticeRender(q){
   if(q.section==='practice')body+='<p data-squire-progress>Vermerkte Übungen: <b>'+q.engine.ids.filter(squirePracticeKnown).length+' / '+q.engine.ids.length+'</b></p>';
   if(q.section==='practice')body+='<div class="row">'+btn('duell:open','Waffengang – Zweikampf mit den Meistern ('+duelPassed().length+'/3)')+btn('tjost:open','Lanzenstechen – drei Anritte zu Pferd ('+tiltPassed().length+'/3)')+btn('bogen:open','Meisterschuss – Bogenprüfung im Gelände ('+bowPassed().length+'/3)')+'</div>';
   if(q.section==='wild')body+='<div class="row">'+btn('jagd:open','Jägerhandwerk – Feuer, Reaktion, Waldlauf, Fährten, Sammelkorb ('+Object.keys(HUNT_GAIN).reduce((n,k)=>n+huntPassed(k).length,0)+'/15)')+btn('wildnis:open','Wildnis – Unterschlupf, Tiergefährte, Pfeile ('+WILD_KEYS.reduce((n,k)=>n+wildPassed(k).length,0)+'/9)')+btn('oculus:open','Oculus Venatoris – Prüfung im Suchbild ('+oculusPassed().length+'/3)')+'</div>';
-  if(q.section==='church')body+='<div class="row">'+btn('wache:open','Nachtwache – Licht gegen die Schatten ('+vigilPassed().length+'/3)')+btn('kirche:open','Bannsiegel, Reliquien und Gericht ('+CHURCH_KEYS.reduce((n,k)=>n+churchPassed(k).length,0)+'/9)')+'</div>';
+  if(q.section==='church')body+='<div class="row">'+btn('wache:open','Nachtwache – Licht gegen die Schatten ('+vigilPassed().length+'/4)')+btn('kirche:open','Bannsiegel, Reliquien und Gericht ('+CHURCH_KEYS.reduce((n,k)=>n+churchPassed(k).length,0)+'/9)')+'</div>';
   if(q.section==='church')body+='<p class="small mute">Grundwissen zur freien Lektüre. Meisterschaftslehren bleiben bis zur Freigabe ihrer Voraussetzungen gesperrt.</p>';
   body+='<p>Wähle eine Lehre der Silbernen Lanze.</p><div class="opts">'+q.lessons.filter(l=>l.section===q.section).map(l=>'<button class="opt" data-a="lz" data-v="'+esc('disciplinae:lesson:'+l.id)+'"><span><b>'+esc(l.title)+'</b><br><span class="small mute">'+esc(l.subject)+(l.section==='practice'&&squirePracticeKnown(l.id)?' · Vermerkt':'')+'</span></span></button>').join('')+'</div>';
  }else{
@@ -2130,6 +2130,32 @@ async function hextechOpen(){
   view.mountMachine(root,{mentor:String(S.present?.[0]||'Mutter Wispel').split(',')[0],base:document.baseURI,passed:hextechPassed,onPassed:(id,round)=>hextechReward(owner,slot,mod,data,round),onBack:()=>{closeModal();render();}});
  }catch(e){if(root.isConnected)root.textContent='Die Maschine ist derzeit nicht verfügbar.';}
 }
+/* Alchemistenlabor (decision 112): molecule lattice and laboratory watch. */
+const ALCHEMY_EP=[10,15,25],WATCH_EP=[20,40,60];
+const alchemyPassed=k=>k==='wacht'?[1,2,3].filter(n=>S?.alchemie?.wacht?.[n]):Object.keys(S?.alchemie?.gitter??{});
+const alchemyCount=()=>alchemyPassed('gitter').length+alchemyPassed('wacht').length;
+function alchemyFx(m){if(alchemyPassed('gitter').length>=15)m.checks.Natur=(m.checks.Natur||0)+1;if(S?.alchemie?.wacht?.[3])m.checks.Medizin=(m.checks.Medizin||0)+1;}
+function alchemyReward(owner,slot,mod,data,kind,id,round){
+ const L=kind==='gitter'?data.RAETSEL.find(r=>r.id===id):null;
+ if(owner!==S||slot!==(U.slot||1)||!hextechHere()||round?.status!=='passed'||round.game!==kind||(kind==='gitter'?!L||round.raetsel!==id:kind!=='wacht'||![1,2,3].includes(id)||round.stage!==id))return'Der Spielstand hat sich geändert. Das zählt nicht.';
+ if(vcSaveFork(lkey(slot))||saveGuard(lkey(slot)))return'Spielstandkonflikt. Bitte neu laden.';
+ if(alchemyPassed(kind).includes(id))return'Die Belohnung hast du schon erhalten.';
+ if(L&&!mod.check(L,round.board))return'Dieses Molekül ließ sich nicht bestätigen.';
+ const ch=[],r=tx('alchemie:'+kind+':'+id,{kind,id},()=>{if(kind==='wacht'&&id>1&&!alchemyPassed('wacht').includes(id-1))throw Error('WATCH_ORDER');const A=(S.alchemie??={});(A[kind]??={})[id]=S.day;gainXP(L?ALCHEMY_EP[L.stufe-1]:WATCH_EP[id-1],ch);return {kind,id};},{rev:S.persist.revision});
+ if(r.status!=='ok')return'Das Ergebnis konnte nicht gespeichert werden. Bitte öffne das Labor erneut.';
+ U.mc=null;save();const all=L?alchemyPassed('gitter').length>=15?' Kenner der Stoffe: Natur dauerhaft +1.':'':id===3?' Ruhige Hand im Labor: Medizin dauerhaft +1.':'';
+ S.log.push({who:'sys',text:(L?'Molekülgitter: '+L.namen.join(' und ')+' gebaut.':'Laborwache '+['I','II','III'][id-1]+' bestanden.')+all});return ch.map(c=>c[0]).join(' · ')+all;
+}
+async function alchemyOpen(){
+ if(!hextechHere()||U.busy||$('#modal').classList.contains('on'))return;const owner=S,slot=U.slot||1;
+ modal('<h2>Alchemistenlabor</h2><div data-alchemy><p>Wird geladen …</p></div><div class="row"><button data-a="close">Schließen</button></div>');
+ const root=$('#mbox').querySelector('[data-alchemy]');
+ try{
+  const [view,mod,data]=await Promise.all([import(new URL('integration/spellcraft/ports/alchemie-ansicht.mjs',document.baseURI).href),import(new URL('integration/spellcraft/ports/alchemie-gitter.mjs',document.baseURI).href),import(new URL('integration/spellcraft/ports/alchemie-raetsel.mjs',document.baseURI).href)]);
+  if(owner!==S||!root.isConnected||!$('#modal').classList.contains('on'))return;
+  view.mountAlchemy(root,{mentor:String(S.present?.[0]||'Mutter Wispel').split(',')[0],base:document.baseURI,passed:alchemyPassed,seed:()=>crypto.getRandomValues(new Uint32Array(1))[0],onPassed:(kind,id,round)=>alchemyReward(owner,slot,mod,data,kind,id,round),onBack:()=>{closeModal();render();}});
+ }catch(e){if(root.isConnected)root.textContent='Das Labor ist derzeit nicht verfügbar.';}
+}
 /* Jägerhandwerk (decision 100): fire, quick shooting, forest run; division as above. */
 const HUNT_EP=[20,40,60],HUNT_GAIN={feuer:'Sicheres Feuer: Überleben dauerhaft +1.',schuss:'Schnelle Hand: Initiative dauerhaft +1.',lauf:'Leichter Fuß: Athletik dauerhaft +1.',faehrte:'Fährtenleser: Tierkunde dauerhaft +1.',korb:'Kundiger Sammler: Natur dauerhaft +1.'};
 const huntPassed=k=>[1,2,3].filter(n=>S?.lanze?.jagd?.[k]?.[n]);
@@ -2157,19 +2183,19 @@ async function squireHuntOpen(q){
 }
 /* Nachtwache (decision 105): vigil against the shadows. The choices are noted for the later oath
  * and crisis rules; they have no effect outside the vigil. */
-const VIGIL_EP=[30,60,100];
-const vigilPassed=()=>[1,2,3].filter(n=>S?.lanze?.wache?.[n]);
+const VIGIL_EP=[30,60,100,100];
+const vigilPassed=()=>[1,2,3,4].filter(n=>S?.lanze?.wache?.[n]);
 function squireVigilReward(q,stage,round){
- if(q!==squirePracticeSession||q.owner!==S||!squirePracticeAllowed()||![1,2,3].includes(stage)||round?.status!=='passed'||round.game!=='wache'||round.stage!==stage)return'Der Spielstand hat sich geändert. Diese Prüfung zählt nicht.';
+ if(q!==squirePracticeSession||q.owner!==S||!squirePracticeAllowed()||![1,2,3,4].includes(stage)||round?.status!=='passed'||round.game!=='wache'||round.stage!==stage)return'Der Spielstand hat sich geändert. Diese Prüfung zählt nicht.';
  if(vcSaveFork(lkey(q.slot))||saveGuard(lkey(q.slot)))return'Spielstandkonflikt. Bitte neu laden.';
  if(vigilPassed().includes(stage))return'Bestanden. Die Belohnung dieser Stufe hast du schon erhalten.';
  const ch=[],r=tx('squire-vigil:'+stage,{stage},()=>{
   if(stage>1&&!vigilPassed().includes(stage-1))throw Error('VIGIL_ORDER');
-  const L=LZ();(L.wache??={})[stage]={tag:S.day,wahl:round.choices.filter(x=>/^[a-z]+:[a-z]+$/.test(x)).slice(0,3)};gainXP(VIGIL_EP[stage-1],ch);lzEhre(2,ch);return {stage};
+  const L=LZ();(L.wache??={})[stage]={tag:S.day,wahl:round.choices.filter(x=>/^[a-z]+:[a-z]+$/.test(x)).slice(0,3),...(stage===4?{gaben:Math.max(0,Math.min(9,round.taken|0))}:{})};gainXP(VIGIL_EP[stage-1],ch);lzEhre(2,ch);return {stage};
  },{rev:S.persist.revision});
  if(r.status!=='ok')return'Die Prüfung konnte nicht gespeichert werden. Bitte öffne die Werkstatt erneut.';
  q.revision=S.persist.revision;U.mc=null;save();
- const text='Nachtwache: Prüfung '+['I','II','III'][stage-1]+' bestanden.',gain=stage===3?' Standhaft im Glauben: Religion dauerhaft +1.':'';S.log.push({who:'sys',text:text+gain});return text+' '+ch.map(c=>c[0]).join(' · ')+(gain?' ·'+gain:'');
+ const text='Nachtwache: Prüfung '+['I','II','III','IV'][stage-1]+' bestanden.',gain=stage===3?' Standhaft im Glauben: Religion dauerhaft +1.':'';S.log.push({who:'sys',text:text+gain});return text+' '+ch.map(c=>c[0]).join(' · ')+(gain?' ·'+gain:'');
 }
 async function squireVigilOpen(q){
  modal('<h2>Nachtwache</h2><div data-squire-practice="active" data-squire-vigil><p>Wird geladen …</p></div><div class="row"><button data-a="close">Schließen</button></div>');
