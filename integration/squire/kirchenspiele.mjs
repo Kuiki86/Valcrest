@@ -5,9 +5,9 @@ const F=Object.freeze,rng=seed=>{let n=seed>>>0;return()=>{n=(n+0x6D2B79F5)>>>0;
 const pick=(r,a)=>a[Math.floor(r()*a.length)],mix=(r,a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 export const GAMES=F({
  siegel:F({name:'Bannsiegel',intro:'Untote steigen aus der Gruft. Zeichne das Siegel über ihrem Haupt mit dem Finger, und der Bann löst sie.',gain:'Siegelkundig: Arkanes Wissen dauerhaft +1.',stages:F([
-  F({name:'Die offene Gruft',foes:14,signs:F(['quer','hoch','tal','berg']),chain:F([1,1,2,2]),every:1.7,walk:12}),
-  F({name:'Die lange Nacht',foes:20,signs:F(['quer','hoch','tal','berg','blitz','haken']),chain:F([1,2,2,3]),every:2,walk:13}),
-  F({name:'Der Fürst der Gruft',foes:14,signs:F(['quer','hoch','tal','berg','blitz','haken']),chain:F([1,2,2,2]),every:2.3,walk:13.5,boss:12})])}),
+  F({name:'Die offene Gruft',foes:14,signs:F(['quer','hoch','tal','berg']),chain:F([1,1,2,2]),every:1.7,walk:12,show:Infinity,dark:0,exact:0}),
+  F({name:'Die lange Nacht',foes:20,signs:F(['quer','hoch','tal','berg','blitz','haken']),chain:F([1,2,2,3]),every:2,walk:13,show:2.6,dark:2.4,exact:.5}),
+  F({name:'Der Fürst der Gruft',foes:14,signs:F(['quer','hoch','tal','berg','blitz','haken']),chain:F([1,2,2,2]),every:2.3,walk:13.5,boss:12,show:1.5,dark:2.6,exact:.62})])}),
  reliquie:F({name:'Echt oder falsch',intro:'Vergleiche jedes Stück mit dem Eintrag im Register. Stimmt eine Zeile nicht, tippe sie an. Stimmt alles, erkläre es für echt.',gain:'Kundiger Blick: Nachforschung dauerhaft +1.',stages:F([
   F({name:'Die Spendentruhe',cases:6,need:5,seconds:120,rows:F(['metall','stein','zeichen'])}),
   F({name:'Der Händler am Tor',cases:7,need:6,seconds:140,rows:F(['metall','stein','zeichen','gewicht'])}),
@@ -23,21 +23,26 @@ function sample(p){let len=0;const d=[0];for(let i=1;i<p.length;i++){len+=Math.h
  const xs=o.map(q=>q[0]),ys=o.map(q=>q[1]),s=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)),cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2;return {size:s,p:o.map(([x,y])=>[(x-cx)/s,(y-cy)/s])}}
 const FORMS=Object.entries(SIEGEL).map(([id,s])=>{const p=sample(s.path).p;return {id,forms:id==='kreis'?Array.from({length:12},(_,k)=>{const q=Array.from({length:N},(_,i)=>{const a=(i/(N-1)+k/12)*Math.PI*2;return [.5*Math.sin(a),-.5*Math.cos(a)]});return [q,[...q].reverse()]}).flat():[p,[...p].reverse()]}});
 // points in picture parts with equal scale on both axes; null when nothing fits
-export function readSeal(points){const s=points.length>1?sample(points):null;if(!s||s.size<.04)return null;let best=null,m=.2;for(const f of FORMS)for(const q of f.forms){let d=0;for(let i=0;i<N;i++)d+=Math.hypot(q[i][0]-s.p[i][0],q[i][1]-s.p[i][1]);d/=N;if(d<m){m=d;best=f.id}}return best}
+export const readSeal=points=>drawn(points).id;
+// which seal, and how exact from 0 to 1: a calm hand reaches about .7 to .8, a hasty one about .5
+export function drawn(points){const s=points.length>1?sample(points):null;if(!s||s.size<.04)return {id:null,exact:0};let best=null,m=.2;for(const f of FORMS)for(const q of f.forms){let d=0;for(let i=0;i<N;i++)d+=Math.hypot(q[i][0]-s.p[i][0],q[i][1]-s.p[i][1]);d/=N;if(d<m){m=d;best=f.id}}return {id:best,exact:best?Math.max(0,Math.min(1,1-(m-.03)/.17)):0}}
+// In the later stages a seal only flares up for a moment and must be kept in mind until it flares again.
+export const visible=(g,o)=>(g.t-(o.since??0))%(g.s.show+g.s.dark)<g.s.show||g.s.show===Infinity;
 export const FULL=6;
-export function crypt(stage,seed){const s=GAMES.siegel.stages[stage-1];return {game:'siegel',stage,s,r:rng(seed),t:0,next:.6,sent:0,list:[],id:0,lives:3,banned:0,power:0,boss:null,fx:[],status:'active',message:'Zeichne das Siegel über dem vordersten Untoten.'}}
+export function crypt(stage,seed){const s=GAMES.siegel.stages[stage-1];return {game:'siegel',stage,s,r:rng(seed),t:0,next:.6,sent:0,list:[],id:0,lives:3,banned:0,power:0,boss:null,fx:[],status:'active',message:'Zeichne das Siegel über dem vordersten Untoten.'+(s.dark?' Es flammt nur kurz auf: Merke es dir, bis es wiederkehrt.':'')}}
 const chain=(g,n)=>{const o=[];while(o.length<n){const q=pick(g.r,g.s.signs);if(q!==o.at(-1))o.push(q)}return o};
-function rise(g,kind,x){g.list.push({id:++g.id,kind,x:x??.1+g.r()*.8,z:0,signs:chain(g,kind==='fuerst'?g.s.boss:pick(g.r,g.s.chain)),v:kind==='geist'?1.18:kind==='fuerst'?.32:kind==='ghul'?.86:1,way:g.r()*6})}
+function rise(g,kind,x){g.list.push({id:++g.id,kind,x:x??.1+g.r()*.8,z:0,signs:chain(g,kind==='fuerst'?g.s.boss:pick(g.r,g.s.chain)),since:g.t,v:kind==='geist'?1.18:kind==='fuerst'?.32:kind==='ghul'?.86:1,way:g.r()*6})}
 export function cryptStep(g){
  if(g.status!=='active')return g.status;const h=STEP;g.t+=h;g.fx=[];
  if(g.sent<g.s.foes&&(g.next-=h)<=0){const lane=g.list.slice(-2).map(o=>o.x);let x;do x=.1+g.r()*.8;while(lane.some(q=>Math.abs(q-x)<.2));rise(g,pick(g.r,['skelett','skelett','geist','ghul']),x);g.sent++;g.next=g.s.every*(.8+g.r()*.4)*(1-.22*g.sent/g.s.foes);if(g.s.boss&&!g.boss&&g.sent===4){rise(g,'fuerst',.5);g.boss=g.list.at(-1);g.message='Der Fürst der Gruft erwacht. Löse sein Band, Siegel für Siegel.'}}
  for(const o of g.list){o.back=Math.max(0,(o.back??0)-h);o.z+=(o.back?-.5:o.v/g.s.walk)*h;o.z=Math.max(0,o.z);if(o.z>=1){o.gone=true;g.lives--;g.fx.push({kind:'reached',o});g.message='Ein Untoter hat deinen Kreis durchbrochen.';if(o.kind==='fuerst'||g.lives<=0){g.status='failed';g.message=o.kind==='fuerst'?'Der Fürst der Gruft steht vor dir. Der Bann ist gebrochen.':'Dein Schutzkreis ist erloschen.';break}}}
  g.list=g.list.filter(o=>!o.gone);if(g.status==='active'&&g.sent>=g.s.foes&&!g.list.length){g.status='passed';g.message='Die Gruft schweigt. Der Bann hält.'}return g.status;
 }
-export function castSeal(g,id){ // one seal strikes every undead that shows it next
+export function castSeal(g,id,exact=1){ // one seal strikes every undead that shows it next
  if(g.status!=='active'||!Object.hasOwn(SIEGEL,id))return 0;
+ if(exact<g.s.exact){g.message='Zu ungenau: '+Math.round(exact*100)+' von '+Math.round(g.s.exact*100)+' Prozent. Zeichne ruhiger.';return 0}
  if(id==='kreis'){if(g.power<FULL){g.message='Der Schutzkreis braucht noch Kraft.';return 0}g.power=0;for(const o of g.list)o.back=o.kind==='fuerst'?.35:.8;g.fx.push({kind:'circle'});g.message='Der Schutzkreis wirft sie zurück!';return g.list.length}
- let n=0;for(const o of g.list)if(o.signs[0]===id){n++;o.signs.shift();o.hit=g.t;if(o.kind==='fuerst')o.back=.12;if(!o.signs.length){o.gone=true;g.banned++;g.power=Math.min(FULL,g.power+1);g.fx.push({kind:'banned',o})}else g.fx.push({kind:'hit',o})}
+ let n=0;for(const o of g.list)if(o.signs[0]===id){n++;o.signs.shift();o.hit=o.since=g.t;if(o.kind==='fuerst')o.back=.12;if(!o.signs.length){o.gone=true;g.banned++;g.power=Math.min(FULL,g.power+1);g.fx.push({kind:'banned',o})}else g.fx.push({kind:'hit',o})}
  g.list=g.list.filter(o=>!o.gone);if(!n)g.message='Kein Untoter trägt dieses Siegel.';else if(n>1)g.message=n+' auf einen Streich!';
  if(g.sent>=g.s.foes&&!g.list.length){g.status='passed';g.message='Die Gruft schweigt. Der Bann hält.'}return n;
 }
