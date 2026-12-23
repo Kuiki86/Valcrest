@@ -27,6 +27,18 @@ def drag(page,a,b):
 def fill(page,values):
     # Answer the way players do: chips and wheels by tap, pieces by dragging.
     fields=page.locator('#controls select')
+    if page.locator('.vcw canvas').count():
+        k,speed=page.evaluate('[p.cycles/p.seconds,p.speed]')
+        if values[0]!=k or values[1]!=speed/k: # no arrangement of rings states this pair: keyboard path
+            for i,x in enumerate(values): fields.nth(i).select_option(value(x))
+            return
+        cv=page.locator('.vcw canvas');cv.click();page.wait_for_function("document.querySelector('.vcw-say').textContent.startsWith('Ziehe die Ringe')",timeout=30000);page.wait_for_timeout(1500)
+        want=page.evaluate('k=>VcWave.places(k)',k);b=cv.bounding_box();w,h=b['width'],b['height']
+        for i,q in enumerate(want):
+            page.mouse.move(b['x']+w*(i+1)/(len(want)+1),b['y']+h*.87);page.mouse.down()
+            page.mouse.move(b['x']+w*(.06+.88*q['x'])+4,b['y']+h*(.4-q['y']*.235)-4,steps=4);page.mouse.up()
+        assert 'Alle Ringe liegen' in page.locator('.vcw-say').inner_text()
+        return
     slots=page.evaluate("[...document.querySelectorAll('#controls select')].map(s=>{const shell=s.closest('.vct-shell');return shell?[...shell.querySelectorAll('select')].indexOf(s):null})")
     for i,x in enumerate(values):
         v=value(x)
@@ -85,7 +97,7 @@ try:
                         wrong_count+=1
                     fill(page,values)
                     page.locator('#submit').click()
-                    page.wait_for_function("document.getElementById('notice').textContent==='Forschungsprüfung bestätigt.'")
+                    page.wait_for_function("document.getElementById('notice').textContent==='Forschungsprüfung bestätigt.'",timeout=30000)
                     assert page.locator('#submit').is_disabled()
                     assert not errors,(launch,errors)
                     count+=1

@@ -27,7 +27,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: |
-          for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
+          for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
       - name: Test actual game with published Squire runtime subset
         shell: bash
         run: |
@@ -62,7 +62,7 @@ jobs:
       - run: node --test integration/squire/bogenpruefung.test.mjs integration/squire/bogentechnik.test.cjs integration/squire/jagdspiele.test.mjs integration/squire/waffengang.test.mjs integration/squire/nachtwache.test.mjs
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: |
-          for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
+          for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
       - name: Aim, shoot and pass in the real game
         shell: bash
         run: |
@@ -89,7 +89,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright@1.58.2
       - run: |
-          for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
+          for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
       - name: Stage shared production runtime and test same-slot modal coexistence
         shell: bash
         run: |

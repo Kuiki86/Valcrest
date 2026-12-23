@@ -154,9 +154,100 @@ const VcTouch=(()=>{
   .deep-lab .vc-advanced-experiment{margin:6px 0 0}.vc-scene-scroll svg.deep-scene{min-width:0!important}.deep-scene text[font-size="11"]{font-size:13px}
   details.vc-advanced-experiment{padding:2px 10px;margin:8px 0}
   @media(max-width:480px){.vc-lab-banner img{max-height:62px!important}}
-  @media(min-width:720px){.vc-lab-art section[aria-labelledby=experiment]{display:grid;grid-template-columns:minmax(300px,42%) minmax(0,1fr);column-gap:14px;align-items:start;grid-auto-rows:min-content}.vc-lab-art section[aria-labelledby=experiment]>*{grid-column:1;min-width:0}.vc-lab-art section[aria-labelledby=experiment]>#visual{grid-column:2;grid-row:1/span 8}.vc-lab-art section[aria-labelledby=experiment]>.vc-workbench-footer{grid-column:1/-1}}
+  @media(min-width:720px){.vc-lab-art section[aria-labelledby=experiment]:not(:has(.vcw)){display:grid;grid-template-columns:minmax(300px,42%) minmax(0,1fr);column-gap:14px;align-items:start;grid-auto-rows:min-content}.vc-lab-art section[aria-labelledby=experiment]>*{grid-column:1;min-width:0}.vc-lab-art section[aria-labelledby=experiment]>#visual{grid-column:2;grid-row:1/span 8}.vc-lab-art section[aria-labelledby=experiment]>.vc-workbench-footer{grid-column:1/-1}}
  `;
  return Object.freeze({install,tidy,css});
+})();
+/* The first sphere wave (ARC-001, Decision 106). The teacher's wave crosses the
+ * table once and flares where a ring belongs. The player lays the rings, may let
+ * the own wave run once as a trial, and binds the second run. Presentation only:
+ * the rings are translated into frequency and wavelength and written through the
+ * original selects; the original check decides. */
+const VcWave=(()=>{
+ 'use strict';
+ const SHOW=6.2,RUN=2.6,TX=.045,TY=.24,A1='#6fe3ff',A2='#ff8ad0',MIX='#d8c4ff';
+ // Rune rings for the harder table: colour and sign belong together, so colour alone never decides.
+ const RUNES=[['Blau','#6fb6ff'],['Gold','#ffc65a'],['Grün','#7cf0a0']];
+ const wave=(k,x)=>Math.sin(2*Math.PI*k*x);
+ // ring places for k waves on the table: crests and troughs, for few waves also points between
+ const places=k=>(k===1?[.08,.25,.42,.58,.75,.92]:k===2?[.125,.25,.375,.5,.625,.75,.875]:Array.from({length:2*k},(_,i)=>(2*i+1)/(4*k))).map(x=>({x,y:wave(k,x)}));
+ // rings are alike: compare them from left to right
+ function judge(rings,k,runes=null){const want=places(k),have=[...rings].sort((a,b)=>a.x-b.x);return have.map((r,i)=>({ring:r,want:want[i],ok:!!want[i]&&Math.abs(r.x-want[i].x)<=TX&&Math.abs(r.y-want[i].y)<=TY&&(!runes||r.rune===runes[i])}));}
+ function nearest(rings,k,all){const cost=q=>rings.reduce((s,r)=>s+(wave(q,Math.max(0,Math.min(1,r.x)))-r.y)**2,0);return all.filter(q=>q!==k).sort((a,b)=>cost(a)-cost(b))[0];}
+ function mount({p,selects,before,submit,say}){
+  const k=p.cycles/p.seconds,want=places(k),practice=p.practice!==false,box=document.createElement('div'),cv=document.createElement('canvas'),row=document.createElement('div'),text=document.createElement('p'),c=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  box.className='vcw';cv.tabIndex=-1;cv.setAttribute('role','img');cv.setAttribute('aria-label','Tisch mit silbernen Ringen. Statt der Ringe lassen sich Frequenz und Wellenlänge auch über die Auswahlfelder einstellen.');text.className='vcw-say';text.setAttribute('role','status');row.className='vcw-row';
+  const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;row.append(b);return b;};
+  const again=button('Welle noch einmal zeigen',()=>show()),trial=button('Probelauf',()=>run(false));
+  const harder=button('Schwerer: Farbrunen',()=>{if(!['bereit','legen'].includes(phase)||submit.disabled)return;deal(!runes);show();});harder.hidden=!practice;
+  box.append(cv,text,row);before.before(box);const hall=new Image();hall.src='visuals/lab-art/n2-background-ARC.webp';
+  let W=0,H=0,last=null,clock=0,phase='bereit',t=0,drag=null,over=false,trials=practice?Infinity:1,sparks=[],flares=[],runes=null,passing=false,manual=false,own=false,end=null,verdict=null,wins=0;
+  const rings=want.map((_,i)=>({home:(i+1)/(want.length+1),x:0,y:-2,placed:false,rise:0}));
+  const FX=x=>W*(.06+.88*x),FY=y=>H*.4-y*H*.235,XF=px=>(px/W-.06)/.88,YF=py=>(H*.4-py)/(H*.235),shelf=()=>H*.87;
+  const tell=s=>{text.textContent=s;};
+  function deal(on){runes=on?want.map((_,i)=>i%RUNES.length).sort(()=>Math.random()-.5):null;const pile=runes?[...runes].sort(()=>Math.random()-.5):[];rings.forEach((r,i)=>Object.assign(r,{placed:false,rise:0,y:-2,rune:runes?pile[i]:null}));harder.textContent=on?'Einfacher: Silberringe':'Schwerer: Farbrunen';}
+  function refresh(){const free=rings.filter(r=>!r.placed).length;again.hidden=!practice||phase!=='legen';harder.hidden=!practice||!['bereit','legen'].includes(phase);trial.hidden=phase!=='legen';trial.disabled=free>0||trials<1||submit.disabled;trial.textContent=practice?'Probelauf':'Probelauf (noch '+trials+')';}
+  function show(){if(!['bereit','legen'].includes(phase)||submit.disabled)return;phase='zeigen';t=0;tell(runes?'Achte auf Ort und Farbe der Lichtblitze. Dorthin gehört der Ring mit derselben Rune.':'Achte auf die Lichtblitze. Dort gehört je ein Ring hin.');refresh();}
+  function lay(){phase='legen';t=0;tell('Ziehe die Ringe dorthin, wo es geblitzt hat.');refresh();}
+  function answer(q){own=true;for(const [s,v] of [[selects[0],q],[selects[1],p.speed/q]]){const i=[...s.options].findIndex(o=>Math.abs(Number(o.value)-v)<1e-9);if(i>=0&&i!==s.selectedIndex){s.selectedIndex=i;s.dispatchEvent(new Event('change',{bubbles:true}));}}own=false;}
+  function run(final){
+   if(phase!=='legen'||rings.some(r=>!r.placed)||submit.disabled||!final&&trials<1)return Promise.resolve(false);
+   if(!final)trials--;verdict=judge(rings,k,runes);phase='lauf';t=0;tell(final?'Deine Welle läuft …':'Probelauf …');refresh();
+   return new Promise(done=>{end=()=>{const good=verdict.every(v=>v.ok);
+    if(good){phase='resonanz';t=0;for(const v of verdict)Object.assign(v.ring,v.want);tell('Resonanz! '+k+(k===1?' Schwingung':' Schwingungen')+' in jeder Sekunde, '+String(p.speed/k).replace('.',',')+' m von Berg zu Berg: '+k+' · '+String(p.speed/k).replace('.',',')+' = '+p.speed+' m/s.');setTimeout(()=>{if(over)return;if(!final){phase='legen';tell('Der Probelauf stimmt. Jetzt darfst du verbindlich prüfen.');refresh();}done(true);},calm?1200:4600);}
+    else{phase='blitz';t=0;tell(final?'Die Welle ist zerrissen.':'Die Welle springt aus der Bahn. '+(trials>0?'Verschiebe die Ringe und versuche es noch einmal.':'Verschiebe die Ringe. Der nächste Lauf zählt.'));setTimeout(()=>{if(over)return;phase=final?'aus':'legen';refresh();done(true);},1500);}};});
+  }
+  const point=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top];},where=r=>r.placed?[FX(r.x),FY(r.y)]:[W*r.home,shelf()+(1-r.rise)*H*.2];
+  cv.addEventListener('pointerdown',e=>{if(phase==='bereit'){show();return;}if(phase!=='legen'||submit.disabled||drag)return;const [x,y]=point(e);let best=null,m=Math.max(34,W*.05);for(const r of rings){const q=where(r),d=Math.hypot(q[0]-x,q[1]-y);if(d<m){m=d;best=r;}}if(!best)return;drag={id:e.pointerId,r:best,dx:where(best)[0]-x,dy:where(best)[1]-y};cv.setPointerCapture?.(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;const [x,y]=point(e),r=drag.r;r.placed=true;r.x=Math.max(0,Math.min(1,XF(x+drag.dx)));r.y=Math.max(-2.1,Math.min(1.5,YF(y+drag.dy)));});
+  const drop=e=>{if(drag?.id!==e.pointerId)return;const r=drag.r;drag=null;if(r.y<-1.45){r.placed=false;r.rise=1;}refresh();if(phase==='legen'){const n=rings.filter(q=>!q.placed).length;tell(n?'Noch '+n+(n===1?' Ring.':' Ringe.'):practice?'Alle Ringe liegen. Lass deine Welle laufen.':trials>0?'Alle Ringe liegen. Ein Probelauf ist frei, danach zählt es.':'Alle Ringe liegen. Der nächste Lauf zählt.');}};
+  cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',drop);
+  const rewire=list=>{selects=list;for(const s of selects)s.addEventListener('change',()=>{if(!own)manual=true;});};rewire(selects);
+  // The original button stays the binding one; it first lets the player's wave run.
+  const guard=e=>{if(over||!e.target.closest?.('#submit')||submit.disabled)return;if(passing){passing=false;return;}const any=rings.some(r=>r.placed);if(manual&&!any)return;
+   e.preventDefault();e.stopImmediatePropagation();if(phase==='bereit'||phase==='zeigen'){say('Rufe zuerst die Welle und lege die Ringe.');return;}if(phase!=='legen')return;
+   const free=rings.filter(r=>!r.placed).length;if(free){say('Es '+(free===1?'fehlt noch ein Ring.':'fehlen noch '+free+' Ringe.'));return;}
+   const right=judge(rings,k,runes).every(v=>v.ok);void run(true).then(ok=>{if(!ok||over)return;answer(right?k:nearest(rings,k,p.frequencies));passing=true;if(practice&&!right)phase='legen';submit.click();passing=false;refresh();});};
+  document.addEventListener('click',guard,true);
+  // ---- drawing
+  const glowLine=(pts,color,w=3,a=1)=>{if(pts.length<2)return;c.save();c.globalCompositeOperation='lighter';c.lineJoin=c.lineCap='round';c.strokeStyle=color;for(const [q,o] of [[w*5,.1],[w*2.6,.22],[w,.95]]){c.globalAlpha=o*a;c.lineWidth=q;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}c.strokeStyle='#fff';c.globalAlpha=.7*a;c.lineWidth=w*.35;c.stroke();c.restore();};
+  const spark=(x,y,color,n=1)=>{if(!calm)for(let i=0;i<n;i++)sparks.push({x,y,vx:(Math.random()-.5)*50,vy:(Math.random()-.6)*50,t:.5+Math.random()*.7,c:color,r:1+Math.random()*1.8});};
+  const flare=(x,y,a,color='#fff')=>{const R=Math.min(W,H)*.13*a;c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'rgba(255,255,255,'+a+')');g.addColorStop(.25,'rgba(160,235,255,'+a*.6+')');g.addColorStop(1,'rgba(90,170,255,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,R,0,7);c.fill();c.strokeStyle=color;c.lineCap='round';for(let i=0;i<4;i++){const q=i*Math.PI/4+clock*.4,l=R*(i%2?.8:1.5);c.globalAlpha=a*(i%2?.5:.9);c.lineWidth=i%2?1:1.8;c.beginPath();c.moveTo(x-Math.cos(q)*l,y-Math.sin(q)*l);c.lineTo(x+Math.cos(q)*l,y+Math.sin(q)*l);c.stroke();}c.restore();};
+  const sign=(u,x,y,q,a=1)=>{c.save();c.translate(x,y);c.globalAlpha=a;c.strokeStyle='#fff';c.lineWidth=Math.max(1.6,q*.2);c.lineCap=c.lineJoin='round';c.beginPath();const P=[[[0,-1],[.9,.7],[-.9,.7],[0,-1]],[[0,-1],[.8,0],[0,1],[-.8,0],[0,-1]],[[0,-1],[0,1],null,[-.8,-.35],[.8,.35],null,[.8,-.35],[-.8,.35]]][u];let open=true;for(const v of P){if(!v){open=true;continue;}c[open?'moveTo':'lineTo'](v[0]*q,v[1]*q);open=false;}c.stroke();c.restore();};
+  const ring=(r,x,y,hot)=>{const R=Math.max(12,Math.min(20,W*.024)),lift=drag?.r===r?1.25:1;c.save();c.translate(x,y);c.scale(lift,lift);if(hot||drag?.r===r){c.shadowColor=hot||'#bfe8ff';c.shadowBlur=18;}else{c.shadowColor='#000a';c.shadowBlur=6;c.shadowOffsetY=3;}
+   const g=c.createLinearGradient(-R,-R,R,R);g.addColorStop(0,'#ffffff');g.addColorStop(.35,'#b9c6d8');g.addColorStop(.6,'#6f7d94');g.addColorStop(1,'#e8eef7');c.strokeStyle=g;c.lineWidth=R*.32;c.beginPath();c.arc(0,0,R,0,7);c.stroke();c.shadowColor='transparent';c.strokeStyle='#26304688';c.lineWidth=1;c.beginPath();c.arc(0,0,R*1.17,0,7);c.stroke();c.beginPath();c.arc(0,0,R*.83,0,7);c.stroke();
+   if(r.rune!=null){const u=RUNES[r.rune][1];c.fillStyle=u+'44';c.beginPath();c.arc(0,0,R*.84,0,7);c.fill();c.strokeStyle=u;c.lineWidth=R*.22;c.beginPath();c.arc(0,0,R*1.02,0,7);c.stroke();sign(r.rune,0,0,R*.42);}
+   c.strokeStyle=hot||'#8fdcff';c.globalAlpha=hot?1:.75;c.lineWidth=1.4;for(let i=0;i<6;i++){const q=i*Math.PI/3+clock*(hot?1.4:.25);c.beginPath();c.moveTo(Math.cos(q)*R*.88,Math.sin(q)*R*.88);c.lineTo(Math.cos(q+.16)*R*1.12,Math.sin(q+.16)*R*1.12);c.stroke();}c.restore();};
+  const curve=(q,from,to,amp=1,shift=0)=>{const out=[];for(let i=0;i<=120;i++){const x=from+(to-from)*i/120;out.push([FX(x),FY(amp*Math.sin(2*Math.PI*(q*x-shift)))]);}return out;};
+  let bolt=[],boltAt=0;
+  function lightning(from,to){if(clock-boltAt>.07||!bolt.length){boltAt=clock;const rest=verdict.map(v=>v.ring).filter(r=>r.x>=from-.001),stops=[[FX(from),FY(wave(k,from))],...rest.map(r=>[FX(r.x),FY(r.y)]),[FX(1.04),FY((Math.random()-.5)*2.2)]];bolt=[];stops.forEach((s,i)=>{if(!i){bolt.push(s);return;}const a=stops[i-1],n=5;for(let j=1;j<=n;j++){const u=j/n,o=j<n?1:0;bolt.push([a[0]+(s[0]-a[0])*u+o*(Math.random()-.5)*W*.03,a[1]+(s[1]-a[1])*u+o*(Math.random()-.5)*H*.2]);}});}return bolt.filter(q=>q[0]<=FX(to));}
+  function draw(dt){
+   if(hall.complete&&hall.naturalWidth){const z=Math.max(W/hall.naturalWidth,H/hall.naturalHeight);c.drawImage(hall,(W-hall.naturalWidth*z)/2,(H-hall.naturalHeight*z)*.5,hall.naturalWidth*z,hall.naturalHeight*z);}else{c.fillStyle='#141126';c.fillRect(0,0,W,H);}
+   const v=c.createLinearGradient(0,0,0,H);v.addColorStop(0,'rgba(8,6,24,.82)');v.addColorStop(.7,'rgba(10,8,28,.72)');v.addColorStop(1,'rgba(18,10,8,.92)');c.fillStyle=v;c.fillRect(0,0,W,H);
+   // oak table, where the rings wait, and the rest line of the wave
+   const wood=c.createLinearGradient(0,H*.77,0,H);wood.addColorStop(0,'#5b3b22');wood.addColorStop(.12,'#3b2413');wood.addColorStop(1,'#1f120a');c.fillStyle=wood;c.fillRect(0,H*.77,W,H*.23);c.fillStyle='#c9973f';c.fillRect(0,H*.77,W,2);c.strokeStyle='rgba(170,200,255,.16)';c.lineWidth=1;c.setLineDash([4,8]);for(const y of [-1,0,1]){c.beginPath();c.moveTo(FX(0),FY(y));c.lineTo(FX(1),FY(y));c.stroke();}c.setLineDash([]);
+   if(phase==='bereit'){const a=.75+.25*Math.sin(clock*2.4);flare(W/2,H*.4,calm?.7:a*.85);c.fillStyle='#eaf6ff';c.textAlign='center';c.font='600 17px Georgia,serif';c.fillText('Tippe, um die Welle zu rufen',W/2,H*.62);c.textAlign='start';}
+   if(phase==='zeigen'){const f=t/SHOW*1.35-.05,from=Math.max(0,f-.42),to=Math.min(1,f);if(to>from){const pts=curve(k,from,to),n=pts.length;for(let i=0;i<4;i++)glowLine(pts.slice(Math.floor(n*i/4)),A1,3.2,.35);if(f<=1){const h=pts.at(-1);flare(h[0],h[1],.42);spark(h[0],h[1],A1,1);}}
+    for(const w of want)if(!w.lit&&f>=w.x){w.lit=true;{const u=runes?.[want.indexOf(w)];flares.push({x:w.x,y:w.y,t:1,u});spark(FX(w.x),FY(w.y),u==null?'#fff':RUNES[u][1],14);}}if(f>1.36){for(const w of want)w.lit=false;lay();}}
+   if(phase==='lauf'){const f=t/RUN*1.08,bad=verdict.findIndex(q=>!q.ok),stop=bad<0?1:Math.max(.01,Math.min(verdict[bad].ring.x,verdict[bad].want?.x??1)-.03),to=Math.min(1,f);glowLine(curve(k,0,Math.min(to,stop)),A2,3.4);if(to>stop)glowLine(lightning(stop,f),'#ffd0f0',3);const h=to>stop?bolt.filter(q=>q[0]<=FX(f)).at(-1):[FX(to),FY(wave(k,to))];if(h){flare(h[0],h[1],to>stop?.6:.4,A2);spark(h[0],h[1],A2,to>stop?4:1);}if(f>=1.06){const e=end;end=null;e?.();}}
+   if(phase==='blitz'){const bad=verdict.findIndex(q=>!q.ok),stop=Math.max(.01,Math.min(verdict[bad].ring.x,verdict[bad].want?.x??1)-.03),a=Math.max(0,1-t/1.3);if(t<.12&&!calm){c.fillStyle='rgba(255,220,245,.28)';c.fillRect(0,0,W,H);}glowLine(curve(k,0,stop),A2,3,a);glowLine(lightning(stop,1.1),'#ffd0f0',3.2,a);}
+   let bob=null;
+   if(phase==='resonanz'){const s=t*.55,g=Math.min(1,t/2.2),e=1+.5*g*g*(3-2*g);bob=x=>e*Math.sin(2*Math.PI*(k*x-s));const mix=Math.min(1,Math.max(0,(t-.7)/1.6));if(mix<1){const d=.16*(1-mix);glowLine(curve(k,0,1,1+.1*g,s+d),A1,3.4,1-mix*.8);glowLine(curve(k,0,1,1+.1*g,s-d),A2,3.4,1-mix*.8);}
+    if(mix>0){const pts=curve(k,0,1,e,s),gl=c.createLinearGradient(FX(0),0,FX(1),0);for(let i=0;i<=8;i++)gl.addColorStop(i/8,[A1,MIX,A2][(i+Math.floor(t*3))%3]);glowLine(pts,gl,4.6,mix);if(Math.random()<.8){const q=pts[Math.floor(Math.random()*pts.length)];spark(q[0],q[1],[A1,A2,MIX][Math.floor(Math.random()*3)],2);}}}
+   for(const o of flares){o.t-=dt*1.05;const a=Math.max(0,o.t),x=FX(o.x),y=FY(o.y);if(o.u!=null){const R=Math.min(W,H)*.17,g=c.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,RUNES[o.u][1]);g.addColorStop(1,RUNES[o.u][1]+'00');c.save();c.globalAlpha=a;c.fillStyle=g;c.beginPath();c.arc(x,y,R,0,7);c.fill();c.restore();}flare(x,y,a*(o.u==null?1:.7),o.u==null?'#fff':RUNES[o.u][1]);if(o.u!=null)sign(o.u,x,y,Math.min(W,H)*.045,a);}flares=flares.filter(o=>o.t>0);
+   if(!['bereit','zeigen'].includes(phase))rings.forEach((r,i)=>{if(!r.placed&&r.rise<1)r.rise=Math.min(1,Math.max(0,(t-i*.09)*2.2)+(phase==='legen'?0:r.rise));let [x,y]=where(r);if(bob&&r.placed)y=FY(bob(r.x));const hot=phase==='resonanz'?MIX:phase==='lauf'&&r.placed&&t/RUN*1.08>r.x?A2:null;ring(r,x,y,hot);});
+   for(const s of sparks){s.t-=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;c.globalAlpha=Math.max(0,Math.min(1,s.t));c.fillStyle=s.c;c.beginPath();c.arc(s.x,s.y,s.r,0,7);c.fill();}c.globalAlpha=1;sparks=sparks.filter(s=>s.t>0).slice(-260);
+   if(phase==='aus'){c.fillStyle='rgba(6,4,14,.55)';c.fillRect(0,0,W,H);}
+  }
+  const loop=now=>{if(over||!box.isConnected)return;requestAnimationFrame(loop);if(last===null)last=now;const dt=Math.min(.1,(now-last)/1000);last=now;const r=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;if(cv.width!==Math.round(W*r)||cv.height!==Math.round(H*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r);}clock+=dt;t+=dt;c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,W,H);draw(dt);};
+  requestAnimationFrame(loop);tell(practice?'Tippe auf den Tisch, um die Welle zu rufen.':'Tippe auf den Tisch. Die Welle läuft nur einmal, also sieh genau hin.');refresh();
+  return {spec:p,box,rewire,dispose(){over=true;document.removeEventListener('click',guard,true);box.remove();}};
+ }
+ const css=`.vcw{margin:8px 0}.vcw canvas{display:block;width:100%;height:clamp(300px,50vw,430px);border:1px solid #a68a58;border-radius:10px;background:#141126;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}.vcw-say{margin:8px 0;min-height:2.6em;color:#f6e1b5}.vcw-row{display:flex;flex-wrap:wrap;gap:8px}.vcw-row button{flex:1 1 150px;min-height:44px}.vcw-row [hidden]{display:none}
+  .vcw-raw{display:none}
+  .vc-lab-art section[aria-labelledby=experiment]:has(.vcw){display:block}
+  #controls.vcw-behind{position:absolute;width:1px;height:1px;min-height:48px;min-width:160px;overflow:hidden;opacity:0;pointer-events:none}#controls.vcw-behind:has(select:focus-visible){position:static;width:auto;height:auto;opacity:1;overflow:visible}`;
+ return Object.freeze({mount,places,judge,css});
 })();
 (function(root){
  'use strict';
@@ -213,9 +304,9 @@ const VcTouch=(()=>{
    .vc-lab-art .vc-scene-note{font-size:.8rem;color:#ead7b3;margin:4px 0}
    @media(max-width:480px){.vc-lab-banner img{max-height:100px}.vc-lab-art .chart{max-height:none}.vc-lab-art .deep-toolbar button{flex:1 1 44%}.vc-lab-art .slots{grid-template-columns:1fr}}
    @media(prefers-reduced-motion:reduce){.vc-lab-art *{animation:none!important;scroll-behavior:auto!important}}
-  `+VcTouch.css;document.head.append(style);document.body.classList.add('vc-lab-art');
+  `+VcTouch.css+VcWave.css;document.head.append(style);document.body.classList.add('vc-lab-art');
   const image=(name)=>{const img=document.createElement('img');img.src=base+name+'.webp';img.alt='';img.setAttribute('aria-hidden','true');img.draggable=false;return img;};
-  const visual=$('visual'),notice=$('notice');let sceneOffset=0,drawerOpen=false;
+  const visual=$('visual'),notice=$('notice');let sceneOffset=0,drawerOpen=false,game=null;
   const rememberDrawer=e=>{if(e.target.classList?.contains('vc-advanced-experiment')&&e.target.isConnected)drawerOpen=e.target.open;};visual.addEventListener('toggle',rememberDrawer,true);
   const rememberScroll=e=>{if(e.target.classList?.contains('vc-scene-scroll'))sceneOffset=e.target.scrollLeft;};visual.addEventListener('scroll',rememberScroll,true);
   function enhance(){
@@ -228,6 +319,14 @@ const VcTouch=(()=>{
    }
    VcTouch.install($('controls'),()=>M.evaluate(p,a).measurement?.edges);
    VcTouch.tidy(visual,$('controls'),drawerOpen);
+   // The Nexus preview borrows this discipline's art while another task stays loaded.
+   if(taskId==='ARC-001'&&p.taskId==='ARC-001'){
+    const selects=[...$('controls').querySelectorAll('select')];$('controls').classList.add('vcw-behind');
+    if(selects.length===2&&(game?.spec!==p||game.selects[0]!==selects[0])){const fresh=game?.spec!==p;if(fresh){game?.dispose();game=VcWave.mount({p,selects,before:$('controls'),submit:$('submit'),say:text=>put('notice',text)});}else game.rewire(selects);game.selects=selects;}
+    // The two measuring graphs join the optional experiments; the table is the main instrument.
+    const drawer=visual.querySelector('.vc-advanced-experiment');if(drawer)for(const n of [...visual.children])if(n!==drawer)drawer.append(n);
+    $('readout').classList.toggle('vcw-raw',true);
+   }
   }
   const obs=new MutationObserver(()=>{enhance();const text=notice.textContent;
    const good=/^(Forschungsprüfung bestätigt\.|Gut gemacht\.|Übung gelöst\.)/.test(text),bad=/^(Prüfung nicht bestanden\.|Noch nicht ganz\.)/.test(text);
@@ -238,7 +337,7 @@ const VcTouch=(()=>{
   // Observe only replacement of control rows, not generated outputs: no
   // recursive redraws or additional model writes.
   enhance();
-  return ()=>{obs.disconnect();visual.removeEventListener('toggle',rememberDrawer,true);visual.removeEventListener('scroll',rememberScroll,true);for(const wrapper of visual.querySelectorAll('.vc-scene-scroll'))wrapper.replaceWith(...wrapper.childNodes);for(const n of visual.querySelectorAll('.vc-scene-note'))n.remove();banner.remove();style.remove();document.body.classList.remove('vc-lab-art');for(const n of main.querySelectorAll('.vc-result-seal'))n.remove();};
+  return ()=>{obs.disconnect();game?.dispose();$('controls').classList.remove('vcw-behind');$('readout').classList.remove('vcw-raw');visual.removeEventListener('toggle',rememberDrawer,true);visual.removeEventListener('scroll',rememberScroll,true);for(const wrapper of visual.querySelectorAll('.vc-scene-scroll'))wrapper.replaceWith(...wrapper.childNodes);for(const n of visual.querySelectorAll('.vc-scene-note'))n.remove();banner.remove();style.remove();document.body.classList.remove('vc-lab-art');for(const n of main.querySelectorAll('.vc-result-seal'))n.remove();};
  }
  function mount({launch,submitAnswer,requestHelp,newId,onClose=()=>{}}){
   const scalarKey={weigh:'slot',mirror:'slot',nodeRead:'other'}[launch?.scalar];
