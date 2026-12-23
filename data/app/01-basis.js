@@ -1078,13 +1078,13 @@ function wmButtons(ws,t){if(!t)return'';const sh=S.inv.items.filter(i=>i.placed&
 const btInfo=(id,n)=>`<button class="ibtn" data-a="btInfo" data-v="${esc(id)}" aria-label="Erklärung zu ${esc(n)}"><span aria-hidden="true">i</span></button>`;
 function btInfoText(id){const c=C();if(!c)return null;const [k,a,b]=String(id).split(':');
  if(k==='wm'){const w=S.inv.items.find(i=>i.uid===a),o=w&&wmList(w,target()).find(o=>o.x.id===b);if(!o)return null;const once=o.k==='S'||o.k==='M'||o.x.once;
-  return{n:o.x.n,sub:{I:'Technik Ⅰ',II:'Technik Ⅱ',S:'Signatur der Waffe',M:'Meistertechnik',P:'Prüfungstechnik'}[o.k]+' · '+itemName(w),d:o.x.d,use:(once?'Einmal pro Kampf':'Einmal pro Runde')+(o.x.cd2?', nicht in zwei Zügen hintereinander':'')+'.',why:o.why}}
+  return{n:o.x.n,sub:{I:'Technik Ⅰ',II:'Technik Ⅱ',S:'Signatur der Waffe',M:'Meistertechnik',P:'Prüfungstechnik',W:'Technik deines Weges'}[o.k]+' · '+itemName(w),d:o.x.d,use:o.k==='W'?'':(once?'Einmal pro Kampf':'Einmal pro Runde')+(o.x.cd2?', nicht in zwei Zügen hintereinander':'')+'.',why:o.why}}
  if(k==='sub'&&subName()){const x=SUBAB[subName()];return{n:x[3],sub:subName(),d:x[4],use:'Einmal pro Kampf.',why:c.used?'in diesem Kampf verbraucht':''}}
  return{wind:{n:'Zweiter Atem',sub:'Krieger',d:'Heilt 1W10 + deine Stufe.',use:'Einmal pro Schlaf.'},
   weg:{n:'Zurückweichen',sub:'Bewegung',d:'Du rückst ein Stück vom Ziel ab. Steht ein Gegner neben dir, darf er dich dabei angreifen (Gelegenheitsangriff).',use:'Kostet Bewegung.'},
   stoss:{n:'Wegstoßen',sub:'Stärke',d:'Du stößt das Ziel ein Feld zurück. Prallt es gegen Wand, Deckung oder ein Fass, tut das weh.',use:'Kostet deine Aktion.'},
   zauber:{n:'Zaubern',sub:'Sofort oder aufladen',d:'⚡ wirkt den Zauber sofort. ⧗ lädt ihn auf: Das kostet Runden, dafür wird er je Runde anderthalbmal so stark. Wirst du beim Laden getroffen, musst du einen Konzentrationswurf schaffen.',use:'Beides kostet Mana.'}}[k]||null}
-function btInfoModal(id){const x=btInfoText(id);return x?`<h2>${esc(x.n)}</h2><p class="small mute" style="margin:0 0 10px">${esc(x.sub)}</p><p>${esc(x.d)}</p><p class="small mute">${esc(x.use)}</p>${x.why?`<p class="small err">Gerade nicht möglich: ${esc(x.why)}.</p>`:''}<button data-a="close">Schließen</button>`:'<p>Keine Erklärung vorhanden.</p><button data-a="close">Schließen</button>'}
+function btInfoModal(id){const x=btInfoText(id);return x?`<h2>${esc(x.n)}</h2><p class="small mute" style="margin:0 0 10px">${esc(x.sub)}</p><p>${esc(x.d)}</p>${x.use?`<p class="small mute">${esc(x.use)}</p>`:''}${x.why?`<p class="small err">Gerade nicht möglich: ${esc(x.why)}.</p>`:''}<button data-a="close">Schließen</button>`:'<p>Keine Erklärung vorhanden.</p><button data-a="close">Schließen</button>'}
 function wmRun(uid,tid){const c=C(),w=S.inv.items.find(i=>i.uid===uid),t=target();if(!c||!w||!t)return false;const o=wmList(w,t).find(o=>o.x.id===tid);if(!o||o.why)return false;
  if(!o.x.stance&&tid!=='schildstoss'&&(IT[w.def].ammo&&!M().ammo[w.uid]))return false;
  const hb=c.wmHitT;const r=o.x.run(w,t);if(r===false)return false;e2('tech',{id:tid,w,t,hit:c.wmHitT!==hb}); // ungültig: keine Kosten
