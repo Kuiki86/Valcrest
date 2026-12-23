@@ -1570,6 +1570,13 @@ Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
 
 Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
 
+## 117 · Schmiedekammer für Materia (23.12.2026, wie 108, 114 bis 116)
+
+- Alle 14 Materia-Lehren auf einer gemeinsamen Bühne: Waage und Dichte, Kristallmuster, Hammer auf Oberfläche und Halterung, Lastfäden, Seil unter Zug, Kerbe im Glas, Legierungstiegel, Risse, Gefäß mit Ersatzteilen, Bindungen lösen, Wärmebehandlung, Verbundschichten, Ionengitter und die Hextech-Brücke als Meisterstück.
+- Alle Zahlen kommen aus den unveränderten Lehren, Bauteile lassen sich im Bild antippen.
+
+Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
+
 ## 119 · Hextech-Maschine: Schwungwerk (23.12.2026, Autor: „Beschleunigungsringe, trampolinartige Maschinen, Kugeln mit viel oder wenig Masse, die abprallen, Wippen oder Räder, wo Kugeln reinpassen, wie beim Spiel Slotter“)
 
 - Vierte Kammer mit sechs Rätseln, offen nach drei gelösten Rätseln der Schwungkammer. Die zwölf bisherigen Rätsel bleiben unverändert.
