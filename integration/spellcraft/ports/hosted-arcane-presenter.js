@@ -324,6 +324,8 @@ const VcWave=(()=>{
    if(p.taskId===taskId&&typeof VcLight!=='undefined'&&VcLight.has(taskId)){
     const selects=[...$('controls').querySelectorAll('select')];
     if(selects.length&&(light?.spec!==p||light.selects[0]!==selects[0])){if(light?.spec!==p){light?.dispose();light=VcLight.mount({p,selects,before:$('controls'),busy:()=>$('submit').disabled,read:()=>{const r=M.evaluate(p,a);return {p,a,ok:r.ok,d:r.diagram,m:r.measurement};}});}else light.rewire(selects);if(light)light.selects=selects;}
+    // Where parts are dragged into slots, a chamber that stays on top would cover the slots on a phone.
+    document.querySelector('.vcl')?.classList.toggle('vcl-frei',!!$('controls').querySelector('.vct-shell'));
     // The chamber shows what the schematic drawings showed; tables stay, drawings join the drawer.
     const drawer=visual.querySelector('.vc-advanced-experiment'),lab=visual.querySelector(':scope > .deep-lab');if(light&&drawer){if(lab){lab.before(drawer);drawer.append(lab);}for(const n of [...visual.children])if(n!==drawer&&(n.tagName==='svg'||n.querySelector?.('svg')||n.classList.contains('vc-scene-note')))drawer.append(n);if(visual.lastChild!==drawer)visual.append(drawer);}
    }
