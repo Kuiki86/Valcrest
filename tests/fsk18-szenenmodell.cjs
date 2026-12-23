@@ -9,7 +9,7 @@ const src=app('05-orte-darstellung.js'),a=src.indexOf('/*FSK18*/');
 assert.ok(a>0);
 const store={},toasts=[],dms=[],combats=[],requests=[];let reply='Szenentext.\n---ZUSAMMENFASSUNG---\nSie verbrachten die Nacht zusammen.';
 const form={};
-const ctx={localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)}},
+const ctx={setTimeout,clearTimeout,AbortController,localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)}},
  document:{getElementById:id=>form[id]||null},U:{},toast:m=>toasts.push(m),esc:s=>String(s),render(){},save(){},modal(){},closeModal(){},advMin(){},
  dm:x=>dms.push(x),bodyG:()=>'m',H:()=>({name:'admin_dev',level:3,cu:0}),devIsHero:()=>ctx.S.hero.name==='admin_dev',devFund(){},
  nightOpen:()=>true,PH:h=>h,visitVenue:k=>dms.push({venue:k}),pick:l=>l[0],rnd:()=>0,clog(){},
@@ -22,7 +22,7 @@ vm.createContext(ctx);
 const district=app('01-basis.js').match(/function npcChangeDistrict\(destination\)\{[^}]*\}/);
 assert.ok(district,'Bezirkswechsel aus dem Spielcode laden');
 vm.runInContext(district[0],ctx);
-vm.runInContext(src.slice(a)+';globalThis.api={fskReady,fskRun,devOffers,devPruegel,devBordell,FSK_SPLIT,fskPartners,fskSceneModal,fskMinor,fskWishBad,fskDetect,fskAuto};',ctx);
+vm.runInContext(src.slice(a)+';globalThis.api={fskReady,fskRun,devOffers,devPruegel,devBordell,FSK_SPLIT,fskPartners,fskSceneModal,fskMinor,fskWishBad,fskDetect,fskAuto,fskEnd,fskLeave,fskBar,fskReadForm,fskStart,fskWhole};',ctx);
 const api=ctx.api;
 (async()=>{
  // Ohne reifen Modus, Volljährigkeit und Key bleibt das Szenenmodell aus; admin_dev sieht die Bordell-Aufgabe gesperrt.
@@ -50,6 +50,9 @@ const api=ctx.api;
  assert.equal(requests.length,1);assert.equal(requests[0].b.model,'cognitivecomputations/dolphin-mistral-24b-venice-edition:free');assert.equal(requests[0].c.prov,'openrouter');
  assert.match(requests[0].b.messages[0].content,/erwachsen/);
  const e=ctx.S.log.at(-1);assert.equal(e.who,'fsk');assert.equal(e.text,'Szenentext.');assert.ok(!e.live);
+ // Die Szene bleibt offen, bis der Spieler sie beendet; erst dann erzählt der Haupt-DM weiter.
+ assert.equal(dms.length,0);assert.match(api.fskBar(),/data-a="fskMore".*data-a="fskEnd"/);
+ api.fskEnd();assert.equal(ctx.S.fskOpen,undefined);assert.equal(api.fskBar(),'');
  const d=dms.at(-1);assert.match(d.text,/Sie verbrachten die Nacht zusammen/);assert.doesNotMatch(d.text,/Szenentext/);
  // Seitenname als Modell eingetragen -> volle API-Kennung.
  store['valcrest-fsk18']=JSON.stringify({on:true,age:true,key:'sk-or-test',model:'venice/uncensored:free'});form.fskWish={value:''};form.fskWho={value:'Mira'};ctx.U.busy=false;await api.fskRun();assert.equal(requests.at(-1).b.model,'cognitivecomputations/dolphin-mistral-24b-venice-edition:free');
@@ -90,6 +93,24 @@ const api=ctx.api;
  const usr=requests.at(-1).b.messages[1].content;assert.match(sys,/Hauptteil der Szene/);assert.ok(usr.indexOf('sehr explizit')>usr.indexOf('Bisherige Erzählung'));assert.match(usr,/festen Grenzen gelten weiter\.$/);
  store['valcrest-fsk18']=JSON.stringify({on:true,age:true,key:'sk-or-test',int:1});ctx.U.busy=false;await api.fskRun();sys=requests.at(-1).b.messages[0].content;
  assert.doesNotMatch(sys,/Hauptteil der Szene/,'Sinnlich bleibt andeutend');assert.match(sys,/Feste Grenzen/);
+ // Fortsetzung: Beliebiger Freitext bleibt beim Szenenmodell, das den bisherigen Szenentext mitbekommt; die Grenzen gelten weiter.
+ ctx.U.busy=false;ctx.S.fskOpen=undefined;ctx.S.scene={anwesend:[{wer:'Mira'}]};reply='Teil eins.\n---ZUSAMMENFASSUNG---\nEin Kuss.';await api.fskRun();
+ n=requests.length;const dn=dms.length;reply='Teil zwei.\n---ZUSAMMENFASSUNG---\nEin Kuss und mehr.';assert.equal(api.fskAuto('Ich lächle und bleibe bei ihr'),true);await new Promise(r=>setTimeout(r,5));
+ assert.equal(requests.length,n+1);assert.equal(dms.length,dn);const ms=requests.at(-1).b.messages;assert.deepEqual([...ms].map(m=>m.role),['system','user','assistant','user']);
+ assert.equal(ms[2].content,'Teil eins.');assert.match(ms[3].content,/Als Nächstes: Ich lächle/);assert.match(ms[3].content,/festen Grenzen gelten weiter\.$/);assert.match(ms[0].content,/Feste Grenzen/);
+ n=requests.length;for(const t of ['Fips kommt dazu','ein Kind kommt herein']){assert.equal(api.fskAuto(t),true);assert.equal(requests.length,n,t)}
+ ctx.S.scene={anwesend:[{wer:'Mira'},{wer:'Fips'}]};assert.equal(api.fskAuto('weiter'),true);await api.fskStart('Mira','');assert.equal(requests.length,n,'Kind in der Szene stoppt die Fortsetzung');ctx.S.scene={anwesend:[{wer:'Mira'}]};
+ // Etwas anderes tun: nur die jugendfreie Zusammenfassung bleibt im Gedächtnis.
+ ctx.S.memory=[];api.fskLeave();assert.deepEqual([...ctx.S.memory],['Ein Kuss und mehr.']);assert.equal(ctx.S.fskOpen,undefined);assert.equal(api.fskAuto('Ich gehe zum Markt'),false);
+ assert.match(app('02-speicher-dm.js'),/if\(S\?\.fskOpen&&typeof fskLeave==='function'\)fskLeave\(\);/);
+ // Stilprobe: nur Ton; mit Kindern abgelehnt, auch wenn sie schon gespeichert ist; auf Stufe 1 nicht verwendet; Grenzen stehen danach.
+ const cfg=x=>store['valcrest-fsk18']=JSON.stringify({on:true,age:true,key:'sk-or-test',int:3,...x});
+ const sysOf=async()=>{ctx.U.busy=false;ctx.S.fskOpen=undefined;await api.fskRun();return requests.at(-1).b.messages[0].content};
+ cfg({probe:'Ein Beispielabsatz.'});let sp=await sysOf();assert.match(sp,/«Ein Beispielabsatz\.»/);assert.ok(sp.indexOf('Feste Grenzen')>sp.indexOf('Beispielabsatz'));
+ cfg({probe:'Fips schaut zu.'});assert.doesNotMatch(await sysOf(),/STILPROBE/);cfg({probe:'Ein Beispielabsatz.',int:1});assert.doesNotMatch(await sysOf(),/STILPROBE/);
+ Object.assign(form,{fskOn:{checked:true},fskAge:{checked:true},fskKeyIn:{value:'sk-or-test'},fskIntIn:{value:'3'},fskProbeIn:{value:'mit einem Kind'}});assert.equal(api.fskReadForm(),null);form.fskProbeIn.value='Gut.';assert.equal(api.fskReadForm().probe,'Gut.');
+ assert.equal(api.fskWhole('Ein ganzer Satz steht hier. Und ein abgeschn'),'Ein ganzer Satz steht hier.');
+ ctx.U.busy=false;ctx.S.fskOpen=undefined;
  // Prügeln: zufälliger anderer Ortsteil, Kampf startet.
  ctx.S.combat=null;ctx.S.loc='hafen';api.devPruegel();assert.equal(ctx.S.loc,'gosse');assert.equal(combats.length,1);assert.equal(ctx.S.combat.devBrawl,'gosse');
  // Bordell: Besuch der Roten Laterne.

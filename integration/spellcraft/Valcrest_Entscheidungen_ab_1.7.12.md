@@ -1661,3 +1661,30 @@ Tests: `mana-labyrinth.test.cjs` (14 Stufen mit je 200 Labyrinthen), `hosted-arc
 Selbst festgelegt (bitte prüfen): 1W4 bis 1W8 je Runde plus ein Viertel der Stufe, 1 bis 3 Runden Dauer, halber Schaden auf der Strahlbahn, 55 % auf der Flugbahn des Drachen, die Muster der neun übrigen Kerne.
 
 Tests: `combat-fusionszauber-browser.cjs`, `combat-kampfeffekte-browser.cjs`.
+
+## 125 · Der wahre Name, das Rosenfenster, das reine Wasser (23.12.2026, aus den Vorschlägen für Lehren ohne eigenes Spiel)
+
+- **Der wahre Name** (Dämonologie, Exorzismus): Zeugnisse lesen, daraus den Namen des Schattens aus Silben legen und aussprechen. Genau ein Name passt zu allen Zeugnissen, keines ist überflüssig. Ein falscher Name löscht eine von drei Kerzen und verrät, wie viele Silben richtig sitzen. Später verdeckt der Schatten Zeugnisse (antippen wischt ihn fort) und vertauscht Silben. Ziel ist, den Menschen zu befreien, nicht ihn zu bekämpfen.
+- **Das Rosenfenster** (Theologie): Fensterringe mit dem Finger drehen, bis das Sonnenlicht durch alle Öffnungen auf den Altar fällt. Manche Ringe ziehen andere mit, in Stufe III wandert die Sonne. Jedes Fenster ist lösbar.
+- **Das reine Wasser** (Überleben, WILD-L05): die Quelle an ihren Zeichen beurteilen, den Filter von grob nach fein schichten, dann abkochen und die Hitze im richtigen Bereich halten. Vergiftetes Wasser ist weder durch Filter noch durch Feuer zu retten.
+- Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Religion, Einblick oder Medizin +1. Gespeichert unter `S.lanze.proben`, alte Spielstände laden unverändert.
+
+Selbst festgelegt (bitte prüfen): Silben, Zeugen, Zeiten, Zahl der Kerzen und Versuche, Belohnungen, der zwölfstrahlige Stern auf dem Altar.
+
+Tests: `glaubensproben.test.mjs` (Eindeutigkeit der Namen, Lösbarkeit aller Fenster, Filterregeln), `squire-trials-browser.cjs`.
+
+## 126 · Botenritt und das verborgene Echo (23.12.2026, Autor: „Als Ritter muss man auch Botengänge machen, vielleicht eine Art Rennspiel in Steinbezirk, Kronhügel, Gildenring und Messingviertel … Sackgassen … ein Echo in irgendeiner Map verstecken, das mit Bewegung und Geschwindigkeit zu tun hat, für andere, Gossenkind und Novize, als Elite-Drop extrem selten“)
+
+- Vier Viertel von oben als Labyrinth aus Straßen, schmalen Gassen, Hinterhöfen und Sackgassen. Der Finger lenkt das Pferd, zwei Knöpfe: Absteigen (oder Pferd rufen) und „Platz da!“.
+- Sendungen abholen und zum Ring in derselben Farbe bringen. In Gassen und Höfe passt nur, wer absteigt. Pfeile am Rand zeigen die Richtung, nicht den Weg; der kleine Plan zeigt nur gesehene Straßen.
+- Leute, Tiere, Karren, Kutschen und Hextech-Wagen sind unterwegs, im Messingviertel blasen Rohre Dampf über die Straße. Ein Zusammenstoß verletzt niemanden: Das Pferd scheut, zwei oder drei Sekunden sind verloren.
+- Die Viertel sind immer gleich gebaut, die Sendungen wechseln. Die Zeit richtet sich nach dem kürzesten Weg für genau diese Sendungen. Bestzeiten werden gespeichert (`S.lanze.boten`), alte Spielstände laden unverändert.
+- Je Viertel einmal 25/40/60/90 EP, 1 Ehre, 3 Bindung zum Pferd; nach dem vierten Gassenwissen +1.
+- **Lehre:** Das Spiel gehört zur vorhandenen Lehre „Die Pflicht im Sturm“ (Liber Constantiae): nach einem Fehlschlag weitermachen, aber mit Maß. Eine Lehre „Gehorsam“ gibt es nicht. Elf weitere Leselehren mit passendem Spiel öffnen es nun ebenfalls direkt.
+- **Verborgenes Echo „Windross“** (Legende, Wind und Körper): +2 Initiative, 5 % Ausweichen, +1 Bewegungsfeld je Zug, der erste Treffer nach einer Bewegung je Runde +1W6 Wind. Es liegt nicht im gewöhnlichen Beutetopf.
+  - Knappen: In einem der vier Viertel (je Spielstand fest, aber verschieden) dreht sich in einer Sackgasse welkes Laub. Nur im vollen Galopp reißt der Wind aus; wer ihm dreimal durch die Straßen folgt, behält ihn. Das Spiel verrät den Ort nicht. Es zählt auch in der Übung.
+  - Alle anderen: 0,4 % je besiegtem Elite- oder Bossgegner, verändert durch die vorhandenen Echo-Boni.
+
+Selbst festgelegt (bitte prüfen): Zeiten, Belohnungen, Name und Werte des Echos, 0,4 %, die Zuordnung der Lehren zu Spielen.
+
+Tests: `botenritt.test.mjs` (Labyrinthe, Ortskundige und Fremde, Pferd nie in Gassen, Echo), `squire-ride-browser.cjs`.
