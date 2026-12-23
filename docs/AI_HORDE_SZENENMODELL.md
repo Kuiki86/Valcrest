@@ -1,4 +1,4 @@
-# AI Horde als Anbieter für Adult Storytelling
+# AI Horde als Erzähler für Adult Storytelling
 
 Stand der Recherche: 23.12.2026, aus dem Livebetrieb von aihorde.net und dem Quellcode `Haidra-Org/AI-Horde` (Commit 5c45676). Das Angebot wechselt stündlich; das Spiel fragt es deshalb jedes Mal ab und enthält keine feste Modellliste.
 
@@ -19,7 +19,7 @@ Ein kostenloses Netz freiwilliger Rechner („Worker“). Aufträge kommen in ei
 | Regeln für Erwachsenentexte | Die Bedingungen nennen kein Verbot. Ob ein Worker solche Aufträge annimmt, legt er selbst fest (`nsfw`). Chat-Aufträge gehen nur an Worker mit dieser Freigabe |
 | Datenschutz | Der Text geht zum Schreiben an den Worker, laut Erklärung ohne Verbindung zu persönlichen Daten. Der Betreiber des Rechners kann ihn technisch lesen. Abgelehnte Texte werden mit IP-Adresse gespeichert |
 
-**Wichtig:** Die Horde prüft Textaufträge kaum. Die festen Grenzen des Spiels sind deshalb der eigentliche Schutz. Sie gelten für beide Anbieter unverändert und werden jetzt auch am Ergebnis geprüft.
+**Wichtig:** Die Horde prüft Textaufträge kaum. Die festen Grenzen des Spiels sind deshalb der eigentliche Schutz. Sie gelten für jedes Modell und werden auch am Ergebnis geprüft.
 
 ## Modell und Worker sind zweierlei
 
@@ -50,9 +50,13 @@ Nur Modelle mit Chat-Annahme werden genutzt, weil dort der Worker das passende G
 
 - Vorgabe: aus. Nötig sind reifer Modus, Einschalten und bestätigte Volljährigkeit.
 - Automatik: bestes verfügbares Modell nach Eignung, Wartezeit, Tempo und Länge. Eine laufende Szene bleibt bei ihrem Modell, solange es angeboten wird.
-- Fällt ein Anbieter aus, erscheint eine Meldung. Es wird nie still auf den anderen gewechselt. Der Haupt-DM läuft unabhängig weiter.
+- **Einziger Erzähler für 18+-Szenen** (Wunsch des Autors, 23.12.2026). OpenRouter bleibt nur für den Haupt-DM. Wer früher OpenRouter für Szenen nutzte, muss die neuen Einstellungen einmal speichern; vorher geht nichts an die Horde.
+- **Wer erzählt, ist zu sehen:** Texte der Horde stehen in einem bordeauxroten Feld mit „18+ · AI Horde“. Alles andere hat der Haupt-DM geschrieben.
+- **Übergabe:** Freitext, der Knopf „Szene (18+)“ und Antwortknöpfe (gelungene Verführung oder erotischer Vorschlag). Misslingt die Probe, erzählt der Haupt-DM die Abfuhr. Ist unklar, mit wem, fragt das Spiel nach.
+- Solange die Szene läuft, geht jeder Text an die Horde, auch mit Zaubernamen. Die alten Knöpfe des Haupt-DM verschwinden. „Szene beenden“ oder eine andere Handlung wie Reisen gibt zurück.
+- Schlägt ein Auftrag fehl, stehen „Erneut versuchen“ und „Spielleiter erzählt weiter“ da. Es wird nie still gewechselt.
 - Abbrechen, Zeitlimit und Schließen der Seite löschen den Auftrag bei der Horde.
-- Der OpenRouter-Key geht nie an die Horde und umgekehrt.
+- Der OpenRouter-Key geht nie an die Horde. Ein alter Key aus dem 18+-Teil lässt sich dort kopieren und löschen.
 - An den Anbieter gehen: Held (Name, Geschlecht), Ort, Uhrzeit, Rolle, Wesen und Verhältnis der Figur, bis zu drei gemeinsame Erinnerungen, die letzten 700 Zeichen der Erzählung, Wunsch, Stilprobe und persönliche Grenzen. Erinnerungen, in denen Kinder vorkommen, bleiben draußen.
 - Die Szene ändert keine Werte. Wie bisher vergeht nur Spielzeit, und der Haupt-DM bekommt eine jugendfreie Zusammenfassung.
 - `admin_dev` kann bis zu vier Modelle mit einer harmlosen Probe vergleichen.

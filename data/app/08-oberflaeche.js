@@ -558,8 +558,10 @@ function spellInText(t){const l=t.toLowerCase();const sp=S.spells.slice().sort((
 function castOutside(sp,how){if(!spellcraftWorldActionAllowed())return false;if(S.spellcraftStoryVeil)delete S.spellcraftStoryVeil;if(typeof spellcraftStoryForm==='function'&&spellcraftStoryForm()){toast('In Tiergestalt kannst du nicht zaubern.');return false}const st=spellStats(sp),h=H();if(st.hpCost?h.hp<=st.hpCost:h.mana<st.mana){toast(`Nicht genug ${st.hpCost?'Lebenskraft':'Mana'} für ${sp.name}: braucht ${st.hpCost?st.hpCost+' LP':st.mana+' Mana'}, du hast ${st.hpCost?h.hp+' LP':h.mana+' Mana'}.`);return false}payCost(st);const co=CORES[sp.core];if(FORB.includes(co.sc))addKorr(1);
  dm({kind:'free',_sbr:{kind:'cast',resource:st.hpCost?'hp':'mana',cost:st.hpCost||st.mana},say:how||('Ich wirke '+sp.name+'.'),text:`${how||'Ich wirke '+sp.name+'.'} [Vom Spiel bestätigt: Der Held wirkt den Zauber „${sp.name}“ (${co.n}, ${co.sc}, ${EL[co.el][0]}, Form ${FORMS[sp.form].n}${(sp.traits||[]).length?', '+sp.traits.map(t=>TRAITS[t].n).join(', '):''}). Kosten bereits bezahlt: ${st.hpCost?st.hpCost+' LP':st.mana+' Mana'}. Wirkung etwa ${st.avg}.${co.desc?' Außerhalb des Kampfes: '+co.desc+'.':''} Ziehe kein weiteres Mana ab.]`});return true}
 function sendFree(){const t=U.draft.trim();if(!t||U.busy||!spellcraftWorldActionAllowed())return;if(S.combat){U.draft='';creative(t);return}
+ // In einer laufenden 18+-Szene geht jeder Text an ihren Erzähler, auch wenn ein Zaubername darin vorkommt.
+ if(typeof fskOwns==='function'&&fskOwns()&&fskAuto(t)){U.draft='';nfiDraftSet('');return}
  const f=spellInText(t);if(f&&f.sp){if(castOutside(f.sp,t))U.draft='';else render();return}if(f&&f.u){U.draft='';reveal(f.u);return}
- if(typeof fskAuto==='function'&&fskAuto(t)){U.draft='';nfiDraftSet('');return}
+ const fsk=typeof fskAuto==='function'&&fskAuto(t);if(fsk){if(fsk!=='ask'){U.draft='';nfiDraftSet('')}return}
  U.draft='';nfiDraftSet('');dm({kind:'free',text:t,say:t,_discoveryInput:true})}
 function spellcraftWardManagement(){const c=C(),scope=spellcraftWardScope(c);return `<h2>Wächterrunen</h2>${spellcraftWardRows().map(w=>{const o=spellcraftWardObject(w,c,scope),name=globalThis.ValcrestEnvironment?.objects?.[w.objectType]?.name||'Objekt',remote=w.rank>=2&&spellcraftWardLive(o)&&!spellcraftWardSuppressed(c,o);return `<div class="card"><strong>Rune ${esc(w.id.slice(5))} · ${esc(name)}</strong><p class="small mute">${esc(w.label)} · ${({any:'Alle',hostile:'Nur Feinde',friendly:'Nur Verbündete'})[w.filter]}${w.networkId?' · Netz '+esc(w.networkId):''}${spellcraftWardConditionText(w)?' · '+esc(spellcraftWardConditionText(w)):''}</p>${remote?`<button class="btn" data-a="wardRemote" data-v="${esc(w.id)}">Fernauslösung</button>${w.networkId?`<button class="btn" data-a="wardGroup" data-v="${esc(w.id)}">Netz auslösen</button>`:''}`:''}<button class="btn" data-a="wardRelease" data-v="${esc(w.id)}">Bindung lösen</button></div>`}).join('')||'<p>Keine aktive Rune.</p>'}<h3>Eigene Alarme</h3>${(S.spellcraft?.wardAlarms??[]).slice().reverse().map(x=>`<p class="small">Tag ${Math.floor(x.minute/1440)}, ${String(Math.floor(x.minute%1440/60)).padStart(2,'0')}:${String(x.minute%60).padStart(2,'0')} · ${esc(x.text)}</p>`).join('')||'<p>Keine Alarme.</p>'}`}
 function castModal(){const h=H();return`<h2>Zauber wirken</h2><p class="small mute">Mana ${h.mana}/${maxMana()}. Es regeneriert mit der Spielzeit (voll in etwa 12 Stunden).${h.origin==='novize'?' An der Manaquelle im Arkanum füllst du es zweimal am Tag sofort auf.':''}</p><label class="small mute">Worauf oder wie? (optional)<input id="castHow" placeholder="z. B. auf das verschlossene Tor"></label><div class="opts" style="margin-top:10px">${S.spells.map(sp=>{const st=spellStats(sp),ok=st.hpCost?h.hp>st.hpCost:h.mana>=st.mana;return`<button class="opt" data-a="castOut" data-id="${sp.id}" ${ok?'':'disabled'}><span>${esc(sp.name)}<br><span class="small mute">${FORMS[sp.form].n} · ~${st.avg}</span></span><span class="chk">${st.hpCost?st.hpCost+' LP':st.mana+' Mana'}</span></button>`}).join('')||'<p class="mute">Keine Zauber im Zauberbuch.</p>'}${spellcraftStorySpells().length?`<h3 style="margin:12px 0 6px">Spellcraft</h3>${spellcraftStorySpells().map(([k,e])=>{const cost=spellcraftPersonalCost({...e,rank:spellcraftPersonalRank(e)});return`<button class="opt" data-a="${['analysis','transformation','transformationFusion','command','commandFusion','double'].includes(e.family)||e.family==='structure'&&e.effectId==='016'||['seal','sealFusion','structureFusion','ritual','curseSight'].includes(e.family)&&e.effectId!=='pair:015:ERK-01:ALT-036'||e.family==='locate'&&['artifact','tag'].includes(SPELLCRAFT_LOCATE[e.effectId]?.type)?'scOutPick':'scOut'}" data-v="${esc(k)}" ${h.mana>=cost?'':'disabled'}><span>${esc(e.name)}<br><span class="small mute">${esc(spellcraftFamilyLabel(e))}</span></span><span class="chk">${cost} Mana</span></button>`}).join('')}`:''}<button class="ghost" data-a="close">Abbrechen</button></div>`}
@@ -704,7 +706,7 @@ document.addEventListener('click',e=>{const geo=e.target.closest('[data-geo-pick
  case 'eSave':{const n=(($('#eName')||{}).value||'').trim();if(!n){toast('Bitte einen Namen eingeben.');return}const old=H().name;H().name=n.slice(0,40);if(old!==H().name)S.memory.push(`Tag ${S.day}: Der Held heißt ${H().name}.`);closeModal();toast('Gespeichert');break}
  case 'cRandName':{const g=U.cr.gender||pick(['m','w','d']);U.cr.name=pick(NAMES[g])+' '+pick(NAMES.s);break}
  case 'tab':{if(U.view==='story'&&U.screen==='game'){U.storyY=scrollY;if(ds.v!=='story')nfiPush('tab')}const back=U.view!=='story'&&ds.v==='story';U.view=ds.v;U.sel=null;if(ds.v!=='craft')U.craftLog=null;render();if(ds.v==='story'){const f=back?nfiPop('tab'):null;if(f)nfiReturn(f);else if(back&&U.storyY!=null)window.scrollTo(0,U.storyY);else scrollToLast()}else window.scrollTo(0,0);return}
- case 'opt':{const o=S.opts[+ds.i];if(!o||U.busy||o.lock)return;U.garCtx=o.c&&o.c.anlass?{a:o.c.anlass,p:o.c.pref|0}:null;if(o.c&&!optFight(o)){const r=o.c.tal&&talRank(o.c.tal)>=3?{ok:true,n:20,txt:'✦ '+TALENTS[o.c.tal].n+': gelingt sicher'}:check(o.c.skill,o.c.stat,(o.c.tal?o.c.dc-5:o.c.dc)+(o.c.intim?intimMod(o.c.intim).d:0),o.c.context);if(o.c.ana&&r.ok)curseReveal(o.c.ana);if(o.c.rot){S.memory.push(`Rote Probe ${r.ok?'gelungen':'misslungen'}: ${o.t}${r.ok?'':' – nicht wiederholbar, die Folgen bleiben'}`)}dm({kind:'option',key:!!(o.c.rot||o.c.intim),text:o.t,say:o.t,roll:r.txt+(o.c.rot?' [ROTE PROBE: einmalig, das Ergebnis ist endgültig]':''),rollTxt:r.txt,rollOk:r.ok,...(o.tat?{tat:o.tat}:{})})}else dm({kind:'option',text:o.t,say:o.t,...(o.tat?{tat:o.tat}:{})});return}
+ case 'opt':{const o=S.opts[+ds.i];if(!o||U.busy||o.lock)return;U.garCtx=o.c&&o.c.anlass?{a:o.c.anlass,p:o.c.pref|0}:null;if(o.c&&!optFight(o)){const r=o.c.tal&&talRank(o.c.tal)>=3?{ok:true,n:20,txt:'✦ '+TALENTS[o.c.tal].n+': gelingt sicher'}:check(o.c.skill,o.c.stat,(o.c.tal?o.c.dc-5:o.c.dc)+(o.c.intim?intimMod(o.c.intim).d:0),o.c.context);if(o.c.ana&&r.ok)curseReveal(o.c.ana);if(o.c.rot){S.memory.push(`Rote Probe ${r.ok?'gelungen':'misslungen'}: ${o.t}${r.ok?'':' – nicht wiederholbar, die Folgen bleiben'}`)}if(fskOption(o,r)){U.garCtx=null;return}dm({kind:'option',key:!!(o.c.rot||o.c.intim),text:o.t,say:o.t,roll:r.txt+(o.c.rot?' [ROTE PROBE: einmalig, das Ergebnis ist endgültig]':''),rollTxt:r.txt,rollOk:r.ok,...(o.tat?{tat:o.tat}:{})})}else if(optFight(o)||!fskOption(o,null))dm({kind:'option',text:o.t,say:o.t,...(o.tat?{tat:o.tat}:{})});return}
  case 'rollPending':{const p=S.pending;const r=check(p.skill,p.stat,p.dc,p.context);dm({kind:'roll',text:p.text||p.reason,roll:r.txt,rollTxt:r.txt,rollOk:r.ok});return}
  case 'free':case 'creative':{const ta=$('#free');if(ta)U.draft=ta.value;sendFree();return}
  case 'retry':{const r=U.retry;if(!r||U.busy)return;S.log=S.log.filter(x=>x!==r.e);dm(r.a);return}
@@ -1010,20 +1012,21 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'kraftSchallL':kraftSchallLesson();return;
  case 'kraftL':kraftLesson();return;
  case 'venue':visitVenue(ds.v);return;
- case 'fskCopy':vcCopyText(fskKey(),'OpenRouter-Key');return;
- case 'fskOpen':U.fskMsg='';U.fskTop=false;U.fskPolicy=false;modal(fskModal());if(fskProv()==='horde')fskhLoad();return;
- case 'fskSave':{U.fskTop=false;const c=fskReadForm();if(c){U.fskMsg='';closeModal();toast(c.on?'Szenenmodell gespeichert.':'Szenenmodell ausgeschaltet.');render()}else modal(fskModal());return}
+ case 'fskCopy':vcCopyText(fskCfg().key||'','OpenRouter-Key');return;
+ case 'fskOpen':U.fskMsg='';modal(fskModal());fskhLoad();return;
+ case 'fskKeyDel':{fskReadForm(true);const c=fskCfg();delete c.key;delete c.model;fskSaveCfg(c);U.fskMsg='Der alte Key ist gelöscht.';modal(fskModal());return}
+ case 'fskSave':{const c=fskReadForm();if(c){U.fskMsg='';closeModal();toast(c.on?'18+-Erzähler eingeschaltet.':'18+-Erzähler ausgeschaltet.');render()}else modal(fskModal());return}
  case 'fskTest':fskTest();return;
- case 'fskProv':fskSetProv(ds.v);return;
  case 'fskhLoad':fskhLoad(true);return;
  case 'fskhBench':fskhBenchRun();return;
  case 'fskCancel':fskCancel();return;
- case 'fskConnect':fskConnect();return;
- case 'fskAutoModel':fskAutoModelAct();return;
- case 'fskScene':modal(fskSceneModal());return;
+ case 'fskScene':U.fskAsk='';modal(fskSceneModal());return;
  case 'fskRun':fskRun();return;
  case 'fskMore':{const w=fskOpenWho();if(w)fskStart(w,'');return}
  case 'fskEnd':fskEnd();return;
+ case 'fskRetry':fskRetry();return;
+ case 'fskToDm':fskToDm();return;
+ case 'fskAskDm':fskAskDm();return;
  case 'devBordell':devBordell();return;
  case 'devPruegel':devPruegel();return;
  case 'devManuscript':void devOpenManuscript();return;
