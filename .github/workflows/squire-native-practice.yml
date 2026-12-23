@@ -11,6 +11,7 @@ on:
       - 'tests/squire-hunt-browser.cjs'
       - 'tests/squire-duel-browser.cjs'
       - 'tests/squire-vigil-browser.cjs'
+      - 'tests/squire-virtue-browser.cjs'
       - 'tests/squire-ride-browser.cjs'
       - 'tests/squire-wild-browser.cjs'
       - 'tests/squire-church-browser.cjs'
@@ -44,7 +45,7 @@ jobs:
           stage="$(mktemp -d)"
           cp -a index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png .nojekyll assets audio data img "$stage/"
           mkdir -p "$stage/integration/squire"
-          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json,book-catalog.mjs,book-special-editions.mjs,oculus-venatoris.mjs,bogenpruefung.mjs,bogenpruefung-ansicht.mjs,wurfphysik.mjs,jagdspiele.mjs,jagdspiele-ansicht.mjs,waffengang.mjs,waffengang-ansicht.mjs,tjost.mjs,tjost-ansicht.mjs,kirchenspiele.mjs,kirchenspiele-ansicht.mjs,wildnisspiele.mjs,wildnisspiele-ansicht.mjs,glaubensproben.mjs,glaubensproben-ansicht.mjs,botenritt.mjs,botenritt-ansicht.mjs,nachtwache.mjs,nachtwache-ansicht.mjs} "$stage/integration/squire/"
+          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json,book-catalog.mjs,book-special-editions.mjs,oculus-venatoris.mjs,bogenpruefung.mjs,bogenpruefung-ansicht.mjs,wurfphysik.mjs,jagdspiele.mjs,jagdspiele-ansicht.mjs,waffengang.mjs,waffengang-ansicht.mjs,tjost.mjs,tjost-ansicht.mjs,kirchenspiele.mjs,kirchenspiele-ansicht.mjs,wildnisspiele.mjs,wildnisspiele-ansicht.mjs,glaubensproben.mjs,glaubensproben-ansicht.mjs,botenritt.mjs,botenritt-ansicht.mjs,tugendspiele.mjs,tugendspiele-ansicht.mjs,nachtwache.mjs,nachtwache-ansicht.mjs} "$stage/integration/squire/"
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$stage" > /tmp/squire-http.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
@@ -68,7 +69,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test integration/squire/bogenpruefung.test.mjs integration/squire/bogentechnik.test.cjs integration/squire/wegtechniken.test.cjs integration/squire/jagdspiele.test.mjs integration/squire/waffengang.test.mjs integration/squire/nachtwache.test.mjs integration/squire/botenritt.test.mjs integration/squire/glaubensproben.test.mjs integration/squire/wildnisspiele.test.mjs integration/squire/kirchenspiele.test.mjs integration/squire/tjost.test.mjs integration/spellcraft/ports/hextech-maschine.test.mjs integration/spellcraft/ports/alchemie.test.mjs
+      - run: node --test integration/squire/bogenpruefung.test.mjs integration/squire/bogentechnik.test.cjs integration/squire/wegtechniken.test.cjs integration/squire/jagdspiele.test.mjs integration/squire/waffengang.test.mjs integration/squire/nachtwache.test.mjs integration/squire/tugendspiele.test.mjs integration/squire/botenritt.test.mjs integration/squire/glaubensproben.test.mjs integration/squire/wildnisspiele.test.mjs integration/squire/kirchenspiele.test.mjs integration/squire/tjost.test.mjs integration/spellcraft/ports/hextech-maschine.test.mjs integration/spellcraft/ports/alchemie.test.mjs
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: |
           for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
@@ -82,12 +83,9 @@ jobs:
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
           node tests/squire-bow-browser.cjs
           node tests/squire-hunt-browser.cjs
-          node tests/squire-duel-browser.cjs
           node tests/squire-vigil-browser.cjs
-          node tests/squire-ride-browser.cjs
-          node tests/hextech-maschine-browser.cjs
-  exams:
-    name: Tilt, church and wilderness examinations
+  machine:
+    name: Hextech machine and alchemy
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     steps:
@@ -98,19 +96,63 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: |
           for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
-      - name: Ride, banish, judge and build in the real game
+      - name: Build and brew in the real game
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/exams-http.log 2>&1 &
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/bow-http.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node tests/hextech-maschine-browser.cjs
+          node tests/alchemie-browser.cjs
+  exams:
+    name: Duel, church and wilderness examinations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: |
+          for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
+      - name: Fight, banish, judge and build in the real game
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/bow-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node tests/squire-duel-browser.cjs
           node tests/squire-wild-browser.cjs
           node tests/squire-church-browser.cjs
           node tests/squire-trials-browser.cjs
+  riding:
+    name: Riding and virtue examinations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: |
+          for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
+      - name: Ride, deliver and protect in the real game
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/bow-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node tests/squire-virtue-browser.cjs
+          node tests/squire-ride-browser.cjs
           node tests/squire-tilt-browser.cjs
-          node tests/alchemie-browser.cjs
   coexistence:
     name: Published Squire + Spellcraft + Arcane Research + Discovery
     runs-on: ubuntu-24.04
@@ -133,7 +175,7 @@ jobs:
           stage="$(mktemp -d)"
           cp -a index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png .nojekyll assets audio data img "$stage/"
           mkdir -p "$stage/integration/squire"
-          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json,oculus-venatoris.mjs,bogenpruefung.mjs,bogenpruefung-ansicht.mjs,wurfphysik.mjs,jagdspiele.mjs,jagdspiele-ansicht.mjs,waffengang.mjs,waffengang-ansicht.mjs,tjost.mjs,tjost-ansicht.mjs,kirchenspiele.mjs,kirchenspiele-ansicht.mjs,wildnisspiele.mjs,wildnisspiele-ansicht.mjs,glaubensproben.mjs,glaubensproben-ansicht.mjs,botenritt.mjs,botenritt-ansicht.mjs,nachtwache.mjs,nachtwache-ansicht.mjs} "$stage/integration/squire/"
+          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json,oculus-venatoris.mjs,bogenpruefung.mjs,bogenpruefung-ansicht.mjs,wurfphysik.mjs,jagdspiele.mjs,jagdspiele-ansicht.mjs,waffengang.mjs,waffengang-ansicht.mjs,tjost.mjs,tjost-ansicht.mjs,kirchenspiele.mjs,kirchenspiele-ansicht.mjs,wildnisspiele.mjs,wildnisspiele-ansicht.mjs,glaubensproben.mjs,glaubensproben-ansicht.mjs,botenritt.mjs,botenritt-ansicht.mjs,tugendspiele.mjs,tugendspiele-ansicht.mjs,nachtwache.mjs,nachtwache-ansicht.mjs} "$stage/integration/squire/"
           cp integration/squire/{book-catalog.mjs,book-special-editions.mjs} "$stage/integration/squire/"
           ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)" node integration/spellcraft/ports/stage-research-runtime.cjs "$stage"
           test -s "$stage/data/spellcraft-workshop-runtime.mjs"

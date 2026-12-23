@@ -1286,7 +1286,7 @@ function kDuelEnd(win){const c=C(),d=c.duel,h=H(),ch=[],L=LZ(),ms=mySchool();S.c
  else{S.lturn.done=1;if(win){L.wins++;lzPts(ms,40,ch);lzEhre(5,ch);gainXP(150,ch);addRep('Silberne Lanze',5);const it=makeItem(pick(['langschwert','turmschild','speer','kettenhemd']),2);S.inv.items.push(it);autoPlace(it);ch.push(['Turnierpreis: '+itemName(it),1]);S.memory.push('Der Held hat das Lanzenturnier gewonnen.');txt=`Lanzenturnier gewonnen! Finale gegen ${d.name}.`}else{lzPts(ms,5,ch);txt=`Im Finale des Lanzenturniers gegen ${d.name} unterlegen.`}}
  S.log.push({who:'sys',text:txt,chips:ch});save();render();dm({kind:'duel',text:txt,combatFinale:gCombat2Finale(c)})}
 function lanzeApply(j,ch){if(!knappeL())return;const L=LZ();if(j.ehre){const v=clamp(Math.round(num(j.ehre)),-10,10);if(v){lzEhre(v,ch);if(v>0)lzPts(mySchool(),v,null)}}if(j.gunst&&HOUSES[j.gunst]&&!L.gunst){L.gunst=j.gunst;court().houses[j.gunst]=(court().houses[j.gunst]||0)+5;ch.push(['Gunst von '+HOUSES[j.gunst][0],1])}if(j.ritterschlag===true&&!L.ritter&&STY().arc.act>=2){L.ritter=true;L.ehre=Math.max(L.ehre,90);ch.push(['Ritterschlag!',1])}}
-function lanzeFx(m){if(!knappeL()||!S.lanze)return;const L=S.lanze;for(let i=1;i<=L.rank;i++)addFx(m,LRANKS[i][3]);if(L.horse.bond>=30)m.init+=1;if(L.horse.bond>=60)m.init+=1;if(L.oculus?.[3])for(const k of['Wahrnehmung','Überleben'])m.checks[k]=(m.checks[k]||0)+1;for(const [k,sk] of [['lager','Überleben'],['gefaehrte','Tierkunde'],['pfeile','Wahrnehmung']])if(L.wildnis?.[k]?.[3])m.checks[sk]=(m.checks[sk]||0)+1;for(const [k,sk] of [['siegel','Arkanes Wissen'],['reliquie','Nachforschung'],['gericht','Einblick']])if(L.kirche?.[k]?.[3])m.checks[sk]=(m.checks[sk]||0)+1;for(const [k,sk] of [['exorzismus','Religion'],['fenster','Einblick'],['wasser','Medizin']])if(L.proben?.[k]?.[3])m.checks[sk]=(m.checks[sk]||0)+1;if(L.boten?.[4])m.checks.Gassenwissen=(m.checks.Gassenwissen||0)+1;if(L.tjost?.[3])m.checks.Tierkunde=(m.checks.Tierkunde||0)+1;if(L.jagd?.feuer?.[3])m.checks['Überleben']=(m.checks['Überleben']||0)+1;if(L.jagd?.schuss?.[3])m.init+=1;if(L.jagd?.faehrte?.[3])m.checks.Tierkunde=(m.checks.Tierkunde||0)+1;if(L.wache?.[3])m.checks.Religion=(m.checks.Religion||0)+1;if(L.jagd?.korb?.[3])m.checks.Natur=(m.checks.Natur||0)+1;if(L.jagd?.lauf?.[3])m.checks.Athletik=(m.checks.Athletik||0)+1}
+function lanzeFx(m){if(!knappeL()||!S.lanze)return;const L=S.lanze;for(let i=1;i<=L.rank;i++)addFx(m,LRANKS[i][3]);if(L.horse.bond>=30)m.init+=1;if(L.horse.bond>=60)m.init+=1;if(L.oculus?.[3])for(const k of['Wahrnehmung','Überleben'])m.checks[k]=(m.checks[k]||0)+1;for(const [k,sk] of [['lager','Überleben'],['gefaehrte','Tierkunde'],['pfeile','Wahrnehmung']])if(L.wildnis?.[k]?.[3])m.checks[sk]=(m.checks[sk]||0)+1;for(const [k,sk] of [['siegel','Arkanes Wissen'],['reliquie','Nachforschung'],['gericht','Einblick']])if(L.kirche?.[k]?.[3])m.checks[sk]=(m.checks[sk]||0)+1;for(const [k,sk] of [['exorzismus','Religion'],['fenster','Einblick'],['wasser','Medizin'],['hand','Überzeugen'],['zeugen','Nachforschung'],['eskorte','Einschüchtern']])if(L.proben?.[k]?.[3])m.checks[sk]=(m.checks[sk]||0)+1;if(L.boten?.[4])m.checks.Gassenwissen=(m.checks.Gassenwissen||0)+1;if(L.proben?.anker?.[3])m.save=(m.save||0)+1;if(L.tjost?.[3])m.checks.Tierkunde=(m.checks.Tierkunde||0)+1;if(L.jagd?.feuer?.[3])m.checks['Überleben']=(m.checks['Überleben']||0)+1;if(L.jagd?.schuss?.[3])m.init+=1;if(L.jagd?.faehrte?.[3])m.checks.Tierkunde=(m.checks.Tierkunde||0)+1;if(L.wache?.[3])m.checks.Religion=(m.checks.Religion||0)+1;if(L.jagd?.korb?.[3])m.checks.Natur=(m.checks.Natur||0)+1;if(L.jagd?.lauf?.[3])m.checks.Athletik=(m.checks.Athletik||0)+1}
 function lanzeCard(){if(!knappeL())return'';const L=LZ(),ms=mySchool(),mx=Math.max(1,...Object.values(L.pts));const nx=LRANKS[L.rank+1];
  return`<div class="card"><h3>Silberne Lanze</h3><p class="small" style="margin:0 0 6px">Rang <b>${LRANKS[L.rank][0]}</b> · Ehre <b>${L.ehre}</b>${nx?` · nächster Rang ${nx[0]}: Ehre ${nx[1]}, Stufe ${nx[2]}${L.rank+1===3?', Ritterschlag':''}`:''}<br>Dienstherr: ${esc(L.knight[0])} · Pferd: ${esc(L.horse.n)} (Bindung ${L.horse.bond})${L.gunst?' · Gunst: '+HOUSES[L.gunst][0]:''} · Turniersiege: ${L.wins}</p>${Object.entries(L.pts).map(([k,v])=>`<div class="small" style="display:grid;grid-template-columns:8.5em 1fr 2.5em;gap:8px;align-items:center;margin-bottom:4px"><span style="${k===ms?'font-weight:600':''}">${schoolName(k)}</span><div class="bar"><i style="width:${v/mx*100}%;background:${k===ms?'var(--gold)':k===LRIV[ms]?'var(--blood)':'var(--hex)'}"></i></div><span style="text-align:right">${v}</span></div>`).join('')}<p class="small mute" style="margin:6px 0 0">Am Monatsende holt die stärkste Schule den Wimpel. Lanzenturniere am 5., 15. und 25.</p></div>`}
 
@@ -1965,7 +1965,7 @@ function squirePracticeButton(v,label,disabled=false){
  return '<button data-a="lz" data-v="'+esc('disciplinae:'+v)+'"'+(disabled?' disabled':'')+'>'+esc(label)+'</button>';
 }
 // Readings with a fitting game (decision 126): the lesson opens it and the way back leads to the lesson again.
-const LESSON_GAME={'PH-steadfastness-2':['boten','practice','Botenritt'],'PH-justice-1':['kirche','church','Das Gericht'],'CH-theology-1':['name','church','Das Rosenfenster'],'CH-demons-1':['name','church','Der wahre Name'],'CH-undead-1':['wache','church','Nachtwache'],'CH-relics-1':['kirche','church','Reliquien prüfen'],'WILD-L01':['jagd','wild','Fährten lesen'],'WILD-L02':['oculus','wild','Oculus Venatoris'],'WILD-L05':['wasser','wild','Das reine Wasser'],'WILD-L06':['jagd','wild','Sammelkorb'],'WILD-L07':['jagd','wild','Sammelkorb'],'WILD-L08':['wildnis','wild','Unterschlupf']};
+const LESSON_GAME={'PH-steadfastness-2':['boten','practice','Botenritt'],'PH-justice-1':['kirche','church','Das Gericht'],'PH-justice-2':['kirche','church','Das Gericht'],'PH-justice-3':['kirche','church','Das Gericht'],'PH-mercy-2':['kirche','church','Das Gericht'],'PH-sacrifice-2':['wache','church','Die Versuchung'],'PH-mercy-1':['tugend','philosophy','Die offene Hand'],'PH-mercy-3':['tugend','philosophy','Die offene Hand'],'PH-sacrifice-1':['tugend','philosophy','Die offene Hand'],'PH-sacrifice-3':['tugend','philosophy','Die offene Hand'],'PH-wisdom-1':['tugend','philosophy','Was weiß ich wirklich?'],'PH-wisdom-2':['tugend','philosophy','Was weiß ich wirklich?'],'PH-courage-1':['tugend','philosophy','Die Eskorte'],'PH-courage-2':['tugend','philosophy','Die Eskorte'],'PH-steadfastness-1':['tugend','philosophy','Der Anker im Sturm'],'PH-steadfastness-3':['tugend','philosophy','Der Anker im Sturm'],'CH-theology-1':['name','church','Das Rosenfenster'],'CH-demons-1':['name','church','Der wahre Name'],'CH-undead-1':['wache','church','Nachtwache'],'CH-relics-1':['kirche','church','Reliquien prüfen'],'WILD-L01':['jagd','wild','Fährten lesen'],'WILD-L02':['oculus','wild','Oculus Venatoris'],'WILD-L05':['wasser','wild','Das reine Wasser'],'WILD-L06':['jagd','wild','Sammelkorb'],'WILD-L07':['jagd','wild','Sammelkorb'],'WILD-L08':['wildnis','wild','Unterschlupf']};
 function squirePracticeRender(q){
  if(!squirePracticeAllowed()||q!==squirePracticeSession||q.owner!==S)return;
  if(q.zurueck){if(!q.lesson)Object.assign(q,q.zurueck);q.zurueck=null}
@@ -1975,6 +1975,7 @@ function squirePracticeRender(q){
  if(!q.lesson){
   const sections=[['practice','Waffen- und Wildnisprüfungen'],['wild','Natur- und Überlebenskunde'],['church','Kirchliches Grundwissen'],['philosophy','Philosophie und Tugenden']];
   body+='<div class="row">'+sections.map(([id,label])=>btn('section:'+id,label,q.section===id)).join('')+'</div>';
+  if(q.section==='philosophy')body+='<div class="row">'+btn('tugend:open','Übungen der Tugend – Hilfe, Zeugen, Eskorte, Sturm ('+VIRTUE_KEYS.reduce((n,k)=>n+trialPassed(k).length,0)+'/12)')+'</div>';
   if(q.section==='philosophy')body+='<p class="small mute">Lesestudium der sechs philosophischen Folianten. Keine Inventargegenstände, geheimen Seiten oder Meisterschaftsfreigaben.</p>';
   if(q.section==='practice')body+='<p data-squire-progress>Vermerkte Übungen: <b>'+q.engine.ids.filter(squirePracticeKnown).length+' / '+q.engine.ids.length+'</b></p>';
   if(q.section==='practice')body+='<div class="row">'+btn('duell:open','Waffengang – Zweikampf mit den Meistern ('+duelPassed().length+'/3)')+btn('tjost:open','Lanzenstechen – drei Anritte zu Pferd ('+tiltPassed().length+'/3)')+btn('boten:open','Botenritt – Eilpost durch vier Viertel ('+rideDone().length+'/4)')+btn('bogen:open','Meisterschuss – Bogenprüfung im Gelände ('+bowPassed().length+'/3)')+'</div>'+wmWegCard();
@@ -2024,6 +2025,7 @@ function squirePracticeAction(v){
  const op=v.slice('disciplinae:'.length);
  if(op==='spiel'){const g=LESSON_GAME[q.lesson];if(g){q.zurueck={section:q.section,lesson:q.lesson};q.section=g[1];q.lesson=null;squirePracticeAction('disciplinae:'+g[0]+':open')}return;}
  if(op==='duell:open'){if(q.section==='practice'&&!q.lesson)void squireDuelOpen(q);return;}
+ if(op==='tugend:open'){if(q.section==='philosophy'&&!q.lesson)void squireVirtueOpen(q);return;}
  if(op==='boten:open'){if(q.section==='practice'&&!q.lesson)void squireRideOpen(q);return;}
  if(op==='tjost:open'){if(q.section==='practice'&&!q.lesson)void squireTiltOpen(q);return;}
  if(op==='wildnis:open'){if(q.section==='wild'&&!q.lesson)void squireWildOpen(q);return;}
@@ -2266,10 +2268,10 @@ async function squireChurchOpen(q){
  }catch(e){if(root.isConnected)root.textContent='Die Prüfung ist derzeit nicht verfügbar.';}
 }
 /* Wahrer Name, Rosenfenster, reines Wasser (decision 125); division as above. */
-const TRIAL_EP=[20,40,60],TRIAL_KEYS=['exorzismus','fenster','wasser'];
+const TRIAL_EP=[20,40,60],TRIAL_KEYS=['exorzismus','fenster','wasser'],VIRTUE_KEYS=['hand','zeugen','eskorte','anker'];
 const trialPassed=k=>[1,2,3].filter(n=>S?.lanze?.proben?.[k]?.[n]);
 function squireTrialReward(q,kind,stage,round,game){
- if(q!==squirePracticeSession||q.owner!==S||!squirePracticeAllowed()||!TRIAL_KEYS.includes(kind)||![1,2,3].includes(stage)||round?.status!=='passed'||round.game!==kind||round.stage!==stage)return'Der Spielstand hat sich geändert. Diese Prüfung zählt nicht.';
+ if(q!==squirePracticeSession||q.owner!==S||!squirePracticeAllowed()||![...TRIAL_KEYS,...VIRTUE_KEYS].includes(kind)||![1,2,3].includes(stage)||round?.status!=='passed'||round.game!==kind||round.stage!==stage)return'Der Spielstand hat sich geändert. Diese Prüfung zählt nicht.';
  if(vcSaveFork(lkey(q.slot))||saveGuard(lkey(q.slot)))return'Spielstandkonflikt. Bitte neu laden.';
  if(trialPassed(kind).includes(stage))return'Bestanden. Die Belohnung dieser Stufe hast du schon erhalten.';
  const ch=[],r=tx('squire-trial:'+kind+':'+stage,{kind,stage},()=>{
@@ -2289,6 +2291,17 @@ async function squireTrialOpen(q,section){
   view.mountTrials(root,{only:church?['exorzismus','fenster']:['wasser'],mentor:MENTORS[church?'aldric':'kira'][0],spruch:church?'„Der Mensch vor dir ist nicht dein Feind. Hör zu, sieh hin, und dann erst handle.“':'„Klar heißt nicht sauber. Und sauber heißt nicht sicher.“',base:document.baseURI,passed:trialPassed,seed:()=>crypto.getRandomValues(new Uint32Array(1))[0],onPassed:(kind,stage,round)=>squireTrialReward(q,kind,stage,round,rules.GAMES[kind]),
    onBack:()=>{if(q===squirePracticeSession&&q.owner===S){q.section=section;q.lesson=null;squirePracticeRender(q)}}});
  }catch(e){if(root.isConnected)root.textContent='Die Prüfung ist derzeit nicht verfügbar.';}
+}
+/* Games on virtue (decision 128); rewards as for the trials above. */
+async function squireVirtueOpen(q){
+ modal('<h2>Übungen der Tugend</h2><div data-squire-practice="active" data-squire-virtue><p>Wird geladen …</p></div><div class="row"><button data-a="close">Schließen</button></div>');
+ const root=$('#mbox').querySelector('[data-squire-virtue]');
+ try{
+  const base=new URL('integration/squire/',document.baseURI),[view,rules]=await Promise.all([import(new URL('tugendspiele-ansicht.mjs',base).href),import(new URL('tugendspiele.mjs',base).href)]);
+  if(q!==squirePracticeSession||!root.isConnected||!$('#modal').classList.contains('on'))return;
+  view.mountVirtue(root,{only:VIRTUE_KEYS,mentor:MENTORS.aldric[0],base:document.baseURI,passed:trialPassed,seed:()=>crypto.getRandomValues(new Uint32Array(1))[0],onPassed:(kind,stage,round)=>squireTrialReward(q,kind,stage,round,rules.GAMES[kind]),
+   onBack:()=>{if(q===squirePracticeSession&&q.owner===S){q.section='philosophy';q.lesson=null;squirePracticeRender(q)}}});
+ }catch(e){if(root.isConnected)root.textContent='Die Übungen sind derzeit nicht verfügbar.';}
 }
 /* Botenritt (decision 126): the rules module judges the ride, the host pays once per quarter and keeps the best time. */
 const RIDE_EP=[25,40,60,90];
