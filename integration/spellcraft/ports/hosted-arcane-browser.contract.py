@@ -43,7 +43,11 @@ def fill(page,values):
     for i,x in enumerate(values):
         v=value(x)
         if slots[i] is None:
-            page.locator(f'[data-vct-field="{i}"][data-vct-value="{v}"]').click()
+            dial=page.locator(f'.vct-dial[data-vct-field="{i}"]') # a rotary switch turns to its other side by tap
+            if dial.count():
+                if fields.nth(i).input_value()!=v: dial.click()
+                assert dial.get_attribute('data-vct-value')==v,(i,v)
+            else: page.locator(f'[data-vct-field="{i}"][data-vct-value="{v}"]').click()
         else:
             shell=page.locator('.vct-shell').nth(page.evaluate("i=>[...document.querySelectorAll('.vct-shell')].indexOf(document.querySelectorAll('#controls select')[i].closest('.vct-shell'))",i))
             piece=shell.locator(f'[data-vct-piece="{v}"]');slot=shell.locator(f'[data-vct-slot="{slots[i]}"]')
@@ -85,7 +89,7 @@ try:
                     values=case['values']
                     assert page.locator('#controls select').count()==len(values),(launch,'control count')
                     layout=page.evaluate('''()=>({wide:document.documentElement.scrollWidth-innerWidth,
-                      small:[...document.querySelectorAll('.vct-chip,.vct-step,.vct-nudge,.vct-tile,.vct-slot')].filter(n=>{const r=n.getBoundingClientRect();return r.width&&(r.height<44||r.width<40)}).length,
+                      small:[...document.querySelectorAll('.vct-chip,.vct-dial,.vct-step,.vct-nudge,.vct-tile,.vct-slot')].filter(n=>{const r=n.getBoundingClientRect();return r.width&&(r.height<44||r.width<40)}).length,
                       bare:[...document.querySelectorAll('#controls select')].filter(s=>!s.closest('.vct-field,.vct-beneath')).length,
                       drawers:document.querySelectorAll('.vc-advanced-experiment').length})''')
                     assert layout=={'wide':0,'small':0,'bare':0,'drawers':1},(launch,layout)
@@ -104,6 +108,17 @@ try:
                     if launch['taskId']=='OPT-002': # a mirror turns when it is tapped in the chamber
                         first=page.locator('#controls select').first;was=first.input_value();box=page.locator('.vcl canvas').bounding_box();x=page.evaluate('p.x')
                         page.wait_for_timeout(200);page.mouse.click(box['x']+box['width']*(60+74*x)/640,box['y']+box['height']*231/400);assert first.input_value()!=was
+                        # endless chambers beside the lesson: solve three by tap, the lesson stays untouched
+                        held=page.evaluate("[...document.querySelectorAll('#controls select')].map(s=>s.value)");page.locator('.vcl-wild').click()
+                        for level in range(1,4):
+                            assert page.locator('.vcm').inner_text().startswith(f'Zufallskammer {level}')
+                            page.wait_for_function("document.querySelector('.vcm canvas').clientWidth>100")
+                            taps=page.evaluate("()=>{const {board:b,at}=document.querySelector('.vcm canvas').chamber,c=structuredClone(b),o=[];c.mirrors.forEach((m,k)=>{if(m.s!==b.answer[k]){VcMirrors.tap(c,k);o.push(at(m.x,m.y))}});return o}")
+                            page.wait_for_timeout(120);board=page.locator('.vcm canvas').bounding_box()
+                            for x,y in taps: page.mouse.click(board['x']+x*board['width'],board['y']+y*board['height'])
+                            page.get_by_role('button',name='Nächste Kammer').click(timeout=5000)
+                        page.get_by_role('button',name='Zurück zur Lehre').click();assert page.locator('.vcm').count()==0
+                        assert page.evaluate("[...document.querySelectorAll('#controls select')].map(s=>s.value)")==held
                     fill(page,values)
                     page.locator('#submit').click()
                     page.wait_for_function("document.getElementById('notice').textContent==='Forschungsprüfung bestätigt.'",timeout=30000)

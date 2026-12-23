@@ -1,3 +1,43 @@
+/* Free play beside "Die verborgene Lichtkammer": endless mirror chambers from a seed (Decision 120).
+ * The way of the light is drawn first and the mirrors are turned away afterwards, so every chamber can be solved. */
+const VcMirrors=(()=>{
+ 'use strict';
+ const DIRS=[[1,0],[0,1],[-1,0],[0,-1]],K=(x,y)=>x+','+y;
+ // state 0 is "/", state 1 is "\\"; directions are 0 right, 1 down, 2 left, 3 up
+ const turn=(d,s)=>s?[1,0,3,2][d]:[3,2,1,0][d];
+ const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=Math.imul(a^a>>>15,1|a);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}};
+ const plan=n=>({cols:Math.min(7,5+(n>2)+(n>6)),rows:Math.min(8,5+(n>1)+(n>4)+(n>8)),mirrors:Math.min(6,2+n),beams:n>=5?2:1,links:n<4?0:n<8?1:2,crystals:n<2?0:n<7?1:2,walls:n<3?0:Math.min(5,n-1),decoys:n<3?0:Math.min(3,n>>1)});
+ function trace(b,beam,state=b.mirrors.map(m=>m.s)){
+  let {x,y,d}=beam;const path=[[x-DIRS[d][0],y-DIRS[d][1]]],seen=new Set();
+  for(let i=0;i<400;i++){path.push([x,y]);if(x<0||y<0||x>=b.cols||y>=b.rows)return {path,out:[x,y],hit:x===beam.exit[0]&&y===beam.exit[1]};if(b.walls.some(w=>w[0]===x&&w[1]===y))return {path,out:null,hit:false};const k=K(x,y)+d;if(seen.has(k))return {path,out:null,hit:false};seen.add(k);const m=b.mirrors.findIndex(q=>q.x===x&&q.y===y);if(m>=0)d=turn(d,state[m]);x+=DIRS[d][0];y+=DIRS[d][1]}return {path,out:null,hit:false};
+ }
+ function check(b,state){const lit=new Set(),runs=b.beams.map(q=>trace(b,q,state));for(const r of runs)for(const [x,y] of r.path)lit.add(K(x,y));return {runs,lit,ok:runs.every(r=>r.hit)&&b.crystals.every(([x,y])=>lit.has(K(x,y)))}}
+ // one tap turns a mirror, and with it the mirror it is linked to
+ const tap=(b,i)=>{const g=b.mirrors[i].link;b.mirrors.forEach((m,k)=>{if(k===i||g&&m.link===g)m.s^=1})};
+ const handles=b=>b.mirrors.map((m,i)=>i).filter(i=>!b.mirrors[i].link||b.mirrors.findIndex(q=>q.link===b.mirrors[i].link)===i);
+ function attempt(level,r){
+  const P=plan(level),int=n=>Math.floor(r()*n),b={level,cols:P.cols,rows:P.rows,mirrors:[],walls:[],crystals:[],beams:[]},free=new Set(),at=(x,y)=>b.mirrors.find(m=>m.x===x&&m.y===y);
+  for(let n=0;n<P.beams;n++){
+   const d0=n?[1,2,0][int(3)]:0,s=d0===0?[0,int(b.rows)]:d0===1?[int(b.cols),0]:[b.cols-1,int(b.rows)],goal=n?Math.max(1,P.mirrors-3):P.mirrors;let [x,y]=s,d=d0,made=0,run=0,want=1+int(3),steps=0;
+   if(b.beams.some(q=>q.x===x&&q.y===y&&q.d===d||q.exit[0]===x-DIRS[d][0]&&q.exit[1]===y-DIRS[d][1]))return null;
+   while(x>=0&&y>=0&&x<b.cols&&y<b.rows){if(++steps>60)return null;const m=at(x,y);if(m)d=turn(d,m.s);
+    else if(made<goal&&run>=want&&!free.has(K(x,y))){const s=int(2);b.mirrors.push({x,y,s,link:0});d=turn(d,s);made++;run=0;want=1+int(3)}
+    else free.add(K(x,y));x+=DIRS[d][0];y+=DIRS[d][1];run++}
+   if(made<goal)return null;const exit=[x,y];if(b.beams.some(q=>q.exit[0]===x&&q.exit[1]===y||q.x-DIRS[q.d][0]===x&&q.y-DIRS[q.d][1]===y)||x===s[0]-DIRS[d0][0]&&y===s[1]-DIRS[d0][1])return null;b.beams.push({x:s[0],y:s[1],d:d0,exit});
+  }
+  const spare=[];for(let y=0;y<b.rows;y++)for(let x=0;x<b.cols;x++)if(!free.has(K(x,y))&&!at(x,y))spare.push([x,y]);const pull=a=>a.splice(int(a.length),1)[0];
+  const lane=[...free].map(k=>k.split(',').map(Number));for(let i=0;i<P.crystals&&lane.length;i++)b.crystals.push(pull(lane));
+  for(let i=0;i<P.decoys&&spare.length;i++){const [x,y]=pull(spare);b.mirrors.push({x,y,s:int(2),link:0})}for(let i=0;i<P.walls&&spare.length;i++)b.walls.push(pull(spare));
+  const pool=b.mirrors.map((m,i)=>i);for(let i=1;i<=P.links&&pool.length>1;i++){b.mirrors[pull(pool)].link=i;b.mirrors[pull(pool)].link=i}
+  if(!check(b).ok)return null;b.answer=b.mirrors.map(m=>m.s);
+  for(const i of handles(b))if(r()<.65)tap(b,i);return b;
+ }
+ // fewest taps to a solved chamber; the boards are small enough to look at every setting
+ function fewest(b){const h=handles(b);let best=Infinity;for(let q=0;q<1<<h.length;q++){let n=0;for(let i=0;i<h.length;i++)n+=q>>i&1;if(n>=best)continue;const s=b.mirrors.map(m=>m.s);h.forEach((i,k)=>{if(q>>k&1){const g=b.mirrors[i].link;b.mirrors.forEach((m,j)=>{if(j===i||g&&m.link===g)s[j]^=1})}});if(check(b,s).ok)best=n}return best}
+ function create(level,seed){const r=rng(seed),need=Math.min(4,1+Math.ceil(level/2));for(let i=0;i<4000;i++){const b=attempt(level,r);if(b&&!check(b).ok&&fewest(b)>=need)return b}for(let i=0;i<4000;i++){const b=attempt(level,r);if(b&&!check(b).ok)return b}throw Error('MIRROR_CHAMBER')}
+ return Object.freeze({create,trace,check,tap,fewest,plan,DIRS});
+})();
+if(typeof module==='object')module.exports=VcMirrors;
 /* Light chamber for the Optica lessons (Decision 108). Presentation only: every beam is drawn
  * from the original model's current values; taps and drags write through the original selects. */
 const VcLight=(()=>{
@@ -84,12 +124,42 @@ const VcLight=(()=>{
   'OPT-013':{draw(b,{p,a,m}){const {c}=b,U=26,O=[320+a.position*U*1.6,96+a.depth*26],n=[['Links',m.Links,120],['Rechts',m.Rechts,320],['Drittes Fenster',typeof m['Drittes Fenster']==='number'?m['Drittes Fenster']:null,520]];b.star(...O,13,'#c9a8ff');c.save();c.globalAlpha=.85;b.crystal(O[0],O[1],20,'#c9a8ff',.45);c.restore();
     n.forEach(([name,v,x],i)=>{const y=292,X=q=>x+q*11.5;c.fillStyle='rgba(8,12,24,.8)';c.strokeStyle=b.brass(x,y-40,x,y+40);c.lineWidth=4;c.beginPath();c.roundRect(x-88,y-36,176,72,10);c.fill();c.stroke();const ok=v===p.marks[i];c.strokeStyle='#ffffff55';c.lineWidth=1;c.beginPath();for(let q=-6;q<=6;q++){c.moveTo(X(q),y+16);c.lineTo(X(q),y+(q?21:25))}c.stroke();c.strokeStyle=ok?'#8df0a2':GOLD;c.lineWidth=2.4;c.setLineDash([4,3]);c.beginPath();c.arc(X(p.marks[i]),y-2,13,0,7);c.stroke();c.setLineDash([]);if(v!=null){b.beam([O,[X(v),y-2]],'#c9a8ff',1.8,.7);b.star(X(v),y-2,6,'#c9a8ff')}else b.text('dunkel',x,y+4,16,'#8fa6cc');b.text(name,x,y+58,15)})},drag:[{field:0,hit:(x,y,{a})=>Math.hypot(x-320-a.position*41.6,y-96-a.depth*26)<56,value:x=>(x-320)/41.6}],tap:()=>[{field:2,at:[520,292],r:80}]}
  };
+ // Endless mirror chambers in their own window; nothing is saved and the lesson stays as it is.
+ function free(hall,opener){
+  const box=document.createElement('div'),head=document.createElement('div'),say=document.createElement('p'),cv=document.createElement('canvas'),row=document.createElement('div'),c=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,Z=64,M=46;
+  box.className='vcm';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Zufallskammer');say.setAttribute('role','status');cv.tabIndex=0;cv.setAttribute('role','img');
+  const button=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;row.append(b);return b};
+  let over=false,level=1,b=null,last=null,taps=0,won=0,angles=[],focus=-1;const state={t:0,motes:[]};
+  const next=button('Nächste Kammer',()=>{level++;fresh()}),other=button('Andere Kammer',()=>fresh());button('Zurück zur Lehre',()=>close());next.className='pri';box.append(head,cv,say,row);document.body.append(box);
+  function fresh(){b=VcMirrors.create(level,Math.random()*4294967296);taps=0;won=0;focus=-1;angles=b.mirrors.map(m=>m.s?45:-45);next.hidden=true;other.hidden=false;head.textContent='Zufallskammer '+level;cv.setAttribute('aria-label','Spiegelkammer mit '+b.mirrors.length+' Spiegeln. Pfeiltasten wählen einen Spiegel, Leertaste dreht ihn.');
+   say.textContent=level===4?'Neu: Spiegel mit gleichem Siegel drehen sich gemeinsam.':level===5?'Neu: Zwei Strahlen, jeder gehört zu seinem Fenster.':level===2?'Neu: Der Strahl muss auch den Kristall berühren.':'Tippe die Spiegel an und führe das Licht zum Fenster.';cv.chamber={board:b,at:(x,y)=>[(M+(x+.5)*Z)/(2*M+b.cols*Z),(M+(y+.5)*Z)/(2*M+b.rows*Z)]}}
+  function turn(i){if(won||i<0)return;VcMirrors.tap(b,i);taps++;if(VcMirrors.check(b).ok){won=1e-6;const n=VcMirrors.check(b,b.answer)&&taps;say.textContent='Das Licht findet seinen Weg. '+n+(n===1?' Drehung':' Drehungen')+'.';next.hidden=false;other.hidden=true}}
+  cv.addEventListener('pointerdown',e=>{const q=cv.getBoundingClientRect(),x=(e.clientX-q.left)/q.width*(2*M+b.cols*Z),y=(e.clientY-q.top)/q.height*(2*M+b.rows*Z);let k=-1,m=Z*.62;b.mirrors.forEach((s,i)=>{const d=Math.hypot(M+(s.x+.5)*Z-x,M+(s.y+.5)*Z-y);if(d<m){m=d;k=i}});focus=-1;turn(k)});
+  box.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.target===cv&&/^Arrow/.test(e.key)){e.preventDefault();focus=(focus+(/Right|Down/.test(e.key)?1:-1)+b.mirrors.length)%b.mirrors.length}else if(e.target===cv&&(e.key===' '||e.key==='Enter')){e.preventDefault();turn(focus)}
+   else if(e.key==='Tab'){const f=[cv,...row.children].filter(n=>!n.hidden),i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}});
+  function close(){over=true;box.remove();opener?.isConnected&&opener.focus()}
+  const SEAL=['','#ff9ad5','#8df0a2'],LIGHT=[GOLD,CYAN];
+  const loop=now=>{if(over)return;if(!box.isConnected){over=true;return}requestAnimationFrame(loop);if(last===null)last=now;const dt=Math.min(.1,(now-last)/1000);last=now;state.t+=calm?dt*.25:dt;
+   const W2=2*M+b.cols*Z,H2=2*M+b.rows*Z,room=box.clientHeight-head.offsetHeight-say.offsetHeight-row.offsetHeight-52,w=Math.min(box.clientWidth-20,room*W2/H2,620);if(w<40)return;cv.style.width=w+'px';cv.style.height=w*H2/W2+'px';const r=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*r)||cv.height!==Math.round(w*r*H2/W2)){cv.width=Math.round(w*r);cv.height=Math.round(w*r*H2/W2)}const z=cv.width/W2;c.setTransform(z,0,0,z,0,0);
+   if(hall.complete&&hall.naturalWidth){const q=Math.max(W2/hall.naturalWidth,H2/hall.naturalHeight);c.drawImage(hall,(W2-hall.naturalWidth*q)/2,(H2-hall.naturalHeight*q)/2,hall.naturalWidth*q,hall.naturalHeight*q)}else{c.fillStyle='#10121c';c.fillRect(0,0,W2,H2)}c.fillStyle='rgba(6,7,18,.84)';c.fillRect(0,0,W2,H2);
+   const q=brush(c,state),X=v=>M+(v+.5)*Z,run=VcMirrors.check(b);for(let y=0;y<b.rows;y++)for(let x=0;x<b.cols;x++){c.fillStyle=(x+y)%2?'rgba(120,150,210,.08)':'rgba(231,192,106,.07)';c.beginPath();c.roundRect(X(x)-Z/2+2,X(y)-Z/2+2,Z-4,Z-4,7);c.fill()}
+   c.strokeStyle=q.brass(0,M-6,0,H2-M+6);c.lineWidth=5;c.beginPath();c.roundRect(M-5,M-5,b.cols*Z+10,b.rows*Z+10,10);c.stroke();
+   for(const [x,y] of b.walls){const g=c.createLinearGradient(X(x)-26,X(y)-26,X(x)+26,X(y)+26);g.addColorStop(0,'#7b8296');g.addColorStop(1,'#2b2f3d');c.fillStyle=g;c.strokeStyle='#0a0c14';c.lineWidth=2;c.beginPath();c.roundRect(X(x)-26,X(y)-26,52,52,8);c.fill();c.stroke();c.strokeStyle='#ffffff22';c.beginPath();c.moveTo(X(x)-26,X(y));c.lineTo(X(x)+26,X(y));c.moveTo(X(x)-8,X(y)-26);c.lineTo(X(x)-8,X(y));c.moveTo(X(x)+10,X(y));c.lineTo(X(x)+10,X(y)+26);c.stroke()}
+   // windows and lamps sit in the frame
+   b.beams.forEach((s,i)=>{const [ex,ey]=s.exit,wx=ex<0?M-5:ex>=b.cols?W2-M+5:X(ex),wy=ey<0?M-5:ey>=b.rows?H2-M+5:X(ey),hit=run.runs[i].hit;c.fillStyle='#070912';c.strokeStyle=LIGHT[i];c.lineWidth=4;c.beginPath();c.arc(wx,wy,19,0,7);c.fill();c.stroke();if(hit)q.star(wx,wy,14,LIGHT[i]);else{c.globalAlpha=.4+.25*Math.sin(state.t*3);c.fillStyle=LIGHT[i];c.beginPath();c.arc(wx,wy,6,0,7);c.fill();c.globalAlpha=1}});
+   b.crystals.forEach(([x,y])=>{const on=run.lit.has(x+','+y);q.crystal(X(x),X(y),15,on?'#ffe08a':'#5b6d8f',on?.9:.5);if(on)q.star(X(x),X(y),9,GOLD,.8)});
+   b.beams.forEach((s,i)=>{const [dx,dy]=VcMirrors.DIRS[s.d],p=run.runs[i].path.map(v=>[X(v[0]),X(v[1])]),e=p.at(-1),f=p.at(-2);p[0]=[X(s.x)-dx*(Z/2+8),X(s.y)-dy*(Z/2+8)];const back=run.runs[i].out?Z/2-5:27;p[p.length-1]=[e[0]-Math.sign(e[0]-f[0])*back,e[1]-Math.sign(e[1]-f[1])*back];q.lamp(...p[0],LIGHT[i]);q.beam(p,LIGHT[i],3.6)});
+   b.mirrors.forEach((m,i)=>{const want=m.s?45:-45;angles[i]+=(want-angles[i])*(calm?1:Math.min(1,dt*16));if(m.link){c.strokeStyle=SEAL[m.link];c.lineWidth=2.5;c.setLineDash(m.link===1?[]:[5,5]);c.beginPath();c.arc(X(m.x),X(m.y),27,0,7);c.stroke();c.setLineDash([])}if(i===focus){c.strokeStyle='#83e3e3';c.lineWidth=3;c.strokeRect(X(m.x)-31,X(m.y)-31,62,62)}q.mirror(X(m.x),X(m.y),angles[i]*D,22)});
+   if(won>0&&won<1){won=Math.min(1,won+dt*1.1);c.save();c.globalCompositeOperation='lighter';c.strokeStyle='rgba(255,226,150,'+(1-won)*.8+')';c.lineWidth=3+20*(1-won);c.beginPath();c.arc(W2/2,H2/2,won*W2*.8,0,7);c.stroke();c.restore()}};
+  fresh();requestAnimationFrame(loop);cv.focus({preventScroll:true});return {dispose(){over=true;box.remove()}};
+ }
  // Other disciplines bring their own scenes and hall (Decision 114).
  const HALLS={OPT:['n2-background-OPT.webp','Lichtkammer']};
  const add=(scenes,art,name)=>{for(const [id,s] of Object.entries(scenes)){SCENES[id]=s;HALLS[id.slice(0,3)]=[art,name]}};
  function mount({p,read,selects,before,busy}){
   const scene=SCENES[p.taskId];if(!scene)return null;const [art,name]=HALLS[p.taskId.slice(0,3)];const box=document.createElement('div'),cv=document.createElement('canvas'),c=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   box.className='vcl';cv.setAttribute('role','img');cv.setAttribute('aria-label',name+'. Alle Bauteile lassen sich auch über die Felder darunter einstellen.');box.append(cv);before.before(box);const hall=new Image();hall.src='visuals/lab-art/'+art;
+  let wild=null;if(p.taskId==='OPT-002'){const b=document.createElement('button');b.type='button';b.className='vcl-wild';b.textContent='Zufallskammer: freies Spiel';b.onclick=()=>{wild?.dispose();wild=free(hall,b)};box.append(b)}
   let over=false,last=null,drag=null,seen='',burst=0;const state={t:0,motes:Array.from({length:46},(_,i)=>({x:(i*137)%W,y:(i*89)%H,s:.4+(i%5)*.2,q:i}))};
   const write=(field,index)=>{const s=selects[field];if(!s||busy()||index<0||index>=s.options.length||index===s.selectedIndex)return;s.selectedIndex=index;s.dispatchEvent(new Event('change',{bubbles:true}))};
   const nearest=(field,v)=>{let k=0,m=1e9;[...selects[field].options].forEach((o,i)=>{const d=Math.abs(Number(o.value)-v);if(d<m){m=d;k=i}});return k};
@@ -103,8 +173,8 @@ const VcLight=(()=>{
    c.save();c.globalCompositeOperation='lighter';for(const m of state.motes){const x=(m.x+state.t*6*m.s)%W,y=(m.y+Math.sin(state.t*.6+m.q)*14+H)%H;c.globalAlpha=.12+.2*Math.abs(Math.sin(state.t*.8+m.q));c.fillStyle=m.q%4?'#ffe3a8':'#a8d8ff';c.beginPath();c.arc(x,y,.8+m.s,0,7);c.fill()}c.restore();
    const d=read(),b=brush(c,state);try{scene.draw(b,d)}catch(e){over=true;box.remove();return}
    const key=JSON.stringify(d.a);if(key!==seen){if(seen&&d.ok)burst=1;seen=key}if(burst>0){burst-=dt*.9;const q=1-burst;c.save();c.globalCompositeOperation='lighter';c.strokeStyle='rgba(255,226,150,'+Math.max(0,burst)*.8+')';c.lineWidth=3+20*Math.max(0,burst);c.beginPath();c.arc(W/2,H/2,q*W*.7,0,7);c.stroke();c.restore()}};
-  requestAnimationFrame(loop);return {spec:p,rewire(list){selects=list},dispose(){over=true;box.remove()}};
+  requestAnimationFrame(loop);return {spec:p,rewire(list){selects=list},dispose(){over=true;wild?.dispose();box.remove()}};
  }
- const css=`.vcl{margin:8px 0}.vcl canvas{display:block;width:100%;aspect-ratio:640/400;border:1px solid #a68a58;border-radius:10px;background:#10121c;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}@media(max-width:719px){.vcl:not(.vcl-frei){position:sticky;top:0;z-index:4}}`;
+ const css=`.vcl-wild{display:block;width:100%;min-height:44px;margin-top:6px}.vcm{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;box-sizing:border-box;background:#0b0d18;color:#f6e1b5;overflow:hidden}.vcm>div:first-child{font:700 1.15rem/1.3 Georgia,serif}.vcm canvas{border:1px solid #a68a58;border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;outline:none}.vcm p{margin:0;min-height:2.6em;text-align:center}.vcm>div:last-child{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:620px}.vcm button{flex:1 1 130px;min-height:46px}.vcm [hidden]{display:none}.vcl{margin:8px 0}.vcl canvas{display:block;width:100%;aspect-ratio:640/400;border:1px solid #a68a58;border-radius:10px;background:#10121c;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}@media(max-width:719px){.vcl:not(.vcl-frei){position:sticky;top:0;z-index:4}}`;
  return Object.freeze({mount,css,add,has:id=>!!SCENES[id]});
 })();
