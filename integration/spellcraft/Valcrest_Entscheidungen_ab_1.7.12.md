@@ -1494,6 +1494,20 @@ Selbst festgelegt (bitte prüfen): nötige Punkte 5/7/8, Belohnungen, Tierkunde 
 
 Tests: `integration/squire/tjost.test.mjs`, `tests/squire-tilt-browser.cjs`.
 
+## 110 · Prüfungen der Kirche: Bannsiegel, Reliquien, Gericht (23.12.2026, Autor: „mach mit dem Update für Jäger, Paladin und Ritter selbstständig weiter“)
+
+- **Bannsiegel** (Untotenkunde, Liturgie, Ritualkunde): Untote steigen aus der Gruft, über ihnen leuchten Siegel. Wer das Siegel mit dem Finger nachzeichnet, löst sie; ein Siegel trifft alle, die es gerade tragen. Sechs Gebannte laden den Schutzkreis, der alle zurückwirft. Stufe III: der gebundene Fürst der Gruft mit zwölf Siegeln.
+  - **Schwierigkeit** (Autor, 23.12.2026: „in dem die zeit geringer wird wo das muster zu sehen ist und eine gewisse genauigkeit erreicht werden muss“): Stufe I zeigt die Siegel dauerhaft und wertet die Genauigkeit nicht. Stufe II: 2,6 s sichtbar, 2,4 s verdeckt, mindestens 50 % genau. Stufe III: 1,5 s sichtbar, 2,6 s verdeckt, mindestens 62 % genau. Ein Ring zeigt die Restzeit, ein verdecktes Siegel ein „?“; es kehrt immer wieder und darf auch aus dem Gedächtnis gezeichnet werden. Nach jedem Strich steht die erreichte Prozentzahl da. Ein zu ungenaues Siegel wirkt nicht und kostet nur Zeit.
+- **Echt oder falsch** (Reliquienkunde): Stück mit Lupe, Waage und Weihlicht prüfen und mit dem Kirchenregister vergleichen. Die Zeile antippen, die nicht stimmt, oder das Stück für echt erklären.
+- **Gericht halten** (Philosophie): Fälle ohne eindeutig richtiges Urteil als Karten nach links oder rechts schieben. Vier Schalen (Recht, Gnade, Frieden, Vertrauen) dürfen weder leer noch voll werden. Die Größe der Folge wird gezeigt, nicht die Richtung.
+- Die Urteile werden wie bei der Nachtwache nur in `S.lanze.kirche` vermerkt und ändern außerhalb des Spiels nichts.
+- Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Arkanes Wissen, Nachforschung oder Einblick +1.
+- Alle Prüfungen beginnen auf dem Handy jetzt oben im Bild.
+
+Selbst festgelegt (bitte prüfen): die 18 Gerichtsfälle mit namenlosen Figuren, Namen der Siegel, Meisterzeichen und Jahreszahlen im Register, Belohnungen, Sichtzeiten und Prozentwerte der Bannsiegel. Auf der Tastatur (Zifferntasten) gilt jedes Siegel als genau gezeichnet.
+
+Tests: `integration/squire/kirchenspiele.test.mjs`, `tests/squire-church-browser.cjs`.
+
 ## 119 · Hextech-Maschine: Schwungwerk (23.12.2026, Autor: „Beschleunigungsringe, trampolinartige Maschinen, Kugeln mit viel oder wenig Masse, die abprallen, Wippen oder Räder, wo Kugeln reinpassen, wie beim Spiel Slotter“)
 
 - Vierte Kammer mit sechs Rätseln, offen nach drei gelösten Rätseln der Schwungkammer. Die zwölf bisherigen Rätsel bleiben unverändert.
