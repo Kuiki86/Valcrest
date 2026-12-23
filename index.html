@@ -1440,9 +1440,9 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
   box-shadow:none!important;border-radius:4px;font:400 27px/1 Georgia,serif;color:#e4cc99!important;
  }
  .folio-reader[data-folio-layout] .folio-nav:disabled{opacity:.35}
- .folio-reader[data-folio-layout]>[data-book-test-status]{flex:none;margin:0;gap:6px;justify-content:center;max-width:100%}
- .folio-reader[data-folio-layout]>[data-book-test-status] button{min-height:32px;font-size:12px;padding:4px 9px}
- .folio-reader[data-folio-layout]>[data-book-test-status] span{font-size:10px;line-height:1.15;max-width:42ch}
+ .folio-reader[data-folio-layout]>:is([data-book-test-status],[data-lib-status]){flex:none;margin:0;gap:6px;justify-content:center;max-width:100%}
+ .folio-reader[data-folio-layout]>:is([data-book-test-status],[data-lib-status]) button{min-height:32px;font-size:12px;padding:4px 9px}
+ .folio-reader[data-folio-layout]>:is([data-book-test-status],[data-lib-status]) span{font-size:10px;line-height:1.15;max-width:42ch}
  .folio-turn-leaf{
   position:absolute;top:var(--folio-turn-top);width:var(--folio-turn-width);height:var(--folio-turn-height);z-index:3;pointer-events:none;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
   animation-duration:.46s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.36,.1,.25,1);
@@ -1473,7 +1473,7 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
   .folio-flow p.folio-subtitle{font-size:.88em;line-height:1.2;margin:0 0 .24em}
   .folio-flow p.folio-editorial{font-size:.78em;line-height:1.18;margin:0}
 
-  .folio-reader[data-folio-layout]>[data-book-test-status] span{display:none}
+  .folio-reader[data-folio-layout]>:is([data-book-test-status],[data-lib-status]) span{display:none}
   .folio-reader[data-folio-layout]>.row.noprint:first-child button{min-height:30px;font-size:12px}
   .folio-reader[data-folio-layout] .folio-nav{height:30px;min-height:30px}
  }
@@ -1488,6 +1488,8 @@ button.libcover:focus-visible{outline:2px solid #7ad8d8!important;outline-offset
 .libcover .lc-t{font-size:10.5px;line-height:1.2;max-width:96px;overflow-wrap:anywhere;hyphens:auto}
 .libcover .lc-read{position:absolute;right:2px;top:-6px;font-size:9px;padding:2px 5px;border-radius:6px;background:#2f5d3a;color:#e9f4ea}
 .libcover.read img{opacity:.8}
+.libcover .lc-rare{background:#6b4a12;color:#ffe7ad}
+.libcover.rare img{filter:sepia(.45) drop-shadow(0 0 7px rgba(255,205,110,.75))}
 @media (prefers-reduced-motion:reduce){.libcover{transition:none}.libcover:hover,.libcover:focus-visible{transform:none}}
 @media print{
  .folio-reader{position:static!important;display:block!important;overflow:visible!important}
