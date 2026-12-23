@@ -17,8 +17,11 @@ def later(f):
         for z in ZS[f.__name__]:
             (a, b), _, (rx, ry) = lage.ZONE[z]
             l = 440 if (f.__name__, z) == ('kroneside', 'palace') else a-rx     # keep neighbours out of the palace frame
-            c.save(); c.translate(*lage.off(z)); c.rectangle(l, b-ry, a+rx-l, 2*ry); c.clip(); f(); c.restore()
-    TODO.append(go); return f
+            c.save(); c.translate(*lage.off(z)); c.rectangle(l, b-ry, a+rx-l, 2*ry); (c.new_path() if f.__name__ == 'academy' else c.clip()); f(); c.restore()
+    (LATE if f.__name__ == 'academy' else TODO).append(go); return f
+LATE = []      # rises above the city wall behind it, so it is drawn after the wall
+def draw_late():
+    for f in LATE: f()
 def draw_landmarks():
     for f in TODO: f()
 def draw_harbour():
@@ -89,52 +92,226 @@ def zoo():
     for k in range(5): a = k*1.256; circ(350+11*math.cos(a), 90+8*math.sin(a), 3.4, INK, .4, .8)
     wood(tg, .02, 1.6, 2.4)
 
-# ---- Arkanum: academy with ring tower, five halls, lake ----
+# ---- Arkanum: castle of the academy on its rock above the lake. Drawn with visible walls: heights point north ----
 need(GR['academy'])
-AX, AY = 834, 196
-HALLS = {'ARK-004':(770,150,hx('#b0573f')),'ARK-005':(796,118,hx('#4f86a8')),'ARK-006':(838,104,hx('#8b93ab')),'ARK-007':(880,118,hx('#6f8f5a')),'ARK-008':(908,150,hx('#5d4f86'))}
+import shapely, shapely.geometry.polygon
+def smooth(pts, n=6, closed=True):
+    """Catmull-Rom through control points."""
+    P = [np.array(p, float) for p in pts]; out = []; m = len(P)
+    rng = range(m) if closed else range(m-1)
+    for i in rng:
+        p0, p1, p2, p3 = (P[(i+k) % m] for k in (-1, 0, 1, 2)) if closed else (P[max(i-1, 0)], P[i], P[i+1], P[min(i+2, m-1)])
+        for t in np.linspace(0, 1, n, endpoint=False):
+            out.append(tuple(.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t**3)))
+    if not closed: out.append(tuple(P[-1]))
+    return out
+SW = hx('#d9cdb0'); GOLDL = hx('#f6cf6a'); SLATE = hx('#5a5688'); B3 = []; r3 = random.Random(77)
+def put(key, f): B3.append((key, f))
+def lit(nx, ny): return .9-.17*nx+.05*ny
+def quad(q, col, w=.32): p = Polygon(q); fill(p, col); line(p, INK, w)
+def pane(ax, ay, ux, uy, t, z, w, h, on):
+    x, y = ax+ux*t, ay+uy*t; q = [(x-ux*w/2, y-uy*w/2-z), (x+ux*w/2, y+uy*w/2-z), (x+ux*w/2, y+uy*w/2-z-h*.72), (x, y-z-h), (x-ux*w/2, y-uy*w/2-z-h*.72)]
+    p = Polygon(q); fill(p, GOLDL if on else hx('#3d3547')); line(p, INK, .16, .8)
+def shadow(P, h): fill(unary_union([affinity.translate(P, h*k*.055, h*k*.034) for k in range(0, 11)]).convex_hull, INK, .26)
+def prism(P, h, col=SW, z=0, win=3.4, rows=None, crenel=False, tall=False):
+    """Upright walls of a footprint; only the sides that face the viewer are seen."""
+    e = list(shapely.geometry.polygon.orient(P, 1).exterior.coords); F = []
+    for (x1, y1), (x2, y2) in zip(e, e[1:]):
+        L = math.hypot(x2-x1, y2-y1)
+        if L < .3: continue
+        nx, ny = (y2-y1)/L, -(x2-x1)/L
+        if ny > .02: F.append((y1+y2, x1, y1, x2, y2, L, nx, ny))
+    for _, x1, y1, x2, y2, L, nx, ny in sorted(F):
+        k = shade(col, lit(nx, ny)); quad([(x1, y1-z), (x2, y2-z), (x2, y2-z-h), (x1, y1-z-h)], k); ux, uy = (x2-x1)/L, (y2-y1)/L
+        if abs(ux) < .25: continue
+        for q in range(1, int(h/2.6)): seg(x1, y1-z-q*2.6, x2, y2-z-q*2.6, INK, .1, .16)
+        if win and L > 3:
+            n = max(1, int(L/win)); R = rows or max(1, int((h-1.5)/6))
+            for i in range(n):
+                t = (i+.5)*L/n
+                if tall: pane(x1, y1, ux, uy, t, z+h*.2, 1.7, h*.66, True)
+                else:
+                    for j in range(R): pane(x1, y1, ux, uy, t, z+1.6+j*(h-1.2)/R, .95, 2.3, r3.random() < .5)
+                if tall and i: x, y = x1+ux*(t-L/n/2), y1+uy*(t-L/n/2); quad([(x-.5, y-z+.9), (x+.5, y-z+.9), (x+.4, y-z-h*.8), (x-.4, y-z-h*.8)], shade(k, 1.08), .22)
+        if crenel:
+            for i in range(int(L/1.9)): x, y = x1+ux*(i*1.9+.6), y1+uy*(i*1.9+.6); quad([(x, y-z-h), (x+ux, y+uy-z-h), (x+ux, y+uy-z-h-1), (x, y-z-h-1)], shade(k, 1.06), .18)
+def wing(x, y, w, d, rot, h, rh, col, key=None, win=3.4, tall=False, dorm=0, wall=SW):
+    """House or hall with a steep gable roof; w runs along the ridge."""
+    P = rrect(x, y, w, d, rot); u = (math.cos(math.radians(rot)), math.sin(math.radians(rot))); v = (-u[1], u[0])
+    if v[1] < 0: v = (-v[0], -v[1])
+    def at(a, b, z): return (x+u[0]*a+v[0]*b, y+u[1]*a+v[1]*b-z)
+    def go():
+        prism(P, h, wall, win=win, tall=tall); a, b = w/2+.6, d/2+.8
+        N = Polygon([at(-a, -b, h), at(a, -b, h), at(a, 0, h+rh), at(-a, 0, h+rh)]); fill(N, shade(col, 1.12-.1*u[1])); line(N, INK, .35)
+        for s in (-1, 1):
+            if s*u[1] > .02: quad([at(s*w/2, -d/2, h), at(s*w/2, d/2, h), at(s*w/2, 0, h+rh)], shade(wall, lit(s*u[0], s*u[1]))); pane(*at(s*w/2, 0, 0), v[0], v[1], 0, h+rh*.12, 1.3, 2.6, True)
+        S_ = Polygon([at(-a, b, h-.4), at(a, b, h-.4), at(a, 0, h+rh), at(-a, 0, h+rh)]); fill(S_, shade(col, .9-.16*v[0])); line(S_, INK, .4)
+        for q in (.22, .44, .66, .85): seg(*at(-a, b*(1-q), h+rh*q), *at(a, b*(1-q), h+rh*q), INK, .13, .35)
+        seg(*at(-a, 0, h+rh), *at(a, 0, h+rh), shade(col, 1.4), .5, .8)
+        for i in range(dorm):
+            t = -w/2+(i+.5)*w/dorm; q = at(t, b*.62, h+rh*.3); quad([(q[0]-1.2, q[1]), (q[0]+1.2, q[1]), (q[0]+1.2, q[1]-1.8), (q[0], q[1]-3.4), (q[0]-1.2, q[1]-1.8)], shade(wall, .95), .22); pane(*q, 1, 0, 0, .3, .9, 1.6, True)
+            seg(q[0]-1.6, q[1]-1.5, q[0], q[1]-3.6, shade(col, .7), .55); seg(q[0], q[1]-3.6, q[0]+1.6, q[1]-1.5, shade(col, .7), .55)
+        for s in (-1, 1): q = at(s*a, 0, h+rh); seg(*q, q[0], q[1]-1.8, INK, .3)
+    SHD.append((P, h+rh*.6)); put(key or P.bounds[3], go)
+SHD = []
+def side(x0, x1, col, a=1):
+    g = C.LinearGradient(x0, 0, x1, 0)
+    for t, f in ((0, .92), (.28, 1.13), (.62, .9), (1, .62)): g.add_color_stop_rgba(t, *shade(col, f), a)
+    return g
+def body(P, x0, x1, col): path(P); c.set_source(side(x0, x1, col)); c.fill(); line(P, INK, .4)
+def turm(x, y, r, h, ch, col, z=0, key=None, top='cone', wall=SW, ring_=True, flag=None):
+    """Round tower: cone, dome or battlements on top."""
+    def go():
+        o = Point(x, y); t = y-z-h
+        body(affinity.translate(o.buffer(r), 0, -z).union(Point(x, t).buffer(r)).convex_hull, x-r, x+r, wall)
+        for i, a in enumerate((-.52, .05, .6) if r > 4.5 else (0,)):
+            for q in np.arange(3+i*1.7, h-4, 6.2): pane(x+r*math.sin(a), y+r*math.cos(a)*.98, 1, 0, 0, z+q, .95 if r > 4.5 else .8, 2.4, r3.random() < .55)
+        R = r*1.16
+        if ring_:
+            body(Point(x, t+1.4).buffer(R).union(Point(x, t-.6).buffer(R)).convex_hull, x-R, x+R, shade(wall, 1.04))
+            for a in np.linspace(-1.2, 1.2, 9 if r > 5 else 6): seg(x+R*math.sin(a), t+1.4+R*math.cos(a), x+R*math.sin(a), t-.3+R*math.cos(a), INK, .2, .6)
+        t -= .6; R = r*1.24
+        if top == 'cone':
+            body(Point(x, t).buffer(R).union(Point(x, t-ch).buffer(.12)).convex_hull, x-R, x+R, col)
+            for a in np.linspace(-1.25, 1.25, 7): seg(x+R*math.sin(a), t+R*math.cos(a), x, t-ch, INK, .14, .4)
+            for q in (.3, .58): c.save(); c.arc(x, t-ch*q, R*(1-q), .25, math.pi-.25); rgb(INK, .3); c.set_line_width(.16); c.stroke(); c.restore()
+            seg(x, t-ch, x, t-ch-3, INK, .35); disc(x, t-ch-.4, .6, GOLD)
+            if flag: fill(Polygon([(x, t-ch-3), (x+4, t-ch-2.2), (x, t-ch-1.2)]), flag); line(Polygon([(x, t-ch-3), (x+4, t-ch-2.2), (x, t-ch-1.2)]), INK, .2)
+        elif top == 'dome':
+            g = Point(x, t).buffer(r*1.08).union(affinity.scale(Point(x, t-ch*.45).buffer(r*1.0), 1, 1)).convex_hull; body(g, x-r, x+r, col)
+            for a in (-.8, -.3, .3, .8): c.move_to(x+r*1.05*math.sin(a), t+r*1.05*math.cos(a)); c.curve_to(x+r*1.1*math.sin(a), t-ch*.4, x+r*.5*math.sin(a), t-ch*.45-r*.9, x, t-ch*.45-r); rgb(INK, .4); c.set_line_width(.18); c.stroke()
+            seg(x, t-ch*.45-r, x, t-ch*.45-r-2.6, INK, .4); disc(x, t-ch*.45-r-2.6, .8, GOLD)
+        else:
+            disc(x, t, r*1.02, shade(wall, .86)); circ(x, t, r*1.02, INK, .3)
+            for a in range(0, 360, 30): q = rrect(x+R*.93*math.cos(math.radians(a)), t-.5+R*.93*math.sin(math.radians(a)), 1.3, 1.3); fill(q, shade(wall, 1.05)); line(q, INK, .18)
+    if not z: SHD.append((Point(x, y).buffer(r), h+ch*.5))
+    put(key or y+r, go)
+def pyramid(P, z, ch, col):
+    e = list(shapely.geometry.polygon.orient(P.buffer(.9, join_style=2), 1).exterior.coords); m = P.centroid; ap = (m.x, m.y-z-ch); F = []
+    for (x1, y1), (x2, y2) in zip(e, e[1:]): L = math.hypot(x2-x1, y2-y1); F.append((y1+y2, x1, y1, x2, y2, (y2-y1)/L))
+    for _, x1, y1, x2, y2, nx in sorted(F):
+        quad([(x1, y1-z), (x2, y2-z), ap], shade(col, .98-.24*nx), .3)
+        for q in (.25, .5, .72): seg(x1+(ap[0]-x1)*q, y1-z+(ap[1]-y1+z)*q, x2+(ap[0]-x2)*q, y2-z+(ap[1]-y2+z)*q, INK, .12, .35)
+    seg(*ap, ap[0], ap[1]-4, INK, .4); disc(ap[0], ap[1]-.5, .8, GOLD)
+def mauer(x1, y1, x2, y2, h=8, w=3):
+    P = LineString([(x1, y1), (x2, y2)]).buffer(w/2, cap_style=2)
+    def go(): prism(P, h, shade(SW, .95), win=0, crenel=True); t = affinity.translate(P, 0, -h); fill(t, shade(SW, 1.05)); line(t, INK, .35); prism(LineString([(x1, y1), (x2, y2)]).buffer(w/2, cap_style=2), .01, SW, h, 0, crenel=True)
+    SHD.append((P, h)); put((y1+y2)/2, go)
+def steg(x1, y1, z1, x2, y2, z2, key):
+    """Covered bridge high up between two towers."""
+    def go():
+        a, b = (x1, y1-z1), (x2, y2-z2); quad([a, b, (b[0], b[1]+3), (a[0], a[1]+3)], shade(SW, .9), .3); quad([(a[0], a[1]-2), (b[0], b[1]-2), b, a], SLATE, .3)
+        for q in (.25, .5, .75): pane(a[0]+(b[0]-a[0])*q, a[1]+(b[1]-a[1])*q+2.6, 1, 0, 0, 0, 1, 1.8, True)
+    put(key, go)
+ROCK = Polygon(smooth([(748,150),(766,116),(784,106),(802,90),(828,92),(846,84),(876,90),(898,106),(908,126),(922,148),(926,184),(931,206),(923,236),(904,244),(892,260),(864,266),(846,276),(822,270),(806,258),(784,256),(764,242),(757,222),(747,200),(752,176)], 6))
+def fels(P, h, seed=3):
+    """Rock below a castle ground: ragged face that drops towards the viewer."""
+    q = random.Random(seed); e = list(shapely.geometry.polygon.orient(P, 1).exterior.coords); low = []; n = len(e)
+    d = [max(0, (e[(i+1) % (n-1)][0]-e[i-1][0])*-1/max(.1, math.dist(e[(i+1) % (n-1)], e[i-1]))) for i in range(n-1)]
+    f = unary_union([P]+[Polygon([e[i], e[(i+1) % (n-1)], (e[(i+1) % (n-1)][0], e[(i+1) % (n-1)][1]+h*d[(i+1) % (n-1)]*q.uniform(.8, 1.15)+.1), (e[i][0]+q.uniform(-1.5, 1.5), e[i][1]+h*d[i]*q.uniform(.75, 1.2)+.1)]).buffer(.4) for i in range(n-1)])
+    fill(affinity.translate(f, 3, 3), INK, .25); fill(f, hx('#8f8471')); line(f, INK, .7)
+    for i in range(n-1):
+        if d[i] < .15: continue
+        for _ in range(3):
+            t = q.random(); j = (i+1) % (n-1); x = e[i][0]+(e[j][0]-e[i][0])*t; y = e[i][1]+(e[j][1]-e[i][1])*t; L = h*d[i]; a = q.uniform(.0, .4); s = q.uniform(1.5, 3.4)
+            g = Polygon([(x-s*.5, y+L*a), (x+s*.6, y+L*a+.8), (x+s*.8, y+L*(a+.45)), (x+q.uniform(-.6, .6), y+L*(a+.62)), (x-s*.7, y+L*(a+.35))]); fill(g, shade(hx('#a59a85'), q.uniform(.72, 1.15))); line(g, INK, .22, .7)
+    fill(P, hx('#b9c08d')); line(P, INK, .45); line(P.buffer(-1.6), hx('#efe3c4'), .5, .6)
 @later
 def academy():
-    g = GR['academy']
-    for r in (30, 38): circ(AX, AY, r, INK, .4, .6)
-    disc(AX, AY, 30, hx('#e2d8bf')); circ(AX, AY, 30, INK, .5)
-    for k, (hx_, hy, col) in HALLS.items(): seg(AX, AY, hx_, hy, INK, 4.4, .55); seg(AX, AY, hx_, hy, ST, 3.4)
-    for a in range(0, 360, 60): house(rrect(AX+22*math.cos(math.radians(a)), AY+22*math.sin(math.radians(a)), 9, 17, a), VIOLET, 3)
-    disc(AX, AY, 15, hx('#e9e0c8')); circ(AX, AY, 15, INK, .5); spire(AX, AY, 10.5, VIOLET, 11)
-    glow(AX, AY, 30, (.45, .85, .95), .5);
-    for r, w in ((13.4, 1.1), (17, .5)): circ(AX, AY, r, (.32, .74, .86), w, .95)
-    for q in range(0, 360, 45): disc(AX+13.4*math.cos(math.radians(q)), AY+13.4*math.sin(math.radians(q)), 1, (.75, .96, 1))
-    for k, (x, y, col) in HALLS.items():
-        rot = math.degrees(math.atan2(y-AY, x-AX))+90
-        if k == 'ARK-004':
-            for r in (0, 60, 120): house(rrect(x, y, 24, 7, rot+r), col, 3)
-            spire(x, y, 5, col, 4)
-        elif k == 'ARK-005':
-            f = affinity.rotate(affinity.scale(Point(x, y).buffer(1), 13, 9), rot); cast(f, 3); fill(f, col); line(f, INK, .6); disc(x, y, 5, WATER); circ(x, y, 5, INK, .4);
-            for t in range(0, 360, 30): seg(x+6*math.cos(math.radians(t)), y+5*math.sin(math.radians(t)), x+10*math.cos(math.radians(t)), y+8*math.sin(math.radians(t)), INK, .22, .5)
-        elif k == 'ARK-006':
-            house(rrect(x, y, 22, 8, rot), col, 3); house(rrect(x, y, 8, 22, rot), col, 3); spire(x, y, 5.6, shade(col, 1.12), 7)
-        elif k == 'ARK-007':
-            house(rrect(x, y, 22, 18, rot), hx('#8b7350'), 3); f = rrect(x, y, 13, 10, rot); fill(f, LAWN); line(f, INK, .4); tree(x, y, 5.2)
-        else:
-            f = Point(x, y).buffer(12).difference(Point(x+6, y-5).buffer(9)); cast(f, 3); fill(f, col); line(f, INK, .6); spire(x-6, y+6, 4, shade(col, 1.15), 4)
-    # library tower, observatory, greenhouse, menagerie, baths, arena, workshops
-    spire(772, 208, 10, shade(VIOLET, .9), 8); circ(772, 208, 13, INK, .4, .7); spire(772, 232, 6, hx('#3f3a63'), 5)
-    house(rrect(890, 200, 20, 12, 10), hx('#8b93ab'), 3); dome(900, 226, 7.5, hx('#7fa0b0'))
-    for q in ((790, 262, 26, 9, -8), (788, 275, 26, 9, -8)):
-        f = rrect(*q); cast(f, 1.5); fill(f, hx('#b9d6cf')); line(f, INK, .5)
-        for t in np.linspace(-11, 11, 7): seg(q[0]+t, q[1]-4.5, q[0]+t, q[1]+4.5, INK, .25, .5)
-    f = affinity.scale(Point(912, 262).buffer(1), 13, 10); fill(f, hx('#e6d9b6')); line(f, INK, .6); line(affinity.scale(f, .62, .62), INK, .4);
-    house(rrect(838, 262, 24, 11, 4), hx('#7f7a97'), 3); house(rrect(862, 246, 10, 16, 4), hx('#7f7a97'), 3); house(rrect(868, 274, 17, 9, -6), hx('#8c6b52'), 2.5); dome(812, 236, 5.5, hx('#8fb0ad')); house(rrect(768, 312, 15, 10, 14), hx('#7f8a93'), 2.5)
-    water(lake, 3)
-    for k in range(7): a = k*math.tau/7; disc(864+27*math.cos(a), 319+19*math.sin(a), 1.7, (.5, .85, .92)); circ(864+27*math.cos(a), 319+19*math.sin(a), 1.7, INK, .35)
-    keep = unary_union([Point(AX, AY).buffer(42), lake.buffer(4), rrect(790, 268, 32, 28), rrect(850, 260, 60, 38), Point(772, 218).buffer(24), Point(905, 214).buffer(24), Point(912, 262).buffer(15), Point(768, 312).buffer(11)]+[Point(x, y).buffer(15) for x, y, _ in HALLS.values()]+[LineString([(AX, AY), (x, y)]).buffer(4) for x, y, _ in HALLS.values()])
-    wood(g.difference(keep), .007, 1.8, 3.1, GREEN+[hx('#b98fa8'), hx('#a987a6')])
+    g = GR['academy']; water(lake, 3)
+    keep = unary_union([ROCK.buffer(9), lake.buffer(3), rrect(763, 298, 34, 72), Point(904, 346).buffer(15), Point(764, 336).buffer(12), LineString([(774,362),(784,346)]).buffer(6)])
+    wood(g.difference(keep), .014, 1.8, 3.1, GREEN+[hx('#b98fa8'), hx('#a987a6')])
+    for k in range(7): a = k*math.tau/7; glow(880+27*math.cos(a), 314+14*math.sin(a), 5, (.5, .9, 1), .5); disc(880+27*math.cos(a), 314+14*math.sin(a), 1.6, (.6, .92, 1)); circ(880+27*math.cos(a), 314+14*math.sin(a), 1.6, INK, .3)
+    # training arena, greenhouses, elemental beds on the west bank; menagerie in the south-east
+    f = affinity.scale(Point(759, 274).buffer(1), 13, 9.5); fill(f, hx('#e6d9b6')); line(f, INK, .6); line(affinity.scale(f, .62, .62), INK, .4)
+    for k, q in enumerate(((765, 295, 26, 8, -4), (765, 307, 26, 8, -4))):
+        f = rrect(*q); cast(f, 2.5); prism(f, 3, hx('#b9d6cf'), win=0); t = affinity.translate(f, 0, -3); fill(t, hx('#c7e2da')); line(t, INK, .4)
+        for u in np.linspace(-11, 11, 8): seg(q[0]+u, q[1]-7, q[0]+u, q[1]+1, INK, .2, .5)
+        seg(q[0]-13, q[1]-3-.8, q[0]+13, q[1]-3-1.8, INK, .3)
+    for i, k in enumerate(('#c9674f', '#5f9ec0', '#b9c4d6', '#8a7a45', '#8f7fc0')): a = i*math.tau/5-1.57; x, y = 765+7.5*math.cos(a), 324+5.5*math.sin(a); disc(x, y, 3.2, hx('#7d9a5a')); circ(x, y, 3.2, INK, .3); [disc(x+r3.uniform(-2, 2), y+r3.uniform(-2, 2), .7, shade(hx(k), r3.uniform(.85, 1.2))) for _ in range(14)]
+    line(LineString(smooth([(774,360),(782,352),(787,344)], 6, False)), hx('#efe3c4'), 5)
+    f = affinity.scale(Point(904, 346).buffer(1), 13, 8.5); fill(f, LAWN); line(f, hx('#6d4f33'), .8); wood(f.buffer(-2), .02, 1.4, 2)
+    c.save(); c.translate(-7, 0); fels(ROCK, 19)
+    # gardens and court between the wings
+    for q in ((790, 146, 11), (868, 140, 11), (812, 186, 8), (886, 174, 8)): fill(affinity.scale(Point(q[0], q[1]).buffer(q[2]), 1.2, .8), hx('#9fb878')); wood(affinity.scale(Point(q[0], q[1]).buffer(q[2]), 1.2, .8), .035, 1.3, 2.2)
+    f = rrect(862, 226, 52, 34); fill(f, hx('#e8dcbb')); line(f, INK, .4)
+    for k in (9, 13, 17): c.save(); path(f); c.clip(); circ(862, 229, k, INK, .25, .4); c.restore()
+    for k in range(12): a = k*math.tau/12; seg(862+5*math.cos(a), 229+5*math.sin(a), 862+17*math.cos(a), 229+17*math.sin(a), INK, .16, .3)
+    disc(862, 229, 4.6, hx('#d8ccac')); circ(862, 229, 4.6, INK, .4); disc(862, 229, 3.3, WATER); circ(862, 229, 3.3, INK, .3)
+    for i, k in enumerate(('#c9674f', '#5f9ec0', '#d5dce8', '#7fa05a', '#8f7fc0')): a = i*math.tau/5-1.57; disc(862+4*math.cos(a), 229+4*math.sin(a), .8, hx(k)); circ(862+4*math.cos(a), 229+4*math.sin(a), .8, INK, .2)
+    B3.clear(); SHD.clear(); burg()
+    c.save(); path(unary_union([ROCK, g])); c.clip()
+    for P, h in SHD: shadow(P, h)
+    c.restore()
+    for _, f in sorted(B3, key=lambda q: q[0]): f()
+    c.restore(); bruecke(); schweber()
     gate(774, 362, 24, '')
-LM.update({k: v[:2] for k, v in HALLS.items()})
-LM.update({'ARK-010':(834,196),'ARK-013':(772,208),'ARK-014':(772,232),'ARK-037':(900,226),'ARK-053':(884,206),'ARK-022':(790,262),'ARK-021':(788,284),'ARK-024':(912,262),'ARK-050':(838,262),'ARK-051':(862,244),'ARK-057':(868,274),
- 'ARK-058':(812,236),'ARK-070':(768,312),'ARK-001':(864,319),'ARK-041':(774,362),'ARK-040':(766,372),'ARK-064':(926,204),'ARK-028':(850,218),'ARK-029':(818,216),'ARK-056':(930,236),'ARK-105':(834,182),'ARK-106':(860,200),'ARK-075':(810,196),
- 'ARK-048':(916,300),'ARK-059':(808,304),'ARK-063':(746,262),'ARK-067':(842,232),'ARK-073':(822,282),'ARK-023':(766,284),'ARK-069':(926,180),'ARK-039':(834,214),'ARK-025':(884,244)})
+HC = {'ARK-004': hx('#b0503a'), 'ARK-005': hx('#3f7ea6'), 'ARK-006': hx('#8d9ab8'), 'ARK-007': hx('#5f8250'), 'ARK-008': hx('#54408a')}
+def burg():
+    R, B, G_, W_, N = (HC[k] for k in ('ARK-004', 'ARK-005', 'ARK-006', 'ARK-007', 'ARK-008'))
+    # ring wall between the houses
+    for q in ((764,160,780,132),(800,112,826,100),(858,98,880,110),(898,124,914,152),(914,226,898,244),(890,252,860,266),(836,266,812,256),(784,246,764,232)): mauer(*q)
+    # Halle Glutfeder, Tiefenquell, Sturmkrone, Wurzelstein, Nachtspiegel
+    turm(762, 170, 8, 21, 21, R, flag=R); wing(775, 158, 24, 10, -28, 10, 7, R, dorm=3); turm(784, 142, 3.6, 17, 12, R)
+    turm(792, 126, 9, 16, 9, B, top='dome'); wing(810, 118, 24, 10, -18, 10, 7, B, dorm=3); turm(798, 112, 3.4, 20, 12, B)
+    turm(842, 106, 7.5, 27, 24, G_, flag=GOLD); turm(828, 104, 3.6, 24, 14, G_); turm(856, 104, 3.6, 20, 14, G_); wing(842, 122, 26, 10, 0, 10, 8, G_, dorm=3)
+    turm(890, 124, 9, 17, 13, W_, flag=W_); wing(872, 118, 22, 10, 14, 10, 7, W_, dorm=3); turm(902, 134, 3.6, 14, 10, W_)
+    turm(916, 172, 7.6, 25, 23, N, flag=N); wing(903, 156, 24, 10, 32, 10, 7, N, dorm=3); turm(902, 184, 3.4, 18, 12, N)
+    # galleries from the houses to the great tower
+    wing(806, 168, 50, 8, 9, 9, 6, SLATE, dorm=5); wing(876, 168, 46, 8, -6, 9, 6, SLATE, dorm=5); wing(842, 148, 40, 8, 90, 9, 6, SLATE)
+    # great tower with the Arcane Nexus
+    o = lambda r, k=0: Polygon([(841+r*math.cos(math.radians(a+22.5)), 184+r*math.sin(math.radians(a+22.5))) for a in range(0, 360, 45)])
+    def gross():
+        prism(o(15), 34, SW, win=4, crenel=True); t = affinity.translate(o(15), 0, -34); fill(t, shade(SW, 1.05)); line(t, INK, .4)
+        for r, w, a in ((21, .5, .5), (18.6, 1.3, .95)): c.save(); c.translate(841, 184-52); c.scale(1, .42); c.arc(0, 0, r, math.pi, 2*math.pi); c.restore(); rgb((.35, .8, .92), a); c.set_line_width(w); c.stroke()
+        prism(o(10), 20, shade(SW, 1.04), z=34, win=3.4, rows=2); pyramid(o(10), 54, 36, VIOLET)
+        glow(841, 184-52, 24, (.45, .88, 1), .45)
+        for r, w, a in ((21, .5, .6), (18.6, 1.3, 1)): c.save(); c.translate(841, 184-52); c.scale(1, .42); c.arc(0, 0, r, 0, math.pi); c.restore(); rgb((.35, .8, .92), a); c.set_line_width(w); c.stroke()
+        for k in range(8): a = k*math.pi/7*.98+.03; disc(841+18.6*math.cos(a), 132+18.6*.42*math.sin(a), 1.1, (.85, 1, 1)); circ(841+18.6*math.cos(a), 132+18.6*.42*math.sin(a), 1.1, INK, .2)
+    SHD.append((o(15), 60)); put(198, gross)
+    for x, y, k in ((827, 189, 199), (855, 189, 199)): turm(x, y, 3.4, 42, 16, VIOLET, key=k)
+    # library towers in the west, linked by a covered bridge
+    turm(772, 210, 10.5, 27, 21, shade(VIOLET, .92)); turm(762, 232, 5, 24, 17, hx('#3f3a63')); steg(768, 214, 17, 762, 230, 17, 236)
+    turm(780, 200, 3, 34, 13, SLATE, key=222); turm(818, 160, 3, 22, 13, SLATE); turm(864, 158, 3, 26, 14, SLATE); turm(890, 200, 3.2, 25, 14, SLATE, key=206); turm(752, 196, 4.2, 15, 11, SLATE); turm(872, 260, 3.6, 13, 11, SLATE)
+    # observatories and the tower of lost time in the east
+    turm(908, 214, 8.5, 19, 9, hx('#6f9fb5'), top='dome'); turm(893, 236, 5.6, 14, 6, hx('#6f9fb5'), top='dome'); turm(922, 232, 3.8, 34, 17, hx('#b08a3c'))
+    # great hall, court wings, baths, kitchen
+    wing(808, 232, 50, 15, 10, 15, 12, SLATE, tall=True, win=4.6, key=240); turm(832, 230, 3.4, 23, 12, SLATE, key=241); turm(785, 222, 3.4, 23, 12, SLATE, key=228); turm(784, 238, 3.4, 21, 11, SLATE, key=242)
+    wing(862, 206, 50, 9, 0, 11, 7, SLATE, dorm=5); wing(886, 224, 28, 8, 90, 9, 6, SLATE); wing(840, 226, 30, 8, 90, 9, 6, SLATE); wing(864, 249, 44, 8, -4, 5, 4, hx('#8c6b52'), win=2.8)
+    wing(812, 200, 26, 9, -8, 9, 6, SLATE, dorm=3); turm(806, 250, 4.8, 8, 4, hx('#8fb0ad'), top='dome'); wing(884, 192, 22, 9, 8, 9, 6, hx('#8b93ab'), dorm=2)
+    # gatehouse above the bridge
+    turm(838, 266, 4.6, 15, 12, SLATE, flag=VIOLET); turm(855, 268, 4.6, 15, 12, SLATE, flag=VIOLET)
+    def tor():
+        P = rrect(846.5, 267, 13, 6, 6); prism(P, 11, SW, win=0, crenel=True); t = affinity.translate(P, 0, -11); fill(t, shade(SW, 1.05)); line(t, INK, .35); pane(846.5, 270, 1, 0, 0, 0, 5, 7.5, False)
+    put(270.5, tor)
+def bruecke():
+    """Long arched bridge over the lake."""
+    L = LineString(smooth([(785,345),(800,336),(817,320),(833,300),(842,277)], 10, False)); n = 9; W2 = 3.1
+    def p(t, s=0):
+        a, b = L.interpolate(max(0, t-.004), normalized=True), L.interpolate(min(1, t+.004), normalized=True); q = L.interpolate(t, normalized=True); d = math.dist(a.coords[0], b.coords[0]); return q.x-(b.y-a.y)/d*s, q.y+(b.x-a.x)/d*s
+    H = lambda t: 2.5+8*min(1, t*1.5)
+    fill(L.buffer(W2+1).buffer(0) and affinity.translate(L.buffer(W2+1), 7, 6), INK, .22)
+    T = np.linspace(0, 1, 91); A = [p(t, W2) for t in T]
+    f = Polygon([(x, y-H(t)) for (x, y), t in zip(A, T)]+[(x, y+.6) for x, y in A[::-1]]).buffer(0); fill(f, shade(SW, .8)); line(f, INK, .45)
+    for i in range(n):
+        a, b = (i+.2)/n, (i+.86)/n; q = [p(t, W2) for t in np.linspace(a, b, 13)]; h = H((a+b)/2)*.8
+        o = Polygon([(x, y-h*(.45+.55*math.sin(math.pi*k/12))) for k, (x, y) in enumerate(q)]+[(q[-1][0], q[-1][1]+.8), (q[0][0], q[0][1]+.8)]).buffer(0); fill(o, shade(WATER, .62)); line(o, INK, .3)
+    d = Polygon([(x, y-H(t)) for (x, y), t in zip(A, T)]+[(p(t, -W2)[0], p(t, -W2)[1]-H(t)) for t in T[::-1]]).buffer(0); fill(d, hx('#efe3c4')); line(d, INK, .5)
+    for t in np.linspace(.03, .97, 40): a, b = p(t, W2-.4), p(t, .4-W2); seg(a[0], a[1]-H(t), b[0], b[1]-H(t), INK, .14, .3)
+    for i in range(1, n):
+        for s in (W2, -W2): x, y = p(i/n, s); y -= H(i/n); seg(x, y, x, y-2.6, INK, .5); glow(x, y-3, 3.4, (1, .8, .35), .55); disc(x, y-3, .75, GOLDL)
+def schweber():
+    """Floating rocks above the lake: Garten der schwebenden Steine, Schwebende Gärten."""
+    for x, y, r, s in ((912, 278, 9, 5), (906, 318, 7, 8), (926, 296, 3, 9), (893, 292, 2.4, 11)):
+        q = random.Random(s); fill(affinity.scale(Point(x+4, y+13).buffer(1), r*.9, r*.45), INK, .3)
+        t = affinity.scale(Point(x, y).buffer(1), r, r*.6); low = Polygon([(x-r, y)]+[(x-r+2*r*k/8, y+r*(.55+.9*math.sin(math.pi*k/8))*q.uniform(.7, 1.15)) for k in range(1, 8)]+[(x+r, y)]).buffer(0)
+        fill(low, hx('#8f8471')); line(low, INK, .45)
+        for k in range(1, 6): seg(x-r+2*r*k/6, y+r*.35, x+(-r+2*r*k/6)*.55, y+r*.95, INK, .2, .5)
+        fill(t, hx('#9fb878')); line(t, INK, .4)
+        if r > 4: wood(affinity.scale(t, .8, .8), .06, 1.3, 2.2, GREEN+[hx('#c79ab4')])
+LM.update({'ARK-004':(757,160),'ARK-005':(787,118),'ARK-006':(835,96),'ARK-007':(883,116),'ARK-008':(907,162),'ARK-010':(834,166),'ARK-105':(834,136),'ARK-075':(801,222),'ARK-013':(765,196),'ARK-014':(753,222),'ARK-037':(887,230),'ARK-053':(901,204),
+ 'ARK-022':(765,297),'ARK-021':(765,324),'ARK-024':(759,274),'ARK-050':(904,346),'ARK-073':(884,352),'ARK-051':(879,186),'ARK-057':(865,246),'ARK-058':(799,246),'ARK-070':(755,340),'ARK-001':(866,312),'ARK-041':(774,362),'ARK-040':(766,372),
+ 'ARK-064':(915,218),'ARK-028':(859,164),'ARK-029':(805,192),'ARK-056':(863,140),'ARK-106':(873,204),'ARK-048':(912,278),'ARK-063':(906,318),'ARK-059':(783,146),'ARK-067':(855,229),'ARK-023':(779,336),'ARK-069':(895,180),'ARK-039':(845,222),'ARK-025':(809,176)})
 
 # ---- Kirchenbezirk ----
 need(GR['temple'], GR['kraeuter'], GR['ruhe'], GR['pilger'])

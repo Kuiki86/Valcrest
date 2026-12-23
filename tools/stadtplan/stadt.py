@@ -33,7 +33,7 @@ def ribbon(line, w0, w1):
 river = ribbon(rl, 17, 34)
 brook = ribbon(LineString(smooth([lage.W(*q) for q in [(236,196),(286,262),(318,300),(332,346),(322,386)]], 6, False)), 4, 5)
 SEA = Polygon([(x, y+SOUTH) for x, y in smooth([(-40,905),(60,880),(130,866),(210,882),(300,906),(392,912),(470,906),(540,890),(590,868),(630,842),(676,824),(716,834),(760,824),(806,830),(838,818),(880,824),(930,806),(985,800),(1040,790)],5,False)]+[(1040,HG+40),(-40,HG+40)]).buffer(0)
-lake = Polygon(smooth([(826,300),(858,288),(892,298),(904,324),(886,346),(850,350),(822,334)], 6)); lake = affinity.translate(lake, *lage.off('academy'))
+lake = Polygon(smooth([(790,304),(806,284),(836,282),(868,286),(900,272),(922,254),(932,276),(926,306),(908,330),(880,340),(840,346),(806,342),(788,326)], 6)); lake = affinity.translate(lake, *lage.off('academy'))
 
 # ---------- districts (guides; true borders follow the streets) ----------
 G = {

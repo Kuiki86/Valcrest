@@ -235,6 +235,7 @@ def palisade(pts):
         m = f.exterior.coords
         for k in (.25, .5, .75): seg(m[0][0]+(m[1][0]-m[0][0])*k, m[0][1]+(m[1][1]-m[0][1])*k, m[3][0]+(m[2][0]-m[3][0])*k, m[3][1]+(m[2][1]-m[3][1])*k, INK, .25, .6)
 palisade([p for p in D['coast'] if p[1] > 850 and p[0] < 632 and Point(p).distance(river) > 5 and p[0] < 600])
+GR = {k: v[0] for k, v in D['grounds0'].items()}; lake = affinity.translate(lake1, *[-q for q in lage.off('academy')]); draw_late(); GR = GR1; lake = lake1
 K = D['kai']; line(affinity.translate(K, 1.5, 2.6), INK, 7, .3); line(K, INK, 6.4); line(K, hx('#cdbb95'), 5.4); line(K, hx('#e6d6ae'), 3.2)
 for i in range(int(K.length/3.1)):
     a, b = K.interpolate(i*3.1), K.interpolate(i*3.1+.3); t = math.atan2(b.y-a.y, b.x-a.x); seg(a.x-math.sin(t)*2.7, a.y+math.cos(t)*2.7, a.x+math.sin(t)*2.7, a.y-math.cos(t)*2.7, INK, .22, .45)
