@@ -1543,6 +1543,17 @@ Selbst festgelegt (bitte prüfen): Worte der Stimme, Dauer und Preis der Macht, 
 
 Tests: `integration/squire/nachtwache.test.mjs`, `tests/squire-vigil-browser.cjs`.
 
+## 114 · Funkenkammer für Electrica (23.12.2026, Autor: „schaue dir alle Spiele nochmal an, vom Magier, sie sollen Spaß machen, das UI funktional und überschaubar“)
+
+- Alle 16 Electrica-Lehren bekommen wie Optica (108) eine gemeinsame Bühne: Ätherzellen, leuchtende Leitungen mit fließenden Funken, glühende Hemmsteine, Lampen, Magnete, Spulen, Wandler, Lehrvogel und Wächterherz.
+- Alle Ströme, Spannungen und Kräfte stammen aus den Messwerten der unveränderten Lehren. Je größer der Strom, desto dichter und schneller die Funken.
+- Bauteile lassen sich im Bild antippen, die Prüfladung und die Ladungsmarke ziehen. Die Felder darunter bleiben als zweite Bedienung.
+- Die alten Schaltpläne liegen in „Weitere Experimente und Messreihen“.
+
+Technik: `hosted-light-chamber.js` nimmt jetzt Szenen weiterer Fächer auf, `hosted-spark-chamber.js` liefert die für Electrica.
+
+Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
+
 ## 119 · Hextech-Maschine: Schwungwerk (23.12.2026, Autor: „Beschleunigungsringe, trampolinartige Maschinen, Kugeln mit viel oder wenig Masse, die abprallen, Wippen oder Räder, wo Kugeln reinpassen, wie beim Spiel Slotter“)
 
 - Vierte Kammer mit sechs Rätseln, offen nach drei gelösten Rätseln der Schwungkammer. Die zwölf bisherigen Rätsel bleiben unverändert.
