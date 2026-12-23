@@ -10,7 +10,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',jag=k=>'[data-jag="'+k+'"
  for(const [name,profile,label] of profiles){
   const b=await({chromium,webkit})[name].launch({headless:true,...(name==='chromium'&&process.env.CHROME?{executablePath:process.env.CHROME}:{})});
   try{
-   const ctx=await b.newContext({...profile,serviceWorkers:'block'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await ctx.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
+   const ctx=await b.newContext({...profile,serviceWorkers:'block'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message+' '+String(e.stack||'').split('\n').slice(0,3).join(' | ')));await ctx.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
    const press=l=>profile.hasTouch?l.tap({timeout:15000}):l.click({timeout:15000}),state=(s,t=20000)=>p.locator('[data-jag-state="'+s+'"]').waitFor({timeout:t});
    const quiet=require('./helpers/quiet-update.cjs')(p),boot=async()=>{await quiet();await p.goto(URL);await p.waitForFunction(()=>typeof U!=='undefined'&&!U.loading)};
    await boot();await p.evaluate(async()=>{dm=()=>{};tutOpen=()=>{};newGame({name:'Jagd Test',gender:'w',origin:'knappe',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});closeModal();S.loc='kronhuegel';S.pending=null;S.talk=null;U.view='story';render();save();await flush();window.__huntTest={}});
