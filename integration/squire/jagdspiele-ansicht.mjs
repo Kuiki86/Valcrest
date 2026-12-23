@@ -5,13 +5,15 @@ const PICS={faehrte:['hirsch','wildschwein','hase','fuchs','wolf','rabe'].map(k=
 const CSS=`.jag{display:flex;flex-direction:column;gap:8px}.jag p{margin:0}.jag canvas{display:block;width:100%;height:min(46dvh,460px);border:1px solid #8d7a4a;border-radius:8px;background:#2a3a22;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .jag-bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.jag-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.jag-row button.big{flex:1 1 60px;min-height:52px;touch-action:none;user-select:none;-webkit-user-select:none}
 .jag-tiere{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px}.jag-tiere[hidden]{display:none}.jag-tiere button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:92px;padding:6px 2px}.jag-tiere img{height:54px;max-width:100%;object-fit:contain}`;
-export function mountHunts(root,{base,passed,onPassed,onBack,seed,mentor='Deine Meisterin'}){
+// einzel: {k,g,titel,fertig} plays one prepared round for another game (decision 133) and hands it back.
+export function mountHunts(root,{base,passed,onPassed,onBack,seed,mentor='Deine Meisterin',einzel=null}){
  const d=root.ownerDocument,win=d.defaultView,pics={};let over=false,run=0,frame=0;
  const el=(t,c,x)=>{const e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const btn=(t,f,o={})=>{const b=el('button',o.cls,t);b.type='button';b.disabled=!!o.disabled;if(o.id)b.dataset.jag=o.id;if(f)b.addEventListener('click',f);return b};
  const fresh=()=>{run++;win.cancelAnimationFrame(frame);const s=el('style');s.textContent=CSS;const w=el('div','jag');root.replaceChildren(s,w);root.scrollIntoView?.({block:'start'});return w};
  const dispose=()=>{over=true;run++;win.cancelAnimationFrame(frame)};
  function menu(note){
+  if(einzel){const g=einzel.g;if(g.status==='active'){g.status='failed';g.message=note??'Aufgegeben.'}dispose();einzel.fertig(g);return}
   const w=fresh();w.dataset.jagState='menu';if(note)w.append(el('p',null,note));w.append(el('p',null,mentor+' nickt dir zu: „Schießen allein macht keinen Jäger. Feuer, schnelle Augen und flinke Füße gehören dazu.“'));
   for(const [k,g] of Object.entries(GAMES)){const done=passed(k),box=el('div','card');box.append(el('b',null,g.name+' ('+done.length+'/3)'),el('p','small mute',g.intro));
    g.stages.forEach((s,i)=>{const n=i+1,open=n===1||done.includes(n-1),row=el('div','jag-row');row.append(el('span','small',['I','II','III'][i]+' · '+s.name+(done.includes(n)?' ✓':'')),btn('Üben',()=>void start(k,n,'practice'),{disabled:!open,id:'practice-'+k+n}),btn('Prüfung',()=>void start(k,n,'exam'),{disabled:!open,cls:'pri',id:'exam-'+k+n}));box.append(row)});w.append(box)}
@@ -23,7 +25,7 @@ export function mountHunts(root,{base,passed,onPassed,onBack,seed,mentor='Deine 
   if(!over&&mine===run)play(k,n,mode);
  }
  function play(k,n,mode){
-  const w=fresh(),mine=run,G=GAMES[k],s=G.stages[n-1],g={feuer:fire,schuss:shooting,lauf:forest,faehrte:tracking,korb:basket}[k](n,seed()),cv=el('canvas'),c=cv.getContext('2d'),bar=el('div','jag-bar'),left=el('b',null,(mode==='exam'?'Prüfung ':'Übung ')+['I','II','III'][n-1]+': '+s.name),right=el('span'),say=el('p'),row=el('div','jag-row'),end=el('div','jag-row');
+  const w=fresh(),mine=run,G=GAMES[k],g=einzel?.g??{feuer:fire,schuss:shooting,lauf:forest,faehrte:tracking,korb:basket}[k](n,seed()),s=g.s,cv=el('canvas'),c=cv.getContext('2d'),bar=el('div','jag-bar'),left=el('b',null,einzel?einzel.titel:(mode==='exam'?'Prüfung ':'Übung ')+['I','II','III'][n-1]+': '+s.name),right=el('span'),say=el('p'),row=el('div','jag-row'),end=el('div','jag-row');
   const keys=x=>win.matchMedia?.('(hover: hover)').matches?[el('span','small mute','Tastatur: '+x)]:[],calm=win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,last=null,acc=0,since=0,told=false,wait=k==='lauf'?1.6:.8,parts=[];
   w.dataset.jagState='active';w.dataset.jagGame=k;say.setAttribute('role','status');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',G.name+'. '+G.intro);bar.append(left,right);w.append(bar,cv,say,row,end);
   const at=e=>{const b=cv.getBoundingClientRect();return {x:(e.clientX-b.left)/b.width,y:(e.clientY-b.top)/b.height}};
@@ -83,7 +85,7 @@ export function mountHunts(root,{base,passed,onPassed,onBack,seed,mentor='Deine 
     c.restore()};
    const GAP={hirsch:7,wildschwein:7,hase:9,fuchs:5,wolf:8,rabe:5};
    const lay=(T,q,from,to,col)=>{c.fillStyle=c.strokeStyle=col;const n=T.path.length,step=n===TRAIL?GAP[T.kind]:Math.max(3,Math.round(GAP[T.kind]*.8)),u=q.w*.052;for(let i=2,s=1;i<n;i+=step,s=-s){if(i<from||i>=to||T.gap?.some(([a,b])=>i>=a&&i<b))continue;const p=T.path[i],o=T.path[Math.min(n-1,i+1)],m=T.path[Math.max(0,i-1)];print(T.kind,q.x+p[0]*q.w,p[1]*H,Math.atan2((o[1]-m[1])*H,(o[0]-m[0])*q.w),s,u)}};
-   tools={step(){trackStep(g,finger)},info:()=>'Fährte '+Math.min(3,g.at+1)+' / 3 · Fehler '+g.bad+' / '+FAILS+' · '+Math.max(0,Math.ceil(s.seconds-g.t))+' s',
+   tools={step(){trackStep(g,finger)},info:()=>'Fährte '+Math.min(g.trails.length,g.at+1)+' / '+g.trails.length+' · Fehler '+g.bad+' / '+FAILS+' · '+Math.max(0,Math.ceil(s.seconds-g.t))+' s',
     draw(){
      const T=g.trails[g.at],q=box(),ask=g.phase==='raten'&&g.status==='active',key=ask?g.at*10+g.out.length:-1;
      if(key!==shown){shown=key;pick.hidden=!ask;if(ask){finger=null;pick.replaceChildren(...T.options.map(t=>{const b=btn('',()=>nameTrack(g,t),{id:'tier-'+t,disabled:g.out.includes(t)}),i=new win.Image();i.src=pics['jagd:tier_'+t].src;i.alt='';b.append(i,el('span',null,TIERE[t].name));return b}));pick.scrollIntoView?.({block:'nearest'})}}
@@ -142,8 +144,8 @@ export function mountHunts(root,{base,passed,onPassed,onBack,seed,mentor='Deine 
      if(wait>0&&!told){c.fillStyle='#fff';c.strokeStyle='#000';c.lineWidth=5;c.font='bold 40px serif';c.textAlign='center';const t=wait>1?'Bereit?':'Los!';c.strokeText(t,W/2,H*.4);c.fillText(t,W/2,H*.4);c.textAlign='start'}
     }};
   }
-  row.append(btn('Abbrechen',()=>menu(),{cls:'ghost',id:'cancel'}));
-  const finish=()=>{told=true;w.dataset.jagState=g.status;row.remove();const ok=g.status==='passed';if(ok&&mode==='exam'){const t=onPassed(k,n,g);if(t)end.append(el('p',null,t))}else if(ok)end.append(el('p',null,'Gut geübt. In der Prüfung zählt es.'));end.append(btn('Noch einmal',()=>void start(k,n,mode),{cls:'pri',id:'again'}),btn('Zur Übersicht',()=>menu(),{id:'menu'}))};
+  row.append(btn(einzel?'Aufgeben':'Abbrechen',()=>menu(),{cls:'ghost',id:'cancel'}));
+  const finish=()=>{told=true;w.dataset.jagState=g.status;row.remove();if(einzel){end.append(btn('Weiter',()=>menu(),{cls:'pri',id:'fertig'}));return}const ok=g.status==='passed';if(ok&&mode==='exam'){const t=onPassed(k,n,g);if(t)end.append(el('p',null,t))}else if(ok)end.append(el('p',null,'Gut geübt. In der Prüfung zählt es.'));end.append(btn('Noch einmal',()=>void start(k,n,mode),{cls:'pri',id:'again'}),btn('Zur Übersicht',()=>menu(),{id:'menu'}))};
   const loop=t=>{
    if(over||mine!==run||!root.isConnected||!cv.isConnected)return;if(last===null)last=t;const real=(t-last)/1000,dt=Math.min(.25,real);last=t;
    if(d.hidden){frame=win.requestAnimationFrame(loop);return}if(wait>0)wait-=dt;if(wait<=0||k==='lauf'){acc+=dt;if(acc>=STEP){tools.before?.(since+real);since=0}else since+=real;while(acc>=STEP){acc-=STEP;if(g.status==='active')tools.step()}}
@@ -153,5 +155,5 @@ export function mountHunts(root,{base,passed,onPassed,onBack,seed,mentor='Deine 
   };
   cv.focus({preventScroll:true});frame=win.requestAnimationFrame(loop);if(win.__huntTest)win.__huntTest.game=g;
  }
- menu();return Object.freeze({dispose});
+ if(einzel)void start(einzel.k,einzel.g.stage,'practice');else menu();return Object.freeze({dispose});
 }
