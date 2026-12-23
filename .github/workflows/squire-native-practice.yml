@@ -39,7 +39,7 @@ jobs:
           stage="$(mktemp -d)"
           cp -a index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png .nojekyll assets audio data img "$stage/"
           mkdir -p "$stage/integration/squire"
-          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json,book-catalog.mjs,oculus-venatoris.mjs,bogenpruefung.mjs,bogenpruefung-ansicht.mjs,wurfphysik.mjs,jagdspiele.mjs,jagdspiele-ansicht.mjs,waffengang.mjs,waffengang-ansicht.mjs,tjost.mjs,tjost-ansicht.mjs,kirchenspiele.mjs,kirchenspiele-ansicht.mjs,nachtwache.mjs,nachtwache-ansicht.mjs} "$stage/integration/squire/"
+          cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json,book-catalog.mjs,book-special-editions.mjs,oculus-venatoris.mjs,bogenpruefung.mjs,bogenpruefung-ansicht.mjs,wurfphysik.mjs,jagdspiele.mjs,jagdspiele-ansicht.mjs,waffengang.mjs,waffengang-ansicht.mjs,tjost.mjs,tjost-ansicht.mjs,kirchenspiele.mjs,kirchenspiele-ansicht.mjs,nachtwache.mjs,nachtwache-ansicht.mjs} "$stage/integration/squire/"
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$stage" > /tmp/squire-http.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
@@ -105,6 +105,7 @@ jobs:
           cp -a index.html sw.js version.json manifest.webmanifest icon-180.png icon-192.png icon-512.png .nojekyll assets audio data img "$stage/"
           mkdir -p "$stage/integration/squire"
           cp integration/squire/{practical-exams.mjs,learning-access.mjs,wild-martial-lessons.json,wild-lessons.json,church-curriculum.json,philosophy-curriculum.json,oculus-venatoris.mjs,bogenpruefung.mjs,bogenpruefung-ansicht.mjs,wurfphysik.mjs,jagdspiele.mjs,jagdspiele-ansicht.mjs,waffengang.mjs,waffengang-ansicht.mjs,tjost.mjs,tjost-ansicht.mjs,kirchenspiele.mjs,kirchenspiele-ansicht.mjs,nachtwache.mjs,nachtwache-ansicht.mjs} "$stage/integration/squire/"
+          cp integration/squire/{book-catalog.mjs,book-special-editions.mjs} "$stage/integration/squire/"
           ARCANE_RESEARCH_SHA="$(tr -d '[:space:]' < integration/spellcraft/ports/ARCANE_RESEARCH_PIN)" node integration/spellcraft/ports/stage-research-runtime.cjs "$stage"
           test -s "$stage/data/spellcraft-workshop-runtime.mjs"
           test -s "$stage/integration/arcane-research/core/index.html"
