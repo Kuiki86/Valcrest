@@ -1076,7 +1076,7 @@ function wmButtons(ws,t){if(!t)return'';const sh=S.inv.items.filter(i=>i.placed&
  return`<div class="small mute" style="margin:6px 2px 2px">Waffentechniken</div>`+L.map(o=>`<button class="bt-item" data-a="wmT" data-u="${o.w.uid}" data-t="${o.x.id}" ${o.why?'disabled':''} title="${esc(o.x.d)}"><span>${{I:'Ⅰ',II:'Ⅱ',S:'✦',M:'★',P:'➶'}[o.k]} ${esc(o.x.n)}</span><span class="bt-cost">${esc(o.why||o.x.d)}</span></button>`).join('')}
 function wmRun(uid,tid){const c=C(),w=S.inv.items.find(i=>i.uid===uid),t=target();if(!c||!w||!t)return false;const o=wmList(w,t).find(o=>o.x.id===tid);if(!o||o.why)return false;
  if(!o.x.stance&&tid!=='schildstoss'&&(IT[w.def].ammo&&!M().ammo[w.uid]))return false;
- const hb=c.wmHitT;const r=o.x.run(w,t);if(r===false)return false;e2('tech',{id:tid,w,t,hit:c.wmHitT!==hb}); // ungültig: keine Kosten
+ const hb=c.wmHitT,fxv=fxOpen('t:'+tid,{tech:1,...(o.x.stance?{self:1}:{})});const r=o.x.run(w,t);if(r===false){fxDrop(fxv);return false}fxClose(fxv);if(fxv&&!fxv.self&&!fxv.ids.length){fxv.ids=[t.id];fxv.miss=1}e2('tech',{id:tid,w,t,hit:c.wmHitT!==hb}); // ungültig: keine Kosten
  c.wmU=c.wmU||{};c.wmU[o.x.id]=c.round;if(o.k==='I'||o.k==='II')c.wmU[o.wc+o.k]=c.round;if(o.k==='S')c.wmSig=1;if(o.k==='M')c.wmMaster=1;
  if(o.x.stance||tid==='schildstoss'){if(o.wc==='schild')wmShieldXP()}
  clog(`Technik: ${o.x.n}.`);return true}

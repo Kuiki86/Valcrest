@@ -502,6 +502,8 @@ button.ilink:focus-visible{outline:2px solid #7ff3e8;outline-offset:2px;border-r
 .bt-plate.me{border-radius:10px 10px 2px 10px}
 .bt-hero.hurt{animation:shake .45s}.bt-hero.hurt .bt-por{animation:flash .45s}
 .bt-fx{position:absolute;inset:0;pointer-events:none;z-index:5}.bt-vfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* Kampfeffekte (08a): Bodenebene unter den Figuren, obere Ebene unter Schadenszahlen; die LP-Tafeln bleiben frei. */
+.bt-kfx{position:absolute;pointer-events:none}.bt-kfx.boden{z-index:6}.bt-plates{position:relative;z-index:1}
 .bt-pop{position:absolute;transform:translate(-50%,-50%);font:800 24px/1 Inter,sans-serif;color:#fff;text-shadow:0 2px 0 #000,0 0 8px #000;animation:popup 1.2s ease-out forwards;white-space:nowrap}
 .bt-pop.dmg{color:#ffdede}.bt-pop.heal{color:#8dffb4}.bt-pop.miss{color:#d0d8dc;font-size:17px}
 .bt-pop.cond{color:#ffd86b;font-size:13px;letter-spacing:.3px}
@@ -593,7 +595,7 @@ button.ilink:focus-visible{outline:2px solid #7ff3e8;outline-offset:2px;border-r
 @keyframes slash{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-10deg)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2) rotate(0)}}
 @keyframes implode{0%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(.2)}}
 @keyframes flick{50%{filter:brightness(1.6) hue-rotate(-15deg)}}
-@keyframes flashw{0%,100%{filter:none}40%{filter:brightness(2.2) saturate(.2)}}
+@keyframes flashw{0%,100%{filter:none}40%{filter:brightness(1.22) saturate(.85)}}
 @keyframes lunge{0%,100%{transform:none}40%{transform:translate(14px,-12px) scale(1.06)}}
 @keyframes elunge{0%,100%{transform:none}40%{transform:translate(-10px,14px) scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.bt-el,.bt-stage.flashw,.bt-hero.lunge .bt-por,.bt-foe.elunge .bt-img{animation:none;display:none}}
@@ -1731,6 +1733,7 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/app/06-nebengeschichten-raetsel.js" data-vc-release-source></script>
 <script src="data/app/07-systeme-klang.js" data-vc-release-source></script>
 <script src="data/app/08-oberflaeche.js" data-vc-release-source></script>
+<script src="data/app/08a-kampfeffekte.js" data-vc-release-source></script>
 <script src="data/app/09-start.js" data-vc-release-source></script>
 </body>
 </html>
