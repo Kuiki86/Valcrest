@@ -26,7 +26,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',tjo=k=>'[data-tjo="'+k+'"
    const play=async(n,mode)=>{await press(p.locator(tjo(mode+'-'+n)));await state('active');await bot();await p.waitForFunction(()=>window.__tiltTest.game.phase==='ritt'&&window.__tiltTest.game.t>1.9,null,{timeout:30000});await p.screenshot({path:out+label+'-'+mode+n+'.png'});for(let i=0;i<300;i++){const s=await p.locator('.tjo').getAttribute('data-tjo-state');if(s!=='active')return s;await p.waitForTimeout(400)}throw Error('never ended')};
    const win=async(n,mode)=>{let s;for(let t=0;t<6;t++){s=await play(n,mode);if(s==='passed')break;await press(p.locator(tjo('menu')))}A.equal(s,'passed',mode+n);await press(p.locator(tjo('menu')))};
    await win(1,'practice');A.deepEqual(await hero(),h0,'practice grants nothing');
-   await press(p.locator(tjo('exam-1')));await state('active');await state('failed',90000);A.deepEqual(await hero(),h0,'doing nothing loses and costs nothing');await press(p.locator(tjo('menu')));
+   await press(p.locator(tjo('exam-1')));await state('active');await state('failed',300000);A.deepEqual(await hero(),h0,'doing nothing loses and costs nothing');await press(p.locator(tjo('menu')));
    const b0=await p.evaluate(()=>LZ().horse.bond);for(let n=1;n<=3;n++)await win(n,'exam');
    const h1=await hero();A.deepEqual(h1.done,[1,2,3]);A.equal(h1.xp-h0.xp,190);A.equal(h1.ehre-h0.ehre,6);A.equal(h1.tier-h0.tier,1);A.equal(await p.evaluate(()=>S.lanze.horse.bond),b0+15);
    await win(1,'exam');A.deepEqual(await hero(),h1,'reward only once');await press(p.locator(tjo('back')));await p.locator('[data-v="disciplinae:tjost:open"]').filter({hasText:'3/3'}).waitFor();

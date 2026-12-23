@@ -1508,6 +1508,18 @@ Selbst festgelegt (bitte prüfen): die 18 Gerichtsfälle mit namenlosen Figuren,
 
 Tests: `integration/squire/kirchenspiele.test.mjs`, `tests/squire-church-browser.cjs`.
 
+## 111 · Prüfungen der Wildnis: Unterschlupf, Tiergefährte, Pfeile (23.12.2026, Autor: „mach mit dem Update für Jäger, Paladin und Ritter selbstständig weiter“)
+
+- **Vor dem Sturm** (WILD-L08/L09): Platz nach dem Boden wählen, Äste von Punkt zu Punkt ziehen, mit Laub decken. Danach fällt echter Regen; der Wind steht schräg und dreht in Stufe III. Bett und Feuer müssen durchhalten. Lose Äste fallen, flache Dächer tropfen.
+- **Tiergefährte** (WML-03/04): Halten schleicht an, Loslassen, sobald das Tier den Kopf hebt. Nach dem Futter vier Zeichen als Gesten: Folgen, Warten, Bewachen, Unterstützen, passend zur Lage.
+- **Der richtige Pfeil** (WML-05/06): Spitze, Zusatz und Feder passend zum Ziel zusammensetzen. In Stufe III nur noch nach dem Aussehen.
+- Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Überleben, Tierkunde oder Wahrnehmung +1.
+- Das gezähmte Tier ist eine Übung. Es entsteht kein neuer Begleiter im Spielstand, das bestehende Begleitersystem bleibt unverändert.
+
+Selbst festgelegt (bitte prüfen): Plätze, Lagen und Ziele, Zuordnung der Pfeilteile, Belohnungen. Offen: Soll nach Stufe III ein echter Tiergefährte möglich werden?
+
+Tests: `integration/squire/wildnisspiele.test.mjs`, `tests/squire-wild-browser.cjs`. Die neueren Prüfungen laufen in einem eigenen CI-Auftrag („exams“).
+
 ## 119 · Hextech-Maschine: Schwungwerk (23.12.2026, Autor: „Beschleunigungsringe, trampolinartige Maschinen, Kugeln mit viel oder wenig Masse, die abprallen, Wippen oder Räder, wo Kugeln reinpassen, wie beim Spiel Slotter“)
 
 - Vierte Kammer mit sechs Rätseln, offen nach drei gelösten Rätseln der Schwungkammer. Die zwölf bisherigen Rätsel bleiben unverändert.

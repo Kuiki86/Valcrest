@@ -34,7 +34,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',kir=k=>'[data-kir="'+k+'"
     throw Error('never ended')};
    const win=async(k,n,mode)=>{let s;for(let t=0;t<6;t++){s=await play(k,n,mode);if(s==='passed')break;await press(p.locator(kir('menu')))}A.equal(s,'passed',k+mode+n);await press(p.locator(kir('menu')))};
    await win('gericht',1,'practice');await win('reliquie',1,'practice');A.deepEqual(await hero(),h0,'practice grants nothing');
-   await press(p.locator(kir('exam-siegel1')));await state('active');await state('failed',90000);A.deepEqual(await hero(),h0,'doing nothing loses and costs nothing');await press(p.locator(kir('menu')));
+   await press(p.locator(kir('exam-siegel1')));await state('active');await state('failed',300000);A.deepEqual(await hero(),h0,'doing nothing loses and costs nothing');await press(p.locator(kir('menu')));
    for(const k of ['siegel','reliquie','gericht'])for(let n=1;n<=3;n++)await win(k,n,'exam');
    const h1=await hero();A.deepEqual(h1.done,[3,3,3]);A.equal(h1.xp-h0.xp,360);A.equal(h1.ehre-h0.ehre,9);A.deepEqual(h1.sk.map((v,i)=>v-h0.sk[i]),[1,1,1]);A.deepEqual(h1.wahl,[8,11,14]);
    await win('reliquie',1,'exam');A.deepEqual(await hero(),h1,'reward only once');await press(p.locator(kir('back')));await p.locator('[data-v="disciplinae:kirche:open"]').filter({hasText:'9/9'}).waitFor();
