@@ -525,11 +525,22 @@ const SPELLCRAFT_CORE_FAMILIES=['strengthening','vitality','transformation','ana
 function spellcraftPersonalRank(e){let used=coreRank(e?.effectId);if(e?.family==='transformationFusion')used=Math.min(used,coreRank(spellcraftCombatEngines()?.transformation?.core)-1);return Math.max(1,e.rank,Math.min(SPELLCRAFT_CORE_FAMILIES.includes(e?.family)?5:4,used))}
 function spellcraftCoreUse(e){if(!e?.effectId)return;const h=H(),a=coreRank(e.effectId);h.coreXp??={};h.coreXp[e.effectId]=(h.coreXp[e.effectId]||0)+1;const b=coreRank(e.effectId);
  if(b>a){const t=`${e.name}: Meisterschaft „${SPM[b][1]}“ (Rang ${['I','I','II','III','IV','V'][b]})`;if(S.combat)clog('✦ '+t);toast(t)}}
+// Kampfeffekt (08a) eines erforschten Zaubers: Ziele aus Treffern, sonst aus der Auswahl (Gegner, Feld) oder dem Ziel.
+const SPELLCRAFT_FX_FOE=['structure','structureFusion','corrosion','analysis','insight','tracking','command','commandFusion','stasis','infection','bann'];
+function spellcraftFx(v,e,choice){if(!v)return;fxClose(v);const c=C(),x=typeof choice==='string'?choice:'',m=/(?:^|:)(\d+):(\d+)$/.exec(x);
+ if(e.family==='structureFusion')v.fx=spellcraftStructureSpec(e)?.effect==='repair'?'s:016':'s:015';
+ if(e.family==='aura'&&c?.scAura){v.holy='a:'+c.scAura.effect;v.r=c.scAura.rank+1;v.self=1;return}
+ if(e.family==='vitalityFusion')v.holy='v:'+H().spellcraftVitality?.effect;
+ if(e.family==='elementShield')v.el=c?.spellcraftShield?.element||'arkan';
+ let oid=x;if(x[0]==='{'){try{oid=JSON.parse(x).objectId}catch(_){}}const ob=oid&&c?.g?.combat2?.objects?.find(q=>q.instanceId===oid)||c?.en.find(q=>q.id===x&&q.hp<=0&&q.x!=null);
+ if(ob)v.cell=[ob.x,ob.y];if(m)v.cell=[+m[1],+m[2]];if(/^(pull|push):/.test(x))v.mode=x.slice(0,4);
+ if(v.ids.length||v.cell)return;const foe=c?.en.find(q=>q.id===x)||(SPELLCRAFT_FX_FOE.includes(e.family)?target():null);
+ if(foe)v.ids=[foe.id];else v.self=1}
 function spellcraftPersonalCast(discoveryId,choice){const row=spellcraftPersonalSpells().find(([k])=>k===discoveryId);if(!C()||!row)return false;
  if(!['structure','structureFusion','corrosion','seal','sealFusion','spatial','spatialFusion','corpse','corpseFusion','fieldFusion','single','ritual','speech','aura','locate','curseSight'].includes(row[1].family)&&!(row[1].family==='double'&&choice==='veil'))spellcraftVeilBreak();
  if(C().spellcraftForm){clog('In Tiergestalt kannst du nicht zaubern.');return false}
  if(C().scNull){clog('Solange deine Nullzone besteht, kannst du nicht zaubern.');return false}
- const done=spellcraftPersonalCastRun(discoveryId,{...row[1],rank:spellcraftPersonalRank(row[1])},choice);if(done){spellcraftCoreUse(row[1]);if(row[1].family!=='signalFusion'&&typeof spellcraftSignalPulse==='function')spellcraftSignalPulse(C(),'hero',C()?.g?.h)}return done}
+ const fxv=fxOpen('s:'+row[1].effectId,{fam:row[1].family,el:'arkan'});const done=spellcraftPersonalCastRun(discoveryId,{...row[1],rank:spellcraftPersonalRank(row[1])},choice);if(done)spellcraftFx(fxv,row[1],choice);else fxDrop(fxv);if(done){spellcraftCoreUse(row[1]);if(row[1].family!=='signalFusion'&&typeof spellcraftSignalPulse==='function')spellcraftSignalPulse(C(),'hero',C()?.g?.h)}return done}
 // Actual native arena event. Sound itself does not damage, reveal targets, or impose a status.
 function spellcraftSoundAnchor(c,x,y,rank){return !!c?.g&&Number.isInteger(x)&&Number.isInteger(y)&&inG(x,y)&&cheb(...c.g.h,x,y)<=spellcraftCombatEngines().acoustic.geometry.coreRange(rank)}
 function spellcraftSoundMedium(c){return c?.g?.medium!==false} // Current Valcrest arenas have air/water; only explicit host absence suppresses sound.

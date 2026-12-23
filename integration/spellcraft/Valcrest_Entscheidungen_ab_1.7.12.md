@@ -1650,6 +1650,18 @@ Selbst festgelegt (bitte prüfen): Kristallwerte 1, 2, 3, 4, 6, 8 und 12 Ω mit 
 
 Tests: `mana-labyrinth.test.cjs` (14 Stufen mit je 200 Labyrinthen), `hosted-arcane-browser.contract.py`.
 
+## 128 · Fusionszauber mit eigenen Formen (23.12.2026, Autor: „beim Drachen könnte der Drache in einem X-Pattern Dive Bombs machen und in seiner Flugbahn alles in Brand setzen, Hauptschaden bleibt x Mittelpunkt“, „an den Ideen orientieren, dass besondere Fusionskerne auch noch Besonderheiten bekommen“)
+
+- Jeder der zehn Fusionskerne hinterlässt ein eigenes Bodenfeld (Brandspur, Weihefeuer, Lava, Blitzfeld, Giftschwaden, Seelenreif, Dampfschwaden, Leerenriss, Blutranken, Sternsplitter). Einfache Kerne bleiben unverändert.
+- **Form bestimmt den Ort:** Geschoss und Berührung am Ziel, Strahl auf der ganzen Bahn und ein Feld weiter, Kegel im Kegel, Fläche auf fünf Feldern, Falle beim Opfer, Wirbelsturm unter dem Ziel, Schlange auf ihrer Spur.
+- **Drache:** fliegt je Kern ein festes Muster durch das Ziel. Feuersturm und Leerenblitz im X, Heiliges Feuer im Kreuz (je zwei Sturzflüge), Gewitter zweimal im Zickzack, Sternenfall dreimal im Stern, Lavastrom und Blutdornen im Ring, Giftnebel über neun Felder, Seelenfrost und Dampfstoß durch die dichteste Reihe. Der Hauptschaden im Mittelpunkt bleibt in der Summe gleich und verteilt sich auf die Sturzflüge.
+- **Besonderheiten:** Weihefeuer heilt den Helden in der Nähe, Blutranken heilen je Opfer, der Leerenriss zieht Gegner zur Mitte, Dampfstoß stößt sie zurück.
+- Felder treffen nur Gegner, einmal zu Beginn der Gegnerphase. Brennbare und leitende Gegenstände auf den Feldern reagieren nach den vorhandenen Arenaregeln.
+
+Selbst festgelegt (bitte prüfen): 1W4 bis 1W8 je Runde plus ein Viertel der Stufe, 1 bis 3 Runden Dauer, halber Schaden auf der Strahlbahn, 55 % auf der Flugbahn des Drachen, die Muster der neun übrigen Kerne.
+
+Tests: `combat-fusionszauber-browser.cjs`, `combat-kampfeffekte-browser.cjs`.
+
 ## 125 · Der wahre Name, das Rosenfenster, das reine Wasser (23.12.2026, aus den Vorschlägen für Lehren ohne eigenes Spiel)
 
 - **Der wahre Name** (Dämonologie, Exorzismus): Zeugnisse lesen, daraus den Namen des Schattens aus Silben legen und aussprechen. Genau ein Name passt zu allen Zeugnissen, keines ist überflüssig. Ein falscher Name löscht eine von drei Kerzen und verrät, wie viele Silben richtig sitzen. Später verdeckt der Schatten Zeugnisse (antippen wischt ihn fort) und vertauscht Silben. Ziel ist, den Menschen zu befreien, nicht ihn zu bekämpfen.

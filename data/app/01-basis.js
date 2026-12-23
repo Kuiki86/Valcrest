@@ -1126,7 +1126,7 @@ function btInfoText(id){const c=C();if(!c)return null;const [k,a,b]=String(id).s
 function btInfoModal(id){const x=btInfoText(id);return x?`<h2>${esc(x.n)}</h2><p class="small mute" style="margin:0 0 10px">${esc(x.sub)}</p><p>${esc(x.d)}</p>${x.use?`<p class="small mute">${esc(x.use)}</p>`:''}${x.why?`<p class="small err">Gerade nicht möglich: ${esc(x.why)}.</p>`:''}<button data-a="close">Schließen</button>`:'<p>Keine Erklärung vorhanden.</p><button data-a="close">Schließen</button>'}
 function wmRun(uid,tid){const c=C(),w=S.inv.items.find(i=>i.uid===uid),t=target();if(!c||!w||!t)return false;const o=wmList(w,t).find(o=>o.x.id===tid);if(!o||o.why)return false;
  if(!o.x.stance&&tid!=='schildstoss'&&(IT[w.def].ammo&&!M().ammo[w.uid]))return false;
- const hb=c.wmHitT;const r=o.x.run(w,t);if(r===false)return false;e2('tech',{id:tid,w,t,hit:c.wmHitT!==hb}); // ungültig: keine Kosten
+ const hb=c.wmHitT,fxv=fxOpen('t:'+tid,{tech:1,...(o.x.stance?{self:1}:{})});const r=o.x.run(w,t);if(r===false){fxDrop(fxv);return false}fxClose(fxv);if(fxv&&!fxv.self&&!fxv.ids.length){fxv.ids=[t.id];fxv.miss=1}e2('tech',{id:tid,w,t,hit:c.wmHitT!==hb}); // ungültig: keine Kosten
  c.wmU=c.wmU||{};c.wmU[o.x.id]=c.round;if(o.k==='I'||o.k==='II')c.wmU[o.wc+o.k]=c.round;if(o.k==='S')c.wmSig=1;if(o.k==='M')c.wmMaster=1;
  if(o.x.stance||tid==='schildstoss'){if(o.wc==='schild')wmShieldXP()}
  clog(`Technik: ${o.x.n}.`);return true}
