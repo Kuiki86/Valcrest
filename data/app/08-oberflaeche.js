@@ -442,6 +442,7 @@ function spellView(){const h=H(),slots=runeSlots();
  <div class="card" style="margin-bottom:12px;${ws?'border-color:var(--hex)':''}">${ws?`<b>${WSN[S.loc]}</b><p class="small mute" style="margin:4px 0 0">Hier kannst du Zauber weben und umbauen: ${ws[0]==='*'?'alle Schulen':ws.join(', ')}.</p>`:`<details><summary><b>Keine Werkstatt hier</b> <span class="small mute">· Orte anzeigen</span></summary><p class="small mute" style="margin:6px 0 0">${Object.entries(WSN).map(([k,v])=>'<b>'+DIST[k].n+'</b>: '+v).join('<br>')}</p></details>`}</div>${!b&&S.spells.length<6&&ws?'<button class="pri" data-a="newSp" style="margin:0 0 12px;width:100%">＋ Neuen Zauber weben ('+S.spells.length+'/6)</button>':''}${builder}<div class="grid2 sb-grid" style="margin-top:12px">${list}</div>
  ${spellcraftResearchEntryAvailable()?'<button class="pri" data-a="spellcraftResearchOpen" style="margin:0 0 12px;width:100%">Forschungswerkstatt</button>':''}
  ${hextechHere()?`<button data-a="hextechOpen" style="margin:0 0 12px;width:100%">Hextech-Maschine · ${hextechPassed().length}/12</button>`:''}
+ ${hextechHere()?`<button data-a="alchemyOpen" style="margin:0 0 12px;width:100%">Alchemistenlabor · ${alchemyCount()}/18</button>`:''}
   ${spellcraftPersonalKnown().length?`<section class="sb-native"><h3>Spellcraft-Zauber</h3><div class="grid2 sb-grid">${spellcraftPersonalKnown().map(([k,e,combat])=>sbPersonalCard(k,e,combat)).join('')}</div></section>`:''}
  ${chainHtml}
  <details style="margin-top:18px"><summary><h3 style="display:inline">Fusionskerne</h3> <span class="small mute">(${Object.keys(FUSION).filter(k=>h.cores.includes(k)).length}/${Object.keys(FUSION).length} bekannt)</span></summary><p class="small mute">Neue Fusionskerne erfordern ihren Nexus-Entwicklungsauftrag und die bisherigen Fusionsvoraussetzungen. Abschluss im Arkanum oder am Runenaltar in der Tiefe.</p>${spellcraftNexusHere()?'<button class="sm" data-a="spellcraftNexusOpen">Arcane Nexus öffnen</button>':''}<div class="grid2">${fus}</div></details>
@@ -911,6 +912,7 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'spellcraftNexusKraftComplete':spellcraftCompleteKraftResearch();return;
  case 'spellcraftResearchOpen':spellcraftOpenResearchWorkshop();return;
  case 'hextechOpen':hextechOpen();return;
+ case 'alchemyOpen':alchemyOpen();return;
  case 'spellcraftWorkshopVisit':spellcraftRequestWorkshopVisit();return;
  case 'bEl2':U.b.el2=ds.v||null;break;
  case 'bTrait':{const t=ds.v,b2=U.b;if(b2.traits.includes(t))b2.traits=b2.traits.filter(x=>x!==t);else if(b2.traits.length<2)b2.traits.push(t);else toast('Höchstens 2 Eigenschaften.');break}

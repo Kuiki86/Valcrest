@@ -2036,6 +2036,32 @@ async function hextechOpen(){
   view.mountMachine(root,{mentor:String(S.present?.[0]||'Mutter Wispel').split(',')[0],base:document.baseURI,passed:hextechPassed,onPassed:(id,round)=>hextechReward(owner,slot,mod,data,round),onBack:()=>{closeModal();render();}});
  }catch(e){if(root.isConnected)root.textContent='Die Maschine ist derzeit nicht verfügbar.';}
 }
+/* Alchemistenlabor (decision 112): molecule lattice and laboratory watch. */
+const ALCHEMY_EP=[10,15,25],WATCH_EP=[20,40,60];
+const alchemyPassed=k=>k==='wacht'?[1,2,3].filter(n=>S?.alchemie?.wacht?.[n]):Object.keys(S?.alchemie?.gitter??{});
+const alchemyCount=()=>alchemyPassed('gitter').length+alchemyPassed('wacht').length;
+function alchemyFx(m){if(alchemyPassed('gitter').length>=15)m.checks.Natur=(m.checks.Natur||0)+1;if(S?.alchemie?.wacht?.[3])m.checks.Medizin=(m.checks.Medizin||0)+1;}
+function alchemyReward(owner,slot,mod,data,kind,id,round){
+ const L=kind==='gitter'?data.RAETSEL.find(r=>r.id===id):null;
+ if(owner!==S||slot!==(U.slot||1)||!hextechHere()||round?.status!=='passed'||round.game!==kind||(kind==='gitter'?!L||round.raetsel!==id:kind!=='wacht'||![1,2,3].includes(id)||round.stage!==id))return'Der Spielstand hat sich geändert. Das zählt nicht.';
+ if(vcSaveFork(lkey(slot))||saveGuard(lkey(slot)))return'Spielstandkonflikt. Bitte neu laden.';
+ if(alchemyPassed(kind).includes(id))return'Die Belohnung hast du schon erhalten.';
+ if(L&&!mod.check(L,round.board))return'Dieses Molekül ließ sich nicht bestätigen.';
+ const ch=[],r=tx('alchemie:'+kind+':'+id,{kind,id},()=>{if(kind==='wacht'&&id>1&&!alchemyPassed('wacht').includes(id-1))throw Error('WATCH_ORDER');const A=(S.alchemie??={});(A[kind]??={})[id]=S.day;gainXP(L?ALCHEMY_EP[L.stufe-1]:WATCH_EP[id-1],ch);return {kind,id};},{rev:S.persist.revision});
+ if(r.status!=='ok')return'Das Ergebnis konnte nicht gespeichert werden. Bitte öffne das Labor erneut.';
+ U.mc=null;save();const all=L?alchemyPassed('gitter').length>=15?' Kenner der Stoffe: Natur dauerhaft +1.':'':id===3?' Ruhige Hand im Labor: Medizin dauerhaft +1.':'';
+ S.log.push({who:'sys',text:(L?'Molekülgitter: '+L.namen.join(' und ')+' gebaut.':'Laborwache '+['I','II','III'][id-1]+' bestanden.')+all});return ch.map(c=>c[0]).join(' · ')+all;
+}
+async function alchemyOpen(){
+ if(!hextechHere()||U.busy||$('#modal').classList.contains('on'))return;const owner=S,slot=U.slot||1;
+ modal('<h2>Alchemistenlabor</h2><div data-alchemy><p>Wird geladen …</p></div><div class="row"><button data-a="close">Schließen</button></div>');
+ const root=$('#mbox').querySelector('[data-alchemy]');
+ try{
+  const [view,mod,data]=await Promise.all([import(new URL('integration/spellcraft/ports/alchemie-ansicht.mjs',document.baseURI).href),import(new URL('integration/spellcraft/ports/alchemie-gitter.mjs',document.baseURI).href),import(new URL('integration/spellcraft/ports/alchemie-raetsel.mjs',document.baseURI).href)]);
+  if(owner!==S||!root.isConnected||!$('#modal').classList.contains('on'))return;
+  view.mountAlchemy(root,{mentor:String(S.present?.[0]||'Mutter Wispel').split(',')[0],base:document.baseURI,passed:alchemyPassed,seed:()=>crypto.getRandomValues(new Uint32Array(1))[0],onPassed:(kind,id,round)=>alchemyReward(owner,slot,mod,data,kind,id,round),onBack:()=>{closeModal();render();}});
+ }catch(e){if(root.isConnected)root.textContent='Das Labor ist derzeit nicht verfügbar.';}
+}
 /* Jägerhandwerk (decision 100): fire, quick shooting, forest run; division as above. */
 const HUNT_EP=[20,40,60],HUNT_GAIN={feuer:'Sicheres Feuer: Überleben dauerhaft +1.',schuss:'Schnelle Hand: Initiative dauerhaft +1.',lauf:'Leichter Fuß: Athletik dauerhaft +1.',faehrte:'Fährtenleser: Tierkunde dauerhaft +1.',korb:'Kundiger Sammler: Natur dauerhaft +1.'};
 const huntPassed=k=>[1,2,3].filter(n=>S?.lanze?.jagd?.[k]?.[n]);

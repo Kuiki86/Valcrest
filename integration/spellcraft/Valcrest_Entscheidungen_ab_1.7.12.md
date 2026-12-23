@@ -1518,3 +1518,14 @@ Tests: `integration/squire/kirchenspiele.test.mjs`, `tests/squire-church-browser
 Selbst festgelegt (bitte prüfen): Plätze, Lagen und Ziele, Zuordnung der Pfeilteile, Belohnungen. Offen: Soll nach Stufe III ein echter Tiergefährte möglich werden?
 
 Tests: `integration/squire/wildnisspiele.test.mjs`, `tests/squire-wild-browser.cjs`. Die neueren Prüfungen laufen in einem eigenen CI-Auftrag („exams“).
+
+## 112 · Alchemistenlabor: Molekülgitter und Laborwache (23.12.2026, Autor: „chemhex … wäre ein gutes Spiel zu Molekülbindungen“, „Chemistry survival, ein weiteres Minispiel für Chemistry“)
+
+- Für Magier in der Werkstatt, neben der Hextech-Maschine und im Zauberbuch.
+- **Molekülgitter** (eigenes Spiel auf Sechseckfeldern, 15 Rätsel in drei Kammern): Atome aus der Schale ziehen. Jedes Element hat so viele Arme, wie es Bindungen eingeht (H 1, O 2, N 3, C 4). Bindungen entstehen selbst, auch doppelte und dreifache. Offene Arme kreisen als Funken um das Atom. Von Wasserstoff über Ethanol und Dimethylether (gleiche Atome, anderer Stoff) bis zum Benzolring.
+- **Laborwache** (Überlebensspiel, drei Stufen): Säureschlamm, Laugenschlamm, Glutling, Fettteufel, Rostkäfer und Weißbrenner kriechen auf den Versuch zu. Lauge, Säure, Wasser oder Sand wirken wie in der Wirklichkeit; Wasser auf brennendes Fett oder Magnesium macht es schlimmer. Zwischen den Wellen eine von drei Hilfen wählen.
+- Rätsel einmal 10/15/25 EP je Kammer, alle fünfzehn: Natur +1. Wache einmal 20/40/60 EP je Stufe, Stufe III: Medizin +1. Jedes Molekül wird vor der Belohnung nachgerechnet.
+
+Selbst festgelegt (bitte prüfen): Auswahl der Moleküle, Namen der Wesen, Tempo, Belohnungen, Zugang nur für Magier. Die Alchemica-Lehren bleiben unverändert.
+
+Tests: `integration/spellcraft/ports/alchemie.test.mjs`, `tests/alchemie-browser.cjs`.
