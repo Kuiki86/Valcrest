@@ -79,6 +79,14 @@ Lehrwerk der Magistra Livia Thalwen (Arkanum). Alle zehn Bände stehen in jeder 
 
 Brauwirkungen in den Büchern sind Überlieferung, keine Spielregeln; reale Pflanzen sind keine Anleitung zur Anwendung.
 
+## Bestiarium Valcrestis
+
+| Band | Fundort | DM-Hinweis |
+|---|---|---|
+| I – Bestiae Silvestres (Standardausgabe) | Gildenring, Gasse der Buchhändler | Naturkunde des Magisters Aldric von Dornhain. Silberwolf, Moosrücken, Sternenhirsch und Nebelfuchs sind unbestätigte Berichte: nicht als Begegnung einführen. Lesen gibt keinen Skill, kein Rezept und kein Echo. |
+
+Weitere Ausgaben und Belohnungen sind nur vorgeschlagen (`docs/buecher/BESTIARIUM_I_ABGLEICH.md`).
+
 ## Stadtteil-Bibliotheken, Schulen und Archive
 
 Einzelne Bände stehen zusätzlich in den Bibliotheken, Schulen und Archiven der Stadtteile. Sucht die Figur dort, bietet das Spiel höchstens drei davon an; bei der nächsten Suche kommen andere.
@@ -93,7 +101,7 @@ Einzelne Bände stehen zusätzlich in den Bibliotheken, Schulen und Archiven der
 | Kirchenbezirk, Klosterschule | Chronica Obscura III |
 | Kronhügel, Hofarchiv | Chronica Magorum III; Chronica Obscura II |
 | Kronhügel, Freie Kampfschule Viktors | Chronica Magorum II |
-| Gildenring, Gasse der Buchhändler | Chronica Magorum VII; Chronica Obscura VI |
+| Gildenring, Gasse der Buchhändler | Chronica Magorum VII; Chronica Obscura VI; Herbarium Valcrestis II; Bestiarium Valcrestis I |
 | Gildenring, Haus der Schreiber | Chronica Obscura V |
 | Hafen, Kartenhaus der Kapitäne und Seemannsgilde | Chronica Magorum IV; Chronica Obscura VI |
 | Messingviertel, Hextech-Werkstätten | Chronica Magorum V |
