@@ -3,6 +3,7 @@
  * laboratory interactions. Host callback owns completion and help. No save,
  * grant, inventory, physical execution, or self-installation in this script.
  */
+const VcAdapterUrl=document.currentScript?.src??'';
 /* Touch controls for every laboratory (Decision 103). Presentation only.
  * The original selects stay the single source of the answer: they lie
  * transparent beneath the touch parts, keep keyboard and screen reader access
@@ -304,9 +305,9 @@ const VcWave=(()=>{
    .vc-lab-art .vc-scene-note{font-size:.8rem;color:#ead7b3;margin:4px 0}
    @media(max-width:480px){.vc-lab-banner img{max-height:100px}.vc-lab-art .chart{max-height:none}.vc-lab-art .deep-toolbar button{flex:1 1 44%}.vc-lab-art .slots{grid-template-columns:1fr}}
    @media(prefers-reduced-motion:reduce){.vc-lab-art *{animation:none!important;scroll-behavior:auto!important}}
-  `+VcTouch.css+VcWave.css;document.head.append(style);document.body.classList.add('vc-lab-art');
+  `+VcTouch.css+VcWave.css+(typeof VcLight!=='undefined'?VcLight.css:'');document.head.append(style);document.body.classList.add('vc-lab-art');
   const image=(name)=>{const img=document.createElement('img');img.src=base+name+'.webp';img.alt='';img.setAttribute('aria-hidden','true');img.draggable=false;return img;};
-  const visual=$('visual'),notice=$('notice');let sceneOffset=0,drawerOpen=false,game=null;
+  const visual=$('visual'),notice=$('notice');let sceneOffset=0,drawerOpen=false,game=null,light=null;
   const rememberDrawer=e=>{if(e.target.classList?.contains('vc-advanced-experiment')&&e.target.isConnected)drawerOpen=e.target.open;};visual.addEventListener('toggle',rememberDrawer,true);
   const rememberScroll=e=>{if(e.target.classList?.contains('vc-scene-scroll'))sceneOffset=e.target.scrollLeft;};visual.addEventListener('scroll',rememberScroll,true);
   function enhance(){
@@ -320,6 +321,12 @@ const VcWave=(()=>{
    VcTouch.install($('controls'),()=>M.evaluate(p,a).measurement?.edges);
    VcTouch.tidy(visual,$('controls'),drawerOpen);
    // The Nexus preview borrows this discipline's art while another task stays loaded.
+   if(prefix==='OPT'&&p.taskId===taskId&&typeof VcLight!=='undefined'&&VcLight.tasks.includes(taskId)){
+    const selects=[...$('controls').querySelectorAll('select')];
+    if(selects.length&&(light?.spec!==p||light.selects[0]!==selects[0])){if(light?.spec!==p){light?.dispose();light=VcLight.mount({p,selects,before:$('controls'),busy:()=>$('submit').disabled,read:()=>{const r=M.evaluate(p,a);return {p,a,ok:r.ok,d:r.diagram,m:r.measurement};}});}else light.rewire(selects);if(light)light.selects=selects;}
+    // The chamber shows what the schematic drawings showed; tables stay, drawings join the drawer.
+    const drawer=visual.querySelector('.vc-advanced-experiment'),lab=visual.querySelector(':scope > .deep-lab');if(light&&drawer){if(lab){lab.before(drawer);drawer.append(lab);}for(const n of [...visual.children])if(n!==drawer&&(n.tagName==='svg'||n.querySelector?.('svg')||n.classList.contains('vc-scene-note')))drawer.append(n);if(visual.lastChild!==drawer)visual.append(drawer);}
+   }
    if(taskId==='ARC-001'&&p.taskId==='ARC-001'){
     const selects=[...$('controls').querySelectorAll('select')];$('controls').classList.add('vcw-behind');
     if(selects.length===2&&(game?.spec!==p||game.selects[0]!==selects[0])){const fresh=game?.spec!==p;if(fresh){game?.dispose();game=VcWave.mount({p,selects,before:$('controls'),submit:$('submit'),say:text=>put('notice',text)});}else game.rewire(selects);game.selects=selects;}
@@ -328,6 +335,7 @@ const VcWave=(()=>{
     $('readout').classList.toggle('vcw-raw',true);
    }
   }
+  if(prefix==='OPT'&&typeof VcLight==='undefined'&&VcAdapterUrl){const s=document.createElement('script');s.src=new URL('hosted-light-chamber.js',VcAdapterUrl).href;s.onload=()=>{if(!style.isConnected)return;style.textContent+=VcLight.css;enhance();};document.head.append(s);}
   const obs=new MutationObserver(()=>{enhance();const text=notice.textContent;
    const good=/^(Forschungsprüfung bestätigt\.|Gut gemacht\.|Übung gelöst\.)/.test(text),bad=/^(Prüfung nicht bestanden\.|Noch nicht ganz\.)/.test(text);
    const old=notice.previousElementSibling?.classList.contains('vc-result-seal')?notice.previousElementSibling:null;
@@ -337,7 +345,7 @@ const VcWave=(()=>{
   // Observe only replacement of control rows, not generated outputs: no
   // recursive redraws or additional model writes.
   enhance();
-  return ()=>{obs.disconnect();game?.dispose();$('controls').classList.remove('vcw-behind');$('readout').classList.remove('vcw-raw');visual.removeEventListener('toggle',rememberDrawer,true);visual.removeEventListener('scroll',rememberScroll,true);for(const wrapper of visual.querySelectorAll('.vc-scene-scroll'))wrapper.replaceWith(...wrapper.childNodes);for(const n of visual.querySelectorAll('.vc-scene-note'))n.remove();banner.remove();style.remove();document.body.classList.remove('vc-lab-art');for(const n of main.querySelectorAll('.vc-result-seal'))n.remove();};
+  return ()=>{obs.disconnect();game?.dispose();light?.dispose();$('controls').classList.remove('vcw-behind');$('readout').classList.remove('vcw-raw');visual.removeEventListener('toggle',rememberDrawer,true);visual.removeEventListener('scroll',rememberScroll,true);for(const wrapper of visual.querySelectorAll('.vc-scene-scroll'))wrapper.replaceWith(...wrapper.childNodes);for(const n of visual.querySelectorAll('.vc-scene-note'))n.remove();banner.remove();style.remove();document.body.classList.remove('vc-lab-art');for(const n of main.querySelectorAll('.vc-result-seal'))n.remove();};
  }
  function mount({launch,submitAnswer,requestHelp,newId,onClose=()=>{}}){
   const scalarKey={weigh:'slot',mirror:'slot',nodeRead:'other'}[launch?.scalar];

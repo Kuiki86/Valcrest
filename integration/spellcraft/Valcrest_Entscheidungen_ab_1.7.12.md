@@ -1473,3 +1473,12 @@ Tests: `hosted-arcane-browser.contract.py` legt die Ringe wirklich, `native-rese
 Selbst festgelegt (bitte prüfen): Rätsel, Namen, Belohnung, Zugang nur für Magier. Die Prüfung MEC-009 bleibt unverändert.
 
 Tests: `hextech-maschine.test.mjs` (jede Lösung nachgerechnet, mit Spielraum), `hextech-maschine-browser.cjs`.
+
+## 108 · Lichtkammer für Optica (23.12.2026, Autor: „die Optica-Versuche sollten auch durch Partikeleffekte für das Licht aufgehübscht werden und insgesamt hübscher und magischer“)
+
+- Alle 14 Optica-Lehren haben jetzt eine gemeinsame Lichtkammer mit glühenden Strahlen und wandernden Lichtpartikeln: Spiegelweg, Schatten, Brechung, Farbmischung, Prisma, Linsen, Fernrohr, Strahlteiler, Lichtleiter, Überlagerung, Sichtfenster.
+- Jeder Strahl wird aus den Messwerten der unveränderten Lehre gezeichnet. Wo die Zeichnung etwas vergrößert (Aufspaltung im Prisma), steht es dabei.
+- Spiegel, Lampen und Linsen lassen sich im Bild antippen, Lichtquelle, Linse und Schirm ziehen. Die Felder darunter bleiben als zweite Bedienung. Auf dem Handy bleibt das Bild beim Scrollen oben stehen.
+- Die alten Schaltzeichnungen liegen in „Weitere Experimente und Messreihen“.
+
+Tests: `hosted-arcane-browser.contract.py`.
