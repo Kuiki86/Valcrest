@@ -69,7 +69,7 @@ try:
             errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
             page.expose_function('vcReviewSubmit',lambda q:call('submit',q))
             page.expose_function('vcReviewHelp',lambda q:call('help',q))
-            page.set_content(html);page.add_script_tag(path=str(ports/'hosted-light-chamber.js'));[page.add_script_tag(path=str(ports/f)) for f in ('hosted-spark-chamber.js','hosted-heat-chamber.js','hosted-brew-chamber.js','hosted-forge-chamber.js','hosted-garden-chamber.js','hosted-force-chamber.js','hosted-sphere-chamber.js')];page.add_script_tag(path=str(ports/'hosted-arcane-presenter.js'))
+            page.set_content(html);page.add_script_tag(path=str(ports/'hosted-light-chamber.js'));[page.add_script_tag(path=str(ports/f)) for f in ('hosted-spark-chamber.js','hosted-mana-maze.js','hosted-heat-chamber.js','hosted-brew-chamber.js','hosted-forge-chamber.js','hosted-garden-chamber.js','hosted-force-chamber.js','hosted-sphere-chamber.js')];page.add_script_tag(path=str(ports/'hosted-arcane-presenter.js'))
             for case in cases:
                 launch=case['launch']
                 try:
@@ -111,6 +111,18 @@ try:
                         now=[float(page.locator('#controls select').nth(i).input_value()) for i in (0,1)];aim=(6,15) if now!=[6,15] else (4,10)
                         page.mouse.move(box['x']+(60+now[0]*15)*k,box['y']+(300-now[1]*7)*k);page.mouse.down();page.mouse.move(box['x']+(60+aim[0]*15)*k,box['y']+(300-aim[1]*7)*k,steps=5);page.mouse.up()
                         assert [float(page.locator('#controls select').nth(i).input_value()) for i in (0,1)]==list(aim)
+                    if launch['taskId']=='ELE-002': # the mana maze beside the lesson: the empty maze stays shut, the right crystals wake the heart
+                        held=page.evaluate("[...document.querySelectorAll('#controls select')].map(s=>s.value)");page.locator('.vcl-wild').click()
+                        for level in range(1,4):
+                            assert page.locator('.vcm').inner_text().startswith(f'Mana-Labyrinth {level}')
+                            page.wait_for_function("document.querySelector('.vcm canvas').clientWidth>100");page.wait_for_timeout(250)
+                            start=page.get_by_role('button',name='Start');start.click();assert 'versperrt' in page.locator('.vcm p').inner_text()
+                            todo=page.evaluate("()=>{const m=document.querySelector('.vcm canvas').maze;return m.board.answer.map((i,n)=>[m.home(i),m.at(n)])}");board=page.locator('.vcm canvas').bounding_box()
+                            for a,z in todo:
+                                page.mouse.move(board['x']+a[0]*board['width'],board['y']+a[1]*board['height']);page.mouse.down();page.mouse.move(board['x']+z[0]*board['width'],board['y']+z[1]*board['height'],steps=4);page.mouse.up()
+                            start.click();page.get_by_role('button',name='Nächstes Labyrinth').click(timeout=15000)
+                        page.get_by_role('button',name='Zurück zur Lehre').click();assert page.locator('.vcm').count()==0
+                        assert page.evaluate("[...document.querySelectorAll('#controls select')].map(s=>s.value)")==held
                     if launch['taskId']=='ELE-001': # a tap on a section lays the bridge there, a tap on the seal closes it
                         box=page.locator('.vcl canvas').bounding_box();k=box['width']/640
                         page.mouse.click(box['x']+450*k,box['y']+110*k);assert page.locator('#controls select').first.input_value()=='3'

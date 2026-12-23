@@ -153,13 +153,15 @@ const VcLight=(()=>{
    if(won>0&&won<1){won=Math.min(1,won+dt*1.1);c.save();c.globalCompositeOperation='lighter';c.strokeStyle='rgba(255,226,150,'+(1-won)*.8+')';c.lineWidth=3+20*(1-won);c.beginPath();c.arc(W2/2,H2/2,won*W2*.8,0,7);c.stroke();c.restore()}};
   fresh();requestAnimationFrame(loop);cv.focus({preventScroll:true});return {dispose(){over=true;box.remove()}};
  }
+ // Endless games beside a lesson: a button below its chamber opens them.
+ const PLAY={'OPT-002':['Zufallskammer: freies Spiel',(...a)=>free(...a)]},play=(ids,name,open)=>{for(const id of ids)PLAY[id]=[name,open]};
  // Other disciplines bring their own scenes and hall (Decision 114).
  const HALLS={OPT:['n2-background-OPT.webp','Lichtkammer']};
  const add=(scenes,art,name)=>{for(const [id,s] of Object.entries(scenes)){SCENES[id]=s;HALLS[id.slice(0,3)]=[art,name]}};
  function mount({p,read,selects,before,busy}){
   const scene=SCENES[p.taskId];if(!scene)return null;const [art,name]=HALLS[p.taskId.slice(0,3)];const box=document.createElement('div'),cv=document.createElement('canvas'),c=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   box.className='vcl';cv.setAttribute('role','img');cv.setAttribute('aria-label',name+'. Alle Bauteile lassen sich auch über die Felder darunter einstellen.');box.append(cv);before.before(box);const hall=new Image();hall.src='visuals/lab-art/'+art;
-  let wild=null;if(p.taskId==='OPT-002'){const b=document.createElement('button');b.type='button';b.className='vcl-wild';b.textContent='Zufallskammer: freies Spiel';b.onclick=()=>{wild?.dispose();wild=free(hall,b)};box.append(b)}
+  let wild=null;const game=PLAY[p.taskId];if(game){const b=document.createElement('button');b.type='button';b.className='vcl-wild';b.textContent=game[0];b.onclick=()=>{wild?.dispose();wild=game[1](hall,b)};box.append(b)}
   let over=false,last=null,drag=null,seen='',burst=0;const state={t:0,motes:Array.from({length:46},(_,i)=>({x:(i*137)%W,y:(i*89)%H,s:.4+(i%5)*.2,q:i}))};
   const write=(field,index)=>{const s=selects[field];if(!s||busy()||index<0||index>=s.options.length||index===s.selectedIndex)return;s.selectedIndex=index;s.dispatchEvent(new Event('change',{bubbles:true}))};
   const nearest=(field,v)=>{let k=0,m=1e9;[...selects[field].options].forEach((o,i)=>{const d=Math.abs(Number(o.value)-v);if(d<m){m=d;k=i}});return k};
@@ -176,5 +178,5 @@ const VcLight=(()=>{
   requestAnimationFrame(loop);return {spec:p,rewire(list){selects=list},dispose(){over=true;wild?.dispose();box.remove()}};
  }
  const css=`.vcl-wild{display:block;width:100%;min-height:44px;margin-top:6px}.vcm{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;box-sizing:border-box;background:#0b0d18;color:#f6e1b5;overflow:hidden}.vcm>div:first-child{font:700 1.15rem/1.3 Georgia,serif}.vcm canvas{border:1px solid #a68a58;border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;outline:none}.vcm p{margin:0;min-height:2.6em;text-align:center}.vcm>div:last-child{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:620px}.vcm button{flex:1 1 130px;min-height:46px}.vcm [hidden]{display:none}.vcl{margin:8px 0}.vcl canvas{display:block;width:100%;aspect-ratio:640/400;border:1px solid #a68a58;border-radius:10px;background:#10121c;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}@media(max-width:719px){.vcl:not(.vcl-frei){position:sticky;top:0;z-index:4}}`;
- return Object.freeze({mount,css,add,has:id=>!!SCENES[id]});
+ return Object.freeze({mount,css,add,play,has:id=>!!SCENES[id]});
 })();
