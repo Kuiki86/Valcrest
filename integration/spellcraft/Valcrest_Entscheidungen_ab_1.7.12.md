@@ -1554,6 +1554,14 @@ Technik: `hosted-light-chamber.js` nimmt jetzt Szenen weiterer Fächer auf, `hos
 
 Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
 
+## 115 · Glutkammer für Thermica (23.12.2026, wie 108 und 114)
+
+- Alle 12 Thermica-Lehren auf einer gemeinsamen Bühne: Feuer und Thermometer, schmelzendes Eis, Mischgefäße, Haus mit sichtbaren Wärmeverlusten, dehnende Stange, Dämmplatten, kreisende Luft, Strahlung mit Schirm, Dampfkreislauf, Feuer und Frost, Wärmenetz und Wärmemaschine.
+- Wärme fließt als glühende Funken: je größer die Leistung, desto mehr und schneller. Alle Zahlen kommen aus den unveränderten Lehren.
+- Antippen und Ziehen im Bild, Felder darunter als zweite Bedienung, alte Zeichnungen in „Weitere Experimente und Messreihen“.
+
+Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
+
 ## 119 · Hextech-Maschine: Schwungwerk (23.12.2026, Autor: „Beschleunigungsringe, trampolinartige Maschinen, Kugeln mit viel oder wenig Masse, die abprallen, Wippen oder Räder, wo Kugeln reinpassen, wie beim Spiel Slotter“)
 
 - Vierte Kammer mit sechs Rätseln, offen nach drei gelösten Rätseln der Schwungkammer. Die zwölf bisherigen Rätsel bleiben unverändert.
