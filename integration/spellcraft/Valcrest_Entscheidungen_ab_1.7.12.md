@@ -1577,3 +1577,14 @@ Tests: `hextech-maschine.test.mjs` (Lösungen mit Spielraum, Gesetze der neuen T
 Selbst festgelegt (bitte prüfen): Reihenfolge der Neuerungen, Größe der Felder, keine Belohnung.
 
 Tests: `spiegelkammer.test.cjs` (14 Stufen mit je 200 Kammern), `hosted-arcane-browser.contract.py`.
+
+## 121 · Hextech-Maschine: Blitzwerk (23.12.2026, Autor: „Laser, die einen Impuls verursachen, oder Hextech-Teslakristalle, die einen Blitzeffekt haben und metallische Kugeln per Blitz in ihre Richtung ziehen“)
+
+- Fünfte Kammer mit sechs Rätseln, offen nach drei gelösten Rätseln des Schwungwerks. Die 18 bisherigen Rätsel bleiben unverändert.
+- **Hextech-Laser:** gibt jeder Kugel im Strahl einmal je Durchgang denselben Schwung; Kork wird dadurch sehr schnell, Blei kaum. Prallkristalle spiegeln den Strahl, Schienen und geschlossene Türen halten ihn auf. Die Glaskugel lässt das Licht durch und bekommt keinen Stoß.
+- **Teslakristall:** seine Blitze ziehen Silber und Blei an, solange sie im gestrichelten Kreis sind. Blei ist träge, Kork und Glas spüren nichts. Der Zug ist schwächer als die Schwerkraft, der Kristall lenkt ab und hält nichts fest.
+- Belohnung einmal je Rätsel 30 EP.
+
+Selbst festgelegt (bitte prüfen): Zahlenwerte, die sechs Rätsel, 30 EP, Freischaltung nach Kammer IV.
+
+Tests: `hextech-maschine.test.mjs`, `hextech-maschine-browser.cjs`.
