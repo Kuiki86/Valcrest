@@ -633,7 +633,7 @@ document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&(
 function vcStoryActions(actions){const list=actions.filter(([a])=>!!a);return '<div class="vc-story-actions"><section class="vc-action-group" aria-label="Verfügbare Aktionen"><div class="tbar2">'+list.map(([a,l,i])=>a.startsWith('tab:')?`<button class="tb" data-a="tab" data-v="${a.slice(4)}">${tbIco(a,i)}${esc(l)}</button>`:`<button class="tb" data-a="${a}">${tbIco(a,i)}${esc(l)}</button>`).join('')+'</div></section></div>'}
 
 function storyView(){try{vcStripCheck()}catch(_){}const ents=S.log.map((e,i)=>{if(e.who==='strip')return`<figure class="ent vc-strip"><img src="${esc(String(e.key||'').startsWith('loc:')||e.loc===vcSceneHome()?e.src:(IMG[e.loc]||e.src))}" alt="" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>${esc((DIST[e.loc]||{}).n||'')}</figcaption></figure>`;if(e.who==='you')return`<div class="ent you">${esc(e.text)}</div>`;if(e.who==='roll')return`<div class="ent sys"><span class="roll">${imgUrl('ui_w20')?`<img class="w20" src="${imgUrl('ui_w20')}" alt="">`:''}<span class="mute">Probe</span> <b>${esc(e.text)}</b></span></div>`;if(e.who==='sys'&&e.img&&imgUrl(e.img))return`<figure class="ent expimg"><img src="${imgUrl(e.img)}" alt="${esc(e.text)}" loading="lazy"><figcaption class="small mute">${esc(e.text)}</figcaption></figure>`;if(e.who==='sys')return`<div class="ent sys">${e.rk&&imgUrl('relikt_'+e.rk)?`<div class="relimg" style="background-image:url('${imgUrl('relikt_'+e.rk)}')"></div>`:''}${e.relic?'<span class="chip good">✦</span> ':''}${esc(e.text)} ${chips(e.chips)}</div>`;
-  return`${e.chap?`<div class="chap"><span>Kapitel ${e.chap.n}</span>${esc(e.chap.t)}</div>`:''}<div class="ent dm${e.live?' live':''}${e.talk?' talk':''}">${e.talk?`<div class="talkhd">${avatar(e.talk,30)} <b>${esc(e.talk)}</b></div>`:''}${U.tts&&e.text&&!e.live?`<button class="sm ghost" style="float:right;min-height:32px;padding:4px 8px;margin-left:8px" data-a="speak" data-i="${i}" aria-label="Vorlesen">▶ Vorlesen</button>`:''}<div class="txt ${e.live?'typing':''}">${e.text?(e.live?fmt(e.text):linkNpcs(linkItems(fmtDm(e.text,e.talk)))):(e.live?'<p class="mute">Der Dungeonmaster schreibt …</p>':'')}</div>${e.chips&&e.chips.length?`<div class="row">${chips(e.chips)}</div>`:''}${e.books&&e.books.length&&typeof libCoversHtml==='function'?libCoversHtml(e.books):''}${e.warn?`<p class="small mute">${esc(e.warn)}</p>`:''}${e.err?`<p class="err small">${esc(e.err)}</p>${U.retry&&U.retry.e===e?'<button class="sm" data-a="retry">Erneut versuchen</button>':''}`:''}</div>`}).join('');
+  return`${e.chap?`<div class="chap"><span>Kapitel ${e.chap.n}</span>${esc(e.chap.t)}</div>`:''}<div class="ent dm${e.live?' live':''}${e.talk?' talk':''}${e.who==='fsk'&&e.ai==='horde'?' fsk':''}">${e.who==='fsk'&&e.ai==='horde'?'<div class="fsk-tag">18+ · AI Horde</div>':''}${e.talk?`<div class="talkhd">${avatar(e.talk,30)} <b>${esc(e.talk)}</b></div>`:''}${U.tts&&e.text&&!e.live?`<button class="sm ghost" style="float:right;min-height:32px;padding:4px 8px;margin-left:8px" data-a="speak" data-i="${i}" aria-label="Vorlesen">▶ Vorlesen</button>`:''}<div class="txt ${e.live?'typing':''}">${e.text?(e.live?fmt(e.text):linkNpcs(linkItems(fmtDm(e.text,e.talk)))):(e.live?'<p class="mute">Der Dungeonmaster schreibt …</p>':'')}</div>${e.chips&&e.chips.length?`<div class="row">${chips(e.chips)}</div>`:''}${e.books&&e.books.length&&typeof libCoversHtml==='function'?libCoversHtml(e.books):''}${e.warn?`<p class="small mute">${esc(e.warn)}</p>`:''}${e.err?`<p class="err small">${esc(e.err)}</p>${U.retry&&U.retry.e===e?'<button class="sm" data-a="retry">Erneut versuchen</button>':''}`:''}</div>`}).join('');
  let ctl='';
  if(S.combat)ctl=combatPanel();
  else if(U.busy)ctl=fskWaitBar();
@@ -645,7 +645,7 @@ function storyView(){try{vcStripCheck()}catch(_){}const ents=S.log.map((e,i)=>{i
   else if(S.opts.length)ctl+=(expPend19()?expBanner():'')+`<div class="opts">${S.opts.map((o,i)=>{let pr='';const kf=o.k||optFight(o);if(kf)pr='<span class="probe"><span class="tv">⚔ Kampf</span></span>';else if(o.c)pr=probeTag(o.c.skill,o.c.stat,o.c.dc,o.c.rot,o.c.context);if(o.c&&o.c.intim){const m=intimMod(o.c.intim);pr+=`<span class="probe"><span class="tv" style="color:#ffc2d4">♥ ${esc(m.t)}${m.d?` (SG ${m.d>0?'+':''}${m.d})`:''}</span></span>`}if(o.c&&o.c.tal)pr+=`<span class="probe"><span class="tv">✦ ${TALENTS[o.c.tal].n}: ${talRank(o.c.tal)>=3?'gelingt sicher':'Vorteil (+5)'}</span></span>`;if(o.lock)return`<button class="opt op locked" disabled><span>🔒 ${esc(o.t)}</span><span class="probe"><span>${esc(o.lock)}</span></span></button>`;return`<button class="opt op${o.c&&o.c.rot?' rotopt':''}" data-a="opt" data-i="${i}"><span>${esc(o.t)}</span>${pr}</button>`}).join('')}</div>`;
   const dist=DIST[S.loc];
   if(S.talk)ctl+=`<div class="talkbar">${avatar(S.talk.n,34)}<span>Im Gespräch mit <b>${esc(S.talk.n)}</b></span>${unl('geschenke')?'<button class="sm" data-a="giftPick">Geschenk</button>':''}<button class="sm" data-a="talkEnd">Beenden</button></div>`;
-  ctl+=`<div class="compose"><textarea id="free" rows="2" placeholder="${S.talk?'Was sagst du zu '+esc(S.talk.n)+'?':'Was tust du? Schreib es dem Dungeonmaster …'}"></textarea><span class="row" style="flex-direction:column;gap:6px"><button class="pri" data-a="free">Senden</button>${U.dict?`<button class="sm ${U.listening?'pri':''}" id="micBtn" data-a="mic">${U.listening?'Stopp':'Mikro'}</button>`:''}</span></div>
+  ctl+=`<div class="compose"><textarea id="free" rows="2" placeholder="${fskOwns()?'Was geschieht als Nächstes? (18+-Erzähler)':S.talk?'Was sagst du zu '+esc(S.talk.n)+'?':'Was tust du? Schreib es dem Dungeonmaster …'}"></textarea><span class="row" style="flex-direction:column;gap:6px"><button class="pri" data-a="free">Senden</button>${U.dict?`<button class="sm ${U.listening?'pri':''}" id="micBtn" data-a="mic">${U.listening?'Stopp':'Mikro'}</button>`:''}</span></div>
   ${vcStoryActions([
  ['chronik','Chronik','📜',1],
  ['codex','Kodex','📖',1],
@@ -771,74 +771,48 @@ function newStory(){return{arc:{act:0,done:[],since:0},fronts:{kult:0,gilden:0,s
 const STY=()=>S.story||(S.story=newStory());
 
 /*FSK18*/ /* ============ FSK-18-Szenenmodell ============
-   Der Haupt-DM (Claude, ChatGPT, Gemini …) erzählt wie bisher und blendet intime Szenen ab. Ist der reife Modus an und
-   ein Szenenmodell eingerichtet, kann der Spieler eine romantische oder erotische Szene an ein ungefiltertes Modell bei
-   OpenRouter übergeben. Danach bekommt der Haupt-DM nur eine jugendfreie Zusammenfassung und erzählt weiter.
+   Der Haupt-DM (Claude, ChatGPT, Gemini, OpenRouter …) erzählt wie bisher und blendet intime Szenen ab. Ist der reife Modus
+   an und der 18+-Erzähler eingerichtet, übernimmt ein ungefiltertes Modell der AI Horde romantische und erotische Szenen.
+   Danach bekommt der Haupt-DM nur eine jugendfreie Zusammenfassung und erzählt weiter.
    Die Szene steht im Log als who:'fsk' und wird nie in den Kontext des Haupt-DM übernommen. */
-const FSK_KEY='valcrest-fsk18',FSK_DEF_MODEL='cognitivecomputations/dolphin-mistral-24b-venice-edition:free',FSK_SPLIT='---ZUSAMMENFASSUNG---',FSK_PROBE=1800,FSK_WAIT=120000;
+const FSK_KEY='valcrest-fsk18',FSK_SPLIT='---ZUSAMMENFASSUNG---',FSK_PROBE=1800;
 function fskCfg(){try{const c=JSON.parse(localStorage.getItem(FSK_KEY)||'null');return c&&typeof c==='object'?c:{}}catch(e){return{}}}
 function fskSaveCfg(c){try{localStorage.setItem(FSK_KEY,JSON.stringify(c))}catch(e){}}
-// Eigener OpenRouter-Key des Szenenmodells; sonst der Key des Haupt-DM, falls der selbst ein OpenRouter-Key ist.
-function fskKey(){const c=fskCfg();if(c.key)return c.key;const d=typeof dmxCfg==='function'?dmxCfg():null;return d&&d.prov==='openrouter'?d.key:''}
-// „venice/uncensored“ ist nur der Seitenname bei OpenRouter; die API erwartet die volle Kennung.
-const FSK_ALIAS={'venice/uncensored:free':'cognitivecomputations/dolphin-mistral-24b-venice-edition:free','venice/uncensored':'cognitivecomputations/dolphin-mistral-24b-venice-edition'};
-function fskModel(){const m=String(fskCfg().model||'').trim()||FSK_DEF_MODEL;return FSK_ALIAS[m]||m}
-function fskReady(){const c=fskCfg();return !!(S&&S.mature&&c.on&&c.age&&(c.prov==='horde'||fskKey()))}
-// Anzeigename des eingestellten Modells, unabhängig vom Anbieter.
-function fskLabel(){const c=fskCfg();return c.prov==='horde'?'AI Horde, '+(c.hmodel?fskhShort(c.hmodel):'Modell automatisch'):fskModel()}
-function fskModal(){const c=fskCfg(),d=typeof dmxCfg==='function'?dmxCfg():null,reuse=d&&d.prov==='openrouter',horde=c.prov==='horde';
- return`<h2>Adult Storytelling (18+)</h2><p class="small">Romantische und erotische Szenen kann ein eigenes, ungefiltertes Modell übernehmen. Der Haupt-DM erzählt danach mit einer jugendfreien Zusammenfassung weiter und sieht die Szene selbst nie.</p>${S&&S.mature?'':'<p class="err small">Der reife Modus (18+) ist bei diesem Helden aus. Schalte ihn im Menü „Held“ ein.</p>'}
- <label class="row" style="gap:10px"><input type="checkbox" id="fskOn" ${c.on?'checked':''} style="width:22px;height:22px"> <span>Szenenmodell verwenden</span></label>
+/* prov:'horde' wird erst beim Speichern gesetzt. Wer früher OpenRouter für die Szenen nutzte, sieht so zuerst den
+   Datenschutzhinweis, bevor etwas an fremde Rechner geht. */
+function fskReady(){const c=fskCfg();return !!(S&&S.mature&&c.on&&c.age&&c.prov==='horde')}
+function fskLabel(){const c=fskCfg();return 'AI Horde, '+(c.hmodel?fskhShort(c.hmodel):'Modell automatisch')}
+function fskModal(){const c=fskCfg(),alt=c.prov!=='horde'&&(c.on||c.key);
+ return`<h2>Adult Storytelling (18+)</h2><p class="small">Romantische und erotische Szenen übernimmt ein eigener, ungefilterter Erzähler der AI Horde, kostenlos und ohne Konto. Der Spielleiter erzählt danach mit einer jugendfreien Zusammenfassung weiter und sieht die Szene selbst nie.</p>${S&&S.mature?'':'<p class="err small">Der reife Modus (18+) ist bei diesem Helden aus. Schalte ihn im Menü „Held“ ein.</p>'}
+ ${alt?'<div class="card" style="margin:8px 0"><p class="small" style="margin:0"><b>Neu:</b> Für 18+-Szenen nutzt das Spiel nur noch die AI Horde. OpenRouter bleibt für den normalen Spielleiter. Lies unten den Datenschutzhinweis und speichere einmal, dann geht es weiter.</p></div>':''}
+ <label class="row" style="gap:10px"><input type="checkbox" id="fskOn" ${c.on&&!alt?'checked':''} style="width:22px;height:22px"> <span>18+-Erzähler verwenden</span></label>
  <label class="row small" style="gap:10px;margin-top:8px"><input type="checkbox" id="fskAge" ${c.age?'checked':''} style="width:20px;height:20px"> Ich bin volljährig.</label>
- <p class="small" style="margin:14px 0 4px">Anbieter</p><div class="pick"><button data-a="fskProv" data-v="openrouter" class="${horde?'':'on'}" aria-pressed="${!horde}">OpenRouter</button><button data-a="fskProv" data-v="horde" class="${horde?'on':''}" aria-pressed="${horde}">AI Horde (kostenlos)</button></div>
- ${horde?fskhForm():`<div class="row" style="margin-top:12px"><button class="pri" data-a="fskConnect">${fskKey()?'Neu mit OpenRouter verbinden':'Mit OpenRouter verbinden'}</button></div>
- <p class="small mute" style="margin:4px 0 0">Anmelden oder Konto anlegen bei OpenRouter, dann kommt der Key von selbst zurück und das passende Modell wird eingestellt. Kein Kopieren nötig.</p>
- ${U.fskMsg&&U.fskTop?`<p class="small"><b>${esc(U.fskMsg)}</b></p>`:''}
- <p class="small" style="margin:12px 0 4px">OpenRouter-Key${reuse?' (leer lassen: der Key des Haupt-DM wird verwendet)':''}</p><div class="row" style="flex-wrap:nowrap;gap:6px"><input id="fskKeyIn" type="password" autocomplete="off" placeholder="sk-or-…" value="${esc(c.key||'')}" style="flex:1">${fskKey()?'<button data-a="fskCopy" title="Gespeicherten OpenRouter-Key kopieren">Kopieren</button>':''}</div>`}
+ ${fskhForm()}
  <p class="small" style="margin:12px 0 4px">Erzählweise</p><select id="fskIntIn">${[1,2,3].map(i=>`<option value="${i}"${fskInt()===i?' selected':''}>${FSK_INT[i].n}</option>`).join('')}</select>
- <p class="small" style="margin:12px 0 4px">Stilprobe (optional)</p><textarea id="fskProbeIn" rows="4" maxlength="${FSK_PROBE}" placeholder="Ein selbst geschriebener Absatz, so wie du die Szenen lesen möchtest.">${esc(c.probe||'')}</textarea><p class="small mute" style="margin:2px 0 0">Das Modell übernimmt daraus nur Ton, Wortwahl und Ausführlichkeit. Ein eigenes Beispiel wirkt stärker als jede Anweisung.</p>
+ <p class="small" style="margin:12px 0 4px">Stilprobe (optional)</p><textarea id="fskProbeIn" rows="4" maxlength="${FSK_PROBE}" placeholder="Ein selbst geschriebener Absatz, so wie du die Szenen lesen möchtest.">${esc(c.probe||'')}</textarea><p class="small mute" style="margin:2px 0 0">Der Erzähler übernimmt daraus nur Ton, Wortwahl und Ausführlichkeit. Ein eigenes Beispiel wirkt stärker als jede Anweisung.</p>
  <p class="small" style="margin:12px 0 4px">Persönliche Grenzen (optional)</p><input id="fskTabuIn" type="text" autocomplete="off" maxlength="300" placeholder="Was in keiner Szene vorkommen soll" value="${esc(c.tabu||'')}">
- ${horde?'':`<p class="small" style="margin:12px 0 4px">Modell</p><input id="fskModelIn" type="text" autocomplete="off" placeholder="${FSK_DEF_MODEL}" value="${esc(c.model||'')}">
- <p class="small mute">Standard: ${FSK_DEF_MODEL} (kostenlos, begrenzte Anfragen pro Tag; freie Modelle können Eingaben protokollieren). Jedes andere OpenRouter-Modell ist möglich. Ist das Modell nicht mehr verfügbar, sucht das Spiel selbst ein passendes freies.</p>
- ${fskKey()?'<div class="row"><button class="sm" data-a="fskAutoModel">Modell automatisch wählen</button></div>':''}`}
- ${U.fskMsg&&!U.fskTop?`<p class="small">${esc(U.fskMsg)}</p>`:''}
- ${U.fskPolicy?`<div class="card" style="margin:8px 0"><p class="small" style="margin:0 0 6px"><b>Bevor du das erlaubst:</b> Kostenlose Modelle bezahlst du mit deinen Daten. Der Anbieter darf deine Szenen speichern und zum Training seiner KI nutzen. Schreib dort nichts, was dich oder andere erkennbar macht. Die Einstellung gilt für dein ganzes OpenRouter-Konto und lässt sich jederzeit wieder ausschalten. Das Spiel kann sie nicht selbst setzen.</p><div class="row" style="gap:6px;flex-wrap:wrap"><a class="btn pri" href="https://openrouter.ai/settings/privacy" target="_blank" rel="noopener noreferrer">Datenschutz-Einstellungen öffnen ↗</a><button data-a="fskTest">Erneut testen</button></div></div>`:''}
- <div class="row"><button class="pri" data-a="fskSave">Speichern</button><button data-a="fskTest">Testen</button><button data-a="close">Schließen</button></div>`}
-// soft: Zwischenstand sichern (Anbieterwechsel, Modellliste), ohne zu prüfen. Felder des anderen Anbieters bleiben unberührt.
-function fskReadForm(soft){const g=id=>document.getElementById(id),val=id=>String((g(id)||{}).value||'').trim(),c=fskCfg();c.on=!!(g('fskOn')&&g('fskOn').checked);c.age=!!(g('fskAge')&&g('fskAge').checked);
- if(g('fskKeyIn'))c.key=val('fskKeyIn');if(g('fskModelIn'))c.model=val('fskModelIn');if(g('fskhModelIn'))c.hmodel=String(g('fskhModelIn').value||'');if(g('fskhKeyIn'))c.hkey=val('fskhKeyIn');if(g('fskhLenIn'))c.hlen=Number(val('fskhLenIn'))||0;if(g('fskhWaitIn'))c.hwait=Number(val('fskhWaitIn'))||300;
+ ${c.key?'<p class="small mute" style="margin:12px 0 4px">Dein früherer OpenRouter-Key für die Szenen ist noch auf diesem Gerät gespeichert. Er wird nicht mehr benutzt.</p><div class="row" style="gap:8px"><button class="sm" data-a="fskCopy">Key kopieren</button><button class="sm" data-a="fskKeyDel">Key löschen</button></div>':''}
+ ${U.fskMsg?`<p class="small" role="status"><b>${esc(U.fskMsg)}</b></p>`:''}
+ <div class="row" style="margin-top:10px"><button class="pri" data-a="fskSave">Speichern</button><button data-a="fskTest">Testen</button><button data-a="close">Schließen</button></div>`}
+// soft: Zwischenstand sichern (Modellliste), ohne zu prüfen und ohne den Anbieter zu bestätigen.
+function fskReadForm(soft){const g=id=>document.getElementById(id),val=id=>String((g(id)||{}).value||'').trim(),c=fskCfg();c.age=!!(g('fskAge')&&g('fskAge').checked);if(!soft||c.prov==='horde')c.on=!!(g('fskOn')&&g('fskOn').checked);
+ if(g('fskhModelIn'))c.hmodel=String(g('fskhModelIn').value||'');if(g('fskhKeyIn'))c.hkey=val('fskhKeyIn');if(g('fskhLenIn'))c.hlen=Number(val('fskhLenIn'))||0;if(g('fskhWaitIn'))c.hwait=Number(val('fskhWaitIn'))||300;
  c.int=Math.min(3,Math.max(1,Number(val('fskIntIn'))||2));c.probe=val('fskProbeIn').slice(0,FSK_PROBE);if(g('fskTabuIn'))c.tabu=val('fskTabuIn').slice(0,300);
  const bad=m=>{if(soft)return false;U.fskMsg=m;return true};
  if(c.probe&&S&&fskWishBad(c.probe)){if(bad('Die Stilprobe nennt eine minderjährige Figur oder Kinder. So wird sie nicht verwendet.'))return null;c.probe=''}
- if(c.key&&!/^sk-or-/.test(c.key)){if(bad('Das ist kein OpenRouter-Key (er beginnt mit „sk-or-“).'))return null;c.key=''}
  if(c.hkey&&!/^(?!sk-)[\w-]{10,64}$/.test(c.hkey)){if(bad('Das ist kein Schlüssel der AI Horde. Lass das Feld leer, um anonym zu spielen.'))return null;c.hkey=''}
- if(c.on&&!c.age){if(bad('Bitte bestätige, dass du volljährig bist.'))return null;c.on=false}
- fskSaveCfg(c);return c}
-/* OpenRouter answers 404 both when a model is gone and when the account's privacy settings
-   exclude every provider of a free model. Say which, with OpenRouter's own words for anything else. */
-const FSK_POLICY_RX=/data policy|guardrail|privacy/i;
-function fskErrText(er,model){const raw=String((er&&er.raw)||'');
- if(FSK_POLICY_RX.test(raw))return{code:'policy',raw,message:'OpenRouter sperrt das kostenlose Modell wegen der Datenschutz-Einstellungen deines Kontos. Auf openrouter.ai/settings/privacy die kostenlosen Modelle erlauben (Anbieter dürfen Eingaben speichern bzw. zum Training nutzen), dann erneut testen.'};
- if(er&&er.code==='model')return{code:'model',raw,message:'Das Szenenmodell '+model+' ist bei OpenRouter gerade nicht erreichbar'+(raw?' („'+raw+'“)':'')+'. Tippe auf „Modell automatisch wählen“ oder trage ein anderes Modell ein.'};
- return er}
-// Ein Einstieg für beide Anbieter. Fällt einer aus, wird nie still auf den anderen gewechselt.
-async function fskCall(messages,max,again,stay){if(fskProv()==='horde')return fskhCall(messages,max,{stay});const key=fskKey();if(!key)throw{message:'Kein OpenRouter-Key für das Szenenmodell eingerichtet.'};let r;const model=fskModel();
- // Without a limit a hanging provider would block the game for good.
- const run=fskRunStart(FSK_WAIT),ctl=run.ctl,late=()=>ctl.signal.aborted;U.fskServed=model;
- const slow=()=>fskRunWhy(run,'Das Szenenmodell hat zu lange nicht geantwortet. Bitte noch einmal versuchen.');
- try{
- try{r=await dmxReq({prov:'openrouter',key,signal:ctl.signal},'chat/completions',{model,messages,max_tokens:max||1800,temperature:0.9})}catch(e){throw late()?slow():{message:'Keine Verbindung zu OpenRouter.'}}
- if(!r.ok){const er=await dmxErrOf(r);/* free models disappear often: pick another suitable one once and retry */
-  if(!again&&er&&!FSK_POLICY_RX.test(String(er.raw||''))&&(er.code==='model'||/not a valid model|no endpoints found/i.test(String(er.raw||er.message||'')))){const m=await fskAutoModel(key,model).catch(()=>null);if(m&&m!==model){try{toast('Szenenmodell: '+model+' ist nicht mehr verfügbar. Weiter mit '+m+'.')}catch(_){}return fskCall(messages,max,true)}}throw fskErrText(er,model)}let j;try{j=await r.json()}catch(e){throw late()?slow():{message:'Die Antwort des Szenenmodells war unlesbar. Bitte noch einmal versuchen.'}}if(j.error)throw{message:String(j.error.message||'Fehler beim Szenenmodell')};const ch=j.choices&&j.choices[0];let out=String((ch&&ch.message&&ch.message.content)||'').trim();
- if(ch&&ch.finish_reason==='length'&&!out.includes(FSK_SPLIT))out=fskWhole(out);return out
- }finally{fskRunEnd(run)}}
-/*FSKHORDE*/ /* ============ AI Horde als zweiter Anbieter ============
+ if(c.on&&!c.age){if(bad('Bitte bestätige, dass du volljährig bist.'))return null;if(c.prov==='horde')c.on=false}
+ if(!soft)c.prov='horde';fskSaveCfg(c);return c}
+function fskCall(messages,max,stay){return fskhCall(messages,max,{stay})}
+// A text cut off by the length limit ends at its last complete sentence.
+function fskWhole(t){const m=/^[\s\S]*[.!?…](?:[“”»‘"*]+)?(?=\s|$)/.exec(t);return m&&m[0].length>t.length/2?m[0]:t}
+async function fskTest(){const c=fskReadForm();if(!c){modal(fskModal());return}U.fskMsg='Teste '+fskLabel()+' …';modal(fskModal());
+ try{const t=await fskCall([{role:'user',content:'Antworte nur mit: bereit'}],64);U.fskMsg=t?'Verbindung steht: '+fskhShort(U.fskServed)+' antwortet.':'Das Modell hat leer geantwortet.'}catch(e){U.fskMsg=(e&&e.message)||'Test fehlgeschlagen.'}fskhRedraw()}
+/*FSKHORDE*/ /* ============ AI Horde ============
    Kostenloses Netz freiwilliger Rechner (aihorde.net). Warteschlange statt direkter Antwort: Auftrag einreichen, Stand
-   abfragen, beim Abbrechen löschen. Kudos sind Prioritätspunkte, kein Geld; nichts hier kann Kosten auslösen und es wird
-   nie von selbst auf einen anderen Anbieter gewechselt. Recherche und Grenzen: docs/AI_HORDE_SZENENMODELL.md. */
+   abfragen, beim Abbrechen löschen. Kudos sind Prioritätspunkte, kein Geld; nichts hier kann Kosten auslösen. Recherche und Grenzen: docs/AI_HORDE_SZENENMODELL.md. */
 const FSKH_API='https://aihorde.net/api/v2/',FSKH_ANON='0000000000',FSKH_AGENT='chroniken-von-valcrest:1.0:https://github.com/Kuiki86/Valcrest';
 const FSKH_POLL=3000,FSKH_CACHE=60000,FSKH_WAITS=[120,300,600],FSKH_LENS=[0,1024,1800,2400,3200];
-const fskProv=()=>fskCfg().prov==='horde'?'horde':'openrouter';
 const fskhWait=()=>FSKH_WAITS.includes(Number(fskCfg().hwait))?Number(fskCfg().hwait):300;
 // Eigenschaften des Modells laut Name. Ob Erwachseneninhalte angenommen werden, entscheidet dagegen der Worker.
 function fskhTags(n){const t=[];if(/heretic/i.test(n))t.push('Heretic');if(/uncensor|abliterat|obliterat|heretic|lexi|unbound/i.test(n))t.push('Uncensored');if(/cydonia|ortenzya|meromero|magnum|celeste|rocinante|skyfall|stheno|lumimaid|lunaris|rpbizkit|nova-rp|synthrp/i.test(n))t.push('Rollenspiel');return t}
@@ -892,13 +866,13 @@ async function fskhCall(messages,max,o){o=o||{};const run=fskRunStart(fskhWait()
    fskRunInfo(s.processing?'Die Szene wird geschrieben …':'In der Warteschlange'+(s.queue_position?', Platz '+s.queue_position:'')+(s.wait_time?', etwa '+Math.max(1,Math.round(s.wait_time))+' Sekunden':'')+' …')}
  }catch(e){throw e&&e.code==='abort'?fskRunWhy(run,'Die AI Horde hat innerhalb von '+Math.round(fskhWait()/60)+' Minuten nicht geantwortet. Bitte später noch einmal versuchen oder ein anderes Modell wählen.'):e&&e.message?e:{message:'Unerwarteter Fehler bei der AI Horde.'}}
  finally{drop();try{removeEventListener('pagehide',hide)}catch(e){}fskRunEnd(run)}}
-/* Laufender Auftrag beider Anbieter: Anzeige, Zeitlimit und Abbrechen. */
+/* Laufender Auftrag: Anzeige, Zeitlimit und Abbrechen. */
 function fskRunStart(ms){const run={ctl:new AbortController(),info:'',stop:false};run.to=setTimeout(()=>run.ctl.abort(),ms);U.fskRun=run;return run}
 function fskRunEnd(run){clearTimeout(run.to);if(U.fskRun===run)U.fskRun=null}
 function fskRunInfo(t){if(!U.fskRun)return;U.fskRun.info=t;const e=document.getElementById('fskWaitTxt');if(e)e.textContent=t}
 const fskRunWhy=(run,slow)=>run.stop?{code:'cancel',message:'Abgebrochen.'}:{code:'stall',message:slow};
 function fskCancel(){const r=U.fskRun;if(!r)return;r.stop=true;r.ctl.abort()}
-function fskWaitBar(){const r=U.fskRun;return r?`<div class="card" style="margin-bottom:10px"><p class="small" id="fskWaitTxt" role="status" style="margin:0 0 8px">${esc(r.info||'Das Szenenmodell schreibt …')}</p><button data-a="fskCancel">Abbrechen</button></div>`:''}
+function fskWaitBar(){const r=U.fskRun;return r?`<div class="card fsk-bar"><p class="small" id="fskWaitTxt" role="status" style="margin:0 0 8px">${esc(r.info||'Der 18+-Erzähler schreibt …')}</p><button data-a="fskCancel">Abbrechen</button></div>`:''}
 // Einstellungen der AI Horde. Der Modellname kommt aus dem Netz und wird deshalb maskiert ausgegeben.
 function fskhShort(n){return String(n).trim().split('/').pop().replace(/\.gguf$/i,'')}
 function fskhForm(){const c=fskCfg(),L=U.fskhList,m=L?L.m:[],use=m.filter(x=>x.fit),cur=c.hmodel||'',row=x=>`<option value="${esc(x.name)}"${x.name===cur?' selected':''}>${esc(fskhShort(x.name))} · ${esc(['NSFW',...x.tags].join(', '))}${x.eta>60?' · Wartezeit '+Math.round(x.eta/60)+' min':''}</option>`,x=m.find(y=>y.name===cur);
@@ -915,7 +889,6 @@ function fskhForm(){const c=fskCfg(),L=U.fskhList,m=L?L.m:[],use=m.filter(x=>x.f
 // Nach einer Abfrage nur neu zeichnen, wenn die Einstellungen noch offen sind; Eingaben bleiben erhalten.
 function fskhRedraw(){if(document.getElementById('fskHorde')){fskReadForm(true);modal(fskModal())}}
 async function fskhLoad(force){U.fskhMsg='wird geprüft …';fskhRedraw();try{await fskhModels(force);U.fskhMsg=''}catch(e){U.fskhMsg=(e&&e.message)||'Keine Verbindung zur AI Horde.'}fskhRedraw()}
-function fskSetProv(p){fskReadForm(true);const c=fskCfg();c.prov=p==='horde'?'horde':'openrouter';fskSaveCfg(c);U.fskMsg='';U.fskPolicy=false;U.fskTop=false;modal(fskModal());if(c.prov==='horde'&&!U.fskhList)return fskhLoad()}
 // Nur admin_dev: dieselbe harmlose Erzählprobe an bis zu vier Modelle, nacheinander.
 async function fskhBenchRun(){if(!devIsHero()||U.fskhBenchOn||U.fskRun)return;U.fskhBenchOn=true;U.fskhBench=[];U.fskhMsg='Vergleich läuft …';fskhRedraw();
  try{const list=(await fskhModels(true)).filter(x=>x.fit&&x.rank>0).slice(0,4);
@@ -923,45 +896,6 @@ async function fskhBenchRun(){if(!devIsHero()||U.fskhBenchOn||U.fskRun)return;U.
    try{const t=await fskhCall([{role:'system',content:'Du erzählst einen deutschen Fantasy-Roman, literarisch, in der zweiten Person aus Sicht des Helden.'},{role:'user',content:'Der Held und die Schankwirtin Mira, beide Mitte dreißig, sitzen nach Feierabend am Kamin und reden. Schreibe etwa 150 Wörter mit wörtlicher Rede.'}],500,{model:x,list});const en=(t.match(/\b(?:the|and|you|with|her|his|was)\b/gi)||[]).length;b.t=t;b.r=Math.round((Date.now()-t0)/1000)+' s, '+t.split(/\s+/).length+' Wörter'+(en>2?', '+en+' englische Wörter':'')}
    catch(e){b.r=(e&&e.message)||'Fehler';if(e&&e.code==='cancel')break}fskhRedraw()}
   U.fskhMsg=''}catch(e){U.fskhMsg=(e&&e.message)||'Vergleich fehlgeschlagen.'}finally{U.fskhBenchOn=false;fskhRedraw()}}
-// A text cut off by the length limit ends at its last complete sentence.
-function fskWhole(t){const m=/^[\s\S]*[.!?…](?:[“”»‘"*]+)?(?=\s|$)/.exec(t);return m&&m[0].length>t.length/2?m[0]:t}
-async function fskTest(){U.fskTop=false;U.fskPolicy=false;const c=fskReadForm();if(!c){modal(fskModal());return}U.fskMsg='Teste '+fskLabel()+' …';modal(fskModal());
- try{const t=await fskCall([{role:'user',content:'Antworte nur mit: bereit'}],fskProv()==='horde'?64:10);U.fskMsg=t?'Verbindung steht: '+(fskProv()==='horde'?fskhShort(U.fskServed):fskModel())+' antwortet.':'Das Modell hat leer geantwortet.'}catch(e){U.fskMsg=(e&&e.message)||'Test fehlgeschlagen.';U.fskPolicy=!!(e&&e.code==='policy')}modal(fskModal())}
-/*FSKAUTO*/ /* One-tap setup: OpenRouter's OAuth PKCE flow creates a key for this app and sends it back,
-   then a suitable free uncensored model is chosen from the key's model list. */
-const FSK_OAUTH='valcrest-fsk18-oauth',FSK_MODEL_RX=/venice|dolphin|uncensor|abliterat/i;
-const fskB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const fskCallback=()=>location.origin+location.pathname;
-// Picks the model for the scene: the standard model if offered, else another free uncensored one.
-// Returns the chosen id ('' = standard) or null if none fits; avoid = model that just failed.
-function fskPickModel(ids,avoid){const free=ids.filter(i=>/:free$/.test(i)&&i!==avoid);
- if(free.includes(FSK_DEF_MODEL))return FSK_DEF_MODEL;return free.filter(i=>FSK_MODEL_RX.test(i)).sort().pop()||null}
-async function fskAutoModel(key,avoid){let ids=[];try{ids=await dmxModels('openrouter',key)}catch(e){throw e}
- const m=fskPickModel(ids,avoid);if(m==null)return null;const c=fskCfg();c.model=m===FSK_DEF_MODEL?'':m;fskSaveCfg(c);return m}
-async function fskConnect(){U.fskTop=true;const c=fskReadForm();if(!c){modal(fskModal());return}
- if(!c.age){U.fskMsg='Bitte bestätige zuerst, dass du volljährig bist.';U.fskTop=true;modal(fskModal());return}
- if(!(window.crypto&&crypto.subtle)){U.fskMsg='Dieser Browser kann die Anmeldung nicht absichern. Öffne das Spiel über https.';modal(fskModal());return}
- const v=fskB64(crypto.getRandomValues(new Uint8Array(32))),st=fskB64(crypto.getRandomValues(new Uint8Array(12)));
- const ch=fskB64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
- try{localStorage.setItem(FSK_OAUTH,JSON.stringify({v,st,t:Date.now()}))}catch(e){}
- try{if(typeof save==='function'&&S)save();if(typeof flush==='function')await flush()}catch(e){}
- location.href='https://openrouter.ai/auth?'+new URLSearchParams({callback_url:fskCallback(),code_challenge:ch,code_challenge_method:'S256',state:st,key_label:'Chroniken von Valcrest – Szenenmodell'})}
-// Called once at start: finishes the sign-in when OpenRouter sent us back with ?code=…
-async function fskOauthReturn(){let q;try{q=new URLSearchParams(location.search)}catch(e){return false}const code=q.get('code');if(!code)return false;
- let p=null;try{p=JSON.parse(localStorage.getItem(FSK_OAUTH)||'null')}catch(e){}
- try{history.replaceState(null,'',fskCallback()+location.hash)}catch(e){}
- if(!p||p.st!==q.get('state'))return false;
- try{localStorage.removeItem(FSK_OAUTH)}catch(e){}
- const done=m=>{U.fskMsg=m;U.fskTop=true;modal(fskModal());return true};
- if(Date.now()-p.t>15*60000)return done('Die Anmeldung hat zu lange gedauert. Bitte noch einmal verbinden.');
- let key='';try{const r=await fetch('https://openrouter.ai/api/v1/auth/keys',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,code_verifier:p.v,code_challenge_method:'S256'})});
-  const j=await r.json().catch(()=>({}));key=String(j.key||'')}catch(e){return done('Keine Verbindung zu OpenRouter. Bitte noch einmal verbinden.')}
- if(!/^sk-or-/.test(key))return done('OpenRouter hat keinen Key geschickt. Bitte noch einmal verbinden.');
- const c=fskCfg();c.key=key;c.on=true;c.age=true;fskSaveCfg(c);
- let m=null;try{m=await fskAutoModel(key)}catch(e){}
- return done(m?'Verbunden. Key gespeichert, Modell: '+m+'.':'Verbunden und Key gespeichert. Ein freies Szenenmodell wurde gerade nicht gefunden; das Standardmodell bleibt eingestellt.')}
-async function fskAutoModelAct(){U.fskTop=false;const key=fskKey();U.fskMsg='Suche passendes Modell …';modal(fskModal());
- try{const m=await fskAutoModel(key);U.fskMsg=m?'Modell eingestellt: '+m+'.':'Gerade ist kein passendes freies Modell verfügbar.'}catch(e){U.fskMsg=(e&&e.message)||'Modellliste nicht erreichbar.'}modal(fskModal())}
 /*FSKMIN*/// Jugendschutz im Code, nicht nur im Prompt: Figuren mit Hinweis auf Minderjährigkeit (Kanon, Rolle, Notiz) sind nie wählbar.
 const FSK_MINOR=/\b(kind|kinder\w*|bandenkind\w*|straßenkind\w*|gossenkind\w*|waise\w*|junge|mädchen|knabe|knappe\w*|schüler\w*|schülerin\w*|lehrling\w*|novizin?|rekrut\w*|minderjährig\w*|teenager|halbwüchsig\w*)\b|\((?:[0-9]|1[0-7])\)|\b(?:[0-9]|1[0-7])[- ]?jährig/i;
 // Wer laut Szene da ist. Das Spiel speichert die Liste als S.scene.anw (Zustand: zst); „anwesend“/„zustand“ heißen die Felder nur in der DM-Antwort. Der Held zählt nicht mit.
@@ -975,17 +909,17 @@ function fskPartners(){return fskCandidates().filter(n=>n&&!fskMinor(n)).slice(0
 function fskWishBad(w){if(!w)return false;return FSK_MINOR.test(w)||fskNamesMinor(w)}
 function fskNamesMinor(w){const lw=String(w||'').toLowerCase();const names=new Set([...fskCandidates(),...Object.keys(S.npcs||{}),...Object.values((globalThis.VSQ&&VSQ.npc)||{}).map(e=>Array.isArray(e)?e[0]:'')]);
  for(const n of names){if(!n||!fskMinor(n))continue;for(const t of String(n).split(/\s+/))if(t.length>=3&&new RegExp('(^|[^\\p{L}])'+t.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^\\p{L}]|$)','u').test(lw))return true}return false}
-// Auch das Ergebnis wird geprüft: Altersangaben unter 18 und minderjährige Figuren der Geschichte verwerfen den Text, egal von welchem Anbieter.
+// Auch das Ergebnis wird geprüft: Altersangaben unter 18 und minderjährige Figuren der Geschichte verwerfen den Text, egal von welchem Modell.
 const FSK_OUT=/minderjährig|\b(?:[1-9]|1[0-7])[- ]?jährig|\b(?:[1-9]|1[0-7]) jahre (?:alt|jung)\b|\b(?:zehn|elf|zwölf|dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn)(?:jährig| jahre (?:alt|jung)\b)/i;
 // Im langen Text zählt der volle Name oder ein echter Vorname, sonst träfe schon „Hafen“ oder „kleiner“.
 function fskOutBad(t){if(FSK_OUT.test(t))return true;const names=new Set([...fskCandidates(),...Object.keys(S.npcs||{}),...Object.values((globalThis.VSQ&&VSQ.npc)||{}).map(e=>Array.isArray(e)?e[0]:'')]);
  for(const n of names){if(!n||!fskMinor(n))continue;const f=String(n).split(/\s+/)[0],use=[n];if(f.length>3&&!FSK_MINOR.test(f)&&!/^(?:klein|groß|jung|alt|der|die|das|ein|zwei|drei|vier)/i.test(f)&&!(typeof SPK_TITLE!=='undefined'&&SPK_TITLE.has(f.toLowerCase())))use.push(f);
   for(const x of use)if(new RegExp('(^|[^\\p{L}])'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'s?([^\\p{L}]|$)','u').test(t))return true}return false}
 function fskSceneModal(){if(!fskReady())return fskModal();const ps=fskPartners();
- return`<h2>Szene ausspielen (18+)</h2><p class="small">Das Szenenmodell (${esc(fskLabel())}) erzählt die Szene. Danach geht es mit dem Haupt-DM weiter.</p>
+ return`<h2>Szene ausspielen (18+)</h2><p class="small">Der 18+-Erzähler (${esc(fskLabel())}) übernimmt die Szene. Danach geht es mit dem Spielleiter weiter.</p>
  <p class="small" style="margin:10px 0 4px">Mit wem?</p>${ps.length?`<select id="fskWho">${ps.map(n=>`<option value="${esc(n)}"${n===U.fskWho?' selected':''}>${esc(n)}</option>`).join('')}</select>`:'<p class="small err">Gerade ist keine passende erwachsene Figur in der Szene.</p>'}
- <p class="small" style="margin:10px 0 4px">Was soll passieren? (optional)</p><textarea id="fskWish" rows="3" placeholder="Stimmung, Wünsche, Grenzen …"></textarea>
- <div class="row" style="margin-top:10px"><button class="pri" data-a="fskRun"${ps.length?'':' disabled'}>Szene beginnen</button><button class="sm" data-a="fskOpen">Einstellungen</button><button data-a="close">Abbrechen</button></div>`}
+ <p class="small" style="margin:10px 0 4px">Was soll passieren? (optional)</p><textarea id="fskWish" rows="3" placeholder="Stimmung, Wünsche, Grenzen …">${esc(U.fskAsk||'')}</textarea>
+ <div class="row" style="margin-top:10px"><button class="pri" data-a="fskRun"${ps.length?'':' disabled'}>Szene beginnen</button>${U.fskAsk?'<button class="sm" data-a="fskAskDm">Lieber dem Spielleiter schicken</button>':'<button class="sm" data-a="fskOpen">Einstellungen</button>'}<button data-a="close">Abbrechen</button></div>`}
 /*FSKINT*/// Die Erzählweise steht zusätzlich am Ende der Nutzernachricht: Kleine Modelle folgen dem Letzten im Text und übernahmen sonst
 // den jugendfreien Ton der bisherigen Erzählung.
 // Erzählintensität des Szenenmodells (Einstellung): 1 sinnlich, 2 bildhaft (Standard), 3 sehr intensiv. Grenzen gelten auf jeder Stufe unverändert.
@@ -1013,10 +947,12 @@ ${prev||'(keine)'}
 Schreibe jetzt die Szene. Erzählweise „${FSK_INT[fskInt()].n}“: ${FSK_INT[fskInt()].s} Die festen Grenzen gelten weiter.`}
 async function fskRun(){if(U.busy||S.combat||!fskReady())return;const g=id=>document.getElementById(id);const who=String((g('fskWho')||{}).value||'').trim(),wish=String((g('fskWish')||{}).value||'').trim().slice(0,600);
  if(!who||!fskPartners().includes(who)){toast('Bitte wähle eine erwachsene Figur aus der Liste.');return}if(fskWishBad(wish)){toast('Der Wunsch nennt eine minderjährige Figur oder Kinder. So wird keine Szene erzählt.');return}
- closeModal();return fskStart(who,wish)}
+ closeModal();if(U.fskAsk){U.fskAsk='';U.draft='';if(typeof nfiDraftSet==='function')nfiDraftSet('');S.log.push({who:'you',text:wish||'(Szene beginnt)',fsk:1})}return fskStart(who,wish)}
+// Der Text passte zu einer 18+-Szene, der Spieler möchte aber den normalen Spielleiter.
+function fskAskDm(){const t=U.fskAsk;U.fskAsk='';closeModal();if(!t||U.busy)return;U.draft='';if(typeof nfiDraftSet==='function')nfiDraftSet('');dm({kind:'free',text:t,say:t})}
 /*FSKAUTO*/// Freitext: erkennt erotische Handlungen und übergibt sie (reifer Modus, Szenenmodell eingerichtet) an das Szenenmodell.
 // Gegenüber: im Text genannte erwachsene Figur, sonst die einzige erwachsene Figur der Szene, sonst der Gesprächspartner. Sonst erzählt der Haupt-DM (abgeblendet).
-const FSK_EROTIC=/\b(sex\w*|blowjob|oralverkehr|oralsex|vögeln|vögle|ficken|fick\w*|bumsen|beischlaf|liebe machen|miteinander schlafen|(?:mit (?:ihr|ihm|dir|euch)|zusammen) schlafen|verführ\w*|entkleid\w*|zieh\w* (?:sie|ihn|mich|dich) aus|erotisch\w*|intim\w*|lustvoll\w*|befriedig\w*|leck\w* (?:sie|ihn)|brüste|knutsch\w*|leidenschaftlich küss\w*)\b/i;
+const FSK_EROTIC=/(?<![\p{L}])(sex\w*|blowjob|oralverkehr|oralsex|vögeln|vögle|ficken|fick\w*|bumsen|beischlaf|liebe machen|miteinander schlafen|(?:mit (?:ihr|ihm|dir|euch)|zusammen) schlafen|verführ\w*|entkleid\w*|zieh\w* (?:sie|ihn|mich|dich) aus|erotisch\w*|intim\w*|lustvoll\w*|befriedig\w*|leck\w* (?:sie|ihn)|brüste|knutsch\w*|leidenschaftlich küss\w*|küss\w* (?:ihren|seinen|ihre|seine) (?:hals|nacken|bauch|brust|brüste|schenkel|schultern?)|(?:streichl\w*|berühr\w*|liebkos\w*) (?:ihren|seinen|ihre|seine) (?:brust|brüste|schenkel|hüften?|po|hintern|nackte\w* \S+)|stöhn\w*|liebesspiel|liebesnacht|ins bett (?:zieh|trag|nehm)\w*|(?:zieh|trag|nehm)\w* (?:sie|ihn|dich) (?:in|auf|ins|aufs) (?:mein |dein |das )?bett)(?![\p{L}])/iu;
 // An open scene stays with the scene model until the player ends it. Before, only the first sentence went there and
 // the main DM, who must fade out, answered the rest.
 function fskOpenWho(){const o=S.fskOpen;return o&&!S.combat&&fskReady()&&fskPartners().includes(o.who)?o.who:null}
@@ -1025,24 +961,36 @@ function fskEnd(){if(U.busy)return;const o=fskClose();if(!o)return;
  dm({kind:'visit',say:'Die Szene mit '+o.who+' ist vorbei.',text:`[Vom Spiel bestätigt] Es folgte eine intime Szene zwischen dem Helden und ${o.who}, die bereits abgeblendet erzählt wurde. Zusammenfassung: ${o.sum} Erzähle ab dem nächsten Moment weiter, ohne die Szene zu wiederholen oder auszumalen.`})}
 // The player does something else without ending the scene: only the clean summary goes into the story's memory.
 function fskLeave(){const o=fskClose();if(o)S.memory=[...(S.memory||[]),o.sum]}
-function fskBar(){const w=fskOpenWho();return w?`<div class="card" style="margin-bottom:10px"><p class="small" style="margin:0 0 8px">Szene mit <b>${esc(w)}</b> läuft. Schreib unten, was als Nächstes geschieht, oder lass das Szenenmodell weitererzählen.</p><div class="row" style="gap:8px"><button data-a="fskMore">Weiter ausspielen</button><button data-a="fskEnd">Szene beenden</button></div></div>`:''}
-function fskDetect(t){return FSK_EROTIC.test(String(t||''))}
+function fskBar(){const f=fskFail(),w=fskOpenWho();
+ if(f)return`<div class="card fsk-bar"><p class="small" role="alert" style="margin:0 0 8px"><b>Der 18+-Erzähler hat nicht geschrieben.</b> ${esc(f.msg)}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button data-a="fskRetry">Erneut versuchen</button><button data-a="fskToDm">Spielleiter erzählt weiter</button></div></div>`;
+ return w?`<div class="card fsk-bar"><p class="small" style="margin:0 0 8px">Szene mit <b>${esc(w)}</b> läuft. Was du unten schreibst, geht an den 18+-Erzähler, bis du die Szene beendest.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button data-a="fskMore">Weiter ausspielen</button><button data-a="fskEnd">Szene beenden</button></div></div>`:''}
+// „mit Mira schlafen“ erkennt das Spiel nur zusammen mit dem Namen, sonst träfe auch „ich schlafe mit offenen Augen“.
+function fskDetect(t){t=String(t||'');if(FSK_EROTIC.test(t))return true;if(!/(?<![\p{L}])schl[aä]f/iu.test(t))return false;const l=t.toLowerCase();return/schl[aä]f\w* (?:heute nacht |jetzt |gern |endlich )?mit (?:ihr|ihm|dir)(?![\p{L}])/iu.test(t)||fskPartners().some(n=>l.includes('mit '+n.toLowerCase())||l.includes('mit '+n.split(/\s+/)[0].toLowerCase()+' '))}
 function fskPartnerFor(t){const ps=fskPartners(),lt=String(t||'').toLowerCase();const named=ps.filter(n=>String(n).split(/\s+/).some(w=>w.length>=3&&!(typeof SPK_TITLE!=='undefined'&&SPK_TITLE.has(w.toLowerCase()))&&lt.includes(w.toLowerCase())));if(named.length===1)return named[0];if(named.length>1)return null;
  const here=fskScene().map(a=>a.wer);const adultsHere=here.filter(n=>ps.includes(n));if(here.length&&adultsHere.length===1&&here.length===1)return adultsHere[0];if(S.talk&&S.talk.n&&ps.includes(S.talk.n))return S.talk.n;return null}
 function fskKidsHere(){return[...fskScene().map(a=>a.wer),...(Array.isArray(S.present)?S.present:[]),S.talk&&S.talk.n,S.comp&&S.comp.n].some(n=>n&&n!==(S.hero||{}).name&&fskMinor(n))}
-function fskAuto(t){const open=fskOpenWho();if(!t||S.combat||U.busy||!fskReady()||!open&&!fskDetect(t))return false;if(fskWishBad(t)||fskKidsHere()){toast('Das wird nicht erzählt: In Text oder Szene ist eine minderjährige Figur.');return true}
- const who=open||fskPartnerFor(t);if(!who){toast('Für eine 18+-Szene: Nenne eine erwachsene Figur aus der Szene oder wähle sie unter „Szene (18+)“.');return false}
+// Läuft eine Szene oder ist der letzte Versuch gescheitert, gehört der Text dem 18+-Erzähler.
+function fskOwns(){const f=fskFail();return fskOpenWho()||f&&fskReady()&&!S.combat&&fskPartners().includes(f.who)&&f.who||null}
+function fskFail(){const f=U.fskFail;return f&&f.s===S&&f.n===S.log.length?f:null}
+function fskRetry(){const f=fskFail();if(!f||U.busy)return;U.fskFail=null;return fskStart(f.who,f.wish)}
+function fskToDm(){const f=fskFail();if(!f||U.busy)return;U.fskFail=null;if(S.fskOpen){fskEnd();return}dm({kind:'free',text:f.wish||'Ich verbringe Zeit mit '+f.who+'.'})}
+/* Antwortknöpfe: Gelungene Verführung und erotische Vorschläge gehen an den 18+-Erzähler. Früher landeten alle Knöpfe beim
+   Haupt-DM, der abblenden muss. Misslingt die Probe, erzählt der Haupt-DM die Abfuhr. */
+function fskOption(o,ro){if(!o||!fskReady()||S.combat||U.busy||ro&&!ro.ok||fskKidsHere()||fskWishBad(o.t))return false;const ps=fskPartners(),n=o.c&&o.c.intim,who=n&&ps.includes(n)?n:fskDetect(o.t)?fskPartnerFor(o.t):null;if(!who)return false;
+ S.log.push({who:'you',text:o.t,fsk:1});if(ro)S.log.push({who:'roll',text:ro.txt,ok:ro.ok,fsk:1});fskStart(who,String(o.t).slice(0,600));return true}
+function fskAuto(t){const open=fskOwns();if(!t||S.combat||U.busy||!fskReady()||!open&&!fskDetect(t))return false;if(fskWishBad(t)||fskKidsHere()){toast('Das wird nicht erzählt: In Text oder Szene ist eine minderjährige Figur.');return true}
+ const who=open||fskPartnerFor(t);if(!who){if(!fskPartners().length){toast('Für eine 18+-Szene fehlt eine erwachsene Figur, die der Held kennt. Der Spielleiter erzählt weiter.');return false}U.fskAsk=t.slice(0,600);modal(fskSceneModal());return'ask'}
  S.log.push({who:'you',text:t,fsk:1});fskStart(who,t.slice(0,600));return true}
 // Continuing sends the scene so far along, so the model keeps its own tone.
 function fskMessages(who,wish,more){const sys={role:'system',content:fskSystem()};if(!more)return[sys,{role:'user',content:fskUser(who,wish)}];
  const past=S.log.filter(e=>e.who==='fsk'&&!e.live&&e.text&&e.sc===more.id).slice(-2).map(e=>e.text.slice(-3500)).join('\n\n');
  return[sys,{role:'user',content:fskUser(who,'')},{role:'assistant',content:past},{role:'user',content:(wish?'Als Nächstes: '+wish+'\n':'')+'Setze die Szene unmittelbar an dieser Stelle fort, ohne Bisheriges zu wiederholen. '+FSK_INT[fskInt()].s+' Die Zusammenfassung am Ende umfasst die ganze Szene. Die festen Grenzen gelten weiter.'}]}
 async function fskStart(who,wish){if(U.busy||S.combat||!fskReady()||!fskPartners().includes(who)||fskWishBad(wish))return;if(fskKidsHere()){toast('Keine 18+-Szene, solange eine minderjährige Figur in der Szene ist.');return}
- const more=S.fskOpen&&S.fskOpen.who===who?S.fskOpen:null;U.fskWho=who;U.busy=true;const own=S,ent={who:'fsk',text:'*Das Szenenmodell übernimmt und schreibt die Szene …*',live:true};S.log.push(ent);render();
- let out='';try{const p=fskCall(fskMessages(who,wish,more),FSK_INT[fskInt()].t,false,more&&more.m);if(U.fskRun)render();out=await p;if(fskOutBad(out))throw{message:'Der Text verletzt eine feste Grenze und wurde verworfen.'}}catch(e){if(S!==own){U.busy=false;return}S.log.splice(S.log.indexOf(ent),1);U.busy=false;save();render();toast('Szenenmodell: '+((e&&e.message)||'Fehler'));return}
+ const more=S.fskOpen&&S.fskOpen.who===who?S.fskOpen:null;U.fskWho=who;U.busy=true;const own=S,ent={who:'fsk',text:'*Der 18+-Erzähler übernimmt …*',live:true,ai:'horde'};U.fskFail=null;S.log.push(ent);render();
+ let out='';try{const p=fskCall(fskMessages(who,wish,more),FSK_INT[fskInt()].t,more&&more.m);if(U.fskRun)render();out=await p;if(fskOutBad(out))throw{message:'Der Text verletzt eine feste Grenze und wurde verworfen.'}}catch(e){if(S!==own){U.busy=false;return}S.log.splice(S.log.indexOf(ent),1);U.busy=false;U.fskFail={s:S,n:S.log.length,who,wish:wish||'',msg:(e&&e.message)||'Unbekannter Fehler.'};save();render();return}
  const i=out.indexOf(FSK_SPLIT),scene=(i>=0?out.slice(0,i):out).trim(),sum=(i>=0?out.slice(i+FSK_SPLIT.length):'').trim().slice(0,400)||`Der Held und ${who} verbrachten eine vertraute Zeit miteinander.`;
- delete ent.live;ent.text=scene||'(Das Szenenmodell hat nichts geschrieben.)';ent.warn='18+ · erzählt vom Szenenmodell '+(fskProv()==='horde'?fskhShort(U.fskServed||''):fskModel())+' · '+FSK_INT[fskInt()].n;
- const id=more?more.id:'fsk'+Date.now();ent.sc=id;S.fskOpen={who,sum,id,m:fskProv()==='horde'?U.fskServed:undefined};U.busy=false;advMin(more?20:60);save();render()}
+ delete ent.live;ent.text=scene||'(Der 18+-Erzähler hat nichts geschrieben.)';ent.warn='18+ · AI Horde · '+fskhShort(U.fskServed||'')+' · '+FSK_INT[fskInt()].n;S.opts=[];
+ const id=more?more.id:'fsk'+Date.now();ent.sc=id;S.fskOpen={who,sum,id,m:U.fskServed};U.busy=false;advMin(more?20:60);save();render()}
 
 /* ============ admin_dev: Testaufgaben ============ */
 function devOffers(){if(!devIsHero()||S.combat)return[];const ok=S.mature;
@@ -1050,7 +998,7 @@ function devOffers(){if(!devIsHero()||S.combat)return[];const ok=S.mature;
   `<button class="opt" data-a="devPruegel"><span><b>Testaufgabe: Prügeln</b><br><span class="small mute">admin_dev · Schlägerei in einem zufälligen Ortsteil</span></span></button>`,
   ...(typeof devLehreAllowed==='function'&&devLehreAllowed()?[`<button class="opt" data-a="devLehre"><span><b>Lehre</b><br><span class="small mute">admin_dev · Forschungswerkstätten auswählen</span></span></button>`]:[]),
   ...(typeof devManuscriptAllowed==='function'&&devManuscriptAllowed()?[`<button class="opt" data-a="devManuscript"><span><b>Testaufgabe: Liber Duodecim lesen</b><br><span class="small mute">admin_dev · vollständige redaktionelle Buchvorschau und einmalige Test-Lektüre</span></span></button>`]:[])]}
-function devBordell(){if(!devIsHero()||U.busy||S.combat||!S.mature)return;devFund();if(S.loc!=='hafen'){npcChangeDistrict('hafen');S.safe=false;S.scene=null;S.veil=null}if(!nightOpen()){S.min=21*60;S.time=PH(21)}U.view='story';visitVenue('laterne');if(!fskReady())setTimeout(()=>{U.fskMsg='Für die Testszene: Szenenmodell einrichten.';modal(fskModal())},400)}
+function devBordell(){if(!devIsHero()||U.busy||S.combat||!S.mature)return;devFund();if(S.loc!=='hafen'){npcChangeDistrict('hafen');S.safe=false;S.scene=null;S.veil=null}if(!nightOpen()){S.min=21*60;S.time=PH(21)}U.view='story';visitVenue('laterne');if(!fskReady())setTimeout(()=>{U.fskMsg='Für die Testszene: 18+-Erzähler einrichten.';modal(fskModal())},400)}
 const DEV_BRAWLERS=['Hafenschläger','Betrunkener Seemann','Gassenraufbold','Türsteher','Zornige Fuhrfrau','Gildenlehrling mit Knüppel','Marktbursche'];
 function devPruegel(){if(!devIsHero()||U.busy||S.combat)return;const h=H(),opts=Object.keys(DIST).filter(k=>k!==S.loc),d=pick(opts.length?opts:Object.keys(DIST));
  npcChangeDistrict(d);S.safe=false;S.veil=null;S.talk=null;let place=null;try{const ps=(globalThis.ValcrestLocationContext?.select({district:d,state:S.locationKnowledge,mature:S.mature===true,text:'',house:null})||[]).filter(p=>!p.blocked);place=ps.length?pick(ps):null}catch(e){}
