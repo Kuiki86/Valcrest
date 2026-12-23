@@ -327,7 +327,7 @@ ${pro?'':`DAS GEHEIMNIS DER TIEFE (${clues.length}/8 Hinweise)${ms?' Der Held we
 REGIE
 Szenentyp jetzt: ${scene}. Melde im Feld "spannung" 0–3, wie angespannt die Szene war.
 Stimme dieses Ortes: ${VOICE[S.loc]||'lebendig'}.
-Stil: zeigen statt erklären; mindestens ein Sinneseindruck jenseits des Sehens (Geruch, Klang, Kälte, Geschmack); Satzlängen variieren; Figuren wollen etwas; ende mit einem Haken, der zum Handeln einlädt. Beginne NICHT wie die letzten Szenen ${last||''}.
+Stil: zeigen statt erklären; eine treffende Einzelheit aus der Handlung statt einer Aufzählung von Stimmung; Satzlängen variieren; Figuren wollen etwas; ende mit einem Haken, der zum Handeln einlädt. Beginne NICHT wie die letzten Szenen ${last||''}.
 ${(()=>{const r=repeatWatch();return(r.phrases.length?'Diese Wendungen hast du zuletzt zu oft benutzt – vermeide sie ganz: '+r.phrases.map(p=>'„'+p+'“').join(', ')+'.\n':'')+(STY().redund?'Deine letzte Szene wiederholte zu viel aus der vorherigen. Diesmal nur Neues.\n':'')})()}KEINE WIEDERHOLUNG: Fasse nie zusammen, was der Spieler gerade getan oder gesagt hat, und erzähle die letzte Szene nicht nach – setze direkt danach ein. Beschreibe bekannte Orte und Figuren nicht erneut, nur was sich verändert hat. Jeder Absatz bringt etwas Neues: eine Handlung, eine Information, eine Wendung oder eine Entscheidung. Lieber kürzer als wiederholend.`}
 function recapModal(){const st=STY(),{a,act}=arcNow();const ch=(S.chapters||[]).slice(-1)[0];const lastDm=S.log.filter(e=>e.who==='dm'&&e.text).slice(-1)[0];const open=st.threads.filter(t=>!t.done).slice(-3);
  const q=lastDm?lastDm.text.split(/\n\n/).slice(-1)[0]:'';

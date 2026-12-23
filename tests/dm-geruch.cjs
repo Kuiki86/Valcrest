@@ -1,0 +1,20 @@
+'use strict';
+// Gerüche: nach einer Duftszene ist ein anderer Sinn dran; der Spieler darf selbst riechen; die Stilregel verlangt keinen Geruch mehr.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const app=f=>fs.readFileSync(path.join(__dirname,'..','data','app',f),'utf8'),src=app('02-speicher-dm.js');
+const cut=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b));
+const ctx={S:{log:[]}};vm.createContext(ctx);
+vm.runInContext(cut('const DM_GERUCH=','var DM_ROLE_END=')+cut('const DM_FLOSKELN=','function dmFaultsRead')+';globalThis.api={dmSinne,dmFloskeln,DM_GERUCH,DM_SINN}',ctx);
+const {dmSinne,dmFloskeln,DM_GERUCH,DM_SINN}=ctx.api,dm=t=>({who:'dm',text:t});
+for(const t of ['Es riecht nach Regen.','Lavendelduft liegt in der Luft.','Der Geruch von Ozon.','Es roch verbrannt.'])assert.equal(DM_GERUCH.test(t),true,t);
+for(const t of ['Er durfte gehen.','Sie kriecht durch den Schacht.','Das Gerücht macht die Runde.','Er kroch zurück.','Eine brochierte Weste.'])assert.equal(DM_GERUCH.test(t),false,t);
+assert.match(dmSinne({kind:'free',text:'Ich gehe hinein'}),/nur, wenn er für die Handlung zählt/);
+ctx.S.log=[dm('Es riecht nach Regen.')];const a=dmSinne({kind:'free',text:'Ich gehe'});assert.match(a,/kein Geruch und kein Duft/);
+ctx.S.log.push(dm('Nichts.'));assert.notEqual(dmSinne({}),a,'der Ersatzsinn wechselt');
+for(let i=0;i<5;i++)ctx.S.log.push(dm('Nichts.'));assert.doesNotMatch(dmSinne({}),/kein Geruch/);
+assert.equal(dmSinne({kind:'free',text:'Ich rieche an der Flasche'}),'','der Spieler fragt selbst danach');
+for(const t of ['Es riecht nach altem Pergament.','Ozon liegt in der Luft.','Ein Hauch: der Duft von Bienenwachs'])assert(dmFloskeln(t).includes('Stimmungsduft'),t);
+assert.equal(dmFloskeln('Sie entrollt das Pergament.').includes('Stimmungsduft'),false);
+assert.doesNotMatch(app('06-nebengeschichten-raetsel.js'),/Sinneseindruck jenseits/);
+assert.match(src,/dmSinne\(a\):''\)\+DM_ROLE_END/,'steht am Ende des Prompts');
+console.log('dm-geruch: Duftregel, wechselnder Ersatzsinn, eigener Wunsch, Zählung');
