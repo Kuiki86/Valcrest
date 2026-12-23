@@ -4,9 +4,19 @@ CORE.push("integration/squire/book-catalog.mjs","data/books/liber-duodecim/manif
 CORE.push('integration/squire/waffengang.mjs','integration/squire/waffengang-ansicht.mjs','integration/squire/tjost.mjs','integration/squire/tjost-ansicht.mjs','integration/squire/kirchenspiele.mjs','integration/squire/kirchenspiele-ansicht.mjs','integration/squire/wildnisspiele.mjs','integration/squire/wildnisspiele-ansicht.mjs','integration/squire/glaubensproben.mjs','integration/squire/glaubensproben-ansicht.mjs','integration/squire/botenritt.mjs','integration/squire/botenritt-ansicht.mjs','integration/squire/nachtwache.mjs','integration/squire/nachtwache-ansicht.mjs','integration/squire/jagdspiele.mjs','integration/squire/jagdspiele-ansicht.mjs','integration/squire/bogenpruefung.mjs','integration/squire/bogenpruefung-ansicht.mjs','integration/squire/wurfphysik.mjs','integration/squire/oculus-venatoris.mjs','assets/wimmelbild/szenen.json');
 CORE.push('assets/ui_v2/books/folio-parchment.webp','assets/ui_v2/books/folio-turn.webp');
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('vc-')&&k!==V&&k!=='vc-media').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+CORE.push('data/media.json');
+// Images and music live in their own cache across releases, filed under their content hash from data/media.json (written by
+// tools/stamp-release.cjs). A release only downloads what really changed; without a hash the release cache is used.
+const MEDIA='vcm-1',SCOPE=new URL(self.registration.scope);let mediaMap=null;
+const mediaHashes=()=>mediaMap||(mediaMap=caches.open(V).then(c=>c.match(new URL('data/media.json',SCOPE))).then(r=>r?r.json():{}).catch(()=>({})));
+const mediaName=u=>{try{return decodeURIComponent(u.pathname.slice(SCOPE.pathname.length))}catch{return ''}};
+const mediaPrune=async()=>{const h=await mediaHashes();if(!Object.keys(h).length)return;const c=await caches.open(MEDIA);
+ for(const r of await c.keys()){const u=new URL(r.url);if(h[mediaName(u)]!==u.searchParams.get('h'))await c.delete(r)}};
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('vc-')&&k!==V&&k!=='vc-media').map(k=>caches.delete(k)))).then(()=>mediaPrune().catch(()=>{})).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='VC_BUILD_QUERY'&&e.ports[0])e.ports[0].postMessage(V)});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
  if(u.pathname.endsWith('/version.json')||u.searchParams.has('vc_update'))return;const media=/\/(img|audio|assets)\//.test(u.pathname);
- if(media){e.respondWith((async()=>{const c=await caches.open(V);const hit=await c.match(e.request);if(hit)return hit;const fresh=new URL(e.request.url);fresh.searchParams.set('vc_asset_build',V);const r=await fetch(new Request(fresh,e.request),{cache:'no-store'});if(r.ok&&r.status===200){try{await c.put(e.request,r.clone())}catch{}}return r})());return}
+ if(media){e.respondWith((async()=>{const c=await caches.open(V),h=(await mediaHashes())[mediaName(u)];const key=new URL(u.pathname,u.origin);if(h)key.search='?h='+h;
+  const keep=h?await caches.open(MEDIA):c,where=h?key:e.request,hit=h&&await keep.match(where)||await c.match(e.request);if(hit)return hit;
+  const fresh=new URL(e.request.url);fresh.searchParams.set(h?'h':'vc_asset_build',h||V);const r=await fetch(new Request(fresh,e.request),{cache:h?'default':'no-store'});if(r.ok&&r.status===200){try{await keep.put(where,r.clone())}catch{}}return r})());return}
  e.respondWith((async()=>{const c=await caches.open(V);try{const r=await fetch(e.request,{cache:'no-cache'});if(r.ok&&r.status===200){try{await c.put(e.request,r.clone())}catch{}}return r}catch{const hit=await c.match(e.request,{ignoreSearch:true});return hit||(e.request.mode==='navigate'?await c.match(new URL('index.html',self.registration.scope))||Response.error():Response.error())}})())});

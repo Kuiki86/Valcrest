@@ -4,6 +4,9 @@ on:
     paths:
       - 'tools/stamp-release.cjs'
       - 'tests/stamp-release.cjs'
+      - 'tests/bilder-gewicht.cjs'
+      - 'img/**'
+      - 'assets/ui_v2/**'
       - 'index.html'
       - 'sw.js'
       - 'version.json'
@@ -21,6 +24,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/stamp-release.cjs
+      - run: node tests/bilder-gewicht.cjs
       - name: Validate release staging against actual sources
         shell: bash
         run: |
