@@ -1577,6 +1577,13 @@ Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
 
 Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
 
+## 118 · Gartenkammer für Vitalis (23.12.2026, wie 108, 114 bis 117)
+
+- Alle 16 Vitalis-Lehren auf einer gemeinsamen Bühne: Pflanzen, die sichtbar wachsen oder welken, Bestimmungskarten, Wurzeln, Gewächshaus, Stoffkreislauf, Osmose, Zellbaukasten, Zellatmung, Gleichgewicht, Nervenleitung, Beuger und Strecker, Nachbarpflanzen, Schutzphasen und Gartenjahre.
+- Alle Zahlen kommen aus den unveränderten Lehren, Teile und Mengen lassen sich im Bild stellen.
+
+Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
+
 ## 119 · Hextech-Maschine: Schwungwerk (23.12.2026, Autor: „Beschleunigungsringe, trampolinartige Maschinen, Kugeln mit viel oder wenig Masse, die abprallen, Wippen oder Räder, wo Kugeln reinpassen, wie beim Spiel Slotter“)
 
 - Vierte Kammer mit sechs Rätseln, offen nach drei gelösten Rätseln der Schwungkammer. Die zwölf bisherigen Rätsel bleiben unverändert.

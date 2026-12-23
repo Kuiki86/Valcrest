@@ -160,8 +160,8 @@ async function verifyDisciplineEntrances(page,extra=null){
    const frame=page.frameLocator('#vc-native-research-workshop iframe');
    await frame.locator('body[data-hosted-scalar="'+expectedTrial+'"]').waitFor({timeout:30000});
    const visual=frame.locator('#visual svg').first();
-   // These disciplines show their chambers (decisions 108, 114 to 117); the old drawing stays below in the folded section and still reacts.
-   if(/^(OPT|ELE|THE|ALC|MAT)-/.test(id)){const chamber=frame.locator('.vcl canvas').first();await chamber.waitFor({state:'visible',timeout:30000});await visual.waitFor({state:'attached'});
+   // These disciplines show their chambers (decisions 108, 114 to 118); the old drawing stays below in the folded section and still reacts.
+   if(/^(OPT|ELE|THE|ALC|MAT|VIT)-/.test(id)){const chamber=frame.locator('.vcl canvas').first();await chamber.waitFor({state:'visible',timeout:30000});await visual.waitFor({state:'attached'});
     A.ok(await chamber.evaluate(async cv=>{for(let i=0;i<100;i++){if(cv.width>99&&new Set(cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data.filter((_,k)=>k%997===0)).size>12)return true;await new Promise(r=>setTimeout(r,100))}return false}),'light chamber is painted')}
    else await visual.waitFor({state:'visible'});
    const field=frame.locator('#controls select');A.equal(await field.count(),1);
