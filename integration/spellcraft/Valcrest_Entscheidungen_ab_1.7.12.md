@@ -1700,3 +1700,17 @@ Die Zahl ist die Pause in eigenen Zügen. Übersicht mit Wirkung und Rang: Seite
 Selbst festgelegt (bitte prüfen): alle Namen, Werte, Bedingungen und Pausen, der Rang „Vertraut“, Ritter als Weg aller übrigen Knappen.
 
 Tests: `wegtechniken.test.cjs` (jede Technik gesperrt ohne Bedingung, wirksam mit ihr, danach Pause).
+
+## 128 · Übungen der Tugend (23.12.2026, Autor: „für die Lehren ohne Minigames … passende und spaßige Minigames recherchieren und bauen“, „Haben alle Lehren von Paladin, Ritter oder Jäger Minispiele?“)
+
+- **Die offene Hand** (Mitgefühl, Opfer): Menschen kommen an die Tempeltür. Ihr Anblick passt immer zu zwei Nöten, erst Nachfragen macht sicher. Brot, Decke, Salbe, Wasser hinüberziehen oder zuhören; ein Helfer holt Nachschub.
+- **Was weiß ich wirklich?** (Weisheit): Jeder Zeuge sagt etwas, eine bekannte Zahl lügt. Genau ein Schluss passt zu allem. Eine Aussage je Fall darf nachgeprüft werden. Die Fälle entstehen immer neu, mit Berufen statt Namen.
+- **Die Eskorte** (Mut): Pilger durch den Wald führen und sich zwischen Wolf und Pilger stellen. Wer die Wölfe jagt, lässt die Pilger allein und verliert. Hilfe rufen ist erlaubt.
+- **Der Anker im Sturm** (Standhaftigkeit): Wind und Wellen lassen sich nicht ändern, nur das Steuer. Bug in die Welle drehen, in der Ruhe schöpfen.
+- Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Überzeugen, Nachforschung, Einschüchtern oder Konzentration +1. Gespeichert unter `S.lanze.proben`.
+- 16 der 18 Tugendlehren öffnen jetzt ein passendes Spiel. Offen: „Mut zum Widerspruch“ und „Die Kraft des Nicht-Erzwingens“.
+- Die langen Browserprüfungen der Knappen laufen auf GitHub in vier Aufgaben nebeneinander statt in zwei. Es ist keine Prüfung weggefallen.
+
+Selbst festgelegt (bitte prüfen): Regeln, Zeiten, Texte, Belohnungen und die Zuordnung der Lehren.
+
+Tests: `tugendspiele.test.mjs` (gute und schlechte Spielweisen, Eindeutigkeit jedes Falls), `squire-virtue-browser.cjs`.
