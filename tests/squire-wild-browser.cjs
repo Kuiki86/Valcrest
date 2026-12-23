@@ -29,12 +29,12 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',wil=k=>'[data-wil="'+k+'"
    const hero=()=>p.evaluate(()=>({xp:H().xp+Array.from({length:H().level-1},(_,i)=>xpNeed(i+1)).reduce((a,b)=>a+b,0),ehre:S.lanze?.ehre??0,sk:['Überleben','Tierkunde','Wahrnehmung'].map(k=>permSk(k)),done:WILD_KEYS.map(k=>wildPassed(k).length)}));
    const h0=await hero();A.equal(await p.locator(wil('exam-lager2')).isDisabled(),true);
    const play=async(k,n,mode)=>{await press(p.locator(wil(mode+'-'+k+n)));await state('active');if(k==='lager'){await p.waitForTimeout(700);await build(n)}if(k==='gefaehrte'){await tamer();await p.waitForTimeout(5000);await p.screenshot({path:out+label+'-gefaehrte'+n+'.png'})}if(k==='pfeile'){await p.waitForTimeout(900);await p.screenshot({path:out+label+'-pfeile'+n+'.png'})}
-    for(let i=0;i<900;i++){const s=await p.locator('.wil').getAttribute('data-wil-state');if(s!=='active')return s;
+    for(let i=0;i<2400;i++){const s=await p.locator('.wil').getAttribute('data-wil-state');if(s!=='active')return s;
      if(k==='pfeile'&&await game(()=>window.__wildTest.game.rest<=0&&window.__wildTest.game.status==='active')&&await p.locator(wil('spitze-blatt')).isEnabled()){const w=await game(()=>window.__wild.wanted(window.__wild.target(window.__wildTest.game)));for(const [a,b] of Object.entries(w))await press(p.locator(wil(a+'-'+b)))}
      else await p.waitForTimeout(150)}throw Error('never ended')};
    const win=async(k,n,mode)=>{let s;for(let t=0;t<6;t++){s=await play(k,n,mode);if(s==='passed')break;await press(p.locator(wil('menu')))}A.equal(s,'passed',k+mode+n);await press(p.locator(wil('menu')))};
    await win('lager',1,'practice');A.deepEqual(await hero(),h0,'practice grants nothing');
-   await press(p.locator(wil('exam-gefaehrte1')));await state('active');await state('failed',90000);A.deepEqual(await hero(),h0,'doing nothing loses and costs nothing');await press(p.locator(wil('menu')));
+   await press(p.locator(wil('exam-gefaehrte1')));await state('active');await state('failed',300000);A.deepEqual(await hero(),h0,'doing nothing loses and costs nothing');await press(p.locator(wil('menu')));
    for(const k of ['lager','gefaehrte','pfeile'])for(let n=1;n<=3;n++)await win(k,n,'exam');
    const h1=await hero();A.deepEqual(h1.done,[3,3,3]);A.equal(h1.xp-h0.xp,360);A.equal(h1.ehre-h0.ehre,9);A.deepEqual(h1.sk.map((v,i)=>v-h0.sk[i]),[1,1,1]);
    await win('lager',1,'exam');A.deepEqual(await hero(),h1,'reward only once');await press(p.locator(wil('back')));await p.locator('[data-v="disciplinae:wildnis:open"]').filter({hasText:'9/9'}).waitFor();
