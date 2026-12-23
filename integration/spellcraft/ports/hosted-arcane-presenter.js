@@ -42,6 +42,17 @@ const VcTouch=(()=>{
   box.addEventListener('click',e=>{e.preventDefault();const n=[...box.children].indexOf(e.target.closest('.vct-chip'));if(n>=0)choose(f.select,n);});
   f.select.addEventListener('change',sync);const field=cover(f,box);field.prepend(el('span','vct-title',f.title));field.classList.toggle('wide',wide);sync();
  }
+ // Mirrors "/" and "\\" become small rotary switches side by side; the pointer leans the way the mirror does.
+ const slanted=f=>f.names.length===2&&f.names[0]==='/'&&f.names[1]==='\\';
+ function dials(group){
+  const shell=el('div','vct-dials');group[0].f.select.parentElement.before(shell);
+  for(const {f,i} of group){
+   const box=el('span','vct vct-dial'),knob=el('span','vct-knob');knob.append(el('i'));box.append(el('b'),el('b'),knob);box.dataset.vctField=i;
+   const sync=()=>{box.dataset.vctValue=f.values[f.select.selectedIndex];box.classList.toggle('left',f.select.selectedIndex===1);};
+   box.addEventListener('click',e=>{e.preventDefault();choose(f.select,1-f.select.selectedIndex);});
+   f.select.addEventListener('change',sync);const field=cover(f,box);field.append(el('span','vct-title',f.title.replace(/^Spiegel /,'')));shell.append(field);sync();
+  }
+ }
  function wheel(f,i){
   const box=el('span','vct vct-wheel'),strip=el('span','vct-strip'),W=58;
   f.values.forEach((v,n)=>{const b=el('span','vct-step',f.names[n]);b.dataset.vctValue=v;b.dataset.vctField=i;strip.append(b);});
@@ -95,7 +106,8 @@ const VcTouch=(()=>{
  }
  function install(root,edges){
   if(root.querySelector('.vct')||!root.querySelector('select'))return;
-  const fields=read(root),done=new Set();
+  const fields=read(root),done=new Set(),turning=fields.map((f,i)=>({f,i})).filter(({f})=>slanted(f));
+  if(turning.length>1){for(const g of turning)done.add(g.i);dials(turning);}
   fields.forEach((f,i)=>{if(done.has(i)||!f.worded||f.values.filter(Boolean).length<3)return;
    const group=fields.map((g,k)=>({f:g,i:k})).filter(({f:g,i:k})=>!done.has(k)&&g.worded&&g.values.join('|')===f.values.join('|')&&g.names.join('|')===f.names.join('|'));
    if(group.length>1){for(const g of group)done.add(g.i);tray(group,edges);}});
@@ -149,6 +161,11 @@ const VcTouch=(()=>{
   .vct-tile *{pointer-events:none}.vct-tile .long{font-size:.84em;letter-spacing:-.02em;hyphens:auto}.vct-tile svg{flex:none;width:34px;height:34px}.vct-tile.fixed{border:2px solid #e7c68a}[data-vct-piece],.vct-slot.filled{cursor:grab;touch-action:none}
   .vct-slot:not(.filled){border:2px dashed #8da3ad;background:#101820;color:#8da3ad}.vct-slot.picked{outline:2px solid #83e3e3}.vct-slot.over{outline:3px solid #90f2ac}
   .vct-thread{flex:0 0 9px;align-self:center;height:4px;background:#536674}.vct-thread.good{background:#f3cf7a;box-shadow:0 0 8px #f3cf7a}.vct-thread.bad{background:repeating-linear-gradient(90deg,#ed8e82 0 3px,transparent 3px 5px)}
+  #controls .vct-dials{grid-column:1/-1;flex:1 1 100%}.vct-dials{border:1px solid #6f5b3c;border-radius:10px;background:#211a14;min-width:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px}.vct-dials .vct-field{align-items:center;gap:0;padding:2px 0 4px;border:0;background:none}
+  .vct-dial{width:100%;height:58px;cursor:pointer;touch-action:manipulation}.vct-knob{position:absolute;left:50%;top:14px;width:40px;height:40px;margin-left:-20px;box-sizing:border-box;border:2px solid #1b130b;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbe7ae,#c9943f 45%,#6d441a);box-shadow:0 2px 5px #000a;transform:rotate(45deg);transition:transform .16s}.vct-dial.left .vct-knob{transform:rotate(-45deg)}
+  .vct-knob i{position:absolute;left:50%;top:-5px;width:6px;height:25px;margin-left:-3px;border-radius:3px;background:#1b130b;box-shadow:inset 0 0 0 1.5px #fff1b7}
+  .vct-dial>b{position:absolute;left:50%;top:14px;width:2px;height:20px;margin-left:-1px;transform-origin:50% 100%;transform:rotate(45deg) translateY(-10px);background:linear-gradient(#ffe9a0 0 7px,transparent 7px)}.vct-dial>b+b{transform:rotate(-45deg) translateY(-10px)}
+  @media(prefers-reduced-motion:reduce){.vct-knob{transition:none}}
   .vct-hint{margin:8px 0 5px;font-size:.8rem;color:#c6d6de}.vct-rack{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;padding:7px;border:1px solid #806c48;border-radius:10px;background:#15110d}
   .vct-tags{list-style:none;display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px;padding:0}.vct-tags li{border:1px solid #6f5b3c;border-radius:12px;padding:3px 9px;font-size:.84rem;white-space:nowrap}
   .vct-rack .vct-tile{min-height:58px}.vct-rack .used{opacity:.25}.vct .lifted{opacity:.35}.vct-ghost{position:fixed;z-index:10000;width:88px;pointer-events:none;transform:translate(-50%,-85%) scale(1.08);box-shadow:0 8px 18px #000a}

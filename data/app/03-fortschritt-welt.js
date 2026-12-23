@@ -2099,9 +2099,9 @@ async function squireBowOpen(q){
    onBack:()=>{if(q===squirePracticeSession&&q.owner===S){q.section='practice';q.lesson=null;squirePracticeRender(q)}}});
  }catch(e){if(root.isConnected)root.textContent='Die Prüfung ist derzeit nicht verfügbar.';}
 }
-/* Hextech machine (decision 107): twelve momentum puzzles for mages in the workshop.
+/* Hextech machine (decision 107): momentum puzzles for mages in the workshop.
  * Every solved puzzle is checked again from the player's own machine before it counts. */
-const HEXTECH_EP=[10,15,25];
+const HEXTECH_EP=[10,15,25,30,30];
 const hextechPassed=()=>Object.keys(S?.hextech??{});
 function hextechHere(){return spellcraftNexusMage()&&vcWorkshopHere()&&spellcraftResearchEntryAvailable();}
 function hextechFx(m){if(hextechPassed().length>=12)m.checks['Arkanes Wissen']=(m.checks['Arkanes Wissen']||0)+1;}
@@ -2114,7 +2114,7 @@ function hextechReward(owner,slot,mod,data,round){
  if(Object.entries(used).some(([k,n])=>n>(L.parts[k]??0))||mod.run(L,round.parts.map(p=>({type:p.type,x:p.x,y:p.y,dir:p.dir}))).status!=='passed')return'Diese Maschine ließ sich nicht bestätigen.';
  const ch=[],r=tx('hextech:'+L.id,{raetsel:L.id},()=>{(S.hextech??={})[L.id]=S.day;gainXP(HEXTECH_EP[L.stufe-1],ch);return {raetsel:L.id};},{rev:S.persist.revision});
  if(r.status!=='ok')return'Das Rätsel konnte nicht gespeichert werden. Bitte öffne die Werkstatt erneut.';
- U.mc=null;save();const all=hextechPassed().length>=12?' '+(H().gender==='w'?'Meisterin':'Meister')+' der Maschine: Arkanes Wissen dauerhaft +1.':'';
+ U.mc=null;save();const all=hextechPassed().length===12?' '+(H().gender==='w'?'Meisterin':'Meister')+' der Maschine: Arkanes Wissen dauerhaft +1.':'';
  S.log.push({who:'sys',text:'Hextech-Maschine: „'+L.title+'“ gelöst.'+all});return ch.map(c=>c[0]).join(' · ')+all;
 }
 async function hextechOpen(){
