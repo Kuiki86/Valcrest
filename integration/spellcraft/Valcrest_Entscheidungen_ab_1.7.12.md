@@ -1727,3 +1727,17 @@ Tests: `tugendspiele.test.mjs` (gute und schlechte Spielweisen, Eindeutigkeit je
 Selbst festgelegt (bitte prüfen): Regeln, Zeiten, Wegkarten, Belohnungen und die Zuordnung der Lehren.
 
 Tests: `meisterproben.test.mjs` (Lösbarkeit, kluge und blinde Spielweisen), `squire-master-browser.cjs`.
+
+## 130 · Proben der Kirche (23.12.2026, wie 128)
+
+- **Echo oder Geist** (Seele, Echos und Erinnerungen): eine blasse Gestalt beobachten. Ein Echo wiederholt Worte und Schritte genau, ein Geist wählt neue Worte und nimmt den Helden wahr, der Wind bewegt nur den Vorhang. Wenige Proben helfen: ansprechen, in den Weg treten, Fenster schließen. In Stufe III sind manche Geister scheu.
+- **Der Schutz der anderen** (Segen und Schutz, Gebet, Mut und Besonnenheit): Das Licht der Priesterin weitet sich nur in der Ruhe. Zu den Pilgern gehen, stehen bleiben, das herabfallende Dunkel auffangen. Schweres Dunkel hält nur die Mitte.
+- **Die Weihe des Wassers** (Aufbau eines Rituals, Wasserweihe): aus Hinweisen die einzig mögliche Folge der Schritte erschließen und sie dann mit dem Finger ausführen: wischen, streuen, rühren, zeichnen, stillhalten, läuten.
+- **Die verborgene Schrift** (Folianten): Kerze, Streiflicht und Mondglas zeigen je andere Tinten. Danach die Randnotiz finden, die von derselben Hand stammt wie die Seite.
+- Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Einblick, Medizin, Religion oder Geschichte +1. Gespeichert unter `S.lanze.proben`.
+- Damit öffnen alle 16 sichtbaren Kirchenlehren ein passendes Spiel. Insgesamt sind es 52 von 56 Lehren; offen sind „Die Beute des Waldes“, „Die große Feldprüfung“, „Mut zum Widerspruch“ und „Die Kraft des Nicht-Erzwingens“.
+- Die Schritte der Wasserweihe sind reine Spielübung und keine festgelegte Liturgie der Zwölf.
+
+Selbst festgelegt (bitte prüfen): Regeln, Zeiten, Texte, Ritualschritte, Belohnungen und die Zuordnung der Lehren.
+
+Tests: `kirchenproben.test.mjs` (Eindeutigkeit der Folgen und Hände, gute und schlechte Spielweisen), `squire-rites-browser.cjs`.
