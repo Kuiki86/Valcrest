@@ -1483,6 +1483,17 @@ Tests: `hextech-maschine.test.mjs` (jede Lösung nachgerechnet, mit Spielraum), 
 
 Tests: `hosted-arcane-browser.contract.py`.
 
+## 109 · Lanzenstechen (23.12.2026, Autor: „mach mit dem Update für Jäger, Paladin und Ritter selbstständig weiter“)
+
+- Neue Ritterprüfung bei Dame Ysolde Varr, aus dem Sattel gesehen. Drei Stufen: Quintana (Strohfigur), Dorian Kael, Ysolde selbst. Je drei Anritte.
+- Ein Anritt hat drei Teile: im Takt der Hufe die Sporen geben (Tempo), die schwere Lanze mit dem Finger auf den Gegner halten, im rechten Augenblick loslassen (Stoß).
+- Helm 3, Schild 2, Leib 1 Punkt. Bricht die Lanze (Tempo und Stoß gut), ein Punkt mehr. Wer das Ross trifft, verliert einen Punkt.
+- Üben ist frei und zeigt die Trefferflächen. Die Prüfung gibt einmal je Stufe 30/60/100 EP, Meisterschaft Stange 10/15/20, 5 Pferdebindung und 2 Ehre. Stufe III: Tierkunde +1.
+
+Selbst festgelegt (bitte prüfen): nötige Punkte 5/7/8, Belohnungen, Tierkunde als Dauerbonus, Dorian als Gegner der zweiten Stufe. Der Turniertag (Würfelproben) bleibt unverändert.
+
+Tests: `integration/squire/tjost.test.mjs`, `tests/squire-tilt-browser.cjs`.
+
 ## 119 · Hextech-Maschine: Schwungwerk (23.12.2026, Autor: „Beschleunigungsringe, trampolinartige Maschinen, Kugeln mit viel oder wenig Masse, die abprallen, Wippen oder Räder, wo Kugeln reinpassen, wie beim Spiel Slotter“)
 
 - Vierte Kammer mit sechs Rätseln, offen nach drei gelösten Rätseln der Schwungkammer. Die zwölf bisherigen Rätsel bleiben unverändert.
