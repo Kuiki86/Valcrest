@@ -1823,3 +1823,17 @@ Tests: `virtue-deeds.test.mjs` (Grenzen, Wiederholung, Bonus), `squire-tugend-br
 Selbst festgelegt (bitte prüfen): alle Texte, die Worte der Stimme, das Wappen mit den Rissen, Namen und Bedingungen der vier Wege zurück, eine Tat bis Phase 2 und zwei ab Phase 3.
 
 Tests: `oath-crisis.test.mjs`, `squire-eid-browser.cjs` (echte Züge mit ersetztem Modell, 320 und 390 Pixel).
+
+## 136 · Der Scheideweg (23.12.2026, Auftrag Teil C, Freigabe des Autors 23:07)
+
+- Wer den Eid gebrochen hat (Phase 4), kann ihn selbst niederlegen. Das geht nur über eine eigene, bestätigte Wahl. Weder der DM noch das Spiel können jemanden fallen lassen. `scheideweg.mjs` setzt auf die vorhandenen Planer `paladin-crisis`, `fallen-paths` und `fallen-transitions` auf.
+- **Ohne Eid:** Zauber, Kerne, Wissen und Waffentechniken bleiben. Die heilige Magie bleibt um 30 % geschwächt.
+- **Der Büßer** ist immer offen. Drei Stationen: Bekenntnis für einen echten Bruch, Dienst ohne Abzeichen an drei verschiedenen Tagen, dann die dritte oder vierte Nachtwache, ohne der Stimme etwas zu nehmen. Ein neuer Bruch nimmt einen Diensttag zurück. Danach spricht er den Eid noch einmal und ist wieder Paladin in Phase 4 mit offenem Rückweg.
+- **Der Eidlose** erscheint erst, wenn der Held mindestens einmal aus eigener Überzeugung gegen einen Befehl gehandelt hat (neue wertfreie Tat `befehl`). Er formuliert drei eigene Grundsätze und bindet jeden an eine Tugend. Leben diese drei im Schnitt ab 60, 70 oder 80, gibt es +1, +2 oder +3 Waffenschaden.
+- **Wechsel:** Der Eidlose kann mit einem Bekenntnis Büßer werden. Der Büßer kann eidlos werden, wenn er in der Buße erneut nach eigener Überzeugung handelt.
+- Verborgene Wege stehen weder im Prompt noch in der Anzeige. Schattenpaladin, Blutritter und Ritter der Leere bleiben unerwähnt, bis Teil D freigegeben ist.
+- Gespeichert unter `S.lanze.weg`. `admin_dev` kann den eigenen Weg als entdeckt setzen; fallen muss auch er selbst.
+
+Selbst festgelegt (bitte prüfen): alle Texte, das Bild vom Scheideweg, drei Diensttage, welche Taten als Dienst zählen, der Waffenschaden des Eidlosen, die Vorschläge für die Grundsätze und die Bedingungen für den Wechsel.
+
+Tests: `scheideweg.test.mjs`, `squire-scheideweg-browser.cjs` (echte Züge mit ersetztem Modell, 320 und 390 Pixel).
