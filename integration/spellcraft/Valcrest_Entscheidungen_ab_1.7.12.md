@@ -1529,3 +1529,15 @@ Tests: `integration/squire/wildnisspiele.test.mjs`, `tests/squire-wild-browser.c
 Selbst festgelegt (bitte prüfen): Auswahl der Moleküle, Namen der Wesen, Tempo, Belohnungen, Zugang nur für Magier. Die Alchemica-Lehren bleiben unverändert.
 
 Tests: `integration/spellcraft/ports/alchemie.test.mjs`, `tests/alchemie-browser.cjs`.
+
+## 113 · Die Versuchung: vierte Nachtwache (23.12.2026, Autor: Paladin „und gefallener Paladin“, „Nach und nach, letzte Wahl beim Spieler“)
+
+- Nach den drei Wachen öffnet sich eine vierte. Zwischendurch erscheint eine rote Glut, und eine Stimme bietet Macht an. Wer sie antippt, hat sieben Sekunden lang ein breiteres, unerschöpfliches Licht. Jedes Mal schwindet ein Drittel des Eides.
+- Ohne die Macht ist die Wache schwer, aber gut zu schaffen. Mit ihr gelingt sie fast immer. Beides besteht.
+- Wer etwas genommen hat, entscheidet am Morgen selbst: die Macht ablegen oder behalten.
+- Wie in PALADIN_CRISIS.md und FALLEN_PATHS.md festgelegt, lässt nichts davon den Helden fallen. Anzahl der Gaben und letzte Wahl werden nur in `S.lanze.wache` vermerkt. Der Weg des Gefallenen selbst bleibt offen, bis der Autor ihn freigibt.
+- Belohnung einmal 100 EP und 2 Ehre, unabhängig von der Wahl.
+
+Selbst festgelegt (bitte prüfen): Worte der Stimme, Dauer und Preis der Macht, gleiche Belohnung für beide Wege.
+
+Tests: `integration/squire/nachtwache.test.mjs`, `tests/squire-vigil-browser.cjs`.

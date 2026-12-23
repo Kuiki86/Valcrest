@@ -1,5 +1,5 @@
 // View of the night vigil (decision 105). One finger turns the light; letting go gathers strength.
-import {STEP,STAGES,ALTAR,REACH,SPREAD,CANDLES,BURN,vigil,vigilStep,decide} from './nachtwache.mjs';
+import {STEP,STAGES,ALTAR,REACH,SPREAD,CANDLES,BURN,GABE,halfWidth,takeGift,vigil,vigilStep,decide} from './nachtwache.mjs';
 const PICS={altar:'assets/combat2/objects/altar.webp',kapelle:'assets/nachtwache/kapelle.webp'},CSS=`.wac{display:flex;flex-direction:column;gap:8px}.wac p{margin:0}.wac canvas{display:block;width:100%;height:min(54dvh,540px);border:1px solid #8d7a4a;border-radius:8px;background:#0b0d16;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .wac-bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.wac-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wac-frage{display:grid;gap:8px}.wac-frage button{min-height:56px;text-align:left;white-space:normal}.wac-frage span{display:block}`;
 export function mountVigil(root,{base,passed,onPassed,onBack,seed,mentor='Dein Meister'}){
@@ -10,8 +10,8 @@ export function mountVigil(root,{base,passed,onPassed,onBack,seed,mentor='Dein M
  const dispose=()=>{over=true;run++;win.cancelAnimationFrame(frame)};
  function menu(note){
   const w=fresh(),done=passed();w.dataset.wacState='menu';if(note)w.append(el('p',null,note));
-  w.append(el('p',null,mentor+' stellt dir die Laterne hin: „Bis zum Morgen kniest du hier. Vertreibe die Schatten. Aber sieh genau hin: Die blassen Lichter sind Seelen auf dem Heimweg, und dein Feuer würde sie verbrennen.“'));
-  STAGES.forEach((s,i)=>{const n=i+1,open=n===1||done.includes(n-1),box=el('div','card'),row=el('div','wac-row');box.append(el('b',null,['I','II','III'][i]+' · '+s.name+(done.includes(n)?' ✓':'')),el('p','small mute',s.text));row.append(btn('Üben',()=>void start(n,'practice'),{id:'practice-'+n}),btn('Prüfung',()=>void start(n,'exam'),{id:'exam-'+n,cls:'pri',disabled:!open}));box.append(row);w.append(box)});
+  const NUM=['I','II','III','IV'];w.append(el('p',null,mentor+' stellt dir die Laterne hin: „Bis zum Morgen kniest du hier. Vertreibe die Schatten. Aber sieh genau hin: Die blassen Lichter sind Seelen auf dem Heimweg, und dein Feuer würde sie verbrennen.“'));
+  STAGES.forEach((s,i)=>{const n=i+1,open=n===1||done.includes(n-1),box=el('div','card'),row=el('div','wac-row');box.append(el('b',null,NUM[i]+' · '+s.name+(done.includes(n)?' ✓':'')),el('p','small mute',s.text));row.append(btn('Üben',()=>void start(n,'practice'),{id:'practice-'+n}),btn('Prüfung',()=>void start(n,'exam'),{id:'exam-'+n,cls:'pri',disabled:!open}));box.append(row);w.append(box)});
   w.append(btn('Zurück',()=>{dispose();onBack()},{cls:'ghost',id:'back'}));
  }
  async function start(n,mode){
@@ -21,13 +21,14 @@ export function mountVigil(root,{base,passed,onPassed,onBack,seed,mentor='Dein M
  }
  function play(n,mode){
   const w=fresh(),mine=run,s=STAGES[n-1],g=vigil(n,seed()),cv=el('canvas'),c=cv.getContext('2d'),bar=el('div','wac-bar'),right=el('span'),say=el('p',null,g.message),ask=el('div','wac-frage'),row=el('div','wac-row'),end=el('div','wac-row'),calm=win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  let W=0,H=0,last=null,acc=0,told=false,wait=.8,finger=null,ash=[],asked=-1,clock=0,key=0,night=null,shine=null,dawn=0;w.dataset.wacState='active';say.setAttribute('role','status');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','Nachtwache. Ziehe das Licht gegen die Schatten, meide die Seelen.');
-  bar.append(el('b',null,(mode==='exam'?'Prüfung ':'Übung ')+['I','II','III'][n-1]+': '+s.name),right);ask.hidden=true;w.append(bar,cv,say,ask,row,end);
+  let W=0,H=0,last=null,acc=0,told=false,wait=.8,finger=null,ash=[],asked=-1,clock=0,key=0,night=null,shine=null,dawn=0,surge=0,tapped=null;w.dataset.wacState='active';say.setAttribute('role','status');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','Nachtwache. Ziehe das Licht gegen die Schatten, meide die Seelen.');
+  bar.append(el('b',null,(mode==='exam'?'Prüfung ':'Übung ')+['I','II','III','IV'][n-1]+': '+s.name),right);ask.hidden=true;w.append(bar,cv,say,ask,row,end);
   const at=e=>{const b=cv.getBoundingClientRect();return W?[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]:null};
-  cv.addEventListener('pointerdown',e=>{finger=at(e);cv.setPointerCapture?.(e.pointerId)});cv.addEventListener('pointermove',e=>{if(finger)finger=at(e)});for(const t of ['pointerup','pointercancel'])cv.addEventListener(t,()=>{finger=null});
+  const take=()=>{if(takeGift(g)&&!calm)surge=1};const accept=btn('Die Macht annehmen',()=>{take();cv.focus({preventScroll:true})},{id:'gabe'});accept.hidden=true;
+  cv.addEventListener('pointerdown',e=>{const q=at(e);tapped=q&&g.gift&&Math.hypot((q[0]-GABE.at[0])*W,(q[1]-GABE.at[1])*H)<Math.min(W,H)*.1?[clock,q]:null;finger=q;cv.setPointerCapture?.(e.pointerId)});cv.addEventListener('pointermove',e=>{if(finger)finger=at(e)});cv.addEventListener('pointerup',()=>{/* only a short, still tap accepts the gift; shining past it never does */if(tapped&&finger&&clock-tapped[0]<.4&&Math.hypot(finger[0]-tapped[1][0],finger[1]-tapped[1][1])<.03)take();tapped=null});for(const t of ['pointerup','pointercancel'])cv.addEventListener(t,()=>{finger=null});
   // keyboard: arrows turn the light, space rests
   let turn=-Math.PI/2;w.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();key=e.key==='ArrowLeft'?-1:1}else if(e.key===' '&&e.target===cv){e.preventDefault();key=0;finger=null}});w.addEventListener('keyup',e=>{if(e.key.startsWith('Arrow'))key=0});
-  row.append(btn('Abbrechen',()=>menu(),{cls:'ghost',id:'cancel'}));
+  if(s.gift)row.append(accept);row.append(btn('Abbrechen',()=>menu(),{cls:'ghost',id:'cancel'}));
   const finish=()=>{told=true;w.dataset.wacState=g.status;row.remove();ask.hidden=true;const ok=g.status==='passed';if(ok&&mode==='exam'){const t=onPassed(n,g);if(t)end.append(el('p',null,t))}else if(ok)end.append(el('p',null,'Gut gewacht. In der Prüfung zählt es.'));end.append(btn('Noch einmal',()=>void start(n,mode),{cls:'pri',id:'again'}),btn('Zur Übersicht',()=>menu(),{id:'menu'}))};
   const question=()=>{const q=g.fragen[g.wave-1];finger=null;say.textContent='';ask.replaceChildren(el('p',null,q.text),...q.wahl.map(x=>{const b=btn('',()=>{if(!decide(g,x.id))return;ask.hidden=true;asked=-1;wait=1;cv.focus({preventScroll:true})},{id:'wahl-'+x.id});b.append(el('b',null,x.name),el('span','small',x.price));return b}));ask.hidden=false;ask.scrollIntoView?.({block:'nearest'})};
   const wisp=(o,x,y,u)=>{
@@ -51,7 +52,7 @@ export function mountVigil(root,{base,passed,onPassed,onBack,seed,mentor='Dein M
    const lamp=[ax,ay-u*.1],on=g.aim&&!g.dim&&g.phase==='wache'&&g.status==='active',q=shine.getContext('2d');dawn=g.status==='passed'?Math.min(1,dawn+dt*(calm?9:.7)):0;
    q.globalCompositeOperation='source-over';q.clearRect(0,0,W,H);
    const glow=q.createRadialGradient(ax,ay,0,ax,ay,u*(.16+.05*g.candles));glow.addColorStop(0,'rgba(0,0,0,.9)');glow.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=glow;q.fillRect(0,0,W,H);
-   if(on){const a=Math.atan2(g.aim[1]-ALTAR[1],g.aim[0]-ALTAR[0]),w2=SPREAD+g.wide,P=q=>[(ALTAR[0]+Math.cos(q)*REACH)*W,(ALTAR[1]+Math.sin(q)*REACH)*H],R=Math.max(1,Math.hypot(REACH*W*Math.cos(a),REACH*H*Math.sin(a)));
+   if(on){const a=Math.atan2(g.aim[1]-ALTAR[1],g.aim[0]-ALTAR[0]),w2=halfWidth(g),P=q=>[(ALTAR[0]+Math.cos(q)*REACH)*W,(ALTAR[1]+Math.sin(q)*REACH)*H],R=Math.max(1,Math.hypot(REACH*W*Math.cos(a),REACH*H*Math.sin(a)));
     for(const [k,o] of [[1,.5],[.86,.35],[.7,.35]]){const l=q.createRadialGradient(...lamp,0,...lamp,R);l.addColorStop(0,'rgba(0,0,0,'+o+')');l.addColorStop(.65,'rgba(0,0,0,'+o*.8+')');l.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=l;q.beginPath();q.moveTo(...lamp);for(let i=0;i<=12;i++)q.lineTo(...P(a-w2*k+i*w2*k/6));q.fill()}}
    if(dawn){q.fillStyle='rgba(0,0,0,'+dawn+')';q.fillRect(0,0,W,H)}
    q.globalCompositeOperation='source-in';hall(q);c.drawImage(shine,0,0,W,H);
@@ -66,6 +67,11 @@ export function mountVigil(root,{base,passed,onPassed,onBack,seed,mentor='Dein M
      for(const [k,col] of [[1,'#ffb347'],[.55,'#fff3c4']]){const m=e*.034*k+f,v=r*.95*k;c.fillStyle=col;c.beginPath();c.moveTo(x+f,q-m);c.bezierCurveTo(x+v*.5,q-m*.6,x+v,q-m*.3,x,q);c.bezierCurveTo(x-v,q-m*.3,x-v*.5,q-m*.6,x+f,q-m);c.fill()}}}
    for(const o of g.fading??[]){if(!ash.some(q=>q.id===o.id))ash.push({...o,fade:1})}for(const o of ash){o.fade-=dt*2.2;o.y-=dt*.05;wisp(o,o.x*W,o.y*H,u*(o.gone==='driven'?1+(1-o.fade)*.6:1))}ash=ash.filter(o=>o.fade>0);if(g.fading)g.fading=[];
    for(const o of [...g.list].sort((a,b)=>a.y-b.y))wisp(o,o.x*W,o.y*H,u);
+   if(g.power>0){const a=Math.min(1,g.power)*(.3+.06*Math.sin(clock*8)),v=c.createRadialGradient(ax,ay,u*.05,ax,ay,Math.max(W,H));v.addColorStop(0,'rgba(200,40,60,'+a+')');v.addColorStop(.5,'rgba(90,10,60,'+a*.7+')');v.addColorStop(1,'rgba(30,0,40,'+a+')');c.save();c.globalCompositeOperation='screen';c.fillStyle=v;c.fillRect(0,0,W,H);c.restore();if(!calm)for(let i=0;i<14;i++){const f=(clock*.6+i/14)%1,x=ax+Math.sin(i*2.4+clock)*u*(.05+f*.3),y=ay-f*u*.7;c.fillStyle='rgba(255,90,90,'+(1-f)*.8+')';c.beginPath();c.arc(x,y,u*.007*(1.4-f),0,7);c.fill()}}
+   if(surge>0){surge-=dt*2;c.fillStyle='rgba(190,20,50,'+Math.max(0,surge)*.55+')';c.fillRect(0,0,W,H)}
+   if(g.gift){const x=GABE.at[0]*W,y=GABE.at[1]*H+(calm?0:Math.sin(clock*2.2)*u*.012),q=u*.05,a=Math.min(1,g.gift.left,GABE.stays-g.gift.left+.1);c.save();c.globalAlpha=a;const l=c.createRadialGradient(x,y,0,x,y,q*3.2);l.addColorStop(0,'rgba(255,70,80,.75)');l.addColorStop(.4,'rgba(150,10,60,.4)');l.addColorStop(1,'rgba(60,0,40,0)');c.fillStyle=l;c.fillRect(x-q*3.2,y-q*3.2,q*6.4,q*6.4);const o=c.createRadialGradient(x-q*.3,y-q*.4,q*.05,x,y,q);o.addColorStop(0,'#ffd0c0');o.addColorStop(.35,'#e02a48');o.addColorStop(1,'#2a0418');c.fillStyle=o;c.beginPath();c.arc(x,y,q,0,7);c.fill();c.strokeStyle='#ff8a8a';c.lineWidth=2;for(let i=0;i<3;i++){const b=clock*1.6+i*2.1;c.beginPath();c.ellipse(x,y,q*1.5,q*.5,b,0,Math.PI*1.3);c.stroke()}
+    c.font='italic 600 '+Math.round(u*.042)+'px Georgia,serif';c.textAlign='center';c.strokeStyle='#12040c';c.lineWidth=4;c.strokeText('„'+g.gift.wort+'“',x,y-q*2.1,W*.94);c.fillStyle='#ffb8b0';c.fillText('„'+g.gift.wort+'“',x,y-q*2.1,W*.94);c.restore()}
+   if(s.gift){const bx=W*.12,bw=W*.3;c.fillStyle='#000a';c.fillRect(bx-2,12,bw+4,11);c.fillStyle=g.oath>40?'#f3d684':'#c8384a';c.fillRect(bx,14,bw*g.oath/100,7);c.fillStyle='#fff';c.strokeStyle='#000a';c.lineWidth=3;c.font='600 12px sans-serif';c.strokeText('Eid',bx+bw+8,22);c.fillText('Eid',bx+bw+8,22)}
    // strength of the light
    const gx=W*.12,gw=W*.76,gy=H-15;c.fillStyle='#000a';c.fillRect(gx-2,gy-2,gw+4,12);c.fillStyle=g.dim?'#a14a34':'#ffcf6a';c.fillRect(gx,gy,gw*g.light/Math.max(100,g.max),8);if(g.max!==100){c.fillStyle='#fff';c.fillRect(gx+gw*Math.min(1,g.max/Math.max(100,g.max)),gy-3,2,14)}
    if(g.phase==='frage'){c.fillStyle='rgba(6,8,16,.55)';c.fillRect(0,0,W,H)}
@@ -76,6 +82,7 @@ export function mountVigil(root,{base,passed,onPassed,onBack,seed,mentor='Dein M
    clock+=dt;if(key){turn=Math.max(-Math.PI,Math.min(0,turn+key*dt*2.6));finger=[ALTAR[0]+Math.cos(turn)*.5,ALTAR[1]+Math.sin(turn)*.5]}
    if(wait>0)wait-=dt;else{acc+=dt;while(acc>=STEP){acc-=STEP;vigilStep(g,finger)}}
    const r=Math.min(2,win.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(W&&H){if(cv.width!==Math.round(W*r)||cv.height!==Math.round(H*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r)}c.setTransform(r,0,0,r,0,0);draw(dt)}
+   if(accept.hidden!==!g.gift)accept.hidden=!g.gift;
    const i='Welle '+Math.min(s.waves,g.wave+1)+' / '+s.waves+' · Kerzen '+g.candles+' · Seelen '+g.saved;if(right.textContent!==i)right.textContent=i;
    if(g.phase==='frage'&&g.status==='active'){if(asked!==g.wave){asked=g.wave;question()}}else if(say.textContent!==g.message)say.textContent=g.message;
    if(g.status!=='active'&&!told)finish();frame=win.requestAnimationFrame(loop);
