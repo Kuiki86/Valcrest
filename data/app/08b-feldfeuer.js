@@ -1,4 +1,6 @@
 /* Brennende Felder: kleine Flammen, Funken und Rauch über der verkohlten Bodentextur.
+   Elektrische Felder: Entladungen wie in einer Plasmakugel. Aus einem Kern über der Feldmitte tasten sich Lichtfäden im Bogen
+   zum Feldrand, wandern langsam, fransen aus und glühen am Aufsetzpunkt; dazu springende Funken.
    Vereiste Felder: flacher weißer Nebel und feiner Eisstaub, der von den Kristallen rieselt.
    Eine Zeichenfläche je Kampffeld, unter den Figuren. Alles ergibt sich aus Uhrzeit und Feld (kein gespeicherter
    Teilchenzustand), deshalb läuft das Feuer nach jedem Neuzeichnen des Kampffelds ohne Sprung weiter.
@@ -16,9 +18,25 @@ const FeldFeuer=(()=>{
  // Nebel kriecht ganz langsam flach über den Boden (26 bis 40 Sekunden je Schwade); der Eisstaub fällt aus halber bis voller Kristallhöhe und funkelt dabei
  const frost=(x,E,w,h,u,t)=>{const N=nebel();for(const f of E){const n=f.aus?2:4;for(let i=0;i<n;i++){const p=(t/(26+rnd(f.s,i)*14)+rnd(f.s,i+20))%1,d=rnd(f.s,i+30)<.5?-1:1,b=w*(.62+.3*rnd(f.s,i+40))*(.85+.3*p);x.globalAlpha=Math.sin(Math.PI*p)*(f.aus?.34:.56);x.drawImage(N,f.x+d*(p-.5)*w*.5+(rnd(f.s,i+50)-.5)*w*.3-b/2,f.y+(rnd(f.s,i+60)-.5)*h*.55+h*.06-b*.25,b,b*.5)}}
   x.globalCompositeOperation='lighter';for(const f of E)(f.k||[]).forEach(([dx,dy,k,hoch],j)=>{const X=f.x+dx*w,Y=f.y+dy*h,br=k*w,H=br*(hoch?.62:.34),n=f.aus?7:hoch?26:13;for(let i=0;i<n;i++){const s=f.s+j*17,p=(t/(1.7+rnd(s,i)*1.6)+rnd(s,i+11))%1,o=H*(.45+.6*rnd(s,i+22)),a=X+(rnd(s,i+33)-.5)*br*.72+Math.sin(p*5+i*2.1)*u*.035,b=Y+br*.02-o*(1-p**1.35)+rnd(s,i+44)*br*.07,g=.45+.55*Math.sin(t*(7+rnd(s,i+55)*6)+i*1.9),r=Math.max(.55,u*(.008+.01*rnd(s,i+66)));x.globalAlpha=Math.min(1,p*7)*Math.min(1,(1-p)*5)*(.4+.6*Math.max(0,g));x.fillStyle=i%3?'#e9f9ff':'#9fe0ff';x.beginPath();x.arc(a,b,r,0,TAU);x.fill();if(g>.86&&i%6===0){x.globalAlpha*=.9;x.fillRect(a-r*3.4,b-r*.22,r*6.8,r*.44);x.fillRect(a-r*.22,b-r*3.4,r*.44,r*6.8)}}});x.globalCompositeOperation='source-over';x.globalAlpha=1};
+ const lichtball=()=>{let c=BILD.get('ball');if(c)return c;c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(240,250,255,.95)');g.addColorStop(.16,'rgba(150,212,255,.62)');g.addColorStop(.45,'rgba(48,126,255,.22)');g.addColorStop(1,'rgba(20,70,220,0)');x.fillStyle=g;x.fillRect(0,0,64,64);BILD.set('ball',c);return c};
+ // weicher Zufallswert: zwischen Stützstellen überblendet, damit nichts hart flackert
+ const weich=(s,k,t)=>{const i=Math.floor(t),v=t-i,q=v*v*(3-2*v);return rnd(s,k+i*7.31)*(1-q)+rnd(s,k+(i+1)*7.31)*q};
+ const plasma=(x,E,w,h,u,t)=>{const B=lichtball(),zug=(P,l,f)=>{x.lineWidth=l;x.strokeStyle=f;x.beginPath();P.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()};x.globalCompositeOperation='lighter';x.lineJoin=x.lineCap='round';
+  for(const f of E){const kx=f.x+Math.sin(t*.7+f.s)*u*.04,ky=f.y-u*(.2+.03*Math.sin(t*1.3+f.s*2)),n=f.aus?2:4;let last=0;
+   for(let i=0;i<n;i++){const per=2.2+rnd(f.s,i)*1.8,q=t/per+rnd(f.s,i+9),z=Math.floor(q),p=q-z,a=Math.min(1,p*6)*Math.min(1,(1-p)*4)*(.55+.45*weich(f.s+i,3,t*5));if(a<.02)continue;last=Math.max(last,a);
+    const g=(i+rnd(f.s+z,i+20))/n*TAU+Math.sin(t*.5+i*2)*.35,m=Math.max(.001,Math.abs(Math.cos(g))+Math.abs(Math.sin(g))),R=.4+.09*rnd(f.s+z,i+30),ex=f.x+Math.cos(g)/m*w*R,ey=f.y+Math.sin(g)/m*h*R,L=Math.hypot(ex-kx,ey-ky)||1,nx=-(ey-ky)/L,ny=(ex-kx)/L,P=[];
+    for(let k=0;k<=15;k++){const v=k/15,e=Math.sin(v*Math.PI),o=(weich(f.s+i*3+z,k*5,t*6)-.5)*u*.13*e**.5+Math.sin(v*(4+3*rnd(f.s+z,i+55))+t*1.4+i*2)*u*.1*e;P.push([kx+(ex-kx)*v+nx*o,ky+(ey-ky)*v+ny*o-e*u*.2])}
+    x.globalAlpha=a*.22;zug(P,u*.085,'#2f7dff');x.globalAlpha=a*.6;zug(P,u*.026,'#5fb8ff');x.globalAlpha=a*.95;zug(P,Math.max(.7,u*.0105),'#f2fbff');
+    // feine Seitenfasern, wie sie am Glas einer Plasmakugel stehen
+    x.globalAlpha=a*.42;x.lineWidth=Math.max(.6,u*.008);x.strokeStyle='#9bd6ff';x.beginPath();for(let k=4;k<15;k++){const A=P[k],D=P[k+1],l=Math.hypot(D[0]-A[0],D[1]-A[1])||1,X=(D[0]-A[0])/l,Y=(D[1]-A[1])/l;for(const s of[-1,1]){const r=u*(.07+.13*rnd(f.s+z,k*3+s+i*40));x.moveTo(A[0],A[1]);x.quadraticCurveTo(A[0]+X*r*.4-Y*s*r*.5,A[1]+Y*r*.4+X*s*r*.4,A[0]+X*r*.9-Y*s*r*.8,A[1]+Y*r*.9+X*s*r*.6)}}x.stroke();
+    const r=u*(.15+.05*Math.sin(t*9+i));x.globalAlpha=a*.85;x.drawImage(B,ex-r,ey-r*.6,r*2,r*1.2)}
+   const r=u*(.24+.03*Math.sin(t*4.3+f.s));x.globalAlpha=(f.aus?.5:.62)+.3*last;x.drawImage(B,kx-r,ky-r,r*2,r*2);x.globalAlpha=.16+.16*last;x.drawImage(B,f.x-w*.46,f.y-h*.5,w*.92,h);
+   // Funken: springen vom Boden hoch und fallen zurück
+   for(let i=0;i<(f.aus?4:11);i++){const q=t/(.7+rnd(f.s,i+70)*.9)+rnd(f.s,i+80),z=Math.floor(q),p=q-z,g=rnd(f.s+z,i+90)*TAU,d=rnd(f.s+z,i+95)*.4,X=f.x+Math.cos(g)*d*w*.8+(rnd(f.s+z,i+97)-.5)*u*.5*p,Y=f.y+Math.sin(g)*d*h*.8-Math.sin(p*Math.PI)*u*(.14+.4*rnd(f.s+z,i+99)),l=u*.05*(1-p);x.globalAlpha=(1-p)*.95;x.strokeStyle=i%3?'#dff3ff':'#6fc2ff';x.lineWidth=Math.max(.7,u*.014);x.beginPath();x.moveTo(X,Y);x.lineTo(X-(rnd(f.s+z,i+97)-.5)*l*1.6,Y+Math.cos(p*Math.PI)*l*1.8);x.stroke()}}
+  x.globalCompositeOperation='source-over';x.globalAlpha=1};
  const schein=art=>{const key='s'+art;let c=BILD.get(key);if(c)return c;c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32),k=ART[art].k[1];g.addColorStop(0,`rgba(${k},.55)`);g.addColorStop(.5,`rgba(${k},.2)`);g.addColorStop(1,`rgba(${k},0)`);x.fillStyle=g;x.fillRect(0,0,64,64);BILD.set(key,c);return c};
  const malen=(cv,t)=>{const x=cv.getContext('2d'),F=cv._f,W=cv.width,H=cv.height/(1+HOCH),y0=H*HOCH;x.clearRect(0,0,cv.width,cv.height);if(!F?.length)return;const w=W*cv._tw,h=H*cv._th,u=w*.5;
-  const G=F.map(f=>({...f,x:f.l/100*W,y:y0+f.o/100*H,s:f.l*7.3+f.o*3.1})),L=G.filter(f=>ART[f.art]);frost(x,G.filter(f=>f.art==='eis'),w,h,u,t);
+  const G=F.map(f=>({...f,x:f.l/100*W,y:y0+f.o/100*H,s:f.l*7.3+f.o*3.1})),L=G.filter(f=>ART[f.art]);frost(x,G.filter(f=>f.art==='eis'),w,h,u,t);plasma(x,G.filter(f=>f.art==='blitz'),w,h,u,t);
   // Rauch zuerst: er steigt hinter den Flammen auf und verweht zur Seite
   const Q=rauch();for(const f of L){const A=ART[f.art],n=f.aus?2:A.rauch;for(let i=0;i<n;i++){const p=(t/(2.6+rnd(f.s,i)*1.4)+rnd(f.s,i+20))%1,r=u*(.2+.46*p)*(.85+.4*rnd(f.s,i+40)),a=Math.sin(Math.PI*Math.min(1,p*1.02))**.6*(1-p*.35)*(f.art==='heilig'?.4:1);x.globalAlpha=a;x.drawImage(Q,f.x+(rnd(f.s,i+9)-.5)*w*.5+Math.sin(p*4+i*2)*u*.12+p*u*.32-r,f.y-u*.18-p*u*2.2-r*.85,r*2,r*1.7)}}
   x.globalCompositeOperation='lighter';for(const f of L){x.globalAlpha=(f.aus?.4:.75)*(.86+.14*Math.sin(t*2.3+f.s));x.drawImage(schein(f.art),f.x-w*.62,f.y-h*.72,w*1.24,h*1.4)}x.globalCompositeOperation='source-over';
