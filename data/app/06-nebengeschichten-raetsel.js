@@ -4,7 +4,6 @@
 const SQD=window.VSQ||{q:[],npc:{},ws:{},tal:{},sc:{}};
 const SQ=Object.fromEntries(SQD.q.map(q=>[q.id,q]));
 for(const[k,t]of Object.entries(SQD.tal||{}))if(!TALENTS[k])TALENTS[k]=t;
-const SQO={knappe:'knappe',gosse:'gosse',novize:'novize'};
 const SQNST={tot:'tot',verschwunden:'verschwunden',abwesend:'abwesend',verletzt:'verletzt',lebt:'lebt',abgesetzt:'abgesetzt',entmachtet:'entmachtet',exil:'im Exil',gefangen:'gefangen'};
 function SQS(){if(!S.sq)S.sq={q:{},ws:{},npc:{},rum:[],n:0,foc:null,heat:0};return S.sq}
 const sqAct=()=>inPrologue()?0:actNo();

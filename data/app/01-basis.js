@@ -85,7 +85,7 @@ const LAWFUL=['kronhuegel','steinbezirk','tempel','arkanum','hafen','gildenring'
 const HDIFF=['Kleiner Fisch (Krämerladen)','Reicher Kaufmann','Adelshaus oder Gildenkasse','Akademiearchiv oder Tempelschatz','Schatzkammer der Krone'];
 const SPECS={knacker:['Schlossknacker',{Fingerfertigkeit:2}],muskel:['Muskel',{Athletik:2,'Einschüchtern':2}],magier:['Heckenmagier',{'Arkanes Wissen':2,Nachforschung:1}],kletterer:['Fassadenkletterer',{Akrobatik:2}],schwaetzer:['Schwätzer',{'Täuschung':2,'Überzeugen':2}],spaeher:['Späher',{Wahrnehmung:2,Heimlichkeit:1}]};
 const HAPP={heimlich:['Heimlich','Heimlichkeit'],taeuschung:['Täuschung','Täuschung'],gewalt:['Gewalt','Athletik'],magie:['Magie','Arkanes Wissen']};
-const HEISTLOC=['gosse','hafen','gildenring','steinbezirk'];const HIRE=500;
+const HIRE=500;
 const isFair=()=>((S.day*7+3)%5)===0;
 const PROFS=['Schmied','Schneider','Alchemist','Kräuterkundiger','Runenschreiber','Juwelier','Hextech-Feinmechaniker','Koch','Barde','Händler','Kartograf'];
 const PROF={
@@ -723,7 +723,6 @@ const expPend19=()=>expOn()&&S.srt&&S.srt.on&&srtQ19(S.srt.cur)&&S.srt.acc19===0
 function expWarnTxt(){const ex=S.exp;const open=['I','II','III'].filter(k=>ex.sec[k]==='begonnen'||ex.sec[k]==='verfuegbar');const b=ex.bowl;if(b&&b.paid&&!b.opened)return'Mit dem Aufbruch endet Rikas Quest. Der Zugang zum Gitter geht verloren. Die Erinnerung, die du für das Schälchen eingetauscht hast, bleibt verloren.';return open.some(k=>ex.sec[k]==='begonnen')?'Mit dem Aufbruch schließen die offenen Abschnitte „Was von einem Namen bleibt“ endgültig.':'Mit dem Aufbruch beginnt der Bürgerkrieg.'}
 const expBanner=()=>`<div class="card" role="region" aria-label="Hauptstoryschritt bestätigen"><p class="small">${esc(expWarnTxt())}</p><div class="row"><button data-a="exp19Go">Aufbrechen</button><button data-a="exp19Wait">Noch nicht</button></div></div>`;
 function exp19Go(){if(!expPend19())return false;const st=S.srt,ex=S.exp;st.acc19=1;st.war=1;geoKnowledgeSync();for(const k of['I','II','III'])if(ex.sec[k]!=='abgeschlossen')ex.sec[k]='krieg';if(ex.sec.IV==='gesperrt')ex.sec.IV='verfuegbar';if(['I','II','III'].includes(ex.act))ex.act=null;ex.log.push({d:S.day,t:'Bürgerkrieg: I–III geschlossen'});return true}
-const EXPNPC={rika_dorn:'Rika Dorn',mara_wh:'Mara (Waisenhaus)',kuesterin:'Küsterin',hausleiterin:'Hausleiterin',oren_vahl:'Oren Vahl',nela:'Nela',sammler:'Der Namenlose',gassenhaendlerin:'Händlerin der Gasse',archivarin:'Archivarin'};
 const EXPSTART={novize:['manasicht','runenlesen'],gosse:['schlossgespuer','gassenkarte'],knappe:['schlachtinstinkt','eiserner_wille']};
 function expMoment(o){const ex=S.exp;if(!ex.act||!o||typeof o!=='object')return false;const t=String(o.text||'').trim().slice(0,120);if(t.length<6)return false;ex.moments=ex.moments||[];if(ex.moments.some(m=>m.t===t))return false;ex.moments.push({id:'m'+(ex.moments.length+1),t,sec:ex.act,d:S.day});return true}
 function expEvidenceUse(t){return((S.srt&&S.srt.ev)||[]).some(e=>e.txt===t)}
@@ -1102,7 +1101,6 @@ const WPROP={
 // Gaps: Streitaxt-Eigenschaft (gegnerische Schilde), Speer-Eigenschaft (Annäherung je Gegner) – Host ohne diese Daten
 const movedSince=e=>e&&e.mvR!=null&&e.mvR>=C().round-1,approached=e=>e&&e.apR!=null&&e.apR>=C().round-1;
 WPROP.speer={hit(x,s,c,I){if(x.it&&x.it.uid===I.u&&approached(x.e)&&R1(s,'a'))e2x(x.e,1,'phys','Speer')}};
-const WMGAP={streitaxt:'Eigenschaft benötigt gegnerische temporäre Schilde',speer:'Eigenschaft benötigt Annäherungsprotokoll je Gegner'};
 function wmList(w,t){const c=C(),d=IT[w.def],wc=wclass(w.def);if(!wc||!t)return[];const r=wmRank(wc),out=[];const T=WMT[wc]||[];
  const ok=(x)=>!(x.pos&&!c.g)&&(!x.legal||x.legal(w,t));
  if(r>=1&&T[0])out.push(['I',T[0]]);if(r>=2&&T[1])out.push(['II',T[1]]);
@@ -1309,7 +1307,6 @@ const e2cond=(e,k,p,src)=>{if(!e||e.hp<=0)return false;if(Math.random()<p){if(!e
 const isW=(x,wc)=>x.kind==='weapon'&&(!wc||x.wc===wc);
 const lowHp=()=>H().hp<maxHp()/2;
 // Elementfamilie C: Herz/Wall-Muster
-const ELN={feuer:'Feuer',frost:'Frost',blitz:'Blitz',erde:'Erde',wind:'Wind',natur:'Natur',licht:'Licht',schatten:'Schatten',blut:'Blut',leere:'Leere',arkan:'Arkan'};
 const herz=(el,extra)=>({s:{elPct:{[el]:10},elRes:{[el]:20}},on:extra||{}});
 const wall=(el,extra)=>({s:{shieldStart:5,elRes:{[el]:20}},on:extra||{}});
 const klaue=(el,extra)=>({s:{wEl:[[el,4]]},on:extra||{}});
