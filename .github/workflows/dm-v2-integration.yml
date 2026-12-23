@@ -30,6 +30,7 @@ jobs:
       - run: node tests/fsk18-szenenmodell.cjs
       - run: node tests/dm-geruch.cjs
       - run: node tests/fsk-openrouter-auto.cjs
+      - run: node tests/fsk-ai-horde.cjs
       - run: node tests/dm-v40-quality-test.cjs
       - run: node tests/dm-v40-response-audit-test.cjs
       - run: node tests/dm-v40-efficiency-test.cjs
@@ -83,4 +84,5 @@ jobs:
           node tests/dm-abort-browser.cjs
           node tests/kampf-statt-probe-browser.cjs
           node tests/freitext-schlaf-browser.cjs
+          node tests/fsk-ai-horde-browser.cjs
           node tests/dm-prompt-order-browser.cjs

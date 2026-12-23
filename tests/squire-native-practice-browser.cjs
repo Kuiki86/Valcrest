@@ -196,7 +196,8 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]';
      await offline.setOffline(true);
      await p.reload({waitUntil:'domcontentloaded'});
      await p.locator('[data-a="continue"][data-n="'+offlineSlot+'"]').first().click();
-     await p.waitForFunction(()=>U.screen==='game');
+     // The turn after loading closes dialogs; tapping before it ends loses the tap.
+     await p.waitForFunction(()=>U.screen==='game'&&!U.busy);
      await p.locator(entry).first().click();
      await p.locator('#mbox [data-squire-practice="active"]').waitFor();
      const pick=v=>p.locator('#mbox [data-v="disciplinae:'+v+'"]').click();
