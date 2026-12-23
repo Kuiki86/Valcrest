@@ -87,7 +87,7 @@ const {chromium}=require('playwright');
 
   // Every book file loads and splits into chapters.
   const all=await page.evaluate(async()=>{const bad=[];for(const b of LIB_BOOKS){const r=await fetch(new URL(LIB_BASE+b.f,document.baseURI));const t=r.ok?await r.text():'';const c=r.ok?libChapters(t,b.t):[];if(!r.ok||c.length<3||c.some(x=>!x.text.trim()))bad.push(b.id+':'+r.status+':'+c.length)}return {n:LIB_BOOKS.length,bad}});
-  assert.equal(all.n,34);assert.deepEqual(all.bad,[]);
+  assert.equal(all.n,40);assert.deepEqual(all.bad,[]);
   // Every book has its pictogram cover, and the shown covers are decoded images.
   const covers=await page.evaluate(async()=>{const bad=[];for(const b of LIB_BOOKS){const r=await fetch(new URL(libCoverSrc(b),document.baseURI));if(!r.ok||!/^<svg/.test((await r.text()).trim()))bad.push(libCoverSrc(b))}return bad});
   assert.deepEqual(covers,[]);
