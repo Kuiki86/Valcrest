@@ -2,7 +2,7 @@
 // Decision 127: the weapon techniques of knight, paladin and hunter in the real combat engine.
 const A=require('node:assert/strict'),test=require('node:test'),path=require('node:path');
 const h=require(path.resolve(__dirname,'../../tests/helpers/host.cjs'));
-const names=['C','H','newGame','startCombat','wmList','wmRun','WMW','WMT','WMP','WSIG','wmWeg','target','alive','M','IT','LZ','makeItem','wclass','shapeOf','wmPts','dHero','maxHp','e2','PATHS','wmWegCard','attack'];
+const names=['C','H','newGame','startCombat','wmList','wmRun','WMW','WMT','WMP','WSIG','wmWeg','target','alive','M','IT','LZ','makeItem','wclass','shapeOf','wmPts','dHero','maxHp','e2','PATHS','wmWegCard','attack','btInfoText','wmButtons'];
 const WEAPON={klinge:'langschwert',wucht:'hammer',stange:'speer',fern:'kurzbogen',feuer:'pistole',stab:'stab',peitsche:'peitsche',schild:'holzschild'},WEG={ritter:[1,0],paladin:[0,0],jaeger:[4,0]};
 function fight(weg,wc,{n=3,rank=4,tier='normal',fern=false}={}){
  const g=h.load(names),c=h.combat(g,Array.from({length:n},(_,i)=>({name:'Wache '+i,level:1,tier}))),s=g.S();Object.assign(g.H(),{origin:'knappe',path:WEG[weg][0],sub:WEG[weg][1]});g.H().mast={...g.H().mast,[wc]:{lvl:rank,xp:0}};
@@ -15,7 +15,7 @@ test('three ways, eight weapon kinds each, every one with a pause and its own na
  A.equal(new Set(all.map(x=>x.id)).size,24);A.equal(new Set(all.map(x=>x.n)).size,24);const old=[...Object.values(g.WMT).flat(),...Object.values(g.WMP).flat()].map(x=>x.n).concat(Object.values(g.WSIG).map(x=>x[0]));for(const x of all){A.ok(x.cd>=1&&x.cd<=4);A.ok(!old.includes(x.n),x.n);A.equal(!!x.req,!!x.legal,x.n+' names its condition');A.match(x.d,/Pause$/)}
 });
 test('the way decides, others get none, rank „Vertraut“ is needed',()=>{
- for(const weg of Object.keys(WEG)){const {g,o}=fight(weg,'klinge');A.equal(g.wmWeg(),weg);A.equal(o().x,g.WMW[weg].klinge);A.match(g.wmWegCard(),/Waffentechniken deines Weges/)}
+ for(const weg of Object.keys(WEG)){const {g,o}=fight(weg,'klinge');A.equal(g.wmWeg(),weg);A.equal(o().x,g.WMW[weg].klinge);A.match(g.wmWegCard(),/Waffentechniken deines Weges/);const w=o().w,i=g.btInfoText('wm:'+w.uid+':'+o().x.id);A.match(i.sub,/^Technik deines Weges/);A.equal(i.d,o().x.d);A.match(g.wmButtons([w],g.target()),new RegExp('[⚜✚➹] '+o().x.n))}
  const q=fight('ritter','klinge');q.g.H().path=q.g.H().sub=null;A.equal(q.g.wmWeg(),'ritter');for(const o of ['gosse','novize']){q.g.H().origin=o;A.equal(q.g.wmWeg(),null);A.equal(q.o(),undefined);A.equal(q.g.wmWegCard(),'')}
  A.equal(fight('ritter','klinge',{rank:1}).o(),undefined);
 });
