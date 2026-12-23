@@ -354,7 +354,7 @@ const VcWave=(()=>{
     $('readout').classList.toggle('vcw-raw',true);
    }
   }
-  const chambers={OPT:[],ELE:['hosted-spark-chamber.js'],THE:['hosted-heat-chamber.js'],ALC:['hosted-brew-chamber.js'],MAT:['hosted-forge-chamber.js'],VIT:['hosted-garden-chamber.js'],MEC:['hosted-force-chamber.js']}[prefix];
+  const chambers={OPT:[],ELE:['hosted-spark-chamber.js'],THE:['hosted-heat-chamber.js'],ALC:['hosted-brew-chamber.js'],MAT:['hosted-forge-chamber.js'],VIT:['hosted-garden-chamber.js'],MEC:['hosted-force-chamber.js'],ARC:['hosted-sphere-chamber.js']}[prefix];
   if(chambers&&typeof VcLight==='undefined'&&VcAdapterUrl){const queue=['hosted-light-chamber.js',...chambers],next=()=>{if(!style.isConnected)return;const file=queue.shift();if(!file){style.textContent+=VcLight.css;enhance();return;}const s=document.createElement('script');s.src=new URL(file,VcAdapterUrl).href;s.onload=next;document.head.append(s);};next();}
   const obs=new MutationObserver(()=>{enhance();const text=notice.textContent;
    const good=/^(Forschungsprüfung bestätigt\.|Gut gemacht\.|Übung gelöst\.)/.test(text),bad=/^(Prüfung nicht bestanden\.|Noch nicht ganz\.)/.test(text);

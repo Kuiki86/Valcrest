@@ -69,7 +69,7 @@ try:
             errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
             page.expose_function('vcReviewSubmit',lambda q:call('submit',q))
             page.expose_function('vcReviewHelp',lambda q:call('help',q))
-            page.set_content(html);page.add_script_tag(path=str(ports/'hosted-light-chamber.js'));[page.add_script_tag(path=str(ports/f)) for f in ('hosted-spark-chamber.js','hosted-heat-chamber.js','hosted-brew-chamber.js','hosted-forge-chamber.js','hosted-garden-chamber.js','hosted-force-chamber.js')];page.add_script_tag(path=str(ports/'hosted-arcane-presenter.js'))
+            page.set_content(html);page.add_script_tag(path=str(ports/'hosted-light-chamber.js'));[page.add_script_tag(path=str(ports/f)) for f in ('hosted-spark-chamber.js','hosted-heat-chamber.js','hosted-brew-chamber.js','hosted-forge-chamber.js','hosted-garden-chamber.js','hosted-force-chamber.js','hosted-sphere-chamber.js')];page.add_script_tag(path=str(ports/'hosted-arcane-presenter.js'))
             for case in cases:
                 launch=case['launch']
                 try:
@@ -99,8 +99,13 @@ try:
                         page.wait_for_function("document.getElementById('notice').textContent.startsWith('Noch nicht richtig.')")
                         assert not page.locator('#submit').is_disabled()
                         wrong_count+=1
-                    if launch['taskId'].startswith(('OPT-','ELE-','THE-','ALC-','MAT-','VIT-','MEC-')) and launch['taskId']!='OPT-001':
+                    if launch['taskId'].startswith(('OPT-','ELE-','THE-','ALC-','MAT-','VIT-','MEC-','ARC-')) and launch['taskId'] not in ('OPT-001','ARC-001'):
                         page.locator('.vcl canvas').wait_for()
+                    if launch['taskId']=='ARC-005': # the tip of the second wave carries strength and angle at once
+                        page.wait_for_timeout(200);box=page.locator('.vcl canvas').bounding_box();k=box['width']/640
+                        tip=lambda s,q:page.evaluate('([s,q])=>[170+(p.reference+s*Math.cos(q*Math.PI/180))*11.5,206+s*Math.sin(q*Math.PI/180)*11.5]',[s,q]);now=[float(page.locator('#controls select').nth(i).input_value()) for i in (0,1)];aim=[4,135] if now!=[4,135] else [5,45]
+                        u,v=tip(*now);x,y=tip(*aim);page.mouse.move(box['x']+u*k,box['y']+v*k);page.mouse.down();page.mouse.move(box['x']+x*k,box['y']+y*k,steps=6);page.mouse.up()
+                        assert [float(page.locator('#controls select').nth(i).input_value()) for i in (0,1)]==aim
                     if launch['taskId']=='MEC-008': # aiming: one drag of the handle sets both speeds
                         page.wait_for_timeout(200);box=page.locator('.vcl canvas').bounding_box();k=box['width']/640
                         now=[float(page.locator('#controls select').nth(i).input_value()) for i in (0,1)];aim=(6,15) if now!=[6,15] else (4,10)
