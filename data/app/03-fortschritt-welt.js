@@ -1809,6 +1809,7 @@ async function libOpen(id){
   const [r]=await Promise.all([fetch(new URL(LIB_BASE+b.f,document.baseURI)),libEditionsLoad()]);if(!r.ok)throw Error('LIB_HTTP');
   const text=await r.text();if(!/^\uFEFF?# /.test(text))throw Error('LIB_CONTENT');
   const {front,chapters}=libParse(text,b.t);if(!chapters.length)throw Error('LIB_EMPTY');
+  if(b.ed?.afterword)chapters.push({id:'nachwort',title:b.ed.afterword.title,text:'# '+b.ed.afterword.title+'\n'+b.ed.afterword.text}); // only in the old copy
   if(!vcBookCurrent(q))return;
   q.manuscript={id:b.id,title:b.t,front,chapters,subtitle:LIB_SERIES[b.s].n+' · Band '+b.n+(b.ed?' · Alte Abschrift':''),notes:front.split(/\n\s*\n|\n/).map(t=>t.replace(/[*_]/g,'').trim()).filter(Boolean).slice(0,4)};q.loading=false;
   if(!b.ed&&!S.libRead?.[id]){S.libRead={...(S.libRead||{}),[id]:S.day};save()}

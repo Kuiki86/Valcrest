@@ -32,6 +32,7 @@ const PLACE={'ark-forbidden-library':['arkanum','Verbotener Bücherturm'],'krh-t
    assert.equal((await at(loc,ort)).pick.includes(e.id),false,'ordinary volume first: '+e.id);
    await open(e.titleId);
    assert.equal(await page.locator('[data-lib-status]').innerText(),e.rumor);assert.equal(await finish.count(),0);
+   assert(e.afterword.title&&e.afterword.text.length>400);assert.equal((await page.locator('#book').textContent()).includes(e.afterword.title),false,'afterword only in the old copy');
    const r=await at(loc,ort);assert.equal(r.pick[0],e.id);assert(r.pick.length<=3);assert.match(r.dm,/seltene alte Abschrift/);
    assert.equal(r.dm.includes('Echo'),false,'the DM hint does not name a reward');
    assert.equal((await at('steinbezirk','Öffentliche Bibliothek')).pick.includes(e.id),false);
@@ -40,6 +41,8 @@ const PLACE={'ark-forbidden-library':['arkanum','Verbotener Bücherturm'],'krh-t
   // Read the shortest one page by page.
   const ed=M.editions.find(e=>e.titleId.includes('herbarium')),[loc,ort]=PLACE[ed.locationId],b0=await echoes();
   await at(loc,ort);await open(ed.id);
+  assert.equal(await page.evaluate(()=>U.book.manuscript.chapters.at(-1).title),ed.afterword.title);
+  assert.match(await page.locator('#book').textContent(),/kann jeder Treffer ein giftiger Biss sein/);
   assert.equal(await finish.isDisabled(),true);
   await page.evaluate(()=>libFinish());assert.deepEqual(await echoes(),b0,'opening gives nothing');
   // Jumping to the end is not reading.
@@ -54,6 +57,7 @@ const PLACE={'ark-forbidden-library':['arkanum','Verbotener Bücherturm'],'krh-t
   if(process.env.SHOT)await page.screenshot({path:process.env.SHOT});
   await page.locator('[data-folio-nav="contents"]').click();
   while(await next.isEnabled())await next.click();
+  if(process.env.SHOT2)await page.screenshot({path:process.env.SHOT2});
   assert.equal(await finish.isEnabled(),true,'all chapters read');assert.deepEqual(await echoes(),b0,'turning pages gives nothing');
   await finish.click();
   const b1=await echoes(),key=ed.rewards[0].id;
