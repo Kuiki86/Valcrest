@@ -24,6 +24,7 @@ const de=db.rows.map(r=>r.n.de);
 for(const n of ['Diebesgilde','Flickermarkt','Hospital der Kirche','Geheimes Bordell des Adels'])assert(!de.includes(n)&&!registry.locations.some(x=>x.name===n),n);
 assert(!registry.locations.some(x=>/Kaiserlich/.test(x.name)));
 for(const n of ['Lumpenmarkt','Hospital der Zwölf','Der Samtene Schleier','Königliche Stallungen'])assert(de.includes(n),n);
+for(const id of Object.keys(require('../data/combat-environment.js').overrides))assert(registry.locations.some(x=>x.id===id),id+': Kampfumgebung verweist auf gestrichenen Ort');
 // Sprache: Einstellung, Rückfall auf Deutsch, Szenenorte in jeder Sprache.
 assert.equal(db.lang(),'de');globalThis.localStorage={getItem:()=>'en'};assert.equal(db.lang(),'en');assert.equal(db.name('GOS-103'),'Rag Market');
 globalThis.localStorage={getItem:()=>'fr'};assert.equal(db.lang(),'de');delete globalThis.localStorage;

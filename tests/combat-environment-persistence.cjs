@@ -93,7 +93,7 @@ for(const row of registry.locations){
  if(row.questCandidates?.length||/verlassen|ruine|verschütt|zerstört/i.test(row.name))assert.equal(actual,false,row.id);
  assert.equal(P.maintainedSite({...place,blocked:true},row.district),false,row.id);
 }
-for(const id of ["STE-003","STE-006","STE-036","GOS-004","GOS-013","GOS-030","GOS-034"]){
+for(const id of ["STE-003","STE-006","STE-036","GOS-004","GOS-013","GOS-030","GOS-103"]){
  const row=registry.locations.find(r=>r.id===id);
  assert.ok(row);
  assert.equal(P.maintainedSite({id,n:row.name},row.district),true,id);

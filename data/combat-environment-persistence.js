@@ -79,7 +79,7 @@ changed=true;stamps[o.instanceId]=now;return fixed;
 });
 return changed?{...previous,[locationId]:{...s,objects,changedAt:stamps,updatedAt:now}}:previous;
 }
-const maintainedOverrides=new Set(["STE-003","STE-006","STE-036","GOS-004","GOS-013","GOS-030","GOS-034"]);
+const maintainedOverrides=new Set(["STE-003","STE-006","STE-036","GOS-004","GOS-013","GOS-030","GOS-103"]);
 const abandonedOverrides=new Set(["ARK-074","MES-033","GOS-015","GOS-036","GOS-043","GOS-046","TIE-011","TIE-023"]);
 // Local registry-derived protection; DM-facing location selection omits quest metadata.
 const protectedSites=new Set(["KRH-003","KRH-008","KRH-024","KRH-028","ARK-022","ARK-023","ARK-037","ARK-042","ARK-043","ARK-045","GIL-018","GOS-001","HAF-022","HAF-025","HAF-026","HAF-027","TIE-001"]);
