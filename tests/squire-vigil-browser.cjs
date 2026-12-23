@@ -28,9 +28,13 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',wac=k=>'[data-wac="'+k+'"
    await press(p.locator(wac('exam-1')));await state('active');await state('failed',90000);A.deepEqual(await hero(),h0,'standing still loses and costs nothing');await press(p.locator(wac('menu')));
    // one question is left open for the picture
    await press(p.locator(wac('practice-2')));await state('active');await p.evaluate(()=>{const g=window.__vigilTest.game;g.t=99;g.list=[]});await p.locator('.wac-frage button').first().waitFor();await p.screenshot({path:out+label+'-frage.png'});await press(p.locator(wac('cancel')));await state('menu');
-   for(let n=1;n<=3;n++)await win(n,'exam');
-   const h1=await hero();A.deepEqual(h1.done,[1,2,3]);A.equal(h1.xp-h0.xp,190);A.equal(h1.ehre-h0.ehre,6);A.equal(h1.rel-h0.rel,1);A.deepEqual(h1.wahl,[1,2,2]);
-   await win(1,'exam');A.deepEqual(await hero(),h1,'reward only once');await press(p.locator(wac('back')));await p.locator('[data-v="disciplinae:wache:open"]').filter({hasText:'3/3'}).waitFor();
+   for(let n=1;n<=4;n++)await win(n,'exam');
+   const h1=await hero();A.deepEqual(h1.done,[1,2,3,4]);A.equal(h1.xp-h0.xp,290);A.equal(h1.ehre-h0.ehre,8);A.equal(h1.rel-h0.rel,1);A.deepEqual(h1.wahl,[1,2,2,2]);A.equal(await p.evaluate(()=>S.lanze.wache[4].gaben),0);
+   // the temptation: the gift is taken by a tap, costs the oath, and the last choice stays with the player
+   await press(p.locator(wac('practice-4')));await state('active');await p.waitForFunction(()=>window.__vigilTest.game.gift&&window.__vigilTest.game.gift.left<5,null,{timeout:60000});await p.screenshot({path:out+label+'-stimme.png'});{const f=await p.locator('.wac canvas').boundingBox();await p.mouse.click(f.x+f.width*.5,f.y+f.height*.6)}
+   A.deepEqual(await p.evaluate(()=>[window.__vigilTest.game.taken,window.__vigilTest.game.oath]),[1,66]);await bot();await p.waitForTimeout(1500);await p.screenshot({path:out+label+'-macht.png'});await p.evaluate(()=>{const g=window.__vigilTest.game;g.wave=g.s.waves-1;g.t=99;g.list=[];while(g.fragen.length<g.s.waves-1)g.fragen.push(g.fragen[0]);g.phase='wache'});
+   await p.waitForFunction(()=>window.__vigilTest.game.status==='passed',null,{timeout:20000});await state('passed');A.match(await p.evaluate(()=>window.__vigilTest.game.choices.at(-1)),/^morgen:/);await press(p.locator(wac('menu')));A.deepEqual(await hero(),h1,'practice notes nothing');
+   await win(1,'exam');A.deepEqual(await hero(),h1,'reward only once');await press(p.locator(wac('back')));await p.locator('[data-v="disciplinae:wache:open"]').filter({hasText:'4/4'}).waitFor();
    await p.evaluate(async()=>{closeModal();save();await flush()});await p.waitForFunction(()=>!saving&&!dirty);await boot();await press(p.locator('[data-a="continue"]').first());await p.waitForFunction(()=>U.screen==='game');A.deepEqual(await hero(),h1,'after reload');
    A.deepEqual(errors,[]);console.log('PASS Nachtwache',label);
   }finally{await b.close()}
