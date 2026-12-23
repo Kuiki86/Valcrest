@@ -714,7 +714,7 @@ function check(skill,stat,dc,context){sfx('dice');const h=H();const cb=chkBonus(
  let n=1+rnd(20),tot=n+bonus,ok=n===20||(n!==1&&tot>=dc);const heistFail=()=>{if(S.heist&&S.heist.on&&!ok){S.heist.alarm++;note+=` · Alarm ${S.heist.alarm}/3`}};
  if(!ok&&hasRelic('auge')&&!S.flags.auge){S.flags.auge=1;const n2=1+rnd(20);note+=` · Auge der Chronistin: ${n} → ${n2}`;n=n2;tot=n+bonus;ok=n===20||(n!==1&&tot>=dc)}
  heistFail();if(n===20&&skill&&Math.random()<.35){const pool=talPool(skill);if(pool.length)discoverTalent(pick(pool),'kritischer Erfolg in '+skill)}if(ok&&skill&&wissTick(skill))note+=' · Wissbegier: Forschung −5 min';const lbl=(skill||STL[stat]);const res=n===20?'Kritischer Erfolg':n===1?'Patzer':ok?'Erfolg':'Misserfolg';
- if(ok&&skill)vermProbe(skill);
+ if(ok&&skill&&typeof vermProbe==='function')vermProbe(skill);
  return{ok,txt:`${lbl}${praekLvl(dc)>=3?' SG '+dc:''}: W20 ${n} ${sg(bonus)} = ${tot} → ${res}${note}`,dmTxt:`${lbl} SG ${dc}: W20 ${n} ${sg(bonus)} = ${tot} → ${res}${note}`,n,tot}}
 
 /* ============ Vertiefung: Kampf ============ */

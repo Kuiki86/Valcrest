@@ -1265,7 +1265,7 @@ function rc11CommitHexCost(p){
  const c=C();H().mana-=p.pay;if(globalThis.VC_RC11.activeArmor(S.inv.items,'A01'))c.rc11Charges=p.remaining;c.rc11NetworkPaid=p.networkPaid;
  if(p.useB03)c.rc11B03Paid=true;if(p.useZero){c.rc11A04=true;clog('Nullpunktreaktor: kostenlose Aktivierung.');}
  if(p.useOverload){c.rc11A02=true;clog('Überlastungsregulator: verstärkte Aktivierung.');}
- vermHex(p);
+ if(typeof vermHex==='function')vermHex(p);
 }
 function hexFire(s,cost,name,fn,x){const c=C();if(!c||U.hexOn||U.e2in)return false;const r=c.round,act=(x&&(x.act||x.e||x))||{};if((c.hex?.['r'+r]||0)>=2||c.hexAct===act)return false;const off=/e2x\(/.test(String(fn)),mu=U.e2cur?.u;const hx=e2('hexPre',{off,cost,mul:1,add:0});cost=Math.max(0,hx.cost);const p=rc11HexCost(cost,mu,off||/e2sh\(/.test(String(fn)));if(!p||!rbAllow('hex'))return false;
  rc11CommitHexCost(p);c.hex=c.hex||{};c.hex['r'+r]=(c.hex['r'+r]||0)+1;c.hexAct=act;const old=[U.hexOn,U.hexMul,U.hexAdd];U.hexMul=hx.mul*p.mul;U.hexAdd=hx.add;clog(`Hextech ${name} löst aus${p.pay?` (−${p.pay} Mana)`:''}.`);U.hexOn=1;try{fn()}catch(e){console.warn('BP2',name,e)}finally{[U.hexOn,U.hexMul,U.hexAdd]=old}e2('hexDone',{off});if(mu)e2('hexAct',{u:mu});return true}
