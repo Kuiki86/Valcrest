@@ -3,6 +3,7 @@
    zum Feldrand, wandern langsam, fransen aus und glühen am Aufsetzpunkt; dazu springende Funken. Zwischen benachbarten
    Feldern treffen sich ab und zu zwei Blitze an der Grenze und versprühen Funken.
    Nasse Felder: Pfützen mit Spiegelungen und Wasserringen. Wird ein Feld gerade erst nass, platscht es einmal: Wasserkrone, Zungen, Tropfen, Ring.
+   Arkane Entladung: fliegende Erdbrocken und Kristalle über dem Runenboden, Funken aus lila Rissen.
    Ölflecken: schwarz und glatt; ihr Schillerfilm folgt dem Licht.
    Vereiste Felder: flacher weißer Nebel und feiner Eisstaub, der von den Kristallen rieselt.
    Eine Zeichenfläche je Kampffeld, unter den Figuren. Alles ergibt sich aus Uhrzeit und Feld (kein gespeicherter
@@ -63,10 +64,26 @@ const FeldFeuer=(()=>{
  const schein=art=>{const key='s'+art;let c=BILD.get(key);if(c)return c;c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32),k=ART[art].k[1];g.addColorStop(0,`rgba(${k},.55)`);g.addColorStop(.5,`rgba(${k},.2)`);g.addColorStop(1,`rgba(${k},0)`);x.fillStyle=g;x.fillRect(0,0,64,64);BILD.set(key,c);return c};
  const hell=c=>c?Math.min(1,(c[0]*.3+c[1]*.59+c[2]*.11)/190):.8;
  const zauberStand=e=>{const el=e.ev?.el,h=e.def.hit;if(e.t<0||e.t>e.def.d||!(e.name[0]!=='t'||el&&el!=='phys'))return null;const p=Math.min(1,e.t/h),k=e.t<h?.55*p:Math.max(Math.exp(-(e.t-h)*2.4),.45)*Math.min(1,(e.def.d-e.t)/.4);return{k:k*hell(e.c?.[1]),x:KFX.ox+e.A.x+(e.B.x-e.A.x)*p,y:KFX.oy+e.A.y+(e.B.y-e.A.y)*p}};
+const leinen=()=>document.createElement('canvas');
+ /* Arkane Entladung: Erdbrocken und Kristallsplitter reißen sich vom Boden los, kreisen durch die Luft und fallen anderswo wieder herab.
+    Aus lila Rissen steigen dazu Schleier und Funken. */
+ const ballBild=new Map(),ball=c=>{let s=ballBild.get(c);if(!s){s=leinen();s.width=s.height=64;const x=s.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,`rgba(${c},1)`);g.addColorStop(.35,`rgba(${c},.38)`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(0,0,64,64);ballBild.set(c,s)}return s};
+ const zug=(x,P,k,dx=0,dy=0)=>{x.beginPath();P.forEach(([a,b],i)=>i?x.lineTo(a+dx,b+dy):x.moveTo(a+dx,b+dy));x.closePath();x.fillStyle=k;x.fill()};
+ const truemmer=(x,E,w,h,u,t)=>{if(!E.length)return;const n=E.length>8?5:8,Z=[];for(const f of E){
+   if(f.v){x.globalCompositeOperation='lighter';for(let i=0;i<4;i++){const a=f.x+(rnd(f.s,i+300)-.5)*w*.5+Math.sin(t*.9+i*2)*u*.06,b=u*(.7+.5*rnd(f.s,i+310)+.18*Math.sin(t*1.7+i));x.globalAlpha=(f.aus?.14:.3)*(.65+.35*Math.sin(t*2.1+i*1.7));x.drawImage(ball('176,84,255'),a-u*.13,f.y+u*.12-b,u*.26,b*1.15)}
+    for(let i=0;i<(f.aus?2:7);i++){const p=(t/(1.5+rnd(f.s,i+320)*1.4)+rnd(f.s,i+330))%1,a=f.x+(rnd(f.s,i+340)-.5)*w*.55+Math.sin(p*6+i)*u*.1,b=f.y-p*u*(.8+rnd(f.s,i+350)*.7),r=u*.026*(1-p*.5);x.globalAlpha=Math.min(1,p*7)*(1-p);x.fillStyle=i%3?'#e3b6ff':'#fff';x.beginPath();x.ellipse(a,b,r*.7,r*1.7,Math.sin(p*9+i)*.7,0,TAU);x.fill()}x.globalCompositeOperation='source-over'}
+   for(let i=0;i<(f.aus?3:n);i++){const T=3.4+rnd(f.s,i+200)*3,q=t/T+rnd(f.s,i+210),z=Math.floor(q)%97,p=q-Math.floor(q),R=k=>rnd(f.s+z*3.7,i*9+k),W=R(220)*TAU,L=w*(.15+R(221)*.95),hoch=Math.sin(Math.PI*p)**.62;
+    Z.push({f,i,p,R,x:f.x+(R(222)-.5)*w*.55+Math.cos(W)*L*p,y:f.y+(R(223)-.5)*h*.55+Math.sin(W)*L*.5*p,h:u*(.35+R(224)*1.15)*hoch+u*.05*Math.sin(t*2.4+i)*hoch,g:u*(i>4?.028+.03*R(225):.075+.075*R(225)),d:R(226)*TAU+(R(227)-.5)*9*p,k:i%2===1,a:Math.min(1,p*14,(1-p)*12)})}}
+  Z.sort((a,b)=>a.y-b.y);for(const e of Z){const g=e.g,lila=e.f.v?e.R(228)<.75:e.R(228)<.2;x.globalAlpha=.3*e.a*(1-Math.min(.7,e.h/(u*2)));x.fillStyle='#05060c';x.beginPath();x.ellipse(e.x,e.y,g*1.15,g*.5,0,0,TAU);x.fill();const X=e.x,Y=e.y-e.h-g*.5;
+   if(e.k){x.globalCompositeOperation='lighter';x.globalAlpha=.42*e.a;x.drawImage(ball(lila?'170,80,255':'60,180,255'),X-g*2.6,Y-g*2.6,g*5.2,g*5.2);x.globalCompositeOperation='source-over'}
+   x.globalAlpha=e.a;x.save();x.translate(X,Y);x.rotate(e.d);
+   if(e.k){const b=g*(.42+.2*e.R(230)),l=g*1.45,C=lila?['#f4dcff','#b264ff','#5a1fa8']:['#e4fbff','#4cc0f6','#1464a8'];zug(x,[[0,-l],[b,-l*.35],[b*.8,l*.6],[0,l],[-b*.9,l*.5],[-b,-l*.4]],C[1]);zug(x,[[0,-l],[-b,-l*.4],[-b*.9,l*.5],[-b*.15,l*.2],[-b*.1,-l*.35]],C[0]);zug(x,[[b,-l*.35],[b*.8,l*.6],[0,l],[-b*.15,l*.2]],C[2])}
+   else{const m=6+(e.i>>1)%2,P=Array.from({length:m},(_,j)=>{const a=j/m*TAU,r=g*(.72+.42*e.R(231+j));return[Math.cos(a)*r,Math.sin(a)*r]}),c=Math.cos(-e.d),s=Math.sin(-e.d),V=(a,b)=>[a*c-b*s,a*s+b*c],[ux,uy]=V(0,g*.17),[lx,ly]=V(-g*.16,-g*.24);zug(x,P,lila?'#a05cff':'#3fb6f5',ux,uy);zug(x,P,'#262733');zug(x,P.map(([a,b])=>[a*.66+lx,b*.66+ly]),'#5b5c70');zug(x,P.map(([a,b])=>[a*.34+lx*1.7,b*.34+ly*1.7]),'#7f8197')}
+   x.restore()}x.globalAlpha=1};
  /* Spiegelungen im Wasser: Umgebungsbild, Figuren und Kisten auf dem Kopf, dazu der Schein von Zaubern und Feuer. Alles wird leicht
     verwellt und mit den Pfützenformen ausgeschnitten. Halbe Auflösung, höchstens 15-mal je Sekunde neu. */
  const bilder=new Map(),lade=u=>{let i=bilder.get(u);if(!i){i=new Image();i.onload=()=>start();i.src=u;bilder.set(u,i)}return i.complete&&i.naturalWidth?i:null};
- const leinen=()=>document.createElement('canvas'),SP={a:leinen(),b:leinen(),m:leinen(),key:'',t:-9},urlAus=s=>/url\(["']?(.*?)["']?\)/.exec(s||'')?.[1],pro=(s,v)=>/%/.test(s)?parseFloat(s)/100:v;
+ const SP={a:leinen(),b:leinen(),m:leinen(),key:'',t:-9},urlAus=s=>/url\(["']?(.*?)["']?\)/.exec(s||'')?.[1],pro=(s,v)=>/%/.test(s)?parseFloat(s)/100:v;
  const gesicht=new WeakMap(),portrait=e=>{let g=gesicht.get(e);if(!g){const s=getComputedStyle(e),[gx,gy]=s.backgroundPosition.split(' ');g={u:urlAus(s.backgroundImage),k:pro(s.backgroundSize.split(' ')[0],0),x:pro(gx,.5),y:pro(gy,.5)};gesicht.set(e,g)}return g};
  const spiegelbild=(cv,N,L,w,h,t)=>{const W=Math.ceil(cv.width/2),H=Math.ceil(cv.height/2),{a,b,m}=SP,E1=lade('assets/combat2/effects/pfuetzen.webp'),E2=lade('assets/combat2/effects/pfuetzen2.webp');if(!E1||!E2)return false;
   const key=W+'|'+H+N.map(f=>[f.l,f.o,f.b,f.aus]).join(';');if(key!==SP.key){SP.key=key;SP.t=-9;m.width=W;m.height=H;const x=m.getContext('2d');for(const f of N){if(!f.b)continue;const[p,n,s]=f.b,r=p?2.1:1.48,B=p?E2:E1,bw=B.width/2,bh=B.height/(p?2:4);x.save();x.globalAlpha=f.aus?.65:1;x.translate((f.x+(p?(p===2?-1:1)*w*.25:0))/2,(f.y+(p?h*.25:0))/2);if(s)x.scale(-1,1);x.drawImage(B,n%2*bw,(n>>1)*bh,bw,bh,-w*r/4,-h*r/4,w*r/2,h*r/2);x.restore()}}
@@ -81,7 +98,7 @@ const FeldFeuer=(()=>{
   if(typeof KFX!=='undefined')for(const e of KFX.list){const z=zauberStand(e);if(z)glanz((z.x-R.left)*k,(z.y-R.top)*k,w*1.1,e.c[1],z.k*.7)}
   x.globalCompositeOperation='source-over';const y=b.getContext('2d');y.clearRect(0,0,W,H);y.globalCompositeOperation='source-over';for(let i=0;i<H;i+=2)y.drawImage(a,0,i,W,2,Math.sin(i*.32+t*2.1)*w*.009+Math.sin(i*.11-t*1.3)*w*.007,i,W,2);y.globalCompositeOperation='destination-in';y.drawImage(m,0,0);return true};
  const malen=(cv,t)=>{const x=cv.getContext('2d'),F=cv._f,W=cv.width,H=cv.height/(1+HOCH),y0=H*HOCH;x.clearRect(0,0,cv.width,cv.height);if(!F?.length)return;const w=W*cv._tw,h=H*cv._th,u=w*.5;
-  const G=F.map(f=>({...f,x:f.l/100*W,y:y0+f.o/100*H,s:f.l*7.3+f.o*3.1})),L=G.filter(f=>ART[f.art]);frost(x,G.filter(f=>f.art==='eis'),w,h,u,t);const N=G.filter(f=>f.art==='nass');if(N.length&&spiegelbild(cv,N,L,w,h,t)){x.globalAlpha=.88;x.drawImage(SP.b,0,0,SP.b.width*2,SP.b.height*2);x.globalAlpha=1}wasser(x,N,w,h,u,t);plasma(x,G.filter(f=>f.art==='blitz'),w,h,u,t);
+  const G=F.map(f=>({...f,x:f.l/100*W,y:y0+f.o/100*H,s:f.l*7.3+f.o*3.1})),L=G.filter(f=>ART[f.art]);frost(x,G.filter(f=>f.art==='eis'),w,h,u,t);const N=G.filter(f=>f.art==='nass');if(N.length&&spiegelbild(cv,N,L,w,h,t)){x.globalAlpha=.88;x.drawImage(SP.b,0,0,SP.b.width*2,SP.b.height*2);x.globalAlpha=1}wasser(x,N,w,h,u,t);plasma(x,G.filter(f=>f.art==='blitz'),w,h,u,t);truemmer(x,G.filter(f=>f.art==='arkan'),w,h,u,t);
   // Rauch zuerst: er steigt hinter den Flammen auf und verweht zur Seite
   const Q=rauch();for(const f of L){const A=ART[f.art],n=f.aus?2:A.rauch;for(let i=0;i<n;i++){const p=(t/(2.6+rnd(f.s,i)*1.4)+rnd(f.s,i+20))%1,r=u*(.2+.46*p)*(.85+.4*rnd(f.s,i+40)),a=Math.sin(Math.PI*Math.min(1,p*1.02))**.6*(1-p*.35)*(f.art==='heilig'?.4:1);x.globalAlpha=a;x.drawImage(Q,f.x+(rnd(f.s,i+9)-.5)*w*.5+Math.sin(p*4+i*2)*u*.12+p*u*.32-r,f.y-u*.18-p*u*2.2-r*.85,r*2,r*1.7)}}
   x.globalCompositeOperation='lighter';for(const f of L){x.globalAlpha=(f.aus?.4:.75)*(.86+.14*Math.sin(t*2.3+f.s));x.drawImage(schein(f.art),f.x-w*.62,f.y-h*.72,w*1.24,h*1.4)}x.globalCompositeOperation='source-over';
