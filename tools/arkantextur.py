@@ -1,5 +1,5 @@
 # Boden der arkanen Entladung (eigene Zeichnung): geborstene Platten über blauem Licht, dazu Runen und Bannkreise; zwei von acht Bildern
-# mit lila Erdriss. Bogen 2 x 8: Reihen 1-4 Boden, Reihen 5-8 nur das Leuchten derselben Bilder.
+# mit Runen, fünf mit lila Erdrissen von klein bis riesig. Bogen 2 x 8: Reihen 1-4 Boden, Reihen 5-8 nur das Leuchten derselben Bilder.
 # Aufruf: python3 tools/arkantextur.py (braucht numpy, opencv-python, Pillow); schreibt assets/combat2/effects/arkan.webp
 import pathlib,numpy as np,cv2
 from PIL import Image
@@ -40,16 +40,27 @@ def ring(r,B,m,R,n,strahl):
     P=lambda a,q:(m[0]+np.cos(a)*R*q,m[1]+np.sin(a)*R*q);linie(B,[P(a0+i*1.0472,.27) for i in range(7)],5)
     for i in range(strahl):a=a0+i*6.2832/strahl;linie(B,[P(a,.27),P(a,.5)],5);linie(B,[P(a-.22,.4),P(a,.55),P(a+.22,.4)],5)
 def runen(r,B,k):
-    if k in(1,3,4):ring(r,B,(r.uniform(-.06,.06),r.uniform(-.06,.06)),.66,[0,7,0,6,8][k],[0,4,0,3,6][k])
-    elif k in(0,2,5):
+    if k==0:ring(r,B,(.02,-.03),.66,7,4)
+    elif k==1:
         # großer Ringbogen, ein kleiner Kreis und freie Runen auf den Platten
-        q={0:(-.36,.2),2:(.34,.16),5:(.02,-.36)}[k];ring(r,B,q,.36,5,3);v=-np.sign(q[0] or 1);frei={0:[(.42,-.06),(.02,-.5),(.12,.52)],2:[(-.36,.16),(-.12,-.4),(.0,.62)],5:[(-.38,.26),(.36,.24),(-.02,.6)]}[k]
-        for n,o in enumerate(frei):rune(B,(k+n*2+1)%6,o,.2 if n==0 else .155,r.uniform(-.5,.5),17,9)
+        q=(.34,.16);ring(r,B,q,.36,5,3)
+        for n,o in enumerate([(-.36,.16),(-.12,-.4),(.0,.62)]):rune(B,(k+n*2+1)%6,o,.2 if n==0 else .155,r.uniform(-.5,.5),17,9)
         c=(q[0]*2.4,q[1]*2.4);kreis(B,c,1.32,6);kreis(B,c,1.24,4)
-    else:
-        for n,o in enumerate([(-.3,.42),(.34,-.4),(.3,.46)][:2+k%2]):rune(B,(k+n*2)%6,o,.16,r.uniform(-.4,.4),16,8)
+# Erdrisse je Bild: Mitte, halbe Länge, halbe Breite, Steigung. Bild 0 und 1 tragen Runen, 3 nur blaue Spalten
+RISSE={2:[(-.12,.08,.26,.06,.4)],4:[(.02,-.02,.5,.1,-.5)],5:[(-.34,-.16,.22,.05,.55),(.26,.24,.34,.085,-.25),(.36,-.3,.15,.035,.2)],6:[(0,0,.62,.16,.12)],7:[(0,.02,.74,.25,-.28)]}
+def riss(r,x0,y0,l,b,dreh):
+    # gezackte Öffnung, davon laufen spitze Haarrisse weg; hinten dunkle Gesteinsstufen, vorn und in Strähnen Glut
+    n=max(7,int(l*24));f=lambda x:b*(1-(x/l/1.03)**2)+.012;xs=np.linspace(-l,l,n);ob=[(x0+x,y0+x*dreh-f(x)*r.uniform(.5,1.3)) for x in xs];un=[(x0+x,y0+x*dreh+f(x)*r.uniform(.5,1.3)) for x in xs];M=np.zeros((h,w),np.float32);cv2.fillPoly(M,[np.array([px(*p) for p in ob+un[::-1]],np.int32)],1.,cv2.LINE_AA,4);g=.45+.55*min(1,l/.6)
+    for s in(-1,1):
+        for a in np.linspace(-.75,.75,2+int(l*4)):
+            x=s*l*r.uniform(.5,.95);p=np.array([x0+x,y0+x*dreh+a*b*.7]);d=(a*1.1 if s>0 else np.pi-a*1.1)+np.arctan(dreh)
+            for j in range(9):
+                q=p+np.array([np.cos(d),np.sin(d)])*r.uniform(.05,.1)*g;linie(M,[p,q],max(1,8*g-j));p=q;d+=r.uniform(-.55,.55)
+                if j==3:linie(M,[p,p+np.array([np.cos(d+.8),np.sin(d+.8)])*.12*g],2)
+    M=np.clip(M,0,1);k=min(1.25,.35+b/.2);st=np.array([r.uniform(16,46)*k for _ in range(60)])[(xx[0]/w*59).astype(int)].astype(np.float32);st=cv2.GaussianBlur(st[None],(0,0),6)[0];cy=np.where(M.max(0)>.5,np.argmax(M>.5,0),0).astype(np.float32);tiefe=np.clip((yy-cy[None])/st[None],0,1.6)
+    offen=cv2.GaussianBlur(M,(0,0),3+4*k)>.55;wd=np.clip(1.15-tiefe,0,1)*M;u=np.clip((tiefe-.75)*1.1+rausch(r,16)*.9,0,1)*offen*M;return M,wd,u,np.clip(M*.16+u*.9,0,1)*np.clip(offen+.55,0,1)
 def bild(k):
-    r=np.random.default_rng(521+k*17);lila=k>5;U=X+rausch(r,5)*.2+rausch(r,14)*.07;V=Y+rausch(r,5)*.2+rausch(r,14)*.07
+    r=np.random.default_rng(521+k*17);lila=k in RISSE;U=X+rausch(r,5)*.2+rausch(r,14)*.07;V=Y+rausch(r,5)*.2+rausch(r,14)*.07
     e,z,P=zellen(r,30,U,V,1.75);e2,_,_=zellen(r,170,U+rausch(r,9)*.08,V,1.75)
     spalt=np.clip(.05+.13*rausch(r,3)+.09*np.exp(-(X**2+Y**2)/.09),.018,.17);drin=np.ones((h,w),bool)
     platte=cv2.GaussianBlur(((e>spalt)&drin).astype(np.float32),(0,0),1.6);platte=np.clip((platte-.5)*4+.5,0,1)
@@ -70,15 +81,7 @@ def bild(k):
     runen(r,Z,k);Z=cv2.GaussianBlur(Z,(0,0),1.1)*np.clip(1.15+rausch(r,9)*.9,.45,1)*(platte*.92+.08)
     L=np.clip(G+Z,0,1);farbe=misch(farbe,np.array([120,222,255],np.float32),Z);T=np.zeros((h,w),np.float32);daempf=1.
     if lila:
-        # Erdriss: gezackte Öffnung quer durchs Feld, davon laufen spitze Haarrisse weg; innen lila Glut, vorn am hellsten
-        daempf=.55;n=15;xs=np.linspace(-.62,.62,n);dreh=r.uniform(-.25,.25);ob=[(x,x*dreh-(.17*(1-(x/.64)**2)+.015)*r.uniform(.55,1.25)) for x in xs];un=[(x,x*dreh+(.17*(1-(x/.64)**2)+.015)*r.uniform(.55,1.25)) for x in xs];M=np.zeros((h,w),np.float32);cv2.fillPoly(M,[np.array([px(*p) for p in ob+un[::-1]],np.int32)],1.,cv2.LINE_AA,4)
-        for s in(-1,1):
-            for a in np.linspace(-.75,.75,4):
-                p=np.array([s*r.uniform(.3,.6),0.]);p[1]=p[0]*dreh+a*.12;d=a*1.1+(0 if s>0 else np.pi)*1.;d=d if s>0 else np.pi-a*1.1
-                for j in range(9):
-                    q=p+np.array([np.cos(d),np.sin(d)])*r.uniform(.05,.1);linie(M,[p,q],max(1,8-j));p=q;d+=r.uniform(-.55,.55)
-                    if j==3:linie(M,[p,p+np.array([np.cos(d+.8),np.sin(d+.8)])*.12],2)
-        M=np.clip(M,0,1);st=np.array([r.uniform(16,46) for _ in range(60)])[(xx[0]/w*59).astype(int)].astype(np.float32);cy=np.where(M.max(0)>.5,np.argmax(M>.5,0),0).astype(np.float32);tiefe=np.clip((yy-cy[None])/st[None],0,1.6);offen=(cv2.GaussianBlur(M,(0,0),7)>.55);wd=np.clip(1.15-tiefe,0,1)*M;u=np.clip((tiefe-.75)*1.1+rausch(r,16)*.9,0,1)*offen*M;glut=np.clip(M*.16+u*.9,0,1)*np.clip(offen+.55,0,1);innen=misch(np.zeros((h,w,3),np.float32)+np.array([44,10,82],np.float32),LILA,np.clip(u*1.2,0,1));innen=misch(innen,np.array([246,206,255],np.float32),np.clip((u-.7)*1.6,0,1)*.8*(1-wd))
+        E=[riss(r,*q) for q in RISSE[k]];M,wd,u,glut=(np.maximum.reduce([e[i] for e in E]) for i in range(4));daempf={2:.85,4:.7,5:.7}.get(k,.5);innen=misch(np.zeros((h,w,3),np.float32)+np.array([44,10,82],np.float32),LILA,np.clip(u*1.2,0,1));innen=misch(innen,np.array([246,206,255],np.float32),np.clip((u-.7)*1.6,0,1)*.8*(1-wd))
         rgb=misch(rgb,innen*(1-wd*.55)[...,None],M);L=np.clip(np.maximum(L*daempf,Z*.85)*(1-M),0,1);T=glut;saum=np.clip(np.roll(M,4,0)-M,0,1);rgb=misch(rgb,np.array([150,150,176],np.float32),saum*.5)
     out=misch(rgb,farbe,np.clip(L*1.05,0,1)*(1-T));hl=np.clip(halo*2.1,0,1)*(daempf if lila else 1)*platte;out=out+BLAU*hl[...,None]*.4+LILA*(cv2.GaussianBlur(T,(0,0),16)*.55*(1-T))[...,None]
     a=np.clip(np.maximum(np.maximum(platte,wand),np.clip(licht,0,1)*.96)*lage,0,1);a=np.maximum(a*np.clip(rand*2,0,1),0)
