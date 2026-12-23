@@ -1626,3 +1626,14 @@ Tests: `hextech-maschine.test.mjs`, `hextech-maschine-browser.cjs`.
 - Alle Zahlen kommen aus den unveränderten Lehren; Aufgabe und Prüfung bleiben gleich.
 
 Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
+
+## 123 · Sphärenkammer für Arcana (23.12.2026, wie 122; Autor außerdem am 23.12.: farbige Runenringe)
+
+- 17 Arcana-Lehren auf einer gemeinsamen Bühne: Potenz, Beziehungsnetz, Versatz, Verstärkung und Auslöschung mit Zeigern, Spektrum, Resonanz, Trugbild, wanderndes Bewusstsein, Runenlaternen, Verdampfung, Funktionsplatten, Gegenrune, Nullzone und die drei Meisterprüfungen. „Die erste Sphärenwelle“ behält ihr Ringspiel (105).
+- Farbe bedeutet Takt: Im Spektrum und bei der Gegenrune gehört zu jeder Frequenz dieselbe Runenfarbe.
+- Viele Lehren lassen sich mit einem einzigen Zug lösen, der zwei Werte zugleich stellt (Zeigerspitze, Farbrune, Trugbild).
+- Alle Zahlen kommen aus den unveränderten Lehren; Aufgabe und Prüfung bleiben gleich. Damit hat jede Lehre der Magier eine Kammer oder ein Spiel.
+
+Selbst festgelegt (bitte prüfen): die vier Runenfarben (1 Hz rot, 2 Hz gold, 3 Hz grün, 4 Hz blau).
+
+Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
