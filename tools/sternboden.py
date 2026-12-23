@@ -22,7 +22,7 @@ def boden(k):
     L=np.zeros((h,w),np.float32);O=sorted(O,key=lambda p:p[0])[:9]
     for p,q in zip(O,O[1:]):
         if np.hypot(p[0]-q[0],p[1]-q[1])<.75:cv2.line(L,px(*p),px(*q),.7,2,cv2.LINE_AA,4)
-    rgb=misch(rgb,F3([255,214,130]),cv2.GaussianBlur(L,(0,0),.8)*.6);rgb=misch(rgb,F3([170,200,255]),np.clip(cv2.GaussianBlur(G,(0,0),5)*1.1,0,1)*.7);rgb=misch(rgb,F3([255,250,236]),np.clip(S+cv2.GaussianBlur(G,(0,0),1)*.9,0,1))
+    rgb=misch(rgb,F3([255,214,130]),cv2.GaussianBlur(L,(0,0),.8)*.6);rgb=misch(rgb,F3([244,247,255]),np.clip(cv2.GaussianBlur(G,(0,0),5)*1.1,0,1)*.6);rgb=misch(rgb,F3([255,255,255]),np.clip(S+cv2.GaussianBlur(G,(0,0),1)*.9,0,1))
     # Bruchstücke: gezackte Zellen; je Zelle offen, halb offen oder heil
     g=7;m=1.5;d1=np.full((h,w),9.,np.float32);d2=d1.copy();z=np.zeros((h,w),np.int32);P=[]
     for i in range(g*g):
