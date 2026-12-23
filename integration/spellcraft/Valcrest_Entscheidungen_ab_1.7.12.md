@@ -1714,3 +1714,16 @@ Tests: `wegtechniken.test.cjs` (jede Technik gesperrt ohne Bedingung, wirksam mi
 Selbst festgelegt (bitte prüfen): Regeln, Zeiten, Texte, Belohnungen und die Zuordnung der Lehren.
 
 Tests: `tugendspiele.test.mjs` (gute und schlechte Spielweisen, Eindeutigkeit jedes Falls), `squire-virtue-browser.cjs`.
+
+## 129 · Proben des Jägers und die Schulen der Waffe (23.12.2026, wie 128)
+
+- **Ein Zeichen, vier Befehle:** neun Wege als Rätsel. Der Wolf folgt, wartet auf der Trittplatte, hält einen Räuber in Schach oder hilft, einen Stamm als Brücke ins Wasser zu schieben. Jeder Weg ist nachweislich lösbar und braucht genau die Zeichen, die er lehrt.
+- **Die Zeichen des Himmels:** Schwalben, Morgenrot, Tau, Ring um die Sonne, Wolkentürme und andere echte Wetterzeichen deuten, dann gehen, rasten oder den Umweg nehmen. Einzelne Zeichen können täuschen. Ein Tippen zeigt die Regel dahinter.
+- **Die Schwachstelle der Bestie:** ausweichen, dann eine Stelle prüfen. Das Buch nennt die Stelle der Art, dieses Tier kann abweichen. In Stufe III schützt es die Stelle nach drei Treffern.
+- **Die acht Schulen der Waffe:** Gegner kommen näher, jeder verlangt eine andere Waffenart. Zweimal dasselbe hintereinander kommt nie vor.
+- Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Tierkunde, Überleben, Natur oder Athletik +1. Gespeichert unter `S.lanze.proben`.
+- Ohne passendes Spiel bleiben „Die Beute des Waldes“, „Die große Feldprüfung“, zwei Tugendlehren und etwa die Hälfte der Kirchenlehren.
+
+Selbst festgelegt (bitte prüfen): Regeln, Zeiten, Wegkarten, Belohnungen und die Zuordnung der Lehren.
+
+Tests: `meisterproben.test.mjs` (Lösbarkeit, kluge und blinde Spielweisen), `squire-master-browser.cjs`.
