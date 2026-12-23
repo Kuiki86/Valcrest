@@ -1809,3 +1809,17 @@ Tests: `feldpruefung.test.mjs` (mit Plan, planlos, untätig, prahlend; jede kurz
 Selbst festgelegt (bitte prüfen): die Stufen des Bonus; welche Tat klein, groß oder schwer ist. Abweichung vom Auftrag: Je Szene zählen höchstens eine gute Tat und ein Bruch statt nur einer Tat. Sonst könnte eine kleine gute Tat einen schweren Bruch in derselben Szene verdecken.
 
 Tests: `virtue-deeds.test.mjs` (Grenzen, Wiederholung, Bonus), `squire-tugend-browser.cjs` (echte Züge mit ersetztem Modell, 320 und 390 Pixel).
+
+## 135 · Die Krise des Paladins (23.12.2026, Auftrag Teil B, Freigabe des Autors 21:00)
+
+- Nur für aktive Paladine. Grundlage ist der vorhandene Planer `paladin-crisis.mjs`; `oath-crisis.mjs` ergänzt Schwellen, Verlauf und den Weg zurück.
+- Gezählt werden bestätigte Brüche der letzten 30 Spieltage: 2, 4, 6 und 8. Zusätzlich muss der Durchschnitt der **drei niedrigsten** Tugenden unter 50, 42, 34 oder 26 liegen (Entscheidung 134). Höchstens eine Phase je Tag, in beide Richtungen.
+- **Zweifel** und **Zwiespalt** wirken nur in der Geschichte. **Schwindendes Licht:** heilige Magie −15 %. **Gebrochener Eid:** −30 %. Der Tugendbonus ruht in diesen beiden Phasen. Zauber, Kerne und Wissen bleiben vollständig.
+- Die Stimme der vierten Nachtwache kehrt in Phase 4 zurück und weiß, wie oft der Held ihre Macht genommen und ob er sie behalten hat. Die Nachtwache selbst zählt nicht als Bruch.
+- **Weg zurück:** Der Spieler wählt einen seiner echten Brüche. Nur eine große Tat derselben Tugend steht dafür ein, ab Phase 3 zwei an verschiedenen Tagen. Danach wird die Krise um eine Phase leichter, und der Bruch zählt nicht mehr. Einmal am Tag kann er eine passende Szene suchen.
+- Phase 4 bleibt, solange der Spieler nichts wählt. Phase 5 kann erst mit Teil C entstehen. Verborgene Wege stehen weder im Prompt noch in der Anzeige. Solange der Eid hält, deutet nichts auf die Krise hin.
+- Gespeichert unter `S.lanze.krise`. Alte Spielstände starten ruhig, frühere Brüche vor dem Paladin zählen nicht. `admin_dev` kann die Phasen 0 bis 4 setzen.
+
+Selbst festgelegt (bitte prüfen): alle Texte, die Worte der Stimme, das Wappen mit den Rissen, Namen und Bedingungen der vier Wege zurück, eine Tat bis Phase 2 und zwei ab Phase 3.
+
+Tests: `oath-crisis.test.mjs`, `squire-eid-browser.cjs` (echte Züge mit ersetztem Modell, 320 und 390 Pixel).
