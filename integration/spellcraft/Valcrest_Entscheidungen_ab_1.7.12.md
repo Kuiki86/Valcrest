@@ -1483,6 +1483,19 @@ Tests: `hextech-maschine.test.mjs` (jede Lösung nachgerechnet, mit Spielraum), 
 
 Tests: `hosted-arcane-browser.contract.py`.
 
+## 119 · Hextech-Maschine: Schwungwerk (23.12.2026, Autor: „Beschleunigungsringe, trampolinartige Maschinen, Kugeln mit viel oder wenig Masse, die abprallen, Wippen oder Räder, wo Kugeln reinpassen, wie beim Spiel Slotter“)
+
+- Vierte Kammer mit sechs Rätseln, offen nach drei gelösten Rätseln der Schwungkammer. Die zwölf bisherigen Rätsel bleiben unverändert.
+- **Beschleunigungsring:** Wer hindurchfliegt, wird im gleichen Verhältnis schneller (Faktor 1,7), die Richtung bleibt.
+- **Federtrampolin:** gibt jeder Kugel gleich viel Energie. Kork springt am höchsten, dann Glas, dann Silber. Blei drückt die Federn platt.
+- **Wippe:** Fällt Schweres auf die eine Seite, fliegt Leichtes auf der anderen davon.
+- **Kerbenrad:** Kugeln fallen in Kerben und drehen das Rad mit ihrem Gewicht in Pfeilrichtung. Kork ist allein zu leicht für die Reibung, die große Glaskugel passt nicht hinein, stößt das Rad aber an.
+- Belohnung einmal je Rätsel 30 EP. „Arkanes Wissen +1“ gibt es weiterhin nach zwölf gelösten Rätseln, alte Spielstände behalten es.
+
+Selbst festgelegt (bitte prüfen): Zahlenwerte der Teile, die sechs Rätsel, 30 EP, Freischaltung nach Kammer II.
+
+Tests: `hextech-maschine.test.mjs` (Lösungen mit Spielraum, Gesetze der neuen Teile), `hextech-maschine-browser.cjs`.
+
 ## 120 · Lichtkammer: Drehschalter und Zufallskammern (23.12.2026, Autor: „kleinere Knöpfe mit Zeiger-Drehschalter in 45°-Winkeln … alle 4 in einer Reihe“, „Für verborgene Kammer Zufallsrätsel?“)
 
 - Die Spiegel in „Die verborgene Lichtkammer“ und „Die vollkommene Lichtkammer“ haben je einen kleinen Drehschalter. Der Zeiger steht 45° nach links oder rechts oben, genau wie der Spiegel. Alle vier stehen in einer Reihe, Antippen legt um.
