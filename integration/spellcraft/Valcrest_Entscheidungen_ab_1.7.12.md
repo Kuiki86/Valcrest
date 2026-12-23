@@ -1766,3 +1766,16 @@ Tests: `kirchenproben.test.mjs` (Eindeutigkeit der Folgen und Hände, gute und s
 Selbst festgelegt (bitte prüfen): Regeln, Zeiten, Brakks Behauptungen und Antworten, Stärke der Verbindungen, Belohnungen.
 
 Tests: `beutewort.test.mjs` (gute und schlechte Spielweisen, Gift, Vorschau gleich Ergebnis), `squire-courage-browser.cjs`.
+
+## 132 · Die leere Hand (23.12.2026, Wahl des Autors 18:00: Idee A)
+
+- Fünftes Spiel der Tugendübungen, zur Lehre „Die Kraft des Nicht-Erzwingens“. Der Held schlägt niemanden. Ist ein Angreifer im Ring, wird die Zeit langsamer, und ein Wisch in seine eigene Laufrichtung führt ihn weiter. Ein wenig lässt sich die Richtung ändern: ins Heu oder in die Tränke.
+- Gegen seine Richtung zu wischen kostet ein Leben, quer dazu bringt nichts, ins Leere zu greifen kostet einen Moment. Wer im Sand landet, steht wieder auf.
+- Ab Stufe II stehen Brunnen und Eierkorb im Weg. Dazu kommen Leute, die man in Ruhe lässt: Der Bote bringt einen Brief (und ein verlorenes Leben zurück), das Großmaul zieht von selbst ab. Schmiedelehrlinge haben so viel Schwung, dass man sie nur wenig lenken kann. Ein Weitergeleiteter kann andere mitreißen.
+- Nichtstun genügt nicht: Wer einen Angreifer nicht weiterleitet, wird umgerannt (Hinweis der Lehre: Nicht-Handeln ist keine Untätigkeit).
+- Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Akrobatik +1. Gespeichert unter `S.lanze.proben`.
+- Damit haben 55 von 56 Lehren ein Spiel. Offen: „Die große Feldprüfung“.
+
+Selbst festgelegt (bitte prüfen): Regeln, Zeiten, Figuren, Sprüche und Belohnungen.
+
+Tests: `leerehand.test.mjs` (gute und schlechte Spielweisen, jeder Angreifer lässt sich weich lenken), `squire-virtue-browser.cjs`.
