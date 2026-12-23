@@ -1,5 +1,6 @@
 // View of the games on virtue (decision 128): the open hand, the witnesses, the escort, the anchor in the storm.
 import {STEP,GAMES,NOT,FRAGEN,HOEREN,HOLEN,HOLT,hand,handStep,fragen,geben,holen,zeugen,jetzt,satz,merken,pruefen,urteil,weiter,BREITE,pfad,eskorte,eskorteStep,hornruf,anker,ankerStep,naechsteWelle,sichtbar,winkel,SAUBER} from './tugendspiele.mjs';
+import {leereHand} from './leerehand-ansicht.mjs';
 const TAU=Math.PI*2,CSS=`.tug{display:flex;flex-direction:column;gap:8px}.tug p{margin:0}.tug-feld{position:relative}.tug canvas{display:block;width:100%;height:min(60dvh,620px);border:1px solid #8d7a4a;border-radius:8px;background:#15131f;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .tug-bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.tug-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tug .tug-tun{position:absolute;right:10px;bottom:10px;width:92px;height:92px;min-height:0;border-radius:50%;padding:4px;font-size:14px;line-height:1.15;background:#1d2230e6;color:#fff3d6;border:2px solid #d8b45c;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.tug .tug-tun:disabled{opacity:.45}.tug .tug-tun.an{background:#2f6a3ce6;border-color:#a8f0b4}
@@ -42,7 +43,7 @@ export function mountStage(root,{base,only,passed,onPassed,onBack,seed,mentor,sp
  const box=(c,x,y,w,h,r,f,s,l=2)=>{c.beginPath();c.roundRect(x,y,w,h,r);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=l;c.stroke()}};
  S=setup({d,win,root,pics,el,btn,frameOf,animate,cover,glow,word,spot,box,calm});menu();return Object.freeze({dispose});
 }
-export function mountVirtue(root,o){return mountStage(root,{mentor:'Meister Aldric',spruch:'„Tugend liest man nicht. Man übt sie.“',...o},virtue)}
+export function mountVirtue(root,o){return mountStage(root,{mentor:'Meister Aldric',spruch:'„Tugend liest man nicht. Man übt sie.“',...o},kit=>{const a=virtue(kit),b=leereHand(kit);return {GAMES:{...a.GAMES,...b.GAMES},make:{...a.make,...b.make},plays:{...a.plays,...b.plays},bilder:(k,g)=>(b.make[k]?b:a).bilder(k,g)}})}
 function virtue({pics,el,btn,frameOf,animate,cover,glow,word,spot,box,calm}){
  /* ---- 1: the open hand ---- */
  function ware(c,k,x,y,z){c.save();c.translate(x,y);c.scale(z,z);c.lineJoin='round';c.lineWidth=.07;c.strokeStyle='#2a170c';const E=(a,b,w,h,f,s=1)=>{c.fillStyle=f;c.beginPath();c.ellipse(a,b,w,h,0,0,TAU);c.fill();if(s)c.stroke()};
