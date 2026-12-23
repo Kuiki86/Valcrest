@@ -1,9 +1,9 @@
 /* ============ Leerenriss: schwebender Riss, der den Boden in einem Strudel einsaugt (WebGL, mit einfacher Ersatzzeichnung) ============ */
-// Je zusammenhängender Gruppe von Leerenfeldern ein Riss in der Mitte. Der sichtbare Boden (Kacheln, Pfützen, Kisten) wird in ein kleines Bild
+// Je zusammenhängender Gruppe von Leerenfeldern ein Riss in der Mitte; Strudel, Lichtscheibe und Riss teilen sich den Mittelpunkt, wie bei einem schwarzen Loch. Der sichtbare Boden (Kacheln, Pfützen, Kisten) wird in ein kleines Bild
 // nachgezeichnet; der Shader verdreht und zieht dieses Bild zur Mitte. An den Rändern ist die Verzerrung null, deshalb sieht man keine Naht.
 // Darüber: Riss mit Sternenwirbel, weiß glühender Kontur und Lichtscheibe. Staub, Steinchen und Funken werden als Partikel eingesaugt.
 const LeerenRiss=(()=>{
- const TAU=Math.PI*2,rnd=(s,i)=>{const v=Math.sin(s*127.1+i*311.7)*43758.5453;return v-Math.floor(v)},neu=()=>document.createElement('canvas'),NEIG=.42,HOCH=1.04,SEIT=.34,RADIUS=3.1;
+ const TAU=Math.PI*2,rnd=(s,i)=>{const v=Math.sin(s*127.1+i*311.7)*43758.5453;return v-Math.floor(v)},neu=()=>document.createElement('canvas'),NEIG=.42,HOCH=.2,SEIT=.03,RADIUS=3.1;
  const bilder=new Map(),lade=u=>{let i=bilder.get(u);if(!i){i=new Image();i.src=u;i.onload=()=>FeldFeuer.start();bilder.set(u,i)}return i.complete&&i.naturalWidth?i:null},urlAus=s=>/url\(["']?(.*?)["']?\)/.exec(s||'')?.[1];
  const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}',FS=`precision highp float;
 uniform sampler2D G;uniform vec2 res,off,c,brett;uniform float y0,w,h,u,t,a,sk;uniform vec2 Z[9];uniform float N;
@@ -23,8 +23,8 @@ void main(){
  vec3 b=g.rgb;b=mix(b,b*.5+vec3(.035,.02,.10)*g.a,feld*.62);b*=1.-.78*smoothstep(2.4,.25,r);
  b+=g.a*f*(vec3(.20,.16,.78)*pow(arm,2.2)*1.15+vec3(.08,.42,.62)*pow(arm2,4.)*1.3)*(.35+.65*smoothstep(3.,.7,r));
  float ba=g.a*max(smoothstep(0.,.22,f),feld*.9);vec3 aus=b*ba;float al=ba;
- // Lichtscheibe in Bodenebene, rechts heller (wie bei einer schnell kreisenden Scheibe)
- float tt=th+t*1.5,st=fb(kreis(tt)*2.4+vec2(r*8.)),dop=.42+.75*(.5+.5*cos(th-.35)),sch=(exp(-pow((r-1.02)/.2,2.))*1.05+exp(-pow((r-1.5)/.34,2.))*.34)*(.25+1.35*st)*dop;
+ // Lichtscheibe in Bodenebene um die Mitte des Risses: hinten verdeckt sie der Riss, vorn läuft sie quer darüber; rechts heller (wie bei einer schnell kreisenden Scheibe)
+ float tt=th+t*1.5,st=fb(kreis(tt)*2.4+vec2(r*8.)),dop=.42+.75*(.5+.5*cos(th-.35)),sch=(exp(-pow((r-.86)/.19,2.))*1.05+exp(-pow((r-1.36)/.34,2.))*.34)*(.25+1.35*st)*dop;
  vec3 sf=mix(vec3(.42,.40,1.),vec3(1.,.87,.80),clamp(dop*.9*st*1.7,0.,1.))*sch/(1.+.55*sch);float vorn=smoothstep(-.12,.25,q.y);
  aus+=sf*(1.-vorn);al=max(al,(1.-vorn)*clamp(sch*.75,0.,1.));
  // Riss: schmale, gezackte Öffnung, schräg über dem Boden
@@ -37,8 +37,8 @@ void main(){
  aus=mix(aus,inn,in1);al=max(al,in1);
  // Kontur: weiße Glut, blauer Schein mit Zungen, darum ein feiner Lichtring wie bei gebeugtem Licht
  float zu=fb(vec2(e.x*5.+sd1*3.,e.y*4.5-t*.9)),o=max(sd,0.),kern=exp(-abs(sd-.012)*26.),hof=exp(-o*(6.2-4.*zu))*step(-.03,sd)*(.5+zu),weit=exp(-o*2.7)*.26*(1.-in1);
- float wr=atan(e.y,e.x),ring=exp(-pow((sd-.34-.03*sin(wr*3.+t))/.028,2.))*(.12+.3*pow(.5+.5*cos(wr-.5+t*.4),2.));
- vec3 L=vec3(1.,.98,1.)*kern*1.25+vec3(.36,.46,1.)*hof*.95+vec3(.36,.20,.95)*weit+vec3(1.,.86,.82)*ring*(1.-in1);L+=sf*vorn;
+ float wr=atan(e.y,e.x),ring=(exp(-pow((sd-.3-.02*sin(wr*3.+t))/.03,2.))+.5*exp(-pow((sd-.42)/.07,2.)))*(.16+.34*pow(.5+.5*cos(wr-.5),2.))*smoothstep(-.9,.1,e.y);
+ vec3 L=vec3(1.,.98,1.)*kern*1.25+vec3(.36,.46,1.)*hof*.95+vec3(.36,.20,.95)*weit+vec3(1.,.86,.82)*ring*(1.-in1);L+=sf*vorn*(1.+.35*in1);float bd=exp(-pow((r-.84)/.075,2.))*vorn*in1*(.45+.8*st);L+=mix(vec3(.62,.60,1.),vec3(1.,.9,.84),.5+.5*cos(th-.35))*bd;
  aus+=L;al=clamp(al+max(L.r,max(L.g,L.b))*.72,0.,1.);aus=min(aus,vec3(1.));
  gl_FragColor=vec4(min(aus,vec3(max(al,.0001))),al)*a;}`;
  // guete: Auflösung des Shaders; sinkt von selbst, wenn ein Bild zu lange braucht
