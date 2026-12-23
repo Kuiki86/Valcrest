@@ -1448,10 +1448,14 @@ const bodenZelle=v=>{const f=v.effects.find(e=>e.type==='fire'),z=f||v.effects.f
 const bodenInnen=v=>v.objects.some(o=>!o.part&&o.geometry?.layer!=='ground'&&(o.dead||!globalThis.ValcrestCombatAssets?.path(o.type)));
 const bodenBild=(x,y,b,pos)=>{const n=(x*7+y*13+x*y*3)%8;return`<span class="bodf ${b.art}${b.aus?' aus':''}" style="${pos};background-position:${n%2*100}% ${(n>>1)%2*100}%;--bod-s:${n>3?-1:1}"></span>`};
 function bodenFelder(arena,fus){const V=globalThis.ValcrestCombatVisual,GD=gDims(),F=new Map();
- for(const z of fus||[])if(BODEN_FUS[z.core])F.set(gk(z.x,z.y),{x:z.x,y:z.y,art:BODEN_FUS[z.core],aus:z.left<2});
+ for(const z of fus||[])if(BODEN_FUS[z.core])F.set(gk(z.x,z.y),{x:z.x,y:z.y,art:BODEN_FUS[z.core],aus:z.left<2,...(z.core==='seelenfrost'?{reif:1}:{})});
  if(arena&&V)for(let y=0;y<GD.height;y++)for(let x=0;x<GD.width;x++){const v=V.cell(arena,x,y),b=bodenZelle(v);if(b&&!F.has(gk(x,y)))F.set(gk(x,y),{x,y,...b,innen:bodenInnen(v)})}
  return[...F.values()]}
-const bodenLayer=F=>F.filter(b=>!b.innen).map(b=>bodenBild(b.x,b.y,b,gPos(b.x,b.y))).join('');
+/* Eiskristalle auf vereisten Feldern (Bogen 4 x 2, tools/eiskristalle.py): obere Reihe hohe Gruppen für den Seelenreif,
+   untere Reihe kleine Brocken. Sie stehen an den Feldecken, damit die Feldmitte für Figuren und Anzeigen frei bleibt. */
+const eisKristalle=F=>F.filter(b=>b.art==='eis'&&!b.innen).flatMap(b=>{const n=(b.x*5+b.y*11+b.x*b.y*7)%16,p=gPos(b.x,b.y),l=+/left:([\d.]+)/.exec(p)[1],o=+/top:([\d.]+)/.exec(p)[1],k=(i,dx,dy,w,f)=>({o:o+dy*20,h:`<span class="kris${b.aus?' aus':''}" style="left:calc(${l}% + var(--gt-w,20%)*${dx});top:calc(${o}% + var(--gt-h,18.5%)*${dy});--kr:${w};--kf:${f?-1:1};background-position:${i%4*100/3}% ${i>3?100:0}%"></span>`});
+  return b.reif?[k(n%4,n&1?-.16:.16,-.12,.44,n&1),k(4+n%4,n&1?.17:-.17,.18,.3,n&4)]:[k(4+n%4,n&1?.2:-.2,-.04,.34,n&2),...(n%3?[]:[k(4+(n+2)%4,n&1?-.1:.1,.24,.26,n&4)])]}).sort((a,b)=>a.o-b.o).map(k=>k.h).join('');
+const bodenLayer=F=>F.filter(b=>!b.innen).map(b=>bodenBild(b.x,b.y,b,gPos(b.x,b.y))).join('')+eisKristalle(F);
 const feuerDaten=F=>{const L=F.filter(b=>b.art!=='eis').map(b=>{const p=gPos(b.x,b.y);return{l:+/left:([\d.]+)/.exec(p)[1],o:+/top:([\d.]+)/.exec(p)[1],art:b.art,...(b.aus?{aus:1}:{})}});if(L.length)setTimeout(()=>FeldFeuer.start(),0);return L.length?JSON.stringify(L):''};
 function bodenNeu(ps,alt){const F=bodenFelder(ps.combat2,ps.fus),h=bodenLayer(F),l=$('.gb-in .bodfl'),c=$('.gb-in .feuerfl');if(l&&h!==bodenLayer(bodenFelder(alt?.combat2,alt?.fus)))l.innerHTML=h;if(c)c.dataset.f=feuerDaten(F)}
 function vcC2SpriteLayer(arena){const A=globalThis.ValcrestCombatAssets,V=globalThis.ValcrestCombatVisual;if(!arena||!A||!V)return'';let out='';
