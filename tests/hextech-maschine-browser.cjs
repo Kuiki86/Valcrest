@@ -11,7 +11,7 @@ const hx=k=>'[data-hxm="'+k+'"]',entry='[data-a="hextechOpen"]';
   const b=await({chromium,webkit})[name].launch({headless:true,...(name==='chromium'&&process.env.CHROME?{executablePath:process.env.CHROME}:{})});
   try{
    const ctx=await b.newContext({...profile,serviceWorkers:'block'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await ctx.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
-   const boot=async()=>{await p.goto(URL);await p.waitForFunction(()=>typeof U!=='undefined'&&!U.loading)};
+   const quiet=require('./helpers/quiet-update.cjs')(p),boot=async()=>{await quiet();await p.goto(URL);await p.waitForFunction(()=>typeof U!=='undefined'&&!U.loading)};
    const start=async origin=>{await p.evaluate(async origin=>{U.slot=1;dm=()=>{};tutOpen=()=>{};newGame({name:'Maschine Test',gender:'w',origin,st:{STR:10,GES:12,KON:12,INT:15,WEI:12,CHA:10},skills:[],mature:false,look:1});closeModal();S.loc='arkanum';S.scene={loc:'arkanum',ort:'Zauberwerkstatt'};S.present=[SUBJ.elementar[1].slice(0,40)];S.pending=null;S.talk=null;U.hausWahl=null;delete S.flags.hauswahl;U.view='spells';render();save();await flush();window.__hxmTest={}},origin);await p.waitForFunction(()=>!saving&&!dirty)};
    await boot();await start('knappe');A.equal(await p.evaluate(()=>spellcraftResearchEntryAvailable()),true,'a teacher is here');A.equal(await p.locator(entry).count(),0,'only for mages');
    await boot();await start('novize');await p.locator(entry).first().click();await p.locator('[data-hxm-state="menu"]').waitFor();A.equal(await p.locator(hx('raetsel-schwer')).isDisabled(),true,'second chamber closed');
