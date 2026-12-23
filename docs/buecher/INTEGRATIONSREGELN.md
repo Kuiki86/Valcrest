@@ -21,3 +21,7 @@ Alle IDs sind Vorschläge, keine produktiven IDs. Zuerst Kreaturen-, Loot-, Tale
 - Loot, Schwächen, Resistenzen und Fundorte anhand produktiver Daten verifizieren.
 - Keine realen Jagdanleitungen aus Spielwerten ableiten.
 - Neue Inhalte separat zur Freigabe vorlegen und in PRs mit Regressionstests integrieren.
+
+## Bücher mit Belohnung
+
+Für Sonderausgaben mit Belohnung gilt zusätzlich `KONZEPT_ALTE_ABSCHRIFTEN.md`.

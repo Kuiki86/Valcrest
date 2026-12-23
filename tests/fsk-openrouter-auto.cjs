@@ -11,7 +11,7 @@ const a=src.indexOf('/*FSK18*/'),b=src.indexOf('/*FSKMIN*/');
 assert.ok(a>0&&b>a);
 const store={},toasts=[],fetches=[],form={};let modalHtml='',models=[],chatReplies=[];
 const loc={origin:'https://kuiki86.github.io',pathname:'/Valcrest/',search:'',hash:'',href:''};
-const ctx={localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}},
+const ctx={setTimeout,clearTimeout,AbortController,localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}},
  document:{getElementById:id=>form[id]||null},U:{},S:{mature:true},toast:m=>toasts.push(m),esc:s=>String(s),modal:h=>{modalHtml=h},save(){},flush:async()=>{},
  location:loc,history:{replaceState:(a,b,u)=>{const x=new URL(u);loc.search=x.search;loc.hash=x.hash}},
  window:{crypto:webcrypto},crypto:webcrypto,TextEncoder,URLSearchParams,btoa,Uint8Array,JSON,Date,String,Math,Number,Object,Array,
