@@ -13,7 +13,7 @@ fight(){S.loc='steinbezirk';U.view='story';startCombat([{name:'Wache',level:3,ti
 ids(){return {tech:[...Object.values(WMT).flat(),...Object.values(WMP).flat()].map(x=>x.id).concat(Object.keys(WSIG).map(k=>'sig_'+k)),cores:Object.keys(CORES),sc:Object.keys(PROF_SPELLCRAFT)}},
 own(l){const seen=new Map(),bad=[];for(const n of l){const d=KFX.D[n];if(!d){bad.push(n+' fehlt');continue}const s=String(d.draw);if(seen.has(s))bad.push(n+' = '+seen.get(s));seen.set(s,n)}return bad},
 all(){return Object.keys(KFX.D)},
-measure(n){KFX.manual=true;KFX.list=[];KFX.exp=1;const c=C(),d=KFX.D[n],el=n[0]==='c'?CORES[n.slice(2)].el:'feuer',lead=KFX.play({fx:n,el:/^c:/.test(n)?el:'licht',r:3,aura:'healing',ids:d.self?[]:c.en.map(e=>e.id)});let white=0,hid=0,seen=0,ground=0,below=0,k=0;const L=[];
+measure(q){const [n,form]=q.split('@');KFX.manual=true;KFX.list=[];KFX.exp=1;const c=C(),d=KFX.D[n],core=n[0]==='c'?n.slice(2):n[0]==='x'&&form,el=core?CORES[core].el:'licht',lead=KFX.play({fx:n,el,r:3,aura:'healing',form,...(n[0]==='x'&&form?{core:form}:{}),ids:d.self?[]:c.en.map(e=>e.id)});let white=0,hid=0,seen=0,ground=0,below=0,k=0;const L=[];
  while(KFX.list.length&&k<110){KFX.step(1/30);k++;const cv=KFX.fc,W=cv.width,Y=Math.round(KFX.bot*KFX.d),q=cv.getContext('2d').getImageData(0,0,W,cv.height).data;let w=0,h=0,l=0,N=0;for(let i=0;i<q.length;i+=16){const a=q[i+3]/255;if((i>>2)/W>=Y+1){if(a>.02)below++;continue}N++;if(!a)continue;const v=(q[i]*.2126+q[i+1]*.7152+q[i+2]*.0722)/255;l+=v*a;if(a>.75)h++;if(a>.7&&v>.86)w++}white=Math.max(white,w/N);hid=Math.max(hid,h/N);seen=Math.max(seen,l/N);L.push(l/N);const g=KFX.bc.getContext('2d').getImageData(0,0,W,Y).data;let b=0;for(let i=0;i<g.length;i+=16)if(g[i+3]>60&&Math.max(g[i],g[i+1],g[i+2])>140)b++;ground=Math.max(ground,b/N)}
  let last=L[0]||0,dir=0;const T=[];for(let i=1;i<L.length;i++){const f=L[i]-last,s=Math.sign(f);if(Math.abs(f)>.02){if(s!==dir){T.push(i);dir=s}last=L[i]}else if(s===dir)last=L[i]}
  const flash=Math.max(0,...T.map(t=>T.filter(x=>x>=t&&x<t+30).length/2));KFX.step(1/30);const r={lead,white,hid,seen,ground,below,flash,open:KFX.list.length,k};KFX.manual=false;return r},
@@ -51,7 +51,10 @@ async function open(browser,reduced){
   const want=[...new Set(ids.tech)].map(x=>'t:'+x).concat(ids.cores.map(x=>'c:'+x),ids.sc.map(x=>'s:'+x));
   assert.deepEqual(await page.evaluate(l=>window.__kfx.own(l),want),[],'jede Technik und jeder Kern hat einen eigenen Effekt');
   // Blendschutz: Weißanteil, Verdeckung, Hell-Dunkel-Wechsel, freie LP-Tafeln
-  for(const n of await page.evaluate(()=>window.__kfx.all())){
+  // Dazu jeder Schadenskern in jeder Form; Drache, Schlange und Wirbel mit dem Kern, aus dem sie geformt sind
+  const dmg=await page.evaluate(()=>Object.keys(CORES).filter(k=>!KFX.D['c:'+k].self));
+  const mix=dmg.flatMap(k=>[...['strahl','kegel','flaeche','beruehrung'].map(f=>'c:'+k+'@'+f),...['drache','schlange','wirbel'].map(f=>'x:'+f+'@'+k)]);
+  for(const n of [...await page.evaluate(()=>window.__kfx.all()),...mix]){
    const r=await page.evaluate(n=>window.__kfx.measure(n),n);
    assert.ok(n==='a:puls'?r.lead===0:r.lead>150&&r.lead<1200,n+': Einschlagzeit '+r.lead);
    assert.ok(r.seen>.0015||r.ground>.002,n+': sichtbar '+r.seen+' / Boden '+r.ground);
@@ -73,6 +76,8 @@ async function open(browser,reduced){
    assert.equal(r.fx.length,1,k+': ein Ereignis');assert.equal(r.fx[0].fx,'c:'+k);
    if(r.hits.length)assert.deepEqual(r.fx[0].ids,r.hits,k+': Ziele');else assert.equal(r.fx[0].self,1,k+': wirkt auf den Helden');
   }
+  for(const f of ['geschoss','strahl','kegel','flaeche','beruehrung']){const r=await page.evaluate(f=>window.__kfx.core('feuersturm',f),f);assert.equal(r.fx[0].fx,'c:feuersturm');assert.equal(r.fx[0].form,f,'Form '+f+' am Ereignis')}
+  {const r=await page.evaluate(()=>window.__kfx.core('feuersturm','drache'));assert.equal(r.fx[0].core,'feuersturm','Drache kennt seinen Kern')}
   const forms={falle:'x:falle',waffe:'x:waffe',wirbel:'x:wirbel',schlange:'x:schlange',drache:'x:drache',flaeche:'c:funke'};
   for(const [f,want] of Object.entries(forms)){const r=await page.evaluate(f=>window.__kfx.core('funke',f),f);assert.deepEqual(r.fx.map(x=>x.fx),[want],'Form '+f)}
   // Heilige Kräfte: Auren, Segen und die Fähigkeiten von Paladin und Bannerträger
@@ -80,8 +85,9 @@ async function open(browser,reduced){
   const holy=[];for(const id of [...hol.auras,...hol.vit]){const r=await page.evaluate(id=>window.__kfx.aura(id),id);assert.equal(r.r,true,id+': gewirkt');assert.equal(r.fx.length,1,id);assert.equal(r.fx[0].holy,r.want,id);holy.push(r.want);if(hol.auras.includes(id)){assert.equal(r.fx[0].r,3,id+': Reichweite');assert.equal(r.puls[0]?.fx,'a:puls',id+': Atemzug je Runde')}}
   const gs=await page.evaluate(()=>window.__kfx.ability('Paladin'));assert.deepEqual(gs.fx.map(x=>x.fx),['f:gottschlag']);assert.deepEqual(gs.fx[0].ids,gs.hits);
   assert.deepEqual((await page.evaluate(()=>window.__kfx.ability('Bannerträger'))).fx.map(x=>x.fx),['f:banner']);
-  const pal=['eidklinge','richthammer','lichtlanze','geweiht','laeuterung','fuerbitte','lichtkette','zuflucht'].map(x=>'t:w_'+x);
+  const pal=['eidklinge','richthammer','lichtlanze','geweiht','laeuterung','fuerbitte','lichtkette','zuflucht','riposte','brecher','ansturm','eroeffnung','warnschuss','parade','entwaffnen','mauer','waidmesser','fallenschlag','saufeder','blattschuss','grosswild','wurzeln','schlinge','dickicht'].map(x=>'t:w_'+x);
   assert.deepEqual(await page.evaluate(l=>window.__kfx.own(l),[...holy,...pal,'f:gottschlag','f:banner']),[],'eigene heilige Effekte');
+  const weg=await page.evaluate(()=>typeof WMW==='undefined'?[]:Object.values(WMW).flatMap(w=>Object.values(w)).map(x=>'t:'+x.id));if(weg.length)assert.deepEqual([...weg].sort(),[...pal].sort(),'jede Wegtechnik hat ihren Effekt');
   assert.equal(await page.evaluate(()=>KFX.play({fx:'t:unbekannt',ids:[]})),0,'Technik ohne Effekt hält den Ablauf nicht auf');
   const m=await page.evaluate(()=>window.__kfx.miss());assert.equal(m.fx[0].miss,1,'Fehlschlag markiert');assert.equal(m.fx[0].ids.length,1);
   // Wiedergabe: Lebensbalken sinkt erst mit dem Einschlag; Antippen löst ihn sofort aus
