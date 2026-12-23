@@ -6402,6 +6402,17 @@
       "revealMode": "story"
     },
     {
+      "id": "MES-107",
+      "name": "Hexgate-Großbaustelle",
+      "district": "messing",
+      "visibility": "restricted",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-23",
+      "placement": "pending",
+      "revealMode": "story"
+    },
+    {
       "id": "STE-101",
       "name": "Kneipe Zum Feierabend",
       "district": "steinbezirk",
