@@ -4,13 +4,16 @@ const TAU=Math.PI*2,CSS=`.tug{display:flex;flex-direction:column;gap:8px}.tug p{
 .tug-bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.tug-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tug .tug-tun{position:absolute;right:10px;bottom:10px;width:92px;height:92px;min-height:0;border-radius:50%;padding:4px;font-size:14px;line-height:1.15;background:#1d2230e6;color:#fff3d6;border:2px solid #d8b45c;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.tug .tug-tun:disabled{opacity:.45}.tug .tug-tun.an{background:#2f6a3ce6;border-color:#a8f0b4}
 .tug-leute{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.tug-zeuge{display:grid;grid-template-columns:72px 1fr;gap:4px 10px;padding:8px;border:2px solid #6b5a38;border-radius:10px;background:#1b1a22}.tug-zeuge img{width:72px;height:72px;border-radius:8px;object-fit:cover;grid-row:span 2}.tug-zeuge.wahr{border-color:#6fce8a}.tug-zeuge.luegt{border-color:#e0705c}.tug-zeuge.luegt img{filter:grayscale(.8)}.tug-zeuge q{font-size:17px;line-height:1.3;quotes:"„" "“"}.tug-zeuge .tug-row{grid-column:1/-1}.tug-zeuge .tug-row button{flex:1 1 90px;min-height:44px;padding:4px 8px;font-size:14px}`;
-export function mountVirtue(root,{base,only=Object.keys(GAMES),passed,onPassed,onBack,seed,mentor='Meister Aldric',spruch='„Tugend liest man nicht. Man übt sie.“'}){
+// The stage is shared with meisterproben-ansicht.mjs: menu, frame, clock and drawing helpers.
+export function mountStage(root,{base,only,passed,onPassed,onBack,seed,mentor,spruch},setup){
  const d=root.ownerDocument,win=d.defaultView,pics={};let over=false,run=0,frame=0;
  const el=(t,c,x)=>{const e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const btn=(t,f,o={})=>{const b=el('button',o.cls,t);b.type='button';b.disabled=!!o.disabled;if(o.id)b.dataset.tug=o.id;if(f)b.addEventListener('click',f);return b};
  const fresh=()=>{run++;win.cancelAnimationFrame(frame);const s=el('style');s.textContent=CSS;const w=el('div','tug');root.replaceChildren(s,w);root.scrollIntoView?.({block:'start'});return w};
  const dispose=()=>{over=true;run++;win.cancelAnimationFrame(frame)},calm=()=>!!win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+ let S=null;
  function menu(note){
+  const {GAMES}=S;only??=Object.keys(GAMES);
   const w=fresh();w.dataset.tugState='menu';if(note)w.append(el('p',null,note));w.append(el('p',null,mentor+': '+spruch));
   for(const k of only){const g=GAMES[k],done=passed(k),box=el('div','card');box.append(el('b',null,g.name+' ('+done.length+'/3)'),el('p','small mute',g.intro));
    g.stages.forEach((s,i)=>{const n=i+1,open=n===1||done.includes(n-1),row=el('div','tug-row');row.append(el('span','small',['I','II','III'][i]+' · '+s.name+(done.includes(n)?' ✓':'')),btn('Üben',()=>void start(k,n,'practice'),{disabled:!open,id:'practice-'+k+n}),btn('Prüfung',()=>void start(k,n,'exam'),{disabled:!open,cls:'pri',id:'exam-'+k+n}));box.append(row)});w.append(box)}
@@ -18,12 +21,12 @@ export function mountVirtue(root,{base,only=Object.keys(GAMES),passed,onPassed,o
  }
  const load=async ids=>Promise.all(ids.map(async id=>{if(pics[id])return;const i=new win.Image();i.src=new URL(id,base).href;await i.decode();pics[id]=i}));
  async function start(k,n,mode){
-  const w=fresh(),mine=run;w.dataset.tugState='loading';w.append(el('p',null,'Einen Augenblick …'));const s=seed(),g={hand,zeugen,eskorte,anker}[k](n,s),leute=k==='hand'?g.gaeste.map(q=>q.wer):k==='zeugen'?g.faelle.flatMap(f=>f.leute.map(q=>q.id)):[];
-  try{await load([...new Set(leute.map(q=>'img/arch_'+q+'.webp')),...(k==='hand'?['img/bezirk_tempel.webp']:[])])}catch(_){if(!over&&mine===run)menu('Die Bilder konnten nicht geladen werden.');return}
-  if(!over&&mine===run)({hand:playHand,zeugen:playZeugen,eskorte:playEskorte,anker:playAnker})[k](g,n,mode);
+  const w=fresh(),mine=run;w.dataset.tugState='loading';w.append(el('p',null,'Einen Augenblick …'));const g=S.make[k](n,seed());
+  try{await load([...new Set(S.bilder(k,g))])}catch(_){if(!over&&mine===run)menu('Die Bilder konnten nicht geladen werden.');return}
+  if(!over&&mine===run)S.plays[k](g,n,mode);
  }
  function frameOf(k,n,mode,g,label){
-  const w=fresh(),bar=el('div','tug-bar'),right=el('span'),say=el('p',null,g.message),end=el('div','tug-row'),cancel=btn('Abbrechen',()=>menu(),{cls:'ghost',id:'cancel'}),feld=el('div','tug-feld');let told=false,cv=null;w.dataset.tugState='active';w.dataset.tugGame=k;say.setAttribute('role','status');bar.append(el('b',null,(mode==='exam'?'Prüfung ':'Übung ')+['I','II','III'][n-1]+': '+GAMES[k].stages[n-1].name),right);w.append(bar);
+  const w=fresh(),bar=el('div','tug-bar'),right=el('span'),say=el('p',null,g.message),end=el('div','tug-row'),cancel=btn('Abbrechen',()=>menu(),{cls:'ghost',id:'cancel'}),feld=el('div','tug-feld');let told=false,cv=null;w.dataset.tugState='active';w.dataset.tugGame=k;say.setAttribute('role','status');bar.append(el('b',null,(mode==='exam'?'Prüfung ':'Übung ')+['I','II','III'][n-1]+': '+S.GAMES[k].stages[n-1].name),right);w.append(bar);
   if(label){cv=el('canvas');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',label);feld.append(cv);w.append(feld)}w.append(say);if(win.__virtueTest)win.__virtueTest.game=g;
   return {w,feld,right,say,end,cancel,cv,mine:run,done(...more){w.append(...more,cancel,end)},finish(){if(told)return;told=true;w.dataset.tugState=g.status;cancel.remove();for(const n of w.querySelectorAll('[data-steuer]'))n.remove();const ok=g.status==='passed';if(ok&&mode==='exam'){const t=onPassed(k,n,g);if(t)end.append(el('p',null,t))}else if(ok)end.append(el('p',null,'Geschafft. In der Prüfung zählt es.'));end.append(btn('Noch einmal',()=>void start(k,n,mode),{cls:'pri',id:'again'}),btn('Zur Übersicht',()=>menu(),{id:'menu'}))}};
  }
@@ -37,6 +40,10 @@ export function mountVirtue(root,{base,only=Object.keys(GAMES),passed,onPassed,o
  const word=(c,s,x,y,k=15,col='#f6e7c4')=>{c.save();c.font='700 '+k+'px Georgia,serif';c.textAlign='center';c.lineJoin='round';c.lineWidth=k*.28;c.strokeStyle='#0c0a14e0';c.strokeText(s,x,y);c.fillStyle=col;c.fillText(s,x,y);c.restore()};
  const spot=(cv,e)=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
  const box=(c,x,y,w,h,r,f,s,l=2)=>{c.beginPath();c.roundRect(x,y,w,h,r);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=l;c.stroke()}};
+ S=setup({d,win,root,pics,el,btn,frameOf,animate,cover,glow,word,spot,box,calm});menu();return Object.freeze({dispose});
+}
+export function mountVirtue(root,o){return mountStage(root,{mentor:'Meister Aldric',spruch:'„Tugend liest man nicht. Man übt sie.“',...o},virtue)}
+function virtue({pics,el,btn,frameOf,animate,cover,glow,word,spot,box,calm}){
  /* ---- 1: the open hand ---- */
  function ware(c,k,x,y,z){c.save();c.translate(x,y);c.scale(z,z);c.lineJoin='round';c.lineWidth=.07;c.strokeStyle='#2a170c';const E=(a,b,w,h,f,s=1)=>{c.fillStyle=f;c.beginPath();c.ellipse(a,b,w,h,0,0,TAU);c.fill();if(s)c.stroke()};
   if(k==='brot'){const g=c.createLinearGradient(0,-.5,0,.5);g.addColorStop(0,'#e8a95a');g.addColorStop(1,'#8a4a1c');c.fillStyle=g;c.beginPath();c.ellipse(0,.05,.8,.46,0,0,TAU);c.fill();c.stroke();c.strokeStyle='#ffe2ad';c.lineWidth=.1;c.lineCap='round';for(const q of [-.36,0,.36]){c.beginPath();c.moveTo(q-.12,-.2);c.lineTo(q+.12,.12);c.stroke()}}
@@ -134,5 +141,5 @@ export function mountVirtue(root,{base,only=Object.keys(GAMES),passed,onPassed,o
    for(const b of texte){b.t-=dt;c.globalAlpha=Math.min(1,b.t*2);word(c,b.s,cx,cy-R*.62-(1.2-b.t)*20,24,b.c)}c.globalAlpha=1;texte=texte.filter(b=>b.t>0);c.restore();eimer.classList.toggle('an',g.schoepft);
   },()=>'Welle '+Math.min(g.wellen.length,g.wellen.filter(w=>w.fertig).length+1)+' / '+g.wellen.length+' · sauber '+g.sauber);
  }
- menu();return Object.freeze({dispose});
+ return {GAMES,make:{hand,zeugen,eskorte,anker},plays:{hand:playHand,zeugen:playZeugen,eskorte:playEskorte,anker:playAnker},bilder:(k,g)=>[...(k==='hand'?g.gaeste.map(q=>q.wer):k==='zeugen'?g.faelle.flatMap(f=>f.leute.map(q=>q.id)):[]).map(q=>'img/arch_'+q+'.webp'),...(k==='hand'?['img/bezirk_tempel.webp']:[])]};
 }
