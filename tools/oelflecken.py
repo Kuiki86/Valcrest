@@ -1,22 +1,33 @@
 # Ölflecken (eigene Zeichnung, Bogen 2 x 4) und der Schillerfilm, der bei Licht durchscheint.
-# Aufruf: python3 tools/oelflecken.py (braucht numpy, opencv-python, Pillow); schreibt oelflecken.webp und oelschiller.webp nach assets/combat2/effects
+# Aufruf: python3 tools/oelflecken.py (braucht numpy, opencv-python, Pillow); schreibt oelflecken.webp, oelflecken2.webp (über zwei Felder) und oelschiller.webp nach assets/combat2/effects
 import pathlib,numpy as np,cv2
 from PIL import Image
-W,H,Q=448,240,4;w,h=W*Q,H*Q;ZIEL=pathlib.Path(__file__).resolve().parent.parent/'assets/combat2/effects'
-yy,xx=np.mgrid[0:h,0:w].astype(np.float32);X=(xx/w-.5)*2*1.48;Y=(yy/h-.5)*2*1.48      # Feldraute: |X|+|Y| <= 1
-def rausch(r,n,g=(w,h)):
-    q=r.random((n+3,n*2+3)).astype(np.float32);return cv2.resize(q,g,interpolation=cv2.INTER_CUBIC)-.5
+ZIEL=pathlib.Path(__file__).resolve().parent.parent/'assets/combat2/effects'
+def feld(W_,H_,R):      # Bildgröße und Ausschnitt in Feldrauten: ein Feld ist |X|+|Y| <= 1
+    global W,H,w,h,xx,yy,X,Y
+    W,H=W_,H_;w,h=W*Q,H*Q;yy,xx=np.mgrid[0:h,0:w].astype(np.float32);X=(xx/w-.5)*2*R;Y=(yy/h-.5)*2*R
+Q=4;feld(448,240,1.48);EINS=((0.,0.),);ZWEI=((-.5,-.5),(.5,.5))      # ZWEI: verbundene Lache über zwei Nachbarfelder, Achse nach rechts unten
+raute=lambda M:np.minimum.reduce([np.abs(X-a)+np.abs(Y-b) for a,b in M])
+steg=lambda U,V,M:0 if len(M)<2 else .95*np.exp(-(((U+V)/1.41/.62)**2+((U-V)/1.41/.24)**2))
+def bogen(f,M,n,s,k0):
+    B=np.zeros((H*n//2,W*2,4),np.uint8)
+    for k in range(n):B[k//2*H:(k//2+1)*H,k%2*W:(k%2+1)*W]=f(np.random.default_rng(s+(k+k0)*7),M)
+    return Image.fromarray(B)
+def rausch(r,n,g=None):
+    g=g or (w,h);q=r.random((n+3,n*2+3)).astype(np.float32);return cv2.resize(q,g,interpolation=cv2.INTER_CUBIC)-.5
 def auf(a,f,m):return a*(1-m[...,None])+np.array(f,np.float32)*m[...,None]
 def weich(M,s,k=10):return np.clip((cv2.GaussianBlur(M.astype(np.float32),(0,0),s)-.5)*k+.5,0,1)
-def fleck(r):
+def fleck(r,M0=EINS):
     # dicke, runde Lappen um eine Mitte, dazu bohnenförmige Spritzer
-    dx=rausch(r,2)*.4+rausch(r,4)*.16;dy=rausch(r,2)*.24+rausch(r,4)*.1;U=X/1.22+dx;V=Y/1.36+dy;f=1.1*np.exp(-((U/.5)**2+(V/.36)**2));a0=r.uniform(0,6.28);n=int(r.integers(4,6))
-    for i in range(n):
-        a=a0+i*6.28/n+r.uniform(-.35,.35);d=r.uniform(.42,.66);c,s=np.cos(a)*d,np.sin(a)*d*.72;f+=r.uniform(.6,.95)*np.exp(-(((U-c)/r.uniform(.2,.34))**2+((V-s)/r.uniform(.12,.2))**2))
+    dx=rausch(r,2)*.4+rausch(r,4)*.16;dy=rausch(r,2)*.24+rausch(r,4)*.1;f=steg(X+dx,Y+dy,M0)
+    for mx,my in M0:
+        U=(X-mx)/1.22+dx;V=(Y-my)/1.36+dy;f=f+1.1*np.exp(-((U/.5)**2+(V/.36)**2));a0=r.uniform(0,6.28);n=int(r.integers(4,6))
+        for i in range(n):
+            a=a0+i*6.28/n+r.uniform(-.35,.35);d=r.uniform(.42,.66);c,s=np.cos(a)*d,np.sin(a)*d*.72;f+=r.uniform(.6,.95)*np.exp(-(((U-c)/r.uniform(.2,.34))**2+((V-s)/r.uniform(.12,.2))**2))
     M=f>.6
     for _ in range(int(r.integers(2,5))):
-        a=r.uniform(0,6.28);n=abs(np.cos(a))+abs(np.sin(a));d=r.uniform(.74,.9);k=r.uniform(.035,.1);p=r.uniform(-.5,.5);u=U-np.cos(a)/n*d;v=V-np.sin(a)/n*d;M|=((u/(k*1.8))**2+((v-p*u*u/k*.4)/k)**2)<1
-    A=weich(M&(np.abs(X)+np.abs(Y)<1.24),13,12);B=(A>.5).astype(np.uint8);D=cv2.distanceTransform(B,cv2.DIST_L2,5)/Q
+        mx,my=M0[int(r.integers(len(M0)))];U=(X-mx)/1.22+dx;V=(Y-my)/1.36+dy;a=r.uniform(0,6.28);n=abs(np.cos(a))+abs(np.sin(a));d=r.uniform(.74,.9);k=r.uniform(.035,.1);p=r.uniform(-.5,.5);u=U-np.cos(a)/n*d;v=V-np.sin(a)/n*d;M|=((u/(k*1.8))**2+((v-p*u*u/k*.4)/k)**2)<1
+    A=weich(M&(raute(M0)<1.24),13,12);B=(A>.5).astype(np.uint8);D=cv2.distanceTransform(B,cv2.DIST_L2,5)/Q
     hoehe=cv2.GaussianBlur(np.clip(D/10,0,1),(0,0),6);gy=cv2.Sobel(hoehe,cv2.CV_32F,0,1,ksize=5);gx=cv2.Sobel(hoehe,cv2.CV_32F,1,0,ksize=5);k=np.abs(np.concatenate([gx,gy])).max();unten=np.clip(-gy/k*1.5+gx/k*.35,0,1);oben=np.clip(gy/k*1.5,0,1)
     rgb=np.zeros((h,w,3),np.float32)+np.array([11,11,13],np.float32)
     # zwei graue Spiegelflächen, nach oben versetzt, mit klaren Kanten
@@ -37,6 +48,5 @@ def schiller():
     P=r.random((g[1]//4,g[0]//4))>.9985;S=cv2.GaussianBlur(cv2.resize(P.astype(np.float32),g,interpolation=cv2.INTER_NEAREST),(0,0),1.6);bild=auf(bild,[255,255,255],np.clip(S*1.2,0,1))
     return np.clip(cv2.resize(bild,(512,320),interpolation=cv2.INTER_AREA),0,255).astype(np.uint8)
 if __name__=='__main__':
-    B=np.zeros((H*4,W*2,4),np.uint8)
-    for k in range(8):B[k//2*H:(k//2+1)*H,k%2*W:(k%2+1)*W]=fleck(np.random.default_rng(911+k*7))
-    Image.fromarray(B).save(ZIEL/'oelflecken.webp',quality=84,alpha_quality=84,method=6);Image.fromarray(schiller()).save(ZIEL/'oelschiller.webp',quality=74,method=6)
+    def ab(b,n,**k):b.save(ZIEL/n,method=6,**k)
+    ab(Image.fromarray(schiller()),'oelschiller.webp',quality=74);ab(bogen(fleck,EINS,8,911,0),'oelflecken.webp',quality=84,alpha_quality=84);feld(636,340,2.1);ab(bogen(fleck,ZWEI,4,611,0),'oelflecken2.webp',quality=84,alpha_quality=84)
