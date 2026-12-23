@@ -1,0 +1,69 @@
+// Name, light and water (decision 125): the exorcism, the rose window and clean water.
+// Pure rules; glaubensproben-ansicht.mjs draws them.
+export const STEP=1/60;
+const F=Object.freeze,rng=seed=>{let n=seed>>>0;return()=>{n=(n+0x6D2B79F5)>>>0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const pick=(r,a)=>a[Math.floor(r()*a.length)],mix=(r,a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+export const GAMES=F({
+ exorzismus:F({place:'kirche',name:'Der wahre Name',intro:'Ein Schatten hält einen Menschen gefangen. Setze aus den Zeugnissen seinen wahren Namen zusammen und sprich ihn aus.',gain:'Namenskundig: Religion dauerhaft +1.',stages:F([
+  F({name:'Der unruhige Gast',length:3,pool:5,seconds:150,veil:0,swap:0}),
+  F({name:'Der Flüsterer',length:4,pool:6,seconds:210,veil:9,swap:0}),
+  F({name:'Der Namenlose',length:5,pool:7,seconds:300,veil:7,swap:22})])}),
+ fenster:F({place:'kirche',name:'Das Rosenfenster',intro:'Drehe die Ringe des Fensters, bis das Sonnenlicht durch alle Öffnungen auf den Altar fällt. Manche Ringe hängen zusammen.',gain:'Wo das Licht fällt: Einblick dauerhaft +1.',stages:F([
+  F({name:'Morgenlicht',rings:3,links:1,seconds:100,sun:0}),
+  F({name:'Mittagslicht',rings:4,links:3,seconds:150,sun:0}),
+  F({name:'Wandernde Sonne',rings:5,links:4,seconds:240,sun:40})])}),
+ wasser:F({place:'wildnis',name:'Das reine Wasser',intro:'Sieh dir das Wasser an, schichte einen Filter und koche, was hindurchkommt. Nicht jedes Wasser ist zu retten.',gain:'Klare Quelle: Medizin dauerhaft +1.',stages:F([
+  F({name:'Der Bach am Weg',sources:1,layers:3,extra:1,boil:7,heat:F([62,92]),seconds:150}),
+  F({name:'Der Moorsee',sources:2,layers:4,extra:1,boil:9,heat:F([66,90]),seconds:180}),
+  F({name:'Drei Quellen',sources:3,layers:4,extra:2,boil:11,heat:F([70,88]),seconds:210})])})});
+
+/* ---------- 1: the true name ---------- */
+export const SILBEN=F(['BAR','ZUL','MOR','GASH','THAR','VEX','NOK','URI','SHA','DREK','KAL','YMI']);
+const perms=(a,n)=>n?a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)],n-1).map(p=>[x,...p])):[[]];
+export function holds(c,name){const i=name.indexOf(c.a),j=c.b?name.indexOf(c.b):-1;switch(c.k){case 'nie':return i<0;case 'ja':return i>=0;case 'vor':return i>=0&&j>i;case 'neben':return i>=0&&j>=0&&Math.abs(i-j)===1;case 'direkt':return i>=0&&j===i+1;case 'rand':return i===0||i===name.length-1;case 'mitte':return i>0&&i<name.length-1;case 'nichterst':return i!==0;case 'erst':return i===0;case 'letzt':return i===name.length-1}}
+export const spruch=c=>({nie:c.a+' gehört nicht zum Namen.',ja:c.a+' gehört zum Namen.',vor:c.a+' kommt irgendwann vor '+c.b+'.',neben:c.a+' und '+c.b+' stehen nebeneinander.',direkt:'Auf '+c.a+' folgt sofort '+c.b+'.',rand:c.a+' steht ganz am Anfang oder ganz am Ende.',mitte:c.a+' steht weder am Anfang noch am Ende.',nichterst:'Der Name beginnt nicht mit '+c.a+'.',erst:'Der Name beginnt mit '+c.a+'.',letzt:'Der Name endet auf '+c.a+'.'})[c.k];
+export const ZEUGEN=F(['Die Mutter','Der Priester','Die Magd','Ein alter Brief','Der Nachbar','Die Kirchenchronik','Der Schmied','Ein Traum']);
+// true testimonies are added until only one name is left, then the needless ones are dropped
+function testimonies(r,pool,name,stage){
+ const all=[];for(const a of pool){for(const k of ['nie','ja','rand','mitte','nichterst',...(stage===1?['erst','letzt']:[])])all.push({k,a});for(const b of pool)if(a!==b){all.push({k:'vor',a,b},{k:'direkt',a,b});if(a<b)all.push({k:'neben',a,b})}}
+ const yes=mix(r,all.filter(c=>holds(c,name))),names=perms(pool,name.length);let left=names,list=[];while(left.length>1){let best=null,m=left.length;for(const c of yes.slice(0,40).sort(()=>r()-.5)){const n=left.filter(p=>holds(c,p)).length;/* not the sharpest one: reading several is the game */if(n<m&&n>=left.length*.18){m=n;best=c}}if(!best){best=yes.find(c=>left.filter(p=>holds(c,p)).length<left.length);if(!best)return null}list.push(best);yes.splice(yes.indexOf(best),1);left=left.filter(p=>holds(best,p));if(list.length>9)return null}
+ for(const c of [...list])if(names.filter(p=>list.every(q=>q===c||holds(q,p))).length===1)list=list.filter(q=>q!==c);return mix(r,list);
+}
+export function rite(stage,seed){const s=GAMES.exorzismus.stages[stage-1],r=rng(seed);for(;;){const pool=mix(r,SILBEN).slice(0,s.pool),name=mix(r,pool).slice(0,s.length),clues=testimonies(r,pool,name,stage);if(!clues||clues.length<3||clues.length>7)continue;const who=mix(r,ZEUGEN);
+ return {game:'exorzismus',stage,s,r,t:0,left:s.seconds,pool,name,clues:clues.map((c,i)=>({...c,who:who[i],text:spruch(c),veil:0})),slots:Array(s.length).fill(null),lives:3,nextVeil:s.veil,nextSwap:s.swap,tries:[],fx:[],status:'active',message:'Lies die Zeugnisse und lege den Namen aus Silben.'}}}
+export function place(g,syl,slot){if(g.status!=='active'||!g.pool.includes(syl)||slot!=null&&(slot<0||slot>=g.slots.length))return false;const from=g.slots.indexOf(syl);if(slot==null){if(from<0)return false;g.slots[from]=null;return true}const was=g.slots[slot];if(from>=0)g.slots[from]=was===syl?syl:was;g.slots[slot]=syl;return true}
+export function wipe(g,i){const c=g.clues[i];if(!c?.veil)return false;c.veil=0;return true}
+export function speak(g){if(g.status!=='active')return null;if(g.slots.includes(null)){g.message='Dem Namen fehlt noch eine Silbe.';return null}const right=g.slots.filter((x,i)=>x===g.name[i]).length;if(right===g.name.length){g.status='passed';g.message='„'+g.name.join('')+'!“ Der Schatten schreit auf und lässt los. Der Mensch atmet wieder.';return right}g.tries.push([...g.slots]);g.lives--;g.fx.push({kind:'falsch'});g.message=(right===0?'Keine Silbe sitzt':right===1?'Eine Silbe sitzt':right+' Silben sitzen')+' an der richtigen Stelle. Eine Kerze erlischt.';if(g.lives<=0){g.status='failed';g.message='Die letzte Kerze erlischt. Der Schatten kennt nun deinen Namen.'}return right}
+export function riteStep(g){if(g.status!=='active')return g.status;g.t+=STEP;g.left-=STEP;if(g.left<=0){g.left=0;g.status='failed';g.message='Die Nacht ist vorbei, und der Schatten sitzt noch immer fest.';return g.status}
+ if(g.s.veil&&(g.nextVeil-=STEP)<=0){g.nextVeil=g.s.veil;const free=g.clues.map((_,i)=>i).filter(i=>!g.clues[i].veil);if(free.length>1){g.clues[pick(g.r,free)].veil=1;g.fx.push({kind:'schleier'});g.message='Ein Schatten legt sich über ein Zeugnis. Wisch ihn fort.'}}
+ if(g.s.swap&&(g.nextSwap-=STEP)<=0){g.nextSwap=g.s.swap;const set=g.slots.map((x,i)=>i).filter(i=>g.slots[i]);if(set.length>1){const [a,b]=mix(g.r,set);[g.slots[a],g.slots[b]]=[g.slots[b],g.slots[a]];g.fx.push({kind:'tausch',a,b});g.message='Der Schatten vertauscht zwei Silben!'}}return g.status}
+
+/* ---------- 2: the rose window ---------- */
+export const TEILE=12,wrap=a=>((a%TEILE)+TEILE)%TEILE;
+export function rose(stage,seed){const s=GAMES.fenster.stages[stage-1],r=rng(seed);for(;;){const order=mix(r,Array.from({length:s.rings},(_,i)=>i)),links=[];
+ // a ring only drags rings that stand later in the hidden order, so every window can be solved
+ for(let tries=0;links.length<s.links&&tries<99;tries++){const a=Math.floor(r()*s.rings),b=Math.floor(r()*s.rings);if(a<b&&!links.some(l=>l.from===order[a]&&l.to===order[b])&&links.filter(l=>l.from===order[a]).length<2)links.push({from:order[a],to:order[b],by:r()<.6?1:-1})}
+ const g={game:'fenster',stage,s,t:0,left:s.seconds,sun:Math.floor(r()*5)+10,nextSun:s.sun,gaps:[],links,turns:0,fx:[],status:'active',message:'Drehe die Ringe, bis das Licht den Altar erreicht.'};g.sun=wrap(g.sun);g.gaps=Array.from({length:s.rings},()=>g.sun);for(let i=0;i<s.rings*2;i++){const k=Math.floor(r()*s.rings),n=1+Math.floor(r()*(TEILE-1));for(let q=0;q<n;q++)shift(g,k,1)}if(open(g)===0&&g.gaps.filter(x=>x!==g.sun).length>=s.rings-1){g.start=[...g.gaps];return g}}}
+function shift(g,k,d){g.gaps[k]=wrap(g.gaps[k]+d);for(const l of g.links)if(l.from===k)g.gaps[l.to]=wrap(g.gaps[l.to]+d*l.by)}
+// how many rings the light already passes, counted from outside
+export const open=g=>{let n=0;for(const x of g.gaps){if(x!==g.sun)break;n++}return n};
+export function turn(g,k,d){if(g.status!=='active'||!(k>=0&&k<g.gaps.length)||Math.abs(d)!==1)return false;shift(g,k,d);g.turns++;const n=open(g);g.fx.push({kind:'dreh',k});if(n===g.gaps.length){g.status='passed';g.message='Das Licht fällt auf den Altar.'}else g.message=n?'Das Licht dringt durch '+(n===1?'einen Ring':n+' Ringe')+'.':'Der äußere Ring hält das Licht noch auf.';return true}
+export function roseStep(g){if(g.status!=='active')return g.status;g.t+=STEP;g.left-=STEP;if(g.left<=0){g.left=0;g.status='failed';g.message='Die Sonne ist weitergezogen. Der Altar bleibt dunkel.'}else if(g.s.sun&&(g.nextSun-=STEP)<=0){g.nextSun=g.s.sun;g.sun=wrap(g.sun+1);g.fx.push({kind:'sonne'});g.message='Die Sonne ist ein Stück weitergewandert.';if(open(g)===g.gaps.length){g.status='passed';g.message='Das Licht fällt auf den Altar.'}}return g.status}
+
+/* ---------- 3: clean water ---------- */
+// what floats in the water, how you notice it and what takes it out; poison stays whatever you do
+export const TRUEB=F({laub:F({name:'Blätter und Zweige',sign:'Blätter treiben darin.',needs:'kies'}),schlamm:F({name:'Schlamm',sign:'Es ist braun und trüb.',needs:'sand'}),geruch:F({name:'Moder',sign:'Es riecht nach Moor.',needs:'kohle'}),gift:F({name:'Gift',sign:null,needs:null})});
+export const SCHICHT=F({kies:F({name:'Kies',grob:3}),sand:F({name:'Sand',grob:2}),kohle:F({name:'Holzkohle',grob:1}),tuch:F({name:'Leinentuch',grob:0}),erde:F({name:'Erde',grob:1})});
+export const ORTE=F([F({name:'Bach',look:'Klar plätschert er über Steine.'}),F({name:'Tümpel',look:'Still, von Schilf umgeben.'}),F({name:'Quelle',look:'Sie sprudelt aus dem Fels.'}),F({name:'Waldsee',look:'Dunkel, unter alten Bäumen.'})]);
+export const GIFT=F(['Am Ufer liegen tote Fische.','Das Wasser schillert, und rundherum wächst nichts.','Ein alter Stollen mündet hier. Der Stein ist grün verfärbt.']);
+export function water(stage,seed){const s=GAMES.wasser.stages[stage-1],r=rng(seed),orte=mix(r,ORTE).slice(0,s.sources),bad=s.sources-1,order=mix(r,orte.map((_,i)=>i)),gifts=mix(r,GIFT);
+ const sources=orte.map((o,i)=>{const at=order[i],poison=at<bad,dirt=stage===1?['laub','schlamm']:poison?mix(r,['laub','schlamm','geruch']).slice(0,1+Math.floor(r()*2)):['laub','schlamm','geruch'];return {...o,poison,dirt,signs:[...dirt.map(k=>TRUEB[k].sign),...(poison?[gifts[at]]:[])]}});
+ const need=stage===1?['kies','sand','tuch']:['kies','sand','kohle','tuch'],tray=mix(r,[...need,...mix(r,['erde','erde']).slice(0,1),...(s.extra>1?['kies']:[])]);
+ return {game:'wasser',stage,s,r,t:0,left:s.seconds,phase:s.sources>1?'quelle':'filter',sources,source:s.sources>1?null:0,tray,tube:Array(s.layers).fill(null),tries:3,heat:20,boiled:0,water:100,twigs:12,fx:[],status:'active',message:s.sources>1?'Welches Wasser ist zu retten? Lies die Zeichen.':'Schichte den Filter von oben nach unten.'}}
+export function choose(g,i){if(g.status!=='active'||g.phase!=='quelle'||!g.sources[i])return false;g.source=i;if(g.sources[i].poison){g.status='failed';g.message='Dieses Wasser ist vergiftet. Weder Filter noch Feuer holen das Gift heraus.'}else{g.phase='filter';g.message='Gute Wahl. Schichte den Filter von oben nach unten.'}return true}
+export function layer(g,i,slot){if(g.status!=='active'||g.phase!=='filter'||!(i>=0&&i<g.tray.length))return false;const from=g.tube.indexOf(i);if(slot==null){if(from<0)return false;g.tube[from]=null;return true}if(slot<0||slot>=g.tube.length)return false;const was=g.tube[slot];if(from>=0)g.tube[from]=was===i?i:was;g.tube[slot]=i;return true}
+// from coarse to fine: a fine layer above a coarser one clogs; earth washes out
+export function trial(g){const kinds=g.tube.map(i=>i==null?null:g.tray[i]),dirt=g.sources[g.source].dirt;if(kinds.includes(null))return {ok:false,why:'leer'};if(kinds.includes('erde'))return {ok:false,why:'erde',at:kinds.indexOf('erde')};for(let i=1;i<kinds.length;i++)if(SCHICHT[kinds[i]].grob>SCHICHT[kinds[i-1]].grob)return {ok:false,why:'zu',at:i-1};const rest=dirt.filter(k=>!kinds.includes(TRUEB[k].needs));if(rest.length)return {ok:false,why:'rest',rest};if(!kinds.includes('tuch'))return {ok:false,why:'tuch'};return {ok:true}}
+export function pour(g){if(g.status!=='active'||g.phase!=='filter')return null;const v=trial(g);if(v.why==='leer'){g.message='Der Filter hat noch eine leere Lage.';return v}g.fx.push({kind:'guss',v});if(v.ok){g.phase='kochen';g.message='Klar ist es, aber noch nicht sicher. Koch es: Halte die Hitze im hellen Bereich.';return v}g.tries--;g.message=({erde:'Die Erde löst sich und macht das Wasser braun.',zu:'Die feine Lage liegt über der groben und verstopft sofort.',rest:'Es kommt noch etwas durch: '+(v.rest??[]).map(k=>TRUEB[k].name).join(', ')+'.',tuch:'Ohne Tuch rieselt der Filter mit ins Wasser.'})[v.why];if(g.tries<=0){g.status='failed';g.message+=' Dein Wasservorrat ist verbraucht.'}return v}
+export function twig(g){if(g.status!=='active'||g.phase!=='kochen'||g.twigs<=0)return false;g.twigs--;g.heat=Math.min(130,g.heat+21);g.fx.push({kind:'zweig'});return true}
+export function waterStep(g){if(g.status!=='active')return g.status;g.t+=STEP;g.left-=STEP;if(g.left<=0){g.left=0;g.status='failed';g.message='Die Sonne geht unter, und deine Flasche ist leer.';return g.status}if(g.phase==='kochen'){const [a,z]=g.s.heat;g.heat=Math.max(20,g.heat-(5+g.heat*.055)*STEP);if(g.heat>=a&&g.heat<=z)g.boiled=Math.min(g.s.boil,g.boiled+STEP);else if(g.heat>z)g.water-=9*STEP;if(g.boiled>=g.s.boil){g.status='passed';g.message='Klares, sicheres Wasser. Gefiltert und abgekocht.'}else if(g.water<=40){g.status='failed';g.message='Zu heiß: Das Wasser ist verkocht.'}else if(g.twigs<=0&&g.heat<a){g.status='failed';g.message='Das Feuer ist aus, und du hast keine Zweige mehr.'}}return g.status}
