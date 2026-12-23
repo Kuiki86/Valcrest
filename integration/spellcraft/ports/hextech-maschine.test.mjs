@@ -2,8 +2,8 @@ import test from 'node:test';
 import A from 'node:assert/strict';
 import * as M from './hextech-maschine.mjs';
 import {RAETSEL,STUFEN} from './hextech-raetsel.mjs';
-test('eighteen puzzles: each has a checked solution with allowed parts, none solves itself',()=>{
- A.equal(RAETSEL.length,18);A.equal(new Set(RAETSEL.map(r=>r.id)).size,18);for(const [n,k] of [[1,4],[2,4],[3,4],[4,6]])A.equal(RAETSEL.filter(r=>r.stufe===n).length,k);A.equal(STUFEN.length,4);
+test('twenty-four puzzles: each has a checked solution with allowed parts, none solves itself',()=>{
+ A.equal(RAETSEL.length,24);A.equal(new Set(RAETSEL.map(r=>r.id)).size,24);for(const [n,k] of [[1,4],[2,4],[3,4],[4,6],[5,6]])A.equal(RAETSEL.filter(r=>r.stufe===n).length,k);A.equal(STUFEN.length,5);
  for(const L of RAETSEL){
   A.equal(M.run(L,[]).status,'failed',L.id+' without parts');const used={};for(const p of L.solution){used[p.type]=(used[p.type]??0)+1;A.ok(M.fits(L,L.solution,p),L.id);A.ok(p.x%M.GRID===0&&p.y%M.GRID===0&&p.dir<M.TEILE[p.type].turn)}
   for(const [k,n] of Object.entries(used))A.ok(n<=L.parts[k],L.id+' '+k);const w=M.run(L,L.solution);A.equal(w.status,'passed',L.id);A.ok(w.t<M.LIMIT);A.equal(M.run(L,L.solution).t,w.t,'same machine, same result');
@@ -35,4 +35,15 @@ test('the new parts of the fourth chamber obey the same physics',()=>{
  // notched wheel: cork waits, lead turns it, the big ball does not fit but knocks it on
  const wheel=balls=>steps(free(balls,[{type:'rad',x:188,y:300,dir:0}]),7);const c=wheel([{kind:'kork',x:200,y:200}]);A.ok(c.balls[0].ride&&c.raeder[0].a===0);A.ok(!wheel([{kind:'blei',x:200,y:200}]).balls[0].ride);
  const g=wheel([{kind:'kork',x:200,y:200},{kind:'glas',x:200,y:200,after:1.5}]);A.ok(!g.balls[0].ride&&g.raeder[0].a>1&&g.balls.every(b=>b.lost));A.ok(Math.abs(g.raeder[0].a%(Math.PI/2))<.03,'rests in its detent');
+});
+test('laser and tesla crystal',()=>{
+ // the same momentum for every ball, once per crossing; glass lets the light through
+ const kick=kind=>steps(free([{kind,x:200,y:200}],[{type:'laser',x:100,y:200,dir:0},{type:'schwebe',x:200,y:200,dir:0}]),.05).balls[0];for(const kind of ['silber','blei','kork'])A.ok(Math.abs(kick(kind).vx*M.KUGELN[kind].m-M.TEILE.laser.push)<1e-6,kind);A.equal(kick('glas').vx,0);
+ // the beam: mirrored at equal angles, stopped by brass
+ const path=fixed=>M.build({balls:[{kind:'silber',x:20,y:540}],goals:[]},fixed).laser[0].path.map(p=>p.map(Math.round));
+ A.deepEqual(path([{type:'laser',x:100,y:200,dir:0},{type:'kristall',x:300,y:200,dir:2}]),[[120,200],[300,200],[300,560]]);A.deepEqual(path([{type:'laser',x:100,y:200,dir:0},{type:'brett',x:300,y:200,dir:4}]),[[120,200],[300,200]]);
+ // a door that opens sets the beam free
+ const w=M.build({balls:[{kind:'blei',x:400,y:470}],walls:[[300,150,300,250,{door:'t'}],[360,505,440,505]],plates:[{x:400,y:500,w:80,min:4,opens:'t'}],goals:[{kind:'blei',x:-99,y:0,w:1}]},[{type:'laser',x:100,y:200,dir:0}]);A.equal(Math.round(w.laser[0].path.at(-1)[0]),300);steps(w,1);A.equal(Math.round(w.laser[0].path.at(-1)[0]),M.W);
+ // lightning pulls metal by its mass and ignores cork, glass and everything out of reach
+ const pull=(kind,x=300)=>steps(free([{kind,x:200,y:200}],[{type:'tesla',x,y:200,dir:0},{type:'schwebe',x:200,y:200,dir:0}]),.3).balls[0].vx;A.ok(Math.abs(pull('silber')/pull('blei')-4)<.05);A.ok(pull('silber')>50);A.equal(pull('kork'),0);A.equal(pull('glas'),0);A.equal(pull('silber',360),0);
 });
