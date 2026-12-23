@@ -1112,10 +1112,7 @@ function wmList(w,t){const c=C(),d=IT[w.def],wc=wclass(w.def);if(!wc||!t)return[
  {const x=WMW[wmWeg()]?.[wc];if(x&&r>=2)out.push(['W',x])}
  return out.map(([k,x])=>{let why='';c.wmU=c.wmU||{};if(k==='S'&&c.wmSig)why='Signatur in diesem Kampf verbraucht';else if(k==='M'&&c.wmMaster)why='Meistertechnik in diesem Kampf verbraucht';else if((k==='I'||k==='II')&&c.wmU[wc+k]===c.round)why='diese Runde schon genutzt';else if(k==='W'&&c.wmU[x.id]!=null&&c.round-c.wmU[x.id]<=x.cd){const q=Math.min(x.cd,x.cd-(c.round-c.wmU[x.id])+1);why='noch '+q+(q===1?' Zug':' Züge')+' Pause'}else if(x.once&&c.wmU[x.id])why='in diesem Kampf verbraucht';else if(k==='P'&&c.wmU[x.id]===c.round)why='diese Runde schon genutzt';else if(x.cd2&&c.wmU[x.id]===c.round-1)why='nicht in zwei Zügen hintereinander';else if(!ok(x))why=x.pos&&!c.g?'braucht Positionsdaten':k==='W'?'Bedingung: '+x.req:'Voraussetzung fehlt';return{k,x,why,w,wc}})}
 function wmButtons(ws,t){if(!t)return'';const sh=S.inv.items.filter(i=>i.placed&&IT[i.def].k==='schild');const L=[...ws,...sh].flatMap(w=>wmList(w,t));if(!L.length)return'';
-<<<<<<< HEAD
- return`<div class="small mute" style="margin:6px 2px 2px">Waffentechniken</div>`+L.map(o=>`<button class="bt-item" data-a="wmT" data-u="${o.w.uid}" data-t="${o.x.id}" ${o.why?'disabled':''} title="${esc(o.x.d)}"><span>${{I:'Ⅰ',II:'Ⅱ',S:'✦',M:'★',P:'➶',W:WMWN[wmWeg()]?.[1]}[o.k]} ${esc(o.x.n)}</span><span class="bt-cost">${esc(o.why||o.x.d)}</span></button>`).join('')}
-=======
- return`<div class="small mute" style="margin:6px 2px 2px">Waffentechniken</div>`+L.map(o=>`<div class="bt-row"><button class="bt-item" data-a="wmT" data-u="${o.w.uid}" data-t="${o.x.id}" ${o.why?'disabled':''}><span>${{I:'Ⅰ',II:'Ⅱ',S:'✦',M:'★',P:'➶'}[o.k]} ${esc(o.x.n)}</span></button>${btInfo('wm:'+o.w.uid+':'+o.x.id,o.x.n)}</div>`).join('')}
+ return`<div class="small mute" style="margin:6px 2px 2px">Waffentechniken</div>`+L.map(o=>`<div class="bt-row"><button class="bt-item" data-a="wmT" data-u="${o.w.uid}" data-t="${o.x.id}" ${o.why?'disabled':''}><span>${{I:'Ⅰ',II:'Ⅱ',S:'✦',M:'★',P:'➶',W:WMWN[wmWeg()]?.[1]}[o.k]} ${esc(o.x.n)}</span></button>${btInfo('wm:'+o.w.uid+':'+o.x.id,o.x.n)}</div>`).join('')}
 // Combat lists show names only; what an action does opens behind its i button (user request 23.12.2026).
 const btInfo=(id,n)=>`<button class="ibtn" data-a="btInfo" data-v="${esc(id)}" aria-label="Erklärung zu ${esc(n)}"><span aria-hidden="true">i</span></button>`;
 function btInfoText(id){const c=C();if(!c)return null;const [k,a,b]=String(id).split(':');
@@ -1127,7 +1124,6 @@ function btInfoText(id){const c=C();if(!c)return null;const [k,a,b]=String(id).s
   stoss:{n:'Wegstoßen',sub:'Stärke',d:'Du stößt das Ziel ein Feld zurück. Prallt es gegen Wand, Deckung oder ein Fass, tut das weh.',use:'Kostet deine Aktion.'},
   zauber:{n:'Zaubern',sub:'Sofort oder aufladen',d:'⚡ wirkt den Zauber sofort. ⧗ lädt ihn auf: Das kostet Runden, dafür wird er je Runde anderthalbmal so stark. Wirst du beim Laden getroffen, musst du einen Konzentrationswurf schaffen.',use:'Beides kostet Mana.'}}[k]||null}
 function btInfoModal(id){const x=btInfoText(id);return x?`<h2>${esc(x.n)}</h2><p class="small mute" style="margin:0 0 10px">${esc(x.sub)}</p><p>${esc(x.d)}</p>${x.use?`<p class="small mute">${esc(x.use)}</p>`:''}${x.why?`<p class="small err">Gerade nicht möglich: ${esc(x.why)}.</p>`:''}<button data-a="close">Schließen</button>`:'<p>Keine Erklärung vorhanden.</p><button data-a="close">Schließen</button>'}
->>>>>>> origin/main
 function wmRun(uid,tid){const c=C(),w=S.inv.items.find(i=>i.uid===uid),t=target();if(!c||!w||!t)return false;const o=wmList(w,t).find(o=>o.x.id===tid);if(!o||o.why)return false;
  if(!o.x.stance&&tid!=='schildstoss'&&(IT[w.def].ammo&&!M().ammo[w.uid]))return false;
  const hb=c.wmHitT;const r=o.x.run(w,t);if(r===false)return false;e2('tech',{id:tid,w,t,hit:c.wmHitT!==hb}); // ungültig: keine Kosten
