@@ -1070,7 +1070,7 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'bCancel':U.b=null;break;
  case 'talent':{const h=H();if(!h.pend.attr||!TALENTS[ds.v])break;h.talents=h.talents||{};if((h.talents[ds.v]||0)>=3)break;h.talents[ds.v]=(h.talents[ds.v]||0)+1;h.tDisc=(h.tDisc||[]).filter(x=>x!==ds.v);h.tRes=(h.tRes||[]).filter(x=>x.id!==ds.v);h.pend.attr--;toast(TALENTS[ds.v].n+' Rang '+h.talents[ds.v]);break}
  case 'hdrTog':{const hd=$('header.hdr'),h0=hd?hd.offsetHeight:0;U.hdrOpen=!U.hdrOpen;render();const h1=($('header.hdr')||{}).offsetHeight||0;if(h1!==h0)scrollBy(0,h1-h0);setTimeout(()=>{const b=$('.hdr-tog');b&&b.focus()},0);return}
- case 'dmxOpen':U.dmxProv=(dmxCfg()||{}).prov||'claude';U.dmxMsg='';modal(dmxModal());return;
+ case 'dmxOpen':U.dmxProv=null;U.dmxPaid=null;U.dmxMsg='';modal(dmxModal());return;
  case 'dmxPriceSave':{if(!dmUsage||!globalThis.ValcrestUsageCost)return;const i=Number(ds.v),g={provider:ds.provider,model:ds.model};if(!Number.isInteger(i)||i<0||!g.provider||!g.model)return;const rates={};for(const k of ['input','output','cacheRead','cacheWrite'])rates[k]=($('#dmxprice-'+i+'-'+k)||{}).value;let st=null;try{st=localStorage}catch(_){}if(globalThis.ValcrestUsageCost.createPrices(st).set(g.provider,g.model,rates)){modal(dmxModal());toast('Modellpreise gespeichert.')}else toast('Ungültige Preise oder lokale Speicherung nicht verfügbar.');return}
  case 'dmxUsageCSV':{if(!dmUsage)return;const csv=globalThis.ValcrestUsage.csvRows(dmUsage.summary().rows);const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='valcrest-tokenverbrauch.csv';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);return}
  case 'dmxBenchOpen':if(!devIsHero())return;modal(dmxBenchModal());return;
@@ -1086,16 +1086,17 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'dmxNeu':if(!devIsHero())return;{U.dmxDev=true;try{localStorage.setItem('valcrest.dmNeu',dmxNeuOn()?'0':'1')}catch(_){toast('Einstellung konnte nicht gespeichert werden.')}modal(dmxModal());return}
  case 'dmxV22':if(!devIsHero())return;{try{localStorage.setItem('valcrest.dmV22.prompt',dmxV22On()?'0':'1')}catch(_){toast('Einstellung konnte nicht gespeichert werden.')}modal(dmxModal());return}
  case 'dmxUsageReset':if(!devIsHero())return;if(dmUsage&&confirm('Alle lokal erfassten Tokenmessdaten zurücksetzen? Spielstand und API-Keys bleiben erhalten.')){dmUsage.reset();modal(dmxModal())}return;
- case 'dmxProv':U.dmxProv=DMXP[ds.v]?ds.v:'claude';U.dmxMsg='';modal(dmxModal());return;
- case 'dmxCopy':{const p=U.dmxProv||(dmxCfg()||{}).prov||'claude',r=dmxRing()[p];vcCopyText(r&&r.key,(DMXP[p]?DMXP[p].n+'-':'')+(DMXP[p]&&DMXP[p].cf?'Worker-Passwort':'Key'));return}
+ case 'dmxProv':U.dmxProv=DMXP[ds.v]?ds.v:'gemini';U.dmxMsg='';modal(dmxModal());return;
+ case 'dmxPaidToggle':U.dmxPaid=!(U.dmxPaid??!DMXP[dmxSel()].free);return;
+ case 'dmxCopy':{const p=dmxSel(),r=dmxRing()[p];vcCopyText(r&&r.key,(DMXP[p]?DMXP[p].n+'-':'')+(DMXP[p]&&DMXP[p].cf?'Worker-Passwort':'Key'));return}
  case 'dmxPaste':{const done=t=>{const i=$('#dmxKey');if(i){i.value=String(t||'').trim();i.focus()}};try{navigator.clipboard.readText().then(done).catch(()=>toast('Einfügen nicht erlaubt – ins Feld tippen und dort einfügen.'))}catch(e){toast('Einfügen nicht erlaubt – ins Feld tippen und dort einfügen.')}return}
  case 'dmxTest':dmxTestRun();return;
  case 'cfwToggle':U.cfwOpen=!U.cfwOpen;return;
  case 'cfwCopy':cfwClip(CFW_CODE,'Worker-Code kopiert.');return;
- case 'cfwPass':{const a=new Uint8Array(12);crypto.getRandomValues(a);const pw='vc-'+[...a].map(x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');const k=$('#dmxKey');if(k){k.type='text';k.value=pw}cfwClip(pw,'Passwort kopiert und in Feld 3 eingetragen. Jetzt als Secret VC_PASS speichern.');return}
+ case 'cfwPass':{const a=new Uint8Array(12);crypto.getRandomValues(a);const pw='vc-'+[...a].map(x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');const k=$('#dmxKey');if(k){k.type='text';k.value=pw}cfwClip(pw,'Passwort kopiert und bei 3 eingetragen. Jetzt als Secret VC_PASS speichern.');return}
  case 'dmxMain':{const r=dmxRing();if(r[ds.v]){dmxSave(Object.assign({prov:ds.v},r[ds.v]));U.dmxProv=ds.v;U.dmxUsed=null;U.dmxMsg=DMXP[ds.v].n+' ist jetzt dein Haupt-Dungeonmaster.';try{render()}catch(e){}}modal(dmxModal());return}
  case 'dmxAuto':{try{localStorage.setItem(DMX_AUTO,dmxAutoOn()?'0':'1')}catch(e){}U.dmxMsg='';try{render()}catch(e){}modal(dmxModal());return}
- case 'dmxDel':{const p=U.dmxProv,r=dmxRing(),c=dmxCfg();delete r[p];dmxRingSave(r);if(c&&c.prov===p){const nx=DMX_ORDER.find(k=>r[k]);dmxSave(nx?Object.assign({prov:nx},r[nx]):null)}}getSample().then(x=>{U.dmOk=!!x});U.dmxMsg='Key entfernt.';try{render()}catch(e){}modal(dmxModal());return;
+ case 'dmxDel':{const p=dmxSel(),r=dmxRing(),c=dmxCfg();delete r[p];dmxRingSave(r);if(c&&c.prov===p){const nx=DMX_ORDER.find(k=>r[k]);dmxSave(nx?Object.assign({prov:nx},r[nx]):null)}}getSample().then(x=>{U.dmOk=!!x});U.dmxMsg='Key entfernt.';try{render()}catch(e){}modal(dmxModal());return;
  case 'dmModel':{S.settings=S.settings||{};S.settings.dmModel=ds.v;save();render();return}
  case 'btSpeed':{S.settings=S.settings||{};const o=['normal','schnell','sofort'];S.settings.btSpeed=o[(o.indexOf(btSpd())+1)%3];save();render();return}
  case 'cmenu':U.cmenu=ds.v||null;render();return;

@@ -4,7 +4,7 @@ on:
     branches: ['integration/dm-v2-shadow', 'integration/dm-v40-main', 'integration/dm-v40-benchmark-validation']
   pull_request:
     branches: [main]
-    paths: ['data/app/02-speicher-dm.js','data/app/05-orte-darstellung.js','data/app/08-oberflaeche.js','data/app/09-start.js','tests/fsk*.cjs','tests/freitext-schlaf-browser.cjs','tests/dm-v2-capture-prompts.cjs','data/dm-prompt-order.js','tests/dm-prompt-order*.cjs','data/dm-v40-benchmark.js','dm-v40-quality/**','tests/dm-bisher.cjs','data/dm-v2-shadow.js','data/dm-v2-usage.js','data/dm-v2-usage-cost.js','tests/dm-v2-usage-cost.cjs','tests/dm-v2-usage-stress.cjs','tests/dm-v2-host-api.cjs','tests/dm-v2-host-sample.cjs','tests/dm-v2-usage-report.cjs','tests/dm-v2-shadow.cjs','index.html','.github/workflows/dm-v2-integration.yml']
+    paths: ['data/app/02-speicher-dm.js','data/app/05-orte-darstellung.js','data/app/08-oberflaeche.js','data/app/09-start.js','tests/fsk*.cjs','tests/dm-cloudflare.cjs','tests/ki-fenster-browser.cjs','tests/freitext-schlaf-browser.cjs','tests/dm-v2-capture-prompts.cjs','data/dm-prompt-order.js','tests/dm-prompt-order*.cjs','data/dm-v40-benchmark.js','dm-v40-quality/**','tests/dm-bisher.cjs','data/dm-v2-shadow.js','data/dm-v2-usage.js','data/dm-v2-usage-cost.js','tests/dm-v2-usage-cost.cjs','tests/dm-v2-usage-stress.cjs','tests/dm-v2-host-api.cjs','tests/dm-v2-host-sample.cjs','tests/dm-v2-usage-report.cjs','tests/dm-v2-shadow.cjs','index.html','.github/workflows/dm-v2-integration.yml']
 permissions:
   contents: read
 jobs:
@@ -26,6 +26,7 @@ jobs:
       - run: node tests/dm-fehlerkatalog.cjs
       - run: node tests/dm-lang.cjs
       - run: node tests/dm-ersatzmodell.cjs
+      - run: node tests/dm-cloudflare.cjs
       - run: node tests/kampf-statt-probe.cjs
       - run: node tests/fsk18-szenenmodell.cjs
       - run: node tests/dm-geruch.cjs
@@ -84,4 +85,5 @@ jobs:
           node tests/kampf-statt-probe-browser.cjs
           node tests/freitext-schlaf-browser.cjs
           node tests/fsk-ai-horde-browser.cjs
+          node tests/ki-fenster-browser.cjs
           node tests/dm-prompt-order-browser.cjs
