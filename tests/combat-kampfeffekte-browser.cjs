@@ -8,7 +8,7 @@ assert.ok(host.includes(end),"game scope terminator changed");
 const hook=`window.__kfx={
 start(noPlay=true){dm=()=>{};tutOpen=()=>{};window.__noPlay=noPlay;U.play=null;
  newGame({name:'Effekt',gender:'w',origin:'gosse',st:{STR:16,GES:14,KON:14,INT:16,WEI:14,CHA:12},skills:[],mature:false,look:1});this.fight()},
-fight(){S.loc='steinbezirk';U.view='story';startCombat([{name:'Wache',level:3,tier:'normal'},{name:'Wolf',level:3,tier:'normal'},{name:'Bandit',level:3,tier:'elite'}]);try{closeModal()}catch(_){}
+fight(){H().hp=maxHp();S.loc='steinbezirk';U.view='story';startCombat([{name:'Wache',level:3,tier:'normal'},{name:'Wolf',level:3,tier:'normal'},{name:'Bandit',level:3,tier:'elite'}]);try{closeModal()}catch(_){}
  const c=C();c.g.t={};if(c.g.combat2)c.g.combat2.objects=[];c.g.h=[1,3];c.en.forEach((e,i)=>{[e.x,e.y]=[[2,2],[1,1],[4,4]][i];e.hp=e.max=9999;e.ac=1;e.veil=null;e.cond={}});c.target=c.en[0].id;render()},
 ids(){return {tech:[...Object.values(WMT).flat(),...Object.values(WMP).flat()].map(x=>x.id).concat(Object.keys(WSIG).map(k=>'sig_'+k)),cores:Object.keys(CORES),sc:Object.keys(PROF_SPELLCRAFT)}},
 own(l){const seen=new Map(),bad=[];for(const n of l){const d=KFX.D[n];if(!d){bad.push(n+' fehlt');continue}const s=String(d.draw);if(seen.has(s))bad.push(n+' = '+seen.get(s));seen.set(s,n)}return bad},

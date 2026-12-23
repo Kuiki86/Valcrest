@@ -1,6 +1,7 @@
 /* Brennende Felder: kleine Flammen, Funken und Rauch über der verkohlten Bodentextur.
    Elektrische Felder: Entladungen wie in einer Plasmakugel. Aus einem Kern über der Feldmitte tasten sich Lichtfäden im Bogen
-   zum Feldrand, wandern langsam, fransen aus und glühen am Aufsetzpunkt; dazu springende Funken.
+   zum Feldrand, wandern langsam, fransen aus und glühen am Aufsetzpunkt; dazu springende Funken. Zwischen benachbarten
+   Feldern treffen sich ab und zu zwei Blitze an der Grenze und versprühen Funken.
    Vereiste Felder: flacher weißer Nebel und feiner Eisstaub, der von den Kristallen rieselt.
    Eine Zeichenfläche je Kampffeld, unter den Figuren. Alles ergibt sich aus Uhrzeit und Feld (kein gespeicherter
    Teilchenzustand), deshalb läuft das Feuer nach jedem Neuzeichnen des Kampffelds ohne Sprung weiter.
@@ -21,8 +22,8 @@ const FeldFeuer=(()=>{
  const lichtball=()=>{let c=BILD.get('ball');if(c)return c;c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(240,250,255,.95)');g.addColorStop(.16,'rgba(150,212,255,.62)');g.addColorStop(.45,'rgba(48,126,255,.22)');g.addColorStop(1,'rgba(20,70,220,0)');x.fillStyle=g;x.fillRect(0,0,64,64);BILD.set('ball',c);return c};
  // weicher Zufallswert: zwischen Stützstellen überblendet, damit nichts hart flackert
  const weich=(s,k,t)=>{const i=Math.floor(t),v=t-i,q=v*v*(3-2*v);return rnd(s,k+i*7.31)*(1-q)+rnd(s,k+(i+1)*7.31)*q};
- const plasma=(x,E,w,h,u,t)=>{const B=lichtball(),zug=(P,l,f)=>{x.lineWidth=l;x.strokeStyle=f;x.beginPath();P.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()};x.globalCompositeOperation='lighter';x.lineJoin=x.lineCap='round';
-  for(const f of E){const kx=f.x+Math.sin(t*.7+f.s)*u*.04,ky=f.y-u*(.2+.03*Math.sin(t*1.3+f.s*2)),n=f.aus?2:4;let last=0;
+ const plasma=(x,E,w,h,u,t)=>{const B=lichtball(),zug=(P,l,f)=>{x.lineWidth=l;x.strokeStyle=f;x.beginPath();P.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()};x.globalCompositeOperation='lighter';x.lineJoin=x.lineCap='round';const kern=f=>[f.x+Math.sin(t*.7+f.s)*u*.04,f.y-u*(.2+.03*Math.sin(t*1.3+f.s*2))];
+  for(const f of E){const[kx,ky]=kern(f),n=f.aus?2:4;let last=0;
    for(let i=0;i<n;i++){const per=2.2+rnd(f.s,i)*1.8,q=t/per+rnd(f.s,i+9),z=Math.floor(q),p=q-z,a=Math.min(1,p*6)*Math.min(1,(1-p)*4)*(.55+.45*weich(f.s+i,3,t*5));if(a<.02)continue;last=Math.max(last,a);
     const g=(i+rnd(f.s+z,i+20))/n*TAU+Math.sin(t*.5+i*2)*.35,m=Math.max(.001,Math.abs(Math.cos(g))+Math.abs(Math.sin(g))),R=.4+.09*rnd(f.s+z,i+30),ex=f.x+Math.cos(g)/m*w*R,ey=f.y+Math.sin(g)/m*h*R,L=Math.hypot(ex-kx,ey-ky)||1,nx=-(ey-ky)/L,ny=(ex-kx)/L,P=[];
     for(let k=0;k<=15;k++){const v=k/15,e=Math.sin(v*Math.PI),o=(weich(f.s+i*3+z,k*5,t*6)-.5)*u*.13*e**.5+Math.sin(v*(4+3*rnd(f.s+z,i+55))+t*1.4+i*2)*u*.1*e;P.push([kx+(ex-kx)*v+nx*o,ky+(ey-ky)*v+ny*o-e*u*.2])}
@@ -33,6 +34,13 @@ const FeldFeuer=(()=>{
    const r=u*(.24+.03*Math.sin(t*4.3+f.s));x.globalAlpha=(f.aus?.5:.62)+.3*last;x.drawImage(B,kx-r,ky-r,r*2,r*2);x.globalAlpha=.16+.16*last;x.drawImage(B,f.x-w*.46,f.y-h*.5,w*.92,h);
    // Funken: springen vom Boden hoch und fallen zurück
    for(let i=0;i<(f.aus?4:11);i++){const q=t/(.7+rnd(f.s,i+70)*.9)+rnd(f.s,i+80),z=Math.floor(q),p=q-z,g=rnd(f.s+z,i+90)*TAU,d=rnd(f.s+z,i+95)*.4,X=f.x+Math.cos(g)*d*w*.8+(rnd(f.s+z,i+97)-.5)*u*.5*p,Y=f.y+Math.sin(g)*d*h*.8-Math.sin(p*Math.PI)*u*(.14+.4*rnd(f.s+z,i+99)),l=u*.05*(1-p);x.globalAlpha=(1-p)*.95;x.strokeStyle=i%3?'#dff3ff':'#6fc2ff';x.lineWidth=Math.max(.7,u*.014);x.beginPath();x.moveTo(X,Y);x.lineTo(X-(rnd(f.s+z,i+97)-.5)*l*1.6,Y+Math.cos(p*Math.PI)*l*1.8);x.stroke()}}
+  // Begegnung zweier Nachbarfelder: von beiden Kernen wächst ein Blitz zur gemeinsamen Kante, dort sprühen Funken.
+  // Je mehr Nachbarn, desto seltener je Paar, damit nie viele Treffer zugleich aufblitzen.
+  const N=[];for(let i=0;i<E.length;i++)for(let j=i+1;j<E.length;j++)if(Math.abs(Math.abs(E[i].x-E[j].x)-w/2)<w*.08&&Math.abs(Math.abs(E[i].y-E[j].y)-h/2)<h*.45)N.push([E[i],E[j]]);
+  N.forEach(([A,D],i)=>{const s=A.s*1.7+D.s,per=Math.max(2.8,N.length*.42),q=t/per+(i+.6*rnd(s,1))/N.length,z=Math.floor(q),p=(q-z)*per;if(p>1.35)return;const r1=rnd(s+z,2)-.5,mx=(A.x+D.x)/2+(D.x>A.x===D.y>A.y?-1:1)*r1*w*.2,my=(A.y+D.y)/2+r1*h*.2-u*.12,wachs=Math.min(1,p/.26),a=p<.26?.9:Math.max(0,1-(p-.26)/.42);
+   if(a>0)[A,D].forEach((f,m)=>{const[kx,ky]=kern(f),L=Math.hypot(mx-kx,my-ky)||1,nx=-(my-ky)/L,ny=(mx-kx)/L,P=[];for(let k=0;k<=14*wachs;k++){const v=k/14,e=Math.sin(v*Math.PI),o=(weich(s+m*5+z,k*5,t*9)-.5)*u*.2*e**.5+Math.sin(v*5+m*3+z)*u*.09*e;P.push([kx+(mx-kx)*v+nx*o,ky+(my-ky)*v+ny*o-e*u*.16])}if(P.length<2)return;x.globalAlpha=a*.28;zug(P,u*.13,'#2f7dff');x.globalAlpha=a*.75;zug(P,u*.04,'#6fc2ff');x.globalAlpha=a;zug(P,Math.max(.9,u*.017),'#f6fdff');const K=P[P.length-1],r=u*.13;x.globalAlpha=a*.8;x.drawImage(B,K[0]-r,K[1]-r,r*2,r*2)});
+   const b=p-.26;if(b<=0)return;const k=Math.max(0,1-b/.3),r=u*(.2+.5*Math.min(1,b/.12));if(k>0){x.globalAlpha=k*.95;x.drawImage(B,mx-r,my-r*.8,r*2,r*1.6)}
+   for(let j=0;j<30;j++){const l=.5+.65*rnd(s+z,j+10),v=b/l;if(v>=1)continue;const g=rnd(s+z,j+40)*TAU,c=u*(.7+1.7*rnd(s+z,j+70)),vx=Math.cos(g)*c,vy=Math.sin(g)*c*.6-u*(.5+1.1*rnd(s+z,j+100)),X=mx+vx*b*(1-.3*v),Y=my+vy*b+u*2.1*b*b,wy=vy+u*4.2*b,q2=.075*(1-v*.5);x.globalAlpha=(1-v)**.6;x.strokeStyle=j%4===0?'#ffffff':j%4===1?'#ffe9b0':'#8fd2ff';x.lineWidth=Math.max(1,u*.034*(1-v*.6));x.beginPath();x.moveTo(X,Y);x.lineTo(X-vx*q2,Y-wy*q2);x.stroke()}});
   x.globalCompositeOperation='source-over';x.globalAlpha=1};
  const schein=art=>{const key='s'+art;let c=BILD.get(key);if(c)return c;c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32),k=ART[art].k[1];g.addColorStop(0,`rgba(${k},.55)`);g.addColorStop(.5,`rgba(${k},.2)`);g.addColorStop(1,`rgba(${k},0)`);x.fillStyle=g;x.fillRect(0,0,64,64);BILD.set(key,c);return c};
  const malen=(cv,t)=>{const x=cv.getContext('2d'),F=cv._f,W=cv.width,H=cv.height/(1+HOCH),y0=H*HOCH;x.clearRect(0,0,cv.width,cv.height);if(!F?.length)return;const w=W*cv._tw,h=H*cv._th,u=w*.5;
