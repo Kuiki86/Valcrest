@@ -33,6 +33,8 @@ const planer=createVirtueProjection({knowledgeMax:100,livingMin:0,livingMax:100,
 export function stand(o){const p=planer.project(o?.stand)??planer.project();return {stand:p,taten:Array.isArray(o?.taten)?o.taten.filter(x=>kennt(x?.tat)&&typeof x.id==='string'&&Number.isFinite(x.tag)):[]}}
 export const schnitt=o=>{const l=Object.values(o?.stand?.living??{});return l.length===6?l.reduce((a,b)=>a+b,0)/6:START};
 /** Bonus on holy magic in percent, from the mean of all six virtues (wish of the author, 23.12.2026). */
+/** Mean of the three lowest virtues; the crisis of the paladin looks at it (decision 134). */
+export const tiefste=o=>{const l=Object.values(o?.stand?.living??{});return l.length===6?l.sort((a,b)=>a-b).slice(0,3).reduce((a,b)=>a+b,0)/3:START};
 export const heilig=o=>{const s=schnitt(o);return s>=80?15:s>=70?10:s>=60?5:0};
 /** Count one deed. event: {id,tat,tag,szene}. Never throws, never counts the same event twice. */
 export function werte(o,event){
@@ -44,7 +46,7 @@ export function werte(o,event){
  let d=T.wert;if(!schwer){const heute=s.taten.filter(x=>x.tag===event.tag&&TATEN[x.tat].tugend===T.tugend&&(x.d>0)===gut&&TATEN[x.tat].wert!==SCHWER).reduce((a,x)=>a+Math.abs(x.d),0),frei=TAGESGRENZE-heute;if(frei<=0)return {ok:false,grund:'tag'};d=Math.sign(d)*Math.min(Math.abs(d),frei)}
  const r=planer.plan(s.stand,{verified:true,consumed:false,eventId:event.id,ruleId:T.tugend+':'+d,kind:'world'});if(!r.ok)return {ok:false,grund:r.reason};
  const alle=[...s.taten,{id:event.id,tat:event.tat,tag:event.tag,szene:String(event.szene??''),d}],alt=alle.length-40;
- return {ok:true,d,tugend:T.tugend,name:T.name,next:{stand:r.next,taten:alle.filter((x,i)=>i>=alt||x.d<0&&event.tag-x.tag<=40)}}}
+ return {ok:true,d,tugend:T.tugend,name:T.name,gross:T.wert===GROSS,next:{stand:r.next,taten:alle.filter((x,i)=>i>=alt||x.d<0&&event.tag-x.tag<=40)}}}
 /** Short line for the DM: only what stands out. */
 export function auffaellig(o){const l=stand(o).stand.living,hoch=[],tief=[];for(const [k,n] of Object.entries(TUGENDEN)){if(l[k]>=HOCH)hoch.push(n);if(l[k]<=TIEF)tief.push(n)}return {hoch,tief}}
 /** Test access: set values directly (admin_dev only, checked by the host). */
