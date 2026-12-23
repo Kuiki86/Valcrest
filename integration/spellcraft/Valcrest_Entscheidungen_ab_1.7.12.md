@@ -1562,6 +1562,14 @@ Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
 
 Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
 
+## 116 · Braukammer für Alchemica (23.12.2026, wie 108, 114 und 115)
+
+- Alle 18 Alchemica-Lehren auf einer gemeinsamen Bühne: Teilchen in Bewegung, Sieb, Magnet und Abdampfen, Waage, Lösen und Kristalle, ausgeglichene Gleichungen mit gezählten Atomen, Verdünnen, Destillieren, Ionen, Elektronenaustausch, galvanische Zelle, Elektrolyse, Rost, Katalysator als niedrigerer Berg, Reaktionskette, Trennspuren und Reinheit.
+- Mengen werden mit Minus und Plus direkt im Bild gestellt. Alle Zahlen kommen aus den unveränderten Lehren.
+- Die Spiele aus Entscheidung 112 (Molekülgitter, Laborwache) bleiben davon getrennt und freiwillig.
+
+Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
+
 ## 119 · Hextech-Maschine: Schwungwerk (23.12.2026, Autor: „Beschleunigungsringe, trampolinartige Maschinen, Kugeln mit viel oder wenig Masse, die abprallen, Wippen oder Räder, wo Kugeln reinpassen, wie beim Spiel Slotter“)
 
 - Vierte Kammer mit sechs Rätseln, offen nach drei gelösten Rätseln der Schwungkammer. Die zwölf bisherigen Rätsel bleiben unverändert.

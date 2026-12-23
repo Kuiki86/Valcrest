@@ -69,7 +69,7 @@ try:
             errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
             page.expose_function('vcReviewSubmit',lambda q:call('submit',q))
             page.expose_function('vcReviewHelp',lambda q:call('help',q))
-            page.set_content(html);page.add_script_tag(path=str(ports/'hosted-light-chamber.js'));[page.add_script_tag(path=str(ports/f)) for f in ('hosted-spark-chamber.js','hosted-heat-chamber.js')];page.add_script_tag(path=str(ports/'hosted-arcane-presenter.js'))
+            page.set_content(html);page.add_script_tag(path=str(ports/'hosted-light-chamber.js'));[page.add_script_tag(path=str(ports/f)) for f in ('hosted-spark-chamber.js','hosted-heat-chamber.js','hosted-brew-chamber.js')];page.add_script_tag(path=str(ports/'hosted-arcane-presenter.js'))
             for case in cases:
                 launch=case['launch']
                 try:
@@ -99,7 +99,7 @@ try:
                         page.wait_for_function("document.getElementById('notice').textContent.startsWith('Noch nicht richtig.')")
                         assert not page.locator('#submit').is_disabled()
                         wrong_count+=1
-                    if launch['taskId'].startswith(('OPT-','ELE-','THE-')) and launch['taskId']!='OPT-001':
+                    if launch['taskId'].startswith(('OPT-','ELE-','THE-','ALC-')) and launch['taskId']!='OPT-001':
                         page.locator('.vcl canvas').wait_for()
                     if launch['taskId']=='ELE-001': # a tap on a section lays the bridge there, a tap on the seal closes it
                         box=page.locator('.vcl canvas').bounding_box();k=box['width']/640
