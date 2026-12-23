@@ -22,7 +22,7 @@ prisma(){const c=this.fight();cast({id:'t',name:'P',core:'feuersturm',form:'stra
  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
  await context.route(url=>url.hostname!=="127.0.0.1",r=>r.abort());await context.route(url=>url.pathname==="/index.html",r=>r.fulfill({status:200,contentType:"text/html; charset=utf-8",body:host.replace(end,"\n"+hook+end)}));
  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.__fus);await page.evaluate(()=>window.__fus.start());
+ await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.__fus&&typeof U!=="undefined"&&!U.loading&&!U.busy);await page.evaluate(()=>window.__fus.start());
  const F=await page.evaluate(()=>window.__fus.fus());assert.deepEqual(Object.keys(F).sort(),(await page.evaluate(()=>window.__fus.kerne())).sort(),'jeder Fusionskern hat Regeln');
  assert.equal(await page.evaluate(()=>window.__fus.texte()),'','Beschreibung für jede Form, nur für Fusionskerne');
  const go=(k,f,p)=>page.evaluate(([k,f,p])=>window.__fus.cast(k,f,p),[k,f,p]),has=(r,x,y)=>r.fus.some(z=>z.x===x&&z.y===y);
