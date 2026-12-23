@@ -92,9 +92,9 @@ const leinen=()=>document.createElement('canvas');
  /* Spiegelungen im Wasser: Umgebungsbild, Figuren und Kisten auf dem Kopf, dazu der Schein von Zaubern und Feuer. Alles wird leicht
     verwellt und mit den Pfützenformen ausgeschnitten. Halbe Auflösung, höchstens 15-mal je Sekunde neu. */
  const bilder=new Map(),lade=u=>{let i=bilder.get(u);if(!i){i=new Image();i.onload=()=>start();i.src=u;bilder.set(u,i)}return i.complete&&i.naturalWidth?i:null};
- const SP={a:leinen(),b:leinen(),m:leinen(),key:'',t:-9},urlAus=s=>/url\(["']?(.*?)["']?\)/.exec(s||'')?.[1],pro=(s,v)=>/%/.test(s)?parseFloat(s)/100:v;
+ const SP={a:null,b:null,m:null,key:'',t:-9},urlAus=s=>/url\(["']?(.*?)["']?\)/.exec(s||'')?.[1],pro=(s,v)=>/%/.test(s)?parseFloat(s)/100:v;
  const gesicht=new WeakMap(),portrait=e=>{let g=gesicht.get(e);if(!g){const s=getComputedStyle(e),[gx,gy]=s.backgroundPosition.split(' ');g={u:urlAus(s.backgroundImage),k:pro(s.backgroundSize.split(' ')[0],0),x:pro(gx,.5),y:pro(gy,.5)};gesicht.set(e,g)}return g};
- const spiegelbild=(cv,N,L,w,h,t)=>{const W=Math.ceil(cv.width/2),H=Math.ceil(cv.height/2),{a,b,m}=SP,E1=lade('assets/combat2/effects/pfuetzen.webp'),E2=lade('assets/combat2/effects/pfuetzen2.webp');if(!E1||!E2)return false;
+ const spiegelbild=(cv,N,L,w,h,t)=>{const W=Math.ceil(cv.width/2),H=Math.ceil(cv.height/2);for(const k of['a','b','m'])SP[k]||=leinen();const{a,b,m}=SP,E1=lade('assets/combat2/effects/pfuetzen.webp'),E2=lade('assets/combat2/effects/pfuetzen2.webp');if(!E1||!E2)return false;
   const key=W+'|'+H+N.map(f=>[f.l,f.o,f.b,f.aus]).join(';');if(key!==SP.key){SP.key=key;SP.t=-9;m.width=W;m.height=H;const x=m.getContext('2d');for(const f of N){if(!f.b)continue;const[p,n,s]=f.b,r=p?2.1:1.48,B=p?E2:E1,bw=B.width/2,bh=B.height/(p?2:4);x.save();x.globalAlpha=f.aus?.65:1;x.translate((f.x+(p?(p===2?-1:1)*w*.25:0))/2,(f.y+(p?h*.25:0))/2);if(s)x.scale(-1,1);x.drawImage(B,n%2*bw,(n>>1)*bh,bw,bh,-w*r/4,-h*r/4,w*r/2,h*r/2);x.restore()}}
   if(Math.abs(t-SP.t)<.066)return true;SP.t=t;for(const c of[a,b])if(c.width!==W||c.height!==H){c.width=W;c.height=H}
   const x=a.getContext('2d'),R=cv.getBoundingClientRect(),k=W/(R.width||1),st=document.querySelector('.bt-stage'),bg=st&&lade(urlAus(getComputedStyle(st).getPropertyValue('--bg'))||'assets/combat2/effects/pfuetzen.webp');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
