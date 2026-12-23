@@ -65,7 +65,7 @@ try:
             errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
             page.expose_function('vcReviewSubmit',lambda q:call('submit',q))
             page.expose_function('vcReviewHelp',lambda q:call('help',q))
-            page.set_content(html);page.add_script_tag(path=str(ports/'hosted-arcane-presenter.js'))
+            page.set_content(html);page.add_script_tag(path=str(ports/'hosted-light-chamber.js'));page.add_script_tag(path=str(ports/'hosted-arcane-presenter.js'))
             for case in cases:
                 launch=case['launch']
                 try:
@@ -95,6 +95,11 @@ try:
                         page.wait_for_function("document.getElementById('notice').textContent.startsWith('Noch nicht richtig.')")
                         assert not page.locator('#submit').is_disabled()
                         wrong_count+=1
+                    if launch['taskId'].startswith('OPT-') and launch['taskId']!='OPT-001':
+                        page.locator('.vcl canvas').wait_for()
+                    if launch['taskId']=='OPT-002': # a mirror turns when it is tapped in the chamber
+                        first=page.locator('#controls select').first;was=first.input_value();box=page.locator('.vcl canvas').bounding_box();x=page.evaluate('p.x')
+                        page.wait_for_timeout(200);page.mouse.click(box['x']+box['width']*(60+74*x)/640,box['y']+box['height']*231/400);assert first.input_value()!=was
                     fill(page,values)
                     page.locator('#submit').click()
                     page.wait_for_function("document.getElementById('notice').textContent==='Forschungsprüfung bestätigt.'",timeout=30000)
