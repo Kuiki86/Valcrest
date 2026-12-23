@@ -6,7 +6,7 @@ export function mountTilt(root,{base,passed,onPassed,onBack,seed,mentor='Dame Ys
  const d=root.ownerDocument,win=d.defaultView,pics={};let over=false,run=0,frame=0;
  const el=(t,c,x)=>{const e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const btn=(t,f,o={})=>{const b=el('button',o.cls,t);b.type='button';b.disabled=!!o.disabled;if(o.id)b.dataset.tjo=o.id;b.addEventListener('click',f);return b};
- const fresh=()=>{run++;win.cancelAnimationFrame(frame);const s=el('style');s.textContent=CSS;const w=el('div','tjo');root.replaceChildren(s,w);return w};
+ const fresh=()=>{run++;win.cancelAnimationFrame(frame);const s=el('style');s.textContent=CSS;const w=el('div','tjo');root.replaceChildren(s,w);root.scrollIntoView?.({block:'start'});return w};
  const dispose=()=>{over=true;run++;win.cancelAnimationFrame(frame)};
  function menu(note){
   const w=fresh(),done=passed();w.dataset.tjoState='menu';if(note)w.append(el('p',null,note));w.append(el('p',null,mentor+' prüft den Sattelgurt: „Drei Anritte. Erst der Takt der Hufe, dann die ruhige Hand, und im letzten Augenblick der Stoß. Und wehe dir, du triffst das Ross.“'),el('p','small mute','Helm 3 · Schild 2 · Leib 1 · ein Punkt mehr, wenn die Lanze bricht.'));
