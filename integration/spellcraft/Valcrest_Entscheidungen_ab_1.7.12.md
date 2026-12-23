@@ -1637,3 +1637,15 @@ Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
 Selbst festgelegt (bitte prüfen): die vier Runenfarben (1 Hz rot, 2 Hz gold, 3 Hz grün, 4 Hz blau).
 
 Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
+
+## 124 · Mana-Labyrinth für die Inhibitoren (23.12.2026, Autor: „ein Feld mit Gängen, die wie ein Labyrinth wirken … verschiedene Inhibitorkristalle … um den richtigen Widerstand herzustellen“)
+
+- Freies Spiel neben den Lehren ELE-002, 003, 005 und 007: Inhibitorkristalle in die Fassungen der Gänge ziehen, dann Start. Immer neue Labyrinthe, jedes nachweislich lösbar.
+- **Passt der Widerstand:** Das Mana füllt den Gang türkis und das Herz erwacht. **Zu klein:** Das Mana wird weiß und zerstäubt in Partikel. **Zu groß:** Es wird rot, und der Strahl wird umso schmaler, je größer der Widerstand ist.
+- Hintereinander zählen die Kristalle zusammen, nebeneinander teilen sich die Gänge das Mana. Ein leerer Seitengang ist nur selbst versperrt. Blinde Gänge führen ins Leere.
+- Labyrinth 1 und 2 nennen den gesuchten Widerstand. Ab 3 stehen nur Druck (V) und Bedarf (A) da, der Widerstand ist selbst zu bestimmen; nach zwei Fehlversuchen gibt es einen Rat.
+- Keine Belohnung, nichts wird gespeichert. Die Lehren ELE-002 und ELE-005 zeigen ihren Stromkreis jetzt ebenfalls als Gang mit denselben Farben; Aufgabe und Prüfung bleiben unverändert.
+
+Selbst festgelegt (bitte prüfen): Kristallwerte 1, 2, 3, 4, 6, 8 und 12 Ω mit ihren Farben, Reihenfolge der Stufen.
+
+Tests: `mana-labyrinth.test.cjs` (14 Stufen mit je 200 Labyrinthen), `hosted-arcane-browser.contract.py`.

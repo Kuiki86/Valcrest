@@ -36,6 +36,7 @@ for(const u of new Set(appImports))esm(path.join(root,u));
 copy(path.join(__dirname,'hosted-arcane-presenter.js'));
 copy(path.join(__dirname,'hosted-light-chamber.js'));
 copy(path.join(__dirname,'hosted-spark-chamber.js'));
+copy(path.join(__dirname,'hosted-mana-maze.js'));
 copy(path.join(__dirname,'hosted-heat-chamber.js'));
 copy(path.join(__dirname,'hosted-brew-chamber.js'));
 copy(path.join(__dirname,'hosted-forge-chamber.js'));
