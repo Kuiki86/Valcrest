@@ -159,7 +159,7 @@ const DIST={
  gildenring:{n:'Gildenring',d:'Händler-, Schmiede-, Alchemisten- und Abenteurergilde, Schwarzes Brett',shop:'waffen'},
  messing:{n:'Messingviertel',d:'Werkstätten, Hextech-Tüftler, Schusswaffenmanufakturen',shop:'hextech'},
  hafen:{n:'Hafen & Markt',d:'Docks, Markt, Tavernen, Arena, Schwarzmarkt',shop:'markt',inn:true},
- gosse:{n:'Die Gosse',d:'Slums unter den Brücken, Kinderbanden, Heiler ohne Lizenz',shop:'schwarz'},
+ gosse:{n:'Die Gosse',d:'Slums unter den Brücken vor der Stadtmauer, nur durch eine Holzpalisade geschützt; Kinderbanden, Heiler ohne Lizenz',shop:'schwarz'},
  tiefe:{n:'Die Tiefe',d:'Kanalisation, Katakomben und Ruinen der Alten, gefährlich',shop:null},
  hain:{n:'Hainmauer',d:'Heiliger Hain am Stadtrand, Druidenkreis und Schamanenlager',shop:'natur'},
  steinbezirk:{n:'Steinbezirk',d:'Viertel der gewöhnlichen Bürger: Wochenmärkte, Handwerkerhöfe, das Gasthaus zum Steinkrug, die Schulen der Kirche und der Galgenplatz; manchmal Jahrmarkt',shop:'buerger',inn:true},

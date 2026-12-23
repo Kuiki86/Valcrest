@@ -7,7 +7,8 @@ from shapely.geometry import Polygon, LineString, Point, MultiPolygon, box
 from shapely.ops import unary_union, polygonize
 from shapely import affinity
 random.seed(28); np.random.seed(28)
-W = 1000
+import lage
+from lage import WALL, COAST, RIVER, HG, SOUTH
 
 def smooth(pts, n=6, closed=True):
     """Catmull-Rom through control points."""
@@ -21,12 +22,7 @@ def smooth(pts, n=6, closed=True):
     return out
 
 # ---------- frame: wall, river, sea ----------
-WALL = [(56,300),(68,240),(92,150),(170,88),(275,82),(352,52),(452,34),(560,34),(655,50),(742,66),(838,62),(912,104),(948,190),
-        (956,300),(962,420),(964,540),(958,650),(946,742),(930,800)]
-COAST = [(930,800),(880,812),(838,806),(806,818),(760,812),(716,822),(676,814),(640,828),(604,846),(566,858),(520,872),(462,884),(396,890),
-         (326,884),(250,868),(176,842),(112,796),(72,728),(52,640),(46,540),(48,440),(50,360),(56,300)]
 city = Polygon(smooth(WALL, 5, False)[:-1] + smooth(COAST, 5, False)).buffer(0)
-RIVER = [(724,-30),(716,40),(700,110),(706,190),(716,262),(706,330),(676,392),(664,452),(652,520),(622,580),(586,632),(566,690),(574,752),(596,812),(620,880),(640,960)]
 rl = LineString(smooth(RIVER, 8, False))
 def ribbon(line, w0, w1):
     n = 90; parts = []
@@ -35,9 +31,9 @@ def ribbon(line, w0, w1):
         parts.append(LineString([a, b]).buffer((w0+(w1-w0)*i/n)/2))
     return unary_union(parts)
 river = ribbon(rl, 17, 34)
-brook = ribbon(LineString(smooth([(236,196),(286,262),(318,300),(332,346),(322,386)], 6, False)), 4, 5)
-SEA = Polygon(smooth([(-40,905),(60,880),(130,866),(210,882),(300,906),(392,912),(470,906),(540,890),(590,868),(630,842),(676,824),(716,834),(760,824),(806,830),(838,818),(880,824),(930,806),(985,800),(1040,790)],5,False)+[(1040,1040),(-40,1040)]).buffer(0)
-lake = Polygon(smooth([(826,300),(858,288),(892,298),(904,324),(886,346),(850,350),(822,334)], 6))
+brook = ribbon(LineString(smooth([lage.W(*q) for q in [(236,196),(286,262),(318,300),(332,346),(322,386)]], 6, False)), 4, 5)
+SEA = Polygon([(x, y+SOUTH) for x, y in smooth([(-40,905),(60,880),(130,866),(210,882),(300,906),(392,912),(470,906),(540,890),(590,868),(630,842),(676,824),(716,834),(760,824),(806,830),(838,818),(880,824),(930,806),(985,800),(1040,790)],5,False)]+[(1040,HG+40),(-40,HG+40)]).buffer(0)
+lake = Polygon(smooth([(826,300),(858,288),(892,298),(904,324),(886,346),(850,350),(822,334)], 6)); lake = affinity.translate(lake, *lage.off('academy'))
 
 # ---------- districts (guides; true borders follow the streets) ----------
 G = {
@@ -50,9 +46,16 @@ G = {
  'messing': [(676,398),(712,330),(716,372),(860,380),(980,372),(980,640),(800,650),(600,640),(640,540)],
  'gosse': [(30,652),(200,676),(338,668),(470,678),(572,692),(570,760),(610,900),(300,930),(100,880),(30,740)],
  'hafen': [(600,640),(800,650),(980,640),(970,840),(700,900),(610,900),(570,760),(570,664)]}
-GP = {k: Polygon(v).buffer(0) for k, v in G.items()}
+GP = {k: Polygon([lage.W(*q) for q in v]).buffer(0) for k, v in G.items()}
 DENS = {'hain':64,'kronhuegel':46,'arkanum':46,'tempel':44,'steinbezirk':50,'gildenring':46,'messing':54,'gosse':47,'hafen':48}
+from lage import BORDER
+border = LineString(smooth(BORDER, 6, False))
+below = Polygon(list(LineString(smooth([(40,842)]+BORDER, 6, False)).coords)+[(586,930),(566,962),(574,1024),(596,1084),(620,1152),(40,1200)]).buffer(0)
 def distr(p):
+    if below.contains(p): return 'gosse'
+    d = distr0(p)
+    return d if d != 'gosse' else min((k for k in GP if k != 'gosse'), key=lambda k: GP[k].distance(p))
+def distr0(p):
     for k, g in GP.items():
         if g.contains(p): return k
     return min(GP, key=lambda k: GP[k].distance(p))
@@ -72,14 +75,15 @@ GROUND = {   # id -> (polygon, kind)
  'buergergarten': (ell(300,466,17,13,30),'green'), 'friedhof': (ell(82,424,20,26),'green'), 'ruhe': (ell(622,352,18,13,-20),'green'),
  'kraeuter': (ell(462,344,13,9),'green'), 'gassenarena': (ell(206,760,13),'plaza'), 'tier': (ell(268,590,15,11),'plaza'),
  'pruef': (ell(912,590,26,20),'plaza'), 'kraftwerk': (ell(900,460,30,26),'plaza')}
+GROUND0 = dict(GROUND); GROUND = {k: (affinity.translate(g, *lage.off(k)), t) for k, (g, t) in GROUND.items()}
 grounds = unary_union([g for g, _ in GROUND.values()])
 
 # ---------- street net from relaxed Voronoi cells ----------
-def poisson(n_try=60000):
+def poisson(n_try=90000):
     pts = []; grid = {}
     while n_try:
         n_try -= 1
-        x, y = random.uniform(20, 985), random.uniform(20, 930)
+        x, y = random.uniform(20, 985), random.uniform(10, HG-90)
         r = DENS[distr(Point(x, y))]*random.uniform(.66, 1.12)
         k = (int(x//20), int(y//20)); ok = True
         for i in range(-3, 4):
@@ -91,7 +95,7 @@ def poisson(n_try=60000):
         if ok: pts.append((x, y)); grid.setdefault(k, []).append((x, y))
     return np.array(pts)
 seeds = poisson()
-halo = [(x, y) for x in range(-160, 1161, 60) for y in range(-160, 1161, 60) if not (-20 < x < 1020 and -20 < y < 980)]
+halo = [(x, y) for x in range(-160, 1161, 60) for y in range(-160, HG+161, 60) if not (-20 < x < 1020 and -20 < y < HG-60)]
 vor = Voronoi(np.vstack([seeds, halo]))
 V = vor.vertices
 land = city.buffer(-7).difference(river.buffer(5)).difference(brook.buffer(1.5))
@@ -104,6 +108,7 @@ for (a, b), (p, q) in zip(vor.ridge_vertices, vor.ridge_points):
     c = seg.length
     if seg.intersects(river): c *= 7
     if seg.intersects(brook): c *= 1.6
+    if seg.intersects(border): c *= 5
     if grounds.buffer(-3).intersects(seg): c *= 5
     if seg.intersects(GROUND['palace'][0].buffer(-6)) or seg.intersects(GROUND['academy'][0].buffer(-6)) or seg.intersects(lake): c *= 60
     if distr(mid) == 'hain': c *= 1.5
@@ -112,13 +117,13 @@ g = g.subgraph(max(nx.connected_components(g), key=len)).copy()
 def near0(x, y): return min(g.nodes, key=lambda n: (V[n][0]-x)**2+(V[n][1]-y)**2 + (0 if not river.buffer(9).contains(Point(V[n])) else 1e6))
 for e in [e for e in g.edges if LineString([V[e[0]], V[e[1]]]).intersects(river)]: g.remove_edge(*e)
 BR = []
-for A, B in (((684,214),(734,224)),((640,492),(684,500)),((560,640),(612,652))):
+for A, B in (((684,286),(728,292)),((640,664),(690,672)),((570,866),(628,884))):
     a, b = near0(*A), near0(*B); L = LineString([V[a], V[b]]); g.add_edge(a, b, w=L.length*.5, l=L.length); BR.append(L)
 g = g.subgraph(max(nx.connected_components(g), key=len)).copy()
 def near(x, y): return min(g.nodes, key=lambda n: (V[n][0]-x)**2+(V[n][1]-y)**2)
 K = dict(west=(60,470), nord=(338,70), ost=(950,520), hainpf=(120,134), koenig=(515,196), tempel=(520,362), handel=(500,522), stein=(200,470), galgen=(248,520),
          zahn=(806,470), hafen=(742,730), kai=(700,806), arena=(816,690), gosse=(300,716), sued=(404,792), akad=(772,366), kron=(420,214), hain=(220,250), zoll=(596,560), werft=(890,780), gossew=(120,740), klost=(420,356), jahr=(110,560), brue=(640,690), kraft=(880,500))
-KN = {k: near(*v) for k, v in K.items()}
+KN = {k: near(*lage.P(*v)) for k, v in K.items()}
 MAIN = [('koenig','tempel'),('tempel','handel'),('handel','galgen'),('galgen','stein'),('stein','west'),('handel','zahn'),('zahn','ost'),('akad','zahn'),('koenig','akad'),
         ('handel','brue'),('brue','hafen'),('hafen','kai'),('hafen','arena'),('arena','werft'),('zahn','hafen'),('koenig','kron'),('kron','nord'),('tempel','klost'),('klost','hain'),('hain','hainpf')]
 SIDE = [('galgen','gosse'),('gosse','sued'),('sued','brue'),('gosse','gossew'),('stein','jahr'),('jahr','gossew'),('klost','stein'),('zoll','handel'),('zoll','zahn'),('handel','gosse'),('stein','hain'),('kai','brue'),('zoll','brue'),('kraft','ost'),('kraft','zahn')]
@@ -134,6 +139,7 @@ for a, b in g.edges:
     k = tuple(sorted((a, b))); L = LineString([V[a], V[b]]); rk = rank.get(k, 1)
     if rk == 1 and (GROUND['palace'][0].buffer(2).intersects(L) or GROUND['academy'][0].buffer(2).intersects(L)): continue
     if rk == 1 and distr(L.centroid) == 'hain' and random.random() < .72: continue
+    if rk == 1 and L.intersects(border): continue
     streets[rk].append(L)
 bridges = BR
 WID = {3: 6.4, 2: 4.6, 1: 2.7}
@@ -143,8 +149,16 @@ KAI = LineString([p for p in smooth(COAST, 5, False) if p[0] > 636]); quay = KAI
 allroad = unary_union(list(roadpoly.values())+[quay])
 
 # viaduct over the Gosse ("Kupferbrücke"), from the Steinbezirk across the river to the harbour
-viaduct = LineString(smooth([(50,650),(110,668),(170,678),(250,680),(330,671),(420,673),(500,684),(566,700),tuple(V[KN['brue']])], 6, False))
+viaduct = LineString(smooth([(112,812),(142,858),(196,900),(270,914),(340,906),(420,908),(500,924),(566,946),tuple(V[KN['brue']])], 6, False))
 
+gates = []
+for r in (3, 2):
+    for L in streets[r]:
+        x = L.intersection(border)
+        if not x.is_empty:
+            p = x.centroid; t = border.project(p); a, b = border.interpolate(t-1), border.interpolate(t+1)
+            if all(p.distance(Point(q[:2])) > 20 for q in gates): gates.append((p.x, p.y, math.degrees(math.atan2(b.y-a.y, b.x-a.x))))
+print('Gossentore', [(round(x), round(y)) for x, y, _ in gates])
 # ---------- blocks and buildings ----------
 blocks = []
 for i, reg in enumerate(vor.point_region[:len(seeds)]):
@@ -153,10 +167,10 @@ for i, reg in enumerate(vor.point_region[:len(seeds)]):
     c = Polygon(V[r])
     if not c.is_valid: continue
     d = distr(c.centroid)
-    b = c.intersection(land).difference(allroad).difference(grounds.buffer(1.3)).difference(viaduct.buffer(5.5))
+    b = c.intersection(land).difference(allroad).difference(grounds.buffer(1.3)).difference(viaduct.buffer(5.5)).difference(border.buffer(6.2))
     b = b.buffer(-.5)
     for part in getattr(b, 'geoms', [b]):
-        if part.area > 26: blocks.append((d, part))
+        if part.area > 26: blocks.append((distr(part.centroid), part))
 
 BLK = {'steinbezirk':430,'gildenring':470,'messing':760,'gosse':215,'hafen':560,'tempel':520,'kronhuegel':900,'arkanum':900,'hain':1500}
 LANE = {'steinbezirk':1.0,'gildenring':1.1,'messing':1.5,'gosse':.62,'hafen':1.15,'tempel':1.1,'kronhuegel':1.4,'arkanum':1.4,'hain':1.2}
@@ -171,7 +185,7 @@ def ward(poly, d, out, depth=0):
     for p in ps: ward(p, d, out, depth+1)
 nb = []
 for d, b in blocks:
-    if d in ('hain', 'arkanum') and b.centroid.y < 360 and not (d == 'hain' and b.centroid.x > 250): nb.append((d, b)); continue
+    if d in ('hain', 'arkanum') and b.centroid.y < 440 and not (d == 'hain' and b.centroid.x > 262): nb.append((d, b)); continue
     o = []; ward(b, d, o); nb += [(d, p.buffer(-.15)) for p in o if p.area > 14]
 blocks = nb
 LOT = {'steinbezirk':62,'gildenring':74,'messing':135,'gosse':25,'hafen':92,'tempel':86,'kronhuegel':150,'arkanum':110,'hain':80}
@@ -189,8 +203,8 @@ def split(poly, target, out):
     for p in ps: split(p, target, out)
 houses, yards = [], []
 for d, b in blocks:
-    if d == 'hain' and (b.centroid.x < 300 and not (b.centroid.y > 262 and b.centroid.x > 190)): yards.append((d, b, 'wald')); continue
-    if d == 'arkanum' and b.centroid.x > 735 and b.centroid.y < 360: yards.append((d, b, 'park')); continue
+    if d == 'hain' and (b.centroid.x < 316 and not (b.centroid.y > 372 and b.centroid.x > 205)): yards.append((d, b, 'wald')); continue
+    if d == 'arkanum' and b.centroid.x > 725 and b.centroid.y < 440: yards.append((d, b, 'park')); continue
     if d == 'kronhuegel' and random.random() < .42: yards.append((d, b, 'park'))
     lots = []; split(b, LOT[d], lots)
     core = b.buffer(-{'gosse':6.5,'steinbezirk':7.6,'gildenring':8.4,'hafen':9,'messing':11,'tempel':8.5,'kronhuegel':9}.get(d, 9))
@@ -212,5 +226,5 @@ for d, b in blocks:
 print(len(seeds), 'cells', len(blocks), 'blocks', len(houses), 'houses', {r: len(s) for r, s in streets.items()}, 'bridges', len(bridges))
 from collections import Counter
 print(Counter(h[0] for h in houses))
-pickle.dump(dict(city=city, wall=smooth(WALL,5,False), coast=smooth(COAST,5,False), river=river, brook=brook, sea=SEA, lake=lake, grounds=GROUND, streets=streets,
+pickle.dump(dict(city=city, wall=smooth(WALL,5,False), coast=smooth(COAST,5,False), river=river, brook=brook, sea=SEA, lake=lake, grounds=GROUND, grounds0=GROUND0, border=list(border.coords), gates=gates, below=below, streets=streets,
     roadpoly=roadpoly, viaduct=viaduct, kai=KAI, bridges=bridges, houses=houses, yards=yards, blocks=blocks, guides=GP, K=K, KN={k: tuple(V[n]) for k, n in KN.items()}, rl=rl), open('stadt.pkl', 'wb'))

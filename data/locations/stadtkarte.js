@@ -3,7 +3,7 @@
 (function(root){'use strict';
 const P=()=>root.ValcrestPlaces;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const MIN=1,MAX=9,Z2=2,Z3=3.6;                       // ab Z2 Orte des Stadtteils, ab Z3 entdeckte Kleinorte
+const RATIO=1.28,MIN=1,MAX=9,Z2=2,Z3=3.6;                       // ab Z2 Orte des Stadtteils, ab Z3 entdeckte Kleinorte
 const IMG='img/stadtplan_uebersicht.webp',TILES=[1,2,3,4].map(n=>'img/stadtplan_'+n+'.webp'),LINES='data/locations/hoehenlinien.svg';
 const G={ // 24×24, eine Linie
  gast:'M6 8h9v9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3zM15 10h2.5a2 2 0 0 1 0 6H15M6 8c0-3 3-4 4.500-3 1.500-1.500 4.500 0 4.500 3',markt:'M5 9l1.500-4h11L19 9M5 9a2.300 2.300 0 0 0 4.600 0 2.400 2.400 0 0 0 4.800 0A2.300 2.300 0 0 0 19 9M6.500 12v7h11v-7',
@@ -33,11 +33,11 @@ function render(raw,facts,opt={}){if(!P())return'';st.raw=raw;st.facts=facts;st.
  return '<section class="card vk" data-geo-panel lang="'+db.lang()+'"><h3>'+esc(T('title'))+'</h3><p class="small mute vk-note">'+esc(T('draft'))+'</p>'+
  '<div class="vk-bar">'+L+'</div>'+
  '<div class="vk-bar"><input type="search" data-vk-find placeholder="'+esc(T('find'))+'" aria-label="'+esc(T('find'))+'" value="'+esc(st.q)+'" autocomplete="off"><select data-vk-kind aria-label="'+esc(T('kinds'))+'">'+K+'</select></div><div class="vk-hits" data-vk-hits></div>'+
- '<div class="vk-view" data-vk-view tabindex="0" role="application" aria-label="'+esc(T('title'))+'. '+esc(T('hint'))+'"><div class="vk-plane" data-vk-plane><div class="vk-base"><img src="'+IMG+'" alt="" draggable="false" decoding="async">'+TILES.map((t,i)=>'<img class="vk-t vk-t'+(i+1)+'" data-src="'+t+'" alt="" draggable="false" decoding="async">').join('')+'</div><img class="vk-lines" src="'+LINES+'" alt="" draggable="false"><svg class="vk-tunnel" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div><div class="vk-marks" data-vk-marks></div>'+
+ '<div class="vk-view" data-vk-view tabindex="0" role="application" aria-label="'+esc(T('title'))+'. '+esc(T('hint'))+'"><div class="vk-plane" data-vk-plane><div class="vk-base"><img src="'+IMG+'" alt="" draggable="false" decoding="async">'+TILES.map((t,i)=>'<img class="vk-t vk-t'+(i+1)+'" data-src="'+t+'" alt="" draggable="false" decoding="async">').join('')+'</div><img class="vk-lines" src="'+LINES+'" alt="" draggable="false"><svg class="vk-tunnel" viewBox="0 0 1000 1280" aria-hidden="true"></svg></div><div class="vk-marks" data-vk-marks></div>'+
  '<div class="vk-zoom"><div role="button" tabindex="0" data-vk="in" aria-label="'+esc(T('zoomIn'))+'">+</div><div role="button" tabindex="0" data-vk="out" aria-label="'+esc(T('zoomOut'))+'">−</div><div role="button" tabindex="0" data-vk="home" aria-label="'+esc(T('whole'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></div></div></div>'+
  '<div data-vk-card></div><div class="vk-bar"><label class="small"><input type="checkbox" data-vk-lines'+(st.lines?' checked':'')+'> '+esc(T('heights'))+'</label>'+(opt.admin?'<label class="small"><input type="checkbox" data-vk-all'+(st.all?' checked':'')+'> '+esc(T('all'))+'</label>':'')+'</div><p class="small mute vk-note" data-vk-hint></p></section>'}
 const $=s=>root.document?.querySelector(s);
-function clamp(){const m=size*(st.k-1);st.x=Math.min(0,Math.max(-m,st.x));st.y=Math.min(0,Math.max(-m,st.y))}
+function clamp(){const m=size*(st.k-1);st.x=Math.min(0,Math.max(-m,st.x));st.y=Math.min(0,Math.max(-m*RATIO,st.y))}
 function mount(){const v=$('[data-vk-view]');if(!v)return;const old=size;size=v.clientWidth||old||360;if(old&&old!==size){st.x*=size/old;st.y*=size/old}build();paint();card()}
 /* Marker nach Vorrang; beim Setzen gewinnt der wichtigere Ort, wenn sich zwei überdecken. */
 function build(){const box=$('[data-vk-marks]');if(!box)return;const db=P(),all=list();marks=[];let h='';
@@ -58,14 +58,14 @@ function paint(){raf=0;const pl=$('[data-vk-plane]');if(!pl||!size)return;clamp(
  if(size*st.k*(root.devicePixelRatio||1)>1300)for(const t of pl.querySelectorAll('img[data-src]')){t.src=t.dataset.src;t.removeAttribute('data-src')}   // scharfe Kacheln erst beim Heranzoomen
  const u=size/1000*st.k,taken=[],hit=(a)=>taken.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]),top=!!(st.kind||st.layer);
  const order=marks.slice().sort((a,b)=>(b.id===st.sel)-(a.id===st.sel)||(a.t==='m')-(b.t==='m')||(a.e||0)-(b.e||0));
- for(const m of order){const x=st.x+m.x*u,y=st.y+m.y*u;let on=x>-30&&y>-30&&x<size+30&&y<size+30,lab=false;const s=m.id===st.sel;
+ for(const m of order){const x=st.x+m.x*u,y=st.y+m.y*u;let on=x>-30&&y>-30&&x<size+30&&y<size*RATIO+30,lab=false;const s=m.id===st.sel;
   if(m.t==='d'){on=on&&st.k<Z2+.6;if(on)taken.push([x-m.w/2+4,y-m.h/2+2,x+m.w/2-4,y+m.h/2-2])}
   else{on=on&&(s||top||m.e===1||(m.e===2||m.e===6)&&st.k>=Z2||st.k>=Z3);const r=m.e===1?12:10,b=[x-r,y-r,x+r,y+r];if(on&&!s&&hit(b))on=false;
    if(on){taken.push(b);if(s||m.e===1&&st.k>=1.5||st.k>=Z2+.5||top&&st.k>=1.5){const q=[x-m.lw/2,y+r,x+m.lw/2,y+r+13];lab=s||(!hit(q)&&q[0]>-4&&q[2]<size+4);if(lab)taken.push(q)}}}
   m.el.style.display=on?'':'none';if(on){m.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-50%)';m.el.classList.toggle('lab',lab);m.el.classList.toggle('sel',s)}}}
 const later=()=>{if(!raf)raf=requestAnimationFrame(paint)};
-function zoomAt(k,cx=size/2,cy=size/2){k=Math.min(MAX,Math.max(MIN,k));const f=k/st.k;st.x=cx-(cx-st.x)*f;st.y=cy-(cy-st.y)*f;st.k=k;later()}
-function flyTo(x,y,k){st.k=Math.min(MAX,Math.max(MIN,k));const u=size/1000*st.k;st.x=size/2-x*u;st.y=size/2-y*u;clamp();const p=$('[data-vk-plane]');if(p&&!root.matchMedia?.('(prefers-reduced-motion: reduce)').matches){p.classList.add('fly');setTimeout(()=>p.classList.remove('fly'),260)}later()}
+function zoomAt(k,cx=size/2,cy=size*RATIO/2){k=Math.min(MAX,Math.max(MIN,k));const f=k/st.k;st.x=cx-(cx-st.x)*f;st.y=cy-(cy-st.y)*f;st.k=k;later()}
+function flyTo(x,y,k){st.k=Math.min(MAX,Math.max(MIN,k));const u=size/1000*st.k;st.x=size/2-x*u;st.y=size*RATIO/2-y*u;clamp();const p=$('[data-vk-plane]');if(p&&!root.matchMedia?.('(prefers-reduced-motion: reduce)').matches){p.classList.add('fly');setTimeout(()=>p.classList.remove('fly'),260)}later()}
 function select(id,go){const r=P().get(id);if(!r)return;st.sel=id;const s=r.x===undefined?P().get(r.in):r;
  if(s&&(s.u||0)!==st.layer&&go){st.layer=s.u||0;refresh();}
  if(go&&s?.x!==undefined)flyTo(s.x,s.y,Math.max(st.k,s.e===1?2.6:4.2));else later();card()}

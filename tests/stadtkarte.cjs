@@ -9,7 +9,7 @@ for(const r of db.rows){
  for(const l of db.LANGS)assert(r.n[l]&&r.n[l].trim()===r.n[l],r.id+': Name fehlt in '+l);
  assert(db.DISTRICTS[r.d]&&db.KINDS[r.a]&&r.e>=1&&r.e<=6,r.id+': Bezirk, Art oder Anzeige ungültig');
  if(r.in)assert(db.get(r.in)&&db.get(r.in).x!==undefined,r.id+': Gebäude fehlt');
- else if(!['GIL-019','HAF-027'].includes(r.id))assert(r.x>=0&&r.x<=1000&&r.y>=0&&r.y<=1000,r.id+': Lage fehlt');
+ else if(!['GIL-019','HAF-027'].includes(r.id))assert(r.x>=0&&r.x<=1000&&r.y>=0&&r.y<=1280,r.id+': Lage fehlt');
 }
 for(const o of [db.TEXT,...[db.DISTRICTS,db.KINDS].map(g=>Object.fromEntries(Object.entries(g).map(([k,v])=>[k,v.n])))])for(const [k,v] of Object.entries(o))for(const l of db.LANGS)assert(v[l],k+': Text fehlt in '+l);
 // Punkte der Oberfläche liegen nie aufeinander.

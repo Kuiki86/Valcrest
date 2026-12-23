@@ -7,15 +7,32 @@ def smooth_(pts, n=6):
         p0, p1, p2, p3 = (P[(i+k) % m] for k in (-1, 0, 1, 2))
         for t in np.linspace(0, 1, n, endpoint=False): o.append(tuple(.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t**3)))
     return o
-def need(*g): FOOT.extend(g)
-def later(f): TODO.append(f); return f
+ZS = dict(castle=['palace'], kroneside=['turnier','kaserne','palace'], zoo=['zoo'], academy=['academy'], temple=['temple','kraeuter','ruhe','pilger'], handel=['handel'], zollhof=['zollhof'], brass=['kraftwerk','zahnrad','pruef','druck'],
+ stone=['galgen','woche','jahr','vierbr','buergergarten','friedhof','tier'], slums=['bruecke','lumpen','gassenarena'], deepgate=['deep'], arena=['arena','markt','fisch'], grove=['tree','circle','camp','pond','orchard','maze'])
+def need(*g):
+    for q in g:
+        z = lage.zone(*q.centroid.coords[0]); assert z, q.centroid; FOOT.append(affinity.translate(q, *lage.off(z)))
+def later(f):
+    def go():
+        for z in ZS[f.__name__]:
+            (a, b), _, (rx, ry) = lage.ZONE[z]
+            c.save(); c.translate(*lage.off(z)); c.rectangle(a-rx, b-ry, 2*rx, 2*ry); c.clip(); f(); c.restore()
+    TODO.append(go); return f
 def draw_landmarks():
     for f in TODO: f()
 def draw_harbour():
+    c.save(); c.translate(0, SOUTH)
     for f in HARB: f()
+    c.restore()
+class _LM(dict):
+    # every explicit position is given in draft coordinates
+    def __setitem__(self, k, v): super().__setitem__(k, lage.P(*v))
+    def update(self, o):
+        for k, v in o.items(): self[k] = v
+LM = _LM()
 def big(i, x, y, w, h, rot=0, col=None, hgt=3, hip=True, extra=None):
     """A named building: footprint, roof, optional extra drawing."""
-    p = rrect(x, y, w, h, rot); need(p); LM[i] = (x, y)
+    LM[i] = (x, y); x, y = LM[i]; p = rrect(x, y, w, h, rot); FOOT.append(p)
     def go():
         house(p, col or STONE, hgt, hip); line(p, INK, .6)
         if extra: extra(x, y)
@@ -61,7 +78,7 @@ def kroneside():
     house(rrect(377, 118, 40, 9), hx('#7f8a93'), 3); house(rrect(361, 134, 8, 22), hx('#7f8a93'), 3); house(rrect(393, 134, 8, 22), hx('#7f8a93'), 3)
     for q in ((359,114),(395,114)): spire(*q, 4, hx('#6f7b88'), 3)
     gate(512, 191, 0, '')
-big('KRH-043', 606, 236, 26, 18, -14, RED, 4, extra=lambda x, y: dome(x, y, 5.5, GOLD)); big('KRH-050', 450, 246, 26, 13, 6, hx('#8895a3'), 4); big('KRH-046', 662, 190, 15, 15, 10, STONE, 3, extra=lambda x, y: dome(x, y, 5, hx('#9db4bd')))
+big('KRH-043', 606, 236, 26, 18, -14, RED, 4, extra=lambda x, y: dome(x, y, 5.5, GOLD)); big('KRH-050', 450, 246, 26, 13, 6, hx('#8895a3'), 4); big('KRH-046', 632, 196, 15, 15, 10, STONE, 3, extra=lambda x, y: dome(x, y, 5, hx('#9db4bd')))
 big('KRH-031', 372, 262, 20, 13, -8, hx('#8a6d5a'), 3); big('KRH-028', 664, 236, 20, 14, 24, BLUE, 4)
 tg = ell(350, 90, 19, 14, 20) if 'ell' in globals() else affinity.rotate(affinity.scale(Point(350, 90).buffer(1), 19, 14), 20)
 need(tg); LM['KRH-049'] = (350, 90)
