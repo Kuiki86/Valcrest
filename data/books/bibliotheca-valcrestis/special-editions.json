@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "configuration-ready",
+  "status": "productive",
   "defaults": {
     "awardTrigger": "first-completed-read",
     "oncePerCharacterAndReward": true,
@@ -14,11 +14,75 @@
       "sublocationId": "ARK-054",
       "accessRuleId": "location-discovery:ARK-054",
       "visibility": "secret",
-      "bindingStatus": "canonical-location-bound"
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "verboten|bücherturm"
+    },
+    {
+      "id": "krh-treasury",
+      "displayName": "Königliche Schatzkammer",
+      "worldLocationId": "kronhuegel",
+      "sublocationId": "KRH-040",
+      "accessRuleId": "scene-place",
+      "visibility": "restricted",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "schatzkammer"
+    },
+    {
+      "id": "hai-poison-garden",
+      "displayName": "Garten der giftigen Pflanzen",
+      "worldLocationId": "hain",
+      "sublocationId": "HAI-024",
+      "accessRuleId": "scene-place",
+      "visibility": "restricted",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "giftigen pflanzen"
     }
   ],
-  "editions": [],
-  "anchorNotes": "ARK-054 ist im Ortsregister als geheimer Verbotener Bücherturm geführt und besitzt eine Kartenprojektion im Arkanum. Die registry-Geografie ist weiterhin als pending markiert; dieser Datensatz bindet den Buchanker an den vorhandenen Ort, setzt aber keinen neuen Spawn und erfindet keine Zugangsvoraussetzung.",
+  "editions": [
+    {
+      "id": "edition-liber-prohibitus.03-alte-abschrift",
+      "titleId": "book-liber-prohibitus.03-der-magier-ohne-schatten",
+      "name": "Der Magier ohne Schatten – alte Abschrift",
+      "locationId": "ark-forbidden-library",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "echo",
+          "id": "schattenschritt"
+        }
+      ],
+      "rumor": "Im Bücherturm soll es noch eine ältere Abschrift dieses Buches geben. Such dort weiter."
+    },
+    {
+      "id": "edition-chronica-magorum.03-alte-abschrift",
+      "titleId": "book-chronica-magorum.03-der-k-nig-aus-asche",
+      "name": "Der König aus Asche – alte Abschrift",
+      "locationId": "krh-treasury",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "echo",
+          "id": "flammenseele"
+        }
+      ],
+      "rumor": "Bei der eisernen Krone in der Königlichen Schatzkammer soll eine ältere Abschrift liegen."
+    },
+    {
+      "id": "edition-herbarium-valcrestis.08-alte-abschrift",
+      "titleId": "book-herbarium-valcrestis.08-flora-venenata",
+      "name": "Flora Venenata – alte Abschrift",
+      "locationId": "hai-poison-garden",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "echo",
+          "id": "giftzahn"
+        }
+      ],
+      "rumor": "Im Garten der giftigen Pflanzen im Hain soll eine ältere Abschrift versteckt sein."
+    }
+  ],
+  "anchorNotes": "ARK-054 ist im Ortsregister als geheimer Verbotener Bücherturm geführt und besitzt eine Kartenprojektion im Arkanum. Die registry-Geografie ist weiterhin als pending markiert; dieser Datensatz bindet den Buchanker an den vorhandenen Ort, setzt aber keinen neuen Spawn und erfindet keine Zugangsvoraussetzung. Königliche Schatzkammer (KRH-040) und Garten der giftigen Pflanzen (HAI-024) sind ebenso nur gebunden.",
   "titlePlacements": [
     {
       "titleId": "book-liber-prohibitus.01-jenseits-des-letzten-atemzugs",
