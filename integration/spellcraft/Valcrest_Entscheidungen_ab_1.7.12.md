@@ -1482,3 +1482,14 @@ Tests: `hextech-maschine.test.mjs` (jede Lösung nachgerechnet, mit Spielraum), 
 - Die alten Schaltzeichnungen liegen in „Weitere Experimente und Messreihen“.
 
 Tests: `hosted-arcane-browser.contract.py`.
+
+## 120 · Lichtkammer: Drehschalter und Zufallskammern (23.12.2026, Autor: „kleinere Knöpfe mit Zeiger-Drehschalter in 45°-Winkeln … alle 4 in einer Reihe“, „Für verborgene Kammer Zufallsrätsel?“)
+
+- Die Spiegel in „Die verborgene Lichtkammer“ und „Die vollkommene Lichtkammer“ haben je einen kleinen Drehschalter. Der Zeiger steht 45° nach links oder rechts oben, genau wie der Spiegel. Alle vier stehen in einer Reihe, Antippen legt um.
+- **Zufallskammer** (Knopf unter der Lichtkammer): freies Spiel mit immer neuen Kammern. Der Lichtweg entsteht zuerst, danach werden die Spiegel verdreht; jede Kammer ist damit lösbar.
+- Es kommen nacheinander dazu: ab 2 Kristalle, ab 3 Mauern und unnötige Spiegel, ab 4 gekoppelte Spiegel, ab 5 ein zweiter Strahl, danach größere Felder.
+- Keine Belohnung, nichts wird gespeichert. Aufgabe und Prüfung der Lehre bleiben unverändert.
+
+Selbst festgelegt (bitte prüfen): Reihenfolge der Neuerungen, Größe der Felder, keine Belohnung.
+
+Tests: `spiegelkammer.test.cjs` (14 Stufen mit je 200 Kammern), `hosted-arcane-browser.contract.py`.
