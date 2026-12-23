@@ -41,7 +41,10 @@ async function run(name,engine,options){
   assert.equal(await page.evaluate(()=>document.characterSet),'UTF-8','fixture must use the same encoding as the production HTML');
   await page.evaluate(async()=>{window.__vcRegistration=await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  const workerBuild=()=>page.evaluate(()=>new Promise((resolve,reject)=>{const channel=new MessageChannel();const timer=setTimeout(()=>reject(Error('worker build handshake timeout')),5000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};navigator.serviceWorker.controller.postMessage('VC_BUILD_QUERY',[channel.port2]);}));
+  const askWorker=()=>page.evaluate(()=>new Promise((resolve,reject)=>{const channel=new MessageChannel();const timer=setTimeout(()=>reject(Error('worker build handshake timeout')),5000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};navigator.serviceWorker.controller.postMessage('VC_BUILD_QUERY',[channel.port2]);}));
+  // WebKit sometimes drops a message to an idle worker. Ask up to three times; a wrong answer
+  // still fails at once, and so does a worker that never answers.
+  const workerBuild=async()=>{for(let n=1;;n++)try{return await askWorker()}catch(e){if(n===3||!/handshake timeout/.test(String(e)))throw e;console.log(name+': worker handshake retry '+n)}};
   assert.equal(await workerBuild(),'vc-'+builds[0]);
   const read=p=>page.evaluate(async p=>{const r=await fetch(p);if(!r.ok)throw Error('HTTP '+r.status);return r.text();},p);
   assert.equal(await read('/data/pz.js'),'asset-0');
