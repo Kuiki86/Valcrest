@@ -1461,3 +1461,15 @@ Technik: Die Ringe werden in Frequenz und Wellenlänge übersetzt und über die 
 Selbst festgelegt (bitte prüfen): 6 bis 8 Ringe je nach Welle, Genauigkeit beim Ablegen, Tempo.
 
 Tests: `hosted-arcane-browser.contract.py` legt die Ringe wirklich, `native-research-story-browser.cjs`, `admin-research-browser.cjs`.
+
+## 107 · Die Hextech-Maschine: Impulsrätsel (23.12.2026, Autor: „so etwas wie the incredible machine, nur mit Hextech-Objekten: Schwebefeld, Antigravitation, große und kleine, leichte und schwere Kugeln“)
+
+- Zwölf Rätsel in drei Kammern für Magier in der Werkstatt, neben der Forschungswerkstatt und im Zauberbuch. Teile aus der Kiste ziehen, antippen dreht, Start lässt die Maschine laufen.
+- Teile: Messingschiene, Prallkristall, Schwebefeld, Antigravitation, Kraftrune, Runentor. Kugeln: Silber, Blei, Kork und eine große, aber leichte Glaskugel. Dazu Druckplatten mit Türen und Kugeln an Halterunen.
+- Eigene kleine Physik: gleiche Kraft beschleunigt leichte Kugeln stärker, Stöße erhalten den Impuls, Felder ohne Schwerkraft lassen Kugeln geradeaus fliegen. „Schwung zeigen“ blendet Impulspfeile ein.
+- Scheitern kostet nichts. Die Leuchtspur zeigt, wo es hakt; nach zwei Fehlversuchen gibt es einen Rat.
+- Belohnung einmal je Rätsel: 10/15/25 EP je Kammer. Alle zwölf: Arkanes Wissen +1. Das Spiel rechnet jede gelöste Maschine vor der Belohnung noch einmal nach.
+
+Selbst festgelegt (bitte prüfen): Rätsel, Namen, Belohnung, Zugang nur für Magier. Die Prüfung MEC-009 bleibt unverändert.
+
+Tests: `hextech-maschine.test.mjs` (jede Lösung nachgerechnet, mit Spielraum), `hextech-maschine-browser.cjs`.
