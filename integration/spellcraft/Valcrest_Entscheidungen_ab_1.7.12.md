@@ -1493,3 +1493,16 @@ Tests: `hosted-arcane-browser.contract.py`.
 Selbst festgelegt (bitte prüfen): nötige Punkte 5/7/8, Belohnungen, Tierkunde als Dauerbonus, Dorian als Gegner der zweiten Stufe. Der Turniertag (Würfelproben) bleibt unverändert.
 
 Tests: `integration/squire/tjost.test.mjs`, `tests/squire-tilt-browser.cjs`.
+
+## 110 · Prüfungen der Kirche: Bannsiegel, Reliquien, Gericht (23.12.2026, Autor: „mach mit dem Update für Jäger, Paladin und Ritter selbstständig weiter“)
+
+- **Bannsiegel** (Untotenkunde, Liturgie, Ritualkunde): Untote steigen aus der Gruft, über ihnen leuchten Siegel. Wer das Siegel mit dem Finger nachzeichnet, löst sie; ein Siegel trifft alle, die es gerade tragen. Sechs Gebannte laden den Schutzkreis, der alle zurückwirft. Stufe III: der gebundene Fürst der Gruft mit zwölf Siegeln.
+- **Echt oder falsch** (Reliquienkunde): Stück mit Lupe, Waage und Weihlicht prüfen und mit dem Kirchenregister vergleichen. Die Zeile antippen, die nicht stimmt, oder das Stück für echt erklären.
+- **Gericht halten** (Philosophie): Fälle ohne eindeutig richtiges Urteil als Karten nach links oder rechts schieben. Vier Schalen (Recht, Gnade, Frieden, Vertrauen) dürfen weder leer noch voll werden. Die Größe der Folge wird gezeigt, nicht die Richtung.
+- Die Urteile werden wie bei der Nachtwache nur in `S.lanze.kirche` vermerkt und ändern außerhalb des Spiels nichts.
+- Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Arkanes Wissen, Nachforschung oder Einblick +1.
+- Alle Prüfungen beginnen auf dem Handy jetzt oben im Bild.
+
+Selbst festgelegt (bitte prüfen): die 18 Gerichtsfälle mit namenlosen Figuren, Namen der Siegel, Meisterzeichen und Jahreszahlen im Register, Belohnungen.
+
+Tests: `integration/squire/kirchenspiele.test.mjs`, `tests/squire-church-browser.cjs`.

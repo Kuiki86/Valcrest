@@ -9,7 +9,7 @@ export function mountBow(root,{base,passed,onPassed,onBack,mentor='Deine Meister
  const d=root.ownerDocument,win=d.defaultView;let pics=null,over=false,run=0,frame=0;
  const el=(t,c,x)=>{const e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const btn=(t,f,o={})=>{const b=el('button',o.cls,t);b.type='button';b.disabled=!!o.disabled;if(o.id)b.dataset.bog=o.id;b.addEventListener('click',f);return b};
- const fresh=()=>{run++;win.cancelAnimationFrame(frame);const s=el('style');s.textContent=CSS;const w=el('div','bog');root.replaceChildren(s,w);return w};
+ const fresh=()=>{run++;win.cancelAnimationFrame(frame);const s=el('style');s.textContent=CSS;const w=el('div','bog');root.replaceChildren(s,w);root.scrollIntoView?.({block:'start'});return w};
  const dispose=()=>{over=true;run++;win.cancelAnimationFrame(frame)};
  function menu(note){
   const w=fresh(),done=passed();w.dataset.bogState='menu';if(note)w.append(el('p',null,note));

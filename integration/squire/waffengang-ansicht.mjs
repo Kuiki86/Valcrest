@@ -9,7 +9,7 @@ export function mountDuel(root,{base,masters,passed,onPassed,onBack,seed}){
  const d=root.ownerDocument,win=d.defaultView,pics={};let over=false,run=0,frame=0;
  const el=(t,c,x)=>{const e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const btn=(t,f,o={})=>{const b=el('button',o.cls,t);b.type='button';b.disabled=!!o.disabled;if(o.id)b.dataset.wag=o.id;b.addEventListener('click',f);return b};
- const fresh=()=>{run++;win.cancelAnimationFrame(frame);const s=el('style');s.textContent=CSS;const w=el('div','wag');root.replaceChildren(s,w);return w};
+ const fresh=()=>{run++;win.cancelAnimationFrame(frame);const s=el('style');s.textContent=CSS;const w=el('div','wag');root.replaceChildren(s,w);root.scrollIntoView?.({block:'start'});return w};
  const dispose=()=>{over=true;run++;win.cancelAnimationFrame(frame)},roman=n=>['I','II','III'][n-1];
  function menu(note){
   const w=fresh(),done=passed();w.dataset.wagState='menu';if(note)w.append(el('p',null,note));w.append(el('p',null,'Lies die Waffe deines Meisters. Wische im letzten Augenblick in die Richtung, aus der sie kommt, und tippe dann auf die Blöße.'));

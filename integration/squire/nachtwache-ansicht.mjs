@@ -6,7 +6,7 @@ export function mountVigil(root,{base,passed,onPassed,onBack,seed,mentor='Dein M
  const d=root.ownerDocument,win=d.defaultView,pics={};let over=false,run=0,frame=0;
  const el=(t,c,x)=>{const e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const btn=(t,f,o={})=>{const b=el('button',o.cls,t);b.type='button';b.disabled=!!o.disabled;if(o.id)b.dataset.wac=o.id;b.addEventListener('click',f);return b};
- const fresh=()=>{run++;win.cancelAnimationFrame(frame);const s=el('style');s.textContent=CSS;const w=el('div','wac');root.replaceChildren(s,w);return w};
+ const fresh=()=>{run++;win.cancelAnimationFrame(frame);const s=el('style');s.textContent=CSS;const w=el('div','wac');root.replaceChildren(s,w);root.scrollIntoView?.({block:'start'});return w};
  const dispose=()=>{over=true;run++;win.cancelAnimationFrame(frame)};
  function menu(note){
   const w=fresh(),done=passed();w.dataset.wacState='menu';if(note)w.append(el('p',null,note));
