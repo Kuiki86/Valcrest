@@ -1011,6 +1011,7 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'devPruegel':devPruegel();return;
  case 'devManuscript':void devOpenManuscript();return;
  case 'libOpen':void libOpen(ds.v);return;
+ case 'libFinish':libFinish();return;
  case 'bookChapter':bookChapter(ds.v);return;
  case 'devManuscriptFinish':devManuscriptFinish();return;
  case 'bet':U.bet=+ds.v;modal(casinoModal());return;
