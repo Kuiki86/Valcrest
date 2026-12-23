@@ -1653,6 +1653,23 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 #app .av.avzoom,#modal .av.avzoom{min-width:44px;min-height:44px}
 .hdr .res label{font-size:12px}
 }
+/* Rangfolge der Knöpfe: Der verzierte Rahmen bleibt den Hauptaktionen (.pri, Kampfbefehle, Aktionskacheln).
+   Listenzeilen, kleine und Nebenknöpfe sind schlicht, Textfelder sehen nicht wie Knöpfe aus. */
+#app .bt-item,#app .bt-back,#app .bt-flee,#app .bt-spd,#app .bt-rb,:is(#app,#modal) button.sm:not(.pri):not(.tb):not([data-a="vcShopSort"]):not([data-a="reset"]):not([data-a="doReset"]){
+ background:linear-gradient(180deg,#12313a,#0d262d)!important;border:1px solid #80663e8c!important;border-image:none!important;border-radius:8px;box-shadow:none!important;
+}
+:is(#app,#modal) button.sm:not(.pri):not(.tb){min-width:44px}
+#app .bt-row{display:flex;align-items:center;gap:4px}
+#app .bt-row>.bt-item{flex:1;min-width:0}
+#app .bt-item{min-height:44px;padding:7px 12px}
+#app .bt-item .bt-cost{white-space:normal;text-align:right;max-width:45%}
+#app .bt-sp-hint .ibtn{vertical-align:middle}
+#app .bt-flee{display:block;width:auto;min-width:120px;min-height:44px;margin:8px 0 0 auto;padding:6px 18px}
+#app #btBox.bt-box{background:#0a2027e6!important;border:0!important;border-left:3px solid #b99251!important;border-image:none!important;border-radius:4px 8px 8px 4px;box-shadow:none!important;min-height:52px}
+.vc-title .vc-ver{padding:0 16px;box-sizing:border-box}
+#app .htabs button:not(.on),#app button[data-a="vcCraftMatMode"][aria-pressed="false"]{background:linear-gradient(180deg,#12313a,#0d262d)!important;border:1px solid #80663e8c!important;border-image:none!important;box-shadow:none!important}
+#app .opt>.row{flex:1;min-width:0}#app .opt>.row>span{min-width:0}#app .opt>.row+.chk{flex:none}
+.hdr:not(.stuck) .m-loc+.m-sep{display:none}
 </style>
 </head>
 <body>

@@ -42,6 +42,7 @@ Der wiederverwendbare Anker `ark-forbidden-library` ist an den kanonischen Ort `
 - Voraussetzung ist, dass die gewöhnliche Ausgabe schon einmal geöffnet wurde. Deren Leseansicht nennt das Gerücht (`rumor`).
 - Die Abschrift wird am Fundort gelesen, nicht ins Inventar gelegt. Ein Kapitel zählt, wenn das Ende jedes seiner Absätze angezeigt wurde. Der Fortschritt steht in `S.libEd`.
 - Die Vergabe läuft über `libFinish` in `data/app/03-fortschritt-welt.js`: Planung durch `planFirstRead`, Buchung mit `tx`, dauerhafte Quittung im Wissensregister (`mastery`), Echo über `offerEcho`.
+- `afterword` ist ein zusätzliches letztes Kapitel, das nur in der Abschrift steht. Es deutet die Wirkung des Echos erzählerisch an, ohne Spielwerte.
 - Freigeschaltet ist nur die Belohnungsart `echo`. Skills bleiben an eine praktische Prüfung gebunden (`docs/buecher/INTEGRATIONSREGELN.md`).
 - Wer das Echo schon trägt oder im Seelenbuch hat, findet die Abschrift nicht.
 - Eine weitere Echo-Ausgabe braucht nur Einträge in `special-editions.json`; `scenePattern` des Fundorts wird mit dem Ort der Szene verglichen.

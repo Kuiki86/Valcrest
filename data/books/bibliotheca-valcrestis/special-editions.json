@@ -51,7 +51,11 @@
           "id": "schattenschritt"
         }
       ],
-      "rumor": "Im Bücherturm soll es noch eine ältere Abschrift dieses Buches geben. Such dort weiter."
+      "rumor": "Im Bücherturm soll es noch eine ältere Abschrift dieses Buches geben. Such dort weiter.",
+      "afterword": {
+        "title": "Nachtrag von fremder Hand – Der Schritt vor dem Schritt",
+        "text": "*Zwischen der letzten Seite und dem Einband steckt ein loses Blatt. Es wirft im Kerzenlicht keinen Schatten.*\n\nAlle, die dieses Buch lesen, fragen nach dem Mann. Kaum jemand fragt nach dem Schatten.\n\nWohin geht ein Schatten, den niemand mehr festhält? Ich habe viele Nächte damit verbracht, und die Antwort ist einfacher, als mir lieb ist. Er geht voraus.\n\nDein Schatten ist an deine Füße gebunden, weil du daran glaubst. Lockere den Knoten nur ein wenig, und er macht den Schritt, bevor du ihn machst. Du musst ihm dann bloß noch folgen.\n\nWer dir gegenübersteht, sieht einen Menschen, der noch still steht. Er hat seine Waffe kaum gehoben, da bist du schon bei ihm. Dieser eine Augenblick, in dem er noch nicht begriffen hat, dass der Kampf begonnen hat, gehört dir.\n\nEr gehört dir nur einmal. Danach kennt er deinen Schatten.\n\nUnd noch etwas. Sieh ab und zu zur Wand, wenn das Licht hinter dir steht. Zähl nach, ob er zurückgekommen ist."
+      }
     },
     {
       "id": "edition-chronica-magorum.03-alte-abschrift",
@@ -65,7 +69,11 @@
           "id": "flammenseele"
         }
       ],
-      "rumor": "Bei der eisernen Krone in der Königlichen Schatzkammer soll eine ältere Abschrift liegen."
+      "rumor": "Bei der eisernen Krone in der Königlichen Schatzkammer soll eine ältere Abschrift liegen.",
+      "afterword": {
+        "title": "Nachwort von fremder Hand – Die wandernde Flamme",
+        "text": "*Dieses Blatt wurde nachträglich eingebunden. Sein Rand ist angesengt, und die Handschrift gehört nicht zu den bekannten Schülern Malrecs.*\n\nIn den Hörsälen spricht man gern von seiner letzten Vorlesung. Von dem, was er danach zu mir sagte, spricht niemand, denn ich habe es bis heute verschwiegen.\n\nIch fragte ihn, was er in der brennenden Stadt gesehen habe. Er sah lange auf die Kerze zwischen uns. Dann sagte er, ein Feuer sterbe nicht mit dem, was es verzehrt. Es sehe sich nach dem Nächsten um.\n\nDas ist das ganze Geheimnis. Fällt ein brennender Gegner, so erlischt die Glut nicht mit ihm. Sie springt weiter, wenn man sie lässt.\n\nUnd jedes Mal, wenn deine Flamme einen Kampf beendet, lässt sie etwas in dir zurück. Die Haut vergisst den Schmerz ein wenig. Die Hitze, die andere zurückweichen lässt, wird dir für kurze Zeit vertraut.\n\nMalrec nannte es keine Gabe. Er nannte es eine Schuld, die warm hält.\n\nTrag sie, wenn du musst. Aber denk an die kleine Flamme auf der letzten Seite und an den Namen, der danebensteht."
+      }
     },
     {
       "id": "edition-herbarium-valcrestis.08-alte-abschrift",
@@ -79,7 +87,11 @@
           "id": "giftzahn"
         }
       ],
-      "rumor": "Im Garten der giftigen Pflanzen im Hain soll eine ältere Abschrift versteckt sein."
+      "rumor": "Im Garten der giftigen Pflanzen im Hain soll eine ältere Abschrift versteckt sein.",
+      "afterword": {
+        "title": "Nachwort von fremder Hand – Der giftige Biss",
+        "text": "*Diese Seiten fehlen in der gedruckten Ausgabe. Die Schrift ist eng, die Tinte grünlich, und sie stammt nicht von Magistra Thalwen.*\n\nDie Magistra lehrt, das Gift zu erkennen und ihm auszuweichen. Darin hat sie recht. Doch sie hat nie einem Gegner gegenübergestanden, der doppelt so stark war wie sie.\n\nIch schon. Und ich habe von der Viper gelernt. Sie ist klein, sie ist leicht, und niemand fürchtet ihre Kraft. Man fürchtet ihren Zahn.\n\nBetrachte ihn genau. Er ist nicht nur spitz. Eine feine Rinne läuft in ihm hinab, und in dieser Rinne wartet, was den Kampf entscheidet.\n\nSo ließ ich meine Klinge ändern. Es ist nur eine kleine Rille, kaum breiter als ein Haar und unter dem Glanz des Stahls fast nicht zu sehen. Sie bewahrt den Auszug der Pflanzen, die in diesem Garten wachsen, bis die Schneide ihr Ziel findet.\n\nNicht jeder Hieb gibt etwas davon ab. Manchmal bleibt die Rille stumm. Aber dein Gegner weiß nicht, wann. Von nun an kann jeder Treffer ein giftiger Biss sein.\n\nUnd wer das Gift bereits im Blut trägt, den trifft der nächste Schlag umso tiefer. Die Pflanze erkennt, was ihr gehört.\n\nSchließ nun das Buch, und leg die Hand an deine Waffe. Spürst du es? Sie hat Zähne bekommen."
+      }
     }
   ],
   "anchorNotes": "ARK-054 ist im Ortsregister als geheimer Verbotener Bücherturm geführt und besitzt eine Kartenprojektion im Arkanum. Die registry-Geografie ist weiterhin als pending markiert; dieser Datensatz bindet den Buchanker an den vorhandenen Ort, setzt aber keinen neuen Spawn und erfindet keine Zugangsvoraussetzung. Königliche Schatzkammer (KRH-040) und Garten der giftigen Pflanzen (HAI-024) sind ebenso nur gebunden.",
