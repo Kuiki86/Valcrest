@@ -10,9 +10,12 @@ try{
  const write=(n,s)=>fs.writeFileSync(path.join(dir,n),s);
  const read=n=>fs.readFileSync(path.join(dir,n),'utf8');
  write('index.html',"<script>window.VC_BUILD='old';</script><script src=\"data/app/core.js\" data-vc-release-source></script><script src=\"data/x.js\"></script>");
- write('sw.js',"const V='vc-old';caches.open('vc-media');");
+ write('sw.js',"const V='vc-old';caches.open(V);");
  write('version.json',JSON.stringify({build:'old',other:1}));
+ fs.mkdirSync(path.join(dir,'data'));fs.mkdirSync(path.join(dir,'img/x'),{recursive:true});write('data/media.json','{}');write('img/a.webp','eins');write('img/x/b.png','zwei');write('img/notiz.txt','nein');
  stamp(dir,sha);
+ const m1=JSON.parse(read('data/media.json'));assert.deepEqual(Object.keys(m1),['img/a.webp','img/x/b.png']);
+ write('img/a.webp','drei');stamp(dir,sha);const m2=JSON.parse(read('data/media.json'));assert.notEqual(m2['img/a.webp'],m1['img/a.webp']);assert.equal(m2['img/x/b.png'],m1['img/x/b.png'],'unchanged file keeps its hash');
  assert(read('index.html').includes(sha));
  assert(read('index.html').includes('<script src="data/app/core.js?v='+sha.slice(0,12)+'" data-vc-release-source></script>'),'app script cache-busted');
  assert(read('index.html').includes('<script src="data/x.js"></script>'),'scripts without release marker untouched');

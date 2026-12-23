@@ -19,8 +19,10 @@ async function run(name,engine,options){
   res.setHeader('Cache-Control','no-store');
   if(p==='/sw.js'){
    res.setHeader('Content-Type','application/javascript');
-   return res.end(source.replace(/const V='[^']+'/,"const V='vc-"+builds[release]+"'").replaceAll("caches.open('vc-media')","caches.open(V)"));
+   return res.end(source.replace(/const V='[^']+'/,"const V='vc-"+builds[release]+"'"));
   }
+  // keep.webp has the same content in both releases, change.webp does not; test.webp has no hash.
+  if(p==='/data/media.json'){res.setHeader('Content-Type','application/json');return res.end(JSON.stringify({'img/keep.webp':'gleich','img/change.webp':'neu'+release}));}
   if(p==='/version.json'){res.setHeader('Content-Type','application/json');return res.end(JSON.stringify({build:builds[release]}));}
   if(p==='/'||p==='/index.html'){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end('<!doctype html><html><head><meta charset="utf-8"><title>Fixture</title>'+pwa.replace(/window\.VC_BUILD='[^']+'/,"window.VC_BUILD='"+builds[release]+"'")+'</head><body>release-'+release+'</body></html>');}
   res.setHeader('Content-Type','text/plain');
@@ -51,6 +53,8 @@ async function run(name,engine,options){
   assert.equal(await read('/img/test.webp'),'asset-0');
   assert.equal(await read('/img/test.webp'),'asset-0');
   assert.equal(hits.get('/img/test.webp'),1);
+  for(const f of ['keep','change'])for(let i=0;i<2;i++)assert.equal(await read('/img/'+f+'.webp'),'asset-0');
+  assert.equal(hits.get('/img/keep.webp'),1);
   assert.equal(JSON.parse(await read('/version.json')).build,builds[0]);
   offline=true;
   assert.equal(await read('/data/pz.js'),'asset-0');
@@ -94,6 +98,9 @@ async function run(name,engine,options){
   const media=await read('/img/test.webp');
   if(media!=='asset-1')console.error('Media diagnostic',JSON.stringify({media,hits:[...hits],cache:await page.evaluate(async()=>{const out={};for(const key of await caches.keys()){const cache=await caches.open(key);const hit=await cache.match('/img/test.webp');out[key]=hit?await hit.text():null;}return out;})}));
   assert.equal(media,'asset-1');
+  assert.equal(await read('/img/keep.webp'),'asset-0');assert.equal(hits.get('/img/keep.webp'),1,'unchanged image is not downloaded again after an update');
+  assert.equal(await read('/img/change.webp'),'asset-1','changed image is refreshed');assert.equal(hits.get('/img/change.webp'),2);
+  assert.deepEqual(await page.evaluate(async()=>(await(await caches.open('vcm-1')).keys()).map(r=>new URL(r.url).search).sort()),['?h=gleich','?h=neu1'],'old versions are removed');
   assert.equal(await read('/data/pz.js'),'asset-1');
   offline=true;
   await page.reload({waitUntil:'domcontentloaded'});
