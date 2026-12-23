@@ -1560,3 +1560,11 @@ Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
 - Antippen und Ziehen im Bild, Felder darunter als zweite Bedienung, alte Zeichnungen in „Weitere Experimente und Messreihen“.
 
 Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
+
+## 116 · Braukammer für Alchemica (23.12.2026, wie 108, 114 und 115)
+
+- Alle 18 Alchemica-Lehren auf einer gemeinsamen Bühne: Teilchen in Bewegung, Sieb, Magnet und Abdampfen, Waage, Lösen und Kristalle, ausgeglichene Gleichungen mit gezählten Atomen, Verdünnen, Destillieren, Ionen, Elektronenaustausch, galvanische Zelle, Elektrolyse, Rost, Katalysator als niedrigerer Berg, Reaktionskette, Trennspuren und Reinheit.
+- Mengen werden mit Minus und Plus direkt im Bild gestellt. Alle Zahlen kommen aus den unveränderten Lehren.
+- Die Spiele aus Entscheidung 112 (Molekülgitter, Laborwache) bleiben davon getrennt und freiwillig.
+
+Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
