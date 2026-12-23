@@ -16,7 +16,8 @@ def later(f):
     def go():
         for z in ZS[f.__name__]:
             (a, b), _, (rx, ry) = lage.ZONE[z]
-            c.save(); c.translate(*lage.off(z)); c.rectangle(a-rx, b-ry, 2*rx, 2*ry); c.clip(); f(); c.restore()
+            l = 440 if (f.__name__, z) == ('kroneside', 'palace') else a-rx     # keep neighbours out of the palace frame
+            c.save(); c.translate(*lage.off(z)); c.rectangle(l, b-ry, a+rx-l, 2*ry); c.clip(); f(); c.restore()
     TODO.append(go); return f
 def draw_landmarks():
     for f in TODO: f()
@@ -71,14 +72,14 @@ LM.update({'KRH-002':(512,102),'KRH-022':(470,80),'KRH-001':(452,168),'KRH-024':
  'KRH-042':(590,96),'KRH-044':(434,110),'KRH-055':(566,64),'KRH-038':(620,108),'KRH-052':(560,79),'KRH-039':(484,170),'KRH-041':(536,172),'KRH-016':(388,196),'KRH-004':(377,122),'KRH-005':(377,137)})
 @later
 def kroneside():
-    g = GR['turnier']; line(affinity.scale(g, .7, .55), INK, .5); seg(366, 208, 410, 184, RED, .8)
+    g = GR['turnier']; fill(g, LAWN); line(g, INK, .4); line(affinity.scale(g, .7, .55), INK, .5); seg(366, 208, 410, 184, RED, .8)
     for k in (-1, 1):
         f = rrect(388+k*11, 196+k*13*.9, 34, 4, -28); house(f, shade(RED, 1.1) if k < 0 else BLUE, 1.5)
     k = GR['kaserne']; fill(k, hx('#e9dcb8')); line(k, INK, .5)
     house(rrect(377, 118, 40, 9), hx('#7f8a93'), 3); house(rrect(361, 134, 8, 22), hx('#7f8a93'), 3); house(rrect(393, 134, 8, 22), hx('#7f8a93'), 3)
     for q in ((359,114),(395,114)): spire(*q, 4, hx('#6f7b88'), 3)
     gate(512, 191, 0, '')
-big('KRH-043', 606, 236, 26, 18, -14, RED, 4, extra=lambda x, y: dome(x, y, 5.5, GOLD)); big('KRH-050', 450, 246, 26, 13, 6, hx('#8895a3'), 4); big('KRH-046', 632, 196, 15, 15, 10, STONE, 3, extra=lambda x, y: dome(x, y, 5, hx('#9db4bd')))
+big('KRH-043', 606, 236, 26, 18, -14, RED, 4, extra=lambda x, y: dome(x, y, 5.5, GOLD)); big('KRH-050', 450, 246, 26, 13, 6, hx('#8895a3'), 4); big('KRH-046', 646, 210, 15, 15, 10, STONE, 3, extra=lambda x, y: dome(x, y, 5, hx('#9db4bd')))
 big('KRH-031', 372, 262, 20, 13, -8, hx('#8a6d5a'), 3); big('KRH-028', 664, 236, 20, 14, 24, BLUE, 4)
 tg = ell(350, 90, 19, 14, 20) if 'ell' in globals() else affinity.rotate(affinity.scale(Point(350, 90).buffer(1), 19, 14), 20)
 need(tg); LM['KRH-049'] = (350, 90)
