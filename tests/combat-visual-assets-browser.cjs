@@ -68,9 +68,9 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
   // Paket C: depth-sorted sprite layer outside clipped tiles (board mode).
   const lay=await page.evaluate(({SPRITE,MISSING})=>{
    const prod=globalThis.ValcrestCombatAssets;
-   globalThis.ValcrestCombatAssets={...prod,path:t=>["hay","oil","chandelier"].includes(t)?SPRITE:t==="bench"?MISSING:null};
+   globalThis.ValcrestCombatAssets={...prod,path:t=>["hay","water","chandelier"].includes(t)?SPRITE:t==="bench"?MISSING:null};
    const tiles=Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)}));
-   const arena={tiles,zones:[],objects:[{objectId:"hay",instanceId:"h1",x:1,y:1,hp:4,state:"intact"},{objectId:"bench",instanceId:"b1",x:2,y:2,hp:4,state:"intact"},{objectId:"crate",instanceId:"c1",x:3,y:3,hp:6,state:"intact"},{objectId:"oil",instanceId:"o1",x:0,y:4,hp:1,state:"intact"},{objectId:"chandelier",instanceId:"k1",x:4,y:0,hp:2,state:"intact"}]};
+   const arena={tiles,zones:[],objects:[{objectId:"hay",instanceId:"h1",x:1,y:1,hp:4,state:"intact"},{objectId:"bench",instanceId:"b1",x:2,y:2,hp:4,state:"intact"},{objectId:"crate",instanceId:"c1",x:3,y:3,hp:6,state:"intact"},{objectId:"water",instanceId:"o1",x:0,y:4,hp:1,state:"intact"},{objectId:"chandelier",instanceId:"k1",x:4,y:0,hp:2,state:"intact"}]};
    const before=JSON.stringify(arena);let cells="";
    for(let y=0;y<5;y++)for(let x=0;x<5;x++)cells+=`<button class="gt" id="bt-${x}-${y}" data-x="${x}" data-y="${y}" style="left:${50+(x-y)*10}%;top:${(x+y)*9.25+9.25}%">${vcTerrainVisual("",x,y,null,true,arena,true)}</button>`;
    let root=document.getElementById("layer-test");if(!root){root=document.createElement("div");root.id="layer-test";root.style.cssText="position:fixed;left:10px;top:120px;width:340px;z-index:99999";document.body.appendChild(root)}
