@@ -1568,3 +1568,10 @@ Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
 - Die Spiele aus Entscheidung 112 (Molekülgitter, Laborwache) bleiben davon getrennt und freiwillig.
 
 Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
+
+## 117 · Schmiedekammer für Materia (23.12.2026, wie 108, 114 bis 116)
+
+- Alle 14 Materia-Lehren auf einer gemeinsamen Bühne: Waage und Dichte, Kristallmuster, Hammer auf Oberfläche und Halterung, Lastfäden, Seil unter Zug, Kerbe im Glas, Legierungstiegel, Risse, Gefäß mit Ersatzteilen, Bindungen lösen, Wärmebehandlung, Verbundschichten, Ionengitter und die Hextech-Brücke als Meisterstück.
+- Alle Zahlen kommen aus den unveränderten Lehren, Bauteile lassen sich im Bild antippen.
+
+Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
