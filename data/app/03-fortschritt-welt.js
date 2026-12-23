@@ -180,7 +180,7 @@ async function spellcraftOpenNexus(){
  spellcraftNexusOpening=true;
  try{
   const host=await spellcraftNexusHost();if(!current()||$('#modal').classList.contains('on'))return;
-  modal('<h2>Arcane Nexus</h2><div id="vc-native-nexus"></div>');
+  modal('<h2>Arcane Nexus</h2><div id="vc-native-nexus"></div>');$('#modal').classList.add('nexus');
   const root=document.getElementById('vc-native-nexus'),shell=$('#modal'),box=$('#mbox');
   const active=()=>current()&&shell.classList.contains('on')&&box.contains(root);
   let mounted=null,view=host.read();
@@ -213,7 +213,7 @@ async function spellcraftOpenNexus(){
     else if(order?.reason==='developed')paragraph('Neuer Zauberkern erlernt: '+(CORES[order.reward.coreId]?.n??PROF_SPELLCRAFT[order.reward.coreId]?.name??order.reward.coreId)+'.');
     else if(order?.reason==='declined')paragraph('Heute kein Forschungsimpuls.');
     else if(order?.reason==='discovery-researched'){paragraph('Deine Forschungsarbeit ist abgeschlossen und gespeichert.');if(spellcraftCircleCandidates().length)btn('Dem Lehrmeister davon berichten',()=>{close();spellcraftCircleAsk().then(shown=>{if(!shown)toast('Dein Lehrmeister erkennt darin einen bekannten Zauber. Sieh im Liber Inventorum nach.')});});}
-    if(!order)paragraph('Das Nexus prüft dein Wissen und gibt dir höchstens einen Forschungsauftrag am Tag: einen neuen Zauber, Übung für einen bekannten oder den Anstoß zu einer eigenen Entdeckung. Eingesetzte Runen kosten Arkanstaub.');
+    if(!order){paragraph('Das Nexus antwortet dir einmal am Tag. Womit, weiß es erst, wenn du fragst.').className='nexus-voice';paragraph('Es kann dich zu einem neuen Zauber führen, einen bekannten stärken oder dich zu einer eigenen Entdeckung anstoßen. Runentafeln kosten Arkanstaub.');}
     if(view.drawStatus==='available')btn('Nexus befragen',()=>refresh(invoke('draw')));
     else paragraph('Am nächsten Spieltag wieder benutzbar.');
    }else if(order.stage==='opportunity'){
@@ -238,8 +238,8 @@ async function spellcraftOpenNexus(){
     else if(view.canComplete)btn('Zauberkern erlernen',()=>refresh(invoke('development')));
     else btn('Zur Forschungswerkstatt',()=>{close();if(spellcraftResearchEntryAvailable())spellcraftOpenResearchWorkshop();else toast('Suche den zuständigen Lehrmeister für deine Forschungsaufgaben.');});
    }else if(order.stage==='puzzles'){
-    paragraph(order.target?'Forschungsauftrag: '+(order.targetName??CORES[order.target]?.n??PROF_SPELLCRAFT[order.target]?.name??order.target):'Ersatzauftrag · drei Nexus-Prüfungen');
-    const frame=document.createElement('iframe');frame.title='Arcane Nexus – Forschungsprüfung';frame.style.cssText='width:100%;height:min(78vh,820px);border:0;display:block';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+    if(order.target)paragraph(order.targetName??CORES[order.target]?.n??PROF_SPELLCRAFT[order.target]?.name??order.target).className='nexus-target';
+    const frame=document.createElement('iframe');frame.title='Arcane Nexus – Forschungsprüfung';frame.className='nexus-frame';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
     frame.addEventListener('load',()=>{if(!active()||!root.contains(frame))return;try{
       const mount=frame.contentWindow?.mountValcrestNativeNexus;if(typeof mount!=='function')throw Error('NEXUS_VIEW');
       mounted=mount(view,{place:change=>{if(!active())throw Error('NEXUS_VIEW');const r=invoke('placement',{taskIndex:view.puzzle.index,change});view=r.view;return r;},
@@ -248,8 +248,8 @@ async function spellcraftOpenNexus(){
      }catch(e){status('Die Nexus-Prüfung konnte nicht geladen werden. Dein Auftrag bleibt gespeichert.');}});
     frame.src=new URL('integration/arcane-research/core/index.html',document.baseURI).href;root.append(frame);
    }
-   if(order&&['puzzles','development','discovery'].includes(order.stage))btn('Forschungsauftrag abbrechen',()=>{if(confirm('Forschungsauftrag abbrechen? Verbrauchtes Material bleibt verloren.'))refresh(invoke('abort'));},'ghost');
-   btn('Schließen',close,'ghost');
+   if(order&&['puzzles','development','discovery'].includes(order.stage))btn('Forschungsauftrag abbrechen',()=>{if(confirm('Forschungsauftrag abbrechen? Verbrauchtes Material bleibt verloren.'))refresh(invoke('abort'));},'nexus-abort');
+   btn('Schließen',close,'nexus-close');root.classList.toggle('nexus-playing',order?.stage==='puzzles');
   }
   paint();
   const observer=new MutationObserver(()=>{if(!active()){observer.disconnect();dispose();}});

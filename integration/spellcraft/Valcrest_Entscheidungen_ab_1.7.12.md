@@ -1823,3 +1823,19 @@ Tests: `virtue-deeds.test.mjs` (Grenzen, Wiederholung, Bonus), `squire-tugend-br
 Selbst festgelegt (bitte prüfen): alle Texte, die Worte der Stimme, das Wappen mit den Rissen, Namen und Bedingungen der vier Wege zurück, eine Tat bis Phase 2 und zwei ab Phase 3.
 
 Tests: `oath-crisis.test.mjs`, `squire-eid-browser.cjs` (echte Züge mit ersetztem Modell, 320 und 390 Pixel).
+
+## 138 · Das Nexus als ganze Seite (23.12.2026, Wunsch des Autors 23:42)
+
+„Zu viel Text am Anfang … das Spielfeld muss wichtigstes Element und groß im Bild sein. Was zu tun ist, sollte erst als Flüsterstimme im Kopf sein.“
+
+- Das Nexus öffnet als ganze Seite statt als Fenster. Während der Prüfung gibt es nichts zu scrollen.
+- **Spielfeld zuerst:** Der Ausschnitt richtet sich auf die spielbaren Felder. Ein Knopf wechselt zum ganzen Feld, Zoomen und Schieben bleiben. Versiegelte Steine sind blasser.
+- **Flüstern:** Zu jeder Prüfungsart gibt es einen kurzen Gedanken über dem Feld. Er verblasst nach acht Sekunden oder beim ersten Tippen und lässt sich noch einmal hören. Er sperrt nichts.
+- Der genaue Auftrag und die Beziehungen stehen im Buch, einem Blatt von unten.
+- **Vorräte als Symbole:** Arkanstaub violett, Bindungsessenz gold, Runentinte blau, Arkankristall türkis, jeweils mit dem Bestand. Fehlt etwas, ist das Symbol rot. Das Flüstern und ein Antippen sagen, wo es das gibt.
+- Kleine Knöpfe mit Symbol, nur „Prüfen“ ist hervorgehoben. „Aufgeben“ steht klein oben rechts.
+- Rätsel, Kosten, Prüfung, Belohnung und Speicherung sind unverändert. Die Vorschau im Admin-Labor behält ihre Ansicht.
+
+Selbst festgelegt (bitte prüfen): die zehn Flüstertexte, der kurze Text vor dem Befragen, Farben und Symbole.
+
+Tests: `nexus-vollbild-browser.cjs` (320 und 390 Pixel, Querformat, Rechner, iPad), `native-nexus-story-browser.cjs`, `browser_nexus_gestures.py`, `arcane-source-pin.contract.cjs`.
