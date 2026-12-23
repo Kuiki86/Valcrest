@@ -1586,6 +1586,7 @@ function vcFolioMount(q){
   prev.disabled=index===0;next.disabled=index+step>last;
   root.dataset.folioIndex=String(index);root.dataset.folioPages=String(layout.pages.length);
   q.folioAnchor=anchor||layout.pages[raw].anchor;
+  libEdSeen(q,layout.pages.slice(index,index+step),layout);
  }
  function turn(target,animate=true,anchor=null){
   if(!active()||!layout||leaf)return;
@@ -1745,6 +1746,32 @@ const LIB_BOOKS=Object.freeze([
  {id:"book-bestiarium-valcrestis.01-bestiae-silvestres",s:'bestiarium-valcrestis',n:'I',t:"Bestiae Silvestres",f:"texts/bestiarium-valcrestis/01_Bestiae_Silvestres.md",p:[['gildenring',/buchhändler/]]}
 ]);
 const LIB_BY=Object.freeze(Object.fromEntries(LIB_BOOKS.map(b=>[b.id,b])));
+// Special editions (special-editions.json): the same text as the ordinary volume, found at one
+// place after the ordinary volume has been opened. Reading every chapter allows one award.
+let libEditions=null,libEditionsRun=null;
+function libEditionsLoad(){
+ if(libEditions||libEditionsRun)return libEditionsRun;
+ return libEditionsRun=(async()=>{
+  const at=f=>new URL(f,document.baseURI).href;
+  const [res,cat,mod]=await Promise.all([fetch(at(LIB_BASE+'special-editions.json')),import(at('integration/squire/book-catalog.mjs')),import(at('integration/squire/book-special-editions.mjs'))]);
+  if(!res.ok)throw Error('LIB_HTTP');
+  const m=await res.json(),planner=mod.createBookSpecialEditions({titles:LIB_BOOKS.map(b=>({id:b.id,name:b.t,pages:[{id:'p01',text:b.t}],secrets:[]})),editions:[]},m,{createCatalog:cat.createBookCatalog,isRewardRegistered:(kind,id)=>kind==='echo'&&Object.hasOwn(ECHO,id)});
+  const by={};
+  for(const e of m.editions){const l=m.locations.find(l=>l.id===e.locationId),b=LIB_BY[e.titleId];by[e.id]={...b,id:e.id,ed:e,loc:l,rx:new RegExp(l.scenePattern,'i')}}
+  libEditions={planner,by};
+  if(U.screen==='game'&&U.view==='story'&&S?.log?.some(x=>x.books?.some(id=>by[id])))render();
+ })().catch(e=>{console.warn('Sonderausgaben nicht geladen',String(e))}).finally(()=>{libEditionsRun=null});
+}
+setTimeout(libEditionsLoad,0); // ready before the first search; retried there if it failed
+function libGet(id){return LIB_BY[id]||libEditions?.by[id]||null}
+const libEdKey=b=>'book:hero:'+b.id+':'+b.ed.rewards[0].kind+':'+b.ed.rewards[0].id;
+const libEdDone=b=>rc11Known('mastery',libEdKey(b));
+const libEdOwned=b=>{const h=H(),k=b.ed.rewards[0].id;return h.echoes.includes(k)||(h.echoBook||[]).includes(k)};
+function libEdHere(){
+ if(!libEditions){void libEditionsLoad();return []}
+ const ort=vcPlace();if(!ort)return [];
+ return Object.values(libEditions.by).filter(b=>b.loc.worldLocationId===S.loc&&b.rx.test(ort)&&(!b.loc.accessRuleId.startsWith('location-discovery:')||libGateOpen(b.loc.sublocationId))&&S.libRead?.[b.ed.titleId]&&!libEdDone(b)&&!libEdOwned(b));
+}
 const LIB_RX_SEARCH=/(such|stöber|umseh|umschau|(sehe?|schaue?) mich um|recherch|blätter|regal|bücher|\bbuch\b|lektüre|lesestoff|schmöker|schriften|folianten)/i;
 function libSearchIntent(a){return !!a&&(a.kind==='free'||a.kind==='option')&&!S.combat&&LIB_RX_SEARCH.test(String(a.say||a.text||''))}
 function libGateOpen(id){try{return (S.locationKnowledge?.discovered||[]).includes(id)}catch(_){return false}}
@@ -1753,13 +1780,13 @@ function libGateOpen(id){try{return (S.locationKnowledge?.discovered||[]).includ
 function libHere(){const ort=vcPlace();if(!ort)return [];return LIB_BOOKS.map(b=>{if(b.g&&!libGateOpen(b.g))return null;const hit=b.p.filter(([d,rx])=>(d==='*'||d===S.loc)&&rx.test(ort));return hit.length?{b,pr:hit.some(s=>s!==LIB_ARK_SHELF)?0:1}:null}).filter(Boolean)}
 // Unread before read, then least often offered, then catalogue order. Deterministic,
 // so the prompt hint and the shown covers agree for the same turn.
-function libPick(){const read=S.libRead||{},seen=S.libSeen||{};return libHere().map((h,i)=>({...h,i})).sort((x,y)=>(read[x.b.id]?1:0)-(read[y.b.id]?1:0)||x.pr-y.pr||(seen[x.b.id]||0)-(seen[y.b.id]||0)||x.i-y.i).slice(0,3).map(x=>x.b.id)}
+function libPick(){const eds=libEdHere().map(b=>b.id),read=S.libRead||{},seen=S.libSeen||{};return libHere().map((h,i)=>({...h,i})).sort((x,y)=>(read[x.b.id]?1:0)-(read[y.b.id]?1:0)||x.pr-y.pr||(seen[x.b.id]||0)-(seen[y.b.id]||0)||x.i-y.i).map(x=>x.b.id).reduce((o,id)=>o.length<3?[...o,id]:o,eds)}
 function libFind(a){return libSearchIntent(a)?libPick():[]}
-function libDM(a){try{const ids=libFind(a);if(!ids.length)return'';return '\n\nBÜCHERFUND (vom Spiel festgelegt): Sucht die Figur hier, findet sie genau diese Bücher: '+ids.map(id=>'„'+LIB_BY[id].t+'“ ('+LIB_SERIES[LIB_BY[id].s].n+')').join(', ')+'. Erwähne den Fund kurz. Erfinde keine weiteren Titel, keinen Inhalt und keine Belohnung; das Spiel zeigt die Bücher selbst zum Lesen an.'}catch(_){return''}}
+function libDM(a){try{const ids=libFind(a);if(!ids.length)return'';return '\n\nBÜCHERFUND (vom Spiel festgelegt): Sucht die Figur hier, findet sie genau diese Bücher: '+ids.map(id=>{const b=libGet(id);return (b.ed?'eine seltene alte Abschrift von ':'')+'„'+b.t+'“ ('+LIB_SERIES[b.s].n+')'}).join(', ')+'. Erwähne den Fund kurz. Erfinde keine weiteren Titel, keinen Inhalt und keine Belohnung; das Spiel zeigt die Bücher selbst zum Lesen an.'}catch(_){return''}}
 function libRecord(e,a,ch){const ids=libFind(a);if(!ids.length||!e)return;e.books=ids;S.libSeen=S.libSeen||{};for(const id of ids)S.libSeen[id]=(S.libSeen[id]||0)+1;ch.push(['Bücher entdeckt: '+ids.length,1])}
 // Pictogram covers by the author (assets/ui_v2/book-covers/<Reihe>_<Band>.svg).
 function libCoverSrc(b){return 'assets/ui_v2/book-covers/'+LIB_SERIES[b.s].n.replace(' ','_')+'_'+b.n+'.svg'}
-function libCoversHtml(ids){const list=(ids||[]).filter(id=>LIB_BY[id]).slice(0,3);if(!list.length)return'';return '<div class="libshelf" role="list" aria-label="Gefundene Bücher">'+list.map(id=>{const b=LIB_BY[id],s=LIB_SERIES[b.s],read=S.libRead?.[id];return '<button type="button" role="listitem" class="libcover'+(read?' read':'')+'" data-a="libOpen" data-v="'+esc(id)+'" aria-label="Buch öffnen: '+esc(b.t)+' ('+esc(s.n)+', Band '+esc(b.n)+')"><img src="'+esc(libCoverSrc(b))+'" alt="" width="84" height="116" decoding="async"><span class="lc-t">'+esc(b.t)+'</span>'+(read?'<span class="lc-read">gelesen</span>':'')+'</button>'}).join('')+'</div>'}
+function libCoversHtml(ids){if(!libEditions&&ids?.some(id=>!LIB_BY[id]))void libEditionsLoad();const list=(ids||[]).filter(libGet).slice(0,3);if(!list.length)return'';return '<div class="libshelf" role="list" aria-label="Gefundene Bücher">'+list.map(id=>{const b=libGet(id),s=LIB_SERIES[b.s],read=b.ed?libEdDone(b):S.libRead?.[id];return '<button type="button" role="listitem" class="libcover'+(b.ed?' rare':'')+(read?' read':'')+'" data-a="libOpen" data-v="'+esc(id)+'" aria-label="Buch öffnen: '+esc(b.t)+(b.ed?', alte Abschrift':'')+' ('+esc(s.n)+', Band '+esc(b.n)+')"><img src="'+esc(libCoverSrc(b))+'" alt="" width="84" height="116" decoding="async"><span class="lc-t">'+esc(b.t)+'</span>'+(read?'<span class="lc-read">gelesen</span>':b.ed?'<span class="lc-read lc-rare">alte Abschrift</span>':'')+'</button>'}).join('')+'</div>'}
 function libAllowed(){return U.screen==='game'&&!!S&&!S.combat&&!S.suspendedCombat&&!U.busy&&!U.play&&!S.rc11Narrative?.vision}
 function vcBookCurrent(q){if(!q)return false;if(q.kind==='admin-manuscript')return devManuscriptCurrent(q);return q.kind==='library'&&U.book===q&&U.view==='book'&&q.owner===S&&libAllowed()}
 // Chapters are "##"; the Obscura volumes have a single "##" volume line and "###" chapters.
@@ -1774,24 +1801,24 @@ function libParse(text,title=''){
 }
 function libChapters(text,title){return libParse(text,title).chapters}
 async function libOpen(id){
- const b=LIB_BY[id];if(!b||!libAllowed())return;
+ const b=libGet(id);if(!b||!libAllowed())return;
  const q={kind:'library',loading:true,owner:S,id};
  if(U.view==='story'){U.storyY=scrollY;nfiPush('tab')}
  U.view='book';U.book=q;render();scrollTo(0,0);
  try{
-  const r=await fetch(new URL(LIB_BASE+b.f,document.baseURI));if(!r.ok)throw Error('LIB_HTTP');
+  const [r]=await Promise.all([fetch(new URL(LIB_BASE+b.f,document.baseURI)),libEditionsLoad()]);if(!r.ok)throw Error('LIB_HTTP');
   const text=await r.text();if(!/^\uFEFF?# /.test(text))throw Error('LIB_CONTENT');
   const {front,chapters}=libParse(text,b.t);if(!chapters.length)throw Error('LIB_EMPTY');
   if(!vcBookCurrent(q))return;
-  q.manuscript={id:b.id,title:b.t,front,chapters,subtitle:LIB_SERIES[b.s].n+' · Band '+b.n,notes:front.split(/\n\s*\n|\n/).map(t=>t.replace(/[*_]/g,'').trim()).filter(Boolean).slice(0,4)};q.loading=false;
-  if(!S.libRead?.[id]){S.libRead={...(S.libRead||{}),[id]:S.day};save()}
+  q.manuscript={id:b.id,title:b.t,front,chapters,subtitle:LIB_SERIES[b.s].n+' · Band '+b.n+(b.ed?' · Alte Abschrift':''),notes:front.split(/\n\s*\n|\n/).map(t=>t.replace(/[*_]/g,'').trim()).filter(Boolean).slice(0,4)};q.loading=false;
+  if(!b.ed&&!S.libRead?.[id]){S.libRead={...(S.libRead||{}),[id]:S.day};save()}
   render();
  }catch(e){if(vcBookCurrent(q)){q.loading=false;q.error=true;render()}}
 }
 function libView(q){
  const back='<div class="row noprint" style="justify-content:space-between"><button class="ghost sm" data-a="tab" data-v="story">← Zurück</button></div>';
  if(!vcBookCurrent(q))return '<p>Dieses Buch kann gerade nicht gelesen werden.</p><button data-a="tab" data-v="story">Zurück</button>';
- const b=LIB_BY[q.id],s=LIB_SERIES[b.s];
+ const b=libGet(q.id),s=LIB_SERIES[b.s];
  if(q.loading)return back+'<p role="status">„'+esc(b.t)+'“ wird geladen …</p>';
  if(q.error||!q.manuscript)return back+'<p role="alert">Das Buch konnte nicht geladen werden.</p><button data-a="libOpen" data-v="'+esc(b.id)+'">Erneut versuchen</button>';
  const m=q.manuscript;
@@ -1801,7 +1828,48 @@ function libView(q){
  const spread='<div class="folio-holder noprint"><div class="folio-stage" aria-label="Aufgeschlagenes Buch" tabindex="0"><div class="folio-paper" aria-hidden="true"></div>'+field('folio-left')+field('folio-right')+field('folio-measure')+'</div></div>';
  const toolbar=back.replace('</div>','<button type="button" class="folio-contents" data-folio-nav="contents">Inhalt</button></div>');
  queueMicrotask(()=>vcFolioMount(q));
- return '<div class="folio-reader" data-folio-reader>'+toolbar+spread+controls+source+'</div>';
+ return '<div class="folio-reader" data-folio-reader>'+toolbar+spread+controls+source+libStatusHtml(q)+'</div>';
+}
+// Status line under the reader: progress and completion of a special edition, or on the
+// ordinary volume the rumour that one exists.
+function libStatusHtml(q){
+ const b=libGet(q.id),row=x=>'<div class="row noprint" data-lib-status>'+x+'</div>';
+ if(!b.ed){const e=Object.values(libEditions?.by||{}).find(e=>e.ed.titleId===b.id);return e&&!libEdDone(e)&&!libEdOwned(e)?row('<span class="small mute">'+esc(e.ed.rumor)+'</span>'):''}
+ const n=q.manuscript.chapters.length,read=libEdChapters(q).length,done=libEdDone(b),own=!done&&libEdOwned(b);
+ return row('<button class="pri" data-a="libFinish" '+(done||own||read<n?'disabled':'')+'>'+(done?'Lektüre abgeschlossen':'Lektüre abschließen')+'</button><span class="small mute">'+(done?'Das Echo dieser Abschrift ist bereits auf dich übergegangen.':own?'Du trägst das Echo dieser Abschrift bereits.':'Gelesen: '+read+' von '+n+' Kapiteln')+'</span>');
+}
+function libEdChapters(q){const ids=q.manuscript.chapters.map(c=>c.id);return (S.libEd?.[q.id]||[]).filter(id=>ids.includes(id))}
+// Called for every page the reader shows. A chapter counts once the end of each of its
+// paragraphs has been on screen, so jumping to the last page is not reading.
+function libEdSeen(q,pages,layout){
+ const b=q.kind==='library'&&libGet(q.id);if(!b?.ed||libEdDone(b)||libEdOwned(b))return;
+ const seen=q.seen=q.seen||{},have=new Set(libEdChapters(q)),before=have.size;
+ for(const p of pages){if(p?.kind!=='chapter')continue;const blocks=layout.chapters.find(c=>c.id===p.id).blocks,set=seen[p.id]=seen[p.id]||new Set();
+  for(const x of p.ranges)if(x.end===blocks[x.block].textContent.length)set.add(x.block);
+  if(set.size===blocks.length)have.add(p.id)}
+ if(have.size===before)return;
+ S.libEd={...(S.libEd||{}),[q.id]:[...have]};save();libStatusUpdate(q);
+}
+function libStatusUpdate(q){const el=document.querySelector('[data-lib-status]');if(el&&vcBookCurrent(q))el.outerHTML=libStatusHtml(q)}
+function libFinish(){
+ const q=U.book,b=q&&libGet(q.id);
+ if(!vcBookCurrent(q)||q.kind!=='library'||!q.manuscript||!b?.ed||!libEditions||S.pending||S.talk||S.persistPending||U.saveConflict||libEdDone(b)||libEdOwned(b)||libEdChapters(q).length<q.manuscript.chapters.length)return;
+ if(vcSaveFork(lkey(U.slot))||saveGuard(lkey(U.slot)))return;
+ const rc=globalThis.VC_RC11,P=persistInit(),key=libEdKey(b),item={uid:'lib:'+b.id,def:b.ed.titleId,editionId:b.id};
+ const plan=libEditions.planner.planFirstRead(item,{verified:true,eligible:true,completed:true,consumed:false,itemUid:item.uid,eventId:'read:'+b.id,characterId:'hero',runId:P.run_id,revision:P.revision},libEdDone(b)?[key]:[]);
+ const g=plan.ok&&plan.grants.length===1&&plan.grants[0];
+ if(!g||g.kind!=='echo'||g.receiptKey!==key){toast('Lektüre konnte nicht vermerkt werden. Bitte Buch neu öffnen.');return}
+ const r=tx(key,{context:'native-book-read',editionId:b.id,echo:g.id},()=>{
+  const next=rc.knowledgeTransition(S.rc11Knowledge,{hostConfirmed:true,success:true,context:'native-book-read',knowledgeId:key},BOOK_READ_RULE);
+  if(!rc.hasKnowledge(next,'mastery',key))throw Error('BOOK_KNOWLEDGE_REJECTED');
+  S.rc11Knowledge=next;
+  S.log.push({who:'sys',text:'Lektüre abgeschlossen: „'+b.t+'“, alte Abschrift.'});
+  offerEcho(g.id,'der alten Abschrift');
+  return {editionId:b.id,echo:g.id};
+ },{rev:plan.revision});
+ if(r.status!=='ok'){U.echoOffer=null;toast('Lektüre konnte nicht vermerkt werden. Bitte Buch neu öffnen.');return}
+ // Close the book: the full-screen reader would cover the echo message and the slot choice.
+ U.view='story';U.book=null;save();render();nfiPop('tab');scrollToLast();
 }
 function devManuscriptView(q){
  const back='<div class="row noprint" style="justify-content:space-between"><button class="ghost sm" data-a="tab" data-v="story">← Zurück</button><button class="sm pri" data-a="bookPrint">Drucken oder als PDF sichern</button></div>';
