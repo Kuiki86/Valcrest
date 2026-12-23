@@ -1,0 +1,255 @@
+"""Draws the Valcrest city plan (parchment, ink and watercolour) from stadt.pkl."""
+import pickle, math, random, sys
+import numpy as np, cairocffi as C
+from PIL import Image, ImageFilter
+from shapely.geometry import Polygon, LineString, Point, box
+from shapely.ops import unary_union
+from shapely import affinity
+from shapely.prepared import prep
+D = pickle.load(open('stadt.pkl', 'rb'))
+SZ = int(sys.argv[1]) if len(sys.argv) > 1 else 3600
+S = SZ/1000
+random.seed(7); rng = np.random.default_rng(7)
+INK = (.20, .145, .095)
+def hx(h): h = h.lstrip('#'); return tuple(int(h[i:i+2], 16)/255 for i in (0, 2, 4))
+def mix(a, b, t): return tuple(x+(y-x)*t for x, y in zip(a, b))
+def shade(c, f): return tuple(max(0, min(1, x*f)) for x in c)
+srf = C.ImageSurface(C.FORMAT_ARGB32, SZ, SZ); c = C.Context(srf); c.scale(S, S); c.set_line_join(C.LINE_JOIN_ROUND); c.set_line_cap(C.LINE_CAP_ROUND)
+def rgb(col, a=1): c.set_source_rgba(*col, a)
+def ring(p, close=True):
+    c.move_to(*p[0])
+    for q in p[1:]: c.line_to(*q)
+    if close: c.close_path()
+def path(g):
+    for p in getattr(g, 'geoms', [g]):
+        if p.is_empty or p.geom_type != 'Polygon': continue
+        ring(p.exterior.coords)
+        for i in p.interiors: ring(i.coords)
+def fill(g, col, a=1): path(g); c.set_fill_rule(C.FILL_RULE_EVEN_ODD); rgb(col, a); c.fill()
+def line(g, col, w, a=1, dash=None):
+    for p in getattr(g, 'geoms', [g]):
+        if p.is_empty: continue
+        if p.geom_type == 'Polygon': path(p)
+        elif p.geom_type == 'LineString': ring(p.coords, False)
+    rgb(col, a); c.set_line_width(w); c.set_dash(dash or []); c.stroke(); c.set_dash([])
+def seg(x1, y1, x2, y2, col, w, a=1): c.move_to(x1, y1); c.line_to(x2, y2); rgb(col, a); c.set_line_width(w); c.stroke()
+def disc(x, y, r, col, a=1): c.arc(x, y, r, 0, 2*math.pi); rgb(col, a); c.fill()
+def circ(x, y, r, col, w, a=1): c.arc(x, y, r, 0, 2*math.pi); rgb(col, a); c.set_line_width(w); c.stroke()
+def glow(x, y, r, col, a):
+    g = C.RadialGradient(x, y, 0, x, y, r); g.add_color_stop_rgba(0, *col, a); g.add_color_stop_rgba(1, *col, 0); c.set_source(g); c.arc(x, y, r, 0, 7); c.fill()
+SUN = (-.62, -.78)
+def rrect(cx, cy, w, h, rot=0): return affinity.rotate(box(cx-w/2, cy-h/2, cx+w/2, cy+h/2), rot, origin=(cx, cy))
+
+# ---------------- land, fields, sea ----------------
+LAND, CITY = hx('#d9cc9c'), hx('#e4d4a9')
+rgb(LAND); c.paint()
+city, river, sea, brook, lake = D['city'], D['river'], D['sea'], D['brook'], D['lake']
+outside = box(-10, -10, 1010, 1010).difference(city.buffer(12)).difference(sea.buffer(6)).difference(river.buffer(4))
+for _ in range(420):   # strip fields beyond the wall
+    x, y = random.uniform(-10, 1010), random.uniform(-10, 900); f = rrect(x, y, random.uniform(22, 46), random.uniform(14, 30), random.choice([12, 14, 96, 100, -20, -24])+random.uniform(-3, 3))
+    f = f.intersection(outside)
+    if f.is_empty or f.area < 90: continue
+    col = mix(hx(random.choice(['#cfc489', '#bcbf82', '#dccb91', '#c9b77d', '#b3b87e'])), LAND, .05); fill(f, col); line(f, INK, .28, .42)
+    m = f.minimum_rotated_rectangle.exterior.coords; a = math.atan2(m[1][1]-m[0][1], m[1][0]-m[0][0])
+    for k in range(-14, 15):
+        o = k*2.4; l = LineString([(x-math.sin(a)*o-60*math.cos(a), y+math.cos(a)*o-60*math.sin(a)), (x-math.sin(a)*o+60*math.cos(a), y+math.cos(a)*o+60*math.sin(a))]).intersection(f)
+        if not l.is_empty: line(l, INK, .16, .16)
+WATER, DEEP = hx('#7fa9a6'), hx('#4f7f86')
+def water(g, step=5):
+    fill(g, WATER)
+    for k in range(1, 7): fill(g.buffer(-k*step), DEEP, .11)
+    line(g, INK, .9, .85)
+    for k, a in ((1.7, .42), (3.6, .28), (6, .18), (9, .12)): line(g.buffer(-k), INK, .32, a)
+allw = unary_union([sea, river]); fill(allw, WATER)
+for k in range(1, 7): fill(sea.buffer(-k*14), DEEP, .11)
+for k in range(1, 5): fill(allw.buffer(-k*2.6), DEEP, .10)
+line(allw, INK, .9, .85)
+for k, a in ((1.7, .42), (3.6, .28), (6, .18), (9, .12)): line(allw.buffer(-k), INK, .32, a)
+for _ in range(520):
+    x, y = random.uniform(0, 1000), random.uniform(830, 1000)
+    if sea.buffer(-14).contains(Point(x, y)):
+        w = random.uniform(3, 7); c.move_to(x-w, y); c.curve_to(x-w/2, y-1.8, x-w/4, y-1.8, x, y); c.curve_to(x+w/4, y-1.8, x+w/2, y-1.8, x+w, y); rgb(INK, .22); c.set_line_width(.35); c.stroke()
+
+# city ground
+fill(affinity.translate(city, 2.4, 3).difference(allw), INK, .22)
+fill(city.difference(allw), CITY)
+TINT = {'hain':'#a9b878','kronhuegel':'#d3cfa2','arkanum':'#c9c8b4','tempel':'#e6dcbc','steinbezirk':'#dfcba0','gildenring':'#e2c998','messing':'#cdb48c','gosse':'#c4b08a','hafen':'#dcc79a'}
+for d, b in D['blocks']: fill(b, hx(TINT[d]))
+
+# relief: hachures below the crown hill, the grove and the academy terrace
+def hachure(pts, inner, n, L, a=.55):
+    l = LineString(pts)
+    for i in range(n):
+        t = i/n; p, q = l.interpolate(t, normalized=True), l.interpolate(min(1, t+.004), normalized=True)
+        dx, dy = q.x-p.x, q.y-p.y; m = math.hypot(dx, dy) or 1; nx, ny = -dy/m*inner, dx/m*inner; k = L*random.uniform(.55, 1.15)
+        seg(p.x, p.y, p.x+nx*k, p.y+ny*k, INK, random.uniform(.3, .75), a)
+
+import hoehe
+from skimage import measure
+Z = hoehe.build(D); np.save('hoehe.npy', Z.astype(np.float32))
+gy, gx = np.gradient(hoehe.gaussian_filter(Z, 5)); sh = -(gx*SUN[0]+gy*SUN[1]); sh = -sh*1.0
+def shade_ground():
+    for pos in (True, False):
+        m = np.clip((sh if pos else -sh)*.62, 0, .46); m[Z <= 0] = 0
+        al = np.asarray(Image.fromarray((m*255).astype(np.uint8)).resize((SZ, SZ), Image.BICUBIC)); st = C.ImageSurface.format_stride_for_width(C.FORMAT_A8, SZ); buf = np.zeros((SZ, st), np.uint8); buf[:, :SZ] = al
+        ms = C.ImageSurface.create_for_data(bytearray(buf.tobytes()), C.FORMAT_A8, SZ, SZ, st)
+        c.save(); c.identity_matrix(); rgb((1, .97, .84) if pos else (.24, .17, .12)); c.mask_surface(ms, 0, 0); c.restore()
+CONT = {}
+for lev in range(10, 160, 5):
+    CONT[lev] = [np.array([(q[1], q[0]) for q in measure.approximate_polygon(k, .35)]) for k in measure.find_contours(Z, lev) if len(k) > 40]
+SL = np.hypot(gx, gy)
+def cliffs():
+    for lev, ls in CONT.items():
+        for l in ls:
+            L = LineString(l)
+            for i in range(int(L.length/2.1)):
+                p = L.interpolate(i*2.1); xi, yi = int(min(999, p.x)), int(min(999, p.y)); g = SL[yi, xi]
+                if g < .33 or allw.contains(p): continue
+                k = min(9, 9*g)*random.uniform(.6, 1.15); seg(p.x, p.y, p.x-gx[yi, xi]/g*k, p.y-gy[yi, xi]/g*k, INK, random.uniform(.25, .3+.7*min(1, g)), min(.6, g*.8))
+# parks, courtyards, woods
+GREEN = [hx(h) for h in ('#7f9a58', '#8aa35f', '#6f8c50', '#97ab69', '#7b9462')]
+def tree(x, y, r, col=None):
+    col = col or random.choice(GREEN)
+    disc(x+r*.38, y+r*.45, r, INK, .25)
+    pts = [(x+r*(1+random.uniform(-.16, .16))*math.cos(t), y+r*(1+random.uniform(-.16, .16))*math.sin(t)) for t in np.linspace(0, 2*math.pi, 9, endpoint=False)]
+    ring(pts); rgb(col); c.fill_preserve(); rgb(INK, .75); c.set_line_width(.26); c.stroke()
+    disc(x-r*.25, y-r*.3, r*.45, shade(col, 1.2), .7)
+def wood(g, dens, r0, r1, cols=None, keep=None):
+    b = g.bounds; pg = prep(g.buffer(-r0*.6)); n = int(g.area*dens); L = []
+    for _ in range(n*4):
+        if len(L) >= n: break
+        p = (random.uniform(b[0], b[2]), random.uniform(b[1], b[3]))
+        if pg.contains(Point(p)) and not (keep and keep(p)) and all((p[0]-q[0])**2+(p[1]-q[1])**2 > (r0*1.25)**2 for q in L[-400:]): L.append(p)
+    for x, y in sorted(L, key=lambda q: q[1]): tree(x, y, random.uniform(r0, r1), random.choice(cols) if cols else None)
+LAWN = hx('#b4bf83')
+for d, y, k in D['yards']:
+    if k == 'wald': fill(y, hx('#97ab6b'))
+    elif k == 'park': fill(y, LAWN); line(y, INK, .22, .35)
+    else: fill(y, mix(hx(TINT[d]), hx('#a9b277'), .28 if d != 'messing' else .05))
+GR = {k: v[0] for k, v in D['grounds'].items()}
+for k, (g, kind) in D['grounds'].items():
+    g = g.difference(river.buffer(5))
+    if kind == 'green': fill(g, LAWN); line(g, INK, .35, .6)
+    elif kind == 'campus': fill(g, hx('#bcc58e') if k == 'palace' else hx('#b9c3a0')); line(g, INK, .5, .7)
+    else: fill(g, hx('#efe2be')); line(g, INK, .4, .75)
+
+# streets
+ST = hx('#f1e5c3')
+shade_ground(); cliffs()
+for r in (1, 2, 3): line(D['roadpoly'][r], INK, .75, .5)
+for r in (1, 2, 3): fill(D['roadpoly'][r], ST)
+for k, (g, kind) in D['grounds'].items():
+    if kind == 'plaza':
+        g = g.difference(river.buffer(5)); fill(g, hx('#efe2be'))
+        x, y = g.centroid.coords[0]
+        c.save(); path(g); c.clip()
+        for q in np.arange(5, 46, 4.2): line(affinity.scale(g, q/46, q/46, origin=(x, y)), INK, .2, .25)
+        c.restore()
+
+water(unary_union([brook, affinity.scale(Point(318, 390).buffer(1), 11, 8)]), .8); water(lake, 4)
+# ---------------- houses ----------------
+ROOF = {'steinbezirk':['#a8553c','#b4634a','#9c4c38','#b87350','#8f5a45'],'gildenring':['#a9713f','#96603b','#8c5236','#b88149','#6d7a63'],'messing':['#8a6a4c','#7b5e49','#9a7148','#a77c45','#6f6a62'],
+ 'gosse':['#8a7156','#7c6650','#96785a','#6f6259','#857a69','#9a6a4e'],'hafen':['#b06a48','#a35d43','#8a6d5a','#6f7f83','#b97f55'],'tempel':['#b9a67c','#a89a7c','#8fa08d','#b58a5e','#c0ad84'],
+ 'kronhuegel':['#5f7390','#6d7f96','#536884','#8593a0'],'arkanum':['#6b6d97','#75799c','#5c648c'],'hain':['#8d7450','#7d6a48','#94835a']}
+def roof(p, col, h=1.0, hip=True):
+    mr = p.minimum_rotated_rectangle; q = list(mr.exterior.coords)[:4]
+    if math.dist(q[0], q[1]) < math.dist(q[1], q[2]): q = q[1:]+q[:1]
+    a, b, cc, d = q; L, wd = math.dist(a, b), math.dist(b, cc)
+    m1 = ((a[0]+d[0])/2, (a[1]+d[1])/2); m2 = ((b[0]+cc[0])/2, (b[1]+cc[1])/2); ux, uy = (m2[0]-m1[0])/L, (m2[1]-m1[1])/L
+    i = min(wd*.5, L*.3) if hip else 0; r1 = (m1[0]+ux*i, m1[1]+uy*i); r2 = (m2[0]-ux*i, m2[1]-uy*i)
+    faces = [((a, b, r2, r1), (uy, -ux)), ((cc, d, r1, r2), (-uy, ux))]
+    if hip: faces += [((b, cc, r2), (ux, uy)), ((d, a, r1), (-ux, -uy))]
+    ctr = mr.centroid
+    c.save(); path(p); c.clip()
+    for f, n in faces:
+        fx = sum(t[0] for t in f)/len(f)-ctr.x; fy = sum(t[1] for t in f)/len(f)-ctr.y
+        if n[0]*fx+n[1]*fy < 0: n = (-n[0], -n[1])
+        ring(f); rgb(shade(col, 1.0+.24*(n[0]*SUN[0]+n[1]*SUN[1]))); c.fill()
+    c.restore()
+    seg(*r1, *r2, INK, .24, .6)
+    if hip:
+        for s, t in ((a, r1), (d, r1), (b, r2), (cc, r2)): seg(*s, *t, INK, .16, .4)
+    line(p, INK, .34, .85)
+def cast(p, h, a=.30): fill(affinity.translate(p, h*.62, h*.78), INK, a)
+def house(p, col, h=1.6, hip=True): cast(p, h); roof(p, col, h, hip)
+def wallrun(pts, w, gaps):
+    l = LineString(pts);
+    for gx, gy in gaps: l = l.difference(Point(gx, gy).buffer(7))
+    l = l.difference(river.buffer(2))
+    line(affinity.translate(l, 2.2, 2.8), INK, w+1, .3); line(l, INK, w+1.1); line(l, hx('#b9a88a'), w); line(l, hx('#d8c9a6'), w*.42)
+    for p in getattr(l, 'geoms', [l]):
+        n = max(1, int(p.length/42))
+        for i in range(n+1): tower(*p.interpolate(i/n, normalized=True).coords[0], 4.1)
+def tower(x, y, r, col=None):
+    disc(x+r*.5, y+r*.65, r, INK, .3); disc(x, y, r, hx('#c4b393')); circ(x, y, r, INK, .55); disc(x, y, r*.62, col or hx('#a4937a')); circ(x, y, r*.62, INK, .3)
+def gate(x, y, rot, name):
+    c.save(); c.translate(x, y); c.rotate(math.radians(rot))
+    for s in (-1, 1): tower(s*7.5, 0, 4.4, hx('#8f5a45'))
+    f = box(-5, -3.4, 5, 3.4); fill(f, hx('#cbb994')); line(f, INK, .5); fill(box(-2.2, -3.4, 2.2, 3.4), hx('#6b5640')); c.restore()
+
+# landmarks need free ground: collect their footprints first
+LM = {}
+exec(open('landmarken.py', encoding='utf8').read())
+taken = unary_union([f.buffer(1.0) for f in FOOT]); pt = prep(taken)
+kept = []
+for d, p in D['houses']:
+    if pt.intersects(p):
+        q = p.difference(taken); q = max(getattr(q, 'geoms', [q]), key=lambda t: t.area) if not q.is_empty else q
+        if q.is_empty or q.area < .72*p.area: continue
+        p = q
+    kept.append((d, p))
+kept.sort(key=lambda t: t[1].centroid.y)
+for d, p in kept: cast(p, {'gosse':1.0,'gildenring':1.9,'messing':1.9}.get(d, 1.5))
+for d, p in kept:
+    col = shade(hx(random.choice(ROOF[d])), random.uniform(.93, 1.09)); roof(p, col, hip=random.random() < (.35 if d in('gosse','steinbezirk') else .6))
+    x, y = p.centroid.coords[0]
+    if d == 'messing' and p.area > 70 and random.random() < .33: disc(x, y, 1.3, hx('#4b3b30')); circ(x, y, 1.3, INK, .3)
+    elif random.random() < .3 and p.area > 16: ch = rrect(x+random.uniform(-1, 1), y+random.uniform(-1, 1), .9, .9, 20); fill(ch, hx('#5d4a3a'))
+pickle.dump(kept, open('haeuser.pkl', 'wb'))
+for d, y, k in D['yards']:
+    y = y.difference(taken)
+    for g in getattr(y, 'geoms', [y]):
+        if g.is_empty or g.area < 12: continue
+        if k == 'wald': wood(g, .021, 3.2, 5.6)
+        elif k == 'park': wood(g, .009, 1.7, 2.9)
+        elif d != 'messing' and random.random() < .5: wood(g, .012, 1.2, 2.0)
+draw_landmarks()
+
+# ---------------- wall, gates, viaduct ----------------
+GATES = {'STE-108':(50,470,90),'MES-105':(963,520,90),'HAI-103':(120,122,-42)}
+wallrun(D['wall'], 4.6, [g[:2] for g in GATES.values()]); wallrun([p for p in D['coast'] if p[0] < 640], 3.8, [g[:2] for g in GATES.values()])
+K = D['kai']; line(affinity.translate(K, 1.5, 2.6), INK, 7, .3); line(K, INK, 6.4); line(K, hx('#cdbb95'), 5.4); line(K, hx('#e6d6ae'), 3.2)
+for i in range(int(K.length/3.1)):
+    a, b = K.interpolate(i*3.1), K.interpolate(i*3.1+.3); t = math.atan2(b.y-a.y, b.x-a.x); seg(a.x-math.sin(t)*2.7, a.y+math.cos(t)*2.7, a.x+math.sin(t)*2.7, a.y-math.cos(t)*2.7, INK, .22, .45)
+for k, g in GATES.items(): gate(*g, k)
+# quays
+for b in D['bridges']:
+    m = b.intersection(river.buffer(6)); line(m, INK, 9.6, .9); line(m, hx('#cdbb95'), 8.4); line(m, hx('#efe2be'), 5.4)
+v = D['viaduct']
+line(affinity.translate(v, 4.4, 6.4), INK, 9, .30); line(v, INK, 9.6); line(v, hx('#b99a6b'), 8.4); line(v, hx('#dcc697'), 5)
+n = int(v.length/13)
+for i in range(n+1):
+    p = v.interpolate(i/n, normalized=True); q = v.interpolate(min(1, i/n+.002), normalized=True); a = math.atan2(q.y-p.y, q.x-p.x) if i < n else 0
+    seg(p.x-math.sin(a)*4.6, p.y+math.cos(a)*4.6, p.x+math.sin(a)*4.6, p.y-math.cos(a)*4.6, INK, .55, .55)
+    if i % 4 == 0:
+        for s in (-1, 1): tower(p.x-math.sin(a)*5*s, p.y+math.cos(a)*5*s, 1.9, hx('#b4763f'))
+draw_harbour()
+wood(outside, .0016, 3, 5.4)
+def compass(x, y, r):
+    circ(x, y, r, INK, .8, .75); circ(x, y, r*.93, INK, .3, .7); circ(x, y, r*.5, INK, .3, .5)
+    for k in range(32): a = k*math.pi/16; seg(x+r*.93*math.cos(a), y+r*.93*math.sin(a), x+r*(.86 if k % 4 else .8)*math.cos(a), y+r*(.86 if k % 4 else .8)*math.sin(a), INK, .4, .7)
+    for k, l in [(k, .62) for k in range(1, 8, 2)]+[(k, .98) for k in range(0, 8, 2)]:
+        a = k*math.pi/4-math.pi/2; tip = (x+r*l*math.cos(a), y+r*l*math.sin(a))
+        for s, col in ((-1, hx('#efe3c0')), (1, hx('#7a3b2c') if k == 6 or k == 0 else hx('#4a3a2a'))):
+            b = a+s*math.pi/4; ring([(x, y), (x+r*.17*math.cos(b), y+r*.17*math.sin(b)), tip]); rgb(col); c.fill_preserve(); rgb(INK); c.set_line_width(.35); c.stroke()
+compass(352, 958, 28)
+# ---------------- paper: grain, stains, vignette ----------------
+srf.flush(); arr = np.frombuffer(srf.get_data(), np.uint8).reshape(SZ, SZ, 4)[:, :, [2, 1, 0]].copy()
+im = Image.fromarray(arr)
+def noise(n, blur=0): return np.asarray(Image.fromarray((rng.random((n, n))*255).astype(np.uint8)).resize((SZ, SZ), Image.BICUBIC), np.uint8).astype(np.int16)
+gr = ((noise(24)-128)*.10+(noise(110)-128)*.07+(noise(900)-128)*.075).astype(np.int16)
+out = np.clip(arr.astype(np.int16)+gr[:, :, None], 0, 255).astype(np.uint8)
+yy, xx = np.mgrid[0:SZ:8, 0:SZ:8]/SZ-.5; vg = np.clip((np.maximum(abs(xx), abs(yy))*2-.86)/.14, 0, 1)**2*.42
+vg = np.asarray(Image.fromarray((255-vg*255).astype(np.uint8)).resize((SZ, SZ), Image.BICUBIC), np.uint16)
+out = (out.astype(np.uint16)*vg[:, :, None]//255).astype(np.uint8)
+Image.fromarray(out).save('stadtplan.png'); LM.update({k: g[:2] for k, g in GATES.items()}); pickle.dump(LM, open('lm.pkl', 'wb')); pickle.dump(CONT, open('cont.pkl', 'wb')); print('ok', len(kept))

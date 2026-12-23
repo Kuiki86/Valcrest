@@ -156,7 +156,7 @@ const PSK={};for(const p of PROFS){SK[PNS[p][0]]=PNS[p][1];PSK[PNS[p][0]]=p}
 const DIST={
  kronhuegel:{n:'Kronhügel',d:'Schloss Valcrest, Thronsaal, Kaserne der Silbernen Lanze',shop:'ruestung'},
  arkanum:{n:'Arkanum',d:'Magierakademie mit Fakultäten jeder Magieschule und Turmbibliothek',shop:'arkan'},
- gildenring:{n:'Gildenring',d:'Diebes-, Händler-, Schmiede-, Alchemisten- und Abenteurergilde, Schwarzes Brett',shop:'waffen'},
+ gildenring:{n:'Gildenring',d:'Händler-, Schmiede-, Alchemisten- und Abenteurergilde, Schwarzes Brett',shop:'waffen'},
  messing:{n:'Messingviertel',d:'Werkstätten, Hextech-Tüftler, Schusswaffenmanufakturen',shop:'hextech'},
  hafen:{n:'Hafen & Markt',d:'Docks, Markt, Tavernen, Arena, Schwarzmarkt',shop:'markt',inn:true},
  gosse:{n:'Die Gosse',d:'Slums unter den Brücken, Kinderbanden, Heiler ohne Lizenz',shop:'schwarz'},

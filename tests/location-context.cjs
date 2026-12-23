@@ -36,7 +36,7 @@ assert.deepEqual(api.syncState(synced,{war:true,bowlOpened:true}),synced);
 assert(!api.syncState({}, {bowlOpened:'true'}).discovered.length);
 assert(!api.syncState({}, {war:true}).discovered.length);
 assert(api.select({district:'tiefe',state:synced,text:'TIE-027'}).find(x=>x.id==='TIE-027').blocked);
-assert(html.includes('function save(){geoKnowledgeSync();'));assert(html.includes('function migrate(){persistMigrate();geoKnowledgeSync();'));
+assert(/function save\(\)\{[^\n]*geoKnowledgeSync\(\);/.test(html));assert(html.includes('function migrate(){persistMigrate();geoKnowledgeSync();'));
 
 {
 const reveal=require('../data/locations/map-reveal.js');
@@ -76,4 +76,3 @@ assert(!api.select({district:'gildenring',state:api.syncState({}, {casinoKnown:t
  for(const l of registry.locations){const ctx={district:l.district,kind:'free',text:l.id,mature:true,mapDiscovery:{[l.id]:'visited'}};const found=api.selectDemand(ctx).some(x=>x.id===l.id&&x.k===1);assert.equal(found,l.visibility==='public'&&l.revealMode!=='event',l.id);}
 }
 
-require('./map-projection.cjs');

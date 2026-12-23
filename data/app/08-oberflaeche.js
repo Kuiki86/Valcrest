@@ -676,7 +676,7 @@ function sleep(o){if(!spellcraftWorldActionAllowed())return;const h=H();if(!canS
  storyDay();if(S.rc11Narrative){rc11TimeTick();rc11RestMemory()}S.lastSleep=snapshot();S.log.push({who:'sys',text:`Du schläfst. ${dateTxt()} beginnt. Gespeichert.`});save();dm({kind:'wake'})}
 function respawn(){if(!spellcraftWorldActionAllowed())return;const combatFinale=U.death?.combatFinale;const keep=S.lastSleep;const deja=S.memory.slice(-1)[0]||'';const o=JSON.parse(keep);S=o;migrate();S.lastSleep=keep;S.deja=deja||'ein Gefühl drohender Gefahr';U.death=null;closeModal();S.log.push({who:'sys',text:'Du schreckst aus dem Schlaf hoch. Alles fühlt sich an, als wäre es schon einmal geschehen. Deine nächste Probe erhält +2.'});save();render();dm({kind:'wake',combatFinale,text:'Der Held hatte einen Albtraum von seinem eigenen Tod und spürt ein starkes Déjà-vu ('+S.deja+'). Deute das Gefühl atmosphärisch an.'})}
 
-document.addEventListener('click',e=>{const geo=e.target.closest('[data-geo-pick]');if(geo){geoMapUpdate('selected',geo.dataset.geoPick);return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,ds=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,ds=b.dataset;
  // A review is a gameplay pause, not a save/inspection lock. Block unknown
  // gameplay actions before dispatch rather than letting costs precede advMin.
  if(spellcraftReviewPaused()&&!['tab','close','homeAsk','menu','create','continue','slotMenu','delSlot','doDelSlot','cBack','cOrig','cSt','cSk','cGen','cLook','cBody','cRandName','cGo','chronik','itemInfo','vcItemDetails','infoTgl','spView','heroWerte','htab','export','copyExp','avZoom','distInfo','discoveryOpen','discoveryAdmin'].includes(a)){spellcraftWorldActionAllowed();return;}
@@ -1145,10 +1145,9 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'doReset':closeModal();S=null;try{localStorage.removeItem(lkey(U.slot||1))}catch(err){}chrDelSlot(U.slot||1);if(DB){sref().delete().catch(()=>{});idxPut(U.slot||1,null)}U.slots[U.slot||1]=null;U.screen='title';break;
  default:return}
  if(S&&U.screen==='game')save();render()});
-document.addEventListener('change',e=>{if(e.target.id==='sbArtFile'){void sbArtUpload(e.target);return}if(e.target.dataset.geoField){geoMapUpdate(e.target.dataset.geoField,e.target.value);return}if(e.target.id==='cMat'){U.cr.mature=e.target.checked;if(!U.cr.mature)U.cr.age=false;render()}if(e.target.id==='cAge'){U.cr.age=e.target.checked;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='sbArtFile'){void sbArtUpload(e.target);return}if(e.target.id==='cMat'){U.cr.mature=e.target.checked;if(!U.cr.mature)U.cr.age=false;render()}if(e.target.id==='cAge'){U.cr.age=e.target.checked;render()}});
 document.addEventListener('input',e=>{if(e.target.id==='cName'&&U.cr)U.cr.name=e.target.value;if(e.target.id==='bName'&&U.b)U.b.name=e.target.value});
 
-document.addEventListener('keydown',e=>{const g=e.target.closest?.('[data-geo-pick]');if(g&&g.tagName.toLowerCase()!=='button'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();geoMapUpdate('selected',g.dataset.geoPick)}});
 
 /* Combat field: objects carry no labels (author 08.12.2026); tapping a field shows its objects, height and
    connectors briefly. Does not stop the tap, so moving onto a field works as before. */

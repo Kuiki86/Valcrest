@@ -66,7 +66,7 @@ Lehrwerk der Magistra Livia Thalwen (Arkanum). Alle zehn Bände stehen in jeder 
 
 | Band | Weitere Fundorte | DM-Hinweis |
 |---|---|---|
-| I – Herba Medicinalis | Alle Krankenhäuser und Heilstuben (Hospital der Kirche, Arkane Krankenstation, Heilerstube ohne Namen, Lazarette); Steinbezirk, Haus der Hebammen und Öffentliche Bibliothek; Kirchenbezirk, Kräutergarten; Arkanum, Gewächshaus; Hain, Hütte der Kräuterfrau | Nachschlagewerk der Heiler; Lesen schaltet kein Rezept frei. |
+| I – Herba Medicinalis | Alle Krankenhäuser und Heilstuben (Hospital der Zwölf, Arkane Krankenstation, Heilerstube ohne Namen, Lazarette); Steinbezirk, Haus der Hebammen und Öffentliche Bibliothek; Kirchenbezirk, Kräutergarten; Arkanum, Gewächshaus; Hain, Hütte der Kräuterfrau | Nachschlagewerk der Heiler; Lesen schaltet kein Rezept frei. |
 | II – Flora Silvestris | Hain, Hütte der Kräuterfrau und Garten der giftigen Pflanzen; Kronhügel, Wintergarten; Arkanum, Gewächshaus; Gildenring, Gasse der Buchhändler | Waldkunde; Sammelstellen legt weiter das Spiel fest. |
 | III – Radices et Fungi | Hain, Pilzhöhlen, Hütte der Kräuterfrau und Garten der giftigen Pflanzen; Die Tiefe, Unterirdischer Pilzwald | In den Höhlen ein vergessenes Feldexemplar eines Sammlers. |
 | IV – Flora Aquatica | Hafen, Badehaus der Gezeiten; Arkanum, Arkane Badeanstalt; Kirchenbezirk, Heilige Quelle; Hain, Mondlichtteich | Am Teich ein liegen gelassenes Feldexemplar. |
