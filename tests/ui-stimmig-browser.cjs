@@ -13,6 +13,9 @@ const {chromium}=require('playwright');
   await page.evaluate(()=>{tutOpen=()=>{};dm=()=>{};newGame({name:'Aria',gender:'w',origin:'knappe',mature:false,look:1,st:{STR:14,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[]});closeModal();const h=H();h.level=8;h.path=0;h.sub=0;h.cu=90000;h.mast=Object.fromEntries(Object.keys(WCL).map(k=>[k,{lvl:4,xp:0}]))});
   const over=()=>page.evaluate(()=>{const w=innerWidth;return[...document.querySelectorAll('#app button,#app .chk,#app .bt-cost,#app p,#modal.on .box *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>w+1||r.left<-1)&&!e.closest('.bt-stage,.vc-map,[data-scroll-x]')&&getComputedStyle(e.parentElement).overflowX==='visible'}).map(e=>(e.dataset.a||e.className||e.tagName)+' '+Math.round(e.getBoundingClientRect().right)).slice(0,6)});
   for(const v of ['story','map','inv','spells','craft','hero']){await page.evaluate(v=>{U.view=v;render()},v);assert.deepEqual(await over(),[],width+' '+v)}
+  // Die Heldenseite wiederholt nicht, was schon in der Kopfzeile steht.
+  const held=await page.evaluate(()=>{U.view='hero';U.htab='werte';render();const t=document.querySelector('.hero-lead').innerText;return{t,kopf:document.querySelector('header').innerText,namen:[...document.querySelectorAll('h1,h2,h3')].filter(e=>e.textContent.trim()==='Aria'&&!e.closest('header')).length}});
+  assert.match(held.t,/Pfad:/);assert.doesNotMatch(held.t,/Aria|Stufe 8|EP/);assert.match(held.kopf,/Aria/);assert.match(held.kopf,/Stufe 8/);assert.match(held.kopf,/EP/);assert.equal(held.namen,0);
   await page.evaluate(()=>{U.view='story';startCombat([{name:'Hafenschläger',tier:'normal',element:'phys',level:7}]);render()});
   await page.waitForFunction(()=>S.combat&&!U.play&&document.querySelector('.bt-cmd'));
   const log=()=>page.evaluate(()=>JSON.stringify([S.combat.round,S.combat.wmU,S.combat.log.length]));
