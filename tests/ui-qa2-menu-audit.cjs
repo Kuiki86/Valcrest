@@ -79,7 +79,7 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   assert.equal(await page.locator('#modal').evaluate(el=>el.classList.contains('on')),false,'Escape did not close shop');
   console.log('PASS dialog keyboard navigation',width,height);
   await page.evaluate(()=>window.__qa2.dialog('dmx'));
-  await check('settings','#mbox .pick button.on','button_primary.webp');
+  await check('settings','#mbox .dmx-one button.pri','button_primary.webp');
   await page.evaluate(()=>window.__qa2.dialog('recipe'));
   await check('recipe','#mbox [data-a="craft"]','button_primary.webp');
   assert.deepEqual(errors,[],'page errors at '+width+'x'+height);
