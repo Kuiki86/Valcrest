@@ -1035,7 +1035,7 @@ const wmWeg=()=>{const h=H();if(h?.origin!=='knappe')return null;return subName(
 const WMWN={ritter:['Ritter','⚜'],paladin:['Paladin','✚'],jaeger:['Jäger','➹']};
 const wmDunkel=t=>isUndead(t)||!!t.cond.cursed,wmGejagt=t=>['slowed','poisoned','marked','bleeding'].some(k=>t.cond[k]>0),wmNah=()=>alive().some(e=>!C().g||dHero(e)<=1),wmHeil=(n,src)=>{const v=H().hp;healHero(n);clog(`${src}: +${H().hp-v} LP.`)};
 const wmZug=(n,el,src)=>t=>e2x(t,dice(n[0],n[1]),el,src);
-const WT=(id,n,cd,req,d,run,o={})=>({id:'w_'+id,n,cd,req,run,...o,d:d+(req?' · Bedingung: '+req:'')+' · danach '+cd+(cd===1?' Zug':' Züge')+' Pause'});
+const WT=(id,n,cd,req,d,run,o={})=>({id:'w_'+id,n,cd,req,run,...o,kurz:d+(req?' · Bedingung: '+req:'')+'.',d:d+(req?' · Bedingung: '+req:'')+' · danach '+cd+(cd===1?' Zug':' Züge')+' Pause'});
 const WMW={
  ritter:{
   klinge:WT('riposte','Riposte',1,'ein Gegner hat dich seit deinem letzten Zug verfehlt','Angriff mit +2 Treffer und +1W8 physisch',(it,t)=>attack(it,{hitB:2,extra:[1,8]}),{legal:()=>C().wmMissR!=null&&C().wmMissR>=C().round-1}),
@@ -1117,7 +1117,7 @@ function wmButtons(ws,t){if(!t)return'';const sh=S.inv.items.filter(i=>i.placed&
 const btInfo=(id,n)=>`<button class="ibtn" data-a="btInfo" data-v="${esc(id)}" aria-label="Erklärung zu ${esc(n)}"><span aria-hidden="true">i</span></button>`;
 function btInfoText(id){const c=C();if(!c)return null;const [k,a,b]=String(id).split(':');
  if(k==='wm'){const w=S.inv.items.find(i=>i.uid===a),o=w&&wmList(w,target()).find(o=>o.x.id===b);if(!o)return null;const once=o.k==='S'||o.k==='M'||o.x.once;
-  return{n:o.x.n,sub:{I:'Technik Ⅰ',II:'Technik Ⅱ',S:'Signatur der Waffe',M:'Meistertechnik',P:'Prüfungstechnik',W:'Technik deines Weges'}[o.k]+' · '+itemName(w),d:o.x.d,use:o.k==='W'?'':(once?'Einmal pro Kampf':'Einmal pro Runde')+(o.x.cd2?', nicht in zwei Zügen hintereinander':'')+'.',why:o.why}}
+  return{n:o.x.n,sub:{I:'Technik Ⅰ',II:'Technik Ⅱ',S:'Signatur der Waffe',M:'Meistertechnik',P:'Prüfungstechnik',W:'Technik deines Weges'}[o.k]+' · '+itemName(w),d:o.k==='W'?o.x.kurz:o.x.d,use:o.k==='W'?'Einmal pro Runde, danach '+o.x.cd+(o.x.cd===1?' Zug':' Züge')+' Pause.':(once?'Einmal pro Kampf':'Einmal pro Runde')+(o.x.cd2?', nicht in zwei Zügen hintereinander':'')+'.',why:o.why}}
  if(k==='sub'&&subName()){const x=SUBAB[subName()];return{n:x[3],sub:subName(),d:x[4],use:'Einmal pro Kampf.',why:c.used?'in diesem Kampf verbraucht':''}}
  return{wind:{n:'Zweiter Atem',sub:'Krieger',d:'Heilt 1W10 + deine Stufe.',use:'Einmal pro Schlaf.'},
   weg:{n:'Zurückweichen',sub:'Bewegung',d:'Du rückst ein Stück vom Ziel ab. Steht ein Gegner neben dir, darf er dich dabei angreifen (Gelegenheitsangriff).',use:'Kostet Bewegung.'},
