@@ -189,7 +189,6 @@ const econOrder=o=>Math.max(0,Math.min(o.cap,o.sup,Math.floor(o.cash/o.unit),Mat
 /*M5J*/const MKT_PILOT=true;const MKT_SUPPLIERS={lieferant_fluss:'Flusslieferant',lieferant_strasse:'Straßenlieferant',lieferant_fachhandel:'Fachlieferant'};const mktOn=()=>MKT_PILOT||!!U.mktPilot;
 const MKT_ROUTES={fluss:{n:'Flussfracht',cap:24,eta:2,fr:10,src:'lieferant_fluss',dst:'hafen'},strasse:{n:'Straße',cap:18,eta:4,fr:20,src:'lieferant_strasse',dst:'messing'},fach:{n:'Lokaler Fachlieferant',cap:8,eta:1,fr:5,src:'lieferant_fachhandel',dst:'messing'}};
 const MKT_PROF={tempel:'vorsichtig',buerger:'schlank',waffen:'vertrag',ruestung:'vertrag',hextech:'vertrag',natur:'vertrag',markt:'spekulant',schwarz:'spekulant',arkan:'luxus'};/*vorläufig, nach Shop-Pool-Funktion*/
-const MKT_PRP={vorsichtig:[42,5,3],schlank:[15,5,1],vertrag:[30,5,2],spekulant:[25,5,1],luxus:[20,5,1]};
 const mktRoute=k=>{const r=Object.assign({},MKT_ROUTES[k],(U.mktMap||{})[k]||{});r.fehlt=[];if(!r.src||!MKT_SUPPLIERS[r.src])r.fehlt.push('MKT_ROUTES.'+k+'.src (Lieferanten-ID)');if(!r.dst||!DIST[r.dst])r.fehlt.push('MKT_ROUTES.'+k+'.dst (Händler-/Bezirks-ID)');return r};
 const mktWin=d=>Math.floor((d-1)/3);
 function mktDepart(k,mat,q,day){if(!mktOn())return{status:'inactive'};const r=mktRoute(k);if(r.fehlt.length)return{status:'disabled',fehlt:r.fehlt};if(!MATS[mat])return{status:'mat'};S.mkt=S.mkt||{dep:{},ship:[],arr:{},blk:{}};const M0=S.mkt;

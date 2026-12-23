@@ -1293,12 +1293,6 @@ function intentChip(e){if(C().g&&!e.ranged&&dHero(e)>1&&!e.charging&&!(e.cond.st
  return`<span class="chip" title="Absicht: Angriff, durchschnittlicher Schaden und Trefferchance">${e.ranged?'🏹':'⚔'} ${hit} % Treffer · ~${avg} Schaden</span>`}
 const btSpd=()=>((S&&S.settings)||{}).btSpeed||'normal';const BTSPD={normal:['Normal','▶'],schnell:['Schnell','▶▶'],sofort:['Sofort','⏭']};
 const hpCol=p=>p>.5?'#46d07a':p>.2?'#e8c24a':'#e5484d';
-function btFoe(e,t,one,P){const hp=P?Math.max(0,P.cur.en[e.id]??e.hp):e.hp,pc=clamp(hp/e.max,0,1),img=foeImg(e),dead=hp<=0;
- return`<button class="bt-foe${one?' one':''}${dead?' down':''}${t&&e.id===t.id&&!dead?' tg':''}" data-a="tgt" data-id="${e.id}" data-max="${e.max}" aria-label="${esc(e.name)}, ${hp} von ${e.max} LP${t&&e.id===t.id?', Ziel':''}" ${dead?'disabled':''}>
- <span class="bt-plate"><span class="bt-nm"><b>${esc(e.name)}</b>${e.tier!=='normal'?`<i class="bt-tier ${e.tier}">${e.tier==='boss'?'Boss':'Elite'}</i>`:''}</span><span class="bt-lv">Stufe ${e.L} <span class="sw" style="background:${EL[e.el][1]}" title="${EL[e.el][0]}"></span></span>
- <span class="bt-hp"><em>LP</em><span class="bt-bar"><i style="width:${pc*100}%;background:${hpCol(pc)}"></i></span></span><span class="bt-num">${hp}/${e.max}</span>
- <span class="bt-chips">${e.hp>0&&!dead?intentChip(e):''}${Object.keys(e.cond).map(k=>`<span class="chip">${COND[k]}</span>`).join('')}${e.veil?'<span class="chip">'+(e.scInsight?.veil&&typeof spellcraftVeilText==='function'?esc(spellcraftVeilText(e)):'verschleiert')+'</span>':''}${e.fled?'<span class="chip">geflohen</span>':e.yielded?'<span class="chip">ergeben</span>':''}</span></span>
- <span class="bt-spr">${img?`<span class="bt-img" style="background-image:url('${img}')"></span>`:`<span class="bt-img bt-ph">${esc(e.name.slice(0,1))}</span>`}<span class="bt-pad"></span><span class="bt-tgt" aria-hidden="true">▼</span></span></button>`}
 // H08 bleibt außerhalb von heroAct und parley. Der Dialog hat keine Spielwirkungen.
 function rc39PauseParty(c) {
   if (!c || c !== S.combat || U.sim || U.busy || U.play || U.death || S.pending ||

@@ -108,7 +108,6 @@ function spellcraftStasisTurn(e){const s=e.scStasis;if(!s)return false;for(const
 const SPELLCRAFT_TIER_STRENGTH={normal:1,elite:3,boss:5};
 function spellcraftNullCells(c){const z=c?.scNull;if(!z||!c.g)return null;const [px,py]=z.stationary?z.center:c.g.h,r=z.radius,out=new Set();for(let x=px-r;x<=px+r;x++)for(let y=py-r;y<=py+r;y++)if(inG(x,y))out.add(gk(x,y));return out}
 function spellcraftInNullzone(e){const c=S?.combat,cells=spellcraftNullCells(c);if(!cells)return false;if(e==='hero')return cells.has(gk(c.g.h[0],c.g.h[1]));return spellcraftInArea(cells,e,e.x,e.y)}
-const spellcraftNullBlocksHero=()=>!!S?.combat?.scNull;
 function spellcraftNullCast(discoveryId,e,cost,mode){const c=C(),q=spellcraftCombatEngines().control.ranks[e.rank-1];if(c.scNull){clog('Es besteht bereits eine Nullzone.');return false}
  const stationary=mode==='fixed';if(stationary&&!q.stationary){clog('Eine ortsfeste Nullzone gelingt erst ab Rang III.');return false}
  if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}
@@ -244,7 +243,6 @@ function spellcraftConstructAct(c){const k=c?.scConstruct;if(!k||!spellcraftCons
 function spellcraftHeldTurn(e){const c=C(),k=c?.scConstruct,u=spellcraftConstructUnit(c);if(!u||e.heldBy!==u.id||!spellcraftConstructActive(c)){delete e.heldBy;delete e.heldKind;return}
  const res=spellcraftPlagueResists(e,k.rank+(k.titan||0));if(res.resisted){delete e.heldBy;delete e.heldKind;clog(`${e.name} reißt sich aus dem Griff los (${res.txt}).`);return}
  const d=1+rnd(4);if(d>1){clog(`${e.name} zerrt am Griff.`);hitEnemy(e,d-1,'arkan',{src:k.name})}else clog(`${e.name} zerrt vergeblich am Griff.`)}
-const spellcraftHeld=e=>!!e?.heldBy;
 function spellcraftConstructEnd(c,msg){const k=c?.scConstruct;if(!k)return;if(k.second)allyRemove(c,allyById(c,k.second.allyId));allyRemove(c,spellcraftConstructUnit(c));delete c.scConstruct;clog(msg??`${k.name} vergeht.`)}
 ALLY_KINDS.construct={act:(c,a)=>spellcraftPairRun(c,'scConstruct',a,()=>spellcraftConstructAct(c)),heldTurn:(c,a,e)=>spellcraftPairRun(c,'scConstruct',a,()=>spellcraftHeldTurn(e)),targetable:(c,a)=>spellcraftPairRun(c,'scConstruct',a,()=>spellcraftConstructActive(c)),
  down:c=>{const hand=c.scConstruct?.base==='006';spellcraftPairSettle(c,'scConstruct');return hand?'Die Hand zerfließt.':null}};
