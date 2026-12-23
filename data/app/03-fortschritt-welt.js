@@ -1432,6 +1432,13 @@ function manuscriptChapterHtml(c){
   if(/^## /.test(block))return '<h3>'+manuscriptInline(block.slice(3))+'</h3>';
   if(/^> /.test(block))return '<blockquote>'+manuscriptInline(block.replace(/^> /gm,''))+'</blockquote>';
   if(/^1\. /.test(block)&&block.split('\n').every(l=>/^\d+\. /.test(l)))return '<ol>'+block.split('\n').map(l=>'<li>'+manuscriptInline(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
+  // Botanical plate: ![name](URL "caption"), only from the Wikimedia image server (see ASSET_LICENSES.md).
+  const plate=block.match(/^!\[([^\]\n]*)\]\((https:\/\/thumb\.wikimedia\.org\/[^"\s]+) "([^"\n]*)"\)$/);
+  if(plate)return '<figure class="book-plate"><img src="'+esc(plate[2])+'" alt="'+esc(plate[1])+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>'+esc(plate[3])+'</figcaption></figure>';
+  // Fact lists ("**Licht:** Sonne" lines or a two-column table): one line per fact.
+  const lines=block.split('\n').map(l=>l.trim());
+  const facts=lines.length>2&&/^\|[-| ]+\|$/.test(lines[1])&&lines.every(l=>/^\|.*\|$/.test(l))?lines.slice(2).map(l=>{const c=l.slice(1,-1).split('|').map(x=>x.trim());return '**'+c[0]+':** '+c.slice(1).join(' · ')}):lines.length>1&&lines.every(l=>/^\*\*[^*]+:\*\* /.test(l))?lines:null;
+  if(facts)return facts.map(l=>'<p class="book-fact">'+manuscriptInline(l)+'</p>').join('');
   return '<p style="white-space:pre-wrap;overflow-wrap:anywhere">'+manuscriptInline(block)+'</p>';
  }).join('');
 }
@@ -1467,7 +1474,7 @@ function vcFolioSlice(node,start,end){
  return clone;
 }
 function vcFolioEl(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=text;return el}
-function vcFolioBlocks(source){
+function vcFolioBlocks(source,plateHeight){
  return Array.from(source.querySelectorAll('[data-manuscript-chapter]')).map(section=>{
   const blocks=[];
   for(const node of section.children){
@@ -1475,13 +1482,16 @@ function vcFolioBlocks(source){
    if(node.tagName==='OL'){
     let n=Number(node.getAttribute('start'))||1;
     for(const li of node.children){const p=vcFolioEl('p','folio-list-item');p.dataset.number=String(n++);p.append(...Array.from(li.childNodes,x=>x.cloneNode(true)));blocks.push(p)}
-   }else blocks.push(node.cloneNode(true));
+   }else{const copy=node.cloneNode(true);
+    // A fixed plate height keeps the pagination independent of image loading.
+    if(node.tagName==='FIGURE')copy.querySelector('img').style.height=plateHeight+'px';
+    blocks.push(copy)}
   }
   return {id:section.dataset.manuscriptChapter,blocks:blocks.filter(n=>n.textContent.trim())};
  });
 }
 function vcFolioPaginate(source,manuscript,probe){
- const chapters=vcFolioBlocks(source),pages=[],starts={};
+ const chapters=vcFolioBlocks(source,Math.floor(probe.clientHeight*.55)),pages=[],starts={};
  function fits(node){probe.append(node);const ok=probe.scrollHeight<=probe.clientHeight&&probe.scrollWidth<=probe.clientWidth+1;node.remove();return ok}
  function check(nodes){probe.replaceChildren(...nodes.map(n=>n.cloneNode(true)));const ok=probe.scrollHeight<=probe.clientHeight&&probe.scrollWidth<=probe.clientWidth+1;probe.replaceChildren();return ok}
  for(const chapter of chapters){
@@ -1502,6 +1512,8 @@ function vcFolioPaginate(source,manuscript,probe){
     }
     let end=len,part=whole;
     if(!fits(whole)){
+     // A plate moves to the next page as a whole.
+     if(original.tagName==='FIGURE'&&nodes.length){flush();continue}
      // Split at the greatest word boundary that fits the real measured DOM.
      let candidates=ends.filter(x=>x>offset),lo=0,hi=candidates.length-1,best=-1;
      while(lo<=hi){const mid=(lo+hi)>>1;if(fits(vcFolioSlice(original,offset,candidates[mid]))){best=mid;lo=mid+1}else hi=mid-1}
@@ -1683,9 +1695,12 @@ function vcFolioMount(q){
    placement shows at most three covers; reading is neutral: no EP, spell, quest or
    research unlock. Placements are matched on the district and the scene place. */
 const LIB_BASE='data/books/bibliotheca-valcrestis/';
-const LIB_SERIES=Object.freeze({'chronica-magorum':{n:'Chronica Magorum',bg:'#1c2b4f',fg:'#e0bd63',sig:'✦'},'liber-prohibitus':{n:'Liber Prohibitus',bg:'#2b0c12',fg:'#c8414a',sig:'✕'},'chronica-obscura':{n:'Chronica Obscura',bg:'#1d2e26',fg:'#b8955c',sig:'☾'}});
+const LIB_SERIES=Object.freeze({'chronica-magorum':{n:'Chronica Magorum',bg:'#1c2b4f',fg:'#e0bd63',sig:'✦'},'liber-prohibitus':{n:'Liber Prohibitus',bg:'#2b0c12',fg:'#c8414a',sig:'✕'},'chronica-obscura':{n:'Chronica Obscura',bg:'#1d2e26',fg:'#b8955c',sig:'☾'},'herbarium-valcrestis':{n:'Herbarium Valcrestis',bg:'#344b35',fg:'#cdb47c',sig:'❦'},'bestiarium-valcrestis':{n:'Bestiarium Valcrestis',bg:'#354332',fg:'#d8c395',sig:'♞'}});
 // Open shelves of the academy library; the forbidden tower and sealed stock are excluded.
 const LIB_ARK_SHELF=['arkanum',/^(?!.*(verboten|bücherturm|versiegelt)).*(bibliothek|lesesaal|archivstelle)/];
+// Alchemy kitchens and sick rooms exist in several districts ('*' = every district).
+const LIB_ALCHEMY=['*',/alchemie|alchemist|braukammer|trankküche|tränkeküche/];
+const LIB_HOSPITAL=['*',/hospital|spital|krankenstation|krankenhaus|krankensaal|lazarett|heilerstube|heilstube|siechenhaus/];
 const LIB_BOOKS=Object.freeze([
  {id:"book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",s:'chronica-magorum',n:'I',t:"Der Mann, der den Himmel vermessen wollte",f:"texts/chronica-magorum/01_Der_Mann_der_den_Himmel_vermessen_wollte.md",p:[['arkanum',/kartenkammer|observator|sternwarte|sternkart/],['steinbezirk',/schulen der kirche|kirchenschule/],LIB_ARK_SHELF]},
  {id:"book-chronica-magorum.02-die-magierin-die-niemals-siegte",s:'chronica-magorum',n:'II',t:"Die Magierin, die niemals siegte",f:"texts/chronica-magorum/02_Die_Magierin_die_niemals_siegte.md",p:[['gildenring',/fechthalle|wachtstube|wachstube|übungshalle/],['kronhuegel',/kampfschule/],['steinbezirk',/öffentliche bibliothek|stadtbibliothek/],LIB_ARK_SHELF]},
@@ -1716,7 +1731,18 @@ const LIB_BOOKS=Object.freeze([
  {id:"book-chronica-obscura.chronica-obscura-vii-die-kathedrale-ohne-gott",s:'chronica-obscura',n:'VII',t:"Die Kathedrale ohne Gott",f:"texts/chronica-obscura/Chronica_Obscura_VII_Die_Kathedrale_ohne_Gott.md",p:[['tempel',/bibliothek der glaubenslehren|kapelle der verlorenen/],['messing',/schrottkathedrale/]]},
  {id:"book-chronica-obscura.chronica-obscura-viii-der-spiegel-der-ungelebten-leben",s:'chronica-obscura',n:'VIII',t:"Der Spiegel der ungelebten Leben",f:"texts/chronica-obscura/Chronica_Obscura_VIII_Der_Spiegel_der_ungelebten_Leben.md",p:[['arkanum',/ungelebten|tausend spiegel|nachtspiegel/]]},
  {id:"book-chronica-obscura.chronica-obscura-ix-der-stern-unter-der-erde",s:'chronica-obscura',n:'IX',t:"Der Stern unter der Erde",f:"texts/chronica-obscura/Chronica_Obscura_IX_Der_Stern_unter_der_Erde.md",p:[['arkanum',/sternwarte|messarchiv/],['tiefe',/archiv der alten|zisterne/]]},
- {id:"book-chronica-obscura.chronica-obscura-x-die-chronik-der-ungeschriebenen-dinge",s:'chronica-obscura',n:'X',t:"Die Chronik der ungeschriebenen Dinge",f:"texts/chronica-obscura/Chronica_Obscura_X_Die_Chronik_der_ungeschriebenen_Dinge.md",p:[['arkanum',/archivstelle|nachtbibliothek/],['gildenring',/informationsarchiv/]]}
+ {id:"book-chronica-obscura.chronica-obscura-x-die-chronik-der-ungeschriebenen-dinge",s:'chronica-obscura',n:'X',t:"Die Chronik der ungeschriebenen Dinge",f:"texts/chronica-obscura/Chronica_Obscura_X_Die_Chronik_der_ungeschriebenen_Dinge.md",p:[['arkanum',/archivstelle|nachtbibliothek/],['gildenring',/informationsarchiv/]]},
+ {id:"book-herbarium-valcrestis.01-herba-medicinalis",s:'herbarium-valcrestis',n:'I',t:"Herba Medicinalis",f:"texts/herbarium-valcrestis/01_Herba_Medicinalis.md",p:[LIB_ALCHEMY,LIB_HOSPITAL,['arkanum',/gewächshaus/],['steinbezirk',/hebamme|öffentliche bibliothek|stadtbibliothek/],['tempel',/kräutergarten/],['hain',/kräuterfrau/],LIB_ARK_SHELF]},
+ {id:"book-herbarium-valcrestis.02-flora-silvestris",s:'herbarium-valcrestis',n:'II',t:"Flora Silvestris",f:"texts/herbarium-valcrestis/02_Flora_Silvestris.md",p:[LIB_ALCHEMY,['arkanum',/gewächshaus/],['kronhuegel',/wintergarten/],['hain',/kräuterfrau|giftigen pflanzen/],['gildenring',/buchhändler/],LIB_ARK_SHELF]},
+ {id:"book-herbarium-valcrestis.03-radices-et-fungi",s:'herbarium-valcrestis',n:'III',t:"Radices et Fungi",f:"texts/herbarium-valcrestis/03_Radices_et_Fungi.md",p:[LIB_ALCHEMY,['hain',/pilzhöhle|kräuterfrau|giftigen pflanzen/],['tiefe',/pilzwald/],LIB_ARK_SHELF]},
+ {id:"book-herbarium-valcrestis.04-flora-aquatica",s:'herbarium-valcrestis',n:'IV',t:"Flora Aquatica",f:"texts/herbarium-valcrestis/04_Flora_Aquatica.md",p:[LIB_ALCHEMY,['arkanum',/badeanstalt/],['hafen',/badehaus/],['tempel',/heilige quelle/],['hain',/mondlichtteich/],LIB_ARK_SHELF]},
+ {id:"book-herbarium-valcrestis.05-flora-extremis",s:'herbarium-valcrestis',n:'V',t:"Flora Extremis",f:"texts/herbarium-valcrestis/05_Flora_Extremis.md",p:[LIB_ALCHEMY,['arkanum',/gewächshaus/],['kronhuegel',/orangerie/],['hafen',/haus der entdecker/],LIB_ARK_SHELF]},
+ {id:"book-herbarium-valcrestis.06-herba-arcana",s:'herbarium-valcrestis',n:'VI',t:"Herba Arcana",f:"texts/herbarium-valcrestis/06_Herba_Arcana.md",p:[LIB_ALCHEMY,['arkanum',/gewächshaus|singenden pflanzen|schwebende gärten|elementargärten/],['hain',/irrlichter/],LIB_ARK_SHELF]},
+ {id:"book-herbarium-valcrestis.07-catalysatores",s:'herbarium-valcrestis',n:'VII',t:"Catalysatores",f:"texts/herbarium-valcrestis/07_Catalysatores.md",p:[LIB_ALCHEMY,['arkanum',/vergleichslabor|testlabor/],['gildenring',/berufsausbildung/],LIB_ARK_SHELF]},
+ {id:"book-herbarium-valcrestis.08-flora-venenata",s:'herbarium-valcrestis',n:'VIII',t:"Flora Venenata",f:"texts/herbarium-valcrestis/08_Flora_Venenata.md",p:[LIB_ALCHEMY,LIB_HOSPITAL,['hain',/giftigen pflanzen/],['arkanum',/quarantänehaus/],['hafen',/leichenschauhaus/],LIB_ARK_SHELF]},
+ {id:"book-herbarium-valcrestis.09-flora-obscura",s:'herbarium-valcrestis',n:'IX',t:"Flora Obscura",f:"texts/herbarium-valcrestis/09_Flora_Obscura.md",p:[LIB_ALCHEMY,['arkanum',/altes archiv|nachtbibliothek|kuriositätenkabinett|gescheiterten experimente/],['hain',/irrlichter/],['gosse',/verlorenen dinge/],LIB_ARK_SHELF]},
+ {id:"book-herbarium-valcrestis.10-hortus-alchemicus",s:'herbarium-valcrestis',n:'X',t:"Hortus Alchemicus",f:"texts/herbarium-valcrestis/10_Hortus_Alchemicus.md",p:[LIB_ALCHEMY,['arkanum',/gewächshaus|elementargärten/],['tempel',/kräutergarten/],['steinbezirk',/garten der bürger/],['kronhuegel',/gartenterrassen|rosengarten/],['hain',/obstgärten|beobachtungsstellen|kräuterfrau/],LIB_ARK_SHELF]},
+ {id:"book-bestiarium-valcrestis.01-bestiae-silvestres",s:'bestiarium-valcrestis',n:'I',t:"Bestiae Silvestres",f:"texts/bestiarium-valcrestis/01_Bestiae_Silvestres.md",p:[['gildenring',/buchhändler/]]}
 ]);
 const LIB_BY=Object.freeze(Object.fromEntries(LIB_BOOKS.map(b=>[b.id,b])));
 const LIB_RX_SEARCH=/(such|stöber|umseh|umschau|(sehe?|schaue?) mich um|recherch|blätter|regal|bücher|\bbuch\b|lektüre|lesestoff|schmöker|schriften|folianten)/i;
@@ -1724,7 +1750,7 @@ function libSearchIntent(a){return !!a&&(a.kind==='free'||a.kind==='option')&&!S
 function libGateOpen(id){try{return (S.locationKnowledge?.discovered||[]).includes(id)}catch(_){return false}}
 // A book found at a named placement (a library, school, archive or workshop of this
 // district) ranks before the generic open shelf of the academy.
-function libHere(){const ort=vcPlace();if(!ort)return [];return LIB_BOOKS.map(b=>{if(b.g&&!libGateOpen(b.g))return null;const hit=b.p.filter(([d,rx])=>d===S.loc&&rx.test(ort));return hit.length?{b,pr:hit.some(s=>s!==LIB_ARK_SHELF)?0:1}:null}).filter(Boolean)}
+function libHere(){const ort=vcPlace();if(!ort)return [];return LIB_BOOKS.map(b=>{if(b.g&&!libGateOpen(b.g))return null;const hit=b.p.filter(([d,rx])=>(d==='*'||d===S.loc)&&rx.test(ort));return hit.length?{b,pr:hit.some(s=>s!==LIB_ARK_SHELF)?0:1}:null}).filter(Boolean)}
 // Unread before read, then least often offered, then catalogue order. Deterministic,
 // so the prompt hint and the shown covers agree for the same turn.
 function libPick(){const read=S.libRead||{},seen=S.libSeen||{};return libHere().map((h,i)=>({...h,i})).sort((x,y)=>(read[x.b.id]?1:0)-(read[y.b.id]?1:0)||x.pr-y.pr||(seen[x.b.id]||0)-(seen[y.b.id]||0)||x.i-y.i).slice(0,3).map(x=>x.b.id)}
@@ -1736,11 +1762,11 @@ function libCoverSrc(b){return 'assets/ui_v2/book-covers/'+LIB_SERIES[b.s].n.rep
 function libCoversHtml(ids){const list=(ids||[]).filter(id=>LIB_BY[id]).slice(0,3);if(!list.length)return'';return '<div class="libshelf" role="list" aria-label="Gefundene Bücher">'+list.map(id=>{const b=LIB_BY[id],s=LIB_SERIES[b.s],read=S.libRead?.[id];return '<button type="button" role="listitem" class="libcover'+(read?' read':'')+'" data-a="libOpen" data-v="'+esc(id)+'" aria-label="Buch öffnen: '+esc(b.t)+' ('+esc(s.n)+', Band '+esc(b.n)+')"><img src="'+esc(libCoverSrc(b))+'" alt="" width="84" height="116" decoding="async"><span class="lc-t">'+esc(b.t)+'</span>'+(read?'<span class="lc-read">gelesen</span>':'')+'</button>'}).join('')+'</div>'}
 function libAllowed(){return U.screen==='game'&&!!S&&!S.combat&&!S.suspendedCombat&&!U.busy&&!U.play&&!S.rc11Narrative?.vision}
 function vcBookCurrent(q){if(!q)return false;if(q.kind==='admin-manuscript')return devManuscriptCurrent(q);return q.kind==='library'&&U.book===q&&U.view==='book'&&q.owner===S&&libAllowed()}
-// The deepest heading level that repeats is the chapter level ("##", or "###" in the
-// Obscura volumes). Text before the first chapter (subtitle, author, volume line)
+// Chapters are "##"; the Obscura volumes have a single "##" volume line and "###" chapters.
+// Text before the first chapter (subtitle, author, volume line)
 // belongs on the title page.
 function libParse(text,title=''){
- const lines=text.replace(/^\uFEFF/,'').replace(/\r/g,'').split('\n'),lvl=lines.filter(l=>/^### /.test(l)).length>1?'### ':'## ';
+ const lines=text.replace(/^\uFEFF/,'').replace(/\r/g,'').split('\n'),n=rx=>lines.filter(l=>rx.test(l)).length,lvl=n(/^### /)>1&&n(/^## /)<4?'### ':'## ';
  const out=[],front=[];let cur=null;
  for(const l of lines.slice(1)){if(l.startsWith(lvl)&&l.slice(lvl.length).trim()!==title){if(cur)out.push(cur);cur={title:l.slice(lvl.length).trim(),body:[]}}else if(cur)cur.body.push(l.replace(/^#{2,3} /,'## '));else if(l.replace(/^#{2,3} /,'').trim()!==title)front.push(l.replace(/^#{2,3} /,''))}
  if(cur)out.push(cur);
@@ -2007,9 +2033,9 @@ async function squireBowOpen(q){
    onBack:()=>{if(q===squirePracticeSession&&q.owner===S){q.section='practice';q.lesson=null;squirePracticeRender(q)}}});
  }catch(e){if(root.isConnected)root.textContent='Die Prüfung ist derzeit nicht verfügbar.';}
 }
-/* Hextech machine (decision 107): twelve momentum puzzles for mages in the workshop.
+/* Hextech machine (decision 107): momentum puzzles for mages in the workshop.
  * Every solved puzzle is checked again from the player's own machine before it counts. */
-const HEXTECH_EP=[10,15,25];
+const HEXTECH_EP=[10,15,25,30];
 const hextechPassed=()=>Object.keys(S?.hextech??{});
 function hextechHere(){return spellcraftNexusMage()&&vcWorkshopHere()&&spellcraftResearchEntryAvailable();}
 function hextechFx(m){if(hextechPassed().length>=12)m.checks['Arkanes Wissen']=(m.checks['Arkanes Wissen']||0)+1;}
@@ -2022,7 +2048,7 @@ function hextechReward(owner,slot,mod,data,round){
  if(Object.entries(used).some(([k,n])=>n>(L.parts[k]??0))||mod.run(L,round.parts.map(p=>({type:p.type,x:p.x,y:p.y,dir:p.dir}))).status!=='passed')return'Diese Maschine ließ sich nicht bestätigen.';
  const ch=[],r=tx('hextech:'+L.id,{raetsel:L.id},()=>{(S.hextech??={})[L.id]=S.day;gainXP(HEXTECH_EP[L.stufe-1],ch);return {raetsel:L.id};},{rev:S.persist.revision});
  if(r.status!=='ok')return'Das Rätsel konnte nicht gespeichert werden. Bitte öffne die Werkstatt erneut.';
- U.mc=null;save();const all=hextechPassed().length>=12?' '+(H().gender==='w'?'Meisterin':'Meister')+' der Maschine: Arkanes Wissen dauerhaft +1.':'';
+ U.mc=null;save();const all=hextechPassed().length===12?' '+(H().gender==='w'?'Meisterin':'Meister')+' der Maschine: Arkanes Wissen dauerhaft +1.':'';
  S.log.push({who:'sys',text:'Hextech-Maschine: „'+L.title+'“ gelöst.'+all});return ch.map(c=>c[0]).join(' · ')+all;
 }
 async function hextechOpen(){
