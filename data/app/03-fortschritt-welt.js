@@ -2035,7 +2035,7 @@ async function squireBowOpen(q){
 }
 /* Hextech machine (decision 107): momentum puzzles for mages in the workshop.
  * Every solved puzzle is checked again from the player's own machine before it counts. */
-const HEXTECH_EP=[10,15,25,30];
+const HEXTECH_EP=[10,15,25,30,30];
 const hextechPassed=()=>Object.keys(S?.hextech??{});
 function hextechHere(){return spellcraftNexusMage()&&vcWorkshopHere()&&spellcraftResearchEntryAvailable();}
 function hextechFx(m){if(hextechPassed().length>=12)m.checks['Arkanes Wissen']=(m.checks['Arkanes Wissen']||0)+1;}

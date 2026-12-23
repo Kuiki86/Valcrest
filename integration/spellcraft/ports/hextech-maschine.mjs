@@ -17,8 +17,11 @@ export const TEILE=F({
  ring:F({name:'Beschleunigungsring',kind:'ring',r:28,turn:4,boost:1.7,hint:'Wer hindurchfliegt, wird schneller: jede Kugel im gleichen Verhältnis, die Richtung bleibt.'}),
  trampolin:F({name:'Federtrampolin',kind:'solid',len:84,e:0,turn:8,energy:60000,limit:6,hint:'Die Federn geben jeder Kugel gleich viel Energie. Leichte springen hoch, Blei drückt sie platt.'}),
  wippe:F({name:'Wippe',kind:'wippe',w:172,h:70,half:75,tilt:.4,inertia:1900,turn:2,hint:'Fällt etwas Schweres auf die eine Seite, fliegt das Leichte auf der anderen davon.'}),
- rad:F({name:'Kerbenrad',kind:'rad',r:38,turn:2,seat:25,limit:14,drag:.35,hint:'Kugeln fallen in die Kerben und drehen das Rad mit ihrem Gewicht. Kork ist allein zu leicht, die große Glaskugel passt nicht hinein.'})});
-export const angle=p=>TEILE[p.type].kind==='wippe'?(p.dir?1:-1)*TEILE.wippe.tilt:TEILE[p.type].kind==='rad'?0:p.dir*Math.PI/TEILE[p.type].turn*(TEILE[p.type].turn===8&&TEILE[p.type].kind==='zone'?2:1);
+ rad:F({name:'Kerbenrad',kind:'rad',r:38,turn:2,seat:25,limit:14,drag:.35,hint:'Kugeln fallen in die Kerben und drehen das Rad mit ihrem Gewicht. Kork ist allein zu leicht, die große Glaskugel passt nicht hinein.'}),
+ laser:F({name:'Hextech-Laser',kind:'laser',r:20,turn:8,push:380,hint:'Gibt jeder Kugel im Strahl einen Stoß, allen denselben Schwung. Kristalle spiegeln ihn, Glas lässt ihn durch.'}),
+ tesla:F({name:'Teslakristall',kind:'tesla',r:18,core:13,turn:1,reach:140,pull:900,every:.1,hint:'Seine Blitze ziehen Metall an: Silber stark, Blei träge. Kork und Glas spüren nichts.'})});
+export const METALL=F(['silber','blei']);
+export const angle=p=>TEILE[p.type].kind==='wippe'?(p.dir?1:-1)*TEILE.wippe.tilt:TEILE[p.type].kind==='rad'?0:p.dir*Math.PI/TEILE[p.type].turn*(TEILE[p.type].turn===8&&TEILE[p.type].kind!=='solid'?2:1);
 export const ends=p=>{const t=TEILE[p.type],a=angle(p),c=Math.cos(a)*t.len/2,s=Math.sin(a)*t.len/2;return [p.x-c,p.y-s,p.x+c,p.y+s]};
 export const inside=(p,x,y)=>{const t=TEILE[p.type];if(t.r)return Math.hypot(x-p.x,y-p.y)<t.r;return Math.abs(x-p.x)<t.w/2&&Math.abs(y-p.y)<t.h/2};
 // the plank of a seesaw with a lip at each end, as three capsules around the pivot
@@ -26,10 +29,18 @@ export const plank=(p,a)=>{const h=TEILE.wippe.half,c=Math.cos(a),s=Math.sin(a),
 // angle of notch k, measured from the top in the turning direction
 const TAU=Math.PI*2,notch=(q,k)=>q.a+k*Math.PI/2+.44,norm=a=>((a+Math.PI)%TAU+TAU)%TAU-Math.PI;
 export const seat=(q,k,r=TEILE.rad.seat)=>[q.p.x+q.s*Math.sin(notch(q,k))*r,q.p.y-Math.cos(notch(q,k))*r];
+// the way of a laser: straight on until something solid, mirrored by crystals
+export function ray(p,segs,open=new Set()){
+ let a=angle(p),dx=Math.cos(a),dy=Math.sin(a),x=p.x+dx*20,y=p.y+dy*20;const path=[[x,y]];
+ for(let n=0;n<6;n++){let best=Infinity,at=null;for(const s of segs){if(s.door&&open.has(s.door)||s.part===p)continue;const ex=s.c-s.a,ey=s.d-s.b,q=dx*ey-dy*ex;if(Math.abs(q)<1e-9)continue;const t=((s.a-x)*ey-(s.b-y)*ex)/q,u=((s.a-x)*dy-(s.b-y)*dx)/q;if(t>.5&&t<best&&u>=0&&u<=1){best=t;at=s}}
+  const far=Math.min(dx>1e-9?(W-x)/dx:dx<-1e-9?-x/dx:Infinity,dy>1e-9?(H-y)/dy:dy<-1e-9?-y/dy:Infinity);if(far<best){path.push([x+dx*far,y+dy*far]);break}
+  x+=dx*best;y+=dy*best;path.push([x,y]);if(at.part?.type!=='kristall')break;const l=Math.hypot(at.c-at.a,at.d-at.b),nx=-(at.d-at.b)/l,ny=(at.c-at.a)/l,v=dx*nx+dy*ny;dx-=2*v*nx;dy-=2*v*ny}
+ return path}
+const aim=w=>{w.seen=w.open.size;for(const q of w.laser)q.path=ray(q.p,w.segs,w.open)};
 export function build(level,parts){
  const segs=[...(level.walls??[]).map(([a,b,c,d,o])=>({a,b,c,d,e:.1,t:5,...o})),...(level.goals??[]).flatMap(g=>{const w=g.w/2;return [[g.x-w,g.y-34,g.x-w,g.y],[g.x-w,g.y,g.x+w,g.y],[g.x+w,g.y,g.x+w,g.y-34]].map(([a,b,c,d])=>({a,b,c,d,e:0,t:4}))})];
- const zones=[],tore=[],ringe=[],wippen=[],raeder=[];for(const p of [...(level.fixed??[]),...parts]){const t=TEILE[p.type];if(t.kind==='solid'){const [a,b,c,d]=ends(p);segs.push({a,b,c,d,e:t.e,t:5,part:p})}else if(t.kind==='portal')tore.push(p);else if(t.kind==='ring')ringe.push(p);else if(t.kind==='wippe')wippen.push({p,a:angle(p),v:0});else if(t.kind==='rad')raeder.push({p,a:0,v:0,s:p.dir?-1:1,load:[null,null,null,null]});else zones.push(p)}
- return {level,t:0,segs,zones,tore,ringe,wippen,raeder,balls:level.balls.map((b,i)=>({...KUGELN[b.kind],kind:b.kind,id:i,x:b.x,y:b.y,vx:b.vx??0,vy:b.vy??0,wait:b.after??0,held:b.held??false,skip:0,lost:false,home:null,ride:null,off:null})),open:new Set(),goals:(level.goals??[]).map(g=>({...g,hold:0,done:false})),plates:(level.plates??[]).map(q=>({...q,down:false})),events:[],status:'active'};
+ const zones=[],tore=[],ringe=[],wippen=[],raeder=[],laser=[],tesla=[];for(const p of [...(level.fixed??[]),...parts]){const t=TEILE[p.type];if(t.kind==='solid'){const [a,b,c,d]=ends(p);segs.push({a,b,c,d,e:t.e,t:5,part:p})}else if(t.kind==='portal')tore.push(p);else if(t.kind==='ring')ringe.push(p);else if(t.kind==='laser')laser.push({p,path:[]});else if(t.kind==='tesla'){tesla.push(p);segs.push({a:p.x,b:p.y,c:p.x,d:p.y,e:.2,t:t.core,part:p})}else if(t.kind==='wippe')wippen.push({p,a:angle(p),v:0});else if(t.kind==='rad')raeder.push({p,a:0,v:0,s:p.dir?-1:1,load:[null,null,null,null]});else zones.push(p)}
+ const w={level,t:0,beat:0,seen:0,laser,tesla,segs,zones,tore,ringe,wippen,raeder,balls:level.balls.map((b,i)=>({...KUGELN[b.kind],kind:b.kind,id:i,x:b.x,y:b.y,vx:b.vx??0,vy:b.vy??0,wait:b.after??0,held:b.held??false,skip:0,lost:false,home:null,ride:null,off:null,lit:[]})),open:new Set(),goals:(level.goals??[]).map(g=>({...g,hold:0,done:false})),plates:(level.plates??[]).map(q=>({...q,down:false})),events:[],status:'active'};aim(w);return w;
 }
 function near(s,x,y){const dx=s.c-s.a,dy=s.d-s.b,l=dx*dx+dy*dy,u=l?Math.max(0,Math.min(1,((x-s.a)*dx+(y-s.b)*dy)/l)):0;return [s.a+dx*u,s.b+dy*u]}
 // Notched wheels: balls ride in the notches, their weight against the friction turns the wheel one way.
@@ -41,10 +52,15 @@ function turnWheels(w,h){const T=TEILE.rad;for(const q of w.raeder){
  q.load.forEach((b,k)=>{if(!b)return;b.deep=Math.max(T.seat,b.deep-220*h);const [x,y]=seat(q,k,b.deep),u=Math.min(1,18*h);b.x+=b.deep>T.seat?(x-b.x)*u:x-b.x;b.y+=b.deep>T.seat?(y-b.y)*u:y-b.y;b.vx=b.vy=0;const a=notch(q,k)%TAU;
   if(a>2.15&&a<4){q.load[k]=null;b.ride=null;b.off=q;b.vx=q.s*(Math.cos(a)*q.v*T.seat+Math.sin(a)*70);b.vy=Math.sin(a)*q.v*T.seat-Math.cos(a)*70;w.events.push({type:'rad',x:b.x,y:b.y})}})}}
 export function tick(w){
- if(w.status!=='active')return w.status;const h=STEP;w.t+=h;w.events.length=0;if(w.raeder.length)turnWheels(w,h);
+ if(w.status!=='active')return w.status;const h=STEP;w.t+=h;w.events.length=0;if(w.raeder.length)turnWheels(w,h);if(w.laser.length&&w.seen!==w.open.size)aim(w);
+ w.beat+=h;const strike=w.tesla.length&&w.beat>=TEILE.tesla.every;if(strike)w.beat-=TEILE.tesla.every;
  for(const b of w.balls){
   if(b.lost||b.ride||w.t<b.wait)continue;const x0=b.x,y0=b.y;let g=G,fx=0,fy=0;
   for(const z of w.zones)if(inside(z,b.x,b.y)){if(z.type==='schwebe')g=g===G?0:g;else if(z.type==='anti')g=-G*.8;else{const a=angle(z),f=TEILE.kraft.force;fx+=Math.cos(a)*f;fy+=Math.sin(a)*f}}
+  // one push per crossing: the same momentum for all, so the light ones leave faster
+  for(const [i,q] of w.laser.entries()){let on=null;if(b.kind!=='glas')for(let k=1;k<q.path.length&&!on;k++){const [x1,y1]=q.path[k-1],[x2,y2]=q.path[k],[x,y]=near({a:x1,b:y1,c:x2,d:y2},b.x,b.y);if(Math.hypot(x-b.x,y-b.y)<b.r*.8)on=[(x2-x1),(y2-y1),x,y]}
+   if(on&&!b.lit[i]){const l=Math.hypot(on[0],on[1])||1;b.vx+=on[0]/l*TEILE.laser.push/b.m;b.vy+=on[1]/l*TEILE.laser.push/b.m;b.held=false;w.events.push({type:'laser',x:on[2],y:on[3]})}b.lit[i]=!!on}
+  if(strike&&METALL.includes(b.kind))for(const p of w.tesla){const dx=p.x-b.x,dy=p.y-b.y,l=Math.hypot(dx,dy);if(l>TEILE.tesla.reach||l<TEILE.tesla.core+b.r+1)continue;const v=TEILE.tesla.pull*TEILE.tesla.every/b.m;b.vx+=dx/l*v;b.vy+=dy/l*v;b.held=false;w.events.push({type:'blitz',x:b.x,y:b.y,from:[p.x,p.y],id:b.id})}
   // a ball held by a rune waits weightless until something pushes it
   if(b.held&&!fx&&!fy)continue;b.held=false;
   b.vx+=fx/b.m*h;b.vy+=(g+fy/b.m)*h;const v=Math.hypot(b.vx,b.vy),max=900;if(v>max){b.vx*=max/v;b.vy*=max/v}b.x+=b.vx*h;b.y+=b.vy*h;
@@ -82,6 +98,7 @@ export function run(level,parts){const w=build(level,parts);while(w.status==='ac
 export function fits(level,parts,p){
  const t=TEILE[p.type];if(p.x<20||p.x>W-20||p.y<20||p.y>H-20)return false;
  if(t.kind==='solid'){const [a,b,c,d]=ends(p);for(const q of level.balls)if(Math.hypot(...(v=>[v[0]-q.x,v[1]-q.y])(near({a,b,c,d},q.x,q.y)))<KUGELN[q.kind].r+6)return false}
+ if(t.kind==='laser'||t.kind==='tesla')for(const q of level.balls)if(Math.hypot(p.x-q.x,p.y-q.y)<t.r+KUGELN[q.kind].r)return false;
  if(t.kind==='wippe'||t.kind==='rad'){const r=t.kind==='rad'?t.r+4:0;for(const q of level.balls){const k=KUGELN[q.kind].r;if(r?Math.hypot(p.x-q.x,p.y-q.y)<r+k:plank(p,angle(p)).some(s=>{const [x,y]=near(s,q.x,q.y);return Math.hypot(x-q.x,y-q.y)<k+6}))return false}}
  return !parts.some(o=>o!==p&&Math.hypot(o.x-p.x,o.y-p.y)<18);
 }
