@@ -15,7 +15,7 @@ test('three ways, eight weapon kinds each, every one with a pause and its own na
  A.equal(new Set(all.map(x=>x.id)).size,24);A.equal(new Set(all.map(x=>x.n)).size,24);const old=[...Object.values(g.WMT).flat(),...Object.values(g.WMP).flat()].map(x=>x.n).concat(Object.values(g.WSIG).map(x=>x[0]));for(const x of all){A.ok(x.cd>=1&&x.cd<=4);A.ok(!old.includes(x.n),x.n);A.equal(!!x.req,!!x.legal,x.n+' names its condition');A.match(x.d,/Pause$/)}
 });
 test('the way decides, others get none, rank „Vertraut“ is needed',()=>{
- for(const weg of Object.keys(WEG)){const {g,o}=fight(weg,'klinge');A.equal(g.wmWeg(),weg);A.equal(o().x,g.WMW[weg].klinge);A.match(g.wmWegCard(),/Waffentechniken deines Weges/);const w=o().w,i=g.btInfoText('wm:'+w.uid+':'+o().x.id);A.match(i.sub,/^Technik deines Weges/);A.equal(i.d,o().x.d);A.match(g.wmButtons([w],g.target()),new RegExp('[⚜✚➹] '+o().x.n))}
+ for(const weg of Object.keys(WEG)){const {g,o}=fight(weg,'klinge');A.equal(g.wmWeg(),weg);A.equal(o().x,g.WMW[weg].klinge);A.match(g.wmWegCard(),/Waffentechniken deines Weges/);const w=o().w,i=g.btInfoText('wm:'+w.uid+':'+o().x.id);A.match(i.sub,/^Technik deines Weges/);A.ok(o().x.d.startsWith(i.d.slice(0,-1)));A.match(i.use,/pro Runde, danach \d Z(ug|üge) Pause/);A.doesNotMatch(i.d,/Pause/);A.match(g.wmButtons([w],g.target()),new RegExp('[⚜✚➹] '+o().x.n))}
  const q=fight('ritter','klinge');q.g.H().path=q.g.H().sub=null;A.equal(q.g.wmWeg(),'ritter');for(const o of ['gosse','novize']){q.g.H().origin=o;A.equal(q.g.wmWeg(),null);A.equal(q.o(),undefined);A.equal(q.g.wmWegCard(),'')}
  A.equal(fight('ritter','klinge',{rank:1}).o(),undefined);
 });
