@@ -2,6 +2,8 @@
    Elektrische Felder: Entladungen wie in einer Plasmakugel. Aus einem Kern über der Feldmitte tasten sich Lichtfäden im Bogen
    zum Feldrand, wandern langsam, fransen aus und glühen am Aufsetzpunkt; dazu springende Funken. Zwischen benachbarten
    Feldern treffen sich ab und zu zwei Blitze an der Grenze und versprühen Funken.
+   Nasse Felder: Pfützen mit Wasserringen. Wird ein Feld gerade erst nass, platscht es einmal: Wasserkrone, Zungen, Tropfen, Ring.
+   Ölflecken: schwarz und glatt; ihr Schillerfilm folgt dem Licht.
    Vereiste Felder: flacher weißer Nebel und feiner Eisstaub, der von den Kristallen rieselt.
    Eine Zeichenfläche je Kampffeld, unter den Figuren. Alles ergibt sich aus Uhrzeit und Feld (kein gespeicherter
    Teilchenzustand), deshalb läuft das Feuer nach jedem Neuzeichnen des Kampffelds ohne Sprung weiter.
@@ -42,9 +44,25 @@ const FeldFeuer=(()=>{
    const b=p-.26;if(b<=0)return;const k=Math.max(0,1-b/.3),r=u*(.2+.5*Math.min(1,b/.12));if(k>0){x.globalAlpha=k*.95;x.drawImage(B,mx-r,my-r*.8,r*2,r*1.6)}
    for(let j=0;j<30;j++){const l=.5+.65*rnd(s+z,j+10),v=b/l;if(v>=1)continue;const g=rnd(s+z,j+40)*TAU,c=u*(.7+1.7*rnd(s+z,j+70)),vx=Math.cos(g)*c,vy=Math.sin(g)*c*.6-u*(.5+1.1*rnd(s+z,j+100)),X=mx+vx*b*(1-.3*v),Y=my+vy*b+u*2.1*b*b,wy=vy+u*4.2*b,q2=.075*(1-v*.5);x.globalAlpha=(1-v)**.6;x.strokeStyle=j%4===0?'#ffffff':j%4===1?'#ffe9b0':'#8fd2ff';x.lineWidth=Math.max(1,u*.034*(1-v*.6));x.beginPath();x.moveTo(X,Y);x.lineTo(X-vx*q2,Y-wy*q2);x.stroke()}});
   x.globalCompositeOperation='source-over';x.globalAlpha=1};
+ const wasser=(x,E,w,h,u,t)=>{x.lineCap='round';for(const f of E){for(let i=0;i<(f.aus?1:2);i++){const q=t/(3.4+rnd(f.s,i)*2.4)+rnd(f.s,i+5),z=Math.floor(q),p=(q-z)*2.2;if(p>=1)continue;const X=f.x+(rnd(f.s+z,i+10)-.5)*w*.34,Y=f.y+(rnd(f.s+z,i+20)-.5)*h*.26;for(const d of[0,.24]){const v=p-d;if(v<=0)continue;x.globalAlpha=(1-p)*.75;x.strokeStyle='#d8f4ff';x.lineWidth=Math.max(.7,u*.018*(1-p*.5));x.beginPath();x.ellipse(X,Y,u*.34*v,u*.17*v,0,0,TAU);x.stroke()}}}x.globalAlpha=1};
+ // Platscher in Zeichentrickart, 14 Stellungen je Sekunde: erst eine Wasserkrone mit schiefen Zungen, dann reißt sie in Tropfen
+ const PL=.86,ZUNGEN=[[-1.05,1.05,.9],[-.62,1.62,1.15],[-.12,1.02,.7],[.34,1.3,.95],[.78,1.72,1.25],[1.3,.95,.85]];
+ const platsch=(x,f,u,t0)=>{const p=Math.floor(t0*14)/14;if(p<0||p>PL)return;const sp=rnd(f.s,3)<.5?-1:1,X=f.x,Y=f.y,g=u*5.2,wurf=(a,k,t)=>[X+sp*Math.sin(a)*u*k*1.75*t,Y-Math.cos(a*.72)*u*k*1.9*t+g*t*t/2],auf=p/PL;
+  // Ring am Boden
+  const r=u*(.22+.62*Math.min(1,p/.5));x.globalAlpha=Math.max(0,1-p/.56);x.strokeStyle='#e4f7ff';x.lineWidth=Math.max(1,u*.05*(1-p/.7));x.beginPath();x.ellipse(X,Y,r,r*.42,0,0,TAU);x.stroke();
+  const flaeche=(P,k)=>{x.beginPath();x.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length-1;i+=2)x.quadraticCurveTo(P[i][0],P[i][1],P[i+1][0],P[i+1][1]);x.closePath();x.fillStyle=k;x.fill()};
+  if(p<.3){const v=Math.min(1,p/.1+.25),zu=1-Math.max(0,(p-.16)/.14);x.globalAlpha=.94;
+   for(const[ks,kf]of[[1.12,'#e2f5ff'],[1,'#7dbcff'],[.62,'#a9d8ff']])ZUNGEN.forEach(([a,k,b])=>{const T=wurf(a,k*ks*v,p*.92+.035),B=u*.15*b*ks*(.35+.65*zu),mx=X+sp*Math.sin(a)*u*.16,A=[mx-B,Y+u*.02],C=[mx+B,Y+u*.02],M=[(mx+T[0])/2-sp*u*.03,(Y+T[1])/2-u*.05],d=Math.atan2(T[1]-M[1],T[0]-M[0]),q=u*.075*b*ks,L=[T[0]+Math.sin(d)*q,T[1]-Math.cos(d)*q],R=[T[0]-Math.sin(d)*q,T[1]+Math.cos(d)*q];flaeche([A,[M[0]+Math.sin(d)*B*.8,M[1]-Math.cos(d)*B*.8],L,[T[0]+Math.cos(d)*q*2.1,T[1]+Math.sin(d)*q*2.1],R,[M[0]-Math.sin(d)*B*.8,M[1]+Math.cos(d)*B*.8],C,[mx,Y+u*.09],A],kf)})}
+  // Tropfen: erst alle hellen Säume, dann alle Füllungen, damit sich Nachbarn zu einer Form verbinden
+  if(p>=.2){const TR=[];ZUNGEN.forEach(([a,k,b],i)=>{for(let j=0;j<8;j++){const kk=k*(.5+.62*rnd(f.s+i,j)),aa=a+(rnd(f.s+i,j+9)-.5)*.42,tt=p*.92+.035,T=wurf(aa,kk,tt);if(T[1]>Y+u*.12*rnd(f.s+i,j+30))continue;const T2=wurf(aa,kk,tt-.03),gr=rnd(f.s+i,j+18);TR.push([T[0],T[1],Math.atan2(T[1]-T2[1],T[0]-T2[0]),u*(.018+.05*gr*gr)*b*(1-auf*.6)])}});
+   x.globalAlpha=Math.min(1,(1-auf)*3);for(const[kf,m]of[['#e2f5ff',1],['#7dbcff',0]]){x.fillStyle=kf;for(const[a,b,d,q]of TR){const e=q+m*Math.max(.6,u*.012),l=q*(2.3-auf)+m*Math.max(.6,u*.012);x.beginPath();x.ellipse(a,b,l,e,d,0,TAU);x.fill()}}}
+  x.globalAlpha=1};
+ const neu=new Map();let kampf=null,nassVorher=new Set();
+ // merkt sich, welche Felder schon nass waren; beim ersten Bild eines Kampfs platscht nichts
+ const merke=L=>{const T=performance.now(),c=typeof C==='function'?C():null,K=new Set(L.filter(f=>f.art==='nass').map(f=>f.l+'|'+f.o));if(c!==kampf){kampf=c;neu.clear()}else if(vfxOk()){let i=0;for(const k of K)if(!nassVorher.has(k))neu.set(k,T/1000+.07*i++)}nassVorher=K};
  const schein=art=>{const key='s'+art;let c=BILD.get(key);if(c)return c;c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32),k=ART[art].k[1];g.addColorStop(0,`rgba(${k},.55)`);g.addColorStop(.5,`rgba(${k},.2)`);g.addColorStop(1,`rgba(${k},0)`);x.fillStyle=g;x.fillRect(0,0,64,64);BILD.set(key,c);return c};
  const malen=(cv,t)=>{const x=cv.getContext('2d'),F=cv._f,W=cv.width,H=cv.height/(1+HOCH),y0=H*HOCH;x.clearRect(0,0,cv.width,cv.height);if(!F?.length)return;const w=W*cv._tw,h=H*cv._th,u=w*.5;
-  const G=F.map(f=>({...f,x:f.l/100*W,y:y0+f.o/100*H,s:f.l*7.3+f.o*3.1})),L=G.filter(f=>ART[f.art]);frost(x,G.filter(f=>f.art==='eis'),w,h,u,t);plasma(x,G.filter(f=>f.art==='blitz'),w,h,u,t);
+  const G=F.map(f=>({...f,x:f.l/100*W,y:y0+f.o/100*H,s:f.l*7.3+f.o*3.1})),L=G.filter(f=>ART[f.art]);frost(x,G.filter(f=>f.art==='eis'),w,h,u,t);wasser(x,G.filter(f=>f.art==='nass'),w,h,u,t);plasma(x,G.filter(f=>f.art==='blitz'),w,h,u,t);
   // Rauch zuerst: er steigt hinter den Flammen auf und verweht zur Seite
   const Q=rauch();for(const f of L){const A=ART[f.art],n=f.aus?2:A.rauch;for(let i=0;i<n;i++){const p=(t/(2.6+rnd(f.s,i)*1.4)+rnd(f.s,i+20))%1,r=u*(.2+.46*p)*(.85+.4*rnd(f.s,i+40)),a=Math.sin(Math.PI*Math.min(1,p*1.02))**.6*(1-p*.35)*(f.art==='heilig'?.4:1);x.globalAlpha=a;x.drawImage(Q,f.x+(rnd(f.s,i+9)-.5)*w*.5+Math.sin(p*4+i*2)*u*.12+p*u*.32-r,f.y-u*.18-p*u*2.2-r*.85,r*2,r*1.7)}}
   x.globalCompositeOperation='lighter';for(const f of L){x.globalAlpha=(f.aus?.4:.75)*(.86+.14*Math.sin(t*2.3+f.s));x.drawImage(schein(f.art),f.x-w*.62,f.y-h*.72,w*1.24,h*1.4)}x.globalCompositeOperation='source-over';
@@ -53,11 +71,18 @@ const FeldFeuer=(()=>{
   for(const[a,b,f,i]of Z){const v=rnd(f.s,i+80),k=(.72+.2*Math.sin(t*(3.1+v*2)+v*9)+.12*Math.sin(t*(7.3+v*3)+v*4))*(f.aus?.62:1)*(.7+.6*v),q=u*.46*k*(f.art==='lava'?.8:1),bh=q*1.56*(1+.12*Math.sin(t*5.7+v*20));x.globalAlpha=.94;x.save();x.translate(a,b);if(v>.5)x.scale(-1,1);x.drawImage(flamme(f.art,Math.floor(t*9+v*FN)%FN),-q/2,-bh*.93,q,bh);x.restore()}
   // Funken
   x.globalCompositeOperation='lighter';for(const f of L){const A=ART[f.art];for(let i=0;i<(f.aus?2:A.funken);i++){const p=(t/(1.1+rnd(f.s,i+100)*1.3)+rnd(f.s,i+110))%1,r=u*(.022+.022*rnd(f.s,i+120))*(1-p*.6),a=f.x+(rnd(f.s,i+130)-.5)*w*.6+Math.sin(p*7+i*3)*u*.12,b=f.y-p*u*(1.1+rnd(f.s,i+140)*.8);x.globalAlpha=Math.min(1,p*8)*(1-p);x.fillStyle=`rgb(${A.k[p<.4?3:2]})`;x.beginPath();x.arc(a,b,r,0,TAU);x.fill()}}
-  x.globalCompositeOperation='source-over';x.globalAlpha=1};
+  x.globalCompositeOperation='source-over';x.globalAlpha=1;for(const f of G){const k=f.l+'|'+f.o,T0=neu.get(k);if(T0!=null){if(t-T0>PL)neu.delete(k);else platsch(x,f,u,t-T0)}}};
+ // Öl: der Schillerfilm in den Flecken folgt dem Licht. Grundlicht steht am Feld (data-l), dazu leuchten Zauber im Flug und beim Einschlag und Wetterleuchten bei Gewitter.
+ const hell=c=>c?Math.min(1,(c[0]*.3+c[1]*.59+c[2]*.11)/190):.8;
+ const zauberLicht=r=>{let l=0;const nah=(x,y,m)=>Math.max(0,1-Math.hypot(r.left+r.width/2-x,(r.top+r.height/2-y)*1.6)/m),st=document.querySelector('.bt-stage')?.getBoundingClientRect();
+  if(typeof KFX!=='undefined')for(const e of KFX.list){const el=e.ev?.el,h=e.def.hit;if(e.t<0||e.t>e.def.d||!(e.name[0]!=='t'||el&&el!=='phys'))continue;const p=Math.min(1,e.t/h),k=e.t<h?.55*p:Math.max(Math.exp(-(e.t-h)*2.4),.45)*Math.min(1,(e.def.d-e.t)/.4);l=Math.max(l,k*hell(e.c?.[1])*nah(KFX.ox+e.A.x+(e.B.x-e.A.x)*p,KFX.oy+e.A.y+(e.B.y-e.A.y)*p,r.width*3.2))}
+  if(st&&typeof VFX!=='undefined')for(const e of VFX.list){const p=Math.min(1,e.t/e.dur);l=Math.max(l,Math.sin(Math.min(1,p*1.1)*Math.PI)*hell(e.p.c)*nah(st.left+e.ax+(e.bx-e.ax)*p,st.top+e.ay+(e.by-e.ay)*p,r.width*3.2))}return l};
+ const wetterLicht=t=>{const z=Math.floor(t/6.5),p=(t/6.5-z)*6.5-rnd(z,4)*4.5;return p<0||p>.9?0:Math.max(Math.exp(-p*7),p>.22?Math.exp(-(p-.22)*4)*.85:0)};
+ const oel=t=>{const an=typeof KFX!=='undefined'&&KFX.list.length||typeof VFX!=='undefined'&&VFX.list.length;document.querySelectorAll('.gb-in .bodf.oel>i').forEach((e,i)=>{const g=+e.dataset.l||0,l=Math.min(1,Math.max(g*(.86+.14*Math.sin(t*1.3+i*2)),e.dataset.g?wetterLicht(t):0,an?zauberLicht(e.getBoundingClientRect()):0));e.style.opacity=(l*.9).toFixed(3);if(l>.02)e.style.backgroundPosition=`${(50+42*Math.sin(t*.16+i*1.7)).toFixed(1)}% ${(50+40*Math.sin(t*.11+i*2.3)).toFixed(1)}%`})};
  let lauf=0,zuletzt=0,alt=null;
  const schritt=T=>{lauf=0;const cv=document.querySelector('.gb-in .feuerfl');if(!cv||!cv.dataset.f)return;const ruhig=!vfxOk();
-  if(ruhig||T-zuletzt>=30){zuletzt=T;const r=cv.clientWidth,h=cv.clientHeight;if(r){const q=Math.min(2,devicePixelRatio||1),W=Math.round(r*q),Hh=Math.round(h*q);if(cv.width!==W||cv.height!==Hh){cv.width=W;cv.height=Hh}if(cv._d!==cv.dataset.f){cv._d=cv.dataset.f;cv._f=JSON.parse(cv._d)}const s=getComputedStyle(cv);cv._tw=(parseFloat(s.getPropertyValue('--gt-w'))||20)/100;cv._th=(parseFloat(s.getPropertyValue('--gt-h'))||18.5)/100;malen(cv,ruhig?2.4:T/1000);alt=cv}}
+  if(ruhig||T-zuletzt>=30){zuletzt=T;const r=cv.clientWidth,h=cv.clientHeight;if(r){const q=Math.min(2,devicePixelRatio||1),W=Math.round(r*q),Hh=Math.round(h*q);if(cv.width!==W||cv.height!==Hh){cv.width=W;cv.height=Hh}if(cv._d!==cv.dataset.f){cv._d=cv.dataset.f;cv._f=JSON.parse(cv._d)}const s=getComputedStyle(cv);cv._tw=(parseFloat(s.getPropertyValue('--gt-w'))||20)/100;cv._th=(parseFloat(s.getPropertyValue('--gt-h'))||18.5)/100;malen(cv,ruhig?2.4:T/1000);if(!ruhig)oel(T/1000);alt=cv}}
   if(!ruhig&&!document.hidden)lauf=requestAnimationFrame(schritt)};
  const start=()=>{if(!lauf)lauf=requestAnimationFrame(schritt)};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)start()});addEventListener('resize',start);
- return{start,malen,get aktiv(){return!!lauf},HOCH}})();
+ return{start,malen,oel,merke,neu,get aktiv(){return!!lauf},HOCH}})();
