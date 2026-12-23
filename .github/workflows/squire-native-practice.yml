@@ -68,7 +68,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test integration/squire/bogenpruefung.test.mjs integration/squire/bogentechnik.test.cjs integration/squire/jagdspiele.test.mjs integration/squire/waffengang.test.mjs integration/squire/nachtwache.test.mjs integration/squire/botenritt.test.mjs integration/squire/glaubensproben.test.mjs integration/squire/wildnisspiele.test.mjs integration/squire/kirchenspiele.test.mjs integration/squire/tjost.test.mjs integration/spellcraft/ports/hextech-maschine.test.mjs integration/spellcraft/ports/alchemie.test.mjs
+      - run: node --test integration/squire/bogenpruefung.test.mjs integration/squire/bogentechnik.test.cjs integration/squire/wegtechniken.test.cjs integration/squire/jagdspiele.test.mjs integration/squire/waffengang.test.mjs integration/squire/nachtwache.test.mjs integration/squire/botenritt.test.mjs integration/squire/glaubensproben.test.mjs integration/squire/wildnisspiele.test.mjs integration/squire/kirchenspiele.test.mjs integration/squire/tjost.test.mjs integration/spellcraft/ports/hextech-maschine.test.mjs integration/spellcraft/ports/alchemie.test.mjs
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: |
           for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done

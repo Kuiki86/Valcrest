@@ -1676,3 +1676,27 @@ Tests: `glaubensproben.test.mjs` (Eindeutigkeit der Namen, Lösbarkeit aller Fen
 Selbst festgelegt (bitte prüfen): Zeiten, Belohnungen, Name und Werte des Echos, 0,4 %, die Zuordnung der Lehren zu Spielen.
 
 Tests: `botenritt.test.mjs` (Labyrinthe, Ortskundige und Fremde, Pferd nie in Gassen, Echo), `squire-ride-browser.cjs`.
+
+## 127 · Waffentechniken der drei Wege: Ritter, Paladin, Jäger (23.12.2026, Autor: „müssen noch für die unterschiedlichen Waffen Spezialtechniken entworfen werden, plus Cooldowns oder Bedingungen zum Auslösen, wenn dies noch nicht geschehen ist“)
+
+Vorhanden waren 24 Klassentechniken, 17 Signaturen und vier Prüfungstechniken, für alle Helden gleich. Neu ist je Weg des Knappen eine eigene Technik für jede der acht Waffenarten, zusammen 24. Die alten bleiben unverändert.
+
+- Der Weg folgt der Wahl des Helden: Subklasse Paladin → Paladin, Pfad Jagd → Jäger, sonst Ritter. Freigeschaltet ab Rang „Vertraut“ mit der Waffenart.
+- Jede hat eine Pause in eigenen Zügen, 19 zusätzlich eine Bedingung. Ohne sie ist die Technik gesperrt und kostet nichts; der Knopf nennt den Grund.
+
+| Waffe | Ritter | Paladin | Jäger |
+|---|---|---|---|
+| Klingen | Riposte (Gegner hat dich verfehlt; 1) | Eidklinge (2) | Waidmesser (Ziel geschwächt; 2) |
+| Äxte, Hämmer | Rüstungsbrecher (je Ziel einmal; 3) | Richthammer (3) | Fallenschlag (3) |
+| Stangen | Ansturm (zwei Felder bewegt; 2) | Lichtlanze (Ziel zwei Felder entfernt; 2) | Saufeder (Ziel kam heran; 2) |
+| Bogen, Armbrust | Eröffnungsschuss (niemand neben dir; 3) | Geweihter Pfeil (nicht bewegt; 2) | Blattschuss (Ziel markiert oder verlangsamt, nicht bewegt; 3) |
+| Feuerwaffen | Warnschuss (zwei Gegner; 3) | Läuternde Kugel (untot, verflucht oder unter halben LP; 3) | Großwildschuss (Elite oder Boss, nicht bewegt; 3) |
+| Stäbe | Stabparade (Gegner neben dir; 2) | Fürbitte (LP unter drei Vierteln; 3) | Wurzelgriff (3) |
+| Peitschen | Entwaffnen (je Ziel einmal; 3) | Lichtkette (3) | Schlinge (Ziel nicht verlangsamt; 2) |
+| Schild | Schildmauer (zwei Gegner; 2) | Heilige Zuflucht (LP unter der Hälfte; 4) | Im Dickicht (niemand neben dir; 2) |
+
+Die Zahl ist die Pause in eigenen Zügen. Übersicht mit Wirkung und Rang: Seite „Held“ und Liber Disciplinae.
+
+Selbst festgelegt (bitte prüfen): alle Namen, Werte, Bedingungen und Pausen, der Rang „Vertraut“, Ritter als Weg aller übrigen Knappen.
+
+Tests: `wegtechniken.test.cjs` (jede Technik gesperrt ohne Bedingung, wirksam mit ihr, danach Pause).
