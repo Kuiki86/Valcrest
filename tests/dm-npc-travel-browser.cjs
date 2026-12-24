@@ -27,9 +27,9 @@ const { chromium } = require('playwright');
           Begleitung:{role:'Begleitung',rel:0,notes:['TestnotizReise'],knows:['gehört: Testbericht','erlebt: Testsichtung','erschlossen: Testschluss']},
         };
         dm = action => { window.travelPrompt = buildPrompt(action); };
-        modal(distModal('hafen'));
+        U.view='map';render();ValcrestCityMap.district('hafen');
       });
-      await page.locator('[data-a="go"][data-d="hafen"]').first().click({timeout:5000});
+      await page.locator('.vk-area [data-a="go"][data-d="hafen"]').click({timeout:5000});
       const result = await page.evaluate(() => ({
         loc:S.loc, present:S.present, talk:S.talk, prompt:window.travelPrompt,
         witnesses:Array.from(npcKnowledgeWitnesses()),

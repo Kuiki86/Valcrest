@@ -1,6 +1,6 @@
 # Stadtplan neu zeichnen
 
-Die Bilder `img/stadtplan_*.webp` entstehen aus diesen Skripten. Vorbild ist die gemalte Karte `img/karte_valcrest.webp`; die Höhen stammen aus `data/locations/geography-draft.json`.
+Die Bilder `img/stadtplan_*.webp` entstehen aus diesen Skripten. Vorbild war die frühere gemalte Karte (`img/karte_valcrest.webp`, bis 24.12.2026); die Höhen stammen aus `data/locations/geography-draft.json`.
 
 1. `python3 stadt.py` erzeugt Straßen, Häuser, Fluss und Bezirke (`stadt.pkl`).
 2. `python3 zeichnen.py 3600` zeichnet den Plan (`stadtplan.png`). Wahrzeichen stehen in `landmarken.py`.
