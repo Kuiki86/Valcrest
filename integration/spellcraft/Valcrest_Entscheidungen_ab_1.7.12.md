@@ -2062,13 +2062,13 @@ Selbst festgelegt (bitte prüfen): welches Bild zu welcher Rolle gehört.
 
 ## 152 · Mehr Gesichter, zweite Runde (24.12.2026, Autor 23:06: „Wieder ein paar portraits … für gegner und charaktere von valcrest“)
 
-Dreißig weitere Bilder (14 von 23:06, 16 von 23:14) nach dem Muster von 151; laut Autor mit KI erzeugt.
+Dreiundvierzig weitere Bilder (14 von 23:06, 16 von 23:14, 13 von 23:21 aus NightCafe) nach dem Muster von 151; laut Autor mit KI erzeugt.
 
-- **Männer:** Jäger, vier Handwerker, Händler, Priester, Dieb, Assassine, Adliger und zwei Wachen.
-- **Frauen:** Adlige, Jägerin, drei Druidinnen, Priesterin, Diebin, Assassinin, Magierin und Händlerin.
-- **Gegner:** Magier, Söldner, zwei Meuchler, Vampir und drei Untote. Skelette behalten das gepanzerte Skelett, Zombies, Ghule und Wiedergänger bekommen die neuen Bilder.
+- **Männer:** Jäger, fünf Handwerker, Händler, Priester, Dieb, Assassine, drei Adlige, vier Wachen, Seemann und Bettler.
+- **Frauen:** Adlige, Jägerin, drei Druidinnen, Priesterin, Diebin, Assassinin, Magierin, zwei Händlerinnen, Wache und Seefrau.
+- **Gegner:** Magier, zwei Söldner, Söldnerin, Wache, zwei Meuchler, Vampir und drei Untote. Skelette behalten das gepanzerte Skelett, Zombies, Ghule und Wiedergänger bekommen die neuen Bilder.
 - In einer Gruppe wechseln sich die Bilder ab. Womit ein Kampf beginnt, wechselt von Kampf zu Kampf, bleibt innerhalb des Kampfes aber gleich.
 - Das Gesicht einer Person wird beim ersten Anzeigen gespeichert (`face`). Kommen später Bilder dazu, ändert sich niemand.
-- Acht gelieferte Bilder sind bis zur Klärung der Nutzungsrechte nicht im Repository (drei signiert, ein Verkaufsfoto eines Drucks, vier wirken wie gemalte Künstlerbilder).
+- Neun gelieferte Bilder sind bis zur Klärung der Nutzungsrechte nicht im Repository (drei signiert, ein Verkaufsfoto eines Drucks, fünf wirken wie gemalte Künstlerbilder).
 
 Selbst festgelegt (bitte prüfen): welches Bild zu welcher Rolle gehört.
