@@ -1,4 +1,4 @@
-# The vial of holy water (decision 145): our own mana potion, its blue turned into gold and light.
+# The vial of holy water (decision 146): our own mana potion, its blue turned into gold and light.
 import sys
 import numpy as np
 from PIL import Image,ImageFilter

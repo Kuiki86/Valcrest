@@ -1,5 +1,5 @@
 'use strict';
-// Holy water in the real game (decision 145): consecrated by those who learned it, sold in the temple, deadly only for the dead.
+// Holy water in the real game (decision 146): consecrated by those who learned it, sold in the temple, deadly only for the dead.
 const A=require('node:assert/strict'),fs=require('node:fs');
 const {chromium,webkit,devices}=require('playwright');
 const URL='http://127.0.0.1:8765/index.html',out='test-results/squire-weihwasser/',engines=(process.env.VC_ENGINES||'chromium,webkit').split(',');
