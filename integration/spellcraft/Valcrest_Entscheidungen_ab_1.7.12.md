@@ -1887,3 +1887,18 @@ Tests: `nexus-vollbild-browser.cjs` (320 und 390 Pixel, Querformat, Rechner, iPa
 Selbst festgelegt (bitte prüfen): alle neu formulierten Aufgabentexte, der Start mit der Übung statt der Vorlesung, Farben und Zeichen der Kosten.
 
 Tests: `lehren-vollbild-browser.cjs` (123 Aufgabentexte in je 40 Varianten; 123 Lehren bei 390 und 320 Pixel und im Querformat; der echte Weg durch das Spiel auf Handy, Rechner und iPad), `hosted-arcane-browser.contract.py`, `admin-research-browser.cjs`.
+
+## 141 · Feinschliff der Oberfläche, Teil 1 (24.12.2026, Freigabe des Autors 09:46)
+
+Vorbereitung auf den Test mit Kollegen. Grundlage ist die Durchsicht mit einem frischen Helden (Punkte 1 bis 7).
+
+- **Startseite:** Der Entwicklertext ist weg. Fehlt eine KI, steht oben „Dir fehlt noch ein Erzähler“ mit einem deutlichen Knopf, ebenso im Spiel.
+- **Prisma der Wahl:** eigenes Zeichen statt des Sterns, der Text bleibt in den Knöpfen.
+- **Eine Knopfsprache:** Verziert sind nur Hauptaktion, Kampfbefehle und Aktionskacheln. Alles andere ist schlicht, Gewähltes leuchtet türkis. „Annehmen“ am Auftragsbrett ist jetzt Hauptaktion.
+- **Eine Fläche:** Karten in Fenstern und die Attribute haben denselben dunklen Grund mit Goldrand.
+- **Schließen** steht in jedem Fenster oben links neben dem Titel, wie beim Nexus, und bleibt beim Scrollen da. Fragen wie „Abbrechen“ oder „Später“ behalten ihre Knöpfe unten.
+- **Kampf:** Lebens- und Manatafeln sind dunkel. Verdeckt eine Figur eine andere, ist sie weniger durchsichtig (72 statt 55 %).
+
+Selbst festgelegt (bitte prüfen): die Texte zum Erzähler, das Prisma-Zeichen, das Schließen links.
+
+Test: `feinschliff-browser.cjs`. Teil 2 folgt: Karte, Handwerk, Tempel, Arena, Chronik, Kopfbereich.

@@ -1247,6 +1247,7 @@ button:is(.pri,.ghost,.bt-cmd):not(.tut-b):disabled {opacity:.55;cursor:not-allo
 .vc-shop-filters>button {max-width:100%;overflow-wrap:anywhere;white-space:normal}
 @media(max-width:380px){
  #modal:not(.tut) .box {padding:12px!important}
+ #modal {--mp:12px!important}
  #modal.tut .tut-act {grid-template-columns:minmax(0,1fr)}
  .vc-shop-preview>div {flex-basis:100%}
 }
@@ -1694,6 +1695,32 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 #app .htabs button:not(.on),#app button[data-a="vcCraftMatMode"][aria-pressed="false"]{background:linear-gradient(180deg,#12313a,#0d262d)!important;border:1px solid #80663e8c!important;border-image:none!important;box-shadow:none!important}
 #app .opt>.row{flex:1;min-width:0}#app .opt>.row>span{min-width:0}#app .opt>.row+.chk{flex:none}
 .hdr:not(.stuck) .m-loc+.m-sep{display:none}
+
+/* Feinschliff 24.12.2026 (Entscheidung 141): eine Knopfsprache, eine Fläche, ein Ort zum Schließen.
+   Verziert ist nur die Hauptaktion (.pri) und die Aktionskacheln; alles andere ist schlicht, Gewähltes leuchtet türkis. */
+:is(#app,#modal) :is(button.ghost,button.vc-cat,.pick button,button:not([class]),button[class=""]):not(.pri):not(.tut-b):not(.bt-cmd):not([data-a="reset"]):not([data-a="doReset"]):not([data-a="trash"]):not(:is(.folio-reader,.vc-menu,nav) *){
+ background:linear-gradient(180deg,#12313a,#0d262d)!important;border:1px solid #80663e8c!important;border-image:none!important;border-radius:8px;box-shadow:none!important;color:#eadfc6;
+}
+:is(#app,#modal) button.vc-cat:not(#_#_){border-radius:50%}
+:is(#app,#modal) :is(.htabs button.on,.pick button.on,button.vc-cat.on,button.on:not([class*=" "]),button.sm.on,button[aria-pressed="true"]:not([class])):not(.pri):not(:is(.folio-reader,.vc-menu,nav) *):not(#_#_){
+ background:linear-gradient(180deg,#1d5b60,#143f46)!important;border:1px solid #d3ac63!important;border-image:none!important;box-shadow:inset 0 1px #ffffff1f!important;color:#fff3d6!important;
+}
+:is(#app,#modal) button.pri:not(.tut-b):not(.bt-cmd):not([data-a="free"]):not([data-a="doReset"]){
+ background:#15383f url('assets/ui_v2/imported/filigran-qa2/button_primary.webp') center/100% 100% no-repeat!important;border:1px solid #9a8050!important;border-image:none!important;border-radius:8px!important;box-shadow:none!important;padding:8px 18px;color:#f7e9ca!important;
+}
+#modal .card,#vc-native-research-workshop>.card,.wrap .stat{background:linear-gradient(155deg,#0f2d36,#0a2028)!important;border:1px solid var(--vc-surface-edge)!important;border-radius:10px}
+.wrap .stat{border-color:#9a805080!important}
+#modal{--mp:20px}.vc-mhead{position:sticky;top:calc(var(--mp)*-1);z-index:6;display:flex;align-items:center;gap:6px;min-height:52px;margin:calc(var(--mp)*-1) calc(var(--mp)*-1) 10px;padding:6px var(--mp) 8px 8px;border-radius:7px 7px 0 0;background:linear-gradient(#12313a 78%,#12313a00)}
+.vc-mhead>h2{font-size:clamp(1.2rem,5.6vw,1.6rem)!important;margin:0!important;min-width:0;overflow-wrap:anywhere;line-height:1.15}
+#modal .vc-mhead>button.vc-mx{flex:none;width:44px;height:44px;min-height:44px;padding:0;margin:0;font-size:0;border:0!important;border-image:none!important;border-radius:8px;box-shadow:none!important;background:url(assets/ui_v2/close.webp) center/28px 28px no-repeat!important}
+#modal.nexus .vc-mhead{display:contents}#mbox:focus,#mbox:focus-visible{outline:none!important}#modal .vc-shop-item{hyphens:auto}
+.vc-ki{display:grid;gap:8px;justify-items:start;margin:0 0 14px;padding:14px 16px;border:1px solid #d3ac63;border-radius:10px;background:linear-gradient(155deg,#123a42,#0a2028);color:#eadfc6;font-size:15px;line-height:1.45;text-align:left}.vc-ki b{color:#f3e3bd;font:600 19px/1.2 Spectral,Georgia,serif}.vc-title .vc-ki{width:min(100% - 32px,560px);box-sizing:border-box;margin:0 auto 14px}
+#modal.tut .tut-act .tut-b{height:auto!important;min-height:52px;padding:9px 14px!important;line-height:1.15!important;display:grid;place-content:center}
+/* Kampf: Lebens- und Manatafeln im dunklen Ton der übrigen Oberfläche. */
+.bt-plate{background:linear-gradient(180deg,#14363ff2,#0a2028f2);color:#f1e7d0;border:1px solid #b8924f;box-shadow:0 4px 12px #0009}
+.bt-bar{background:#061418;border-color:#3f5a5c}.bt-hp em{background:#06181c}
+.bt-chips .chip{background:#ffffff12;color:#eadfc6;border-color:#ffffff2e}
+.bt-tok.bt-cover{opacity:.72}
 
 /* Stadtkarte (data/locations/stadtkarte.js) */
 .vk{--pg:#efe3c4;--ik:#33231a}.vk .vk-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.vk .vk-bar input[type=search]{flex:2 1 150px;min-width:0}.vk .vk-bar select{flex:1 1 130px;min-width:0}.vk .vk-bar label{display:inline-flex;gap:6px;align-items:center;margin-right:10px}.vk .vk-bar input[type=checkbox]{width:18px;height:18px}

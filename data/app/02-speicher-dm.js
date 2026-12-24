@@ -90,6 +90,9 @@ function dmxCfFix(c){if(c&&!(c.vc>=2))c.models={quick:CF_ALT,default:CF_ALT,comp
 const dmxSel=()=>U.dmxProv||(dmxCfg()||{}).prov||'gemini';
 function dmxCfg(){try{const c=JSON.parse(localStorage.getItem(DMX_KEY)||'null');return c&&c.key&&DMXP[c.prov]?(DMXP[c.prov].cf?dmxCfFix(c):c):null}catch(e){return null}}
 function dmxSave(c){try{c?localStorage.setItem(DMX_KEY,JSON.stringify(c)):localStorage.removeItem(DMX_KEY)}catch(e){}}
+const dmxFehlt=()=>!dmxCfg()&&!SAMPLE;
+// Without a narrator there is no story: say so plainly, on the title page and in the game.
+const dmxStart=()=>`<section class="vc-ki" aria-label="Erzähler einrichten"><b>Dir fehlt noch ein Erzähler</b><span>Eine KI erzählt deine Geschichte. Du brauchst dafür einen eigenen Zugang, den gibt es auch kostenlos.</span><button class="pri" data-a="dmxOpen">Erzähler einrichten</button></section>`;
 function dmxLabel(){const c=dmxCfg();const n=c&&typeof dmxRing==='function'&&dmxAutoOn()?Object.keys(dmxRing()).filter(k=>k!==c.prov).length:0;return c?DMXP[c.prov].n+(n?' + '+n+' Ausweich':' (eigener Key)'):(SAMPLE?'Claude (claude.ai)':'nicht eingerichtet')}
 function dmxKeyProv(k){k=String(k||'');for(const[p,x]of Object.entries(DMXP))if(x.pre.test(k))return p;return null}
 const dmxVer=(a,b)=>{const n=x=>(x.match(/\d+(\.\d+)?/g)||[]).map(Number);const A=n(a),B=n(b);for(let i=0;i<Math.max(A.length,B.length);i++){const d=(A[i]||0)-(B[i]||0);if(d)return d}return a<b?-1:a>b?1:0};

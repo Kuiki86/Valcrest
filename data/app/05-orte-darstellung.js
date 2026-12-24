@@ -668,7 +668,7 @@ function storyView(){try{vcStripCheck()}catch(_){}const ents=S.log.map((e,i)=>{i
  ] )}${canSleep()?'':'<p class="small mute" style="margin:4px 0 0">Schlafen geht nur an einem sicheren Ort.</p>'}`}
  /* In combat the board and the actions come first so they fit one phone screen (audit 08.12.2026); story recap and
     the DM setup notice follow below. */
- const dmw=U.dmOk===false?`<p class="err small">Noch kein KI-Dungeonmaster eingerichtet. <button class="sm" data-a="dmxOpen">Jetzt einrichten</button></p>`:'';
+ const dmw=U.dmOk===false?(typeof dmxStart==='function'?dmxStart():''):'';
  const st0=S.settings||{},storyHtml=`${S.combat?'<details class="bt-story"><summary>Geschichte bis hierher</summary>':''}<div class="story fs-${st0.fs||'m'}${st0.lh?' lh':''}${st0.sans?' sans':''}">${ents||'<p class="mute">…</p>'}</div>${S.combat?'</details>':''}`;
  return S.combat?`${ctl}${storyHtml}${dmw}`:`${vcSceneBanner()}${storyHtml}${dmw}${ctl}`}
 /*Z1*/function avRing(n){const v=S.npcs[n]||{rel:0};return v.rom?'#ff8fb1':v.rel<0?'var(--blood)':v.rel>=40?'var(--gold)':'var(--hex)'}
