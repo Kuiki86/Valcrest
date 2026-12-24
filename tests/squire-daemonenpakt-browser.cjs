@@ -1,5 +1,5 @@
 'use strict';
-// The pact in the real game (decision 141): only the player signs, holy spells are kept in the contract, and there is a way out.
+// The pact in the real game (decision 143): only the player signs, holy spells are kept in the contract, and there is a way out.
 const A=require('node:assert/strict'),fs=require('node:fs');
 const {chromium,webkit,devices}=require('playwright');
 const URL='http://127.0.0.1:8765/index.html',out='test-results/squire-daemonenpakt/',engines=(process.env.VC_ENGINES||'chromium,webkit').split(',');

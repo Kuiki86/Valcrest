@@ -1,4 +1,4 @@
-# Core icons of the pact (decision 141): faceted dark stone with a cold violet light, like the other Eldritch cores.
+# Core icons of the pact (decision 143): faceted dark stone with a cold violet light, like the other Eldritch cores.
 import sys,os
 from paint import *
 from motifs import pi

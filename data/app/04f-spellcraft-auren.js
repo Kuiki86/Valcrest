@@ -16,7 +16,7 @@ const SPELLCRAFT_AURAS=Object.freeze({
  'pair:004:019':{effect:'status',name:'Aura der Läuterung',label:'Läuterung: schützt vor Zuständen',quotes:[10,10,10,10]},
  'pair:019:natur_heilung':{effect:'healing',name:'Segen der Erneuerung',label:'Erneuerung: heilt jede Runde',quotes:[6,6,6,6]},
  'pair:019:verwirrung':{effect:'fear',name:'Segen der Entschlossenheit',label:'Entschlossenheit: schützt vor Furcht und Wahnsinn',quotes:[6,6,6,6]}});
-/* Auras of the three dark ways (decision 141): same rules, one at a time, strength by the step of the way; a pact adds one. */
+/* Auras of the three dark ways (decision 143): same rules, one at a time, strength by the step of the way; a pact adds one. */
 const WEG_AUREN=Object.freeze({
  shadow:{effect:'grab',name:'Aura des Grabes',school:'Nekromantie',el:'schatten',text:r=>`Gegner in der Nähe: jede Runde ${15*r} % Verflucht`},
  blood:{effect:'blut',name:'Aura des Blutdursts',school:'Blutmagie',el:'blut',text:r=>`Gegner in der Nähe verlieren jede Runde ${r} LP, du erhältst die Hälfte, höchstens ${2*r}`},

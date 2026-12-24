@@ -68,10 +68,11 @@ class Stich(Plan):
         """Empty scroll; the game writes the building's name on it in the chosen language."""
         for z in (-1, 1): e = Polygon([(x+z*(w/2-14), y-h/2+9), (x+z*(w/2+20), y-h/2+13), (x+z*(w/2+9), y+4), (x+z*(w/2+22), y+h/2+9), (x+z*(w/2-14), y+h/2+6)]); s.fill(affinity.translate(e, 3, 4), INK, .3); s.fill(e, hx('#b9a47c')); s.line(e, INK, 1.2); [s.seg(x+z*(w/2-12+k*3), y+h/2+3, x+z*(w/2-12+k*3), y+h/2-7+k, INK, .5, .6) for k in range(9)]
         o = [(x-w/2+w*t, y-h/2+4*math.sin(t*math.pi*2)) for t in np.linspace(0, 1, 24)]; g = Polygon(o+[(a, b+h) for a, b in o[::-1]]); s.fill(affinity.translate(g, 3, 4), INK, .3); s.fill(g, hx('#e6d7b0')); s.clip(g); [s.seg(x+(s.q.random()-.5)*w, y+(s.q.random()-.5)*h, x+(s.q.random()-.5)*w, y+(s.q.random()-.5)*h, INK, .4, .05) for _ in range(30)]; [s.line(g, INK, k, .05) for k in (6, 12, 20)]; s.off(); s.line(g, INK, 1.4); s.line(LineString([(a, b+4) for a, b in o]), INK, .5, .6); s.line(LineString([(a, b+h-4) for a, b in o]), INK, .5, .6)
-    def karte(s, x=500, w=360, rose=(74, 1196), y=48):
+    def karte(s, x=500, w=360, rose=(74, 1196), y=48, skala=True):
         """Scroll, compass and scale bar."""
         s.schild(x, y, w, 54)
-        if rose: X, Y = rose; s.windrose(X, Y, 36); s.fill(Polygon([(X-5, Y-41), (X, Y-54), (X+5, Y-41)]), INK); L = X+62; [s.fill(box(L+k*22, Y+22, L+22+k*22, Y+27), INK if k % 2 == 0 else hx('#e6d7b0')) for k in range(5)]; s.line(box(L, Y+22, L+110, Y+27), INK, .8)
+        if rose: X, Y = rose; s.windrose(X, Y, 36); s.fill(Polygon([(X-5, Y-41), (X, Y-54), (X+5, Y-41)]), INK); L = X+62
+        if rose and skala: [s.fill(box(L+k*22, Y+22, L+22+k*22, Y+27), INK if k % 2 == 0 else hx('#e6d7b0')) for k in range(5)]; s.line(box(L, Y+22, L+110, Y+27), INK, .8)
     def weg(s, pts, w):
         l = LineString(smooth(pts, 8)); g = l.buffer(w/2, cap_style=2); s.fill(g.buffer(1.5), INK, .16); s.fill(g, hx('#d3c6a2')); s.clip(g); q = s.q
         for d in np.arange(0, l.length, 9):

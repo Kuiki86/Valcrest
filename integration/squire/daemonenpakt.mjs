@@ -1,4 +1,4 @@
-// The pact (decision 141): the complete fall at the end of a dark way. Only the player signs, nobody steers the hero, and there is
+// The pact (decision 143): the complete fall at the end of a dark way. Only the player signs, nobody steers the hero, and there is
 // a way out: three witnesses, the true name, a confession. The holy spells are kept in the contract until the oath is spoken again.
 const F=Object.freeze;
 export const AB=75,STUFE=3,PAUSE=3,FRIST=3,ZEUGEN=3,MACHT=25,TREUE=2,RUNDEN=3;

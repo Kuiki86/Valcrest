@@ -21,8 +21,8 @@ const {chromium}=require('playwright');
    });
    await page.locator('[data-a="rc11RouteStart"]').first().click({timeout:6000});
    assert.equal(await page.evaluate(()=>H().mana),3);
-   await page.evaluate(()=>modal(distModal('hafen')));
-   await page.locator('[data-a="go"][data-d="hafen"]').first().click({timeout:6000});
+   await page.evaluate(()=>{closeModal();U.view='map';render();ValcrestCityMap.district('hafen')});
+   await page.locator('.vk-area [data-a="go"][data-d="hafen"]').click({timeout:6000});
    const result=await page.evaluate(async()=>{
     const base=chkBonus('Überleben','WEI',false).bonus;
     dm=window.actualDM;

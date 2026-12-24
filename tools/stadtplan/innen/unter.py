@@ -134,7 +134,7 @@ def ebene(u, seed):
     for o in O:
         if o['u'] != u: continue
         i = o['id']; g = HA[i]; b.fill(g, hx(STIL[u][0])); b.clip(g); c = b.c; c.save(); x, y = P[i]; c.translate(x, y); c.scale(f, f); c.translate(-x, -y); [b.seg(k, y-60, k, y+60, INK, .2, .3) for k in np.arange(x-60, x+60, 3)]; [b.seg(x-60, k, x+60, k, INK, .2, .3) for k in np.arange(y-60, y+60, 3)]; alt.innen(b, u, o, KA[i], random.Random(i)); c.restore(); [b.line(g, INK, k, .07) for k in (4, 8, 13)]; b.off(); b.line(g, INK, 1.1)
-    b.karte(560, 380, (74, 1206), 1222); b.ende(STIL[u][1]+'.webp', 690)
+    b.karte(324, 320, (74, 1206), 1222, False); b.ende(STIL[u][1]+'.webp', 690)
 if __name__ == '__main__':
     for u, sd in ((1, 5), (2, 9), (3, 4)): ebene(u, sd); print({k: (len(v['n'])//2, len(v['e'])//2, len(v['k']), len(json.dumps(v))) for k, v in OUT.items()})
     json.dump(OUT, open('unter.json', 'w')); json.dump(LAGE, open('lage.json', 'w'))

@@ -1900,7 +1900,22 @@ Teil D des Auftrags „Gelebte Tugend und gefallener Paladin“ (K-E08 bis K-E11
 
 Selbst festgelegt (bitte prüfen): Stufen bei 0/6/15 besiegten Verfluchten, 0/40/120 gegebenen LP und 1/2/3 Erinnerungen; mindestens 20 % der maximalen LP im Kampf für die Entdeckung des Blutritters; „tief“ heißt 35 oder weniger; drei Tage zwischen zwei Erinnerungen. Blutdornen und Leerenblitz sind Fusionskerne und kommen hier ohne Auftrag im Arkanen Nexus. Ein Wechsel vom Eidlosen auf einen dunklen Weg ist nicht vorgesehen.
 
-## 141 · Der Pakt (24.12.2026, Wunsch des Autors 08:55 und 08:59)
+## 141 · Feinschliff der Oberfläche, Teil 1 (24.12.2026, Freigabe des Autors 09:46)
+
+Vorbereitung auf den Test mit Kollegen. Grundlage ist die Durchsicht mit einem frischen Helden (Punkte 1 bis 7).
+
+- **Startseite:** Der Entwicklertext ist weg. Fehlt eine KI, steht oben „Dir fehlt noch ein Erzähler“ mit einem deutlichen Knopf, ebenso im Spiel.
+- **Prisma der Wahl:** eigenes Zeichen statt des Sterns, der Text bleibt in den Knöpfen.
+- **Eine Knopfsprache:** Verziert sind nur Hauptaktion, Kampfbefehle und Aktionskacheln. Alles andere ist schlicht, Gewähltes leuchtet türkis. „Annehmen“ am Auftragsbrett ist jetzt Hauptaktion.
+- **Eine Fläche:** Karten in Fenstern und die Attribute haben denselben dunklen Grund mit Goldrand.
+- **Schließen** steht in jedem Fenster oben links neben dem Titel, wie beim Nexus, und bleibt beim Scrollen da. Fragen wie „Abbrechen“ oder „Später“ behalten ihre Knöpfe unten.
+- **Kampf:** Lebens- und Manatafeln sind dunkel. Verdeckt eine Figur eine andere, ist sie weniger durchsichtig (72 statt 55 %).
+
+Selbst festgelegt (bitte prüfen): die Texte zum Erzähler, das Prisma-Zeichen, das Schließen links.
+
+Test: `feinschliff-browser.cjs`. Teil 2 folgt: Karte, Handwerk, Tempel, Arena, Chronik, Kopfbereich.
+
+## 143 · Der Pakt (24.12.2026, Wunsch des Autors 08:55 und 08:59)
 
 Der vollständige Verfall am Ende eines dunklen Weges. Auftrag des Autors: ein Pakt mit einem Dämon, der Held verliert seine heiligen Zauber und bekommt Eldritch-Zauber, dazu je Weg eine neue Aura.
 

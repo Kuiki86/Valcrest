@@ -6,8 +6,8 @@ const {chromium}=require('playwright'),game=require('./helpers/game-source.cjs')
 const root=path.resolve(__dirname,'..'),types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png'};
 const bridge="window.__touch={ready:()=>!U.loading,init:()=>{dm=()=>{};tutOpen=()=>{};newGame({name:'Touch',gender:'m',origin:'gosse',st:{STR:10,GES:14,KON:12,INT:10,WEI:12,CHA:13},skills:[]});},view:v=>{U.view=v;render();},hero:t=>{U.view='hero';U.htab=t;render();}};";
 const html=game.html().replace(game.END,'\n'+bridge+'\n'+game.END);A.ok(html.includes('__touch'));
-// Text links in the credits are not controls; the district label sits on the map, whose whole area is the target.
-const ignore=n=>n.tagName==='A'||n.dataset?.a==='distInfo';
+// Text links in the credits are not controls.
+const ignore=n=>n.tagName==='A';
 (async()=>{
  const server=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(new URL(q.url,'http://x').pathname));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){r.writeHead(404);r.end();return;}r.writeHead(200,{'content-type':types[path.extname(f)]??'application/octet-stream'});fs.createReadStream(f).pipe(r);}).listen(0,'127.0.0.1');
  await new Promise(r=>server.once('listening',r));const url='http://127.0.0.1:'+server.address().port+'/index.html';

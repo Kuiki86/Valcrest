@@ -522,7 +522,7 @@ const KINDS={
  natur:{c:'#4b7134',n:{de:'Natur & Garten',en:'Nature & Gardens'}},hafen:{c:'#1f5d72',n:{de:'Hafen, Lager & Post',en:'Harbour, Stores & Post'}},industrie:{c:'#95561f',n:{de:'Hextech & Industrie',en:'Hextech & Industry'}},
  magie:{c:'#5b46a0',n:{de:'Magie & Forschung',en:'Magic & Research'}},hof:{c:'#2f4d86',n:{de:'Hof & Militär',en:'Court & Military'}},ruine:{c:'#40503f',n:{de:'Verborgenes & Ruinen',en:'Hidden Places & Ruins'}}};
 const TEXT={
- title:{de:'Stadtkarte',en:'City Map'},draft:{de:'Vorschau für admin_dev · Reisen weiterhin je Stadtteil',en:'Preview for admin_dev · travel still by district'},
+ title:{de:'Stadtkarte',en:'City Map'},youhere:{de:'Du bist hier',en:'You are here'},count:{de:'{n} bekannte Orte',en:'{n} known places'},count1:{de:'1 bekannter Ort',en:'1 known place'},
  city:{de:'Stadt',en:'City'},u1:{de:'Kanalisation',en:'Sewers'},u2:{de:'Katakomben',en:'Catacombs'},u3:{de:'Ruinen der Alten',en:'Ruins of the Ancients'},
  heights:{de:'Höhenlinien',en:'Contour lines'},borders:{de:'Stadtteilgrenzen',en:'District borders'},all:{de:'Alle Orte zeigen (admin)',en:'Show all places (admin)'},kinds:{de:'Alle Arten',en:'All kinds'},find:{de:'Ort suchen',en:'Find a place'},none:{de:'Kein bekannter Ort passt dazu.',en:'No known place matches.'},
  whole:{de:'Ganze Karte',en:'Whole map'},zoomIn:{de:'Näher heran',en:'Zoom in'},zoomOut:{de:'Weiter weg',en:'Zoom out'},close:{de:'Schließen',en:'Close'},

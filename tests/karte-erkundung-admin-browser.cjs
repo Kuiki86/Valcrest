@@ -1,5 +1,5 @@
 'use strict';
-// Author 22./23.12.2026: the redrawn city map (Stadtkarte) stays a preview for admin_dev only. Everyone keeps the district map and the list of known places.
+// Author 24.12.2026: the redrawn city map (Stadtkarte) is the map for everyone. Only admin_dev may lift the fog or show all places.
 const assert=require('node:assert/strict');
 const pw=require('playwright');
 const images=require('node:fs').existsSync(require('node:path').join(__dirname,'../img/innen_akademie_0.webp'));   // one CI job checks out the tree without img/
@@ -20,16 +20,30 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
     const t=document.body.innerText;
     return {exploration:!!document.querySelector('[data-geo-panel]'),known:!!document.querySelector('[data-a="geoKnown"]'),districts:document.querySelectorAll('[data-a="mapD"],[data-a="dist"],svg [data-d]').length,admin:devIsHero()};
    },heroName);
+   // The panel fills itself right after it is built, so counts are waited for.
+   const count=(q,n,why)=>page.waitForFunction(([q,n])=>document.querySelectorAll(q).length===n,[q,n],{timeout:15000}).catch(()=>assert.fail((why||q)+' – expected '+n));
    const player=await look('Spielerin');
    assert.equal(player.admin,false);
-   assert.equal(player.exploration,false,name+': exploration map hidden for players');
-   assert.equal(player.known,true,name+': list of known places stays');
-   // The list of known places opens on demand only (24.12.2026).
-   assert.equal(await page.locator('.vk-catalog').count(),0,'the list is not shown permanently');
-   await page.locator('[data-a="geoKnown"]').click();assert(await page.locator('.vk-catalog .vk-line').count()>5);assert.equal(await page.locator('.vk-catalog [data-a="geoShow"]').count(),0);await page.locator('.vk-catalog [data-a="close"]').click();
+   assert.equal(player.exploration,true,name+': everyone sees the city map');assert.equal(player.known,true);
+   await count('.map.painted,.card.map svg',0,'the earlier district map is gone');
+   await count('[data-vk-all],[data-vk-lift],[data-a="adminMapMode"]',0,'no admin switches for players');
+   await page.waitForSelector('[data-geo-place]',{state:'attached'});
+   assert.equal(await page.locator('.vk-dist.vk-hero').innerText().then(t=>t.replace(/!/g,'').trim()),'Die Gosse','the map shows where the hero is');
+   const hidden=await page.evaluate(()=>ValcrestPlaces.rows.filter(r=>r.e>=3&&r.e<=5&&document.querySelector('[data-geo-place="'+r.id+'"]')&&!ValcrestMapReveal.visible(S.mapDiscovery,geoRevealFacts()).some(v=>v.id===r.id)).map(r=>r.id));
+   assert.deepEqual(hidden,[],'undiscovered and secret places stay hidden');
+   // The list of known places opens on demand only; an entry leads to the map.
+   await count('.vk-catalog',0,'the list is not shown permanently');
+   await page.locator('[data-a="geoKnown"]').click();await page.waitForFunction(()=>document.querySelectorAll('.vk-catalog .vk-line').length>5);await page.locator('.vk-catalog [data-a="close"]').click();
+   // A district tells what it offers and is the way to travel, the depths included.
+   await page.evaluate(()=>ValcrestCityMap.district('hafen'));assert.equal(await page.locator('.vk-area strong').innerText(),'Hafen & Markt');await count('.vk-area [data-a="go"][data-d="hafen"]',1);
+   await page.locator('.vk-area .vk-x').click();await count('.vk-area',0);
+   await page.locator('.vk-floors .vk-fl[data-v="-1"]').click();await count('.vk-area [data-a="go"][data-d="tiefe"]',1);
+   await count('[data-geo-place="TIE-019"]',0,'nothing under the fog is named');
+   await page.locator('.vk-floors .vk-fl[data-v="0"]').click();
+   await page.locator('.vk-dist[data-v="messing"]').click();const from=await page.evaluate(()=>S.loc);await page.locator('.vk-area [data-a="go"]').click();await page.waitForFunction(f=>S.loc!==f,from);assert.equal(await page.evaluate(()=>S.loc),'messing');
    const admin=await look('admin_dev');
    assert.equal(admin.admin,true);
-   assert.equal(admin.exploration,true,name+': admin_dev still sees the exploration map');
+   assert.equal(admin.exploration,true,name+': admin_dev still sees the city map');
    // Names follow the language setting; search, card, layers and zoom work without touching the save.
    await page.waitForSelector('[data-geo-place]',{state:'attached'});
    // Compare only what the map could touch; the host itself adds log entries while rendering.
@@ -49,8 +63,8 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    const mist=(x,y)=>page.evaluate(([x,y])=>document.querySelector('.vk-fog').getContext('2d').getImageData(x/2,y/2,1,1).data[3],[x,y]);
    assert.equal(await page.locator('.vk-fname').innerText(),'Kanalisation');assert.equal(await page.locator('.vk-title').textContent(),'Kanalisation');
    await drawn();assert(await mist(250,1012)<40,name+': the entrance lies open');assert(await mist(500,300)>240,name+': the rest lies in fog');
-   assert.equal(await page.locator('[data-geo-place="TIE-019"]').count(),0,'nothing under the fog is named');
-   await page.locator('[data-vk-lift]').check();assert.equal(await page.locator('[data-geo-place="TIE-019"]').count(),1);assert.equal(await page.locator('.vk-fog').isVisible(),false);await page.locator('[data-vk-lift]').uncheck();
+   await count('[data-geo-place="TIE-019"]',0,'nothing under the fog is named');
+   await page.locator('[data-vk-lift]').check();await count('[data-geo-place="TIE-019"]',1);assert.equal(await page.locator('.vk-fog').isVisible(),false);await page.locator('[data-vk-lift]').uncheck();
    await page.selectOption('[data-vk-map]','ARK-010');
    assert.deepEqual(await page.locator('.vk-floors .vk-fl').allInnerTexts(),['−1','0','+1','+2']);
    for(const n of ['-1','1','2','0']){await page.locator('.vk-fl[data-v="'+n+'"]').click();assert.equal(await page.locator('.vk-base img').getAttribute('src'),'img/innen_akademie_'+n.replace('-','k')+'.webp');if(images)await page.waitForFunction(()=>{const i=document.querySelector('.vk-base img');return i?.complete&&i.naturalWidth>1000})}
@@ -63,8 +77,7 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    // The catalogue leads to the place, and the travel button is a plain one.
    await page.locator('[data-a="geoKnown"]').click();await page.locator('.vk-catalog details:not([open]) summary').first().click();const row=page.locator('.vk-catalog details[open] [data-a="geoShow"]').last();await row.click();assert.equal(await page.locator('.vk-catalog').isVisible(),false);await page.waitForSelector('.vk-card');
    await page.selectOption('[data-vk-map]','');
-   // The map is rebuilt after the change of plan; wait for it instead of reading a half-built one.
-   const border=n=>page.waitForFunction(n=>{const e=document.querySelector('.vk-borders');return e&&getComputedStyle(e).opacity===n},n,{timeout:15000}).catch(()=>assert.fail(name+': borders, expected opacity '+n));await border('1');await page.locator('[data-vk-borders]').uncheck();await border('0');await page.locator('[data-vk-borders]').check();
+   const border=v=>page.waitForFunction(v=>{const e=document.querySelector('.vk-borders');return e&&getComputedStyle(e).opacity===v},v,{timeout:15000});await border('1');await page.locator('[data-vk-borders]').uncheck();await border('0');await page.locator('[data-vk-borders]').check();
    // Events: an exclamation mark at the district and a golden sign at the place, only while they last.
    const ev=()=>page.evaluate(()=>[...document.querySelectorAll('.vk-dist')].filter(e=>e.querySelector('.vk-bang')).map(e=>e.dataset.v).join());
    const day=d=>page.evaluate(d=>{S.day=d;S.flags.train=2;render()},d),old=await page.evaluate(()=>S.day);
@@ -74,7 +87,7 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    await page.waitForFunction(()=>ValcrestCityMap.state.k>1.5);
    assert.equal(await saved(),before,name+': the map never writes the save');
    assert.deepEqual(errors,[]);
-   console.log(name+': Stadtkarte nur für admin_dev, Namen in Deutsch und Englisch');
+   console.log(name+': Stadtkarte für alle, Admin-Schalter nur für admin_dev, Namen in Deutsch und Englisch');
   }finally{await browser.close()}
  }
 })().catch(e=>{console.error(e);process.exit(1)});
