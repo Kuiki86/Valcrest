@@ -87,6 +87,7 @@ jobs:
           node tests/combat-arena-format-browser.cjs
           node tests/combat-leerlauf-browser.cjs
           node tests/figur-rueckansicht-browser.cjs
+          node tests/figur-stoff-vollstaendig-browser.cjs
   ipad-webkit:
     # RC39-Szenarien auf dem iPad-Profil in WebKit, Hoch- und Querformat (tests/rc11-ipad.cjs).
     runs-on: ubuntu-24.04

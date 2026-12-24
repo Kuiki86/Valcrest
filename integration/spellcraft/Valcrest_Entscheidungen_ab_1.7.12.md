@@ -2016,7 +2016,17 @@ Schließt HOLY-02a an das Spiel an. Grundlage ist die Vorgabe des Autors vom 15.
 
 Selbst festgelegt (bitte prüfen): alle Zahlen oben; Dämonen brennen ebenfalls, aber ohne Säure; der Preis entspricht der Giftphiole.
 
-## 150 · Mehr Gesichter für Leute und Gegner (24.12.2026, Autor 20:32: „Hier noch ein paar poraits für dien encounter oder personen von Valcrest“)
+## 150 · Beschädigte Unterwäschebilder (24.12.2026, Autor: „Nochmal zur korrektur der beschädigten unterwäsche“)
+
+Beim Freistellen vor schwarzem Hintergrund gingen Teile dunkler Kleidung verloren. Aus den unbeschädigten Originalen des Autors:
+
+- **Repariert (12 Bilder):** Saphir und Schnallengewand (beide Figuren), Schwarz-goldenes Schleiergewand (Rückansicht, beide Figuren), Schwarz-Gold und Elfenbein-Gold (Figur 1), Crop (Rückansicht, beide Figuren).
+- **Neu (2 Bilder):** das Riemchenset für Figur 2, vorn und hinten. Damit gibt es alle 24 Sets für beide Figuren in beiden Ansichten.
+- **Unverändert:** Kennungen, Namen, Preise, Freischaltung und alle übrigen Bilder.
+
+Werkzeug: `tools/figuren-stoff-ergaenzen.py`. Prüfung: `tests/figur-stoff-vollstaendig-browser.cjs`.
+
+## 151 · Mehr Gesichter für Leute und Gegner (24.12.2026, Autor 20:32: „Hier noch ein paar poraits für dien encounter oder personen von Valcrest“)
 
 Benannte Figuren haben fast alle ein eigenes Porträt. Die vom Autor gelieferten Bilder sind deshalb weitere Gesichter für Rollen, die sich bisher ein Bild teilten (`img/<bild>_2.webp`, `_3.webp`, 384 × 384, auf den Kopf zugeschnitten).
 
