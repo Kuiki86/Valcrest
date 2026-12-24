@@ -22,6 +22,8 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
      startCombat(Array.from({length:n},(_,i)=>({name:'Wache '+(i+1),tier:'normal',level:3})),null,{schleich:true});const c=C();
      if(!c.schleich)return c;for(const k of['z','links','hp','hm','hl'])delete c.g[k];c.g.combat2.objects=[];c.g.combat2.zones=[];c.g.combat2.terrain={};c.g.t={};c.g.h=[2,4];c.en.forEach((e,i)=>{[e.x,e.y]=[[2,2],[0,0]][i];e.f=f;e.hp=e.max=40});c.target=c.en[0].id;render();return c};
     window.fix=v=>{const m=Math.random;Math.random=()=>v;return()=>{Math.random=m}};});
+   // centre of a field, with the board in the middle of the screen, clear of the fixed bars; a figure may cover the exact centre
+   const mid=async sel=>{const p=await page.evaluate(sel=>{document.querySelector('.gb').scrollIntoView({block:'center',behavior:'instant'});const g=document.querySelector(sel),b=g.getBoundingClientRect();for(const [u,v] of[[.5,.5],[.5,.65],[.35,.5],[.65,.5],[.5,.35],[.5,.8]]){const x=b.x+b.width*u,y=b.y+b.height*v;if(g.contains(document.elementFromPoint(x,y)))return[x,y]}return null},sel);assert(p,sel+' can be tapped');return p};
    // geometry: three fields in the back, five are not
    const back=await page.evaluate(()=>{start();const e=C().en[0],out={};for(const f of[[0,1],[1,1]]){e.f=f;out[f]=gNb(2,2).filter(([x,y])=>blickRuecken(e,x,y)).map(String).sort()}return out});
    assert.deepEqual(back,{'0,1':['1,1','2,1','3,1'],'1,1':['1,1','1,2','2,1']});
@@ -36,7 +38,7 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    const far=await page.evaluate(()=>{start();const go=(x,y)=>freeAct(()=>gHeroMove(x,y));go(0,2);const a=[...C().g.h];go(0,0);const b=[...C().g.h];go(4,0);return{a,b,c:[...C().g.h],still:!!C().schleich,round:C().round,rolls:C().log.filter(x=>/Wahrnehmung W20/.test(x)).length}});
    assert.deepEqual(far,{a:[0,2],b:[0,0],c:[4,0],still:true,round:1,rolls:0});
    // through the real tile button to the field next to the foe: awareness roll, not noticed
-   await page.evaluate(()=>{start();window.undo=fix(.2)});await page.locator('.gt.mv[data-x="2"][data-y="3"]').click({force:true});
+   await page.evaluate(()=>{start();window.undo=fix(.2)});{const[x,y]=await mid('.gt.mv[data-x="2"][data-y="3"]');await page.mouse.click(x,y)}
    let r=await page.evaluate(()=>{undo();return{h:C().g.h,still:!!C().schleich,log:C().log.at(-2),text:document.querySelector('.sl-box')?.textContent||''}});
    assert.deepEqual(r.h,[2,3]);assert.equal(r.still,true);assert.match(r.log,/bemerkt nichts.*im Rücken: Nachteil/);assert.match(r.text,/Unentdeckt/);
    // noticed: the fight starts with initiative, the foe turns round, the walk is over
@@ -57,7 +59,6 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    assert.deepEqual(r,{steps:2,turned:[1,0],stunned:[1,0],hero:[0,-1],back:true});
    // a tap looks where the hero walks; holding the tile opens the rose, which walks there and turns the hero
    const plain=()=>page.evaluate(()=>{const c=start({how:'nichts'});for(const k of['z','links','hp','hm','hl'])delete c.g[k];c.g.combat2.objects=[];c.g.combat2.zones=[];c.g.combat2.terrain={};c.g.t={};c.moved=0;c.round=1;c.g.h=[1,3];[c.en[0].x,c.en[0].y]=[4,0];c.target=c.en[0].id;H().hp=maxHp();render()});
-   const mid=async sel=>{const l=page.locator(sel);await l.scrollIntoViewIfNeeded();const b=await l.boundingBox();return[b.x+b.width/2,b.y+b.height/2]};
    const tile='.gt.mv[data-x="1"][data-y="4"]',state=()=>page.evaluate(()=>({h:C().g.h,f:C().g.hf,rose:!!document.querySelector('.rose'),moved:!!C().moved}));
    await plain();let[x,y]=await mid(tile);await page.mouse.move(x,y);await page.mouse.down();await page.waitForTimeout(80);await page.mouse.up();assert.deepEqual(await state(),{h:[1,4],f:[0,1],rose:false,moved:true});
    await plain();[x,y]=await mid(tile);await page.mouse.move(x,y);await page.mouse.down();await page.waitForSelector('.rose');
