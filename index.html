@@ -297,7 +297,7 @@ button.ilink:focus-visible{outline:2px solid #7ff3e8;outline-offset:2px;border-r
 .rc-q figcaption{font:600 .75rem/1 Spectral,Georgia,serif;color:#e8c46a;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
 .rc-q blockquote{margin:0;font:italic 400 .97rem/1.5 Spectral,Georgia,serif;color:#d6cdb8}
 .tut-ei{border-radius:6px}
-#modal.tut.on~#toast{bottom:auto;top:max(10px,env(safe-area-inset-top))}
+#modal:is(.tut,.nexus).on~#toast{bottom:auto;top:max(10px,env(safe-area-inset-top))}
 @media(max-width:340px){.tut-act{grid-template-columns:1fr}.tut-ico{width:38px;height:38px}.tut-ex{gap:6px;padding:4px 8px}.tut-ei{width:34px;height:34px}}
 @media(max-height:520px){.tut-top{padding-top:calc(var(--k)*50)}.tut-act{padding-bottom:calc(var(--k)*60)}.tut-h{font-size:1.35rem}}
 #modal{position:fixed;inset:0;z-index:20;background:rgba(3,12,14,.7);display:none;place-items:center;padding:16px}
@@ -1638,6 +1638,13 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 .sb-title>div{min-width:0}
 .sb-art{display:inline-flex;align-items:center;justify-content:center;object-fit:cover;width:56px;height:56px;flex-shrink:0;border:1px solid var(--gold);border-radius:8px;margin-right:8px;vertical-align:middle}
 .sb-art-placeholder{font-size:28px;color:var(--gold);background:rgba(127,110,80,.12)}
+/* Arcane Nexus als ganze Seite */
+#modal.nexus{padding:0;background:#07161c}#modal.nexus .box{width:100vw!important;max-width:none!important;height:100vh;height:100dvh;max-height:none!important;margin:0!important;border:0!important;border-image:none!important;box-shadow:none!important;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;background:radial-gradient(110% 60% at 50% 0,#103442,#07161c 70%)!important;display:grid;grid-template-rows:48px minmax(0,1fr);overflow:hidden!important}#modal.nexus .box:before,#modal.nexus .box:after{display:none}
+#modal.nexus .box>h2{margin:0;padding:0 104px 0 56px;height:48px;line-height:48px;font-size:1.05rem;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vc-native-nexus{min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:safe center;gap:12px;width:min(100%,560px);margin:0 auto;padding:20px}#vc-native-nexus>p{margin:0;text-align:center}#vc-native-nexus>p:empty{display:none}#vc-native-nexus .nexus-voice{font:italic 1.35rem/1.45 Georgia,serif;color:#e6d8ff;text-shadow:0 0 14px #a67cff}
+#vc-native-nexus.nexus-playing{width:100%;padding:0;gap:0;overflow:hidden}.nexus-frame{flex:1;min-height:0;width:100%;border:0;display:block}#vc-native-nexus.nexus-playing>.nexus-target{position:absolute;top:29px;left:56px;font-size:.75rem;line-height:16px;opacity:.8}
+#vc-native-nexus :is(.nexus-close,.nexus-abort){position:absolute;top:calc(2px + env(safe-area-inset-top));width:44px;height:44px;min-height:44px;padding:0;margin:0;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;font-size:0;color:#e9d9b0}#vc-native-nexus .nexus-close{left:calc(4px + env(safe-area-inset-left))}#vc-native-nexus .nexus-close:before{content:'';display:block;width:30px;height:30px;margin:auto;background:url(assets/ui_v2/close.webp) center/contain no-repeat}
+#vc-native-nexus .nexus-abort{right:calc(8px + env(safe-area-inset-right));width:auto;padding:0 10px}#vc-native-nexus .nexus-abort:before{content:'Aufgeben';font-size:.85rem;opacity:.85}
 .verm{margin:10px 0;padding:12px;border:1px solid var(--vc-surface-edge,var(--line));border-radius:10px;overflow-wrap:anywhere}.verm h4{margin:0;font-size:1.05em;color:var(--gold)}.verm h5{margin:14px 0 4px;font-size:.95em}.verm p{margin:4px 0}
 .verm-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 4px}.verm-bars span{display:block;margin-top:3px;font-size:.8em;text-align:center}.verm-bars .bar>i{background:var(--gold)}.verm-bars .on{color:var(--gold)}
 .verm ul{list-style:none;margin:0;padding:0}.verm li{padding:5px 0 5px 24px;position:relative}.verm li:before{content:'○';position:absolute;left:4px;opacity:.7}.verm li.ok:before{content:'✓';color:var(--gold);opacity:1}
