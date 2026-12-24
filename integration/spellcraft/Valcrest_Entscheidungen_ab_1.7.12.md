@@ -1887,3 +1887,15 @@ Tests: `nexus-vollbild-browser.cjs` (320 und 390 Pixel, Querformat, Rechner, iPa
 Selbst festgelegt (bitte prüfen): alle neu formulierten Aufgabentexte, der Start mit der Übung statt der Vorlesung, Farben und Zeichen der Kosten.
 
 Tests: `lehren-vollbild-browser.cjs` (123 Aufgabentexte in je 40 Varianten; 123 Lehren bei 390 und 320 Pixel und im Querformat; der echte Weg durch das Spiel auf Handy, Rechner und iPad), `hosted-arcane-browser.contract.py`, `admin-research-browser.cjs`.
+
+## 140 · Die drei dunklen Wege (24.12.2026, Auftrag Teil D, Freigabe des Autors 06:59)
+
+Teil D des Auftrags „Gelebte Tugend und gefallener Paladin“ (K-E08 bis K-E11). Die Synergie „Blutritter“ heißt jetzt „Blutwacht“, damit der Name dem Weg gehört; ihre Kennung und Wirkung sind unverändert.
+
+- **Entdeckt, nicht gewählt.** Schattenpaladin: der Stimme in der vierten Nachtwache mindestens zweimal etwas genommen. Blutritter: einen Kampf gewonnen, in dem man eigene LP gegeben hat, während ein Begleiter oder andere Menschen dabei waren. Ritter der Leere: alle sechs Tugenden tief und am nächsten Tag trotzdem weitergegangen. Vor dem niedergelegten Eid erscheint kein Name, weder in der Oberfläche noch im Prompt.
+- **Kraft.** Jeder Weg lehrt vorhandene Kerne und stärkt sein Element in drei Stufen um 5, 10 und 15 %, so wie die Tugend das Licht. Schatten: Fluchnadel, Loa-Fluch, Todesgriff. Blut: Blutpakt, Lebensband, Blutdornen. Leere: Leerenblick, Leerenblitz. Heilige Magie bleibt um 30 % geschwächt.
+- **Preis.** Schatten: Überzeugen −1 je Stufe, dafür Einschüchtern +1, und Figuren fürchten den Helden. Blut: Blutzauber kosten 2 LP je Mana statt Mana (vorhandene Regel der Rune Blutzoll, nie doppelt, nie tödlich). Leere: Der Spieler gibt je Stufe eine selbst gewählte Erinnerung her. Gespeichert bleibt sie, nur der Held weiß sie nicht mehr.
+- **Rückkehr.** Von jedem Weg führt ein Bekenntnis zum Büßer. Gelerntes bleibt, Bonus und Preis enden. Erinnerungen kommen erst mit dem neuen Eid zurück.
+- Regelkern: `integration/squire/scheideweg.mjs`, Zustand unter `S.lanze.weg`. Alte Stände laden unverändert.
+
+Selbst festgelegt (bitte prüfen): Stufen bei 0/6/15 besiegten Verfluchten, 0/40/120 gegebenen LP und 1/2/3 Erinnerungen; mindestens 20 % der maximalen LP im Kampf für die Entdeckung des Blutritters; „tief“ heißt 35 oder weniger; drei Tage zwischen zwei Erinnerungen. Blutdornen und Leerenblitz sind Fusionskerne und kommen hier ohne Auftrag im Arkanen Nexus. Ein Wechsel vom Eidlosen auf einen dunklen Weg ist nicht vorgesehen.
