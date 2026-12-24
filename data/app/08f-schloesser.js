@@ -4,7 +4,7 @@
 const SCHLOSS_RAENGE=Object.freeze({'A23-MES-026-01':{mech:0,magie:2},'A23-ARK-029-01':{mech:0,magie:3}});
 const SCHLOSS_JOST=['„Zwei, drei Stifte. Hör auf die Feder, nicht auf dein Herz.“','„Vier Stifte, und keiner benimmt sich wie der andere.“','„Meine alte Freundin. Eine Kerbe darin lügt dich an.“'];
 const schlossHilfe=sk=>Math.max(0,Math.min(1,permSk(sk)/12));
-const SCHLOSS_TON={klick:()=>noise(.03,.12,3200),fest:()=>{noise(.05,.3,2400);tone(1180,.09,'triangle',.12)},daneben:()=>{noise(.09,.25,700);tone(150,.12,'square',.05,0,.6)},kerbe:()=>noise(.05,.22,1300),koppel:()=>tone(620,.22,'sine',.07,0,1.35),sprung:()=>tone(420,.3,'sine',.08,0,2.1),kreis:()=>[523,784,1047].forEach((f,i)=>tone(f,.45,'sine',.09,i*.08)),offen:()=>{noise(.12,.35,500);[392,523,659,784].forEach((f,i)=>tone(f,.4,'triangle',.1,.06+i*.1))}};
+const SCHLOSS_TON={klick:()=>noise(.03,.12,3200),fest:()=>{noise(.05,.3,2400);tone(1180,.09,'triangle',.12)},daneben:()=>{noise(.09,.25,700);tone(150,.12,'square',.05,0,.6)},kerbe:()=>noise(.05,.22,1300),koppel:()=>tone(620,.22,'sine',.07,0,1.35),sprung:()=>tone(420,.3,'sine',.08,0,2.1),farbe:()=>{tone(880,.16,'triangle',.1);tone(1320,.22,'sine',.06,.07)},kreis:()=>[523,784,1047].forEach((f,i)=>tone(f,.45,'sine',.09,i*.08)),offen:()=>{noise(.12,.35,500);[392,523,659,784].forEach((f,i)=>tone(f,.4,'triangle',.1,.06+i*.1))}};
 const schlossTon=n=>{try{SCHLOSS_TON[n]?.()}catch(e){}};
 const schlossTeil=id=>{const t=S?.schloss?.teil;return t&&Object.hasOwn(t,id)?t[id]:null};
 let schlossSpiel=null;
@@ -45,7 +45,7 @@ function schlossUeben(v){const n=Number(v);if(![1,2,3].includes(n)||!gosseL()||S
  schlossOeffne('Josts Übungsschloss',rules=>({p:rules.profil(schlossJostId(n),{mech:n}),spruch:'Zinken-Jost: '+SCHLOSS_JOST[n-1],hilfe:schlossHilfe('Fingerfertigkeit'),grenze:4,onNochmal:()=>schlossUeben(v),onOffen:()=>'Offen. Jost lässt es wieder zuschnappen.',onBack:()=>modal(gaSchoolModal())}))}
 
 /* Resonanzverschlüsse: Der Resonanzschlüssel gibt weiterhin den Zugang. Statt der Probe kann der Held die Runenkreise lösen. */
-function schlossSiegelText(id){const r=SCHLOSS_RAENGE[id];return r?.magie?['','ein Runenkreis','zwei Runenkreise','drei Runenkreise'][r.magie]:''}
+function schlossSiegelText(id){const r=SCHLOSS_RAENGE[id];return r?.magie?['','ein Runenkreis','zwei Runenkreise','drei Runenkreise','vier Runenkreise','fünf Runenkreise'][r.magie]:''}
 function schlossSiegel(id){
  const option=rc11ResonanceOptions().find(o=>o.id===id),raenge=SCHLOSS_RAENGE[id];if(!option||!raenge)return;let fertig=false;
  schlossOeffne(option.name,(rules,q)=>({p:rules.profil(id,raenge),hilfe:schlossHilfe('Arkanes Wissen'),fort:schlossTeil(id),zweiterWeg:{name:'Lieber würfeln',los:()=>modal(rc11ResonanceModal())},
@@ -57,7 +57,9 @@ function schlossSiegel(id){
   onBack:()=>{closeModal();render();if(fertig&&q.owner===S)dm({kind:'option',text:'Resonanzschlüssel: '+option.name+'. Verbindliches Engine-Ergebnis: Schloss geöffnet, der Held hat die Runenkreise selbst gelöst. Nur dieses Ergebnis erzählen; keine weiteren Zugänge oder Questfreigaben.'})}}));
 }
 
-/* Testfeld, nur für admin_dev: jede Kombination, nichts wird gespeichert. */
-function schlossTestModal(){return devIsHero()?`<h2>Schlösser · admin_dev</h2><p class="small mute">Jede Kombination aus mechanischem und magischem Rang. Nichts davon wird gespeichert.</p>${[0,1,2,3].map(a=>`<div class="row">${[0,1,2,3].filter(b=>a||b).map(b=>`<button class="ghost" data-a="schlossTest" data-v="${a}${b}">${['–','I','II','III'][a]} / ${['–','I','II','III'][b]}</button>`).join('')}</div>`).join('')}<p class="small mute">Links mechanisch, rechts magisch.</p><button class="ghost" data-a="close">Schließen</button>`:''}
-function schlossTest(v){if(!devIsHero()||S.combat)return;if(!/^[0-3][0-3]$/.test(v||'')||v==='00'){modal(schlossTestModal());return}const id='test:'+Math.floor(Math.random()*1e9);
- schlossOeffne('Testschloss',rules=>({p:rules.profil(id,{mech:+v[0],magie:+v[1]}),onOffen:()=>'Offen. Nichts wurde gespeichert.',onBack:()=>modal(schlossTestModal())}))}
+/* Testfeld, nur für admin_dev: jede Kombination, dazu jeder Kreis der hohen Ränge einzeln. Nichts wird gespeichert. */
+const SCHLOSS_ROEM=['–','I','II','III','IV','V'];
+const SCHLOSS_KREISPROBE=[['50','Sphärensprung mit Farbwechsel'],['51','Wächterbahn mit Lauerern'],['52','Spiegel oder Gegenpol, drei Farben'],['53','Gleichlauf, drei Farben'],['54','Labyrinth']];
+function schlossTestModal(){return devIsHero()?`<h2>Schlösser · admin_dev</h2><p class="small mute">Jede Kombination aus mechanischem (links) und magischem Rang (rechts). Nichts davon wird gespeichert.</p><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px">${SCHLOSS_ROEM.map((x,a)=>SCHLOSS_ROEM.map((y,b)=>a||b?`<button class="ghost" style="padding:8px 0;margin:0;min-width:0;min-height:44px;font-size:.82em" data-a="schlossTest" data-v="${a}${b}">${x}/${y}</button>`:'<span></span>').join('')).join('')}</div><h3>Kreise von Rang V einzeln</h3>${SCHLOSS_KREISPROBE.map(([v,n])=>`<button class="ghost" data-a="schlossTest" data-v="k${v}">${n}</button>`).join('')}<button class="ghost" data-a="close">Schließen</button>`:''}
+function schlossTest(v){if(!devIsHero()||S.combat)return;const k=/^k([45])([0-4])$/.exec(v||'');if(!k&&(!/^[0-5][0-5]$/.test(v||'')||v==='00')){modal(schlossTestModal());return}const id='test:'+Math.floor(Math.random()*1e9);
+ schlossOeffne('Testschloss',rules=>{const p=rules.profil(id,k?{magie:+k[1]}:{mech:+v[0],magie:+v[1]});if(k)p.kreise=p.kreise.slice(0,+k[2]+1);return{p,fort:k?{kreise:+k[2],stifte:[]}:null,onOffen:()=>'Offen. Nichts wurde gespeichert.',onBack:()=>modal(schlossTestModal())}})}

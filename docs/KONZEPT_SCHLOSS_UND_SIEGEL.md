@@ -27,20 +27,24 @@ Sie verändern Zauber und werden **nicht** zu Schlossprüfungen, sonst hätte ei
 | Sphärenrune | Sphärensprung | gebaut |
 | Puls, Trägheit, Umkehr, Erinnerung, Schleier, Doppelgänger, Zeit, Resonanz, Chaos | – | nicht freigegeben |
 
-## Ideen für die Ränge IV und V (Autor, 24.12.2026, noch nicht gebaut)
+## Ränge IV und V
 
-| Idee des Autors | Gilt für | Vorschlag zur Umsetzung |
-|---|---|---|
-| Höheres Tempo und dazu ein kleinerer Zielbereich | alle Synchronkreise | beides steigt mit dem Rang, aber nie so weit, dass der Bereich schmaler als eine Fingerkuppe wird |
-| Außen kreisende Objekte feuern 2 Sekunden lang einen Strahl in eine Bucht | Wächterbahn | „Lauerer“: Die Bucht glüht vor dem Schuss auf, dann ist sie 2 Sekunden lang nicht sicher |
-| Bereiche, die an- und ausgehen und verlangsamen | Wächterbahn, Labyrinth | „Schlickrune“: Abschnitt der Bahn, im Takt an und aus, eingeschaltet halbes Tempo |
-| Der Kristall in der Mitte wechselt die Farbe, der eigene muss rechtzeitig folgen, ohne den Bereich zu verlassen | Synchronkreise | „Farbwechsel“: Tippen mit dem zweiten Finger oder Leertaste; jede Farbe hat zusätzlich eine eigene Form |
+Gebaut nach den Ideen des Autors, siehe Entscheidung 151: schmalerer Zielbereich, Farbwechsel, Lauerer, Schlick, Labyrinth. Bisher nur im Testfeld, noch an keinem Ort der Welt.
 
-Für alle gilt: Jede Gefahr kündigt sich an, jede erzeugte Bahn wird vorher durchgespielt und ist ohne Treffer zu schaffen, die Bildrate ändert die Schwierigkeit nicht. Farbe ist nie das einzige Zeichen.
+## Fertigkeiten, Talente und Zauber (Vorschlag, noch nicht gebaut)
+
+| Was | Vorschlag |
+|---|---|
+| Fingerfertigkeit, Arkanes Wissen | wie heute: Zeitfenster und Zielbereich bis 30 % größer |
+| Schlossgespür | I: Federart jedes Stifts sichtbar; II: falsche Kerbe leuchtet; III: Hilfsklammern auch ab Rang III |
+| Runenlesen | I: alle Kreise vorab sichtbar; II: Tor, Lauerer und Farbwechsel kündigen sich früher an; III: nächste Farbe steht im Stein |
+| Runenschreiber | ab Stufe 4 zählt ein magisches Siegel einen Rang niedriger, mit der Meisterschaft „Siegelmeister“ (Stufe 6) zwei |
+| Chronomantie | für Mana läuft einige Sekunden alles langsamer außer Dietrich und eigenem Kristall |
+| Siegelbrecher | reicht der Rang, bricht das Siegel sofort; liegt er darunter, folgen die Runenkreise der Differenz |
 
 ## Nächste Schritte, jeweils nach Freigabe
 
-1. Ränge IV und V mit vier und fünf Kreisen und den Ideen oben.
+1. Fertigkeiten, Talente und Zauber wirken lassen (Tabelle oben).
 2. Truhen und Türen der Welt, zuerst an festen Orten. Der Spielleiter erfindet keine Schlösser und öffnet keine.
 3. Siegelbrecher und eigene Siegel anbinden.
 
