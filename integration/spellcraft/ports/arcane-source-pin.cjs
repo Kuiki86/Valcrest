@@ -47,6 +47,8 @@ const manifestationNexus=Object.freeze({...nativeEffectNexus,'nexus2/catalog.js'
 const dynamicsEnergyNexus=Object.freeze({...manifestationNexus,'nexus2/catalog.js':'dfb69d71326ad428506624af6ca460241663f4361287da52ccfb9ad13069561c'});
 // Owner-approved native control and turn contexts with matching glyphs.
 const controlTurnNexus=Object.freeze({...dynamicsEnergyNexus,'nexus2/catalog.js':'2404e2f90fe4cc7ebf35024d943281bf189520ee0be76dc69f0daf7c669522ba','nexus2/assets.js':'baf5d03e5cec1ddbb8ab3ff55e150ec8926a776204123c5700ec0acf182e5144','nexus2/presenter.js':'630400e10fba5165e454d67b0423a5d0da7a60fbcd4b149273ffaa5f2c49a15b'});
+// Owner request 23.12.2026: full-page native stage. Only the presenter changed; catalogue, model and placement stay pinned.
+const fullPageNexus=Object.freeze({...controlTurnNexus,'nexus2/presenter.js':'9506339b6ce34065d91af741b24d0c49ad6876b60d55f8340061726078f2df4b'});
 const dynamicsHtml='b717aa5f088967e8d63405a8ad09a1b60c57572de318ac053a4a5c5dfd018be0';
 function scriptsOf(html){
  const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
@@ -79,7 +81,7 @@ function assertApproved(root,sourceCommit,targetCommit=null){
  if(JSON.stringify(scriptsOf(currentHtml))!==JSON.stringify(expectedScripts))throw Error('ARCANE_NEXUS_UI_SCRIPT_LIST');
  const presenterHash=createHash('sha256').update(readCurrent('nexus2/presenter.js')).digest('hex');
  const catalogHash=createHash('sha256').update(readCurrent('nexus2/catalog.js')).digest('hex');
- const contextExtension=[controlTurnNexus,dynamicsEnergyNexus,manifestationNexus,nativeEffectNexus,curseNexus,bindingLabelNexus,tierIVNexus,signalNexus,dynamicsNexus].find(pins=>pins['nexus2/presenter.js']===presenterHash&&pins['nexus2/catalog.js']===catalogHash)??null;
+ const contextExtension=[fullPageNexus,controlTurnNexus,dynamicsEnergyNexus,manifestationNexus,nativeEffectNexus,curseNexus,bindingLabelNexus,tierIVNexus,signalNexus,dynamicsNexus].find(pins=>pins['nexus2/presenter.js']===presenterHash&&pins['nexus2/catalog.js']===catalogHash)??null;
  for(const [file,expected] of Object.entries(nexusUI)){
   const actual=createHash('sha256').update(readCurrent(file)).digest('hex');
   if(actual!==(extended&&file==='index.html'?dynamicsHtml:contextExtension&&file==='nexus2/presenter.js'?contextExtension[file]:expected))throw Error('ARCANE_NEXUS_UI_PIN:'+file);

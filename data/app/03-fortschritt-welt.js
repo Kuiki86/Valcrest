@@ -180,7 +180,7 @@ async function spellcraftOpenNexus(){
  spellcraftNexusOpening=true;
  try{
   const host=await spellcraftNexusHost();if(!current()||$('#modal').classList.contains('on'))return;
-  modal('<h2>Arcane Nexus</h2><div id="vc-native-nexus"></div>');
+  modal('<h2>Arcane Nexus</h2><div id="vc-native-nexus"></div>');$('#modal').classList.add('nexus');
   const root=document.getElementById('vc-native-nexus'),shell=$('#modal'),box=$('#mbox');
   const active=()=>current()&&shell.classList.contains('on')&&box.contains(root);
   let mounted=null,view=host.read();
@@ -213,7 +213,7 @@ async function spellcraftOpenNexus(){
     else if(order?.reason==='developed')paragraph('Neuer Zauberkern erlernt: '+(CORES[order.reward.coreId]?.n??PROF_SPELLCRAFT[order.reward.coreId]?.name??order.reward.coreId)+'.');
     else if(order?.reason==='declined')paragraph('Heute kein Forschungsimpuls.');
     else if(order?.reason==='discovery-researched'){paragraph('Deine Forschungsarbeit ist abgeschlossen und gespeichert.');if(spellcraftCircleCandidates().length)btn('Dem Lehrmeister davon berichten',()=>{close();spellcraftCircleAsk().then(shown=>{if(!shown)toast('Dein Lehrmeister erkennt darin einen bekannten Zauber. Sieh im Liber Inventorum nach.')});});}
-    if(!order)paragraph('Das Nexus prüft dein Wissen und gibt dir höchstens einen Forschungsauftrag am Tag: einen neuen Zauber, Übung für einen bekannten oder den Anstoß zu einer eigenen Entdeckung. Eingesetzte Runen kosten Arkanstaub.');
+    if(!order){paragraph('Das Nexus antwortet dir einmal am Tag. Womit, weiß es erst, wenn du fragst.').className='nexus-voice';paragraph('Es kann dich zu einem neuen Zauber führen, einen bekannten stärken oder dich zu einer eigenen Entdeckung anstoßen. Runentafeln kosten Arkanstaub.');}
     if(view.drawStatus==='available')btn('Nexus befragen',()=>refresh(invoke('draw')));
     else paragraph('Am nächsten Spieltag wieder benutzbar.');
    }else if(order.stage==='opportunity'){
@@ -238,8 +238,8 @@ async function spellcraftOpenNexus(){
     else if(view.canComplete)btn('Zauberkern erlernen',()=>refresh(invoke('development')));
     else btn('Zur Forschungswerkstatt',()=>{close();if(spellcraftResearchEntryAvailable())spellcraftOpenResearchWorkshop();else toast('Suche den zuständigen Lehrmeister für deine Forschungsaufgaben.');});
    }else if(order.stage==='puzzles'){
-    paragraph(order.target?'Forschungsauftrag: '+(order.targetName??CORES[order.target]?.n??PROF_SPELLCRAFT[order.target]?.name??order.target):'Ersatzauftrag · drei Nexus-Prüfungen');
-    const frame=document.createElement('iframe');frame.title='Arcane Nexus – Forschungsprüfung';frame.style.cssText='width:100%;height:min(78vh,820px);border:0;display:block';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+    if(order.target)paragraph(order.targetName??CORES[order.target]?.n??PROF_SPELLCRAFT[order.target]?.name??order.target).className='nexus-target';
+    const frame=document.createElement('iframe');frame.title='Arcane Nexus – Forschungsprüfung';frame.className='nexus-frame';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
     frame.addEventListener('load',()=>{if(!active()||!root.contains(frame))return;try{
       const mount=frame.contentWindow?.mountValcrestNativeNexus;if(typeof mount!=='function')throw Error('NEXUS_VIEW');
       mounted=mount(view,{place:change=>{if(!active())throw Error('NEXUS_VIEW');const r=invoke('placement',{taskIndex:view.puzzle.index,change});view=r.view;return r;},
@@ -248,8 +248,8 @@ async function spellcraftOpenNexus(){
      }catch(e){status('Die Nexus-Prüfung konnte nicht geladen werden. Dein Auftrag bleibt gespeichert.');}});
     frame.src=new URL('integration/arcane-research/core/index.html',document.baseURI).href;root.append(frame);
    }
-   if(order&&['puzzles','development','discovery'].includes(order.stage))btn('Forschungsauftrag abbrechen',()=>{if(confirm('Forschungsauftrag abbrechen? Verbrauchtes Material bleibt verloren.'))refresh(invoke('abort'));},'ghost');
-   btn('Schließen',close,'ghost');
+   if(order&&['puzzles','development','discovery'].includes(order.stage))btn('Forschungsauftrag abbrechen',()=>{if(confirm('Forschungsauftrag abbrechen? Verbrauchtes Material bleibt verloren.'))refresh(invoke('abort'));},'nexus-abort');
+   btn('Schließen',close,'nexus-close');root.classList.toggle('nexus-playing',order?.stage==='puzzles');
   }
   paint();
   const observer=new MutationObserver(()=>{if(!active()){observer.disconnect();dispose();}});
@@ -323,8 +323,7 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
  const scalar={weigh:'MEC-001',mirror:'OPT-001',nodeRead:'ELE-006'}[t?.trial];
  if(!t||t.status!=='open'||(scalar?scalar!==t.taskId||![0,1,2].includes(t.stage):t.trial!=='arcane-structured-v1'||t.structured?.seed!==t.seed||typeof t.structured.modelRevision!=='string'))throw Error('WORKSHOP_STRUCTURED_ATTEMPT');
  const doc=root.ownerDocument,frame=doc.createElement('iframe');let mounted=null,closed=false;
- frame.title='Forschungslabor';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
- frame.style.cssText='display:block;width:100%;height:min(72dvh,780px);border:0;border-radius:8px;background:#101820';
+ frame.title='Forschungslabor';frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.className='lehre-frame';
  const status=doc.createElement('p');status.setAttribute('role','status');status.textContent='Das Labor wird vorbereitet …';
  root.replaceChildren(status,frame);
  function dispose(){if(closed)return;closed=true;try{mounted?.dispose();}catch(_){}frame.remove();status.remove();onClose();}
@@ -349,8 +348,7 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
 // Read-only instruction uses the original pinned lab. No native start,
  // reservation or reward is created until the player explicitly enters the exam.
 function spellcraftMountResearchLesson(root,row,{onClose,onExam}){
- const frame=root.ownerDocument.createElement('iframe');frame.title='Unterricht · '+row.name;frame.setAttribute('sandbox','allow-scripts allow-same-origin');
- frame.style.cssText='display:block;width:100%;height:min(72dvh,780px);border:0;border-radius:8px;background:#101820';
+ const frame=root.ownerDocument.createElement('iframe');frame.title='Unterricht · '+row.name;frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.className='lehre-frame';
  let closed=false;
  const close=()=>{if(closed)return;closed=true;frame.remove();onClose();};
  frame.addEventListener('load',()=>{
@@ -514,7 +512,7 @@ async function spellcraftOpenResearchWorkshop(discipline=null){
   if(!current()||$('#modal').classList.contains('on'))return;
   const initial=api.listResearch();
   if(initial.runId!==run||initial.saveRevision!==S.persist.revision)throw Error('WORKSHOP_CONTEXT');
-  modal('<h2>Forschungswerkstatt'+(discipline===null?'':' · '+esc(DEV_LEHRE[discipline][0]))+'</h2><div id="vc-native-research-workshop"></div>');
+  modal('<h2>Forschungswerkstatt'+(discipline===null?'':' · '+esc(DEV_LEHRE[discipline][0]))+'</h2><div id="vc-native-research-workshop"></div>');$('#modal').classList.add('nexus');
   const root=document.getElementById('vc-native-research-workshop'),shell=$('#modal'),box=$('#mbox');
   if(!root||!shell.classList.contains('on')||!box.contains(root))throw Error('WORKSHOP_MODAL');
   let observer,panel,disposed=false;

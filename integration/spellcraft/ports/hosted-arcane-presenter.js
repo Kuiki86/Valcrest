@@ -28,6 +28,7 @@ const VcTouch=(()=>{
  function face(node,name){const art=aspectId(name);if(art)node.append(ResearchVisuals.icon(art,0,0,34));node.append(el('span',name.length>8?'long':'',name));return node;}
  function read(root){
   const fields=[...root.querySelectorAll('select')].filter(s=>!s.multiple).map(select=>{const values=[...select.options].map(o=>o.value),texts=[...select.options].map(o=>o.textContent),raw=(select.parentElement.querySelector(':scope > .vct-raw')??select.parentElement.firstChild).textContent;return {select,values,raw,...decode(raw,values),texts};});
+  for(const f of fields)f.names??=VcWords.names(document.getElementById('lesson')?.value,f.raw.trim(),f.values.length);
   // "Station II" uses the legend printed once at "Station I".
   fields.forEach((f,i)=>{const prev=fields[i-1],stem=s=>s.replace(/\s*\(.*$/,'').replace(/[\sIVX\d]+$/,'');if(!f.names&&prev?.names&&!/[=(]/.test(f.raw)&&stem(prev.raw)===stem(f.raw)&&prev.values.join()===f.values.join())f.names=prev.names;});
   for(const f of fields){f.worded=!!f.names||f.texts.some(t=>t&&!/^[-−]?[\d.,]+$/.test(t));f.names??=f.texts.map((t,i)=>f.values[i]===''?'':t||f.values[i]);}
@@ -175,6 +176,195 @@ const VcTouch=(()=>{
   @media(min-width:720px){.vc-lab-art section[aria-labelledby=experiment]:not(:has(.vcw)){display:grid;grid-template-columns:minmax(300px,42%) minmax(0,1fr);column-gap:14px;align-items:start;grid-auto-rows:min-content}.vc-lab-art section[aria-labelledby=experiment]>*{grid-column:1;min-width:0}.vc-lab-art section[aria-labelledby=experiment]>#visual{grid-column:2;grid-row:1/span 8}.vc-lab-art section[aria-labelledby=experiment]>.vc-workbench-footer{grid-column:1/-1}}
  `;
  return Object.freeze({install,tidy,css});
+})();
+/* Plain words for the tasks (Decision 139). The pinned models keep their own
+ * terse sentences; here they are only read aloud differently. Every number of
+ * the original stays, a sentence that does not match is shown as it is. */
+const VcWords=(()=>{
+ 'use strict';
+ const N='([−-]?[\\d.,]+)';
+ const say={
+  'ARC-002':[`Referenzpotenz: ${N}\\. Stelle den Energiekennwert auf das (\\d+)/(\\d+)-Fache der Referenz\\.`,(a,z,n)=>`Die Vergleichswelle hat die Potenz ${a}. Stelle deine Welle so ein, dass sie ${n==='1'?z+(z==='1'?'-mal':'-mal'):z+'/'+n+'-mal'} so viel Energie trägt.`],
+  'ARC-004':[`.*bei (\\d)/8 der Periode liegen\\.`,'Verschiebe die zweite Welle, bis ihr erster Berg bei $1/8 der Periode liegt.'],
+  'ARC-005':[`Erste Amplitude: ${N}\\. Erreiche bei gleicher Phase die Resultierende ${N}\\.`,'Die erste Welle ist $1 hoch. Lass die zweite im gleichen Takt schwingen, bis beide zusammen $2 hoch sind.'],
+  'ARC-006':[`Erste Amplitude: ${N}\\. Erreiche bei Gegenphase die Resultierende ${N}\\.`,'Die erste Welle ist $1 hoch. Lass die zweite dagegen schwingen, bis zusammen nur noch $2 übrig bleibt.'],
+  'ARC-007':[`Rekonstruiere.*`,'Baue den gemessenen Klang aus zwei Stimmen mit verschiedenem Takt nach. Die Reihenfolge ist egal.'],
+  'ARC-008':[`Eigenfrequenz ${N} Hz\\. .*die ${N} nicht überschreitet.*`,'Der Kristall schwingt von selbst mit $1 Hz. Rege ihn so stark wie möglich an, aber nie über $2.'],
+  'ARC-010':[`.*Reserve ${N}\\.`,'Finde einen Hinweg von K nach O und einen Rückweg nach K. Zusammen dürfen sie höchstens $1 Kraft kosten.'],
+  'ARC-011':[`.*`,'Stelle die Lehrlaterne so ein, dass sie in allen acht Fällen leuchtet oder dunkel bleibt, wie es darunter steht.'],
+  'ARC-012':[`Wasser bei ${N} °C\\. Erzeuge ${N} vollständige.*`,(t,n)=>`Das Wasser ist ${t} °C warm. Verwandle genau ${n} ${n==='1'?'Einheit':'Einheiten'} in Dampf. Es muss Wasser übrig bleiben, aber keine Wärme.`],
+  'ARC-013':[`Geforderte Funktionen: (.+) und (.+)\\. .*`,'Gesucht sind $1 und $2. Wähle zwei verschiedene Platten, die das zusammen können.'],
+  'ARC-014':[`Störung: ${N} Hz, Potenz ${N}\\. Nutzsignal: ${N} Hz, Potenz ${N}\\..*`,'Eine Störung mit $1 Hz und Potenz $2 überlagert dein Signal mit $3 Hz und Potenz $4. Lösche nur die Störung aus.'],
+  'ARC-015':[`.*`,'Lege die Nullzone über Siegel und Falle. Die Laterne muss draußen bleiben.'],
+  'ARC-016':[`Kernkosten ${N} und ${N}; Fusionsstufe ${N}; Mindestharmonie ${N} %.*`,'Verbinde zwei Kerne, die $1 und $2 kosten, zu Fusionsstufe $3. Die Harmonie muss mindestens $4 % betragen, die Kosten so klein wie möglich.'],
+  'ARC-017':[`Gewöhnliche Resistenz ${N} %.*vier.*`,'Der Schild hat $1 % Widerstand. Wie viel bleibt gegen Brillanz übrig, wie viele von 4 Losen gewinnen, und welche Grenzen bleiben bestehen?'],
+  'ARC-018':[`.*`,'Welche der drei Tafeln gibt den meisten überschüssigen Schaden an Gegner weiter? Wähle sie und nenne die Summe.'],
+  'MEC-009':[`.*`,'Vier Wagenbahnen, vier Fragen. Stelle jede richtig ein.'],
+  'MEC-010':[`Spannweite ${N} m, Eigenlast ${N} N, Fracht ${N} N\\. Druck je Pfeiler ≤ ${N} kPa, Plattenvorrat ${N} cm², obere Biegewucht ≤ ${N} N·m\\.`,'Die Brücke ist $1 m lang und wiegt $2 N, die Fracht $3 N. Jeder Pfeiler trägt höchstens $4 kPa, für die Platten hast du $5 cm², und die Biegewucht darf $6 N·m nicht übersteigen.'],
+  'MEC-011':[`Speicherstein ${N} kg, Erdzugmaß ${N} m/s²\\. Hebe ${N} N um ${N} m, Zug höchstens ${N} N, Seilweg höchstens ${N} m\\. Übertragungswerke: rau ${N} %, geölt ${N} %, Lehrurmaß ${N} %\\.`,'Ein Stein von $1 kg (Erdzug $2 m/s²) soll $3 N um $4 m heben. Der Zug darf höchstens $5 N, der Seilweg höchstens $6 m betragen. Das raue Werk nutzt $7 %, das geölte $8 %, das ideale $9 %.'],
+  'MEC-012':[`Laterne ${N} kg, Öffnung ${N} cm, Ziel \\((\\d),(\\d)\\), Dorn \\((\\d),(\\d)\\), Lehrreichweite ${N} .*höchstens ${N} N\\.`,'Greife die Laterne ($1 kg, $2 cm breit) und bring sie zum Feld ($3|$4). Der Dorn bei ($5|$6) versperrt den Weg. Du kommst $7 Felder weit und hast höchstens $8 N Kraft.'],
+  'MEC-013':[`Quellen bei ${N} und ${N} m\\..*x=${N} m.*`,'Zwei Quellen liegen bei $1 und $2 m. Stelle sie so ein, dass sich ihr Zug bei $3 m genau aufhebt.'],
+  'MEC-014':[`Pumpenkolben ${N} cm², Kraft ${N} N, Weg ${N} m, Kraftgüte ${N} %\\. Hebe ${N} N mindestens ${N} m\\.`,'Der Pumpenkolben misst $1 cm² und wird mit $2 N über $3 m gedrückt, $4 % der Kraft kommen an. Hebe damit $5 N mindestens $6 m hoch.'],
+  'MEC-015':[`Zugrune ${N} N, Eingangsweg ${N} m\\. Last ≥ ${N} N, Hub ≥ ${N} m, Güte ≥ ${N} %\\. Traggrenzen Zahnrad/Seil/Kolben (\\d+)/(\\d+)/(\\d+) N.*Zahnrad 2·i_G, Seil n, Kolben 3·i_H, Bauweise 2 oder 5\\.`,'Du ziehst mit $1 N über $2 m. Hebe mindestens $3 N um $4 m bei mindestens $5 % Güte. Zahnrad, Seil und Kolben halten $6, $7 und $8 N aus. Baue mit möglichst wenig Marken: Jede Stufe kostet beim Zahnrad 2, beim Seil 1, beim Kolben 3, die Bauweise 2 (einfach) oder 5 (präzise).'],
+  'ELE-001':[`.*ist Bahn ${N}\\..*U=${N} V\\.`,'Die Lampe ist an Bahn $1 unterbrochen. Schließe den Stromkreis über diese Bahn. Die Zelle liefert $2 V.'],
+  'ELE-003':[`.*`,'Bei welchem Inhibitor bleibt U/I immer gleich? Wähle ihn und gib seine Hemmung an.'],
+  'ELE-004':[`Unverzweigter Strom ${N} A, Messfenster ${N} s\\..*`,'Es fließen $1 A, du misst $2 s lang. Setze das Zählwerk in den Stromweg und gib die Ladung Q an.'],
+  'ELE-005':[`Quelle ${N} V, zweite Teilspannung ${N} V \\(gerundet\\), Strom ≤ ${N} A\\.`,'Die Quelle liefert $1 V. Am zweiten Stein sollen $2 V anliegen, und es dürfen höchstens $3 A fließen.'],
+  'ELE-006':[`Knoten: Gesamtmarke ${N}; Lampenmarke ${N}\\..*`,'In den Knoten fließen $1 Marken, zur Lampe gehen $2. Wie viele nimmt der zweite Zweig?'],
+  'ELE-007':[`Werkleistung ≥ ${N} W; Strom ≤ ${N} A; Einsatz ${N} s, Vorrat ${N} J\\.`,'Der Wächter braucht mindestens $1 W, verträgt aber höchstens $2 A. Er arbeitet $3 s, der Vorrat beträgt $4 J.'],
+  'ELE-008':[`Pflichtlast ${N} Ω bei ${N} V, Quelle max ${N} A\\..*`,'Eine Last mit $1 Ω muss an $2 V laufen, die Quelle verträgt $3 A. Entferne den Kurzschluss und wähle ein passendes Schutzsiegel. Der zweite Zweig ist freiwillig.'],
+  'ELE-009':[`.*`,'Der Lehrvogel ist dunkel. Miss an zwei verschiedenen Stellen und finde heraus, welche Leitung unterbrochen ist.'],
+  'ELE-010':[`.*Kraft ${N} Lehrmarken betragen\\.`,'Rechts der positiven Quelle soll eine Kraft von $1 wirken. Achte auf die Richtung.'],
+  'ELE-011':[`Start ${N} V\\. Nach ${N} s soll U=${N} V \\(gerundet\\) erreichen\\.`,'Das Fass startet bei $1 V. Nach $2 s sollen noch etwa $3 V übrig sein.'],
+  'ELE-012':[`Ziel: Stab (abstoßen|anziehen); Materialprobe (stark angezogen|kaum bewegt)\\.`,(s,p)=>`Der Magnet soll den Stab ${s}. Finde außerdem einen Stoff, ${p==='kaum bewegt'?'den er kaum bewegt':'den er stark anzieht'}.`],
+  'ELE-013':[`Induktionsdruck ${N} V.*`,'Erzeuge $1 V in der Spule. Achte auf das Vorzeichen.'],
+  'ELE-014':[`Eingang ${N} V, ${N} W verfügbar\\. Ausgang ${N} V und mindestens ${N} A\\.`,'Am Eingang liegen $1 V mit $2 W an. Am Ausgang brauchst du $3 V und mindestens $4 A.'],
+  'ELE-015':[`Schütze Prüfmarke ${N} vor äußerer statischer Feldquelle ${N}\\..*`,'Schütze Marke $1 vor dem Feld der Quelle $2. Innen darf keine Ladung sein.'],
+  'ELE-016':[`${N} V; Augenstrom ≥ ${N} A, Warnstrom ≥ ${N} A, Gesamt ≤ ${N} A, Schicht ${N} s\\..*`,'Der Kern liefert $1 V. Die Augen brauchen mindestens $2 A, die Warnung $3 A, zusammen höchstens $4 A, und das $5 s lang. Fallen die Augen aus, muss die Warnung weiterleuchten. Nimm den kleinsten Vorrat.'],
+  'OPT-001':[`.*Eingangsrichtung ${N}°, Zielrichtung ${N}°.*\\(${N}° je Kerbe\\)\\.`,'Der Strahl kommt aus Richtung $1°. Drehe den Spiegel, bis er nach $2° weiterläuft. Jede Kerbe dreht um $3°.'],
+  'OPT-002':[`.*`,'Drehe die Spiegel so, dass der Strahl erst den Stern trifft und dann das Fenster.'],
+  'OPT-003':[`Erzeuge das Lichtmuster an den ${N} Schirmmarken: ([\\d ·]+) \\(.*`,'Bilde das Muster auf den $1 Marken nach: $2. Dabei heißt 0 Kernschatten, 1 Halbschatten und 2 volles Licht.'],
+  'OPT-004':[`.*n=${N}\\. Ziel-Brechwinkel ${N}°\\.`,'Der Strahl kommt aus der Luft (Brechzahl $1). Im zweiten Stoff soll er im Winkel von etwa $2° weiterlaufen.'],
+  'OPT-005':[`.*R/G/B = (\\d)/(\\d)/(\\d)\\.`,'Mische die Farbe des Rings: Rot $1, Grün $2, Blau $3.'],
+  'OPT-006':[`Prismenwinkel ${N}°\\. Zielablenkungen Rot/Violett: ${N} / ${N}°\\.`,'Das Prisma hat einen Winkel von $1°. Lenke Rot um etwa $2° ab und Violett um etwa $3°.'],
+  'OPT-007':[`.*Sternfänger ${N} m.*`,'Bündele die parallelen Strahlen genau auf dem Schirm, $1 m hinter der Linse.'],
+  'OPT-008':[`Reelles Bild am Schirm ${N} m; Vergrößerungsbetrag ${N}\\.`,(m,v)=>`Bilde die Kerze scharf auf den Schirm in ${m} m Abstand ab. Das Bild soll ${v==='1'?'genauso groß wie die Kerze':v+'-mal so groß'} sein.`],
+  'OPT-009':[`Trenne ${N} µrad; Vergrößerung ≥ ${N}; λ=${N} nm\\.`,'Trenne zwei Sterne, die nur $1 µrad auseinanderstehen, und vergrößere mindestens $2-fach. Das Licht hat $3 nm.'],
+  'OPT-010':[`Fänger I ≥ ${N} W, II ≥ ${N} W\\. Eingang ≤ ${N} W.*`,'Fänger I braucht mindestens $1 W, Fänger II mindestens $2 W. Du hast höchstens $3 W. Nimm so wenig wie möglich.'],
+  'OPT-011':[`Außen n=${N}\\. Grundwinkel der drei Segmente: (\\d+)/(\\d+)/(\\d+)°.*`,'Außen gilt die Brechzahl $1, die drei Stücke liegen bei $2°, $3° und $4°. Wähle Stoff und Winkel so, dass das Licht nirgends entweicht.'],
+  'OPT-012':[`Wellenschritt ${N}\\. Intensitätsmaß Fänger I ${N}, II ${N}; zweiter Fänger hat zusätzlichen Versatz ${N}\\..*`,'Die Welle wiederholt sich alle $1 Schritte. Fänger I soll $2 zeigen, Fänger II $3. Zu Fänger II ist der Weg um $4 länger.'],
+  'OPT-013':[`Sollmarken in drei Fenstern: ${N}/${N}/${N} .*`,'Verschiebe das Trugbild, bis es links bei $1, rechts bei $2 und im dritten Fenster bei $3 erscheint.'],
+  'OPT-014':[`Spiegelpfad durch \\(\\d,\\d\\) zum Stern \\(\\d,\\d\\)\\..*erhält ${N} W: Fänger I ≥ ${N} W, II ≥ ${N} W; .*bei ${N} m\\.`,'Führe den Strahl über den Stern zum Ausgang. Dort werden $1 W geteilt: mindestens $2 W für Fänger I, mindestens $3 W für Fänger II. Die Linse muss bei $4 m bündeln.'],
+  'ALC-001':[`Stelle (.+) aus Teilchensorte ${N} dar\\.`,(z,n)=>`Zeige ${{Feststoff:'einen Feststoff',Gas:'ein Gas',Flüssigkeit:'eine Flüssigkeit'}[z]??z} aus Teilchen der Sorte ${n}.`],
+  'ALC-002':[`Gemisch: ${N} Grobkorn-, ${N} Eisen- und ${N} gelöste Salzmarken\\..*`,'Im Glas sind $1 Teile Grobkorn, $2 Teile Eisen und $3 Teile gelöstes Salz. Trenne alles sauber. Das Salz kommt zuletzt.'],
+  'ALC-003':[`Ausgang ${N}\\+${N} g, sichtbarer Rückstand ${N} g\\..*`,'Vorher waren es $1 g und $2 g, sichtbar übrig sind $3 g. Wie viel Gas ist entwichen? Und wie viel wiegt alles zusammen?'],
+  'ALC-004':[`Löse ${N} g\\. Löslichkeitskarten (\\d+)/(\\d+)/(\\d+) g je ${N} g.*`,'Löse $1 g vollständig. $5 g Wasser nehmen kühl $2 g auf, mittel $3 g und warm $4 g. Nimm so wenig Wasser wie möglich.'],
+  'ALC-005':[`.*c A(\\d)B(\\d)\\..*`,(a,b)=>`Gleiche aus: a A₂ + b B₂ → c A${a==='1'?'':'₀₁₂₃₄₅₆'[a]}B${b==='1'?'':'₀₁₂₃₄₅₆'[b]}. Nimm die kleinsten ganzen Zahlen.`],
+  'ALC-006':[`Stammlösung ${N} mol/L\\. Zielkonzentration ${N} mol/L \\(gerundet\\), Endvolumen ≥ ${N} L\\.`,'Verdünne die Lösung von $1 mol/L auf etwa $2 mol/L. Am Ende brauchst du mindestens $3 L.'],
+  'ALC-007':[`Gelöst ${N} g in ${N} g Wasser\\. Gewinne ≥ ${N} g Kristalle; mindestens ${N} g je Lehrkeim\\.`,'In $2 g Wasser sind $1 g gelöst. Gewinne mindestens $3 g Kristalle, an jedem Keim mindestens $4 g.'],
+  'ALC-008':[`Im geschlossenen Lehrgefäß ${N} Stoffmarken\\. Sammle genau ${N} kondensierte Marken; ${N} .*`,'Im Kolben sind $1 Teile. Fange genau $2 davon als Flüssigkeit auf. Um ein Teil zu verdampfen, brauchst du $3 Wärme.'],
+  'ALC-009':[`Ladungen ${N.replace('−-','−+-')} und ${N}\\..*`,'Die Ionen tragen $1 und $2. Bilde die kleinste Gruppe ohne Ladung.'],
+  'ALC-010':[`Geberzeichen (links|rechts) verliert ${N} e⁻, Nehmer nimmt ${N} e⁻ auf\\..*`,'Der Geber steht $1 und gibt $2 Elektronen ab, der Nehmer nimmt $3 auf. Gleiche mit den kleinsten Zahlen aus.'],
+  'ALC-011':[`Geber-Halbzelle (links|rechts)\\..*`,'Der Geber steht $1. Schließe Draht und Ionenbrücke und bestimme, wo die Oxidation stattfindet.'],
+  'ALC-012':[`Virtuelle Nehmerelektrode (links|rechts); ${N} Elektronen je Einheit, Ziel ${N} Einheiten\\..*`,(s,e,n)=>`Die Nehmerelektrode ist ${s}. Scheide ${n} ${n==='1'?'Einheit':'Einheiten'} ab, jede braucht ${e} Elektronen.`],
+  'ALC-013':[`Lehrdicke ${N}, Dauer ${N}; Verlustraten (\\d)/(\\d)/(\\d)\\. Rest je Feld ≥ ${N}; .*`,'Drei Bleche sind $1 dick und verlieren je Zeitschritt $3, $4 und $5. Nach $2 Schritten muss überall mindestens $6 übrig sein. Eine Schicht halbiert den Verlust, eine verstärkte viertelt ihn. Nimm möglichst wenig Schutz.'],
+  'ALC-014':[`Lehrbarrieren (\\d+)/(\\d+)/(\\d+); Aktivierungsvorrat ${N}, gleiche Endenergie ${N}\\..*`,'Der Berg ist direkt $1 hoch, mit Katalysator A $2, mit B $3. Du hast Schwung für $4, das Ziel liegt bei $5. Wähle einen Weg, der reicht, und gib einen benutzten Katalysator zurück.'],
+  'ALC-015':[`Vorrat A/B/C (\\d+)/(\\d+)/(\\d+)\\..*Bilde ${N} Z.*`,'Du hast $1 A, $2 B und $3 C. Station 1 macht A zu X, Station 2 macht X und B zu Y, Station 3 macht Y und C zu Z. Stelle $4 Z her und lass wenig dazwischen liegen.'],
+  'ALC-016':[`Referenzwege A/B/C: erste Analyse (\\d)/(\\d)/(\\d), zweite (\\d)/(\\d)/(\\d)\\. Probe: zunächst ${N}\\. Kalibriertes Signal ${N} von ${N}\\..*`,'Auf der ersten Karte wandern A, B und C bis $1, $2 und $3, auf der zweiten bis $4, $5 und $6. Die Probe wandert zuerst bis $7. Miss noch einmal, wenn mehrere passen. Das Signal zeigt $8 von $9: Wie rein ist sie?'],
+  'ALC-017':[`A/B-Vorrat (\\d+)/(\\d+), Ziel ${N} AB\\. Fehlende Formteile ${N}\\..*`,(a,b,z,f)=>`Du hast ${a} A und ${b} B. Bilde ${z} AB. Dem Siegel ${f==='1'?'fehlt 1 Teil':'fehlen '+f+' Teile'}: Ergänze, was fehlt, und erhalte das alte Siegel.`],
+  'ALC-018':[`Vorrat ${N}; Ziel ≥ ${N} Produktmarken, Reinheit ≥ ${N} %.*liefern (\\d+)/(\\d+)/(\\d+) % Ausbeute und (\\d+)/(\\d+)/(\\d+) % Reinheit\\..*`,'Stelle mindestens $2 Teile mit mindestens $3 % Reinheit her, höchstens $1 stehen bereit. Schnell bringt $4 % Ausbeute bei $7 % Reinheit, sauber $5 % bei $8 %, mehrstufig $6 % bei $9 %. Prüfe zwischendurch und setze so wenig wie möglich ein.'],
+  'THE-001':[`Erster Körper m=${N} kg, Lehr-c=${N} J/\\(kg·K\\)\\. .*um ${N} K\\.`,'Beide Körper sollen bei gleicher Wärme um $3 K wärmer werden. Der erste wiegt $1 kg, beide brauchen $2 J je kg und K.'],
+  'THE-002':[`Eismasse ${N}; Erwärmung bis Schmelzpunkt ${N} Marken, ${N} je Schmelzmarke\\. Schmelze exakt ${N} .*`,(m,a,b,z)=>`Du hast ${m} Teile Eis. Bis zum Schmelzpunkt kostet es ${a} Wärme, danach ${b} je Teil. Schmilz genau ${z} ${z==='1'?'Teil':'Teile'}.`],
+  'THE-003':[`Gleicher Stoff bei ${N}°C und ${N}°C\\. Zielgleichgewicht ${N}°C\\.`,'Mische Wasser von $1 °C und $2 °C, bis es $3 °C hat.'],
+  'THE-004':[`Leitwerte Wand/Dach/Spalt: (\\d+)/(\\d+)/(\\d+) W/K, ΔT=${N} K\\. Bauvorrat ${N}; Dämmstufe kostet je ${N}, Dichtung ${N}\\..*`,'Je Grad verlieren die Wand $1 W, das Dach $2 W und der Türspalt $3 W, und draußen ist es $4 K kälter. Du hast $5 Baumarken: Eine Dämmstufe kostet $6, die Dichtung $7. Halte möglichst viel Wärme drinnen.'],
+  'THE-005':[`Stange ${N} m, Erwärmung ${N} K\\. Fuge höchstens ${N} mm\\..*`,'Eine $1 m lange Stange wird $2 K wärmer. Lass eine Fuge, in die sie sich ausdehnen kann: so klein wie möglich, höchstens $3 mm.'],
+  'THE-006':[`A=${N} m², ΔT=${N} K\\. Wärmefänger ≥ ${N} W; Schutzseite ≤ ${N} W\\..*`,'Durch $1 m² bei $2 K Unterschied sollen oben mindestens $3 W fließen, unten höchstens $4 W. Beide Platten sind gleich dick.'],
+  'THE-007':[`Warmer Aufstieg soll (links|rechts) liegen;.*`,'Die warme Luft soll $1 aufsteigen und durch den anderen Raum zurückkehren.'],
+  'THE-008':[`Einstrahlung ${N} W über ${N} s\\. Fänger ≥ ${N} J, geschützte Platte ≤ ${N} J\\. Schirm lässt dort ${N} % durch\\.`,'Das Feuer strahlt $2 s lang mit $1 W. Der Fänger soll mindestens $3 J aufnehmen, die geschützte Platte höchstens $4 J. Der Schirm lässt $5 % durch.'],
+  'THE-009':[`.*Druckkarte ≤ ${N}; (\\d)/(\\d)/(\\d) .*1/2/3\\. Führe genau ${N} Marken zurück\\.`,'Führe genau $5 Teile Dampf als Wasser zurück. Der Druck darf höchstens $1 sein. Ein Teil Dampf kostet bei Druck 1, 2 und 3 je $2, $3 und $4 Wärme.'],
+  'THE-010':[`.*Gesamtmasse ${N}, anfängliche Schmelzenergie ${N}; ${N} Marken je Schmelzeinheit\\. Erzeuge ${N} flüssige Marken\\. Zwischenenergie ${N}–${N}\\.`,'Von $1 Teilen Eis sollen am Ende $4 flüssig sein. Jedes Teil braucht $3 Wärme, $2 stecken schon darin. Zwischendurch muss der Stand zwischen $5 und $6 bleiben.'],
+  'THE-011':[`Vorräte I/II (\\d+)/(\\d+), Zielwärme ≥ ${N}\\. Pfad I verliert ${N} %, II ${N} %, Kühlraum darf ≤ ${N} erhalten\\..*`,'Quelle I hat $1 Wärme, Quelle II $2. Bring mindestens $3 zum Fänger. Unterwegs gehen von I $4 % verloren, von II $5 %. In den Kühlraum dürfen höchstens $6. Verbrauche so wenig wie möglich.'],
+  'THE-012':[`Warmspeicher ${N} K, Kältesenke ${N} K\\. Werk ≥ ${N} J; Abwärme ≤ ${N} J\\..*`,'Die Maschine läuft zwischen $1 K und $2 K. Sie soll mindestens $3 J Arbeit leisten und höchstens $4 J Abwärme abgeben. Kein Gütesiegel darf besser sein als 1 − kalt/warm. Nimm möglichst wenig Wärme.'],
+  'MAT-001':[`Volumen ${N} cm³, Masse ${N} g\\..*`,'Der Würfel hat $1 cm³ und wiegt $2 g. Aus welchem Stoff ist er? Bestimme auch seine Dichte.'],
+  'MAT-002':[`Muster mit Fehlstellen: ([\\d ?]+)\\..*`,'Ergänze die Lücken im Muster $1 und gib an, nach wie vielen Plätzen es sich wiederholt.'],
+  'MAT-003':[`.*Oberfläche Härte ≥ ${N}, Halterung Zähigkeit ≥ ${N}\\.`,'Die Oberfläche braucht mindestens Härte $1, die Halterung mindestens Zähigkeit $2. Die Werte stehen unter den Karten im Bild: erst Härte, dann Zähigkeit.'],
+  'MAT-004':[`.*Bindungen (\\d–\\d), (\\d–\\d)\\. Verbinde ${N} mit ${N} .*`,'Zwischen $1 und $2 halten die Fäden noch. Verbinde Knoten $3 mit Knoten $4 und spanne dafür so wenige neue wie möglich.'],
+  'MAT-005':[`Lehrzug ${N} N, Länge ${N} m\\. Spannung ≤ ${N} MPa, Dehnungslänge ≤ ${N} m\\..*`,'Am $2 m langen Seil hängen $1 N. Die Spannung darf höchstens $3 MPa betragen, das Seil sich höchstens $4 m dehnen. Nimm es so dünn wie möglich.'],
+  'MAT-006':[`Lehrlast ${N} N\\. .*≤ ${N} MPa\\.`,'Das Glas trägt $1 N. An der Kerbe dürfen höchstens $2 MPa auftreten. Je spitzer die Kerbe, desto stärker die Spannung: glatt 1-fach, rund 1,5-fach, stumpf 2-fach, spitz 3-fach.'],
+  'MAT-007':[`Masse ${N} g\\. .*Härte ≥ ${N}, Leitung ≥ ${N}\\..*`,'Gieße $1 g Legierung mit mindestens Härte $2 und Leitung $3. Die Karten verlangen 10 %, 25 % oder 50 % Zusatz. Wiege die passende Menge ab.'],
+  'MAT-008':[`Risskarten.*≤ ${N} MPa.*`,'Welcher der drei Risse ist am gefährlichsten? Wähle ihn und nimm so viel Last weg, dass alle Risse bei höchstens $1 bleiben.'],
+  'MAT-009':[`Werkstück #\\d+, ${N} fehlende Zellen, Originalstoff ${N}\\..*`,'Dem Werkstück fehlen $1 Teile aus Stoff $2. Ergänze es mit demselben Stoff, verbinde alles und erhalte das alte Siegel.'],
+  'MAT-010':[`Trenne Zielknoten ${N} vom geschützten Verbund (\\d–\\d), .*`,'Löse Knoten $1 heraus. Die Verbindung $2 muss halten. Die Zahlen im Bild sagen, was jede Bindung kostet. Gib so wenig wie möglich aus.'],
+  'MAT-011':[`.*Härte ≥ ${N}, Zähigkeit ≥ ${N}; .*`,'Das Werkstück braucht mindestens Härte $1 und Zähigkeit $2. Vergleiche die vier Glührollen und nimm die mit dem kleinsten Aufwand.'],
+  'MAT-012':[`Steifheitsziel X/Y (\\d+)/(\\d+); Vorrat ${N}\\..*`,'Der Verbund braucht längs mindestens $1 und quer mindestens $2 Steifheit. Du hast $3 Material: Längs- und Querlagen kosten 1, beidseitige 2. Die Leitung muss halten.'],
+  'MAT-013':[`.*erste Sollposition ([+−]);.*`,'Plus und Minus sollen sich im Kristall abwechseln, vorn steht $1. Fülle die umrandeten Plätze und erhalte den Einschluss ganz hinten.'],
+  'MAT-014':[`Last ${N} N, Zähigkeit ≥ ${N}, .*Masse ≤ ${N}, Leitung ≥ ?${N}\\..*`,'Die Brücke trägt $1 N. Sie braucht mindestens Zähigkeit $2 und Leitung $4 und darf höchstens $3 wiegen. Schließe Lücke und Leitung und baue so leicht wie möglich.'],
+  'VIT-001':[`.*Beobachtet: (\\d)/(\\d)\\..*`,'Welche Karte zeigt deinen Fund? Vergleiche Blatt und Rand. Passen mehrere, sieh dir die Blüte an. Bleibt es unklar, sag das ehrlich.'],
+  'VIT-002':[`.*Atmung ${N} Marke\\. Netto ≥ ${N}, .*≤ ${N}\\..*`,'Der knappste Stoff bestimmt, wie viel die Pflanze aufbaut, $1 davon veratmet sie wieder. Übrig bleiben soll mindestens $2. Licht, Wasser und CO₂ dürfen zusammen höchstens $3 kosten.'],
+  'VIT-003':[`Wasserfeld ${N}, Mineralfeld ${N}, staunasses Feld ${N}\\..*`,'Wasser liegt in Feld $1, Mineralien in Feld $2, Feld $3 ist staunass. Führe die Wurzeln zu beidem. Im nassen Feld brauchen sie offene Luftporen.'],
+  'VIT-004':[`.*Ziel ≥ ${N} Punkte\\. .*zusammen ≤ ${N}\\..*`,'Erreiche mindestens $1 Wachstum. Licht und Wasser dürfen zusammen höchstens $2 betragen. Ändere immer nur einen Regler, dann siehst du, was er bewirkt.'],
+  'VIT-005':[`Organische Restmarken ${N}\\. Führe mindestens ${N} .*mind\\. ${N} Marken\\)\\.`,'$1 Teile Laub liegen am Boden. Bring mindestens $2 davon zurück zur Pflanze. Außerdem braucht sie mindestens $3 Sonne.'],
+  'VIT-006':[`.*links ${N}, rechts ${N}\\..*`,'Links sind $1 Stoffteile gelöst, rechts $2. Wähle eine Haut, die nur Wasser durchlässt, und sag voraus, wohin es strömt.'],
+  'VIT-007':[`.*: (.+)\\.`,'Baue eine typische $1. Was gehört hinein, was nicht?'],
+  'VIT-008':[`Glucosevorrat ${N}, Sauerstoff ${N}\\. .*`,'Du hast $1 Zucker und $2 Sauerstoff. Jeder Zucker braucht 6 Sauerstoff und ergibt 6 CO₂ und 6 Wasser. Setze so viel um, wie möglich ist.'],
+  'VIT-009':[`Dimensionsloser Modellwert ${N}; zusätzlicher Störimpuls ${N} im zweiten Schritt\\. Ziel ${N}–${N} nach vier Schritten, keine Grenze ${N}–${N} überschreiten\\..*`,'Der Wert steht bei $1, im zweiten Schritt kommt eine Störung von $2 dazu. Nach vier Schritten soll er zwischen $3 und $4 liegen und nie unter $5 oder über $6 geraten. Verbrauche wenig.'],
+  'VIT-010':[`Zweiter Abschnitt ${N} Takte, Synapse \\+${N} Takt\\. Zielankunft ${N} Takte\\..*Sperrzeit ${N} Takte.*`,(a,b,z,s)=>`Der zweite Weg dauert ${a} ${a==='1'?'Takt':'Takte'}, der Übergang ${b}. Das Signal soll nach ${z} Takten ankommen. Danach ist die Bahn ${s} Takte gesperrt: Ein zweiter Impuls muss stecken bleiben.`],
+  'VIT-011':[`Halte die Last ${N} N am Arm ${N} durch Beuger\\. Zuggrenze ${N} N\\.`,'Halte $1 N am Arm der Länge $2. Welcher Muskel zieht, und wo setzt er an? Er schafft höchstens $3 N.'],
+  'VIT-012':[`Nur virtueller Pfad ${N} freigegeben\\. Zieländerung ${N} Lehrmarken, Dauer ≤ ${N};.*`,'Nur Pfad $1 ist frei. Sende dort ein Signal der Stärke $2 in höchstens $3 Takten. Die anderen Pfade bleiben unberührt.'],
+  'VIT-013':[`Licht ${N}, Wasser ${N}\\..*um ${N} Lichtmarken\\. Wachstum je Art ≥ ${N}\\.`,'Es gibt $1 Licht und $2 Wasser. Setze beide Arten auf verschiedene Plätze. Die hohe nimmt der Pflanze rechts neben ihr $3 Licht. Beide müssen mindestens $4 wachsen.'],
+  'VIT-014':[`.*Schutz \\+${N}, höchstens ${N} Einsätze\\. Jede Phase ≥ ${N};.*`,'Wähle die Pflanze, die Frost, Sturm und Hitze am besten übersteht. Jede Phase braucht mindestens $3. Schutz gibt +$1, reicht aber nur für $2 Phasen. Es zählt die schwächste.'],
+  'VIT-015':[`${N} Lehrperioden\\. Saatbestand ${N}, Boden ${N}, Wasser ${N}\\..*Gesamt-Ernte ≥ ${N}, Saat und Boden stets ≥ ?${N}\\..*`,'Plane $1 Jahre. Du beginnst mit $2 Saat, $3 Boden und $4 Wasser. Ernten kostet je 2 Boden und 3 Wasser, die Saat wächst um 2 minus Entnahme. Ruhen gibt 2 Boden und kostet 1 Wasser. Ernte mindestens $5 und lass Saat und Boden nie unter $6 fallen.'],
+  'VIT-016':[`.*Zustand ${N}, Reserven ${N}\\. Nach erster Phase Modellstörung ${N}\\. Zielzustand ${N}–${N}, jeder Zwischenschritt ${N}–${N};.*`,'Die Lehrfigur steht bei $1 und hat $2 Reserven. Nach dem ersten Impuls kommt eine Störung von $3. Bring sie am Ende auf $4 bis $5, zwischendurch immer zwischen $6 und $7. Verbrauche so wenig wie möglich.']
+ };
+ for(const k in say)say[k][0]=new RegExp('^'+say[k][0]+'$','s');
+ // German decimals, and no more digits than the picture shows.
+ const zahl=s=>s.replace(/(\d+)\.(\d+)/g,(_,a,b)=>{let v=a+'.'+b;if(b.length>2)v=Number(v).toFixed(Number(v)>=1?2:3);return v.replace(/0+$/,'').replace(/\.$/,'').replace('.',',');});
+ const dull=[[/\s*(Lokale mathematische Reflexionsreferenz\.|Gerundete Lehrmarken; keine Änderung am Hostvertrag\.|Historischer Diagnosekern; die Messungen werden je virtueller Anordnung frisch ausgewertet\.|Qualitative Lehrfeldwerte\.)/,''],[/Noch nicht alle Prüfsiegel erfüllt\./,'Noch stimmt nicht alles.'],[/Alle Prüfsiegel erfüllt\./,'Alles stimmt. Jetzt prüfen!'],[/\b1 (Schwingung|Einheit)en\b/,'1 $1'],[/ K_[LR] \(/,' ('],[/η_V/,'η'],[/ in F_A-Einheiten/,''],[/K_I (\d)/,'Riss $1'],[/ \(Lehr(maß|marken|wert)( MPa)?\)/,(_,a,m)=>m?' (MPa)':''],[/ \(relative (Lehrm|M)arken\)/,''],[/Lehrmarken/,'Marken']];
+ const plain=s=>zahl(dull.reduce((t,[a,b])=>t.replace(a,b),s));
+ // A number and its unit stay on one line.
+ const tie=s=>s.replace(/(\d) (?=(?:N|V|A|W|J|K|g|kg|m|cm|mm|nm|s|L|Hz|MPa|kPa|µrad|Ω|°C|mol|N·m)(?![\wäöüß])|%)/g,'$1\u00a0');
+ function task(id,text){return tie(told(id,text));}
+ function told(id,text){const e=say[id];if(!e)return plain(text);const m=e[0].exec(text);if(!m)return plain(text);const g=m.slice(1).map(zahl);return typeof e[1]==='function'?zahl(e[1](...g)):e[1].replace(/\$(\d)/g,(_,n)=>g[n-1]);}
+ // Bare 0/1 switches that carry no legend in the original label.
+ const fields=[[/^Bindung \d–\d lösen|^Schutzphase/,['nein','ja']],[/^Reparaturfaden/,['ohne','mit']],[/^(Membranumhüllter Kern|Chloroplasten|Zellwand|Mitochondrien)$/,['fehlt','da']]];
+ const names=(id,label,n)=>id==='MAT-013'&&/^Fehlstelle/.test(label)?['−','+']:(fields.find(f=>f[0].test(label)&&f[1].length===n)?.[1]??null);
+ return Object.freeze({task,plain,names,has:id=>!!say[id]});
+})();
+/* One page for every lesson and examination (Decision 139): the picture first,
+ * the task as a whispered thought, compact controls, small tools. Presentation
+ * only; it moves the existing nodes and gives them back on undo. */
+const VcStage=(()=>{
+ 'use strict';
+ const line=d=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+ const ICON={book:'<path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>',reset:'<path d="M20 11a8 8 0 1 0-2.300 6"/><path d="M20 4v7h-7"/>',leave:'<path d="M6 6l12 12M18 6L6 18"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.300-1 .8-1 1.700M12 17h.01"/>',};
+ const el=(tag,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;return n;};
+ // The full name stays the accessible name; the eye gets a sign and one short word.
+ function tool(node,icon,caption,name=node.textContent){node.classList.add('vcs-tool');node.setAttribute('aria-label',name);node.title=name;node.innerHTML=line(ICON[icon]);const s=el('span');s.textContent=caption;node.append(s);return node;}
+ function mount({bank,title,leave,side,tools,submit,sheets=[]}){
+  const $=id=>document.getElementById(id),controls=$('controls'),visual=$('visual'),readout=$('readout'),goal=$('goal'),notice=$('notice'),old=[...bank.childNodes];
+  const homes=[notice,submit,...tools].map(n=>[n,n.parentNode]);
+  const head=el('div','vcs-head'),scene=el('div','vcs-scene'),pill=el('div','vcs-pill'),voice=el('div','vcs-voice'),panel=el('div','vcs-panel'),bar=el('div','vcs-bar');
+  head.append(leave,title,...side);pill.append(notice);voice.setAttribute('aria-hidden','true');scene.append(pill,voice);panel.append(controls,visual,readout);
+  bar.append(...sheets,...tools,submit);submit.classList.add('vcs-check');submit.setAttribute('aria-label',submit.textContent);submit.textContent='Prüfen';
+  bank.prepend(head,scene,goal,panel,bar);goal.classList.add('vcs-goal');document.body.classList.add('vcs');
+  const style=el('style');style.textContent=css;document.head.append(style);
+  const place=()=>{for(const n of panel.querySelectorAll(':scope > .vcl,:scope > .vcw'))scene.prepend(n);const free=scene.querySelector('.vcl-wild');if(free){panel.querySelector(':scope > .vcl-wild')?.remove();panel.append(free);}bank.classList.toggle('vcs-wave',!!scene.querySelector('.vcw'));};
+  const moved=new MutationObserver(place);moved.observe(panel,{childList:true});place();
+  // The models write their own sentences; what the player reads is said in plain words.
+  const read=()=>{const id=$('lesson').value,raw=goal.textContent;if(goal.dataset.said!==raw){const said=VcWords.task(id,raw);goal.dataset.said=said;if(said!==raw)goal.textContent=said;}
+   const walk=document.createTreeWalker(panel,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('option,.vct-raw,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});for(let n;n=walk.nextNode();){const said=VcWords.plain(n.data);if(said!==n.data)n.data=said;}};
+  const words=new MutationObserver(read);words.observe(goal,{childList:true,characterData:true,subtree:true});words.observe(panel,{childList:true,characterData:true,subtree:true});read();
+  let timer=0;const hush=()=>{clearTimeout(timer);voice.classList.remove('on');};
+  const speak=()=>{clearTimeout(timer);voice.textContent=goal.textContent;requestAnimationFrame(()=>voice.classList.add('on'));timer=setTimeout(hush,9000);};
+  const base=notice.textContent,told=()=>pill.classList.toggle('on',!!notice.textContent.trim()&&notice.textContent!==base&&!/^Deine Antwort wird im Spiel/.test(notice.textContent));
+  const heard=new MutationObserver(told);heard.observe(notice,{childList:true,characterData:true,subtree:true});told();
+  const touch=e=>{hush();for(const s of sheets)if(s.open&&!s.contains(e.target))s.open=false;},edited=()=>pill.classList.remove('on');
+  bank.addEventListener('pointerdown',touch,true);controls.addEventListener('change',edited,true);
+  return {speak,hush,undo(){hush();words.disconnect();delete goal.dataset.said;moved.disconnect();heard.disconnect();bank.removeEventListener('pointerdown',touch,true);controls.removeEventListener('change',edited,true);style.remove();goal.classList.remove('vcs-goal');document.body.classList.remove('vcs');bank.classList.remove('vcs-wave');submit.classList.remove('vcs-check');submit.removeAttribute('aria-label');
+   for(const n of scene.querySelectorAll(':scope > .vcl,:scope > .vcw'))controls.before(n);bank.replaceChildren(...old);for(const [n,home] of homes)if(home&&home!==bank)home.append(n);}};
+ }
+ const css=`html,body.vcs{height:100%;overflow:hidden}body.vcs{background:#100e0b!important;font:.95rem/1.4 system-ui,sans-serif}.vcs main{height:100%;max-width:none!important;padding:0!important;margin:0!important}.vcs .vcs-bank .vc-lab-banner{display:none}.vcs .vcs-reader .vc-lab-banner{margin:-18px -18px 14px;border:0;border-radius:0;background:none}
+ body.vcs .vcs-bank{position:relative;box-sizing:border-box;height:100%;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;display:grid!important;grid-template:48px auto auto minmax(0,1fr) auto/minmax(0,1fr)!important;gap:0!important;align-items:stretch!important}
+ body.vcs .vcs-bank>*{grid-column:auto!important;grid-row:auto!important;min-width:0}.vcs-head{display:flex;align-items:center;gap:6px;padding:0 6px;min-width:0}.vcs-head h2{flex:1;min-width:0;margin:0!important;font-size:1.05rem!important;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .vcs .vcs-tool.vcs-leave{flex:0 0 44px;width:44px;min-height:44px;height:44px;padding:0;border:0;background:none;color:#e7c68a}.vcs .vcs-leave svg{width:26px;height:26px}.vcs .vcs-leave span{display:none}
+ .vcs .vcs-side{flex:none;min-height:36px;margin:4px 0;padding:0 12px;border-radius:20px;border:1px solid #a68a58;background:#2b2117;color:#f0d9a6;font-size:.82rem;position:relative}.vcs .vcs-side:after{content:'';position:absolute;inset:-5px}
+ .vcs-scene{position:relative;min-height:0}.vcs .vcs-scene .vcl{margin:0;position:static}.vcs .vcs-scene .vcl canvas,.vcs .vcs-scene .vcw canvas{border-width:1px 0;border-radius:0}.vcs .vcs-scene .vcw{margin:0}.vcs .vcs-scene .vcw canvas{height:clamp(240px,54vh,560px)}.vcs .vcw-say{margin:4px 10px;min-height:2.8em}.vcs .vcw-row{padding:0 8px}
+ .vcs .vcl-wild{min-height:44px;margin:4px 0;font-size:.86rem;background:#241c33;border-color:#8d74c4;color:#e6d8ff}
+ .vcs-voice{position:absolute;inset:0;display:grid;place-content:center;padding:12px 30px;text-align:center;font:italic clamp(1rem,4.3vw,1.5rem)/1.4 Georgia,serif;color:#e6d8ff;text-shadow:0 0 14px #a67cff,0 1px 3px #000;background:radial-gradient(closest-side,#0a0b1ef5,#0a0b1ed0 70%,#0a0b1e70);opacity:0;transition:opacity .7s;pointer-events:none}.vcs-voice.on{opacity:1}body.vcs #mode{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.vcs-wave .vcs-voice{place-content:start center;padding-top:24px;background:linear-gradient(#0a0b1ef0,#0a0b1e00 45%)}
+ .vcs-pill{position:absolute;left:50%;bottom:8px;z-index:2;transform:translateX(-50%);display:none;align-items:center;gap:4px;width:max-content;max-width:calc(100% - 20px);padding:7px 14px;border-radius:18px;border:1px solid #e7c68a;background:#17110bf5;pointer-events:none}.vcs-pill.on{display:flex}.vcs-wave .vcs-pill{bottom:auto;top:12px}.vcs-pill #notice{margin:0!important;min-height:0!important;font-size:.9rem;line-height:1.25}.vcs-pill .vc-result-seal{width:28px!important;height:28px!important}
+ .vcs .vcs-goal{margin:0!important;padding:7px 12px;font-size:.93rem!important;line-height:1.3;font-weight:600;color:#ffe9bd;background:#1c1610;border-bottom:1px solid #4b3d28}
+ .vcs-panel{min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px 8px}.vcs .vcs-panel #controls{margin:0!important;overflow:visible}.vcs .vcs-panel .row{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))!important;gap:5px!important;align-items:stretch;margin:0 0 5px!important}
+ .vcs .vct-field{flex-flow:row wrap!important;align-items:center;gap:3px 8px!important;margin:0!important;padding:4px 6px 4px 10px!important;border-color:#4b3d28}.vcs .vct-field>.vct-title{flex:0 1 25%;min-width:64px;font-size:.8rem;line-height:1.15;hyphens:auto}.vcs .vct-field>.vct-chips{flex:1 1 210px;min-width:min-content;gap:3px;flex-wrap:nowrap}.vcs .vct-field>.vct-chips:has(>:nth-child(7)){display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.vcs .vct-field>.vct-wheel{flex:1 1 210px}.vcs .vct-chip{min-width:40px;padding:2px 5px;font-size:.86rem;hyphens:auto;overflow-wrap:break-word}
+ .vcs .vct-dials .vct-field{flex-flow:column!important;padding:2px 0 4px!important}.vcs .vct-dials .vct-title{flex:none;min-width:0}.vcs .vct-shell{padding:6px!important}.vcs .vct-shell .vct-hint{display:none}.vcs .vct-tile,.vcs .vct-slot{min-height:56px;padding:3px 2px}.vcs .vct-tile svg{width:28px;height:28px}.vcs .vct-rack{margin-top:6px;padding:5px;gap:5px}.vcs .vct-rack .vct-tile{min-height:48px}.vcs .vct-beneath{height:56px}
+ .vcs .vcs-panel #visual{background:none!important;overflow:visible;margin:0}.vcs .data-table:not(:has(.barcell,tr>:nth-child(3))){display:block;width:auto!important;margin:2px 0;font-size:.82rem}.vcs .data-table:not(:has(.barcell,tr>:nth-child(3))) tbody{display:flex;flex-wrap:wrap;gap:4px}.vcs .data-table:not(:has(.barcell,tr>:nth-child(3))) tr:has(th){display:none}.vcs .data-table:not(:has(.barcell,tr>:nth-child(3))) thead{display:none}.vcs .data-table:not(:has(.barcell,tr>:nth-child(3))) tr{display:inline-flex;gap:6px;padding:2px 10px;border:1px solid #3d4a50;border-radius:13px;background:#131b1f}.vcs .data-table:not(:has(.barcell,tr>:nth-child(3))) td{border:0;padding:0;text-align:left}.vcs .data-table:not(:has(.barcell,tr>:nth-child(3))) td:first-child{color:#a9bac2}.vcs .data-table:not(:has(.barcell,tr>:nth-child(3))) td+td{font-weight:700;color:#ffe9bd}
+ .vcs .data-table{font-size:.84rem;margin:4px 0}.vcs .data-table :is(td,th){hyphens:auto;overflow-wrap:break-word;padding:4px 3px}.vcs .vcs-panel h3{margin:8px 2px 2px;font-size:.95rem}.vcs .vcs-panel p{margin:6px 2px;font-size:.86rem;line-height:1.35}.vcs .vcs-panel fieldset{margin:0 0 8px;padding:2px 8px 6px;border:1px solid #4b3d28;border-radius:10px}.vcs .vcs-panel legend{padding:0 6px;color:#e7c68a;font-weight:700}
+ .vcs .vcs-panel .readout{margin:4px 0!important;padding:4px 10px!important;font-size:.82rem;border-left-width:2px}.vcs details.vc-advanced-experiment{margin:4px 0!important;padding:0 10px!important;border-color:#3d3324}.vcs details.vc-advanced-experiment>summary{font-size:.82rem;font-weight:600;color:#bfa878}
+ .vcs-bar{position:relative;display:flex;align-items:stretch;gap:6px;padding:6px 8px max(8px,env(safe-area-inset-bottom));background:#120e0a;border-top:1px solid #4b3d28}.vcs .vcs-tool{flex:0 0 52px;box-sizing:border-box;width:52px;min-height:48px;height:48px;margin:0;padding:3px 0;display:grid;justify-items:center;align-content:center;gap:1px;border:1px solid #6f5b3c;border-radius:8px;background:#241c13;color:#f0d9a6;font:600 .68rem/1 system-ui,sans-serif}.vcs .vcs-tool svg{width:21px;height:21px}.vcs .vcs-check{flex:1;min-width:0;min-height:48px;margin:0;border-radius:8px;font-weight:700;font-size:1rem;color:#241603!important;background:linear-gradient(#f3d48c,#c8953e)!important;border-color:#ffe9b8!important}
+ .vcs-sheet{flex:0 0 52px;margin:0!important;padding:0!important;border:0!important;background:none!important}.vcs-sheet>summary{list-style:none}.vcs-sheet>summary::-webkit-details-marker{display:none}.vcs-sheet[open]>summary{border-color:#ffe9b8!important}.vcs-sheet>.vcs-leaf{position:absolute;left:0;right:0;bottom:100%;z-index:6;max-height:60vh;overflow:auto;padding:12px 14px;border-top:1px solid #a68a58;border-radius:14px 14px 0 0;background:#211a13;box-shadow:0 -10px 34px #000c}.vcs-leaf p{margin:6px 0}.vcs-leaf .toolbar{display:flex;gap:6px;margin:0}.vcs-leaf .toolbar button{flex:1;margin:0;padding:4px;font-size:.84rem}
+ @media(orientation:landscape) and (min-width:640px){body.vcs .vcs-bank:not(.vcs-wave){grid-template:48px auto minmax(0,1fr) auto/minmax(0,1fr) minmax(290px,38%)!important}.vcs-bank:not(.vcs-wave)>.vcs-head{grid-column:1/-1!important}.vcs-bank:not(.vcs-wave)>.vcs-scene{grid-row:2/5!important;grid-column:1!important;display:grid;place-items:center;overflow:hidden}.vcs-bank:not(.vcs-wave)>.vcs-scene .vcl{width:min(100%,calc((100vh - 50px)*1.6))}.vcs-bank:not(.vcs-wave)>.vcs-goal{grid-row:2!important;grid-column:2!important}.vcs-bank:not(.vcs-wave)>.vcs-panel{grid-row:3!important;grid-column:2!important}.vcs-bank:not(.vcs-wave)>.vcs-bar{grid-row:4!important;grid-column:2!important}.vcs-bank.vcs-wave .vcw canvas{height:clamp(150px,56vh,520px)}}
+ @media(min-width:760px) and (orientation:portrait){body.vcs{font-size:1.05rem}.vcs .vct-chip{font-size:1rem}.vcs .vcs-goal{font-size:1.1rem!important}.vcs .vct-field>.vct-title{font-size:.95rem}}
+ @media(prefers-reduced-motion:reduce){.vcs-voice{transition:none}}`;
+ return Object.freeze({mount,tool});
 })();
 /* The first sphere wave (ARC-001, Decision 106). The teacher's wave crosses the
  * table once and flares where a ring belongs. The player lays the rings, may let
@@ -417,7 +607,7 @@ const VcWave=(()=>{
   const close=document.createElement('button');close.type='button';close.textContent='Versuch schließen';action.parentElement.append(close);
   function live(){return !closed&&current===token&&p===spec&&p.taskId===launch.taskId&&p.seed===renderSeed&&p.practice===false;}
   function update(){const busy=closed||pending||finished;action.disabled=busy;$('reset').disabled=busy;for(const [i,b] of helpButtons.entries())b.disabled=busy||i+1>level+1;}
-  function dispose(){if(closed)return;closed=true;current=null;action.onclick=null;update();close.remove();helpBar.remove();removeArt();style.remove();title.remove();extra.before(hints);extra.remove();footer.before(actions,notice);footer.remove();actions.classList.remove('vc-workbench-actions');document.body.classList.remove('vc-hosted-workbench');delete document.body.dataset.hostedScalar;onClose();}
+  function dispose(){if(closed)return;closed=true;current=null;action.onclick=null;update();close.remove();helpBar.remove();removeArt();style.remove();view.undo();title.remove();close.remove();extra.before(hints);extra.remove();footer.before(actions,notice);footer.remove();actions.classList.remove('vc-workbench-actions');bank.classList.remove('vcs-bank');document.body.classList.remove('vc-hosted-workbench');reset.classList.remove('vcs-tool');reset.removeAttribute('aria-label');reset.textContent=resetText;resetHome.append(reset);delete document.body.dataset.hostedScalar;onClose();}
   async function ask(n){
    if(!live()||pending||finished||n>level+1)return;
    pending=true;update();
@@ -462,31 +652,14 @@ const VcWave=(()=>{
   const actions=action.parentElement;actions.classList.add('vc-workbench-actions');
   const footer=document.createElement('div');footer.className='vc-workbench-footer';footer.append(notice,actions);
   bank.append(extra,footer);
-  const style=document.createElement('style');style.textContent=`
-   body.vc-hosted-workbench{background:transparent;font: .94rem/1.4 system-ui,sans-serif}
-   .vc-hosted-workbench main{padding:0;max-width:none}
-   .vc-hosted-workbench section[aria-labelledby=experiment]{border:0;background:transparent;padding:4px;margin:0}
-   .vc-hosted-workbench .vc-workbench-title{font-size:1.35rem;margin:4px 0 8px}
-   .vc-hosted-workbench #mode{font-size:.76rem;margin:4px 0;color:#c6d6de}
-   .vc-hosted-workbench #goal{margin:8px 0;font-size:1rem}
-   .vc-hosted-workbench #controls{margin:8px 0}
-   .vc-hosted-workbench #controls .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;align-items:stretch}
-   .vc-hosted-workbench #controls label{font-size:.85rem;margin:0;min-width:0}
-   .vc-hosted-workbench #controls select{min-height:44px}
-   .vc-hosted-workbench #visual{min-width:0}
-   .vc-hosted-workbench .chart{max-height:250px}
-   .vc-hosted-workbench .deep-lab{padding:6px;margin:6px 0}
-   .vc-hosted-workbench .deep-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:6px;margin:6px 0}
-   .vc-hosted-workbench .deep-control{padding:6px}
-   .vc-hosted-workbench #readout{margin:8px 0;padding:8px;font-size:.88rem}
-   .vc-hosted-workbench .vc-workbench-help{padding:4px 8px;margin:8px 0;background:transparent}
-   .vc-hosted-workbench .vc-workbench-footer{position:sticky;bottom:0;background:#101820;padding:6px 0;border-top:1px solid #536674;z-index:5}
-   .vc-hosted-workbench #notice{min-height:0;margin:0 0 6px;font-size:.85rem}
-   .vc-hosted-workbench .vc-workbench-actions{display:flex;flex-wrap:wrap;gap:6px}
-   .vc-hosted-workbench .vc-workbench-actions button{flex:1;min-height:44px;font-size:.9rem}
-   .vc-hosted-workbench #submit{background:#69502e;border-color:#e7c68a}
-  `;document.head.append(style);
-  const removeArt=installArt(launch.taskId);
+  const style=document.createElement('style');document.head.append(style);
+  bank.classList.add('vcs-bank');close.classList.add('vcs-leave');VcStage.tool(close,'leave','');
+  // The help stays a disclosure; its summary becomes a tool, its content a sheet.
+  const leaf=document.createElement('div');leaf.className='vcs-leaf';leaf.append(helpBar,hints);extra.append(leaf);extra.classList.add('vcs-sheet');VcStage.tool(summary,'help','Rat');
+  const task=document.createElement('details'),taskHead=document.createElement('summary'),page=document.createElement('div');task.className='vcs-sheet';taskHead.textContent='Aufgabe genau lesen';page.className='vcs-leaf';for(const text of [$('exercise').textContent,$('mode').textContent,baseNotice]){const q=document.createElement('p');q.textContent=text;page.append(q);}task.append(VcStage.tool(taskHead,'book','Buch'),page);
+  const reset=$('reset'),resetHome=reset.parentElement,resetText=reset.textContent;VcStage.tool($('reset'),'reset','Neu');
+  const view=VcStage.mount({bank,title,leave:close,side:[],sheets:[task,extra],tools:[$('reset')],submit:action});
+  const removeArt=installArt(launch.taskId);view.speak();
   notice.textContent='Deine Antwort wird im Spiel geprüft und gespeichert.';
   close.onclick=dispose;update();
   return Object.freeze({dispose});
@@ -505,15 +678,17 @@ const VcWave=(()=>{
   $('mode').textContent='Angeleitete Übung · keine Prüfungskosten oder Forschungs-EP';
   $('submit').textContent='Übung überprüfen';
   $('submit').onclick=()=>{const result=M.check(p,a);put('notice',(result.ok?'Gut gemacht. ':'Noch nicht ganz. ')+result.feedback);};
-  const nav=document.createElement('div');nav.className='lesson-nav';
   const make=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;return b;};
-  const back=make('Zur Vorlesung',()=>show(false)),practiceBtn=make('Zur Übung',()=>show(true)),exam=make('Forschungsprüfung beginnen',onExam),exit=make('Zurück zur Werkstatt',onClose);
-  nav.append(back,practiceBtn,exam,exit);main.prepend(nav);
-  function show(practiceMode){lecture.style.display=practiceMode?'none':'';bank.style.display=practiceMode?'':'none';back.hidden=!practiceMode;practiceBtn.hidden=practiceMode;window.scrollTo(0,0);}
-  const next=make('Jetzt selbst ausprobieren',()=>show(true));lecture.append(next);
-  const style=document.createElement('style');style.textContent='body{background:#101820;font:.95rem/1.5 system-ui,sans-serif}main{padding:6px;max-width:none}section{padding:10px;margin:6px 0}h2{font-size:1.35rem}.lesson-nav{position:sticky;top:0;background:#101820;z-index:5;display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}.lesson-nav button{flex:1 1 42%;font-size:.85rem;min-height:44px}.lecture-line{margin:10px 0}#visual .deep-lab>p.small{display:none}';document.head.append(style);
+  const back=make('Zur Vorlesung',()=>show(false)),exam=make('Forschungsprüfung beginnen',onExam),exit=make('Zurück zur Werkstatt',onClose),practiceBtn=make('Zur Übung',()=>show(true));
+  const title=document.createElement('h2');title.className='vc-workbench-title';title.textContent=L[taskId].name;hide($('experiment'));hide($('exercise'));hide($('mode'));
+  exit.classList.add('vcs-leave');VcStage.tool(exit,'leave','');exam.className='vcs-side';exam.setAttribute('aria-label',exam.textContent);exam.textContent='Prüfung';VcStage.tool(back,'book','Lesen');VcStage.tool($('reset'),'reset','Neu');
+  bank.classList.add('vcs-bank');const view=VcStage.mount({bank,title,leave:exit,side:[exam],tools:[back,$('reset')],submit:$('submit')});
+  // The lecture is a book page of its own; the bench is what opens first.
+  const foot=document.createElement('div');foot.className='vcs-reader-foot';foot.append(practiceBtn);lecture.append(foot);lecture.classList.add('vcs-reader');
+  function show(practiceMode){lecture.style.display=practiceMode?'none':'';bank.style.setProperty('display',practiceMode?'grid':'none','important');if(practiceMode)view.speak();else{view.hush();lecture.scrollTop=0;}}
+  const style=document.createElement('style');style.textContent='.vcs .vcs-reader{box-sizing:border-box;height:100%;overflow:auto;margin:0;padding:18px max(18px,calc(50% - 340px)) 0;border:0;border-radius:0;background:#1a140e;font-size:1.02rem;line-height:1.6}.vcs-reader h2{font-size:1.5rem;margin:0}.vcs-reader .lecture-line{margin:12px 0}.vcs-reader-foot{position:sticky;bottom:0;margin:14px -18px 0;padding:8px 18px max(10px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#1a140e 26%)}.vcs-reader-foot button{width:100%;min-height:48px;font-weight:700;color:#241603;background:linear-gradient(#f3d48c,#c8953e);border-color:#ffe9b8}#visual .deep-lab>p.small{display:none}';document.head.append(style);
   if(taskId==='ARC-001'){const orig=draw;draw=function(){orig();for(const n of $('visual').querySelectorAll('.deep-lab'))hide(n);};draw();}
-  installArt(taskId);show(false);document.body.dataset.hostedLesson=taskId;
+  installArt(taskId);const art=document.querySelector('.vc-lab-banner');if(art)lecture.prepend(art);show(true);document.body.dataset.hostedLesson=taskId;
  }
  // Admin-only caller supplies a current-save guard. No native game API,
  // resource, reward, persistence or unlock callback is passed to this view.

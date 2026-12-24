@@ -8,6 +8,8 @@ on:
       - 'integration/arcane-research/**'
       - 'tests/native-research-story-browser.cjs'
       - 'tests/native-nexus-story-browser.cjs'
+      - 'tests/nexus-vollbild-browser.cjs'
+      - 'tests/lehren-vollbild-browser.cjs'
       - 'tests/admin-research-browser.cjs'
       - 'tests/admin-research-models.cjs'
       - 'tests/published-discovery-browser.cjs'
@@ -113,7 +115,7 @@ jobs:
 
   nexus:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -143,3 +145,5 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
           node tests/native-nexus-story-browser.cjs
+          node tests/nexus-vollbild-browser.cjs
+          node tests/lehren-vollbild-browser.cjs
