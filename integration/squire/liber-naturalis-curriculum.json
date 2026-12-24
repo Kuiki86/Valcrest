@@ -1,0 +1,2058 @@
+{
+  "version": "0.1.0",
+  "status": "editorial_draft_not_runtime",
+  "title": "Liber Naturalis",
+  "region": "Mitteleuropa als erster realer Referenzraum; Valcrest-Fantasy gesondert",
+  "sourceAccess": {
+    "reddit": "https://www.reddit.com/r/Bushcraft/s/KGnuAze3ZU",
+    "status": "not_accessible; no claim of review"
+  },
+  "sources": {
+    "NPS": {
+      "url": "https://www.nps.gov/articles/10essentials.htm",
+      "scope": "Tourenvorbereitung und Ausrüstung"
+    },
+    "BBK": {
+      "url": "https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber-Checkliste/ratgeber-checkliste_node.html",
+      "scope": "Vorsorge und Notfallplanung"
+    },
+    "CDC": {
+      "url": "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html",
+      "scope": "Wasseraufbereitung"
+    },
+    "DRK": {
+      "url": "https://www.drk.de/hilfe-in-deutschland/erste-hilfe/erfrierungen-und-unterkuehlungen/",
+      "scope": "Unterkühlung"
+    },
+    "BFR": {
+      "url": "https://www.bfr.bund.de/presseinformation/baerlauch-vorsicht-vor-verwechslungen/",
+      "scope": "Giftige Doppelgänger"
+    },
+    "BFR_FOOD": {
+      "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/akute-lebensmittelvergiftungen-was-sind-moegliche-ursachen-und-wie-lassen-sie-sich-vermeiden/",
+      "scope": "Lebensmittelvergiftungen"
+    },
+    "DGFM": {
+      "url": "https://www.dgfm-ev.de/de/faq/antwort/kann-ich-bei-der-dgfm-bilder-einreichen-um-mir-unbekannte-pilze-bestimmen-zu-lassen",
+      "scope": "Grenzen der Bildbestimmung"
+    },
+    "FLORA": {
+      "url": "https://www.floraweb.de/php/artenhome.php?name-use-id=829",
+      "scope": "Hängebirke"
+    }
+  },
+  "disciplines": [
+    {
+      "id": "NAT",
+      "title": "Naturkunde",
+      "focus": "Ökosysteme und verantwortliches Verhalten",
+      "lessons": [
+        {
+          "id": "NAT-001",
+          "title": "Lebensräume",
+          "objective": "Lebensraum anhand von Wasser, Boden und Vegetation begründen",
+          "level": 1,
+          "prerequisites": [],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "NAT-002",
+          "title": "Nahrungsketten",
+          "objective": "Produzenten, Konsumenten und Zersetzer verknüpfen",
+          "level": 1,
+          "prerequisites": [
+            "NAT-001"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "NAT-003",
+          "title": "Jahreszeiten",
+          "objective": "Jahreszeitliche Veränderungen aus Beobachtungen erklären",
+          "level": 2,
+          "prerequisites": [
+            "NAT-002"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "NAT-004",
+          "title": "Boden und Zersetzung",
+          "objective": "Humusbildung und Wasserhaltevermögen unterscheiden",
+          "level": 3,
+          "prerequisites": [
+            "NAT-003"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "NAT-005",
+          "title": "Naturschutz und Sammelgrenzen",
+          "objective": "Schonendes Beobachten und lokale Regeln prüfen",
+          "level": 4,
+          "prerequisites": [
+            "NAT-004"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "NAT-006",
+          "title": "Feldbeobachtung",
+          "objective": "Befund, Deutung und Unsicherheit in einem Feldprotokoll trennen",
+          "level": 5,
+          "prerequisites": [
+            "NAT-005"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        }
+      ]
+    },
+    {
+      "id": "DEN",
+      "title": "Dendrologie",
+      "focus": "Baumarten, Holz und Merkmale",
+      "lessons": [
+        {
+          "id": "DEN-001",
+          "title": "Baumaufbau",
+          "objective": "Krone, Stamm, Rinde und Wurzel funktional erklären",
+          "level": 1,
+          "prerequisites": [],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "DEN-002",
+          "title": "Blatt und Nadel",
+          "objective": "Blattform, Stellung und Rand systematisch vergleichen",
+          "level": 1,
+          "prerequisites": [
+            "DEN-001"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "DEN-003",
+          "title": "Birken",
+          "objective": "Hänge- und Moorbirke mit mehreren Merkmalen unterscheiden",
+          "level": 2,
+          "prerequisites": [
+            "DEN-002"
+          ],
+          "legacy": [],
+          "sourceLeads": [
+            "FLORA"
+          ],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "DEN-004",
+          "title": "Eichen",
+          "objective": "Eichenmerkmale und Variabilität beurteilen",
+          "level": 2,
+          "prerequisites": [
+            "DEN-003"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "DEN-005",
+          "title": "Buchen",
+          "objective": "Buchenmerkmale über Jahreszeiten wiedererkennen",
+          "level": 3,
+          "prerequisites": [
+            "DEN-004"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "DEN-006",
+          "title": "Fichten und Tannen",
+          "objective": "Nadel- und Zapfenmerkmale differenzieren",
+          "level": 4,
+          "prerequisites": [
+            "DEN-005"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "DEN-007",
+          "title": "Weiden und Pappeln",
+          "objective": "Standort und Merkmalskombinationen vergleichen",
+          "level": 4,
+          "prerequisites": [
+            "DEN-006"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "DEN-008",
+          "title": "Wintermerkmale und Holz",
+          "objective": "Knospen, Rinde, Holzfeuchte und Materialgrenzen beurteilen",
+          "level": 5,
+          "prerequisites": [
+            "DEN-007"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        }
+      ]
+    },
+    {
+      "id": "BOT",
+      "title": "Pflanzenkunde",
+      "focus": "Bestimmung statt Essbarkeitsraten",
+      "lessons": [
+        {
+          "id": "BOT-001",
+          "title": "Pflanzenbau",
+          "objective": "Wurzel, Spross, Blatt und Fortpflanzung erklären",
+          "level": 1,
+          "prerequisites": [],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "BOT-002",
+          "title": "Blattmerkmale",
+          "objective": "Blattstellung und Nervatur erfassen",
+          "level": 1,
+          "prerequisites": [
+            "BOT-001"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "BOT-003",
+          "title": "Blütenmerkmale",
+          "objective": "Blütenbau anhand beschrifteter Skizzen vergleichen",
+          "level": 2,
+          "prerequisites": [
+            "BOT-002"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "BOT-004",
+          "title": "Früchte und Samen",
+          "objective": "Fruchtformen ohne Verzehrentscheidung unterscheiden",
+          "level": 2,
+          "prerequisites": [
+            "BOT-003"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "BOT-005",
+          "title": "Farne",
+          "objective": "Wedel und Sporenmerkmale erkennen",
+          "level": 3,
+          "prerequisites": [
+            "BOT-004"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "BOT-006",
+          "title": "Gräser",
+          "objective": "Halme, Blattscheiden und Blütenstände vergleichen",
+          "level": 3,
+          "prerequisites": [
+            "BOT-005"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "BOT-007",
+          "title": "Kräuter",
+          "objective": "Mehrere diagnostische Merkmale dokumentieren",
+          "level": 4,
+          "prerequisites": [
+            "BOT-006"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "BOT-008",
+          "title": "Sträucher",
+          "objective": "Wuchsform und jahreszeitliche Variation erkennen",
+          "level": 4,
+          "prerequisites": [
+            "BOT-007"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "BOT-009",
+          "title": "Giftige Doppelgänger",
+          "objective": "Unzureichende Bestimmung als Abbruchgrund erkennen",
+          "level": 5,
+          "prerequisites": [
+            "BOT-008"
+          ],
+          "legacy": [],
+          "sourceLeads": [
+            "BFR"
+          ],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "BOT-010",
+          "title": "Bestimmungsschlüssel",
+          "objective": "Mit verzweigtem Schlüssel und Unsicherheitsoption arbeiten",
+          "level": 5,
+          "prerequisites": [
+            "BOT-009"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        }
+      ]
+    },
+    {
+      "id": "MYK",
+      "title": "Pilzkunde",
+      "focus": "Pilzbiologie und Bestimmungsgrenzen",
+      "lessons": [
+        {
+          "id": "MYK-001",
+          "title": "Myzel und Fruchtkörper",
+          "objective": "Pilze von Pflanzen unterscheiden und Zersetzung erklären",
+          "level": 1,
+          "prerequisites": [],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "MYK-002",
+          "title": "Lamellen, Röhren und Leisten",
+          "objective": "Unterseitenmerkmale beschreiben",
+          "level": 1,
+          "prerequisites": [
+            "MYK-001"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "MYK-003",
+          "title": "Substrat und Lebensraum",
+          "objective": "Substrat und ökologische Beziehungen dokumentieren",
+          "level": 2,
+          "prerequisites": [
+            "MYK-002"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "MYK-004",
+          "title": "Variabilität",
+          "objective": "Alters- und Witterungseinflüsse auf Aussehen erklären",
+          "level": 3,
+          "prerequisites": [
+            "MYK-003"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "MYK-005",
+          "title": "Verwechslungsrisiken",
+          "objective": "Unsichere Befunde zurückweisen statt Verzehr abzuleiten",
+          "level": 4,
+          "prerequisites": [
+            "MYK-004"
+          ],
+          "legacy": [],
+          "sourceLeads": [
+            "DGFM"
+          ],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "MYK-006",
+          "title": "Pilzberatung",
+          "objective": "Grenzen von Fotos und Notwendigkeit persönlicher Fachberatung erklären",
+          "level": 5,
+          "prerequisites": [
+            "MYK-005"
+          ],
+          "legacy": [],
+          "sourceLeads": [
+            "DGFM"
+          ],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        }
+      ]
+    },
+    {
+      "id": "ZOO",
+      "title": "Tierkunde",
+      "focus": "Beobachten und respektvoll einordnen",
+      "lessons": [
+        {
+          "id": "ZOO-001",
+          "title": "Körperbau",
+          "objective": "Körpermerkmale funktional deuten",
+          "level": 1,
+          "prerequisites": [],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "ZOO-002",
+          "title": "Säugetiere",
+          "objective": "Säugetiergruppen anhand Merkmalsbündeln unterscheiden",
+          "level": 1,
+          "prerequisites": [
+            "ZOO-001"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "ZOO-003",
+          "title": "Vögel",
+          "objective": "Schnabel, Flügel und Verhalten beobachten",
+          "level": 2,
+          "prerequisites": [
+            "ZOO-002"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "ZOO-004",
+          "title": "Amphibien und Reptilien",
+          "objective": "Lebensraum und Entwicklung vergleichen",
+          "level": 2,
+          "prerequisites": [
+            "ZOO-003"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "ZOO-005",
+          "title": "Wirbellose",
+          "objective": "Insekten und Spinnentiere morphologisch unterscheiden",
+          "level": 3,
+          "prerequisites": [
+            "ZOO-004"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "ZOO-006",
+          "title": "Ernährungsweisen",
+          "objective": "Nahrungsbeziehungen aus Beobachtung ableiten",
+          "level": 3,
+          "prerequisites": [
+            "ZOO-005"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "ZOO-007",
+          "title": "Revier und Flucht",
+          "objective": "Distanz und Rückzug anhand Verhalten begründen",
+          "level": 4,
+          "prerequisites": [
+            "ZOO-006"
+          ],
+          "legacy": [
+            "WILD-L02"
+          ],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "ZOO-008",
+          "title": "Fortpflanzung",
+          "objective": "Störung von Jungtieren und Brut vermeiden",
+          "level": 4,
+          "prerequisites": [
+            "ZOO-007"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "ZOO-009",
+          "title": "Individuelle Auffälligkeiten",
+          "objective": "Artwissen von individuellen Befunden trennen",
+          "level": 5,
+          "prerequisites": [
+            "ZOO-008"
+          ],
+          "legacy": [
+            "WILD-L03"
+          ],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "ZOO-010",
+          "title": "Artbestimmung im Feld",
+          "objective": "Unvollständige Sichtung korrekt als unsicher dokumentieren",
+          "level": 5,
+          "prerequisites": [
+            "ZOO-009"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        }
+      ]
+    },
+    {
+      "id": "TRA",
+      "title": "Fährtenkunde",
+      "focus": "Spuren und Unsicherheit",
+      "lessons": [
+        {
+          "id": "TRA-001",
+          "title": "Trittsiegel",
+          "objective": "Zehen, Ballen und Größe beschreiben",
+          "level": 1,
+          "prerequisites": [],
+          "legacy": [
+            "WILD-L01"
+          ],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "TRA-002",
+          "title": "Untergrund",
+          "objective": "Einfluss von Schlamm, Schnee und Sand vergleichen",
+          "level": 1,
+          "prerequisites": [
+            "TRA-001"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "TRA-003",
+          "title": "Gangarten",
+          "objective": "Schrittfolgen und Gangart unterscheiden",
+          "level": 2,
+          "prerequisites": [
+            "TRA-002"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "TRA-004",
+          "title": "Spurenfolgen",
+          "objective": "Richtung nur bei ausreichenden Zeichen begründen",
+          "level": 2,
+          "prerequisites": [
+            "TRA-003"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "TRA-005",
+          "title": "Fraßspuren",
+          "objective": "Fraßspuren mehrdeutig interpretieren",
+          "level": 3,
+          "prerequisites": [
+            "TRA-004"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "TRA-006",
+          "title": "Indirekte Spuren",
+          "objective": "Federn, Haare und Losung berührungslos dokumentieren",
+          "level": 4,
+          "prerequisites": [
+            "TRA-005"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "TRA-007",
+          "title": "Alter und Wetter",
+          "objective": "Wettereffekte und Grenzen der Altersbestimmung erklären",
+          "level": 4,
+          "prerequisites": [
+            "TRA-006"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "TRA-008",
+          "title": "Fährtenprotokoll",
+          "objective": "Mehrere Befunde zu einer begründeten Route oder Abbruchentscheidung verbinden",
+          "level": 5,
+          "prerequisites": [
+            "TRA-007"
+          ],
+          "legacy": [
+            "WML-01"
+          ],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        }
+      ]
+    },
+    {
+      "id": "NAV",
+      "title": "Orientierung",
+      "focus": "Karten, Kompass und Navigation",
+      "lessons": [
+        {
+          "id": "NAV-001",
+          "title": "Kartenzeichen",
+          "objective": "Legende und Bezugssystem lesen",
+          "level": 1,
+          "prerequisites": [],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "NAV-002",
+          "title": "Maßstab und Höhenlinien",
+          "objective": "Entfernungen und Steigungen aus Karte abschätzen",
+          "level": 1,
+          "prerequisites": [
+            "NAV-001"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "NAV-003",
+          "title": "Kompass",
+          "objective": "Magnetische und geografische Richtung unterscheiden",
+          "level": 2,
+          "prerequisites": [
+            "NAV-002"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "NAV-004",
+          "title": "Standortbestimmung",
+          "objective": "Geländemerkmale mit Karte abgleichen",
+          "level": 3,
+          "prerequisites": [
+            "NAV-003"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "NAV-005",
+          "title": "Routenplanung",
+          "objective": "Zeit, Reserven, Umkehrpunkte und Alternativen planen",
+          "level": 4,
+          "prerequisites": [
+            "NAV-004"
+          ],
+          "legacy": [],
+          "sourceLeads": [
+            "NPS"
+          ],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "NAV-006",
+          "title": "Verirrt und Notruf",
+          "objective": "Ruhe bewahren, sicheren Standort und Hilfeoptionen beurteilen",
+          "level": 5,
+          "prerequisites": [
+            "NAV-005"
+          ],
+          "legacy": [],
+          "sourceLeads": [
+            "NPS"
+          ],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        }
+      ]
+    },
+    {
+      "id": "WET",
+      "title": "Wetterkunde",
+      "focus": "Wetter verstehen und Risiken vermeiden",
+      "lessons": [
+        {
+          "id": "WET-001",
+          "title": "Luft und Temperatur",
+          "objective": "Temperatur, Feuchte und Kondensation verknüpfen",
+          "level": 1,
+          "prerequisites": [],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "WET-002",
+          "title": "Wolkenbildung",
+          "objective": "Wolkentypen als Hinweise statt sichere Vorhersage lesen",
+          "level": 1,
+          "prerequisites": [
+            "WET-001"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "WET-003",
+          "title": "Wind und Luftdruck",
+          "objective": "Wind und Druckänderungen erklären",
+          "level": 2,
+          "prerequisites": [
+            "WET-002"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "WET-004",
+          "title": "Niederschlag",
+          "objective": "Regen, Schnee und Vereisung beurteilen",
+          "level": 3,
+          "prerequisites": [
+            "WET-003"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "WET-005",
+          "title": "Gewitter und Warnungen",
+          "objective": "Warnungen, Schutzräume und rechtzeitigen Abbruch priorisieren",
+          "level": 4,
+          "prerequisites": [
+            "WET-004"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "WET-006",
+          "title": "Wetterprotokoll",
+          "objective": "Mehrere Messgrößen für eine begründete Planung verbinden",
+          "level": 5,
+          "prerequisites": [
+            "WET-005"
+          ],
+          "legacy": [
+            "WILD-L09"
+          ],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        }
+      ]
+    },
+    {
+      "id": "CRA",
+      "title": "Wildnishandwerk",
+      "focus": "Materialkunde und sichere Arbeit",
+      "lessons": [
+        {
+          "id": "CRA-001",
+          "title": "Werkzeugwahl",
+          "objective": "Werkzeuge nach Aufgabe auswählen und Verletzungen vorbeugen",
+          "level": 1,
+          "prerequisites": [],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "CRA-002",
+          "title": "Holzfaser",
+          "objective": "Faserverlauf und Materialfestigkeit erklären",
+          "level": 1,
+          "prerequisites": [
+            "CRA-001"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "CRA-003",
+          "title": "Naturfasern",
+          "objective": "Fasereigenschaften und Feuchtigkeit vergleichen",
+          "level": 2,
+          "prerequisites": [
+            "CRA-002"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "CRA-004",
+          "title": "Seile und Belastung",
+          "objective": "Zugrichtung, Abrieb und Sicherheitsgrenzen erkennen",
+          "level": 2,
+          "prerequisites": [
+            "CRA-003"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "CRA-005",
+          "title": "Grundknoten",
+          "objective": "Nicht sicherheitskritische Knoten im Modell unterscheiden",
+          "level": 3,
+          "prerequisites": [
+            "CRA-004"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "CRA-006",
+          "title": "Verbindungen",
+          "objective": "Verbindungen für leichte Modellkonstruktionen testen",
+          "level": 4,
+          "prerequisites": [
+            "CRA-005"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "CRA-007",
+          "title": "Harze und Werkstoffe",
+          "objective": "Eigenschaften von Harzen, Ton und anderen Werkstoffen vergleichen",
+          "level": 4,
+          "prerequisites": [
+            "CRA-006"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "CRA-008",
+          "title": "Materialpflege",
+          "objective": "Inspektion, Pflege und umweltschonende Materialwahl begründen",
+          "level": 5,
+          "prerequisites": [
+            "CRA-007"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        }
+      ]
+    },
+    {
+      "id": "CAM",
+      "title": "Lagerkunde",
+      "focus": "Schutz, Feuer und Wasser",
+      "lessons": [
+        {
+          "id": "CAM-001",
+          "title": "Vorbereitung",
+          "objective": "Tourenplan, Notausrüstung und Umkehrentscheidung begründen",
+          "level": 1,
+          "prerequisites": [],
+          "legacy": [],
+          "sourceLeads": [
+            "NPS",
+            "BBK",
+            "CDC"
+          ],
+          "researchStatus": "initial_sources_review_pending",
+          "contentStatus": "draft_text",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": [],
+          "textPath": "integration/squire/lessons/CAM-001.md"
+        },
+        {
+          "id": "CAM-002",
+          "title": "Lagerplatz",
+          "objective": "Überflutung, Totholz, Wind und lokale Regeln berücksichtigen",
+          "level": 1,
+          "prerequisites": [
+            "CAM-001"
+          ],
+          "legacy": [
+            "WILD-L08"
+          ],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "CAM-003",
+          "title": "Wärmehaushalt",
+          "objective": "Leitung, Konvektion, Strahlung und Verdunstung erklären",
+          "level": 2,
+          "prerequisites": [
+            "CAM-002"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "CAM-004",
+          "title": "Wetterschutz",
+          "objective": "Schutz vor Niederschlag und Wind beurteilen",
+          "level": 2,
+          "prerequisites": [
+            "CAM-003"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "CAM-005",
+          "title": "Schlafplatz",
+          "objective": "Isolation und trockene Ausrüstung vergleichen",
+          "level": 3,
+          "prerequisites": [
+            "CAM-004"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "CAM-006",
+          "title": "Feuerphysik",
+          "objective": "Brennstoff, Sauerstoff und Wärme als Verbrennungsbedingungen erklären",
+          "level": 3,
+          "prerequisites": [
+            "CAM-005"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "CAM-007",
+          "title": "Feuersicherheit",
+          "objective": "Brandgefahr, Verbote und Kohlenmonoxidrisiko erkennen",
+          "level": 4,
+          "prerequisites": [
+            "CAM-006"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "CAM-008",
+          "title": "Wasserquellen",
+          "objective": "Trübung von mikrobieller und chemischer Gefahr unterscheiden",
+          "level": 4,
+          "prerequisites": [
+            "CAM-007"
+          ],
+          "legacy": [
+            "WILD-L04"
+          ],
+          "sourceLeads": [
+            "CDC"
+          ],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "CAM-009",
+          "title": "Wasseraufbereitung",
+          "objective": "Verfahren nach Wirkbereich und Grenzen auswählen",
+          "level": 5,
+          "prerequisites": [
+            "CAM-008"
+          ],
+          "legacy": [
+            "WILD-L05"
+          ],
+          "sourceLeads": [
+            "CDC"
+          ],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "CAM-010",
+          "title": "Dreitägige Feldprüfung",
+          "objective": "Ressourcen, Wetter, Wasser und Abbruchkriterien gemeinsam planen",
+          "level": 5,
+          "prerequisites": [
+            "CAM-009"
+          ],
+          "legacy": [
+            "WILD-L10"
+          ],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        }
+      ]
+    },
+    {
+      "id": "HUN",
+      "title": "Jagdkunde",
+      "focus": "Wildbeobachtung und fiktive Jagd",
+      "lessons": [
+        {
+          "id": "HUN-001",
+          "title": "Wildbeobachtung",
+          "objective": "Beobachtungsdistanz und Verhalten beurteilen",
+          "level": 1,
+          "prerequisites": [],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "HUN-002",
+          "title": "Lebensraumwahl",
+          "objective": "Geeignete Lebensräume anhand Feldzeichen vergleichen",
+          "level": 1,
+          "prerequisites": [
+            "HUN-001"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "HUN-003",
+          "title": "Recht und Ethik",
+          "objective": "Notwendigkeit lokaler Regeln und Sachkunde erkennen",
+          "level": 2,
+          "prerequisites": [
+            "HUN-002"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "HUN-004",
+          "title": "Auftragsplanung",
+          "objective": "Auftrag, Risiko und Abbruchbedingungen abwägen",
+          "level": 2,
+          "prerequisites": [
+            "HUN-003"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "HUN-005",
+          "title": "Wildschutz",
+          "objective": "Schonzeiten und Störungsvermeidung als Konzepte erklären",
+          "level": 3,
+          "prerequisites": [
+            "HUN-004"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "HUN-006",
+          "title": "Spielinterne Jagd",
+          "objective": "Simulierte zulässige Aktionen anhand vorhandener Engine auswählen",
+          "level": 4,
+          "prerequisites": [
+            "HUN-005"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "HUN-007",
+          "title": "Spielinterne Beuteprofile",
+          "objective": "Doppelte Bergung und ungeklärte Beute im Spiel erkennen",
+          "level": 4,
+          "prerequisites": [
+            "HUN-006"
+          ],
+          "legacy": [
+            "WML-02"
+          ],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "HUN-008",
+          "title": "Jagdprüfung",
+          "objective": "Fiktiven Auftrag einschließlich Nichtjagdentscheidung bewerten",
+          "level": 5,
+          "prerequisites": [
+            "HUN-007"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        }
+      ]
+    },
+    {
+      "id": "COM",
+      "title": "Tiergefährten",
+      "focus": "Tierwohl und Zusammenarbeit",
+      "lessons": [
+        {
+          "id": "COM-001",
+          "title": "Bedürfnisse",
+          "objective": "Artspezifische Bedürfnisse und Grenzen der Haltung erklären",
+          "level": 1,
+          "prerequisites": [],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "COM-002",
+          "title": "Vertrauen",
+          "objective": "Stressarme Annäherung und Rückzug beurteilen",
+          "level": 1,
+          "prerequisites": [
+            "COM-001"
+          ],
+          "legacy": [
+            "WML-03"
+          ],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "COM-003",
+          "title": "Körpersprache",
+          "objective": "Stresssignale und Unsicherheit wahrnehmen",
+          "level": 2,
+          "prerequisites": [
+            "COM-002"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "COM-004",
+          "title": "Versorgung",
+          "objective": "Wasser, Nahrung, Ruhe und tierärztliche Hilfe als Bedürfnisse erkennen",
+          "level": 3,
+          "prerequisites": [
+            "COM-003"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "COM-005",
+          "title": "Befehle im Spiel",
+          "objective": "Vorhandene Spielbefehle und ihre Voraussetzungen unterscheiden",
+          "level": 4,
+          "prerequisites": [
+            "COM-004"
+          ],
+          "legacy": [
+            "WML-04"
+          ],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "COM-006",
+          "title": "Verantwortung",
+          "objective": "Wohl des Tieres gegenüber Auftragsziel priorisieren",
+          "level": 5,
+          "prerequisites": [
+            "COM-005"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        }
+      ]
+    },
+    {
+      "id": "FOO",
+      "title": "Ernährung und Vorräte",
+      "focus": "Lebensmittelhygiene und Planung",
+      "lessons": [
+        {
+          "id": "FOO-001",
+          "title": "Energie und Nährstoffe",
+          "objective": "Energiebedarf als variabel erklären",
+          "level": 1,
+          "prerequisites": [],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "FOO-002",
+          "title": "Vorratsplanung",
+          "objective": "Haltbare Vorräte und Reserven planen",
+          "level": 1,
+          "prerequisites": [
+            "FOO-001"
+          ],
+          "legacy": [],
+          "sourceLeads": [
+            "BBK"
+          ],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "FOO-003",
+          "title": "Hygiene",
+          "objective": "Kreuzkontamination und saubere Arbeitsabläufe erklären",
+          "level": 2,
+          "prerequisites": [
+            "FOO-002"
+          ],
+          "legacy": [],
+          "sourceLeads": [
+            "BFR_FOOD"
+          ],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "FOO-004",
+          "title": "Verderb",
+          "objective": "Verderbsrisiken und Grenzen der Sinnesprüfung unterscheiden",
+          "level": 3,
+          "prerequisites": [
+            "FOO-003"
+          ],
+          "legacy": [
+            "WILD-L07"
+          ],
+          "sourceLeads": [
+            "BFR_FOOD"
+          ],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "FOO-005",
+          "title": "Konservierung",
+          "objective": "Wirkprinzipien von Kühlung, Trocknung und Erhitzen vergleichen",
+          "level": 4,
+          "prerequisites": [
+            "FOO-004"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "FOO-006",
+          "title": "Unbekannte Funde",
+          "objective": "Unbekannte Pflanzen, Pilze und verdorbene Nahrung konsequent verwerfen",
+          "level": 5,
+          "prerequisites": [
+            "FOO-005"
+          ],
+          "legacy": [
+            "WILD-L06"
+          ],
+          "sourceLeads": [
+            "BFR",
+            "DGFM"
+          ],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        }
+      ]
+    },
+    {
+      "id": "MED",
+      "title": "Wildnis-Erste-Hilfe",
+      "focus": "Prävention und Hilfe organisieren",
+      "lessons": [
+        {
+          "id": "MED-001",
+          "title": "Notfallplan",
+          "objective": "Eigenschutz, Notruf und Standortmeldung priorisieren",
+          "level": 1,
+          "prerequisites": [],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "MED-002",
+          "title": "Unterkühlung",
+          "objective": "Wärmeverlust und Warnzeichen erkennen",
+          "level": 1,
+          "prerequisites": [
+            "MED-001"
+          ],
+          "legacy": [],
+          "sourceLeads": [
+            "DRK"
+          ],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "MED-003",
+          "title": "Hitze",
+          "objective": "Hitzeerkrankung erkennen und Hilfe organisieren",
+          "level": 2,
+          "prerequisites": [
+            "MED-002"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "MED-004",
+          "title": "Wunden",
+          "objective": "Grundprinzipien sauberer Wundversorgung und Eskalation erklären",
+          "level": 3,
+          "prerequisites": [
+            "MED-003"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "MED-005",
+          "title": "Stürze und Verletzungen",
+          "objective": "Bewegung nach Verletzung vorsichtig beurteilen und Hilfe holen",
+          "level": 4,
+          "prerequisites": [
+            "MED-004"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        },
+        {
+          "id": "MED-006",
+          "title": "Notfallübung",
+          "objective": "Mehrere Risiken in einer simulierten Notlage priorisieren",
+          "level": 5,
+          "prerequisites": [
+            "MED-005"
+          ],
+          "legacy": [],
+          "sourceLeads": [],
+          "researchStatus": "pending_lesson_research",
+          "contentStatus": "outline",
+          "wordTarget": {
+            "min": 1000,
+            "max": 2000
+          },
+          "grants": []
+        }
+      ]
+    }
+  ],
+  "existingLessonsPolicy": "Keep WILD and WML IDs/runtime unchanged; mappings editorial only. WML-05..12 remain martial outside this curriculum.",
+  "variantPolicy": {
+    "identity": "motifType",
+    "variant": "visual only",
+    "easy": "first",
+    "medium": "first 2–3 approved",
+    "hard": "all approved",
+    "deterministic": true,
+    "recognition": "type-level, not variant-level"
+  }
+}
