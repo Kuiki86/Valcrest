@@ -55,8 +55,8 @@ const T1="Plötzlich raschelt es hinter alten Fischernetzen, und Fips winkt dir 
   // Mehrere Gesichter je Rolle: neue Leute verteilen sich, Leute aus alten Spielständen behalten ihr Gesicht, Geschlecht passt.
   const g=await page.evaluate(()=>window.__spkTest.gesichter());
   assert.deepEqual(g.alt,['arch_wache_m']);
-  assert.deepEqual(g.wache,['arch_wache_m','arch_wache_m_2','arch_wache_m_3','arch_wache_m_4']);
-  assert.deepEqual(g.frau,['arch_wache_w']);assert.deepEqual(g.adel,['arch_adel_w','arch_adel_w_2']);
+  assert.deepEqual(g.wache,['arch_wache_m','arch_wache_m_2','arch_wache_m_3','arch_wache_m_4','arch_wache_m_5']);
+  assert.deepEqual(g.frau,['arch_wache_w']);assert.deepEqual(g.adel,['arch_adel_w','arch_adel_w_2','arch_adel_w_3']);
   assert.deepEqual(g.foe,['gegner_typ_dieb_2','gegner_typ_dieb','gegner_typ_soeldner','gegner_typ_soeldner_2','gegner_typ_magier_2','gegner_typ_magier','gegner_typ_meuchler','gegner_typ_meuchler']);
   assert.ok(g.raeuber.every(x=>/^gegner_typ_schlaeger(_2)?$/.test(x)));assert.equal(g.wolf,'gegner_typ_wolf');
   assert.equal(new Set(g.raeuber.slice(0,2)).size,2);assert.equal(new Set(g.zombies[0]).size,3);assert.deepEqual(g.zombies[0],g.zombies[1]);assert.equal(g.skelett,'gegner_typ_untoter');assert.equal(g.bleibt[0],'arch_wache_m_3');assert.match(g.bleibt[1],/^arch_handwerker_m/);
