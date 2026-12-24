@@ -223,6 +223,8 @@ Der noch fehlende Schulleiter des Arkanums übernimmt zugleich die Rolle des For
 
 Persönlichkeiten, Hintergrundgeschichten, Dialoge und Lehrmethoden bauen auf den vorhandenen Figurenprofilen und den globalen Personality- und Behavior-Engines auf. Assistenten, Novizen, Gastgelehrte und Bewohner Kronstadts können praktische Aufträge und fachübergreifende Projekte beisteuern. Jorin und Mira können als wiederkehrende Fachfiguren auftreten.
 
+Nachtrag 24.12.2026: Die Leitung hat Rektorin Maelis Sternwart, siehe 145.
+
 Name und Profil des Schulleiters sowie die genaue Zuordnung der bestehenden Zaubermeister zu den Disziplinen bleiben in diesem Beschluss offen.
 
 ## 25/25 · Umfang der Forschungsminispiele
@@ -1965,3 +1967,13 @@ Der vollständige Verfall am Ende eines dunklen Weges. Auftrag des Autors: ein P
 - Regelkern `integration/squire/daemonenpakt.mjs`, Zustand unter `S.lanze.pakt`.
 
 Selbst festgelegt (bitte prüfen): alle Zahlen oben; Auren kosten 4 Mana (Blutritter 8 LP) mit 15 % Verflucht, 1 LP und 10 % Wahnsinn je Rang; drei Tage Pause und Frist je Dienst; auf einem dunklen Weg gibt Magie des eigenen Elements 2 statt 1 Korruption, beim Schattenpaladin auch Voodoo. Als heilig gelten Lichtmagie, Licht-Kerne, der Segen der Vitalität und ihre Verbindungen. Waffentechniken bleiben.
+
+## 145 · Schulleitung und Siegel im Arkanum (24.12.2026, Autor)
+
+- **Rektorin Maelis Sternwart** leitet die Magierakademie und ist damit auch die Forschungsmeisterin aus Beschluss 24. Aurelius Fenn ist nicht mehr Rektor.
+- **Versiegeltes Geschoss (−2, `ARK-108`):** Eine spätere Quest mit der Rektorin bricht das Siegel. Sie steht allen Herkünften offen. Bis dahin bleibt es für Spieler zu. Die Zellen darunter sind Platz für spätere Geheimnisse.
+- **Hinweis für die Quest:** Der Knopf −2 erscheint erst, wenn die Siegelkammer (`ARK-036`) bekannt ist. Hinweise darauf geben bisher nur Szenen für Novizen (HN07-S03) und Knappen (HK18-S02). Die Rektorin sollte die Kammer deshalb zu Beginn selbst zeigen.
+
+Selbst festgelegt (bitte prüfen): Fenn bleibt als **Prorektor** ein möglicher Drahtzieher der Novizen-Geschichte, ältere Spielstände ziehen nach. Die Spielleitung kennt die Rektorin als vertrauenswürdig.
+
+Test: `schulleitung.cjs`.
