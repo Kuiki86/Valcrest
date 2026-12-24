@@ -22,7 +22,7 @@ export function createHolyWaterPlanner(policy){
  }
  return Object.freeze({plan});
 }
-// ---- Decision 145: the planner above in the real game, and the consecration as a daily ritual of the squires. ----
+// ---- Decision 146: the planner above in the real game, and the consecration as a daily ritual of the squires. ----
 const F=Object.freeze;
 export const REGEL=F({burnRounds:2,corrosionRounds:3,armorReduction:1,resistanceReductionPP:20}),WURF=F([2,6]);
 export const WEIHE=F({mana:3,minuten:30});
