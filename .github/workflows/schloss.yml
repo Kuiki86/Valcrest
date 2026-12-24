@@ -1,0 +1,45 @@
+name: Locks and seals
+on:
+  pull_request:
+    paths:
+      - 'data/schloss/**'
+      - 'data/rc11-rules.js'
+      - 'data/app/**'
+      - 'index.html'
+      - 'sw.js'
+      - 'tests/schloss-browser.cjs'
+      - '.github/workflows/schloss.yml'
+permissions:
+  contents: read
+# Neuer Stand auf demselben Pull Request oder Zweig bricht den überholten Lauf ab; auf main läuft jeder Stand zu Ende
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || (github.ref != 'refs/heads/main' && github.ref) || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  locks:
+    name: Locks and seals in the real game
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test data/schloss/schloss.test.mjs
+      - run: node tests/app-files.cjs
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: |
+          for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; done
+      - name: Play every lock in the real game
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/schloss-http.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node tests/schloss-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: schloss
+          path: test-results/schloss
