@@ -27,7 +27,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',tug=k=>'[data-tug="'+k+'"
     return Promise.race([state('passed').then(()=>'passed'),state('failed').then(()=>'failed')])};
    await begin(1,'practice');{const k=await p.locator('.fp-karte button').evaluateAll(l=>l.map(b=>{const r=b.getBoundingClientRect();return Math.min(r.width,r.height)}));A.equal(k.length,10);A.ok(Math.min(...k)>=44,'places are easy to touch '+k)}await press(p.locator(tug('ort-wiese')));await press(p.locator(tug('tat-schiessen')));await press(p.locator('[data-jag="cancel"]'));await p.waitForFunction(()=>__virtueTest.game.licht===3&&!__virtueTest.game.getan.schiessen);await press(p.locator(tug('cancel')));await state('menu');A.deepEqual(await hero(),h0,'practice grants nothing');
    for(let n=1;n<=3;n++){let s;for(let t=0;t<4;t++){await begin(n,'exam');s=await reise(n===2&&!t);if(n===2&&!t){await p.waitForTimeout(2200);await shot('bericht')}if(s==='passed')break;await press(p.locator(tug('menu')))}A.equal(s,'passed','feld'+n);await press(p.locator(tug('menu')))}
-   const h1=await hero();A.deepEqual(h1.done,[1,2,3]);A.equal(h1.xp-h0.xp,120);A.equal(h1.ehre-h0.ehre,3);A.equal(h1.sk-h0.sk,1);
+   const h1=await hero();A.deepEqual(h1.done,[1,2,3]);A.equal(h1.xp-h0.xp,60);A.equal(h1.ehre-h0.ehre,3);A.equal(h1.sk-h0.sk,1);
    await press(p.locator(tug('back')));await p.locator('#mbox h3').filter({hasText:'Die große Feldprüfung'}).waitFor();
    await p.evaluate(async()=>{closeModal();save();await flush()});await p.waitForFunction(()=>!saving&&!dirty);await boot();await press(p.locator('[data-a="continue"]').first());await p.waitForFunction(()=>U.screen==='game');A.deepEqual(await hero(),h1,'after reload');
    A.deepEqual(errors,[]);console.log('PASS Feldprüfung',label);

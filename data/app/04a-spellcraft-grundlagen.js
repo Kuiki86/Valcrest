@@ -194,7 +194,7 @@ function spellcraftStructureField(e,c,objects,budget,repair){const E=globalThis.
    unusable until repaired. Self-decided: maximum 100 for every armour, the
    repair adds the Rekonstruktion roll of the rank. */
 function spellcraftRepairItem(it,q,extra=0,name='Rekonstruktion'){const b=it.dur,n=dice(q.dice,q.sides)+extra;it.dur=Math.min(100,b+n);if(it.dur>=100)delete it.dur;const now=it.dur??100;clog(`${name}: ${IT[it.def].n} erhält ${now-b} Haltbarkeit zurück (${now}/100).`)}
-function spellcraftHeroCorrosionTick(c){const k=c?.heroCorr;if(!k)return;const loss=Math.ceil(100*k.level*2/100);for(const it of S.inv.items.filter(i=>i.placed&&['ruestung','schild'].includes(IT[i.def]?.k)&&i.dur!==0)){const b=it.dur??100;it.dur=Math.max(0,b-loss);if(!it.dur)clog(`☣ ${IT[it.def].n} ist zerfressen und unbrauchbar, bis sie repariert wird.`)}if(--k.remaining<=0)delete c.heroCorr}
+function spellcraftHeroCorrosionTick(c){const k=c?.heroCorr;if(!k)return;const loss=Math.ceil(100*k.level*2/100);for(const it of S.inv.items.filter(i=>i.placed&&['ruestung','schild'].includes(IT[i.def]?.k)&&i.dur!==0)){const b=it.dur??100;it.dur=Math.max(0,b-loss);if(!it.dur)clog(`☣ ${IT[it.def].n} ist zerfressen und unbrauchbar, bis ein Schmied oder ein Zauber es ausbessert.`)}if(--k.remaining<=0)delete c.heroCorr}
 /* Decision 85: Korrosion (pair:015:giftklinge) against enemies (author: armour
    and weapon damage -1 per stage). Rule 07: stage +1 per cast up to V, 3 rounds,
    range rank + 2, not into a Nullzone. */

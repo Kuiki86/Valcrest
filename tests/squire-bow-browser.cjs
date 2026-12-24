@@ -36,10 +36,10 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',bog=k=>'[data-bog="'+k+'"
    // one failed try is allowed, the second ends the examination
    await press(p.locator(bog('exam1')));for(const end of ['failed','exam-failed']){await state('active');for(let i=0;i<4;i++){A.equal(await ready(),'ready');await p.evaluate(()=>window.__draw(1.38,.4))}await state(end,120000);if(end==='failed')await press(p.locator(bog('retry')))}
    A.deepEqual(await hero(),h0);await press(p.locator(bog('menu')));
-   await exam(1,['1a','1b','1c']);const h1=await hero();A.equal(h1.xp-h0.xp,30);A.equal(h1.ehre-h0.ehre,2);A.equal(h1.fern-h0.fern,5);A.deepEqual(h1.done,[1]);await press(p.locator(bog('menu')));
+   await exam(1,['1a','1b','1c']);const h1=await hero();A.equal(h1.xp-h0.xp,15);A.equal(h1.ehre-h0.ehre,2);A.equal(h1.fern-h0.fern,5);A.deepEqual(h1.done,[1]);await press(p.locator(bog('menu')));
    await exam(1,['1a','1b','1c']);A.deepEqual(await hero(),h1,'reward only once');await press(p.locator(bog('menu')));
    await exam(2,['2a','2b','2c']);await press(p.locator(bog('menu')));await exam(3,['3a','3b','3c']);await p.screenshot({path:out+label+'-ende.png'});
-   const h3=await hero();A.deepEqual(h3.done,[1,2,3]);A.equal(h3.xp-h0.xp,190);await press(p.locator(bog('menu')));await press(p.locator(bog('back')));await p.locator('[data-v="disciplinae:bogen:open"]').filter({hasText:'3/3'}).waitFor();
+   const h3=await hero();A.deepEqual(h3.done,[1,2,3]);A.equal(h3.xp-h0.xp,95);await press(p.locator(bog('menu')));await press(p.locator(bog('back')));await p.locator('[data-v="disciplinae:bogen:open"]').filter({hasText:'3/3'}).waitFor();
    await p.evaluate(async()=>{closeModal();save();await flush()});await p.waitForFunction(()=>!saving&&!dirty);await boot();await press(p.locator('[data-a="continue"]').first());await p.waitForFunction(()=>U.screen==='game');A.deepEqual(await hero(),h3,'after reload');
    A.deepEqual(errors,[]);console.log('PASS Meisterschuss',label);
   }finally{await b.close()}

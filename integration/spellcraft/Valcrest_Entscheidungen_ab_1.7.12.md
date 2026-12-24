@@ -1078,7 +1078,7 @@ Aus der Engine übernommen (`fusion_structure`, `equipment_engine`, Fusionspreis
 - Bewahrende Rekonstruktion: Reparatur wie 016, danach fängt das Objekt Rang+1 Runden lang je Treffer Rang Punkte Strukturschaden ab.
 - Korrosion: +1 Stufe je Wirken bis V, 3 Runden, Reichweite Rang + 2; Rüstungsverlust 2 % je Stufe und Runde.
 
-Selbst festgelegt (bitte prüfen):
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144):
 - Materieentkopplung erreicht Hextech schon ab Rang I, obwohl Hextech sonst Materialrang V verlangt; sonst wäre der Zauber bei Rang I–IV ohne Ziel.
 - Haltbarkeit: Höchstwert 100 für jede Rüstung; der Ätzschleim setzt die Korrosionsstufe auf seine RK-Stufe (bis 3) für 3 Runden; die Reparatur gibt den 016-Wurf des Rangs als Haltbarkeit zurück. Auch der Schild zählt als Rüstung.
 - Rekonstruktion von Ausrüstung außerhalb des Kampfes gibt Kern-XP (wie Schallweben, eine echte Spielwirkung); die erzählerische Reparatur in der Szene gibt keine.
@@ -1113,7 +1113,7 @@ Umsetzung:
 - Den Ablauf des Zeitschlosses rechnet das Spiel.
 - Siegelbrecher im Abenteuer: eigenes Siegel (das Spiel entfernt es) oder ein fremdes gewöhnliches Zaubersiegel bis Stärke Rang+1, das der Spielleiter erzählt.
 
-Selbst festgelegt (bitte prüfen):
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144):
 - Höchstens 32 Siegel gleichzeitig.
 - Siegel auf Objekten einer Arena ohne festen Ort enden mit dem nächsten Kampf; an festen Orten bleiben sie gespeichert. Zusatzstruktur über dem Grundwert geht beim Verlassen des Ortes verloren, das Siegel selbst bleibt.
 - Berechtigte sind Namen, die der Spieler einträgt (bis 8); ab Rang III darf ein Name auch eine Gruppe sein.
@@ -1141,7 +1141,7 @@ Aus der Engine (`spatial_engine`):
 - Die Wanderung endet bei Niederlage, in einer Nullzone oder nach ihrer Zeit.
 - Kein Sprung in oder durch eine Nullzone, nicht wenn betäubt, gefroren oder verwurzelt.
 
-Selbst festgelegt (bitte prüfen):
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144):
 - Im Kampf wird die Sicht des Geistes erzählt; die Arena kennt keine verborgenen Gegner.
 - Zauber ab Rang III wirken vom Feld des Körpers aus.
 - Zurückrufen ist eine freie Aktion.
@@ -1162,7 +1162,7 @@ Vom Autor festgelegt:
 - Totenweihe (5 Mana) sperrt eine Leiche für jeden Leichenzauber. Totenbann (6 Mana, Rang IV 5) beansprucht sie für den Helden. Beide wirken durch Berührung.
 - Im Abenteuer sind alle Leichenzauber erzählerisch.
 
-Selbst festgelegt (bitte prüfen):
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144):
 - Krankheit bedeutet verlangsamt (wie bei der Riesenratte).
 - Gegner widerstehen Gift, Krankheit und Brennen wie beim Seuchenfluch; Untote und Konstrukte sind gegen Gift und Krankheit immun. Die Korrosion der Korrosionsexplosion wirkt ohne Widerstandswurf, wie die Korrosion aus 85.
 - Konstrukte, Geister, Elementare und von einem Boss gerufene Wesen hinterlassen keine Leiche.
@@ -1182,7 +1182,7 @@ Vom Autor festgelegt, Werte aus der Engine (Rang I/II/III/IV):
 - Arkane Barriere (4 Mana): gerade Wand aus Rang Feldern, höchstens 4 Felder entfernt, 12/18/24/30 gemeinsame Stabilität, 2/3/4/5 Runden. Sie blockiert Weg und Sicht für alle; versperrte Gegner greifen sie an.
 - Widerstand wie beim Ätherischen Impuls, Bosse werden nicht bewegt. Gravitation, Polarität, Stille und Barriere sind Konzentrationswirkungen. Im Abenteuer sind alle erzählerisch.
 
-Selbst festgelegt (bitte prüfen):
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144):
 - Die Felder bewegen keine großen Gegner (mehrere Felder) und wirken nur auf Gegner, wie der Impuls.
 - Metallträger erkennt das Spiel am Namen (Wache, Ritter, Soldat, Söldner, Golem, Hextech …) sowie an der Art Konstrukt. Unzerstörbare, geschützte und versiegelte Objekte bleiben stehen.
 - Im Stillefeld kann der Held weiter zaubern, nur Sonic Boom und Echolot gelingen dort nicht.
@@ -1202,7 +1202,7 @@ Vom Autor festgelegt, Werte aus der Engine (Rang I/II/III/IV):
 - Titanenhand (7 Mana): Die Ätherische Hand erhält + Rang auf Griff und Schaden, solange sie besteht.
 - Gemeinschaft des Lebens (6 Mana): Beschwörung oder Ätherische Hand trägt einen Teil des Schadens am Helden.
 
-Selbst festgelegt (bitte prüfen):
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144):
 - Proben: Arkanes Wissen für die Fluchbrechung, Medizin für das Heilritual.
 - Fluchstärke nach Seltenheit des Gegenstands: ungewöhnlich 1, selten 2, darüber 3. Unbekannte Flüche zeigt das Ritual nie an.
 - Ausrüstung mit festem Fluch, die der Tempel reinigen kann, wird durch die Fluchbrechung genauso gereinigt; ihre Kraft bleibt.
@@ -1232,7 +1232,7 @@ Vom Autor festgelegt:
 - Sichere Fluchanalyse (10, 10 Minuten) zeigt gefahrlos auch verborgene Flüche der eigenen Ausrüstung.
 - Alle Ortungsfusionen erzählt der Spielleiter mit Spoilergrenze; Richtungsgenauigkeit und Spurenalter nennt das Spiel nach den Engine-Regeln des Rangs.
 
-Selbst festgelegt (bitte prüfen):
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144):
 - Eine neue Aura ersetzt die alte. Der Vergeltungsschaden ist Licht.
 - Resonanzbruch hat keine Rangsperre für Stein und Kristall; er gelingt nicht in einem Stillefeld.
 - Strukturfelder treffen zuerst das gewählte Objekt, dann die nächsten in Reichweite.
@@ -1256,7 +1256,7 @@ Behobene Fehler:
 - Die Schule Chronomantie wurde angeboten, obwohl ihre Lehrmeisterin keine Lektionen hat; die Forschung blieb dort stecken.
 - Die Kampfliste zeigte Fusionskosten immer für den Grundrang.
 
-Selbst festgelegt (bitte prüfen):
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144):
 - Erosionsfeld und Rekonstruktionsfeld entstehen aus einer Entdeckung der Art „Variante“ von Desintegration oder Rekonstruktion.
 - Die Belohnung ist 3 Arkanstaub, je Kernpaar einmal.
 - Zauber ohne Kampfeinsatz (Rituale, Ortung, Fluchanalyse, erzählte Wanderungen, Lichtlenkung, Präzision, erzählte Erkenntnisse) sammeln ihre Einsätze im Abenteuer. Erzählerische Einsätze von Kampfzaubern zählen nicht.
@@ -1283,7 +1283,7 @@ Rang-V-Werte der Kerne aus den Original-Engines:
 
 Behobener Fehler aus Entscheidung 92: Messstationen (Frühwarnsystem, Peilnetz) verschwanden, sobald die Fusion durch Benutzung über ihren Grundrang gestiegen war.
 
-Selbst festgelegt (bitte prüfen):
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144):
 - Die Probe hat SG 16 und dauert eine Stunde. Weitere Belohnungen gibt es nicht.
 - Jede gelöste Aufgabe zählt für genau einen Kern, auch wenn sie vor Stufe 25 gelöst wurde. Nach einem Misserfolg bleibt sie für den Kern erhalten.
 - Aufgaben je Lehrmeister: Hale Arcana, Alchemica, Materia; Sorrel Electrica, Thermica; Vane Optica; Moos Vitalis; Wispel Mechanica. Dunmoor und die Hüterin der Uhr haben keine Aufgaben; für ihre Kerne zählt jede.
@@ -1291,7 +1291,7 @@ Selbst festgelegt (bitte prüfen):
 - Zwei Tiere oder Konstrukte teilen Konzentration, Dauer und Befehl. Fällt das erste, bleibt das zweite. Das Heulen zweier Wölfe addiert sich nicht. Zwei Hände greifen nicht denselben Gegner.
 - Der Rang heißt „Gemeistert“.
 
-Offen: Die Engine kennt für die Wächterrune auf Rang V auch freie Auslösebedingungen. Welche es geben soll, legt der Autor fest; gebaut ist nur die Verzögerung. Die Arkane Nullzone verlangt weiterhin Arkanschild IV (Entscheidung 73).
+Die freien Auslösebedingungen der Wächterrune auf Rang V hat der Autor mit 94 festgelegt. Die Arkane Nullzone verlangt weiterhin Arkanschild IV (Entscheidung 73).
 
 Tests: `rank-v.contract.cjs` (14), `personal-combat.contract.cjs` (+1), `tests/spellbook-ui.cjs` (Kerne bis Rang V).
 
@@ -1301,7 +1301,7 @@ Vom Autor festgelegt: Eine Wächterrune auf Rang V kann ihren Alarm auf eine Tag
 
 Behobene Lücke: Beschwörungen und Konstrukte standen bisher nur in der Statuszeile. Jetzt erscheinen sie als Figuren mit violettem Rand und LP-Leiste auf dem Kampffeld, auch während der abgespielten Züge.
 
-Selbst festgelegt (bitte prüfen):
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144):
 - Nacht ist von 22 bis 6 Uhr, wie die Tagesphasen des Spiels. Tageszeit und Wesensart lassen sich verbinden.
 - Die Bedingungen gelten nur für das eigene Auslösen der Rune, nicht für die Fernauslösung durch den Helden.
 - Eigene Konstrukte und der Knochenwächter zählen zu ihrer Wesensart; der Freund-Feind-Filter schließt sie bei Bedarf aus.
@@ -1345,7 +1345,7 @@ Tests: `nexus-late-binding-research.test.cjs` und `native-study.contract.mjs` (j
 - „Ja“ öffnet den fertigen Brief als vorausgefülltes GitHub-Formular. Der Spieler sendet ihn mit seinem eigenen Konto ab und bestätigt das im Spiel. Das Spiel selbst sendet nichts und enthält keinen Zugangsschlüssel.
 - Der Brief enthält nur Name, Art, Schule, Kerne und Wirkungsidee der Entdeckung. Der Spieler kann ihn vorher lesen.
 
-Selbst festgelegt (bitte prüfen):
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144):
 - „Noch nicht“ heißt: Der Lehrmeister fragt an einem anderen Spieltag wieder. Nach dem Absenden fragt er nur erneut, wenn die Entdeckung überarbeitet wurde.
 - Auch zwei Kerne ohne gemeinsame Fusion dürfen vorgelegt werden; die kleine Belohnung aus Entscheidung 92 bleibt.
 - Es gibt dafür weder Belohnung noch Kosten.
@@ -1361,7 +1361,7 @@ Tests: `magic-circle.contract.mjs`.
 - Stufe I nennt fünf Funde beim Namen, Stufe II beschreibt die Pflanzen, Stufe III beschreibt alle sieben Funde. Prüfungszeit 90, 90 und 100 Sekunden, erlaubt sind 4, 3 und 3 Fehlgriffe. Üben geht ohne Zeit und mit Hinweisen.
 - Belohnung nur beim ersten Bestehen: 30, 60 und 100 EP und je 2 Ehre. Stufe III schaltet das „Auge des Jägers“ frei: Wahrnehmung und Überleben dauerhaft +1.
 
-Selbst festgelegt (bitte prüfen): Zeiten, Fehlgriffe, EP, Ehre und der Bonus. Eine Prüfung kostet keine Spielzeit und kann beliebig oft wiederholt werden.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Zeiten, Fehlgriffe, EP, Ehre und der Bonus. Eine Prüfung kostet keine Spielzeit und kann beliebig oft wiederholt werden.
 
 Tests: `oculus-venatoris.test.mjs`, `squire-oculus-browser.cjs` (Chromium am Desktop und Handy, WebKit am iPad).
 
@@ -1373,7 +1373,7 @@ Tests: `oculus-venatoris.test.mjs`, `squire-oculus-browser.cjs` (Chromium am Des
 - Belohnung nur beim ersten Bestehen: 30, 60 und 100 EP, 10, 15 und 20 Punkte Meisterschaft mit Bogen und Armbrust, je 2 Ehre.
 - Freigeschaltete Techniken, zusätzlich zu den bestehenden Rängen: Stufe II „Doppelschuss auf zwei Ziele“ (zwei Gegner, je −2 Treffer, nicht in zwei Zügen hintereinander), Stufe III „Pfeilregen“ (statt Angriff, einmal pro Kampf, 1W6 auf bis zu vier Gegner).
 
-Selbst festgelegt (bitte prüfen): EP, Meisterschaft, Ehre und die Werte der beiden Techniken. Vorhandene Techniken und der Doppelschuss des Waldläufers bleiben unverändert.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): EP, Meisterschaft, Ehre und die Werte der beiden Techniken. Vorhandene Techniken und der Doppelschuss des Waldläufers bleiben unverändert.
 
 Tests: `bogenpruefung.test.mjs` (jede Aufgabe steht von selbst und ist lösbar), `bogentechnik.test.cjs`, `squire-bow-browser.cjs`.
 
@@ -1384,7 +1384,7 @@ Tests: `bogenpruefung.test.mjs` (jede Aufgabe steht von selbst und ist lösbar),
 - **Waldlauf:** drei Wege, wischen zum Ausweichen, Springen und Rutschen. Drei Stürze beenden die Prüfung. Jede Strecke ist passierbar.
 - Belohnung nur beim ersten Bestehen: 20, 40 und 60 EP und je 1 Ehre. Stufe III gibt dauerhaft Überleben +1 (Feuer), Initiative +1 (Reaktion) oder Athletik +1 (Lauf).
 
-Selbst festgelegt (bitte prüfen): EP, Ehre, die drei Boni und die Schwierigkeit.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): EP, Ehre, die drei Boni und die Schwierigkeit.
 
 Tests: `jagdspiele.test.mjs` (alle Strecken und Folgen sind schaffbar), `squire-hunt-browser.cjs`.
 
@@ -1404,7 +1404,7 @@ Tests: `nexus-native-save.test.cjs` (Zugang), `native-study.contract.mjs`, `nati
 - Belohnung nur beim ersten Bestehen: 30, 60 und 100 EP, 10/15/20 Punkte Meisterschaft mit Klinge, Wucht und Schild, je 2 Ehre.
 - Neue Techniken für alle Nahkampfwaffen, zusätzlich zu den Rängen: Stufe II „Binden und Stoßen“ (−1 Treffer; bei Treffer +2 RK gegen den nächsten Nahkampfangriff und 35 % Verlangsamt), Stufe III „Meisterhieb“ (einmal pro Kampf, +2W6 physisch).
 
-Selbst festgelegt (bitte prüfen): EP, Meisterschaft, Ehre, Techniken und Schwierigkeit.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): EP, Meisterschaft, Ehre, Techniken und Schwierigkeit.
 
 Tests: `waffengang.test.mjs`, `bogentechnik.test.cjs`, `squire-duel-browser.cjs`.
 
@@ -1431,7 +1431,7 @@ Tests: `hosted-arcane-browser.contract.py` löst alle 120 Lehrbänke über die T
 - **Sammelkorb:** Funde nach rechts in den Korb oder nach links wischen. Stufe II bringt Doppelgänger (Heidelbeere/Tollkirsche, Steinpilz/Fliegenpilz, Bärlauch/Maiglöckchen), Stufe III verdorbene Funde. Drei gefährliche Funde im Korb beenden die Prüfung.
 - Jede Rückmeldung nennt das Merkmal, an dem man Tier oder Pflanze erkennt.
 
-Selbst festgelegt (bitte prüfen): Belohnung wie bei den anderen Jägerspielen (20/40/60 EP, je 1 Ehre); Stufe III gibt Tierkunde +1 bzw. Natur +1.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Belohnung wie bei den anderen Jägerspielen (20/40/60 EP, je 1 Ehre); Stufe III gibt Tierkunde +1 bzw. Natur +1.
 
 Tests: `jagdspiele.test.mjs`, `squire-hunt-browser.cjs`.
 
@@ -1443,7 +1443,7 @@ Tests: `jagdspiele.test.mjs`, `squire-hunt-browser.cjs`.
 - Zwischen den Wellen steht je eine von fünf Gewissensfragen. Jede Antwort nennt ihren Preis, keine gilt als richtig oder falsch.
 - Die Antworten einer bestandenen Prüfung werden vermerkt, damit die spätere Eid- und Krisenregel für Paladine darauf aufbauen kann. Bis dahin wirken sie nur innerhalb der Wache.
 
-Selbst festgelegt (bitte prüfen): die fünf Fragen und ihre Texte, 30/60/100 EP, je 2 Ehre, Stufe III Religion +1.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): die fünf Fragen und ihre Texte, 30/60/100 EP, je 2 Ehre, Stufe III Religion +1.
 
 Tests: `nachtwache.test.mjs`, `squire-vigil-browser.cjs`.
 
@@ -1458,7 +1458,7 @@ Wunsch des Autors: Die Ausgangswelle zieht einmal langsam über den Tisch, Licht
 
 Technik: Die Ringe werden in Frequenz und Wellenlänge übersetzt und über die originalen Auswahlfelder an die unveränderte Prüfung gegeben. Per Tastatur und Vorlesehilfe bleiben die Felder direkt bedienbar. Die beiden Messkurven liegen in „Weitere Experimente und Messreihen“.
 
-Selbst festgelegt (bitte prüfen): 6 bis 8 Ringe je nach Welle, Genauigkeit beim Ablegen, Tempo.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): 6 bis 8 Ringe je nach Welle, Genauigkeit beim Ablegen, Tempo.
 
 Tests: `hosted-arcane-browser.contract.py` legt die Ringe wirklich, `native-research-story-browser.cjs`, `admin-research-browser.cjs`.
 
@@ -1470,7 +1470,7 @@ Tests: `hosted-arcane-browser.contract.py` legt die Ringe wirklich, `native-rese
 - Scheitern kostet nichts. Die Leuchtspur zeigt, wo es hakt; nach zwei Fehlversuchen gibt es einen Rat.
 - Belohnung einmal je Rätsel: 10/15/25 EP je Kammer. Alle zwölf: Arkanes Wissen +1. Das Spiel rechnet jede gelöste Maschine vor der Belohnung noch einmal nach.
 
-Selbst festgelegt (bitte prüfen): Rätsel, Namen, Belohnung, Zugang nur für Magier. Die Prüfung MEC-009 bleibt unverändert.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Rätsel, Namen, Belohnung, Zugang nur für Magier. Die Prüfung MEC-009 bleibt unverändert.
 
 Tests: `hextech-maschine.test.mjs` (jede Lösung nachgerechnet, mit Spielraum), `hextech-maschine-browser.cjs`.
 
@@ -1490,7 +1490,7 @@ Tests: `hosted-arcane-browser.contract.py`.
 - Helm 3, Schild 2, Leib 1 Punkt. Bricht die Lanze (Tempo und Stoß gut), ein Punkt mehr. Wer das Ross trifft, verliert einen Punkt.
 - Üben ist frei und zeigt die Trefferflächen. Die Prüfung gibt einmal je Stufe 30/60/100 EP, Meisterschaft Stange 10/15/20, 5 Pferdebindung und 2 Ehre. Stufe III: Tierkunde +1.
 
-Selbst festgelegt (bitte prüfen): nötige Punkte 5/7/8, Belohnungen, Tierkunde als Dauerbonus, Dorian als Gegner der zweiten Stufe. Der Turniertag (Würfelproben) bleibt unverändert.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): nötige Punkte 5/7/8, Belohnungen, Tierkunde als Dauerbonus, Dorian als Gegner der zweiten Stufe. Der Turniertag (Würfelproben) bleibt unverändert.
 
 Tests: `integration/squire/tjost.test.mjs`, `tests/squire-tilt-browser.cjs`.
 
@@ -1504,7 +1504,7 @@ Tests: `integration/squire/tjost.test.mjs`, `tests/squire-tilt-browser.cjs`.
 - Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Arkanes Wissen, Nachforschung oder Einblick +1.
 - Alle Prüfungen beginnen auf dem Handy jetzt oben im Bild.
 
-Selbst festgelegt (bitte prüfen): die 18 Gerichtsfälle mit namenlosen Figuren, Namen der Siegel, Meisterzeichen und Jahreszahlen im Register, Belohnungen, Sichtzeiten und Prozentwerte der Bannsiegel. Auf der Tastatur (Zifferntasten) gilt jedes Siegel als genau gezeichnet.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): die 18 Gerichtsfälle mit namenlosen Figuren, Namen der Siegel, Meisterzeichen und Jahreszahlen im Register, Belohnungen, Sichtzeiten und Prozentwerte der Bannsiegel. Auf der Tastatur (Zifferntasten) gilt jedes Siegel als genau gezeichnet.
 
 Tests: `integration/squire/kirchenspiele.test.mjs`, `tests/squire-church-browser.cjs`.
 
@@ -1516,7 +1516,7 @@ Tests: `integration/squire/kirchenspiele.test.mjs`, `tests/squire-church-browser
 - Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Überleben, Tierkunde oder Wahrnehmung +1.
 - Das gezähmte Tier ist eine Übung. Es entsteht kein neuer Begleiter im Spielstand, das bestehende Begleitersystem bleibt unverändert.
 
-Selbst festgelegt (bitte prüfen): Plätze, Lagen und Ziele, Zuordnung der Pfeilteile, Belohnungen. Offen: Soll nach Stufe III ein echter Tiergefährte möglich werden?
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Plätze, Lagen und Ziele, Zuordnung der Pfeilteile, Belohnungen. Ein echter Tiergefährte kommt später (144).
 
 Tests: `integration/squire/wildnisspiele.test.mjs`, `tests/squire-wild-browser.cjs`. Die neueren Prüfungen laufen in einem eigenen CI-Auftrag („exams“).
 
@@ -1527,7 +1527,7 @@ Tests: `integration/squire/wildnisspiele.test.mjs`, `tests/squire-wild-browser.c
 - **Laborwache** (Überlebensspiel, drei Stufen): Säureschlamm, Laugenschlamm, Glutling, Fettteufel, Rostkäfer und Weißbrenner kriechen auf den Versuch zu. Lauge, Säure, Wasser oder Sand wirken wie in der Wirklichkeit; Wasser auf brennendes Fett oder Magnesium macht es schlimmer. Zwischen den Wellen eine von drei Hilfen wählen.
 - Rätsel einmal 10/15/25 EP je Kammer, alle fünfzehn: Natur +1. Wache einmal 20/40/60 EP je Stufe, Stufe III: Medizin +1. Jedes Molekül wird vor der Belohnung nachgerechnet.
 
-Selbst festgelegt (bitte prüfen): Auswahl der Moleküle, Namen der Wesen, Tempo, Belohnungen, Zugang nur für Magier. Die Alchemica-Lehren bleiben unverändert.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Auswahl der Moleküle, Namen der Wesen, Tempo, Belohnungen, Zugang nur für Magier. Die Alchemica-Lehren bleiben unverändert.
 
 Tests: `integration/spellcraft/ports/alchemie.test.mjs`, `tests/alchemie-browser.cjs`.
 
@@ -1536,10 +1536,10 @@ Tests: `integration/spellcraft/ports/alchemie.test.mjs`, `tests/alchemie-browser
 - Nach den drei Wachen öffnet sich eine vierte. Zwischendurch erscheint eine rote Glut, und eine Stimme bietet Macht an. Wer sie antippt, hat sieben Sekunden lang ein breiteres, unerschöpfliches Licht. Jedes Mal schwindet ein Drittel des Eides.
 - Ohne die Macht ist die Wache schwer, aber gut zu schaffen. Mit ihr gelingt sie fast immer. Beides besteht.
 - Wer etwas genommen hat, entscheidet am Morgen selbst: die Macht ablegen oder behalten.
-- Wie in PALADIN_CRISIS.md und FALLEN_PATHS.md festgelegt, lässt nichts davon den Helden fallen. Anzahl der Gaben und letzte Wahl werden nur in `S.lanze.wache` vermerkt. Der Weg des Gefallenen selbst bleibt offen, bis der Autor ihn freigibt.
+- Wie in PALADIN_CRISIS.md und FALLEN_PATHS.md festgelegt, lässt nichts davon den Helden fallen. Anzahl der Gaben und letzte Wahl werden nur in `S.lanze.wache` vermerkt. Der Weg des Gefallenen selbst folgte mit 136 und 140.
 - Belohnung einmal 100 EP und 2 Ehre, unabhängig von der Wahl.
 
-Selbst festgelegt (bitte prüfen): Worte der Stimme, Dauer und Preis der Macht, gleiche Belohnung für beide Wege.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Worte der Stimme, Dauer und Preis der Macht, gleiche Belohnung für beide Wege.
 
 Tests: `integration/squire/nachtwache.test.mjs`, `tests/squire-vigil-browser.cjs`.
 
@@ -1593,7 +1593,7 @@ Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
 - **Kerbenrad:** Kugeln fallen in Kerben und drehen das Rad mit ihrem Gewicht in Pfeilrichtung. Kork ist allein zu leicht für die Reibung, die große Glaskugel passt nicht hinein, stößt das Rad aber an.
 - Belohnung einmal je Rätsel 30 EP. „Arkanes Wissen +1“ gibt es weiterhin nach zwölf gelösten Rätseln, alte Spielstände behalten es.
 
-Selbst festgelegt (bitte prüfen): Zahlenwerte der Teile, die sechs Rätsel, 30 EP, Freischaltung nach Kammer II.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Zahlenwerte der Teile, die sechs Rätsel, 30 EP, Freischaltung nach Kammer II.
 
 Tests: `hextech-maschine.test.mjs` (Lösungen mit Spielraum, Gesetze der neuen Teile), `hextech-maschine-browser.cjs`.
 
@@ -1604,7 +1604,7 @@ Tests: `hextech-maschine.test.mjs` (Lösungen mit Spielraum, Gesetze der neuen T
 - Es kommen nacheinander dazu: ab 2 Kristalle, ab 3 Mauern und unnötige Spiegel, ab 4 gekoppelte Spiegel, ab 5 ein zweiter Strahl, danach größere Felder.
 - Keine Belohnung, nichts wird gespeichert. Aufgabe und Prüfung der Lehre bleiben unverändert.
 
-Selbst festgelegt (bitte prüfen): Reihenfolge der Neuerungen, Größe der Felder, keine Belohnung.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Reihenfolge der Neuerungen, Größe der Felder, keine Belohnung.
 
 Tests: `spiegelkammer.test.cjs` (14 Stufen mit je 200 Kammern), `hosted-arcane-browser.contract.py`.
 
@@ -1615,7 +1615,7 @@ Tests: `spiegelkammer.test.cjs` (14 Stufen mit je 200 Kammern), `hosted-arcane-b
 - **Teslakristall:** seine Blitze ziehen Silber und Blei an, solange sie im gestrichelten Kreis sind. Blei ist träge, Kork und Glas spüren nichts. Der Zug ist schwächer als die Schwerkraft, der Kristall lenkt ab und hält nichts fest.
 - Belohnung einmal je Rätsel 30 EP.
 
-Selbst festgelegt (bitte prüfen): Zahlenwerte, die sechs Rätsel, 30 EP, Freischaltung nach Kammer IV.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Zahlenwerte, die sechs Rätsel, 30 EP, Freischaltung nach Kammer IV.
 
 Tests: `hextech-maschine.test.mjs`, `hextech-maschine-browser.cjs`.
 
@@ -1634,7 +1634,7 @@ Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
 - Viele Lehren lassen sich mit einem einzigen Zug lösen, der zwei Werte zugleich stellt (Zeigerspitze, Farbrune, Trugbild).
 - Alle Zahlen kommen aus den unveränderten Lehren; Aufgabe und Prüfung bleiben gleich. Damit hat jede Lehre der Magier eine Kammer oder ein Spiel.
 
-Selbst festgelegt (bitte prüfen): die vier Runenfarben (1 Hz rot, 2 Hz gold, 3 Hz grün, 4 Hz blau).
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): die vier Runenfarben (1 Hz rot, 2 Hz gold, 3 Hz grün, 4 Hz blau).
 
 Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
 
@@ -1646,7 +1646,7 @@ Tests: `hosted-arcane-browser.contract.py`, `native-research-story-browser.cjs`.
 - Labyrinth 1 und 2 nennen den gesuchten Widerstand. Ab 3 stehen nur Druck (V) und Bedarf (A) da, der Widerstand ist selbst zu bestimmen; nach zwei Fehlversuchen gibt es einen Rat.
 - Keine Belohnung, nichts wird gespeichert. Die Lehren ELE-002 und ELE-005 zeigen ihren Stromkreis jetzt ebenfalls als Gang mit denselben Farben; Aufgabe und Prüfung bleiben unverändert.
 
-Selbst festgelegt (bitte prüfen): Kristallwerte 1, 2, 3, 4, 6, 8 und 12 Ω mit ihren Farben, Reihenfolge der Stufen.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Kristallwerte 1, 2, 3, 4, 6, 8 und 12 Ω mit ihren Farben, Reihenfolge der Stufen.
 
 Tests: `mana-labyrinth.test.cjs` (14 Stufen mit je 200 Labyrinthen), `hosted-arcane-browser.contract.py`.
 
@@ -1658,7 +1658,7 @@ Tests: `mana-labyrinth.test.cjs` (14 Stufen mit je 200 Labyrinthen), `hosted-arc
 - **Besonderheiten:** Weihefeuer heilt den Helden in der Nähe, Blutranken heilen je Opfer, der Leerenriss zieht Gegner zur Mitte, Dampfstoß stößt sie zurück.
 - Felder treffen nur Gegner, einmal zu Beginn der Gegnerphase. Brennbare und leitende Gegenstände auf den Feldern reagieren nach den vorhandenen Arenaregeln.
 
-Selbst festgelegt (bitte prüfen): 1W4 bis 1W8 je Runde plus ein Viertel der Stufe, 1 bis 3 Runden Dauer, halber Schaden auf der Strahlbahn, 55 % auf der Flugbahn des Drachen, die Muster der neun übrigen Kerne.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): 1W4 bis 1W8 je Runde plus ein Viertel der Stufe, 1 bis 3 Runden Dauer, halber Schaden auf der Strahlbahn, 55 % auf der Flugbahn des Drachen, die Muster der neun übrigen Kerne.
 
 Tests: `combat-fusionszauber-browser.cjs`, `combat-kampfeffekte-browser.cjs`.
 
@@ -1669,7 +1669,7 @@ Tests: `combat-fusionszauber-browser.cjs`, `combat-kampfeffekte-browser.cjs`.
 - **Das reine Wasser** (Überleben, WILD-L05): die Quelle an ihren Zeichen beurteilen, den Filter von grob nach fein schichten, dann abkochen und die Hitze im richtigen Bereich halten. Vergiftetes Wasser ist weder durch Filter noch durch Feuer zu retten.
 - Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Religion, Einblick oder Medizin +1. Gespeichert unter `S.lanze.proben`, alte Spielstände laden unverändert.
 
-Selbst festgelegt (bitte prüfen): Silben, Zeugen, Zeiten, Zahl der Kerzen und Versuche, Belohnungen, der zwölfstrahlige Stern auf dem Altar.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Silben, Zeugen, Zeiten, Zahl der Kerzen und Versuche, Belohnungen, der zwölfstrahlige Stern auf dem Altar.
 
 Tests: `glaubensproben.test.mjs` (Eindeutigkeit der Namen, Lösbarkeit aller Fenster, Filterregeln), `squire-trials-browser.cjs`.
 
@@ -1685,7 +1685,7 @@ Tests: `glaubensproben.test.mjs` (Eindeutigkeit der Namen, Lösbarkeit aller Fen
   - Knappen: In einem der vier Viertel (je Spielstand fest, aber verschieden) dreht sich in einer Sackgasse welkes Laub. Nur im vollen Galopp reißt der Wind aus; wer ihm dreimal durch die Straßen folgt, behält ihn. Das Spiel verrät den Ort nicht. Es zählt auch in der Übung.
   - Alle anderen: 0,4 % je besiegtem Elite- oder Bossgegner, verändert durch die vorhandenen Echo-Boni.
 
-Selbst festgelegt (bitte prüfen): Zeiten, Belohnungen, Name und Werte des Echos, 0,4 %, die Zuordnung der Lehren zu Spielen.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Zeiten, Belohnungen, Name und Werte des Echos, 0,4 %, die Zuordnung der Lehren zu Spielen.
 
 Tests: `botenritt.test.mjs` (Labyrinthe, Ortskundige und Fremde, Pferd nie in Gassen, Echo), `squire-ride-browser.cjs`.
 
@@ -1709,21 +1709,21 @@ Vorhanden waren 24 Klassentechniken, 17 Signaturen und vier Prüfungstechniken, 
 
 Die Zahl ist die Pause in eigenen Zügen. Übersicht mit Wirkung und Rang: Seite „Held“ und Liber Disciplinae.
 
-Selbst festgelegt (bitte prüfen): alle Namen, Werte, Bedingungen und Pausen, der Rang „Vertraut“, Ritter als Weg aller übrigen Knappen.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): alle Namen, Werte, Bedingungen und Pausen, der Rang „Vertraut“, Ritter als Weg aller übrigen Knappen.
 
 Tests: `wegtechniken.test.cjs` (jede Technik gesperrt ohne Bedingung, wirksam mit ihr, danach Pause).
 
-## 128 · Übungen der Tugend (23.12.2026, Autor: „für die Lehren ohne Minigames … passende und spaßige Minigames recherchieren und bauen“, „Haben alle Lehren von Paladin, Ritter oder Jäger Minispiele?“)
+## 128b · Übungen der Tugend (23.12.2026, Autor: „für die Lehren ohne Minigames … passende und spaßige Minigames recherchieren und bauen“, „Haben alle Lehren von Paladin, Ritter oder Jäger Minispiele?“)
 
 - **Die offene Hand** (Mitgefühl, Opfer): Menschen kommen an die Tempeltür. Ihr Anblick passt immer zu zwei Nöten, erst Nachfragen macht sicher. Brot, Decke, Salbe, Wasser hinüberziehen oder zuhören; ein Helfer holt Nachschub.
 - **Was weiß ich wirklich?** (Weisheit): Jeder Zeuge sagt etwas, eine bekannte Zahl lügt. Genau ein Schluss passt zu allem. Eine Aussage je Fall darf nachgeprüft werden. Die Fälle entstehen immer neu, mit Berufen statt Namen.
 - **Die Eskorte** (Mut): Pilger durch den Wald führen und sich zwischen Wolf und Pilger stellen. Wer die Wölfe jagt, lässt die Pilger allein und verliert. Hilfe rufen ist erlaubt.
 - **Der Anker im Sturm** (Standhaftigkeit): Wind und Wellen lassen sich nicht ändern, nur das Steuer. Bug in die Welle drehen, in der Ruhe schöpfen.
 - Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Überzeugen, Nachforschung, Einschüchtern oder Konzentration +1. Gespeichert unter `S.lanze.proben`.
-- 16 der 18 Tugendlehren öffnen jetzt ein passendes Spiel. Offen: „Mut zum Widerspruch“ und „Die Kraft des Nicht-Erzwingens“.
+- 16 der 18 Tugendlehren öffnen jetzt ein passendes Spiel. Offen: „Mut zum Widerspruch“ und „Die Kraft des Nicht-Erzwingens“ (erledigt mit 131 und 132).
 - Die langen Browserprüfungen der Knappen laufen auf GitHub in vier Aufgaben nebeneinander statt in zwei. Es ist keine Prüfung weggefallen.
 
-Selbst festgelegt (bitte prüfen): Regeln, Zeiten, Texte, Belohnungen und die Zuordnung der Lehren.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Regeln, Zeiten, Texte, Belohnungen und die Zuordnung der Lehren.
 
 Tests: `tugendspiele.test.mjs` (gute und schlechte Spielweisen, Eindeutigkeit jedes Falls), `squire-virtue-browser.cjs`.
 
@@ -1734,9 +1734,9 @@ Tests: `tugendspiele.test.mjs` (gute und schlechte Spielweisen, Eindeutigkeit je
 - **Die Schwachstelle der Bestie:** ausweichen, dann eine Stelle prüfen. Das Buch nennt die Stelle der Art, dieses Tier kann abweichen. In Stufe III schützt es die Stelle nach drei Treffern.
 - **Die acht Schulen der Waffe:** Gegner kommen näher, jeder verlangt eine andere Waffenart. Zweimal dasselbe hintereinander kommt nie vor.
 - Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Tierkunde, Überleben, Natur oder Athletik +1. Gespeichert unter `S.lanze.proben`.
-- Ohne passendes Spiel bleiben „Die Beute des Waldes“, „Die große Feldprüfung“, zwei Tugendlehren und etwa die Hälfte der Kirchenlehren.
+- Ohne passendes Spiel blieben damals „Die Beute des Waldes“, „Die große Feldprüfung“, zwei Tugendlehren und etwa die Hälfte der Kirchenlehren (alle erledigt mit 130 bis 133).
 
-Selbst festgelegt (bitte prüfen): Regeln, Zeiten, Wegkarten, Belohnungen und die Zuordnung der Lehren.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Regeln, Zeiten, Wegkarten, Belohnungen und die Zuordnung der Lehren.
 
 Tests: `meisterproben.test.mjs` (Lösbarkeit, kluge und blinde Spielweisen), `squire-master-browser.cjs`.
 
@@ -1747,10 +1747,10 @@ Tests: `meisterproben.test.mjs` (Lösbarkeit, kluge und blinde Spielweisen), `sq
 - **Die Weihe des Wassers** (Aufbau eines Rituals, Wasserweihe): aus Hinweisen die einzig mögliche Folge der Schritte erschließen und sie dann mit dem Finger ausführen: wischen, streuen, rühren, zeichnen, stillhalten, läuten.
 - **Die verborgene Schrift** (Folianten): Kerze, Streiflicht und Mondglas zeigen je andere Tinten. Danach die Randnotiz finden, die von derselben Hand stammt wie die Seite.
 - Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Einblick, Medizin, Religion oder Geschichte +1. Gespeichert unter `S.lanze.proben`.
-- Damit öffnen alle 16 sichtbaren Kirchenlehren ein passendes Spiel. Insgesamt sind es 52 von 56 Lehren; offen sind „Die Beute des Waldes“, „Die große Feldprüfung“, „Mut zum Widerspruch“ und „Die Kraft des Nicht-Erzwingens“.
+- Damit öffnen alle 16 sichtbaren Kirchenlehren ein passendes Spiel. Insgesamt sind es 52 von 56 Lehren; offen waren „Die Beute des Waldes“, „Die große Feldprüfung“, „Mut zum Widerspruch“ und „Die Kraft des Nicht-Erzwingens“ (erledigt mit 131 bis 133).
 - Die Schritte der Wasserweihe sind reine Spielübung und keine festgelegte Liturgie der Zwölf.
 
-Selbst festgelegt (bitte prüfen): Regeln, Zeiten, Texte, Ritualschritte, Belohnungen und die Zuordnung der Lehren.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Regeln, Zeiten, Texte, Ritualschritte, Belohnungen und die Zuordnung der Lehren.
 
 Tests: `kirchenproben.test.mjs` (Eindeutigkeit der Folgen und Hände, gute und schlechte Spielweisen), `squire-rites-browser.cjs`.
 
@@ -1760,10 +1760,10 @@ Tests: `kirchenproben.test.mjs` (Eindeutigkeit der Folgen und Hände, gute und s
 - **Mut zum Widerspruch** (gleichnamige Tugendlehre): Waffenmeister Brakk behauptet mit voller Überzeugung etwas Falsches. Der Held baut seine Antwort aus seinen Fertigkeiten. Eine Fertigkeit stärkt die nächste, zum Beispiel Etikette vor Geschichte oder Einblick vor Überzeugen. Brakk soll zur Einsicht kommen, ohne sein Gesicht zu verlieren. Schreien allein führt nie zum Ziel.
 - Die eigenen Fertigkeitswerte des Helden stärken die jeweiligen Worte. Alle Stufen sind auch ohne sie zu schaffen.
 - Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Überleben oder Überzeugen +1. Gespeichert unter `S.lanze.proben`.
-- Damit haben 54 von 56 Lehren ein Spiel. Offen: „Die große Feldprüfung“ und „Die Kraft des Nicht-Erzwingens“ (Entwürfe liegen beim Autor).
+- Damit haben 54 von 56 Lehren ein Spiel. Offen waren „Die große Feldprüfung“ und „Die Kraft des Nicht-Erzwingens“ (erledigt mit 132 und 133).
 - Die Merkmale der Pflanzen sind Spielwissen und kein Bestimmungsbuch.
 
-Selbst festgelegt (bitte prüfen): Regeln, Zeiten, Brakks Behauptungen und Antworten, Stärke der Verbindungen, Belohnungen.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Regeln, Zeiten, Brakks Behauptungen und Antworten, Stärke der Verbindungen, Belohnungen.
 
 Tests: `beutewort.test.mjs` (gute und schlechte Spielweisen, Gift, Vorschau gleich Ergebnis), `squire-courage-browser.cjs`.
 
@@ -1774,9 +1774,9 @@ Tests: `beutewort.test.mjs` (gute und schlechte Spielweisen, Gift, Vorschau glei
 - Ab Stufe II stehen Brunnen und Eierkorb im Weg. Dazu kommen Leute, die man in Ruhe lässt: Der Bote bringt einen Brief (und ein verlorenes Leben zurück), das Großmaul zieht von selbst ab. Schmiedelehrlinge haben so viel Schwung, dass man sie nur wenig lenken kann. Ein Weitergeleiteter kann andere mitreißen.
 - Nichtstun genügt nicht: Wer einen Angreifer nicht weiterleitet, wird umgerannt (Hinweis der Lehre: Nicht-Handeln ist keine Untätigkeit).
 - Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Akrobatik +1. Gespeichert unter `S.lanze.proben`.
-- Damit haben 55 von 56 Lehren ein Spiel. Offen: „Die große Feldprüfung“.
+- Damit haben 55 von 56 Lehren ein Spiel. Offen war „Die große Feldprüfung“ (erledigt mit 133).
 
-Selbst festgelegt (bitte prüfen): Regeln, Zeiten, Figuren, Sprüche und Belohnungen.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Regeln, Zeiten, Figuren, Sprüche und Belohnungen.
 
 Tests: `leerehand.test.mjs` (gute und schlechte Spielweisen, jeder Angreifer lässt sich weich lenken), `squire-virtue-browser.cjs`.
 
@@ -1790,7 +1790,7 @@ Tests: `leerehand.test.mjs` (gute und schlechte Spielweisen, jeder Angreifer lä
 - Je Stufe einmal 20/40/60 EP und 1 Ehre. Stufe III: Überleben +1. Gespeichert unter `S.lanze.proben`.
 - Damit haben alle 56 Lehren ein Spiel.
 
-Selbst festgelegt (bitte prüfen): Karte, Orte, Zahlen, Folgen, Texte und Belohnungen.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): Karte, Orte, Zahlen, Folgen, Texte und Belohnungen.
 
 Tests: `feldpruefung.test.mjs` (mit Plan, planlos, untätig, prahlend; jede kurze Fassung ist auch müde lösbar), `squire-field-browser.cjs` (ganze Reise über die sichtbaren Knöpfe).
 
@@ -1806,7 +1806,7 @@ Tests: `feldpruefung.test.mjs` (mit Plan, planlos, untätig, prahlend; jede kurz
 - Gespeichert unter `S.lanze.tugend`. Alte Spielstände starten mit 50.
 - **Für Teil B entschieden:** In der Krise zählt der Durchschnitt der drei niedrigsten Tugenden statt aller sechs, weil die Schwellen des Auftrags sonst erst nach 5, 10 und 15 schweren Brüchen greifen.
 
-Selbst festgelegt (bitte prüfen): die Stufen des Bonus; welche Tat klein, groß oder schwer ist. Abweichung vom Auftrag: Je Szene zählen höchstens eine gute Tat und ein Bruch statt nur einer Tat. Sonst könnte eine kleine gute Tat einen schweren Bruch in derselben Szene verdecken.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): die Stufen des Bonus; welche Tat klein, groß oder schwer ist. Abweichung vom Auftrag: Je Szene zählen höchstens eine gute Tat und ein Bruch statt nur einer Tat. Sonst könnte eine kleine gute Tat einen schweren Bruch in derselben Szene verdecken.
 
 Tests: `virtue-deeds.test.mjs` (Grenzen, Wiederholung, Bonus), `squire-tugend-browser.cjs` (echte Züge mit ersetztem Modell, 320 und 390 Pixel).
 
@@ -1820,7 +1820,7 @@ Tests: `virtue-deeds.test.mjs` (Grenzen, Wiederholung, Bonus), `squire-tugend-br
 - Phase 4 bleibt, solange der Spieler nichts wählt. Phase 5 kann erst mit Teil C entstehen. Verborgene Wege stehen weder im Prompt noch in der Anzeige. Solange der Eid hält, deutet nichts auf die Krise hin.
 - Gespeichert unter `S.lanze.krise`. Alte Spielstände starten ruhig, frühere Brüche vor dem Paladin zählen nicht. `admin_dev` kann die Phasen 0 bis 4 setzen.
 
-Selbst festgelegt (bitte prüfen): alle Texte, die Worte der Stimme, das Wappen mit den Rissen, Namen und Bedingungen der vier Wege zurück, eine Tat bis Phase 2 und zwei ab Phase 3.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): alle Texte, die Worte der Stimme, das Wappen mit den Rissen, Namen und Bedingungen der vier Wege zurück, eine Tat bis Phase 2 und zwei ab Phase 3.
 
 Tests: `oath-crisis.test.mjs`, `squire-eid-browser.cjs` (echte Züge mit ersetztem Modell, 320 und 390 Pixel).
 
@@ -1834,7 +1834,7 @@ Tests: `oath-crisis.test.mjs`, `squire-eid-browser.cjs` (echte Züge mit ersetzt
 - Verborgene Wege stehen weder im Prompt noch in der Anzeige. Schattenpaladin, Blutritter und Ritter der Leere bleiben unerwähnt, bis Teil D freigegeben ist.
 - Gespeichert unter `S.lanze.weg`. `admin_dev` kann den eigenen Weg als entdeckt setzen; fallen muss auch er selbst.
 
-Selbst festgelegt (bitte prüfen): alle Texte, das Bild vom Scheideweg, drei Diensttage, welche Taten als Dienst zählen, der Waffenschaden des Eidlosen, die Vorschläge für die Grundsätze und die Bedingungen für den Wechsel.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): alle Texte, das Bild vom Scheideweg, drei Diensttage, welche Taten als Dienst zählen, der Waffenschaden des Eidlosen, die Vorschläge für die Grundsätze und die Bedingungen für den Wechsel.
 
 Tests: `scheideweg.test.mjs`, `squire-scheideweg-browser.cjs` (echte Züge mit ersetztem Modell, 320 und 390 Pixel).
 
@@ -1847,7 +1847,7 @@ Tests: `scheideweg.test.mjs`, `squire-scheideweg-browser.cjs` (echte Züge mit e
 - Die Karte zeigt Rang, Balken, Zahl der Übungen, fehlende Dinge mit Beispielen, wie man übt, und was jeder Rang gibt.
 - Sind alle sechs Wege gemeistert, gibt es +2 auf alle Attribute und einen zweiten aktiven Weg. Vorher steht davon nichts auf der Karte.
 
-Selbst festgelegt (bitte prüfen):
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144):
 - Höchstens eine Übung je Kampfrunde und sechs je Kampf, außerhalb eine je halber Stunde Spielzeit. Gelungenes Herstellen zählt immer, weil es Material kostet.
 - Was als Übung zählt: Krieger Waffentreffer; Magier eigene Zauber; Ingenieur ausgelöste Module und Bauen als Hextech-Feinmechaniker; Alchemist hilfreiche Tränke, geworfenes Gift und Brauen; Wanderer gelungene Proben auf Überleben, Natur, Wahrnehmung, Nachforschung, Tierkunde und Sammeln; Schatten gelungene Proben auf Heimlichkeit, Täuschung, Fingerfertigkeit und Treffer gegen Vergiftete oder Geblendete.
 - Welche Gegenstände als alchemistisches Werkzeug, Erkundungswerkzeug und Illusionsitem gelten (Liste `VERM` in `07-systeme-klang.js`).
@@ -1868,7 +1868,7 @@ Tests: `mastery-regression.cjs`, `unvollendetes-vermaechtnis-browser.cjs` (echte
 - Kleine Knöpfe mit Symbol, nur „Prüfen“ ist hervorgehoben. „Aufgeben“ steht klein oben rechts.
 - Rätsel, Kosten, Prüfung, Belohnung und Speicherung sind unverändert. Die Vorschau im Admin-Labor behält ihre Ansicht.
 
-Selbst festgelegt (bitte prüfen): die zehn Flüstertexte, der kurze Text vor dem Befragen, Farben und Symbole.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): die zehn Flüstertexte, der kurze Text vor dem Befragen, Farben und Symbole.
 
 Tests: `nexus-vollbild-browser.cjs` (320 und 390 Pixel, Querformat, Rechner, iPad), `native-nexus-story-browser.cjs`, `browser_nexus_gestures.py`, `arcane-source-pin.contract.cjs`.
 
@@ -1884,9 +1884,34 @@ Tests: `nexus-vollbild-browser.cjs` (320 und 390 Pixel, Querformat, Rechner, iPa
 - **Werkstattliste:** Zeit, Mana, Material, Erfahrung und Verlust stehen als farbige Zeichen auf der Karte. Der vollständige Text bleibt für Vorleseprogramme erhalten.
 - Aufgaben, Lösungen, Kosten, Prüfung, Belohnung und Speicherung sind unverändert. Der Lehrkern ist nicht angefasst. Das Admin-Labor behält seine Ansicht.
 
-Selbst festgelegt (bitte prüfen): alle neu formulierten Aufgabentexte, der Start mit der Übung statt der Vorlesung, Farben und Zeichen der Kosten.
+Selbst festgelegt (durchgesehen am 24.12.2026, siehe 144): alle neu formulierten Aufgabentexte, der Start mit der Übung statt der Vorlesung, Farben und Zeichen der Kosten.
 
 Tests: `lehren-vollbild-browser.cjs` (123 Aufgabentexte in je 40 Varianten; 123 Lehren bei 390 und 320 Pixel und im Querformat; der echte Weg durch das Spiel auf Handy, Rechner und iPad), `hosted-arcane-browser.contract.py`, `admin-research-browser.cjs`.
+
+## 144 · Durchsicht aller selbst festgelegten Punkte (24.12.2026, Autor: „den Katalog mit KI-Entscheidungen durchgehen, von der neusten bis zur ältesten, mit Überprüfung, ob es noch aktuell ist“)
+
+Alle 46 Einträge mit „Selbst festgelegt“ von 85 bis 140 wurden mit dem Code verglichen und dem Autor vorgelegt. Bei 140 steht der Vermerk nur hier. Nicht aufgeführte Einträge bleiben, wie sie sind; der Autor hatte dazu keine Einwände.
+
+**Geändert**
+- **139:** Eine neue Lehre beginnt beim ersten Mal mit der Vorlesung, danach immer mit der Übung. Gemerkt wird das je Gerät und Spielstand (`localStorage`), nicht im Spielstand.
+- **136:** Der Büßer dient sieben statt drei Tage. Der Eidlose bekommt +2, +4 und +6 statt +1, +2 und +3 Waffenschaden.
+- **98 bis 133:** Die EP aller Prüfungsspiele der Knappen sind halbiert, von rund 4.900 auf rund 2.450. Die Ehre bleibt. Schon erhaltene EP bleiben.
+- **98 bis 133:** Dauerboni aus diesen Spielen zählen je Fertigkeit höchstens +2. Vorher waren bis zu +6 Überleben und +4 Tierkunde möglich. Initiative, Rettungswürfe und die Boni der Magier sind nicht betroffen.
+- **126:** Windross fällt mit 1 % statt 0,4 %.
+- **85:** Schmiede in Gildenring, Kronhügel, Steinbezirk und Gosse bessern Rüstung und Schild gegen Geld aus, zu finden beim Händler. Preis: 30 % des Kaufpreises, anteilig nach Schaden, mindestens 25 Kupfer. Bisher ging das nur mit einem Zauber.
+
+**Bestätigt**
+- 138 Flüstertexte, 137 Tempo des Vermächtnisses, 135 Texte der Krise, 134 Tempo der Tugend, 128 Stärke der Bodenfelder, 127 Waffentechniken, 113 gleiche Belohnung für beide Wege, 97 nur GitHub, 93 Probe gegen 16.
+- **140:** Die dunklen Wege sind absichtlich schneller als das Licht.
+- **110 und 105:** Urteile und Gewissensfragen bleiben Übung und ändern keine Tugend.
+
+**Für später**
+- **111:** Der Waldläufer bekommt nach Prüfung III einen echten Tierbegleiter. Seine Beschreibung verspricht ihn schon. Eigener Auftrag nach dem Feinschliff.
+- **88:** Ein Nekromant als Gegenspieler zu Totenweihe und Totenbann, wichtig ab dem dritten Akt. Konzept: `docs/KONZEPT_NEKROMANT.md`.
+
+Selbst festgelegt: Preis und Orte der Schmiede; welche Boni unter die Grenze fallen. Der Eintrag „Übungen der Tugend“ heißt jetzt 128b, weil die Nummer 128 doppelt war.
+
+Tests: `katalog-entscheidungen-browser.cjs` (Schmied, Grenze der Boni), `lehren-vollbild-browser.cjs` (Vorlesung nur beim ersten Mal), `scheideweg.test.mjs` und die Browser-Tests der Prüfungsspiele.
 
 ## 140 · Die drei dunklen Wege (24.12.2026, Auftrag Teil D, Freigabe des Autors 06:59)
 

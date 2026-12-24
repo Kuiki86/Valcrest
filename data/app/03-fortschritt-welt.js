@@ -347,6 +347,8 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
 }
 // Read-only instruction uses the original pinned lab. No native start,
  // reservation or reward is created until the player explicitly enters the exam.
+// Eine neue Lehre beginnt mit der Vorlesung, danach immer mit der Übung (Entscheidung 144). Nur eine Anzeigehilfe je Gerät, kein Spielstand.
+function lehreGelesen(id,merke){const k='valcrest.lehren.'+(S?.persist?.run_id||'');let l=[];try{l=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(l))l=[]}catch{}if(!merke)return l.includes(id);if(!l.includes(id))try{localStorage.setItem(k,JSON.stringify([...l,id].slice(-200)))}catch{}return true}
 function spellcraftMountResearchLesson(root,row,{onClose,onExam}){
  const frame=root.ownerDocument.createElement('iframe');frame.title='Unterricht · '+row.name;frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.className='lehre-frame';
  let closed=false;
@@ -354,7 +356,7 @@ function spellcraftMountResearchLesson(root,row,{onClose,onExam}){
  frame.addEventListener('load',()=>{
   if(closed)return;
   const d=frame.contentDocument,w=frame.contentWindow,script=d.createElement('script');script.src=new URL('integration/spellcraft/ports/hosted-arcane-presenter.js',document.baseURI).href;
-  script.onload=()=>{if(!closed)try{w.ValcrestHostedArcanePresenter.mountLesson({taskId:row.taskId,mentorName:row.mentorName,onClose:close,onExam:()=>{if(closed)return;closed=true;frame.remove();onExam();}});}catch(e){close();}};
+  script.onload=()=>{if(!closed)try{w.ValcrestHostedArcanePresenter.mountLesson({taskId:row.taskId,mentorName:row.mentorName,lecture:!lehreGelesen(row.taskId),onRead:()=>lehreGelesen(row.taskId,true),onClose:close,onExam:()=>{if(closed)return;closed=true;frame.remove();onExam();}});}catch(e){close();}};
   script.onerror=close;d.head.append(script);
  },{once:true});
  frame.src=new URL('integration/arcane-research/core/index.html',document.baseURI).href;root.replaceChildren(frame);return {dispose:close};
@@ -1286,7 +1288,12 @@ function kDuelEnd(win){const c=C(),d=c.duel,h=H(),ch=[],L=LZ(),ms=mySchool();S.c
  else{S.lturn.done=1;if(win){L.wins++;lzPts(ms,40,ch);lzEhre(5,ch);gainXP(150,ch);addRep('Silberne Lanze',5);const it=makeItem(pick(['langschwert','turmschild','speer','kettenhemd']),2);S.inv.items.push(it);autoPlace(it);ch.push(['Turnierpreis: '+itemName(it),1]);S.memory.push('Der Held hat das Lanzenturnier gewonnen.');txt=`Lanzenturnier gewonnen! Finale gegen ${d.name}.`}else{lzPts(ms,5,ch);txt=`Im Finale des Lanzenturniers gegen ${d.name} unterlegen.`}}
  S.log.push({who:'sys',text:txt,chips:ch});save();render();dm({kind:'duel',text:txt,combatFinale:gCombat2Finale(c)})}
 function lanzeApply(j,ch){if(!knappeL())return;const L=LZ();if(j.ehre){const v=clamp(Math.round(num(j.ehre)),-10,10);if(v){lzEhre(v,ch);if(v>0)lzPts(mySchool(),v,null)}}if(j.gunst&&HOUSES[j.gunst]&&!L.gunst){L.gunst=j.gunst;court().houses[j.gunst]=(court().houses[j.gunst]||0)+5;ch.push(['Gunst von '+HOUSES[j.gunst][0],1])}if(j.ritterschlag===true&&!L.ritter&&STY().arc.act>=2){L.ritter=true;L.ehre=Math.max(L.ehre,90);ch.push(['Ritterschlag!',1])}}
-function lanzeFx(m){if(!knappeL()||!S.lanze)return;const L=S.lanze;{const p=wegHaltung();if(p)addFx(m,{wdmg:p})}wegFx(m);{const p=heiligPct();if(p)m.elPct.licht=(m.elPct.licht||0)+p}for(let i=1;i<=L.rank;i++)addFx(m,LRANKS[i][3]);if(L.horse.bond>=30)m.init+=1;if(L.horse.bond>=60)m.init+=1;if(L.oculus?.[3])for(const k of['Wahrnehmung','Überleben'])m.checks[k]=(m.checks[k]||0)+1;for(const [k,sk] of [['lager','Überleben'],['gefaehrte','Tierkunde'],['pfeile','Wahrnehmung']])if(L.wildnis?.[k]?.[3])m.checks[sk]=(m.checks[sk]||0)+1;for(const [k,sk] of [['siegel','Arkanes Wissen'],['reliquie','Nachforschung'],['gericht','Einblick']])if(L.kirche?.[k]?.[3])m.checks[sk]=(m.checks[sk]||0)+1;for(const [k,sk] of [['exorzismus','Religion'],['fenster','Einblick'],['wasser','Medizin'],['hand','Überzeugen'],['zeugen','Nachforschung'],['eskorte','Einschüchtern'],['befehle','Tierkunde'],['himmel','Überleben'],['bestie','Natur'],['schulen','Athletik'],['echo','Einblick'],['aura','Medizin'],['weihe','Religion'],['schrift','Geschichte'],['beute','Überleben'],['widerspruch','Überzeugen'],['leerehand','Akrobatik'],['feld','Überleben']])if(L.proben?.[k]?.[3])m.checks[sk]=(m.checks[sk]||0)+1;if(L.boten?.[4])m.checks.Gassenwissen=(m.checks.Gassenwissen||0)+1;if(L.proben?.anker?.[3])m.save=(m.save||0)+1;if(L.tjost?.[3])m.checks.Tierkunde=(m.checks.Tierkunde||0)+1;if(L.jagd?.feuer?.[3])m.checks['Überleben']=(m.checks['Überleben']||0)+1;if(L.jagd?.schuss?.[3])m.init+=1;if(L.jagd?.faehrte?.[3])m.checks.Tierkunde=(m.checks.Tierkunde||0)+1;if(L.wache?.[3])m.checks.Religion=(m.checks.Religion||0)+1;if(L.jagd?.korb?.[3])m.checks.Natur=(m.checks.Natur||0)+1;if(L.jagd?.lauf?.[3])m.checks.Athletik=(m.checks.Athletik||0)+1}
+// Dauerboni aus den Übungen der Lanze: jede bestandene Übung zählt, je Fertigkeit aber höchstens +2 (Entscheidung 144).
+const UEBUNG_MAX=2,UEBUNG_SK=[['wildnis',{lager:'Überleben',gefaehrte:'Tierkunde',pfeile:'Wahrnehmung'}],['kirche',{siegel:'Arkanes Wissen',reliquie:'Nachforschung',gericht:'Einblick'}],['jagd',{feuer:'Überleben',faehrte:'Tierkunde',korb:'Natur',lauf:'Athletik'}],['proben',{exorzismus:'Religion',fenster:'Einblick',wasser:'Medizin',hand:'Überzeugen',zeugen:'Nachforschung',eskorte:'Einschüchtern',befehle:'Tierkunde',himmel:'Überleben',bestie:'Natur',schulen:'Athletik',echo:'Einblick',aura:'Medizin',weihe:'Religion',schrift:'Geschichte',beute:'Überleben',widerspruch:'Überzeugen',leerehand:'Akrobatik',feld:'Überleben'}]];
+function lanzeUebung(L=S.lanze){const n={},p=(k,ok)=>{if(ok)n[k]=(n[k]||0)+1};p('Wahrnehmung',L?.oculus?.[3]);p('Überleben',L?.oculus?.[3]);for(const [f,l] of UEBUNG_SK)for(const [k,sk] of Object.entries(l))p(sk,L?.[f]?.[k]?.[3]);p('Gassenwissen',L?.boten?.[4]);p('Tierkunde',L?.tjost?.[3]);p('Religion',L?.wache?.[3]);return n}
+// Meldung nach Prüfung III: ehrlich sagen, wenn die Grenze schon erreicht ist
+const uebungText=t=>{const voll=Object.entries(lanzeUebung()).filter(([k,n])=>n>UEBUNG_MAX&&t.includes(k)&&/dauerhaft/.test(t)).map(([k])=>k);return voll.length?t+' ('+voll.join(' und ')+': mehr als +'+UEBUNG_MAX+' geben die Übungen nicht.)':t};
+function lanzeFx(m){if(!knappeL()||!S.lanze)return;const L=S.lanze;{const p=wegHaltung();if(p)addFx(m,{wdmg:p})}wegFx(m);{const p=heiligPct();if(p)m.elPct.licht=(m.elPct.licht||0)+p}for(let i=1;i<=L.rank;i++)addFx(m,LRANKS[i][3]);if(L.horse.bond>=30)m.init+=1;if(L.horse.bond>=60)m.init+=1;for(const [sk,n] of Object.entries(lanzeUebung(L)))m.checks[sk]=(m.checks[sk]||0)+Math.min(UEBUNG_MAX,n);if(L.proben?.anker?.[3])m.save=(m.save||0)+1;if(L.jagd?.schuss?.[3])m.init+=1}
 /* ---- Gelebte Tugend (decision 134). The rules module knows deeds and numbers; the host binds them to one committed turn. ---- */
 let TUG=null,EID=null,WEG=null;
 async function tugendEnsure(){if(TUG||!S?.hero||!knappeL())return;try{const [t,e,w]=await Promise.all([import(new URL('integration/squire/virtue-deeds.mjs',document.baseURI).href),import(new URL('integration/squire/oath-crisis.mjs',document.baseURI).href),import(new URL('integration/squire/scheideweg.mjs',document.baseURI).href)]);EID=e;WEG=w;TUG=t}catch(e){dmGuardLog('tugend','Regeln der gelebten Tugend nicht geladen')}}
@@ -1375,7 +1382,7 @@ function wegTat(tat,a,ch){
  const L=LZ(),text=a.say||a.text||'';if(tat===WEG.EIGEN){if(a.rollOk===false)return;L.weg=WEG.merke(L.weg,{id:a._eid,tag:S.day,text});ch.push(['Nach eigener Überzeugung gehandelt',1]);return}
  if(eidPhase()!==5||!tat)return;const r=WEG.tat(L.weg,{tat,tag:S.day,id:a._eid});if(!r.schritt)return;const vor=wegStand();L.weg=r.next;
  if(r.gewechselt){wegLog('Du hast es ausgesprochen. Zum ersten Mal seit Langem willst du zurück.',1,'Der Held kehrt um und lebt jetzt als Büßer.');ch.push(['Der Büßer: Bekenntnis',1]);return}
- ch.push([vor.station===0?'Bekenntnis abgelegt':`Dienst ohne Abzeichen: ${r.next.dienst.length} von ${WEG.DIENSTTAGE}`,1]);if(r.next.station!==vor.station)wegLog(vor.station===0?'Du hast es zugegeben, ohne Ausrede. Es ist nicht verziehen, aber es ist wahr.':'Drei Tage hast du geholfen, und keiner kennt deinen Namen. In der Kapelle brennt noch Licht.',1,'Buße des Helden: '+WEG.STATIONEN[vor.station].name+' ist getan.')}
+ ch.push([vor.station===0?'Bekenntnis abgelegt':`Dienst ohne Abzeichen: ${r.next.dienst.length} von ${WEG.DIENSTTAGE}`,1]);if(r.next.station!==vor.station)wegLog(vor.station===0?'Du hast es zugegeben, ohne Ausrede. Es ist nicht verziehen, aber es ist wahr.':'Sieben Tage hast du geholfen, und keiner kennt deinen Namen. In der Kapelle brennt noch Licht.',1,'Buße des Helden: '+WEG.STATIONEN[vor.station].name+' ist getan.')}
 function wegBruch(ch){if(eidPhase()!==5)return;const n=WEG.rueckschlag(S.lanze.weg);if(n){S.lanze.weg=n;ch.push([`Dienst ohne Abzeichen: zurück auf ${n.dienst.length} von ${WEG.DIENSTTAGE}`,0])}}
 function wegWeihe(stage,round){if(!WEG||eidPhase()!==5)return'';const n=WEG.weihe(S.lanze.weg,stage,round.taken|0);if(!n)return'';const r=tx('scheideweg-weihe:'+S.day+':'+S.persist.revision,{stage},()=>{S.lanze.weg=n;wegLog('Der Morgen graut. Du hast gewacht und nichts genommen.',1,'Der Held hat die Nachtwache der erneuten Weihe gehalten.');return stage});if(r.status!=='ok')return'';U.mc=null;save();return'Die erneute Weihe ist vollbracht. Du darfst deinen Eid noch einmal sprechen.'}
 function wegPrompt(){const s=wegStand(),st=WEG.STATIONEN[s.station],b=EID.lage(S.lanze.krise).brueche.find(x=>x.id===s.bruch),k='\nOHNE EID: Der Held hat seinen Paladineid selbst niedergelegt. Er ist deshalb nicht böse, behält alle Zauber und bekommt durch die Erzählung keine neue Macht. Andere erfahren es nach und nach. Erfinde keine weiteren Wege und keine neuen Kräfte.';
@@ -1395,7 +1402,7 @@ function wegModal(){
  if(s.route==='penitent'){const st=WEG.STATIONEN[s.station];return`<h2>Der Büßer</h2><ol class="weg-stationen">${WEG.STATIONEN.map((x,i)=>`<li class="${i<s.station?'fertig':i===s.station?'jetzt':''}"><b>${x.name}</b>${i===s.station?`<br><span class="small">${x.text}</span>`:''}${i===1&&s.station===1?`<br><span class="small mute">${s.dienst.length} von ${WEG.DIENSTTAGE} Tagen</span>`:''}</li>`).join('')}</ol>${s.station===0?`<p class="small mute">Wem willst du es bekennen? Wähle, worum es geht.</p><div class="opts">${brueche('bekenne')}</div>`:s.station===2?'<p class="small mute">Die Nachtwache findest du auf dem Kronhügel im Liber Disciplinae unter Kirchliches Grundwissen.</p>':s.station===3?`<div class="opts">${wegKnopf('schwur','Den Eid noch einmal sprechen','Danach bist du wieder Paladin, und dein Eid ist noch nicht heil')}</div>`:''}${s.eigenerweg?`<div class="opts">${wegKnopf('eigener','Den eigenen Weg gehen','Du hast wieder nach eigener Überzeugung gehandelt')}</div>`:''}<button data-a="close">Schließen</button>`}
  if(WEG.DUNKEL[s.route])return wegDunkelModal(s,brueche);
  if(!s.grundsaetze.length)return`<h2>Drei Sätze</h2><p>Kein Orden gibt sie dir vor. Wähle drei und schreibe sie so, wie du sie sagen würdest.</p><div class="weg-saetze">${Object.entries(TUG.TUGENDEN).map(([k,n])=>`<div><label><input type="checkbox" data-satz="${k}"> <b>${n}</b></label><textarea rows="2" maxlength="90" data-satztext="${k}" aria-label="Grundsatz zu ${n}">${WEG.VORSCHLAG[k]}</textarea></div>`).join('')}</div><button class="pri" data-a="lz" data-v="tugend:w:saetze">Daran will ich mich halten</button> <button data-a="close">Später</button>`;
- const h=wegHaltung(),m=TUG.stand(S.lanze.tugend).stand.living;return`<h2>Der Eidlose</h2><ul class="weg-liste">${s.grundsaetze.map(g=>`<li>„${esc(g.text)}“<br><span class="small mute">${TUG.TUGENDEN[g.tugend]} ${m[g.tugend]}</span></li>`).join('')}</ul><p class="small">Wer hält, was er sich selbst verspricht, schlägt sicherer zu: im Schnitt ab 60 <b>+1</b>, ab 70 <b>+2</b>, ab 80 <b>+3</b> Waffenschaden. Jetzt: <b>+${h}</b>.</p><details><summary class="small weg-um">Umkehren</summary><p class="small mute">Du kannst den Weg des Büßers gehen. Er beginnt mit einem Bekenntnis.</p><div class="opts">${brueche('bekenne')}</div></details><button data-a="close">Schließen</button>`}
+ const h=wegHaltung(),m=TUG.stand(S.lanze.tugend).stand.living;return`<h2>Der Eidlose</h2><ul class="weg-liste">${s.grundsaetze.map(g=>`<li>„${esc(g.text)}“<br><span class="small mute">${TUG.TUGENDEN[g.tugend]} ${m[g.tugend]}</span></li>`).join('')}</ul><p class="small">Wer hält, was er sich selbst verspricht, schlägt sicherer zu: im Schnitt ab 60 <b>+2</b>, ab 70 <b>+4</b>, ab 80 <b>+6</b> Waffenschaden. Jetzt: <b>+${h}</b>.</p><details><summary class="small weg-um">Umkehren</summary><p class="small mute">Du kannst den Weg des Büßers gehen. Er beginnt mit einem Bekenntnis.</p><div class="opts">${brueche('bekenne')}</div></details><button data-a="close">Schließen</button>`}
 const WEG_ZEICHEN={shadow:'<circle cx="32" cy="32" r="12.5"/><circle class="loch" cx="36.5" cy="29.5" r="11"/>',blood:'<path d="M32 14C38 24 44 30 44 38a12 12 0 0 1-24 0C20 30 26 24 32 14Z"/><path class="loch" d="M26 38a6 6 0 0 0 5 6"/>',void:'<circle class="ring" cx="32" cy="32" r="13"/><circle class="loch" cx="32" cy="32" r="8"/>'};
 const wegZeichen=r=>WEG_ZEICHEN[r]?`<svg class="eid-zeichen weg-${r}" viewBox="0 0 64 68" aria-hidden="true"><path class="schild" d="M32 3C41 9 51 11 59 11C60 36 52 55 32 65C12 55 4 36 5 11C13 11 23 9 32 3Z"/><g class="zeichen">${WEG_ZEICHEN[r]}</g></svg>`:eidZeichen(4);
 const wegErinnerungen=s=>[...new Set((S.memory||[]).filter(x=>!/Eid|Der Held (ist tiefer|geht den Weg|hat seinen Paladineid)/.test(x)))].map(x=>({x,k:WEG.kurz(x)})).filter(e=>e.k.length>=4&&!s.verblasst.some(v=>v.text===e.k)).slice(-8).reverse();
@@ -2110,7 +2117,7 @@ function squirePracticeRender(q){
  if(!squirePracticeAllowed()||q!==squirePracticeSession||q.owner!==S)return;
  if(q.zurueck){if(!q.lesson)Object.assign(q,q.zurueck);q.zurueck=null}
  const close='<button data-a="close">Schließen</button>',btn=squirePracticeButton;
- const note='<p class="small mute">Freie Lehrübung. Keine EP, Freischaltungen oder Spielzeitkosten. Bestandene Übungen können freiwillig im bestehenden Lernregister vermerkt werden.</p>';
+ const note='<p class="small mute">Freie Lehrübung. Keine EP, Freischaltungen oder Spielzeitkosten. Bestandene Übungen können freiwillig im bestehenden Lernregister vermerkt werden. Dauerboni aus den Prüfungsspielen zählen je Fertigkeit höchstens +2.</p>';
  let body='<h2>Liber Disciplinae</h2>'+note+'<div data-squire-practice="active">';
  if(!q.lesson){
   const sections=[['practice','Waffen- und Wildnisprüfungen'],['wild','Natur- und Überlebenskunde'],['church','Kirchliches Grundwissen'],['philosophy','Philosophie und Tugenden']];
@@ -2202,7 +2209,7 @@ function squirePracticeAction(v){
 
 /* Oculus Venatoris (decision 98): hidden-object examination of the hunters. The module
  * shows the picture and judges the round; access, reward and save stay here. */
-const OCULUS_EP=[30,60,100];
+const OCULUS_EP=[15,30,50];
 const oculusPassed=()=>[1,2,3].filter(k=>S?.lanze?.oculus?.[k]);
 function squireOculusReward(q,stage,round){
  if(q!==squirePracticeSession||q.owner!==S||!squirePracticeAllowed()||![1,2,3].includes(stage)||round?.status!=='passed'||round.mode!=='exam'||round.stage.id!==stage)return'Der Spielstand hat sich geändert. Diese Prüfung zählt nicht.';
@@ -2215,7 +2222,7 @@ function squireOculusReward(q,stage,round){
  if(r.status!=='ok')return'Die Prüfung konnte nicht gespeichert werden. Bitte öffne die Werkstatt erneut.';
  q.revision=S.persist.revision;U.mc=null;save();
  const t='Oculus Venatoris: Prüfung '+['I','II','III'][stage-1]+' bestanden.';S.log.push({who:'sys',text:t+(stage===3?' Du trägst nun das Auge des Jägers: Wahrnehmung und Überleben +1.':'')});
- return t+' '+ch.map(c=>c[0]).join(' · ')+(stage===3?' · Auge des Jägers: Wahrnehmung und Überleben dauerhaft +1.':'');
+ return t+' '+ch.map(c=>c[0]).join(' · ')+(stage===3?uebungText(' · Auge des Jägers: Wahrnehmung und Überleben dauerhaft +1.'):'');
 }
 async function squireOculusOpen(q){
  modal('<h2>Oculus Venatoris</h2><div data-squire-practice="active" data-squire-oculus><p>Wird geladen …</p></div><div class="row"><button data-a="close">Schließen</button></div>');
@@ -2229,7 +2236,7 @@ async function squireOculusOpen(q){
 }
 /* Meisterschuss (decision 99): bow examination. Same division as the Oculus: the module
  * plays and judges, access, reward and save stay here. */
-const BOW_EP=[30,60,100],BOW_MAST=[10,15,20],BOW_TECH={2:'Doppelschuss auf zwei Ziele',3:'Pfeilregen'};
+const BOW_EP=[15,30,50],BOW_MAST=[10,15,20],BOW_TECH={2:'Doppelschuss auf zwei Ziele',3:'Pfeilregen'};
 const bowPassed=()=>[1,2,3].filter(k=>S?.lanze?.bogen?.[k]);
 function squireBowReward(q,stage,results,tasks){
  const own=tasks.filter(t=>t.stage===stage).map(t=>t.id);
@@ -2310,7 +2317,7 @@ async function alchemyOpen(){
  }catch(e){if(root.isConnected)root.textContent='Das Labor ist derzeit nicht verfügbar.';}
 }
 /* Jägerhandwerk (decision 100): fire, quick shooting, forest run; division as above. */
-const HUNT_EP=[20,40,60],HUNT_GAIN={feuer:'Sicheres Feuer: Überleben dauerhaft +1.',schuss:'Schnelle Hand: Initiative dauerhaft +1.',lauf:'Leichter Fuß: Athletik dauerhaft +1.',faehrte:'Fährtenleser: Tierkunde dauerhaft +1.',korb:'Kundiger Sammler: Natur dauerhaft +1.'};
+const HUNT_EP=[10,20,30],HUNT_GAIN={feuer:'Sicheres Feuer: Überleben dauerhaft +1.',schuss:'Schnelle Hand: Initiative dauerhaft +1.',lauf:'Leichter Fuß: Athletik dauerhaft +1.',faehrte:'Fährtenleser: Tierkunde dauerhaft +1.',korb:'Kundiger Sammler: Natur dauerhaft +1.'};
 const huntPassed=k=>[1,2,3].filter(n=>S?.lanze?.jagd?.[k]?.[n]);
 function squireHuntReward(q,kind,stage,round,name){
  if(q!==squirePracticeSession||q.owner!==S||!squirePracticeAllowed()||!Object.hasOwn(HUNT_GAIN,kind)||![1,2,3].includes(stage)||round?.status!=='passed'||round.game!==kind||round.stage!==stage)return'Der Spielstand hat sich geändert. Diese Prüfung zählt nicht.';
@@ -2322,7 +2329,7 @@ function squireHuntReward(q,kind,stage,round,name){
  },{rev:S.persist.revision});
  if(r.status!=='ok')return'Die Prüfung konnte nicht gespeichert werden. Bitte öffne die Werkstatt erneut.';
  q.revision=S.persist.revision;U.mc=null;save();
- const text=name+': Prüfung '+['I','II','III'][stage-1]+' bestanden.',gain=stage===3?' '+HUNT_GAIN[kind]:'';S.log.push({who:'sys',text:text+gain});return text+' '+ch.map(c=>c[0]).join(' · ')+(gain?' ·'+gain:'');
+ const text=name+': Prüfung '+['I','II','III'][stage-1]+' bestanden.',gain=stage===3?' '+uebungText(HUNT_GAIN[kind]):'';S.log.push({who:'sys',text:text+gain});return text+' '+ch.map(c=>c[0]).join(' · ')+(gain?' ·'+gain:'');
 }
 async function squireHuntOpen(q){
  modal('<h2>Jägerhandwerk</h2><div data-squire-practice="active" data-squire-hunt><p>Wird geladen …</p></div><div class="row"><button data-a="close">Schließen</button></div>');
@@ -2336,7 +2343,7 @@ async function squireHuntOpen(q){
 }
 /* Nachtwache (decision 105): vigil against the shadows. The choices are noted for the later oath
  * and crisis rules; they have no effect outside the vigil. */
-const VIGIL_EP=[30,60,100,100];
+const VIGIL_EP=[15,30,50,50];
 const vigilPassed=()=>[1,2,3,4].filter(n=>S?.lanze?.wache?.[n]);
 function squireVigilReward(q,stage,round){
  if(q!==squirePracticeSession||q.owner!==S||!squirePracticeAllowed()||![1,2,3,4].includes(stage)||round?.status!=='passed'||round.game!=='wache'||round.stage!==stage)return'Der Spielstand hat sich geändert. Diese Prüfung zählt nicht.';
@@ -2349,7 +2356,7 @@ function squireVigilReward(q,stage,round){
  },{rev:S.persist.revision});
  if(r.status!=='ok')return'Die Prüfung konnte nicht gespeichert werden. Bitte öffne die Werkstatt erneut.';
  q.revision=S.persist.revision;U.mc=null;save();
- const text='Nachtwache: Prüfung '+['I','II','III','IV'][stage-1]+' bestanden.',gain=stage===3?' Standhaft im Glauben: Religion dauerhaft +1.':'';S.log.push({who:'sys',text:text+gain});return text+' '+ch.map(c=>c[0]).join(' · ')+(gain?' ·'+gain:'')+(weihe?' · '+weihe:'');
+ const text='Nachtwache: Prüfung '+['I','II','III','IV'][stage-1]+' bestanden.',gain=stage===3?uebungText(' Standhaft im Glauben: Religion dauerhaft +1.'):'';S.log.push({who:'sys',text:text+gain});return text+' '+ch.map(c=>c[0]).join(' · ')+(gain?' ·'+gain:'')+(weihe?' · '+weihe:'');
 }
 async function squireVigilOpen(q){
  modal('<h2>Nachtwache</h2><div data-squire-practice="active" data-squire-vigil><p>Wird geladen …</p></div><div class="row"><button data-a="close">Schließen</button></div>');
@@ -2362,7 +2369,7 @@ async function squireVigilOpen(q){
  }catch(e){if(root.isConnected)root.textContent='Die Prüfung ist derzeit nicht verfügbar.';}
 }
 /* Lager, Tiergefährte, Pfeile (decision 111); division as above. */
-const WILD_EP=[20,40,60],WILD_KEYS=['lager','gefaehrte','pfeile'];
+const WILD_EP=[10,20,30],WILD_KEYS=['lager','gefaehrte','pfeile'];
 const wildPassed=k=>[1,2,3].filter(n=>S?.lanze?.wildnis?.[k]?.[n]);
 function squireWildReward(q,kind,stage,round,game){
  if(q!==squirePracticeSession||q.owner!==S||!squirePracticeAllowed()||!WILD_KEYS.includes(kind)||![1,2,3].includes(stage)||round?.status!=='passed'||round.game!==kind||round.stage!==stage)return'Der Spielstand hat sich geändert. Diese Prüfung zählt nicht.';
@@ -2374,7 +2381,7 @@ function squireWildReward(q,kind,stage,round,game){
  },{rev:S.persist.revision});
  if(r.status!=='ok')return'Die Prüfung konnte nicht gespeichert werden. Bitte öffne die Werkstatt erneut.';
  q.revision=S.persist.revision;U.mc=null;save();
- const text=game.name+': Prüfung '+['I','II','III'][stage-1]+' bestanden.',gain=stage===3?' '+game.gain:'';S.log.push({who:'sys',text:text+gain});return text+' '+ch.map(c=>c[0]).join(' · ')+(gain?' ·'+gain:'');
+ const text=game.name+': Prüfung '+['I','II','III'][stage-1]+' bestanden.',gain=stage===3?' '+uebungText(game.gain):'';S.log.push({who:'sys',text:text+gain});return text+' '+ch.map(c=>c[0]).join(' · ')+(gain?' ·'+gain:'');
 }
 async function squireWildOpen(q){
  modal('<h2>Prüfungen der Wildnis</h2><div data-squire-practice="active" data-squire-wild><p>Wird geladen …</p></div><div class="row"><button data-a="close">Schließen</button></div>');
@@ -2387,7 +2394,7 @@ async function squireWildOpen(q){
  }catch(e){if(root.isConnected)root.textContent='Die Prüfung ist derzeit nicht verfügbar.';}
 }
 /* Bannsiegel, Reliquien, Gericht (decision 110). The verdicts are noted like the vigil's choices. */
-const CHURCH_EP=[20,40,60],CHURCH_KEYS=['siegel','reliquie','gericht'];
+const CHURCH_EP=[10,20,30],CHURCH_KEYS=['siegel','reliquie','gericht'];
 const churchPassed=k=>[1,2,3].filter(n=>S?.lanze?.kirche?.[k]?.[n]);
 function squireChurchReward(q,kind,stage,round,game){
  if(q!==squirePracticeSession||q.owner!==S||!squirePracticeAllowed()||!CHURCH_KEYS.includes(kind)||![1,2,3].includes(stage)||round?.status!=='passed'||round.game!==kind||round.stage!==stage)return'Der Spielstand hat sich geändert. Diese Prüfung zählt nicht.';
@@ -2399,7 +2406,7 @@ function squireChurchReward(q,kind,stage,round,game){
  },{rev:S.persist.revision});
  if(r.status!=='ok')return'Die Prüfung konnte nicht gespeichert werden. Bitte öffne die Werkstatt erneut.';
  q.revision=S.persist.revision;U.mc=null;save();
- const text=game.name+': Prüfung '+['I','II','III'][stage-1]+' bestanden.',gain=stage===3?' '+game.gain:'';S.log.push({who:'sys',text:text+gain});return text+' '+ch.map(c=>c[0]).join(' · ')+(gain?' ·'+gain:'');
+ const text=game.name+': Prüfung '+['I','II','III'][stage-1]+' bestanden.',gain=stage===3?' '+uebungText(game.gain):'';S.log.push({who:'sys',text:text+gain});return text+' '+ch.map(c=>c[0]).join(' · ')+(gain?' ·'+gain:'');
 }
 async function squireChurchOpen(q){
  modal('<h2>Prüfungen der Kirche</h2><div data-squire-practice="active" data-squire-church><p>Wird geladen …</p></div><div class="row"><button data-a="close">Schließen</button></div>');
@@ -2412,7 +2419,7 @@ async function squireChurchOpen(q){
  }catch(e){if(root.isConnected)root.textContent='Die Prüfung ist derzeit nicht verfügbar.';}
 }
 /* Wahrer Name, Rosenfenster, reines Wasser (decision 125); division as above. */
-const TRIAL_EP=[20,40,60],TRIAL_KEYS=['exorzismus','fenster','wasser'],VIRTUE_KEYS=['hand','zeugen','eskorte','anker','leerehand'],MASTER_KEYS={wild:['befehle','himmel','bestie'],practice:['schulen'],church:['echo','aura','weihe','schrift']},COURAGE_KEYS=['beute','widerspruch'],FIELD_KEYS=['feld'];
+const TRIAL_EP=[10,20,30],TRIAL_KEYS=['exorzismus','fenster','wasser'],VIRTUE_KEYS=['hand','zeugen','eskorte','anker','leerehand'],MASTER_KEYS={wild:['befehle','himmel','bestie'],practice:['schulen'],church:['echo','aura','weihe','schrift']},COURAGE_KEYS=['beute','widerspruch'],FIELD_KEYS=['feld'];
 const trialPassed=k=>[1,2,3].filter(n=>S?.lanze?.proben?.[k]?.[n]);
 function squireTrialReward(q,kind,stage,round,game){
  if(q!==squirePracticeSession||q.owner!==S||!squirePracticeAllowed()||![...TRIAL_KEYS,...VIRTUE_KEYS,...COURAGE_KEYS,...FIELD_KEYS,...Object.values(MASTER_KEYS).flat()].includes(kind)||![1,2,3].includes(stage)||round?.status!=='passed'||round.game!==kind||round.stage!==stage)return'Der Spielstand hat sich geändert. Diese Prüfung zählt nicht.';
@@ -2424,7 +2431,7 @@ function squireTrialReward(q,kind,stage,round,game){
  },{rev:S.persist.revision});
  if(r.status!=='ok')return'Die Prüfung konnte nicht gespeichert werden. Bitte öffne die Werkstatt erneut.';
  q.revision=S.persist.revision;U.mc=null;save();
- const text=game.name+': Prüfung '+['I','II','III'][stage-1]+' bestanden.',gain=stage===3?' '+game.gain:'';S.log.push({who:'sys',text:text+gain});return text+' '+ch.map(c=>c[0]).join(' · ')+(gain?' ·'+gain:'');
+ const text=game.name+': Prüfung '+['I','II','III'][stage-1]+' bestanden.',gain=stage===3?' '+uebungText(game.gain):'';S.log.push({who:'sys',text:text+gain});return text+' '+ch.map(c=>c[0]).join(' · ')+(gain?' ·'+gain:'');
 }
 async function squireTrialOpen(q,section){
  const church=section==='church';modal('<h2>'+(church?'Name und Licht':'Das reine Wasser')+'</h2><div data-squire-practice="active" data-squire-trial><p>Wird geladen …</p></div><div class="row"><button data-a="close">Schließen</button></div>');
@@ -2481,7 +2488,7 @@ async function squireFieldOpen(q){
  }catch(e){if(root.isConnected)root.textContent='Die Prüfung ist derzeit nicht verfügbar.';}
 }
 /* Botenritt (decision 126): the rules module judges the ride, the host pays once per quarter and keeps the best time. */
-const RIDE_EP=[25,40,60,90];
+const RIDE_EP=[13,20,30,45];
 const rideDone=()=>[1,2,3,4].filter(n=>S?.lanze?.boten?.[n]);
 // The same save always hides the gust in the same quarter; nothing has to be stored for it.
 const rideWind=()=>{if(echoOwned('windross'))return null;const t=H().name+'|'+LZ().horse.n+'|'+LZ().knight[0];let n=2166136261;for(let i=0;i<t.length;i++)n=Math.imul(n^t.charCodeAt(i),16777619)>>>0;return (n^n>>>15)>>>0};
@@ -2521,7 +2528,7 @@ async function squireRideOpen(q){
  }catch(e){if(root.isConnected)root.textContent='Der Botenritt ist derzeit nicht verfügbar.';}
 }
 /* Lanzenstechen (decision 109): three runs with the lance; division as above. */
-const TILT_EP=[30,60,100],TILT_MAST=[10,15,20];
+const TILT_EP=[15,30,50],TILT_MAST=[10,15,20];
 const tiltPassed=()=>[1,2,3].filter(n=>S?.lanze?.tjost?.[n]);
 function squireTiltReward(q,stage,round){
  if(q!==squirePracticeSession||q.owner!==S||!squirePracticeAllowed()||![1,2,3].includes(stage)||round?.status!=='passed'||round.game!=='tjost'||round.stage!==stage||round.runs.length!==3)return'Der Spielstand hat sich geändert. Diese Prüfung zählt nicht.';
@@ -2533,7 +2540,7 @@ function squireTiltReward(q,stage,round){
  },{rev:S.persist.revision});
  if(r.status!=='ok')return'Die Prüfung konnte nicht gespeichert werden. Bitte öffne die Werkstatt erneut.';
  q.revision=S.persist.revision;U.mc=null;save();
- const text='Lanzenstechen: Prüfung '+['I','II','III'][stage-1]+' bestanden.',gain=stage===3?' Fest im Sattel: Tierkunde dauerhaft +1.':'';S.log.push({who:'sys',text:text+gain});return text+' '+ch.map(c=>c[0]).join(' · ')+(gain?' ·'+gain:'');
+ const text='Lanzenstechen: Prüfung '+['I','II','III'][stage-1]+' bestanden.',gain=stage===3?uebungText(' Fest im Sattel: Tierkunde dauerhaft +1.'):'';S.log.push({who:'sys',text:text+gain});return text+' '+ch.map(c=>c[0]).join(' · ')+(gain?' ·'+gain:'');
 }
 async function squireTiltOpen(q){
  modal('<h2>Lanzenstechen</h2><div data-squire-practice="active" data-squire-tilt><p>Wird geladen …</p></div><div class="row"><button data-a="close">Schließen</button></div>');
@@ -2546,7 +2553,7 @@ async function squireTiltOpen(q){
  }catch(e){if(root.isConnected)root.textContent='Die Prüfung ist derzeit nicht verfügbar.';}
 }
 /* Waffengang (decision 102): duel with the masters; division as above. */
-const DUEL_EP=[30,60,100],DUEL_MAST=[['klinge',10],['wucht',15],['schild',20]],DUEL_TECH={2:'Binden und Stoßen',3:'Meisterhieb'};
+const DUEL_EP=[15,30,50],DUEL_MAST=[['klinge',10],['wucht',15],['schild',20]],DUEL_TECH={2:'Binden und Stoßen',3:'Meisterhieb'};
 const duelPassed=()=>[1,2,3].filter(k=>S?.lanze?.duell?.[k]);
 function squireDuelReward(q,stage,round){
  if(q!==squirePracticeSession||q.owner!==S||!squirePracticeAllowed()||![1,2,3].includes(stage)||round?.status!=='passed'||round.stage!==stage||round.foe>0)return'Der Spielstand hat sich geändert. Diese Prüfung zählt nicht.';
