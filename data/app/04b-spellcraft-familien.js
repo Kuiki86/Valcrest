@@ -384,6 +384,8 @@ ALLY_KINDS.summon={act:(c,a,st)=>spellcraftPairRun(c,'scSummon',a,()=>spellcraft
  noWeaponConditions:(c)=>c.scSummon?.key==='tiergeist',
  hurt:(c,a,n,el)=>{const K=c.scSummon?.key;if(K==='tiergeist'&&el==='phys')return Math.max(1,Math.floor(n/2));if(K==='todesgriff'&&el==='licht')return n*2;return n},
  down:c=>{spellcraftPairSettle(c,'scSummon')}};
+// The ranger's companion (decision 147): no summoning, no concentration, nobody reaches the falcon.
+ALLY_KINDS.tier={act:(c,a,st)=>tierHandelt(c,a,st),targetable:(c,a)=>a.art!=='tier:falke',down:(c,a)=>{S.flags.tierWund=1;U.mc=null;return `${a.name} bricht verletzt aus dem Kampf aus. Bis zum nächsten Schlaf braucht ${a.name} Ruhe.`}};
 // Hazard fields under the creature (same exposure as hero and enemies).
 // Start of the creature's action: damage over time, then whether it may act.
 /* Decision 80: Ätherischer Impuls (005). Original geometry/ranks, native collisions.
