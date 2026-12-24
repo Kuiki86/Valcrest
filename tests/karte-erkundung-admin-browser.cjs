@@ -31,6 +31,13 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    assert.equal(await page.locator('.vk-dist.vk-hero').innerText().then(t=>t.replace(/!/g,'').trim()),'Die Gosse','the map shows where the hero is');
    const hidden=await page.evaluate(()=>ValcrestPlaces.rows.filter(r=>r.e>=3&&r.e<=5&&document.querySelector('[data-geo-place="'+r.id+'"]')&&!ValcrestMapReveal.visible(S.mapDiscovery,geoRevealFacts()).some(v=>v.id===r.id)).map(r=>r.id));
    assert.deepEqual(hidden,[],'undiscovered and secret places stay hidden');
+   // The same for every level, every building and the search.
+   const secret=await page.evaluate(()=>{const known=new Set(ValcrestMapReveal.visible(S.mapDiscovery,geoRevealFacts()).map(r=>r.id)),out=[],look=w=>{for(const e of document.querySelectorAll('[data-geo-place]')){const r=ValcrestPlaces.get(e.dataset.geoPlace);if(!known.has(r.id)&&!(r.u===undefined&&r.e<=2||r.u===1&&r.e===1)&&!geoMapEvents().some(x=>x.id===r.id))out.push(w+' '+r.id)}};look('city');const st=ValcrestCityMap.state;
+    for(const f of [-1,-2,-3]){st.f=f;render();ValcrestCityMap.refresh?.();look('level'+f)}st.f=0;for(const m of Object.keys(ValcrestLevels.BAU))for(const f of ValcrestLevels.floors(m)){st.map=m;st.f=f;render();ValcrestCityMap.refresh?.();look(m+f)}st.map='';st.f=0;render();return out});
+   assert.deepEqual(secret,[],name+': nothing undiscovered is named');
+   const geheim=await page.evaluate(()=>{const known=new Set(ValcrestMapReveal.visible(S.mapDiscovery,geoRevealFacts()).map(r=>r.id));const r=ValcrestPlaces.rows.find(r=>r.e===5&&!known.has(r.id)&&r.u===undefined&&r.x!==undefined);return ValcrestPlaces.pick(r.n)});
+   await page.waitForSelector('[data-vk-find]');await page.fill('[data-vk-find]',geheim);assert.equal(await page.locator('[data-vk-go]').count(),0,'the search does not reveal '+geheim);await page.fill('[data-vk-find]','');
+   await page.waitForSelector('[data-geo-place]',{state:'attached'});
    // The list of known places opens on demand only; an entry leads to the map.
    await count('.vk-catalog',0,'the list is not shown permanently');
    await page.locator('[data-a="geoKnown"]').click();await page.waitForFunction(()=>document.querySelectorAll('.vk-catalog .vk-line').length>5);await page.locator('.vk-catalog [data-a="close"]').click();

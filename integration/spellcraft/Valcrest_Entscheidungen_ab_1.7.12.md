@@ -1914,3 +1914,15 @@ Vorbereitung auf den Test mit Kollegen. Grundlage ist die Durchsicht mit einem f
 Selbst festgelegt (bitte prüfen): die Texte zum Erzähler, das Prisma-Zeichen, das Schließen links.
 
 Test: `feinschliff-browser.cjs`. Teil 2 folgt: Karte, Handwerk, Tempel, Arena, Chronik, Kopfbereich.
+
+## 142 · Feinschliff der Oberfläche, Teil 2 (24.12.2026, Freigabe des Autors 09:46)
+
+- **Stadtkarte:** Die Freigabe für alle kam zeitgleich mit #380. Hier kommen größere Bedienflächen und die Prüfung dazu, dass Spieler auf keiner Ebene, in keinem Gebäude und in der Suche etwas Unentdecktes sehen.
+- **Kopfbereich:** Außerhalb der Geschichte ist er deutlich niedriger. Das Datum steht nur noch in der Geschichte und im ausgeklappten Kopf.
+- **Tempel und Arena:** Jeder Gott und jede Waffenart hat ein eigenes Zeichen, die Arena zeigt den Fortschritt als Balken.
+- **Handwerk:** Zu teure Zeilen bleiben lesbar, der Preis ist rot. Der Materialbeutel ist kürzer und klar beschrieben.
+- **Chronik:** Technische Szenennummern sieht nur `admin_dev`, ein leeres Beweisbrett erscheint nicht.
+
+Selbst festgelegt (bitte prüfen): Zeichen und Farben der zwölf Götter, das Datum nur in der Geschichte.
+
+Tests: `feinschliff-browser.cjs`, `karte-erkundung-admin-browser.cjs` (Spielersicht ohne Verrat). Symbole: game-icons.net, CC BY 3.0.
