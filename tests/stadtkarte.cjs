@@ -39,8 +39,12 @@ assert.equal(s('GIL-042'),'');assert.equal(s('GIL-042',{},{},false,['GIL-042']),
 assert.equal(dm.select({district:'steinbezirk',text:'Krämerei Holm'})[0].n,'Krämerei Holm');
 // Auslieferung.
 const html=require('./helpers/game-source.cjs').html(),sw=file('sw.js');
+// Wirksame Liste des Service Workers: jede Datei muss es geben, sonst lässt er sich nicht einrichten.
+const core=new Function('self','caches',sw+';return CORE')({addEventListener(){},registration:{scope:'http://x/'}},{});
+for(const p of core)assert(p==='./'||fs.existsSync(path.join(__dirname,'..',p)),p+' fehlt');
+for(const f of ['orte.js','stadtkarte.js'])assert(core.includes('data/locations/'+f),f+' fehlt im Service Worker');
 for(const f of ['orte.js','map-reveal.js','stadtkarte.js']){assert(html.includes('src="data/locations/'+f+'"'),f);assert(sw.includes('data/locations/'+f),f)}
 assert(html.indexOf('locations/orte.js')<html.indexOf('locations/map-reveal.js'));
 for(const n of ['uebersicht',1,2,3,4])assert(fs.existsSync(path.join(__dirname,'../img/stadtplan_'+n+'.webp')));assert(/^<svg/.test(file('data/locations/hoehenlinien.svg')));
-for(const f of ['map-ui.js','map-projection.js','campus-map.js','depth-sea-map.js','master-map.js'])assert(!html.includes(f)&&!sw.includes(f),f+' ist abgelöst');
+for(const f of ['map-ui.js','map-projection.js','campus-map.js','depth-sea-map.js','master-map.js'])assert(!html.includes(f)&&!core.some(p=>p.endsWith('/'+f)),f+' ist abgelöst');
 console.log('Stadtkarte: '+db.rows.length+' Orte in '+db.LANGS.length+' Sprachen, Register und Anzeige stimmen überein');
