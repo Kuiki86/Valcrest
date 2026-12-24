@@ -223,6 +223,8 @@ Der noch fehlende Schulleiter des Arkanums übernimmt zugleich die Rolle des For
 
 Persönlichkeiten, Hintergrundgeschichten, Dialoge und Lehrmethoden bauen auf den vorhandenen Figurenprofilen und den globalen Personality- und Behavior-Engines auf. Assistenten, Novizen, Gastgelehrte und Bewohner Kronstadts können praktische Aufträge und fachübergreifende Projekte beisteuern. Jorin und Mira können als wiederkehrende Fachfiguren auftreten.
 
+Nachtrag 24.12.2026: Die Leitung hat Rektorin Maelis Sternwart, siehe 145.
+
 Name und Profil des Schulleiters sowie die genaue Zuordnung der bestehenden Zaubermeister zu den Disziplinen bleiben in diesem Beschluss offen.
 
 ## 25/25 · Umfang der Forschungsminispiele
@@ -1989,3 +1991,27 @@ Der vollständige Verfall am Ende eines dunklen Weges. Auftrag des Autors: ein P
 - Regelkern `integration/squire/daemonenpakt.mjs`, Zustand unter `S.lanze.pakt`.
 
 Selbst festgelegt (bitte prüfen): alle Zahlen oben; Auren kosten 4 Mana (Blutritter 8 LP) mit 15 % Verflucht, 1 LP und 10 % Wahnsinn je Rang; drei Tage Pause und Frist je Dienst; auf einem dunklen Weg gibt Magie des eigenen Elements 2 statt 1 Korruption, beim Schattenpaladin auch Voodoo. Als heilig gelten Lichtmagie, Licht-Kerne, der Segen der Vitalität und ihre Verbindungen. Waffentechniken bleiben.
+
+## 145 · Schulleitung und Siegel im Arkanum (24.12.2026, Autor)
+
+- **Rektorin Maelis Sternwart** leitet die Magierakademie und ist damit auch die Forschungsmeisterin aus Beschluss 24. Aurelius Fenn ist nicht mehr Rektor.
+- **Versiegeltes Geschoss (−2, `ARK-108`):** Eine spätere Quest mit der Rektorin bricht das Siegel. Sie steht allen Herkünften offen. Bis dahin bleibt es für Spieler zu. Die Zellen darunter sind Platz für spätere Geheimnisse.
+- **Hinweis für die Quest:** Der Knopf −2 erscheint erst, wenn die Siegelkammer (`ARK-036`) bekannt ist. Hinweise darauf geben bisher nur Szenen für Novizen (HN07-S03) und Knappen (HK18-S02). Die Rektorin sollte die Kammer deshalb zu Beginn selbst zeigen.
+
+Selbst festgelegt (bitte prüfen): Fenn bleibt als **Prorektor** ein möglicher Drahtzieher der Novizen-Geschichte, ältere Spielstände ziehen nach. Die Spielleitung kennt die Rektorin als vertrauenswürdig.
+
+Test: `schulleitung.cjs`.
+
+## 146 · Weihwasser (24.12.2026, Autor: „starte mit weihwasser“)
+
+Schließt HOLY-02a an das Spiel an. Grundlage ist die Vorgabe des Autors vom 15.12.: Weihwasser verbrennt Untote, Säure senkt die Rüstung oder einen Widerstand.
+
+- **Gewinnen:** Wer als Knappe „Die Weihe des Wassers“ bestanden hat, weiht einmal am Tag Wasser: eine Phiole je bestandener Stufe, höchstens drei. Kosten: 3 Mana, 30 Minuten und ein Glas je Phiole. Alle Herkünfte können es im Kirchenbezirk kaufen, dort liegen immer zwei Phiolen.
+- **Untote:** 2W6 + halbe Stufe Licht, zwei Runden Brennend und eine Stufe der vorhandenen Korrosion (RK und Waffenschaden −1, drei Runden). Hat der Untote einen natürlichen Widerstand, sinkt stattdessen der stärkste um 20 Prozentpunkte und kommt nach drei Runden zurück.
+- **Lebende** werden nur nass.
+- **In der Geschichte:** einen Ort oder ein Grab segnen oder jemanden prüfen. Der Dungeonmaster darf niemanden nachträglich zum Untoten machen und verrät keine Geheimnisse der Haupthandlung.
+- **Gelebte Tugend** stärkt es wie alle heilige Magie. Nach einem Pakt (143) wird das Glas glühend heiß und ist bis zum neuen Eid nicht benutzbar.
+- **Behoben:** Die Wächterprüfung der Gegner setzte die Rüstung jede Runde auf den Startwert. Dadurch senkte Korrosion (85) nur den Waffenschaden. Jetzt sinkt auch die Rüstung.
+- Regelkern `integration/squire/holy-water.mjs`; das Bild ist der umgefärbte Manatrank (`tools/wimmelbild/weihwasser.py`).
+
+Selbst festgelegt (bitte prüfen): alle Zahlen oben; Dämonen brennen ebenfalls, aber ohne Säure; der Preis entspricht der Giftphiole.
