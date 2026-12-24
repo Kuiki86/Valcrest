@@ -12,7 +12,9 @@ async function lauf(b,label,profile){
  await p.evaluate(()=>{dm=()=>{};tutOpen=()=>{};recapOpen=()=>{};newGame({name:'Mira',gender:'w',origin:'novize',st:{STR:10,GES:12,KON:12,INT:15,WEI:12,CHA:10},skills:[],mature:false,look:1});closeModal();S.prolog={phase:'main'};S.flags.hauswahl=1;render();hausOpen()});
  await p.waitForFunction(()=>document.querySelector('#modal.tut.on .tut-act button')?.getBoundingClientRect().height>40);
  // The prism: the words stay inside their button.
- for(const x of await p.locator('#modal.tut .tut-act button').all())A.deepEqual(await x.evaluate(e=>{const g=document.createRange();g.selectNodeContents(e);const t=g.getBoundingClientRect(),r=e.getBoundingClientRect();return [t.top>=r.top+5,t.bottom<=r.bottom-5,r.height>=44]}),[true,true,true]);
+ // Measured in one step: the game draws this window a second time shortly after opening, which would leave a handle to a removed button.
+ const tasten=await p.evaluate(()=>[...document.querySelectorAll('#modal.tut .tut-act button')].map(e=>{const g=document.createRange();g.selectNodeContents(e);const t=g.getBoundingClientRect(),r=e.getBoundingClientRect();return t.top>=r.top+5&&t.bottom<=r.bottom-5&&r.height>=44}));
+ A.deepEqual(tasten,[true,true]);
  await shot('prisma');await p.evaluate(()=>{U.hausWahl=0;delete S.flags.hauswahl;S.acad??={house:'glut',pts:{glut:0,quell:0,sturm:0,wurzel:0,nacht:0},cups:0,month:0};closeModal();render()});
  // Windows: exactly one way out at the top, still there after scrolling; Escape works as before.
  for(const fenster of ['shopModal','boardModal','homeModal','codexModal','chronikModal','talkModal']){
