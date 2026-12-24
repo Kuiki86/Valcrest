@@ -2,6 +2,7 @@
 // Author 22./23.12.2026: the redrawn city map (Stadtkarte) stays a preview for admin_dev only. Everyone keeps the district map and the list of known places.
 const assert=require('node:assert/strict');
 const pw=require('playwright');
+const images=require('node:fs').existsSync(require('node:path').join(__dirname,'../img/innen_akademie_0.webp'));   // one CI job checks out the tree without img/
 const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Boolean);
 (async()=>{
  for(const name of engines){
@@ -52,7 +53,7 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    await page.locator('[data-vk-lift]').check();assert.equal(await page.locator('[data-geo-place="TIE-019"]').count(),1);assert.equal(await page.locator('.vk-fog').isVisible(),false);await page.locator('[data-vk-lift]').uncheck();
    await page.selectOption('[data-vk-map]','ARK-010');
    assert.deepEqual(await page.locator('.vk-floors .vk-fl').allInnerTexts(),['−1','0','+1','+2']);
-   for(const n of ['-1','1','2','0']){await page.locator('.vk-fl[data-v="'+n+'"]').click();await page.waitForFunction(()=>{const i=document.querySelector('.vk-base img');return i?.complete&&i.naturalWidth>1000})}
+   for(const n of ['-1','1','2','0']){await page.locator('.vk-fl[data-v="'+n+'"]').click();assert.equal(await page.locator('.vk-base img').getAttribute('src'),'img/innen_akademie_'+n.replace('-','k')+'.webp');if(images)await page.waitForFunction(()=>{const i=document.querySelector('.vk-base img');return i?.complete&&i.naturalWidth>1000})}
    await page.selectOption('[data-vk-map]','');
    await find('Schloss Valcrest');await page.locator('.vk-card [data-vk="open"]').click();
    assert.equal(await page.locator('[data-vk-map]').inputValue(),'KRH-002');
