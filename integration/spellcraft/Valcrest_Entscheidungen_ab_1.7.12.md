@@ -2015,3 +2015,14 @@ Schließt HOLY-02a an das Spiel an. Grundlage ist die Vorgabe des Autors vom 15.
 - Regelkern `integration/squire/holy-water.mjs`; das Bild ist der umgefärbte Manatrank (`tools/wimmelbild/weihwasser.py`).
 
 Selbst festgelegt (bitte prüfen): alle Zahlen oben; Dämonen brennen ebenfalls, aber ohne Säure; der Preis entspricht der Giftphiole.
+
+## 150 · Mehr Gesichter für Leute und Gegner (24.12.2026, Autor 20:32: „Hier noch ein paar poraits für dien encounter oder personen von Valcrest“)
+
+Benannte Figuren haben fast alle ein eigenes Porträt. Die vom Autor gelieferten Bilder sind deshalb weitere Gesichter für Rollen, die sich bisher ein Bild teilten (`img/<bild>_2.webp`, `_3.webp`, 384 × 384, auf den Kopf zugeschnitten).
+
+- **Leute:** Adel (Frau), Wache (Mann, zwei neue), Priester, Dieb und Seemann. Der Name entscheidet, wer welches Gesicht bekommt; es bleibt danach gleich.
+- **Alte Spielstände:** Wer dort schon bekannt ist, behält sein bisheriges Gesicht. Nur neu kennengelernte Leute nutzen die neuen Bilder.
+- **Gegner:** Dieb, Söldnerin und Hexe bekommen das Bild, das zu ihrem Geschlecht passt. Räuber, Schläger und Meuchler wechseln sich in der Gruppe ab.
+- Vier weitere Bilder tragen eine Künstlersignatur und sind bis zur Klärung der Nutzungsrechte nicht im Repository.
+
+Selbst festgelegt (bitte prüfen): welches Bild zu welcher Rolle gehört.
