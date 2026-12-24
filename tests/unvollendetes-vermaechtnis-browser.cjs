@@ -76,8 +76,8 @@ const ausstattung={krieger:['langschwert','lederwams','holzschild'],magier:['f_f
    A.deepEqual(alch,[0,1,true,'kraeuter',1,null]);
 
    // Checks outside combat: one practice per half hour, failures never; the DM hears of the wanderer's sense only from the master.
-   const wand=await p.evaluate(d=>{lege(d,stufe('wanderer',0));S.combat=null;delete S.vermT;S.min=600;const n=()=>vermItem().mastery.progress.wanderer,o=[];check('Wahrnehmung','WEI',99);o.push(n());check('Wahrnehmung','WEI',-99);check('Wahrnehmung','WEI',-99);o.push(n());S.min+=30;check('Natur','INT',-99);o.push(n());o.push(heroSheet().includes('Vermächtnis'));lege(d,stufe('wanderer',150));U.mc=null;o.push(heroSheet().includes('anderen Zugang'));const g={holz:1};o.push(zufall(.05,()=>vermFund(g)),g.holz);return o},ausstattung.wanderer);
-   A.ok(wand[0]<=1&&wand[1]===1&&wand[2]===2,JSON.stringify(wand));A.deepEqual(wand.slice(3),[false,true,true,2]);
+   const wand=await p.evaluate(d=>{lege(d,stufe('wanderer',0));S.combat=null;delete S.vermT;S.min=600;const n=()=>vermItem().mastery.progress.wanderer,o=[];zufall(.5,()=>{check('Wahrnehmung','WEI',99);o.push(n());check('Wahrnehmung','WEI',-99);check('Wahrnehmung','WEI',-99);o.push(n());S.min+=30;check('Natur','INT',-99);o.push(n());});o.push(heroSheet().includes('Vermächtnis'));lege(d,stufe('wanderer',150));U.mc=null;o.push(heroSheet().includes('anderen Zugang'));const g={holz:1};o.push(zufall(.05,()=>vermFund(g)),g.holz);return o},ausstattung.wanderer);
+   A.ok(wand[0]===0&&wand[1]===1&&wand[2]===2,JSON.stringify(wand));A.deepEqual(wand.slice(3),[false,true,true,2]);
 
    // Shadow: sneaking in leaves an image that takes one melee hit, then it is gone.
    const sch=await p.evaluate(d=>{lege(d,stufe('schatten',149));S.combat=null;S.min=600;vermProbe('Heimlichkeit');const rang=vermItem().mastery.progress.schatten;U.mc=null;S.vermStill={d:S.day,m:600};const e=kampf();zufall(.6,()=>attack(S.inv.items.find(i=>i.def==='dolch')));const da=C().vermBild;const f=zufall(.05,()=>vermBild(e)),nochmal=vermBild(e);S.combat=null;
