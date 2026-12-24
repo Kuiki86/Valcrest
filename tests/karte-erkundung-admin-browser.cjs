@@ -44,9 +44,23 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    // A district tells what it offers and is the way to travel, the depths included.
    await page.evaluate(()=>ValcrestCityMap.district('hafen'));assert.equal(await page.locator('.vk-area strong').innerText(),'Hafen & Markt');await count('.vk-area [data-a="go"][data-d="hafen"]',1);
    await page.locator('.vk-area .vk-x').click();await count('.vk-area',0);
+   const floors=()=>page.locator('.vk-floors .vk-fl').allInnerTexts();
+   assert.deepEqual(await floors(),['−1','0'],'catacombs and ruins stay unknown at first');
    await page.locator('.vk-floors .vk-fl[data-v="-1"]').click();await count('.vk-area [data-a="go"][data-d="tiefe"]',1);
    await count('[data-geo-place="TIE-019"]',0,'nothing under the fog is named');
    await page.locator('.vk-floors .vk-fl[data-v="0"]').click();
+   // A book that tells of the deeper levels, or a place found there, brings the level onto the map.
+   const levels=(books,found,done)=>page.evaluate(([b,f,d])=>{S.libRead=b;S.mapDiscovery=f;S.srt=S.srt||{};S.srt.done=d;geoRevealSync();render();return [...document.querySelectorAll('.vk-floors .vk-fl')].map(e=>e.textContent)},[books,found,done||[]]);
+   assert.deepEqual(await levels({'book-chronica-obscura.chronica-obscura-x-die-chronik-der-ungeschriebenen-dinge':1},{}),['−2','−1','0'],'the book of unwritten things tells of the streets below');
+   assert.deepEqual(await levels({'book-chronica-obscura.chronica-obscura-i-die-stadt-unter-der-stadt':1},{}),['−3','−2','−1','0'],'the city below the city tells of both');
+   assert.deepEqual(await levels({},{'TIE-010':'visited'}),['−2','−1','0'],'a place found opens its level');
+   assert.deepEqual(await levels({'book-chronica-magorum.03-der-k-nig-aus-asche':1},{}),['−1','0'],'other books tell nothing');
+   // The academy: planetarium on the third floor, a sealed level below the seal chamber.
+   await page.selectOption('[data-vk-map]','ARK-010');assert.deepEqual(await floors(),['−1','0','+1','+2','+3']);
+   assert.deepEqual(await levels({},{},['HN07-S03']),['−2','−1','0','+1','+2','+3'],'the seal chamber shows that there is more below');
+   await page.locator('.vk-floors .vk-fl[data-v="-2"][data-sealed]').click();await page.waitForFunction(()=>document.querySelector('[data-vk-hint]').textContent.startsWith('Ein Siegel'));await count('.vk-marks [data-geo-place]',0,'the seal names nothing');
+   await page.waitForFunction(()=>document.querySelector('.vk-fog').getContext('2d').getImageData(40,300,1,1).data[3]>240);
+   await levels({},{});await page.selectOption('[data-vk-map]','');
    await page.locator('.vk-dist[data-v="messing"]').click();const from=await page.evaluate(()=>S.loc);await page.locator('.vk-area [data-a="go"]').click();await page.waitForFunction(f=>S.loc!==f,from);assert.equal(await page.evaluate(()=>S.loc),'messing');
    const admin=await look('admin_dev');
    assert.equal(admin.admin,true);
@@ -63,7 +77,7 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    assert.equal(await find('Hospital der Kirche'),'Hospital of the Twelve','old German names still lead to the place');
    await page.evaluate(()=>{localStorage.setItem('valcrest.dmLang','de');render()});
    // Levels: round buttons, fog over everything undiscovered, floor plans of the great buildings.
-   assert.deepEqual(await page.locator('.vk-floors .vk-fl').allInnerTexts(),['−3','−2','−1','0']);
+   assert.deepEqual(await floors(),['−1','0']);
    await page.locator('.vk-fl[data-v="-1"]').click();
    // The fog is painted after the panel is built: wait for it instead of reading an empty canvas.
    const drawn=()=>page.waitForFunction(()=>document.querySelector('.vk-fog')?.getContext('2d').getImageData(4,4,1,1).data[3]>240);
@@ -71,10 +85,11 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    assert.equal(await page.locator('.vk-fname').innerText(),'Kanalisation');assert.equal(await page.locator('.vk-title').textContent(),'Kanalisation');
    await drawn();assert(await mist(250,1012)<40,name+': the entrance lies open');assert(await mist(500,300)>240,name+': the rest lies in fog');
    await count('[data-geo-place="TIE-019"]',0,'nothing under the fog is named');
-   await page.locator('[data-vk-lift]').check();await count('[data-geo-place="TIE-019"]',1);assert.equal(await page.locator('.vk-fog').isVisible(),false);await page.locator('[data-vk-lift]').uncheck();
+   await page.locator('[data-vk-lift]').check();await count('[data-geo-place="TIE-019"]',1);assert.equal(await page.locator('.vk-fog').isVisible(),false);assert.deepEqual(await floors(),['−3','−2','−1','0'],'admin sees every level once the fog is lifted');
+   await page.selectOption('[data-vk-map]','ARK-010');await page.locator('.vk-floors .vk-fl[data-v="-2"]:not([data-sealed])').click();await count('.vk-room[data-geo-place="ARK-108"]',1);await page.locator('.vk-floors .vk-fl[data-v="3"]').click();await count('.vk-room[data-geo-place="ARK-107"]',1);await page.locator('[data-vk-lift]').uncheck();await page.selectOption('[data-vk-map]','');
    await page.selectOption('[data-vk-map]','ARK-010');
-   assert.deepEqual(await page.locator('.vk-floors .vk-fl').allInnerTexts(),['−1','0','+1','+2']);
-   for(const n of ['-1','1','2','0']){await page.locator('.vk-fl[data-v="'+n+'"]').click();assert.equal(await page.locator('.vk-base img').getAttribute('src'),'img/innen_akademie_'+n.replace('-','k')+'.webp');if(images)await page.waitForFunction(()=>{const i=document.querySelector('.vk-base img');return i?.complete&&i.naturalWidth>1000})}
+   assert.deepEqual(await floors(),['−1','0','+1','+2','+3']);
+   for(const n of ['-1','1','2','3','0']){await page.locator('.vk-fl[data-v="'+n+'"]').click();assert.equal(await page.locator('.vk-base img').getAttribute('src'),'img/innen_akademie_'+n.replace('-','k')+'.webp');if(images)await page.waitForFunction(()=>{const i=document.querySelector('.vk-base img');return i?.complete&&i.naturalWidth>1000})}
    await page.selectOption('[data-vk-map]','');
    await find('Schloss Valcrest');await page.locator('.vk-card [data-vk="open"]').click();
    assert.equal(await page.locator('[data-vk-map]').inputValue(),'KRH-002');

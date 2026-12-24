@@ -180,8 +180,62 @@ def keller():
     for k in (0, 1): r(f'tt{k}', TT[k], 'stein', None, lambda s, g: s.wendel(*cen(g), 19))
     h.t(('nw', 'w1'), ('w1', 'w2'), ('w2', 'w3'), ('w1', 'ring'), ('w2', 'ring'), ('w3', 'ring'), ('o1', 'ring'), ('o2', 'ring'), ('no', 'o1'), ('no', 'gart'), ('gart', 'o1'), ('o1', 'o2'), ('s', 'hal'), ('kue', 'hal'), ('w3', 's'), ('sieg', 'schl'), ('schl', 'ring'))
     p.D += [(R0[0], R0[1]+RR+7, 0, 46, True), (453, Y(747.5), 0, 40, False)]; stiege(h); return h, 'innen_akademie_k1', -1
+def sternkuppel():
+    """Third floor: only the rotunda rises this far. The planetarium stands exactly above the Nexus and looks down on it through a pane of glass."""
+    h = Haus(15); p = h.p; r = h.r; G = hx('#b98a4a')
+    def himmel(s, g):
+        q = random.Random(12); c = R0; s.fill(kreis(*c, RR), hx('#4a5268')); s.fill(kreis(*c, 92), hx('#2c3448')); s.circ(*c, 92, G, 3); s.circ(*c, 94, INK, .8)
+        St = [(c[0]+k*math.cos(a), c[1]+k*math.sin(a)) for k, a in ((88*math.sqrt(q.random()), q.uniform(0, 6.28)) for _ in range(170))]; [s.disc(x, y, q.uniform(.4, 1.3), (1, .97, .85), q.uniform(.5, 1)) for x, y in St]
+        for _ in range(7):                                                      # constellations
+            z = [q.choice(St)]
+            for _ in range(q.randint(3, 5)): z.append(min((t for t in St if t not in z and math.dist(t, z[-1]) > 9), key=lambda t: math.dist(t, z[-1])+q.uniform(0, 8)))
+            s.line(LineString(z), hx('#d9c48a'), .6, .7); [s.disc(*t, 1.6, (1, .95, .75)) for t in z]
+        for k, (rad, farbe, gr) in enumerate(((26, '#c8a25a', 4), (38, '#a86a4a', 4.6), (51, '#6f9aa2', 6.4), (65, '#b0905c', 8), (80, '#8a7ea0', 6))):
+            s.circ(*c, rad, G, 1.7); s.circ(*c, rad, INK, .4, .6); w = .7+k*1.9; x, y = c[0]+rad*math.cos(w), c[1]+rad*math.sin(w); s.seg(c[0]+12*math.cos(w), c[1]+12*math.sin(w), x, y, G, 1.2, .9); s.disc(x+1, y+1.5, gr, INK, .4); s.disc(x, y, gr, hx(farbe)); s.disc(x-gr*.3, y-gr*.3, gr*.45, (1, 1, .95), .4); s.circ(x, y, gr, INK, .8)
+            if k == 3: s.line(affinity.rotate(affinity.scale(Point(x, y).buffer(1), 14, 4.4), -20), hx('#dcc58c'), 1.5)
+        s.glow(*c, 34, (.45, .9, 1), .75); s.disc(*c, 12, hx('#bfeef0')); s.circ(*c, 12, G, 2.6); s.circ(*c, 13.6, INK, .7); [s.seg(c[0]-12*math.cos(t), c[1]-12*math.sin(t), c[0]+12*math.cos(t), c[1]+12*math.sin(t), INK, .6, .6) for t in (0, math.pi/3, 2*math.pi/3)]
+        for k in range(12): t = k*math.tau/12-math.pi/2; s.stern(c[0]+100*math.cos(t), c[1]+100*math.sin(t), 4.6, hx('#e0c680')) if k % 6 else None      # the Twelve around the rim
+        for k in range(12):
+            if k in (4, 7): continue
+            a0, a1 = k*math.tau/12-math.pi/2+.13, (k+1)*math.tau/12-math.pi/2-.13; g_ = Polygon([(c[0]+z*math.cos(t), c[1]+z*math.sin(t)) for z, A in ((109, np.linspace(a0, a1, 6)), (104.5, np.linspace(a1, a0, 6))) for t in A]); s.fill(g_, hx('#b08a5c')); s.line(g_, INK, .6)
+    r('rot', ROT, 'dunkel', 'ARK-107', himmel)
+    for k in (0, 1): r(f'tt{k}', TT[k], 'stein', None, lambda s, g: s.wendel(*cen(g), 19)); p.tuer(h.g[f'tt{k}'], h.g['rot'], 15)
+    B = lambda g: g.buffer(17, join_style=2); x0, y0, x1, y1 = HOF.bounds; X0, Y0, X1, Y1 = B(GAL).bounds
+    h.dach = [(bx(330, 984, 576, 1052), 'v'), (B(O4), 'h'), (B(O3), 'h'), (bx(622, 758, 712, 978), 'v'), (bx(276, 752, 630, 990), 'h'), (B(unary_union([SW1, SW2])), 'v'), (B(W3), 'h'), (B(W2), 'h'), (B(W1), 'v'), (B(NW), 'h'), (B(NO), 'v'), (B(O1), 'h'), (B(O2), 'h'),
+              (box(X0, y0, x0-3, y1), 'v'), (box(x1+3, y0, X1, y1), 'v'), (box(X0, Y0, X1, y0-3), 'h'), (box(X0, y1+3, X1, Y1), 'h')]+[(okt(x, Y(y), 58), 'k') for _, x, y, _ in HAUS]
+    def unten(s, aus):
+        umfeld(s, aus); m = B(GARTEN); s.fill(affinity.translate(m, 0, 20).union(m), hx('#8d816c')); s.fill(m, hx('#b9ad95')); s.line(m, INK, 1.2); s.zinnen(m); s.clip(GARTEN); gartenhof(s, GARTEN); s.off(); s.line(GARTEN, INK, 1.2); s.clip(HOF); innenhof(s, HOF); s.fill(HOF, INK, .16); [s.line(HOF, INK, k, .07) for k in (12, 26, 42)]; s.off()
+    h.umfeld = unten; h.p.spaeter.append(lambda s: [(s.seg(x, Y(y), x, Y(y)-24, INK, 1.3), s.fill(Polygon([(x, Y(y)-24), (x+15, Y(y)-19), (x, Y(y)-14)]), hx(k)), s.line(Polygon([(x, Y(y)-24), (x+15, Y(y)-19), (x, Y(y)-14)]), INK, .7)) for _, x, y, k in HAUS]); return h, 'innen_akademie_3', 3
+def siegelgeschoss():
+    """Sealed level below the seal chamber: a vault held by seven chains, seven closed cells, and the root of the Nexus."""
+    h = Haus(16, True); p = h.p; r = h.r; M = cen(HOF); K = hx('#6f675a'); pol = lambda a, d: (M[0]+d*math.cos(a), M[1]+d*math.sin(a)); W = [-math.pi/2+(k+.5)*math.tau/7 for k in range(7)]
+    fackel = lambda s, x, y: (s.glow(x, y, 24, (.55, .8, .95), .45), s.disc(x, y, 2.2, (.8, .95, 1)), s.circ(x, y, 2.2, INK, .5))
+    def kern(s, g):
+        s.fill(kreis(*M, 70), hx('#5b5563')); s.circ(*M, 70, INK, 1.2); s.glow(*M, 78, (.55, .35, .8), .45); s.kreis(*M, 62, '#c9a04a', 7); s.circ(*M, 24, hx('#c9a04a'), 2.4); s.disc(*M, 21, hx('#1c1822')); s.circ(*M, 21, INK, 1); [s.circ(*M, k, hx('#8a6fc0'), .8, .8) for k in (6, 11, 16)]
+        for a in W:                                                            # chains from the walls to the seal
+            for d in np.arange(27, 96, 5.4): x, y = pol(a, d); t = affinity.rotate(affinity.scale(Point(x, y).buffer(1), 3.3, 1.7), math.degrees(a)+(0 if int(d/5.4) % 2 else 35), origin=(x, y)); s.line(t, INK, 2.2); s.line(t, hx('#b9b2a2'), 1.1)
+            x, y = pol(a, 97); s.saeule(x, y, 6)
+    r('kern', okt(*M, 108), 'dunkel', 'ARK-108', kern)
+    r('ring', kreis(*M, 178).difference(kreis(*M, 137)), 'dunkel', None, lambda s, g: [fackel(s, *pol(a+math.pi/7, 170)) for a in W])
+    for k, a in enumerate(W):
+        c = pol(a, 224); g = rr(*c, 58, 50, math.degrees(a)); nm = f'z{k}'
+        def zelle(s, g, k=k, c=c, a=a):
+            if k in (1, 4): s.sarg(c[0], c[1], math.degrees(a)+90)
+            elif k in (0, 5): s.kreis(*c, 15, '#8a6fc0', 5)
+            elif k == 2: [s.truhe(c[0]-9+j*18, c[1]) for j in (0, 1)]
+            elif k == 3: s.kristall(*c, 9, '#b79af0')
+            else: [s.seg(c[0]+j*9-18, c[1]-20, c[0]+j*9-18, c[1]+20, K, 1.6) for j in range(5)]; s.disc(*c, 5, hx('#1c1822'))
+        if k != 3: r(nm, g, 'dunkel', None, zelle); h.t((nm, 'ring'), w=15)
+    r('st', box(M[0]-22, M[1]+194, M[0]+22, M[1]+262), 'dunkel', None, lambda s, g: s.treppe(M[0], M[1]+232, 34, 46)); h.t(('st', 'ring'), w=22)
+    r('wurzel', kreis(R0[0], R0[1]-22, 74), 'metall', None, lambda s, g: (s.glow(R0[0], R0[1]-22, 70, (.45, .85, .95), .4), rohre(s, (R0[0], R0[1]-22), 18, 72, 7), s.kristall(R0[0], R0[1]-22, 13), s.circ(R0[0], R0[1]-22, 20, G_, 3)))
+    a = LineString([(R0[0], R0[1]-22), pol(-math.pi/2, 150)]).buffer(10, cap_style=2).difference(h.g['wurzel'].buffer(12)).difference(kreis(*M, 190)); a = max(getattr(a, 'geoms', [a]), key=lambda k: k.area); r('gang', a, 'dunkel'); h.t(('gang', 'wurzel'), ('gang', 'ring'), w=16)
+    p.D.append((M[0], M[1]+122, 0, 30, False))
+    def siegel(s):                                                             # the seal on the only door
+        x, y = M[0], M[1]+122; s.disc(x+1, y+2, 13, INK, .4); s.disc(x, y, 13, hx('#8f3a34')); s.circ(x, y, 13, INK, 1); s.circ(x, y, 9.4, hx('#d9a08a'), .9); s.stern(x, y, 7, hx('#e8c9a0'))
+    p.spaeter.append(siegel); return h, 'innen_akademie_k2', -2
+G_ = hx('#b98a4a')
 def fertig(h, n, f, OUT):
-    d = getattr(h, 'dach', None); t = getattr(h, 'tordach', None); h.p.titel = (450, 360); h.p.basis = erdgeschoss()[0].p.umriss(); h.p.bau(d if d is not None else t, umfeld=None if h.p.tief else umfeld); h.p.ende(n+'.webp'); raeume(h.p, 'ARK-010', f, n, OUT)
+    d = getattr(h, 'dach', None); t = getattr(h, 'tordach', None); h.p.titel = (450, 360); h.p.basis = erdgeschoss()[0].p.umriss(); h.p.bau(d if d is not None else t, umfeld=None if h.p.tief else getattr(h, 'umfeld', umfeld)); h.p.ende(n+'.webp'); raeume(h.p, 'ARK-010', f, n, OUT)
 def raeume(p, m, f, n, OUT):
     R = OUT['maps'].setdefault(m, {'floors': {}, 'rooms': {}}); R['floors'][f] = n+'.webp'
     for g, b, i in p.R+p.Z:
@@ -189,5 +243,5 @@ def raeume(p, m, f, n, OUT):
 if __name__ == '__main__':
     import sys
     OUT = {'maps': {}}
-    for k in sys.argv[1:] or ['keller', 'erdgeschoss', 'obergeschoss', 'dachgeschoss']: fertig(*globals()[k](), OUT)
+    for k in sys.argv[1:] or ['siegelgeschoss', 'keller', 'erdgeschoss', 'obergeschoss', 'dachgeschoss', 'sternkuppel']: fertig(*globals()[k](), OUT)
     print(len(OUT['maps']['ARK-010']['rooms']))

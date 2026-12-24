@@ -2013,7 +2013,7 @@ async function libOpen(id){
   if(b.ed?.afterword)chapters.push({id:'nachwort',title:b.ed.afterword.title,text:'# '+b.ed.afterword.title+'\n'+b.ed.afterword.text}); // only in the old copy
   if(!vcBookCurrent(q))return;
   q.manuscript={id:b.id,title:b.t,front,chapters,subtitle:LIB_SERIES[b.s].n+' · Band '+b.n+(b.ed?' · Alte Abschrift':''),notes:front.split(/\n\s*\n|\n/).map(t=>t.replace(/[*_]/g,'').trim()).filter(Boolean).slice(0,4)};q.loading=false;
-  if(!b.ed&&!S.libRead?.[id]){S.libRead={...(S.libRead||{}),[id]:S.day};save()}
+  if(!b.ed&&!S.libRead?.[id]){S.libRead={...(S.libRead||{}),[id]:S.day};const vor=S.mapDiscovery||{};geoRevealSync();if(Object.keys(S.mapDiscovery||{}).some(k=>k.startsWith('TIE-')&&!vor[k]))toast('Das Buch erzählt von einem Ort unter der Stadt. Sieh auf deine Karte.');save()}
   render();
  }catch(e){if(vcBookCurrent(q)){q.loading=false;q.error=true;render()}}
 }

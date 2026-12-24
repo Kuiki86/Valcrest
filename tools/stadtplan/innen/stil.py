@@ -166,6 +166,11 @@ class Stich(Plan):
             for a in np.arange(x0 if v else y0, x1 if v else y1, 6.5):
                 s.seg(*((a, y0, a, y1) if v else (x0, a, x1, a)), INK, .5, .5)
                 for b in np.arange((y0 if v else x0)+q.uniform(0, 9), y1 if v else x1, 11): b += q.uniform(-1, 1); s.seg(*((a, b, a+6.5, b) if v else (b, a, b, a+6.5)), INK, .4, .42); q.random() < .2 and s.fill(box(a, b, a+6.5, b+11) if v else box(b, a, b+11, a+6.5), INK if q.random() < .5 else (1, 1, .95), .1)
+            if r == 'k':                                                       # pointed tower roof
+                mx, my = g.centroid.x, g.centroid.y; R_ = max(x1-x0, y1-y0); e = list(g.exterior.coords)
+                for a_, b_ in zip(e, e[1:]):
+                    cx_, cy_ = (a_[0]+b_[0])/2-mx, (a_[1]+b_[1])/2-my; f = (cx_*.55+cy_*.8)/(math.hypot(cx_, cy_) or 1); t = Polygon([a_, b_, (mx, my)]); s.fill(t, INK if f > 0 else (1, .99, .93), .3*f if f > 0 else -.2*f); s.seg(*a_, mx, my, INK, .8, .7)
+                s.disc(mx, my, 3, hx('#c9bda2')); s.circ(mx, my, 3, INK, .8); s.off(); s.line(g, INK, 1.3); continue
             if r:
                 mx, my = (x0+x1)/2, (y0+y1)/2; d = min(x1-x0, y1-y0)/2; A, B = ((mx, y0+d), (mx, y1-d)) if v else ((x0+d, my), (x1-d, my))
                 if v: F = [(Polygon([(x0, y0), A, B, (x0, y1)]), -.16), (Polygon([(x1, y0), A, B, (x1, y1)]), .2), (Polygon([(x0, y0), (x1, y0), A]), -.08), (Polygon([(x0, y1), (x1, y1), B]), .28)]

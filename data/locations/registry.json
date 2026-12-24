@@ -6259,6 +6259,28 @@
       "revealMode": "story"
     },
     {
+      "id": "ARK-107",
+      "name": "Planetarium",
+      "district": "arkanum",
+      "visibility": "public",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-24",
+      "placement": "pending",
+      "revealMode": "story"
+    },
+    {
+      "id": "ARK-108",
+      "name": "Versiegeltes Gewölbe",
+      "district": "arkanum",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-24",
+      "placement": "pending",
+      "revealMode": "secret"
+    },
+    {
       "id": "GIL-101",
       "name": "Brisas Klingenkontor",
       "district": "gildenring",
