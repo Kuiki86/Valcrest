@@ -12,6 +12,7 @@ on:
       - 'tests/squire-duel-browser.cjs'
       - 'tests/squire-vigil-browser.cjs'
       - 'tests/squire-scheideweg-browser.cjs'
+      - 'tests/squire-dunkle-wege-browser.cjs'
       - 'tests/squire-eid-browser.cjs'
       - 'tests/squire-tugend-browser.cjs'
       - 'tests/squire-field-browser.cjs'
@@ -167,6 +168,7 @@ jobs:
           node tests/squire-tugend-browser.cjs
           node tests/squire-eid-browser.cjs
           node tests/squire-scheideweg-browser.cjs
+          node tests/squire-dunkle-wege-browser.cjs
           node tests/squire-virtue-browser.cjs
           node tests/squire-master-browser.cjs
           node tests/squire-ride-browser.cjs
