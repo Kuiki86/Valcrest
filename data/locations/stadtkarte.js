@@ -15,7 +15,7 @@ const G={ // 24×24, eine Linie
 const st={x:0,y:0,k:1,sel:'',dist:'',map:'',f:0,kind:'',q:'',all:true,fog:true,lines:false,borders:true,facts:null,raw:null,opt:{}};   // nur Ansicht, nie im Spielstand
 let marks=[],size=0,raf=0;
 /* Verborgenes (unter der Stadt, Räume) zeigt der Admin mit „Nebel lüften“, die übrigen Orte mit „Alle Orte zeigen“. */
-const every=r=>!!(st.opt.admin&&(r&&(r.u!==undefined||r.e===4)?!st.fog:st.all));
+const every=r=>!!(st.opt.admin&&(r&&(r.u!==undefined||r.e===4||r.in)?!st.fog:st.all));
 const surface=()=>!st.map&&!st.f;
 const visibleState=()=>{const R=root.ValcrestMapReveal,m=new Map();if(R)for(const r of R.visible(st.raw,st.facts||{}))m.set(r.id,r);return m};
 /* Was die Heldin kennt: Stufe 1/2 allgemein, 3/4 nach Entdeckung, 5 nur entdeckt, 6 nur während des Ereignisses. */
@@ -30,7 +30,11 @@ function list(known=visibleState()){const db=P();return db.rows.map(r=>({r,s:sta
 const events=(k,v)=>(st.opt.marks||[]).filter(e=>e[k]===v);
 const say=L=>L.map(e=>P().pick(e.n)).join(', ');
 /* Lagen eines Ortes auf der gezeigten Karte und Ebene. */
-const spots=r=>st.map?LV().inside(st.map,r.id).filter(p=>p.f===st.f):(st.f?r.u===-st.f:r.u===undefined)&&r.x!==undefined&&r.e!==4?[r]:[];
+const spots=r=>st.map?sealed()?[]:LV().inside(st.map,r.id).filter(p=>p.f===st.f):(st.f?r.u===-st.f:r.u===undefined)&&r.x!==undefined&&r.e!==4?[r]:[];
+/* Katakomben und Ruinen erscheinen erst, wenn dort ein Ort gefunden ist oder ein Buch davon erzählt; ein versiegeltes Geschoss, sobald sein Zugang bekannt ist (Autor 24.12.2026). */
+const knows=id=>{const r=P().get(id);return!!r&&!!status(r,visibleState())};
+const sealed=(m=st.map,n=st.f)=>{const f=m&&LV().floor(m,n);return!!f?.x&&!knows(f.x)};
+function levels(){const all=LV().floors(st.map);if(st.map)return all.filter(n=>{const f=LV().floor(st.map,n);return!f.x||knows(f.x)||knows(f.d)});const L=list();return all.filter(n=>n>=-1||L.some(o=>o.r.u===-n))}
 const floorName=(m,n)=>m?P().pick(LV().floor(m,n)?.t):n?P().text('u'+-n):P().text('city');
 const T=(k,v)=>P().text(k,v);
 const icon=(a,c='')=>'<svg viewBox="0 0 24 24" class="'+c+'" aria-hidden="true"><path d="'+(G[a]||G.platz)+'"/></svg>';
@@ -39,7 +43,8 @@ const BOOK='M12 6.5C10 5 7 4.6 3.5 4.8v13.4c3.5-.2 6.5.2 8.5 1.8 2-1.6 5-2 8.5-1
 const knob=(attr,label,c='')=>'<div role="button" tabindex="0" class="vk-b '+c+'" '+attr+'>'+label+'</div>';
 function render(raw,facts,opt={}){if(!P())return'';st.raw=raw;st.facts=facts;st.opt=opt;const db=P();
  if(st.map&&!LV().BAU[st.map]){st.map='';st.f=0}
- const L=LV().floors(st.map).map(n=>'<div role="button" tabindex="0" class="vk-fl" data-vk="floor" data-v="'+n+'" aria-pressed="'+(st.f===n)+'" aria-label="'+esc(floorName(st.map,n))+'">'+(n>0?'+':n<0?'−':'')+Math.abs(n)+'</div>').join('');
+ const open_=levels();if(!open_.includes(st.f)){st.f=0;st.k=1;st.x=st.y=0}
+ const L=open_.map(n=>'<div role="button" tabindex="0" class="vk-fl" data-vk="floor" data-v="'+n+'" aria-pressed="'+(st.f===n)+'" aria-label="'+esc(floorName(st.map,n)+(sealed(st.map,n)?' · '+T('sealed'):''))+'"'+(sealed(st.map,n)?' data-sealed':'')+'>'+(n>0?'+':n<0?'−':'')+Math.abs(n)+'</div>').join('');
  const M='<option value="">'+esc(T('city'))+'</option>'+Object.keys(LV().BAU).map(m=>'<option value="'+m+'"'+(st.map===m?' selected':'')+'>'+esc(db.name(m))+'</option>').join('');
  const K='<option value="">'+esc(T('kinds'))+'</option>'+Object.entries(db.KINDS).map(([k,v])=>'<option value="'+k+'"'+(st.kind===k?' selected':'')+'>'+esc(db.pick(v.n))+'</option>').join('');
  setTimeout(mount,0);
@@ -67,7 +72,7 @@ function build(){const box=$('[data-vk-marks]');if(!box)return;const db=P(),all=
  for(const w of W)marks.push({t:'w',x:w.x,y:w.y,el:el[i++]});
  if(!surface()){const s=(st.map?LV().BAU[st.map]:LV().UNTER[st.f]).s,e=el[i];marks.push({t:'s',x:s[0],y:s[1]+2,sw:s[2],n:e.textContent.length,el:e})}
  for(const m of marks){const b=m.el.getBoundingClientRect();m.w=b.width;m.h=b.height;if(m.t==='m')m.lw=m.el.lastChild.getBoundingClientRect().width}
- fog(all);const hint=$('[data-vk-hint]');if(hint)hint.textContent=T(st.map?'inhint':st.f?'under':'hint');
+ fog(all);const hint=$('[data-vk-hint]');if(hint)hint.textContent=T(sealed()?'sealhint':st.map?'inhint':st.f?'under':'hint');
  const v=$('[data-vk-view]');v.classList.toggle('deep',st.f<0);v.classList.toggle('lines',st.lines&&surface());v.classList.toggle('borders',st.borders&&surface())}
 /* Nebel: verdeckt Gänge und Räume, die noch niemand entdeckt hat. Er folgt allein den bekannten Orten und wird nicht gespeichert.
    Besuchte Orte öffnen ein weiteres Stück der Gänge als bloß entdeckte; zwischen zwei besuchten Nachbarn liegt der Weg frei. */
@@ -80,9 +85,15 @@ function clear(net,all){const n=net.n.length/2,left=new Array(n).fill(0),to=Arra
  return left}
 function mist(c){let s=7;const q=()=>(s=(s*16807)%2147483647)/2147483647;c.fillStyle='#2a2219';c.fillRect(0,0,500,640);
  for(let i=0;i<150;i++){const x=q()*500,y=q()*640,r=30+q()*80,g=c.createRadialGradient(x,y,0,x,y,r),a=.03+q()*.06;g.addColorStop(0,'rgba(206,184,140,'+a+')');g.addColorStop(1,'rgba(206,184,140,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}}
+/* Das Siegel über einem verschlossenen Geschoss, in den Einheiten der Nebelfläche. */
+function seal(c){const s=LV().BAU[st.map].s,X=250,Y=320,R=92,p=(k,r)=>[X+r*Math.sin(k*2*Math.PI/7),Y-r*Math.cos(k*2*Math.PI/7)],ring=(r,w)=>{c.lineWidth=w;c.beginPath();c.arc(X,Y,r,0,7);c.stroke()};
+ c.strokeStyle=c.fillStyle='#c9a04a';ring(R,4);ring(R-9,1.2);ring(30,2);c.lineWidth=1.8;c.beginPath();for(let k=0;k<=7;k++){const q=p(k*3%7,R-9);k?c.lineTo(...q):c.moveTo(...q)}c.stroke();for(let k=0;k<7;k++){c.beginPath();c.arc(...p(k,R-9),5,0,7);c.fill()}
+ c.beginPath();c.arc(X,Y-5,8,0,7);c.fill();c.beginPath();c.moveTo(X-4,Y-2);c.lineTo(X+4,Y-2);c.lineTo(X+8,Y+16);c.lineTo(X-8,Y+16);c.fill();
+ c.globalCompositeOperation='destination-out';c.fillStyle='#000';c.fillRect((s[0]-s[2]/2-22)/2,(s[1]-34)/2,(s[2]+44)/2,37)}
 function fog(all){const el=$('.vk-fog'),c=el?.getContext?.('2d');if(!c)return;c.globalCompositeOperation='source-over';c.clearRect(0,0,500,640);const off=surface()||st.opt.admin&&!st.fog;el.style.display=off?'none':'';if(off)return;
  c.save();c.lineCap=c.lineJoin='round';const known=new Map(all.map(o=>[o.r.id,o.s]));
- if(st.map){c.scale(.5,.5);c.beginPath();for(const[id,ps]of Object.entries(LV().BAU[st.map].r)){const s=known.get(id);if(s&&s!=='rumored'&&s!=='unknown')continue;for(const p of ps)if(p.f===st.f){p.p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath()}}
+ if(sealed()){mist(c);seal(c)}
+ else if(st.map){c.scale(.5,.5);c.beginPath();for(const[id,ps]of Object.entries(LV().BAU[st.map].r)){const s=known.get(id);if(s&&s!=='rumored'&&s!=='unknown')continue;for(const p of ps)if(p.f===st.f){p.p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath()}}
   c.fillStyle=c.strokeStyle='#000';c.lineWidth=5;c.fill();c.stroke();c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';mist(c)}
  else{mist(c);const net=LV().UNTER[st.f],left=clear(net,all);c.scale(.5,.5);c.globalCompositeOperation='destination-out';
   for(const[w,a]of[[66,.2],[54,.3],[44,.5],[36,1]]){c.lineWidth=w;c.strokeStyle='rgba(0,0,0,'+a+')';c.beginPath();
@@ -138,7 +149,7 @@ function bind(doc){const pts=new Map();let moved=0,pinch=null;
   const b=e.target.closest?.('[data-vk]');if(!b)return;const a=b.dataset.vk,v=b.dataset.v;
   if(a==='in')zoomAt(st.k*1.6);else if(a==='out')zoomAt(st.k/1.6);else if(a==='home'){st.k=1;st.x=st.y=0;later()}else if(a==='deselect'){st.sel=st.dist='';card();later()}else if(a==='district'){if(moved>9)return;district(v)}else if(a==='floor'){if(st.f!==+v){st.f=+v;st.sel=st.dist='';if(!st.map&&st.f===0){st.k=1;st.x=st.y=0}refresh();$('.vk-fl[aria-pressed=true]')?.focus({preventScroll:true})}}else if(a==='open')open(v)});
  doc.addEventListener('input',e=>{if(e.target.matches?.('[data-vk-find]')){st.q=e.target.value;hits()}});
- doc.addEventListener('change',e=>{const t=e.target;if(t.matches?.('[data-vk-kind]')){st.kind=t.value;build();paint()}else if(t.matches?.('[data-vk-map]'))open(t.value);else if(t.matches?.('[data-vk-lift]')){st.fog=!t.checked;build();paint();card()}else if(t.matches?.('[data-vk-lines]')){st.lines=t.checked;$('[data-vk-view]')?.classList.toggle('lines',st.lines&&surface())}else if(t.matches?.('[data-vk-borders]')){st.borders=t.checked;$('[data-vk-view]')?.classList.toggle('borders',st.borders&&surface())}else if(t.matches?.('[data-vk-all]')){st.all=t.checked;build();paint();card()}});
+ doc.addEventListener('change',e=>{const t=e.target;if(t.matches?.('[data-vk-kind]')){st.kind=t.value;build();paint()}else if(t.matches?.('[data-vk-map]'))open(t.value);else if(t.matches?.('[data-vk-lift]')){st.fog=!t.checked;refresh()}else if(t.matches?.('[data-vk-lines]')){st.lines=t.checked;$('[data-vk-view]')?.classList.toggle('lines',st.lines&&surface())}else if(t.matches?.('[data-vk-borders]')){st.borders=t.checked;$('[data-vk-view]')?.classList.toggle('borders',st.borders&&surface())}else if(t.matches?.('[data-vk-all]')){st.all=t.checked;build();paint();card()}});
  doc.addEventListener('keydown',e=>{const c=(e.key==='Enter'||e.key===' ')&&e.target.closest?.('.vk [role=button],.vk-catalog [role=button]');if(c){e.preventDefault();moved=0;c.click();return}if(!e.target.matches?.('[data-vk-view]'))return;const s=size*.18,k={ArrowLeft:[s,0],ArrowRight:[-s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(k){st.x+=k[0];st.y+=k[1];later()}else if(e.key==='+')zoomAt(st.k*1.5);else if(e.key==='-')zoomAt(st.k/1.5);else return;e.preventDefault()});
  root.addEventListener?.('resize',()=>{if($('[data-vk-view]'))mount()})}
 const api={render,refresh,select,district,open,clear,state:st,status:(id,raw,facts,all=false,events=[])=>{const o={...st};Object.assign(st,{raw,facts,all,fog:!all,opt:{events,admin:all}});const r=status(P().get(id),visibleState());Object.assign(st,o);return r}};
