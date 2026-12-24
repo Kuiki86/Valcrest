@@ -1021,7 +1021,7 @@ const hbBody=()=>HB.filter(([k])=>k===null||(typeof k==='function'?(()=>{try{ret
 function slimPrompt(t,a){const h=H(),sp=S.spells.length>0;
  if(!(h.origin==='gosse'||S.loc==='gosse'||kraftOpen()))t=t.replace(/ ?Geheim: In der Gosse lehrt die Diebesgilde Schattenhand[^]*?keinen Zugang hat\./,'');
  if(!['gildenring','gosse'].includes(S.loc)&&!(PERM().casino))t=t.replace(/ ?Unter dem Gildenring betreibt[^]*?verboten\)\./,'');
- if(S.loc!=='tempel'&&!feast())t=t.replace(/ ?Die Zwölf sind:[^\n]*?Himmel\)\./,'');
+ if(S.loc!=='tempel'&&!feast())t=t.replace(/ ?Die Zwölf sind:[^\n.]*\)\./,'');
  const opt=['quest','loot','unter',...(inPrologue()?['tutorial']:['haupt']),'combat','lore','kapitel','wendepunkt','faeden','folge','werte','front','hinweis','talent','begleiter','auftrag','verbrechen','ereignis','spannung'];if(S.heist&&S.heist.on)opt.push('heist');if(S.rival)opt.push('rivale');if(Object.keys(h.profs).length<MAXPROF)opt.push('learn');opt.push('veil','wissen','kanon','enthuellt');if(h.level>=3)opt.push('geheimformel');if(unl('echo'))opt.push('echoSlot');if(knappe())opt.push('haus','beweis','finale','ehre','gunst','ritterschlag');if(gosseL())opt.push('gassenruf','bandenkopf');if(novize())opt.push('hauspunkte','tafel','stadtschutz');if(inPortal())opt.push('portal');
  t=t.replace(/\n"quest":null,[^\n]*\n/,'\nWeitere Felder NUR bei Bedarf: '+opt.join(', ')+'.\n');
  t=t.replace('"check":null,\n','');
