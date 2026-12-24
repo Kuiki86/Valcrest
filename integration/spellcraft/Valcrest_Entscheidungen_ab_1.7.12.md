@@ -1915,6 +1915,14 @@ Selbst festgelegt: Preis und Orte der Schmiede; welche Boni unter die Grenze fal
 
 Tests: `katalog-entscheidungen-browser.cjs` (Schmied, Grenze der Boni), `lehren-vollbild-browser.cjs` (Vorlesung nur beim ersten Mal), `scheideweg.test.mjs` und die Browser-Tests der Prüfungsspiele.
 
+## 149 · Mechanische Schlösser als gerendertes Metallschloss (24.12.2026, Autor: „optisch soll es mehr so aussehen“, „magisches Siegel muss am Ende des Schließzylinders noch erkennbar sein“)
+
+- **Aussehen:** schweres, graviertes Metallschloss vor einer alten Eichentür, eigener Entwurf für Valcrest, in 3D modelliert. Stimmung nach dem Vorbild des Autors, Form, Ornamente und Zeichen sind eigene.
+- **Fünf Kammern:** Schlösser mit weniger Stiften haben Blindstücke in den übrigen.
+- **Scherlinie:** Messingeinlage quer durch das Schloss, leuchtet, sobald ein Stift richtig steht. Klammern zeigen wie bisher auf Rang I und II den Spielraum.
+- **Siegel:** Hat das Schloss auch Runenkreise, sitzt der gesprungene blaue Stein in Goldfassung am Ende des Zylinders, darunter ein Licht je gelöstem Kreis. Er liegt immer auf der obersten Ebene.
+- **Regeln unverändert:** Alle beweglichen Teile zeigen den echten Zustand der Runde.
+
 ## 148 · Runenkreise, Schritt 2: Wächterbahn, Sphärensprung, Gegenpol (24.12.2026, Autor: „das ausweich spiel und der spährensprung war nicht im video“)
 
 - **Wächterbahn:** Der Kristall läuft nur in Pfeilrichtung, einmal herum. Wächter kommen entgegen, in Buchten am Außenrand ist er sicher. Ein Treffer kostet ein Drittel des Siegels und führt zur letzten Bucht zurück, beim dritten beginnt der Kreis neu. Jede erzeugte Bahn wird vorher durchgespielt, sie ist immer ohne Treffer zu schaffen.
@@ -2026,6 +2034,20 @@ Beim Freistellen vor schwarzem Hintergrund gingen Teile dunkler Kleidung verlore
 
 Werkzeug: `tools/figuren-stoff-ergaenzen.py`. Prüfung: `tests/figur-stoff-vollstaendig-browser.cjs`.
 
+## 149 · Der Tierbegleiter des Waldläufers (24.12.2026, Freigabe des Autors 18:36)
+
+Löst das Versprechen der Subklasse und den Auftrag aus 111 und 144 ein.
+
+- **Bund:** Nach Prüfung III von „Tiergefährte“ folgt dem Waldläufer etwas. Er wählt Wolf, Bär oder Falke und gibt ihm einen Namen. Es bleibt bei einem Tier. Er kann es ziehen lassen; nach sieben Tagen kommt ein neues.
+- **Im Kampf** ist es ein eigener Verbündeter mit den Werten der beschworenen Tiere (77/78), ohne Konzentration und ohne Dauer. Vier Zeichen: Angreifen, Schützen, Folgen, Halten. Sie kosten keine Aktion. In Duellen, Übungskämpfen und Visionen kämpft der Held allein.
+- **Wolf:** greift mit an, heult später und lässt Gegner bluten. **Bär:** neben dem Helden Rüstung +1, später +2, und er wirft Gegner um. **Falke:** wird nie angegriffen, durchschaut Schleier, markiert das Ziel und blendet später.
+- **Es stirbt nie.** Bei 0 LP ist es verletzt bis zum nächsten Schlaf oder bis der Held es mit Kräutern versorgt.
+- **Bindung** 0 bis 100: einmal am Tag Zeit miteinander, einmal am Tag ein gemeinsam gewonnener Kampf. Alle 25 Punkte steigt der Rang. Außerhalb des Kampfes hilft es ab 25 bei Überleben, Einschüchtern oder Wahrnehmung.
+- Der Dungeonmaster darf es auftauchen lassen, aber nicht sterben, entführen oder sprechen lassen.
+- Regelkern `integration/squire/tierbegleiter.mjs` auf dem geprüften Planer `wild-companions.mjs`, Zustand unter `S.lanze.tier`. Die drei Porträts in `assets/begleiter` sind Ausschnitte aus Bildern des Autors (24.12., 20:16).
+
+Selbst festgelegt (bitte prüfen): Bindung 10 zu Beginn, +5 bis +8 durch Pflege, +2 durch einen Sieg; der Bär schlägt mit 2W6 statt 3W6, weil er schützt; der Falke hat 10 LP und 1W4 und markiert jede dritte, ab Bindung 50 jede zweite Runde; die Schwellen der Fähigkeiten.
+
 ## 151 · Mehr Gesichter für Leute und Gegner (24.12.2026, Autor 20:32: „Hier noch ein paar poraits für dien encounter oder personen von Valcrest“)
 
 Benannte Figuren haben fast alle ein eigenes Porträt. Die vom Autor gelieferten Bilder sind deshalb weitere Gesichter für Rollen, die sich bisher ein Bild teilten (`img/<bild>_2.webp`, `_3.webp`, 384 × 384, auf den Kopf zugeschnitten).
@@ -2033,6 +2055,7 @@ Benannte Figuren haben fast alle ein eigenes Porträt. Die vom Autor gelieferten
 - **Leute:** Adel (Frau), Wache (Mann, zwei neue), Priester, Dieb und Seemann. Der Name entscheidet, wer welches Gesicht bekommt; es bleibt danach gleich.
 - **Alte Spielstände:** Wer dort schon bekannt ist, behält sein bisheriges Gesicht. Nur neu kennengelernte Leute nutzen die neuen Bilder.
 - **Gegner:** Dieb, Söldnerin und Hexe bekommen das Bild, das zu ihrem Geschlecht passt. Räuber, Schläger und Meuchler wechseln sich in der Gruppe ab.
+- Herkunft laut Autor (24.12., 22:49): Midjourney.
 - Vier weitere Bilder tragen eine Künstlersignatur und sind bis zur Klärung der Nutzungsrechte nicht im Repository.
 
 Selbst festgelegt (bitte prüfen): welches Bild zu welcher Rolle gehört.
