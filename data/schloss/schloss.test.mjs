@@ -48,3 +48,9 @@ test('guards and lurkers in the labyrinth: warned, dodgeable, and a hit costs a 
   for(const s of q.streifen)for(let t=0;t<20;t+=.1)for(const b of q.riegel[s.bahn])A.ok(Math.abs(L.winkel(L.streifeAn(s,t)-b))>.25,'a patrol never passes a bar');
   // walk into the beam on purpose, from the second lane
   const g=L.runde(p,{fort:{kreise:magie-1}});let t=0;while(L.lauererAn(q,0,t).phase!=='feuert'||L.irrGefahr(q,1,L.lauererAn(q,0,t).weg,t)!=='strahl')t+=.05;Object.assign(g.k,{je:true,t,bahn:1,a:L.lauererAn(q,0,t).weg});L.weiter(g,1/60,{});A.equal(g.k.bahn,0);A.ok(g.k.strafe===L.LABYRINTH.strafe&&g.k.schutz>1);A.ok(g.neu.some(e=>e.art==='getroffen'))}});
+test('stretched time slows everything except the pick and the own crystal',()=>{const p=L.profil('zeit',{mech:3,magie:5}),lauf=an=>{const g=L.runde(p,{fort:{kreise:1}});if(an)L.zeitlupe(g,6);for(let i=0;i<60;i++)L.weiter(g,1/60,{zu:g.k.a,aus:true});return g};const a=lauf(false),b=lauf(true);A.ok(Math.abs(b.k.t/a.k.t-L.LUPE)<.02);A.ok(b.lupe>4.9&&b.lupe<5.1);
+ const s=an=>{const g=L.runde(p,{fort:{kreise:5}});if(an)L.zeitlupe(g,6);L.druecke(g,0);for(let i=0;i<12;i++)L.weiter(g,1/60);return g.stifte[0].t};A.ok(Math.abs(s(true)/s(false)-L.LUPE)<.05);
+ // the crystal keeps its own speed
+ const w=an=>{const g=L.runde(p,{fort:{kreise:0}});if(an)L.zeitlupe(g,6);const v=g.k.a;for(let i=0;i<6;i++)L.weiter(g,1/60,{zu:v+2});return L.winkel(g.k.a-v)};A.ok(Math.abs(w(true)-w(false))<1e-9);
+ // it ends by itself, and every circle can still be won in it
+ const g=L.runde(L.profil('zeit2',{magie:5}));let n=0;while(g.status==='spielt'&&n++<60*400){if(g.lupe<=0&&n%700===0)L.zeitlupe(g,6);L.weiter(g,1/60,L.vorspiel(g))}A.equal(g.status,'offen')});
