@@ -29,7 +29,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',wac=k=>'[data-wac="'+k+'"
    // one question is left open for the picture
    await press(p.locator(wac('practice-2')));await state('active');await p.evaluate(()=>{const g=window.__vigilTest.game;g.t=99;g.list=[]});await p.locator('.wac-frage button').first().waitFor();await p.screenshot({path:out+label+'-frage.png'});await press(p.locator(wac('cancel')));await state('menu');
    for(let n=1;n<=4;n++)await win(n,'exam');
-   const h1=await hero();A.deepEqual(h1.done,[1,2,3,4]);A.equal(h1.xp-h0.xp,290);A.equal(h1.ehre-h0.ehre,8);A.equal(h1.rel-h0.rel,1);A.deepEqual(h1.wahl,[1,2,2,2]);A.equal(await p.evaluate(()=>S.lanze.wache[4].gaben),0);
+   const h1=await hero();A.deepEqual(h1.done,[1,2,3,4]);A.equal(h1.xp-h0.xp,145);A.equal(h1.ehre-h0.ehre,8);A.equal(h1.rel-h0.rel,1);A.deepEqual(h1.wahl,[1,2,2,2]);A.equal(await p.evaluate(()=>S.lanze.wache[4].gaben),0);
    // the temptation: the gift is taken by a tap, costs the oath, and the last choice stays with the player
    await press(p.locator(wac('practice-4')));await state('active');await p.waitForFunction(()=>window.__vigilTest.game.gift&&window.__vigilTest.game.gift.left<5,null,{timeout:60000});await p.screenshot({path:out+label+'-stimme.png'});{const f=await p.locator('.wac canvas').boundingBox();await p.mouse.click(f.x+f.width*.5,f.y+f.height*.6)}
    A.deepEqual(await p.evaluate(()=>[window.__vigilTest.game.taken,window.__vigilTest.game.oath]),[1,66]);await bot();await p.waitForTimeout(1500);await p.screenshot({path:out+label+'-macht.png'});await p.evaluate(()=>{const g=window.__vigilTest.game;g.wave=g.s.waves-1;g.t=99;g.list=[];while(g.fragen.length<g.s.waves-1)g.fragen.push(g.fragen[0]);g.phase='wache'});

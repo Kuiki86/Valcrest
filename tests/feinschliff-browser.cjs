@@ -10,8 +10,11 @@ async function lauf(b,label,profile){
  A.doesNotMatch(await p.locator('.vc-title').innerText(),/LITE|RC4|Pilot|Beta|V1\.0/);A.ok((await p.locator('.vc-ki').boundingBox()).y<(await p.locator('.vc-free').first().boundingBox()).y);await shot('start');
  await p.locator('.vc-ki button').click();await p.locator('#mbox h2',{hasText:'KI-Dungeonmaster'}).waitFor();await p.locator('#mbox .vc-mx').click();await p.waitForFunction(()=>!document.querySelector('#modal').classList.contains('on'));
  await p.evaluate(()=>{dm=()=>{};tutOpen=()=>{};recapOpen=()=>{};newGame({name:'Mira',gender:'w',origin:'novize',st:{STR:10,GES:12,KON:12,INT:15,WEI:12,CHA:10},skills:[],mature:false,look:1});closeModal();S.prolog={phase:'main'};S.flags.hauswahl=1;render();hausOpen()});
+ await p.waitForFunction(()=>document.querySelector('#modal.tut.on .tut-act button')?.getBoundingClientRect().height>40);
  // The prism: the words stay inside their button.
- for(const x of await p.locator('#modal.tut .tut-act button').all())A.deepEqual(await x.evaluate(e=>{const g=document.createRange();g.selectNodeContents(e);const t=g.getBoundingClientRect(),r=e.getBoundingClientRect();return [t.top>=r.top+5,t.bottom<=r.bottom-5,r.height>=44]}),[true,true,true]);
+ // Measured in one step: the game draws this window a second time shortly after opening, which would leave a handle to a removed button.
+ const tasten=await p.evaluate(()=>[...document.querySelectorAll('#modal.tut .tut-act button')].map(e=>{const g=document.createRange();g.selectNodeContents(e);const t=g.getBoundingClientRect(),r=e.getBoundingClientRect();return t.top>=r.top+5&&t.bottom<=r.bottom-5&&r.height>=44}));
+ A.deepEqual(tasten,[true,true]);
  await shot('prisma');await p.evaluate(()=>{U.hausWahl=0;delete S.flags.hauswahl;S.acad??={house:'glut',pts:{glut:0,quell:0,sturm:0,wurzel:0,nacht:0},cups:0,month:0};closeModal();render()});
  // Windows: exactly one way out at the top, still there after scrolling; Escape works as before.
  for(const fenster of ['shopModal','boardModal','homeModal','codexModal','chronikModal','talkModal']){
@@ -25,6 +28,13 @@ async function lauf(b,label,profile){
  await p.evaluate(()=>{U.view='hero';U.htab='opt';render()});
  const k=await p.evaluate(()=>{const g=e=>getComputedStyle(e).backgroundImage,a=[...document.querySelectorAll('.pick button')],w=a.filter(e=>e.classList.contains('on')),n=a.filter(e=>!e.classList.contains('on')&&!e.classList.length);return {an:new Set(w.map(g)).size,aus:new Set(n.map(g)).size,gleich:g(w[0])===g(n[0]),bild:[...w,...n].some(e=>/webp/.test(g(e))),pri:/webp/.test(g(document.querySelector('.card button.pri'))),nav:g(document.querySelector('nav.tabs button:not(.on)'))}});
  A.deepEqual(k,{an:1,aus:1,gleich:false,bild:false,pri:true,nav:'none'});
+ // Outside the story the head leaves room for the page; the story keeps the wide view of the city.
+ const kopf=v=>p.evaluate(v=>{U.view=v;render();scrollTo(0,0);return document.querySelector('header.hdr').getBoundingClientRect().height},v);
+ const weit=await kopf('story');for(const v of ['map','inv','spells','craft','hero']){const h=await kopf(v);if(label!=='rechner'&&label!=='ipad'||h<weit)A.ok(h<=weit-60,v+' '+h+' / '+weit);A.ok(await p.locator('.hdr .m-cu').isVisible());}
+ A.deepEqual(await p.evaluate(()=>Object.keys(GODS).filter(k=>!ICO['g_'+k]||!GODCOL['g_'+k])),[],'a god without a sign');
+ // Gods and weapons have a sign of their own; rows that cost too much stay readable.
+ for(const [ort,f,n] of [['tempel','templeModal',13],['hafen','trainModal',8]]){await p.evaluate(([o,f])=>{S.loc=o;H().cu=0;render();modal(eval(f)())},[ort,f]);const z=await p.evaluate(()=>[[...document.querySelectorAll('#mbox .opt .vc-sign')].map(e=>e.innerHTML),Math.min(...[...document.querySelectorAll('#mbox .opt:disabled')].map(e=>+getComputedStyle(e).opacity))]);A.ok(z[0].length>=n);A.equal(new Set(z[0]).size,z[0].length,f);A.ok(z[1]>=.75);A.ok(z[0].every(x=>x.includes('<path')));await p.waitForTimeout(150);await shot(ort);await p.evaluate(()=>closeModal());}
+ A.doesNotMatch(await p.evaluate(()=>craftView()+chronikModal()),/Einzelrezeptbedarf|Bedarfsanzeige|Story-Rückgrat: Szene/);
  // Combat: dark plates, readable text.
  await p.evaluate(()=>{U.view='story';startCombat([{name:'Wegelagerer',tier:'normal',element:'phys',level:1}]);render()});await p.locator('.bt-plates .bt-plate').nth(1).waitFor();
  const t=await p.locator('.bt-plates .bt-plate').first().evaluate(e=>[getComputedStyle(e).backgroundImage.match(/rgba?\([^)]*\)/)[0],getComputedStyle(e).color]);A.ok(lum(t[0])<.06);A.ok((lum(t[1])+.05)/(lum(t[0])+.05)>=7);await shot('kampf');

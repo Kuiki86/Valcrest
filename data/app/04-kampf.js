@@ -543,7 +543,7 @@ function victory(){if(U.sim){U.simRes='win';S.combat=null;return}const c=C(),h=H
  for(const e of c.en.filter(x=>!x.fled&&!x.summon)){codexNote('gegner',e.name,{el:e.el,tier:e.tier,inc:1});if(e.tier==='boss'&&!HOME().troph.includes(e.name))HOME().troph.push(e.name);xp+=Math.round((15+e.L*5)*({normal:1,elite:4,boss:12}[e.tier]));gold+=(dice(1,6)*e.L*({normal:1,elite:3,boss:8}[e.tier]))*50+rnd(50);
   const drops=e.tier==='boss'?2:e.tier==='elite'?1:(Math.random()<.35?1:0);for(let i=0;i<drops;i++)loot.push(rollLoot('beliebig',e.tier));
   if(e.sig&&!h.echoes.includes(e.sig)){const p=(e.tier==='boss'?.12:.03+.01*Math.max(0,md(h.st.WEI)))*m.echo;if(Math.random()<p)offerEcho(e.sig,e.name)}
-  if(e.tier!=='normal'&&h.origin!=='knappe'&&!U.echoOffer&&!echoOwned('windross')&&Math.random()<.004*m.echo)offerEcho('windross',e.name);
+  if(e.tier!=='normal'&&h.origin!=='knappe'&&!U.echoOffer&&!echoOwned('windross')&&Math.random()<.01*m.echo)offerEcho('windross',e.name);
   if(e.tier==='boss'&&Math.random()<.03)grantRelic();
   if(Math.random()<.35)grantMat(e.tier,ch);
   if(Math.random()<.6)addMat(e.el==='phys'?'staub':'ess_'+e.el,1+(e.tier==='boss'?2:0),ch);if(e.tier==='boss'||(e.tier==='elite'&&Math.random()<.3))addMat('splitter',1,ch)}

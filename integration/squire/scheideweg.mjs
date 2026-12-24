@@ -22,8 +22,8 @@ export const kurz=s=>satz(s,160);
 export const TIEF=35,RUHE=3,GABEN=2;
 // A neutral deed: it neither raises nor lowers a virtue, but shows that he can act on his own conviction.
 export const EIGEN='befehl',EIGENTEXT='handelt aus eigener Überzeugung gegen einen Befehl';
-export const BEKENNTNIS='eingesehen',DIENST=F(['versorgt','verschont','geopfert','geschuetzt']),DIENSTTAGE=3;
-export const STATIONEN=F([F({name:'Das Bekenntnis',text:'Geh zu einem Menschen, dem du geschadet hast, und gib es zu. Ohne Ausrede.'}),F({name:'Der Dienst ohne Abzeichen',text:'Hilf an drei verschiedenen Tagen, ohne zu sagen, wer du warst.'}),F({name:'Die erneute Weihe',text:'Halte die dritte oder vierte Nachtwache, ohne der Stimme etwas zu nehmen.'}),F({name:'Der Eid',text:'Es ist alles getan. Du darfst ihn noch einmal sprechen.'})]);
+export const BEKENNTNIS='eingesehen',DIENST=F(['versorgt','verschont','geopfert','geschuetzt']),DIENSTTAGE=7;
+export const STATIONEN=F([F({name:'Das Bekenntnis',text:'Geh zu einem Menschen, dem du geschadet hast, und gib es zu. Ohne Ausrede.'}),F({name:'Der Dienst ohne Abzeichen',text:'Hilf an sieben verschiedenen Tagen, ohne zu sagen, wer du warst.'}),F({name:'Die erneute Weihe',text:'Halte die dritte oder vierte Nachtwache, ohne der Stimme etwas zu nehmen.'}),F({name:'Der Eid',text:'Es ist alles getan. Du darfst ihn noch einmal sprechen.'})]);
 export const VORSCHLAG=F({justice:'Ich urteile erst, wenn ich die Wahrheit kenne.',mercy:'Ich schlage niemanden, der am Boden liegt.',steadfastness:'Was ich verspreche, halte ich.',courage:'Ich lasse niemanden zurück.',wisdom:'Ich frage, bevor ich gehorche.',sacrifice:'Ich nehme nichts, was anderen fehlt.'});
 const ganz=n=>Number.isSafeInteger(n)&&n>=0,satz=(s,n=90)=>String(s??'').replace(/[\s"„“{}<>\[\]]+/g,' ').trim().slice(0,n),ev=(id,o)=>({verified:true,consumed:false,playerConfirmed:true,eventId:id,...o});
 export function stand(o){const g=Array.isArray(o?.grundsaetze)?o.grundsaetze.filter(x=>Object.prototype.hasOwnProperty.call(TUGENDEN,x?.tugend)&&satz(x.text)):[];return {
@@ -50,7 +50,7 @@ export function waehle(o,phase,route,e){const s=stand(o),r=pfade.plan({phase,eli
 /** Three sentences of his own, each bound to a different virtue. */
 export function grundsaetze(o,liste){const s=stand(o),l=Array.isArray(liste)?liste.map(x=>({tugend:x?.tugend,text:satz(x?.text)})):[];if(s.route!=='oathless'||l.length!==3||new Set(l.map(x=>x.tugend)).size!==3||!l.every(x=>Object.prototype.hasOwnProperty.call(TUGENDEN,x.tugend)&&x.text.length>=4))return null;return {...s,grundsaetze:l}}
 /** Weapon damage from living up to one's own sentences. */
-export function haltung(o,tugend){const s=stand(o),l=tugend?.stand?.living;if(s.route!=='oathless'||!s.grundsaetze.length||!l)return 0;const m=s.grundsaetze.reduce((a,x)=>a+(l[x.tugend]??0),0)/3;return m>=80?3:m>=70?2:m>=60?1:0}
+export function haltung(o,tugend){const s=stand(o),l=tugend?.stand?.living;if(s.route!=='oathless'||!s.grundsaetze.length||!l)return 0;const m=s.grundsaetze.reduce((a,x)=>a+(l[x.tugend]??0),0)/3;return m>=80?6:m>=70?4:m>=60?2:0}
 export function bekenne(o,k,bruch){const s=stand(o),geht=s.route==='penitent'&&s.station===0||s.route&&s.route!=='penitent';return geht&&lage(k).brueche.some(b=>b.id===bruch)?{...s,bruch,gang:0,umkehr:s.route!=='penitent'}:null}
 export const sucht=(o,tag)=>{const s=stand(o),geht=s.bruch&&(s.route==='penitent'&&s.station===0||s.umkehr)||s.route==='penitent'&&s.station===1;return geht&&s.gang!==tag&&!s.dienst.includes(tag)};
 export const gehe=(o,tag)=>sucht(o,tag)?{...stand(o),gang:tag}:null;

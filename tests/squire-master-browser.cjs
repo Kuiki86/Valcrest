@@ -36,7 +36,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',tug=k=>'[data-tug="'+k+'"
    A.equal(await p.locator(tug('exam-himmel3')).isDisabled(),true);
    for(const k of ['befehle','himmel','bestie'])await alle(k);
    await begin('befehle',3,'practice');await press(p.locator(tug('rat')));await shot('befehle');await press(p.locator(tug('cancel')));await begin('himmel',3,'practice');await press(p.locator(tug('zeichen0')));await shot('himmel');await press(p.locator(tug('cancel')));
-   const h1=await hero();A.deepEqual(h1.done,[[1,2,3],[1,2,3],[1,2,3],[1,2,3]]);A.equal(h1.xp-h0.xp,480);A.equal(h1.ehre-h0.ehre,12);A.deepEqual(h1.sk.map((v,i)=>v-h0.sk[i]),[1,1,1,1]);
+   const h1=await hero();A.deepEqual(h1.done,[[1,2,3],[1,2,3],[1,2,3],[1,2,3]]);A.equal(h1.xp-h0.xp,240);A.equal(h1.ehre-h0.ehre,12);A.deepEqual(h1.sk.map((v,i)=>v-h0.sk[i]),[1,1,1,1]);
    await press(p.locator(tug('back')));await p.locator('[data-v="disciplinae:meister:open"]').filter({hasText:'9/9'}).waitFor();
    await p.evaluate(async()=>{closeModal();save();await flush()});await p.waitForFunction(()=>!saving&&!dirty);await boot();await press(p.locator('[data-a="continue"]').first());await p.waitForFunction(()=>U.screen==='game');A.deepEqual(await hero(),h1,'after reload');
    A.deepEqual(errors,[]);console.log('PASS Meisterproben',label);

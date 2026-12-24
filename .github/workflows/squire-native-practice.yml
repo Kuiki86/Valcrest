@@ -14,6 +14,7 @@ on:
       - 'tests/squire-daemonenpakt-browser.cjs'
       - 'tests/squire-scheideweg-browser.cjs'
       - 'tests/squire-dunkle-wege-browser.cjs'
+      - 'tests/katalog-entscheidungen-browser.cjs'
       - 'tests/squire-eid-browser.cjs'
       - 'tests/squire-tugend-browser.cjs'
       - 'tests/squire-field-browser.cjs'
@@ -171,6 +172,7 @@ jobs:
           node tests/squire-scheideweg-browser.cjs
           node tests/squire-dunkle-wege-browser.cjs
           node tests/squire-daemonenpakt-browser.cjs
+          node tests/katalog-entscheidungen-browser.cjs
           node tests/squire-virtue-browser.cjs
           node tests/squire-master-browser.cjs
           node tests/squire-ride-browser.cjs
