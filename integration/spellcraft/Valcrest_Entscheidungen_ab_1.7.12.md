@@ -1913,6 +1913,15 @@ Selbst festgelegt: Preis und Orte der Schmiede; welche Boni unter die Grenze fal
 
 Tests: `katalog-entscheidungen-browser.cjs` (Schmied, Grenze der Boni), `lehren-vollbild-browser.cjs` (Vorlesung nur beim ersten Mal), `scheideweg.test.mjs` und die Browser-Tests der Prüfungsspiele.
 
+## 148 · Runenkreise, Schritt 2: Wächterbahn, Sphärensprung, Gegenpol (24.12.2026, Autor: „das ausweich spiel und der spährensprung war nicht im video“)
+
+- **Wächterbahn:** Der Kristall läuft nur in Pfeilrichtung, einmal herum. Wächter kommen entgegen, in Buchten am Außenrand ist er sicher. Ein Treffer kostet ein Drittel des Siegels und führt zur letzten Bucht zurück, beim dritten beginnt der Kreis neu. Jede erzeugte Bahn wird vorher durchgespielt, sie ist immer ohne Treffer zu schaffen.
+- **Sphärensprung:** Die Rune wechselt zwischen zwei Bahnen. Ein violettes Tor zeigt 1,2 Sekunden vorher, wo sie landet. Der Kristall muss mit.
+- **Gegenpol:** Der Kristall bleibt der Rune genau gegenüber.
+- **Verteilung:** Rang I Gleichlauf. Rang II Gleichlauf, dann Spiegel oder Gegenpol. Rang III Sphärensprung, Wächterbahn, dann Spiegel oder Gegenpol. Welcher von beiden es ist, folgt fest aus der Schloss-ID.
+
+Selbst festgelegt (bitte prüfen): Tempo, Zahl der Buchten (5) und Wächter (2) auf Rang III; drei Treffer bis zum Neustart; welche Kreise auf welchem Rang liegen.
+
 ## 147 · Schlösser und Siegel, Schritt 1 (24.12.2026, Auftrag „Lock & Seal Engine“, Freigabe des Autors 15:25)
 
 Jedes Schloss hat zwei unabhängige Schwierigkeiten: **mechanisch** (Stifte) und **magisch** (Runenkreise). Es entsteht fest aus seiner ID, Laden würfelt nichts neu. Geöffnet ist es erst, wenn alle Sicherungen gelöst sind, erst die Kreise, dann die Stifte. Konzept und offene Punkte: `docs/KONZEPT_SCHLOSS_UND_SIEGEL.md`.

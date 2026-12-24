@@ -4,7 +4,7 @@
 const SCHLOSS_RAENGE=Object.freeze({'A23-MES-026-01':{mech:0,magie:2},'A23-ARK-029-01':{mech:0,magie:3}});
 const SCHLOSS_JOST=['„Zwei, drei Stifte. Hör auf die Feder, nicht auf dein Herz.“','„Vier Stifte, und keiner benimmt sich wie der andere.“','„Meine alte Freundin. Eine Kerbe darin lügt dich an.“'];
 const schlossHilfe=sk=>Math.max(0,Math.min(1,permSk(sk)/12));
-const SCHLOSS_TON={klick:()=>noise(.03,.12,3200),fest:()=>{noise(.05,.3,2400);tone(1180,.09,'triangle',.12)},daneben:()=>{noise(.09,.25,700);tone(150,.12,'square',.05,0,.6)},kerbe:()=>noise(.05,.22,1300),koppel:()=>tone(620,.22,'sine',.07,0,1.35),kreis:()=>[523,784,1047].forEach((f,i)=>tone(f,.45,'sine',.09,i*.08)),offen:()=>{noise(.12,.35,500);[392,523,659,784].forEach((f,i)=>tone(f,.4,'triangle',.1,.06+i*.1))}};
+const SCHLOSS_TON={klick:()=>noise(.03,.12,3200),fest:()=>{noise(.05,.3,2400);tone(1180,.09,'triangle',.12)},daneben:()=>{noise(.09,.25,700);tone(150,.12,'square',.05,0,.6)},kerbe:()=>noise(.05,.22,1300),koppel:()=>tone(620,.22,'sine',.07,0,1.35),sprung:()=>tone(420,.3,'sine',.08,0,2.1),kreis:()=>[523,784,1047].forEach((f,i)=>tone(f,.45,'sine',.09,i*.08)),offen:()=>{noise(.12,.35,500);[392,523,659,784].forEach((f,i)=>tone(f,.4,'triangle',.1,.06+i*.1))}};
 const schlossTon=n=>{try{SCHLOSS_TON[n]?.()}catch(e){}};
 const schlossTeil=id=>{const t=S?.schloss?.teil;return t&&Object.hasOwn(t,id)?t[id]:null};
 let schlossSpiel=null;

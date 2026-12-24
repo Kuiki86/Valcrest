@@ -1,6 +1,6 @@
 // View of the Lock & Seal Engine (decision 147): a side cut through the lock, and the rune circles of a seal.
 // Everything on the canvas shows the real state of the round in schloss.mjs; nothing here decides anything.
-import {TAU,ROEM,MECH,MAGIE,FEDERN,KREISE,runde,weiter,druecke,loslassen,teil,fortschritt,imSpalt,runeAn,zielAn,winkel} from './schloss.mjs';
+import {TAU,ROEM,MECH,MAGIE,FEDERN,KREISE,runde,weiter,druecke,loslassen,teil,fortschritt,imSpalt,runeAn,zielAn,winkel,sprung,waechterAn,TOR_VORHER,WAECHTER} from './schloss.mjs';
 const W=560,H=560,INK='#1a110a',GOLD='#e7c06a',CYAN='#8ff0ff';
 const CSS=`.vsl{display:flex;flex-direction:column;gap:8px}.vsl p{margin:0}.vsl canvas{display:block;margin:0 auto;width:min(100%,60dvh,560px);aspect-ratio:1;border:1px solid #a88b58;border-radius:12px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;outline-offset:2px}.vsl-kopf{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.vsl-info{min-height:2.7em}.vsl .row button{min-height:44px;flex:1 1 130px}`;
 // six angular signs, drawn as strokes in a square from -1 to 1
@@ -8,17 +8,17 @@ const ZEICHEN=[[[0,-1,0,1],[0,-.5,.7,-1],[0,.1,.7,-.4]],[[-.6,-1,-.6,1],[.6,-1,.
 export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null,grenze=0,ton=()=>{},aktiv=()=>true,zweiterWeg=null,onTeil=()=>{},onOffen=()=>'',onNochmal=null,onBack=()=>{}}){
  const d=root.ownerDocument,win=d.defaultView,calm=!!win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  const el=(t,c,x)=>{const e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},btn=(t,f,id,cls)=>{const b=el('button',cls,t);b.type='button';b.dataset.vsl=id;b.addEventListener('click',f);return b};
- let g=runde(p,{hilfe,fort,grenze}),t=0,frame=0,letzte=0,pause=false,ende=null,wahl=Math.max(0,g.stifte.findIndex(s=>!s.fest)),zu=null,zeiger=null,funken=[],blitz=0,ruettel=0,dreh=0,offenT=0,gelesen='';const an=[],glanz=p.stifte.map(()=>0),tasten=new Set();
+ let g=runde(p,{hilfe,fort,grenze}),t=0,frame=0,letzte=0,pause=false,ende=null,wahl=Math.max(0,g.stifte.findIndex(s=>!s.fest)),zu=null,aus=false,bahn=0,kr=null,rr=null,zeiger=null,funken=[],blitz=0,ruettel=0,dreh=0,offenT=0,gelesen='';const an=[],glanz=p.stifte.map(()=>0),tasten=new Set();
  const box=el('div','vsl'),stil=el('style');stil.textContent=CSS;root.replaceChildren(stil,box);box.dataset.vslState='spielt';
  if(spruch)box.append(el('p',null,spruch));
  const kopf=el('div','vsl-kopf small mute'),links=el('span'),rechts=el('span');kopf.append(links,rechts);const cv=el('canvas');cv.tabIndex=0;cv.setAttribute('role','application');const info=el('p','vsl-info');info.setAttribute('role','status');const reihe=el('div','row');box.append(kopf,cv,info,reihe);
  const k=Math.min(2,win.devicePixelRatio||1);cv.width=W*k;cv.height=H*k;const c=cv.getContext('2d');
  const knoepfe=()=>{reihe.replaceChildren();if(ende&&onNochmal&&ende==='verloren')reihe.append(btn('Noch einmal',()=>{dispose();onNochmal()},'nochmal'));if(!ende&&zweiterWeg)reihe.append(btn(zweiterWeg.name,()=>{dispose();zweiterWeg.los()},'wuerfel','ghost'));reihe.append(btn(ende==='offen'?'Weiter':'Aufhören',()=>{dispose();onBack(ende)},'zurueck',ende==='offen'?'':'ghost'))};knoepfe();
  const sage=s=>{if(s!==gelesen){gelesen=s;info.textContent=s}};
- function erklaere(){if(ende)return;if(teil(g)==='kreise'){const q=p.kreise[g.kreis];sage((g.k.je?'':'Ziehe den Kristall auf seiner Bahn. ')+KREISE[q.art].text)}else sage(gelesenStift>=0?FEDERN[p.stifte[gelesenStift].art]+' Lass los, wenn die Fuge des Stifts die Scherlinie trifft.':'Halte eine Kammer gedrückt, dann steigt der Stift. Lass los, wenn seine Fuge genau auf der hellen Scherlinie liegt.')}
+ function erklaere(){if(ende)return;if(teil(g)==='kreise'){const q=p.kreise[g.kreis];sage((g.k.je?'':''+(q.art==='waechter'?'':'Ziehe den Kristall auf seiner Bahn. '))+KREISE[q.art].text)}else sage(gelesenStift>=0?FEDERN[p.stifte[gelesenStift].art]+' Lass los, wenn die Fuge des Stifts die Scherlinie trifft.':'Halte eine Kammer gedrückt, dann steigt der Stift. Lass los, wenn seine Fuge genau auf der hellen Scherlinie liegt.')}
  let gelesenStift=-1;
  function beschrifte(){const kr=p.kreise.length,st=p.stifte.length;links.textContent=[kr?'Magisch '+ROEM[p.magie]+' · '+MAGIE[p.magie].name:'',st?'Mechanisch '+ROEM[p.mech]+' · '+MECH[p.mech].name:''].filter(Boolean).join(' | ');
-  const a=teil(g)==='kreise'?'Kreis '+(g.kreis+1)+' von '+kr+': '+KREISE[p.kreise[g.kreis].art].name:st?'Stifte '+g.stifte.filter(s=>s.fest).length+' von '+st:'Kreise '+g.kreis+' von '+kr;rechts.textContent=a+(grenze&&st?' · Fehler '+g.fehler+' von '+grenze:'');cv.setAttribute('aria-label',titel+'. '+a+'. '+(teil(g)==='kreise'?'Pfeiltasten bewegen den Kristall.':'Pfeiltasten wählen die Kammer, die Leertaste halten hebt den Stift.'))}
+  const a=teil(g)==='kreise'?'Kreis '+(g.kreis+1)+' von '+kr+': '+KREISE[p.kreise[g.kreis].art].name:st?'Stifte '+g.stifte.filter(s=>s.fest).length+' von '+st:'Kreise '+g.kreis+' von '+kr;rechts.textContent=a+(grenze&&st?' · Fehler '+g.fehler+' von '+grenze:'');cv.setAttribute('aria-label',titel+'. '+a+'. '+(teil(g)==='kreise'?'Pfeiltasten links und rechts bewegen den Kristall, hoch und runter wechseln Bahn oder Bucht.':'Pfeiltasten wählen die Kammer, die Leertaste halten hebt den Stift.'))}
 
  // ---- static layers, painted once
  const flaeche=mal=>{const e=d.createElement('canvas');e.width=W*k;e.height=H*k;const x=e.getContext('2d');x.scale(k,k);mal(x);return e};
@@ -101,21 +101,41 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
  // ---- the seal
  const auf=(r,a)=>[M+Math.cos(a)*r,M+Math.sin(a)*r];
  function kristall(x,y,a,f,al=1){c.save();c.globalAlpha=al;c.translate(x,y);c.rotate(a+Math.PI/2);c.scale(.86,.86);c.shadowColor=f;c.shadowBlur=18;const v=verlauf(c,-14,-20,14,20,'#ffffff',f,'#1c4f86');c.fillStyle=v;c.beginPath();for(const [i,q] of [[0,-25],[14,-8],[11,13],[0,24],[-11,13],[-14,-8]].entries())c[i?'lineTo':'moveTo'](q[0],q[1]);c.closePath();c.fill();c.shadowBlur=0;c.strokeStyle='#f4ffff';c.lineWidth=1.5;c.stroke();c.globalAlpha=al*.65;c.beginPath();for(const [m,n] of [[[0,-25],[0,24]],[[-14,-8],[14,-8]],[[0,-8],[11,13]],[[0,-8],[-11,13]]]){c.moveTo(...m);c.lineTo(...n)}c.stroke();c.restore()}
+ const NISCHE=29;
+ function maleWache(q,z,r,dt){const ort=w=>q.start+q.dreh*w,da=calm?0:t;
+  // arrows on the track show the only way allowed
+  for(let i=0;i<24;i++){const a=ort(i/24*TAU+(da*.16)%(TAU/24)),[x,y]=auf(r,a),d=((a-z.a)*q.dreh%TAU+TAU)%TAU;c.save();c.translate(x,y);c.rotate(a+q.dreh*Math.PI/2);c.globalAlpha=d<1.2?.95-d*.5:.28;c.strokeStyle='#bfe0ff';c.lineWidth=3;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(-4,-6);c.lineTo(3,0);c.lineTo(-4,6);c.stroke();c.restore()}
+  if(z.weg>.02){c.save();c.strokeStyle='#8ff0ff';c.globalAlpha=.35;c.lineWidth=16;c.beginPath();c.arc(M,M,r,ort(0),ort(z.weg),q.dreh<0);c.stroke();c.restore()}
+  // the bays: niches in the outer edge, with a lamp that burns green once visited
+  q.buchten.forEach((b,i)=>{const a=ort(b),[x,y]=auf(r+NISCHE,a),besucht=b<=z.weg+.01,hier=z.bucht===i,nah=!hier&&z.bucht<0&&Math.abs(b-z.weg)<=WAECHTER.bucht;c.save();c.translate(x,y);c.rotate(a+Math.PI/2);c.fillStyle=besucht?'#17452f':'#23305c';c.strokeStyle=INK;c.lineWidth=7;c.beginPath();c.moveTo(-21,16);c.lineTo(-21,-2);c.arc(0,-2,21,Math.PI,0);c.lineTo(21,16);c.fill();c.stroke();c.strokeStyle=hier||nah?'#fff3b8':'#e0b456';c.lineWidth=hier||nah?5:3.6;c.stroke();if(nah){c.fillStyle='#fff3b8';const u=calm?0:Math.sin(t*9)*3;c.beginPath();c.moveTo(0,-12-u);c.lineTo(8,-1-u);c.lineTo(-8,-1-u);c.fill()}
+   if(i===0){c.fillStyle='#ffe9a8';c.fillRect(-2,-20,4,17);c.beginPath();c.moveTo(2,-20);c.lineTo(15,-15);c.lineTo(2,-10);c.fill()}
+   c.fillStyle=besucht?'#8df0a0':'#6a5a30';c.strokeStyle=INK;c.lineWidth=1.4;c.beginPath();c.arc(0,-24,4.5,0,TAU);c.fill();c.stroke();c.restore();if(besucht)glut(...auf(r+NISCHE+24,a),14,'#7dffa0',.7)});
+  // guards: an armoured eye that looks where it goes
+  for(const w of waechterAn(q,z.t)){const [x,y]=auf(r,w),vor=-q.dreh,nahe=z.bucht<0&&Math.abs(winkel(w-z.a))<.9;c.save();c.globalCompositeOperation='lighter';const v=c.createRadialGradient(x,y,8,x,y,r*.62);v.addColorStop(0,nahe?'#ff7a4acc':'#ff8a3a88');v.addColorStop(1,'transparent');c.fillStyle=v;c.beginPath();c.arc(M,M,r+15,w,w+vor*.55,vor<0);c.arc(M,M,r-15,w+vor*.55,w,vor>0);c.fill();c.restore();
+   glut(x,y,44,'#ff5a2a',.8);c.save();c.translate(x,y);c.rotate(w+(vor>0?Math.PI/2:-Math.PI/2));c.scale(1.14,1.14);c.fillStyle=verlauf(c,-20,-20,20,20,'#ffd08a','#c2542a','#4a1410');c.strokeStyle=nahe?'#fff0b0':'#ffb878';c.lineWidth=1.8;c.beginPath();c.moveTo(24,0);c.lineTo(8,-14);c.lineTo(-10,-20);c.lineTo(-5,-9);c.lineTo(-22,-8);c.lineTo(-14,0);c.lineTo(-22,8);c.lineTo(-5,9);c.lineTo(-10,20);c.lineTo(8,14);c.closePath();c.fill();c.stroke();c.fillStyle='#1a0805';c.beginPath();c.ellipse(4,0,10,8,0,0,TAU);c.fill();c.fillStyle=nahe?'#fff0a0':'#ff9a4a';c.beginPath();c.arc(6,0,5,0,TAU);c.fill();c.fillStyle='#200';c.fillRect(5,-4.5,2,9);c.restore()}
+  kr=kr===null?r+NISCHE:kr+((z.bucht>=0?r+NISCHE:r)-kr)*Math.min(1,dt*16);const [x,y]=auf(kr,z.a);if(!z.schutz||calm||Math.sin(t*40)>-.2)kristall(x,y,z.a,z.bucht>=0?'#9ff5c0':'#5ab8ff');if(!z.je&&!calm){c.strokeStyle='#ffffffb0';c.lineWidth=2.5;c.beginPath();c.arc(x,y,28+Math.sin(t*5)*5,0,TAU);c.stroke()}}
  function maleSiegel(dt){c.drawImage(siegel,0,0,W,H);const n=p.kreise.length;
-  for(let i=0;i<n;i++){const r=RA[i],fertig=i<g.kreis,jetzt=i===g.kreis&&!ende;c.lineWidth=jetzt?30:24;c.strokeStyle=fertig?'#5a4a1ccc':jetzt?'#3b4a7acc':'#0b091499';c.beginPath();c.arc(M,M,r,0,TAU);c.stroke();
+  for(let i=0;i<n;i++){const r=RA[i],fertig=i<g.kreis,jetzt=!ende&&(i===g.kreis||i===g.kreis+1&&p.kreise[g.kreis]?.art==='sphaere');c.lineWidth=jetzt?30:24;c.strokeStyle=fertig?'#5a4a1ccc':jetzt?'#3b4a7acc':'#0b091499';c.beginPath();c.arc(M,M,r,0,TAU);c.stroke();
    if(fertig){c.save();c.shadowColor='#ffd56a';c.shadowBlur=14;c.strokeStyle='#ffe08a';c.lineWidth=3;c.beginPath();c.arc(M,M,r,0,TAU);c.stroke();c.restore();for(let j=0;j<8;j++){const a=j/8*TAU+(calm?0:t*.12*(i%2?-1:1)),[x,y]=auf(r,a);c.save();c.translate(x,y);c.rotate(a+Math.PI/2);zeichen(c,p.kreise[i].rune+j,8,'#fff3c4',2.4);c.restore()}}}
   maleStein(ende==='offen'?Math.min(1,offenT/1.3):0,ende?1:(g.kreis+(g.k?g.k.sync:0))/n);
   if(ende||teil(g)!=='kreise')return;
-  const q=p.kreise[g.kreis],z=g.k,r=RA[g.kreis],ra=runeAn(q,z.t),ziel=zielAn(q,z.t),sp=q.art==='spiegel',[rx,ry]=auf(r,ra),[kx1,ky1]=auf(r,z.a);
-  if(sp){const [a,b]=auf(258,q.achse),[a2,b2]=auf(258,q.achse+Math.PI);c.save();c.strokeStyle='#d9b8ff';c.shadowColor='#b77cff';c.shadowBlur=16;c.lineWidth=3;c.setLineDash([14,9]);c.lineDashOffset=calm?0:-t*24;c.beginPath();c.moveTo(a,b);c.lineTo(a2,b2);c.stroke();c.restore();
-   // the crystal's own mirror image has to lie on the rune
-   const sa=2*q.achse-z.a,[sx,sy]=auf(r,sa);c.save();c.globalAlpha=.5;c.strokeStyle='#d9b8ff';c.lineWidth=1.6;c.setLineDash([4,7]);c.beginPath();c.moveTo(kx1,ky1);c.lineTo(sx,sy);c.stroke();c.restore();kristall(sx,sy,sa,'#c79bff',.55)}
-  const tol=q.toleranz*g.tol;c.save();c.lineCap='round';c.strokeStyle=z.drin?'#fff3b8':'#9fc4ff';c.globalAlpha=z.drin?.95:.5;c.lineWidth=z.drin?6:3;for(const s of [-1,1]){c.beginPath();c.arc(M,M,r+s*17,ra-tol,ra+tol);c.stroke()}c.restore();
+  const q=p.kreise[g.kreis],z=g.k,r=RA[g.kreis],nah=(v,n,f)=>v===null?n:v+(n-v)*Math.min(1,dt*f);
+  if(q.art==='waechter')maleWache(q,z,r,dt);else{
+  const ra=runeAn(q,z.t),sp=q.art==='spiegel',gp=q.art==='gegenpol',sj=q.art==='sphaere',j=sj?sprung(q,z.t):null,bahnR=n=>RA[g.kreis+n];
+  rr=sj?nah(rr,bahnR(j.bahn),14):r;kr=sj?nah(kr,bahnR(z.bahn),18):r;const [rx,ry]=auf(rr,ra),[kx1,ky1]=auf(kr,z.a);
+  if(sj&&j.bis<TOR_VORHER&&z.je){// the gate opens where the rune will arrive, on the other track; its ring closes like a countdown
+   const [tx,ty]=auf(bahnR(1-j.bahn),j.tor),u=j.bis/TOR_VORHER;glut(tx,ty,52,'#b77cff',.75*(1-u)+.2);c.save();c.translate(tx,ty);c.lineCap='round';for(let i=0;i<3;i++){c.save();c.rotate((calm?0:t*(2.2+i))*(i%2?-1:1));c.strokeStyle=['#f0dcff','#b77cff','#7a4bd0'][i];c.lineWidth=3-i*.6;c.beginPath();c.arc(0,0,13+i*5,0,TAU*.68);c.stroke();c.restore()}c.strokeStyle='#ffffff';c.lineWidth=2.5;c.beginPath();c.arc(0,0,27+u*26,0,TAU);c.stroke();c.restore();
+   const [fx,fy]=auf(bahnR(j.bahn),j.tor);c.save();c.strokeStyle='#d9b8ff';c.globalAlpha=.8*(1-u)+.2;c.lineWidth=3;c.setLineDash([5,6]);c.lineDashOffset=calm?0:-t*30;c.beginPath();c.moveTo(fx,fy);c.lineTo(tx,ty);c.stroke();c.restore()}
+  if(sp){const [a,b]=auf(258,q.achse),[a2,b2]=auf(258,q.achse+Math.PI);c.save();c.strokeStyle='#d9b8ff';c.shadowColor='#b77cff';c.shadowBlur=16;c.lineWidth=3;c.setLineDash([14,9]);c.lineDashOffset=calm?0:-t*24;c.beginPath();c.moveTo(a,b);c.lineTo(a2,b2);c.stroke();c.restore()}
+  if(sp||gp){// the crystal's own mirror image, or its shadow on the far side, has to lie on the rune
+   const sa=sp?2*q.achse-z.a:z.a+Math.PI,[sx,sy]=auf(r,sa);c.save();c.globalAlpha=.55;c.strokeStyle=sp?'#d9b8ff':'#ffc58a';c.lineWidth=1.8;c.setLineDash([4,7]);c.beginPath();if(gp){const [m,n]=auf(SR+4,z.a),[o,u]=auf(SR+4,sa);c.moveTo(kx1,ky1);c.lineTo(m,n);c.moveTo(o,u)}else c.moveTo(kx1,ky1);c.lineTo(sx,sy);c.stroke();c.restore();kristall(sx,sy,sa,sp?'#c79bff':'#ffb066',.55)}
+  const tol=q.toleranz*g.tol;c.save();c.lineCap='round';c.strokeStyle=z.drin?'#fff3b8':'#9fc4ff';c.globalAlpha=z.drin?.95:.5;c.lineWidth=z.drin?6:3;for(const s of [-1,1]){c.beginPath();c.arc(M,M,rr+s*17,ra-tol,ra+tol);c.stroke()}c.restore();
   c.save();c.translate(rx,ry);const f=z.drin?'#fff3b8':'#ffd27a';glut(0,0,46,z.drin?'#ffe48a':'#a8742a',.8);c.fillStyle='#1c1428';c.strokeStyle=f;c.lineWidth=3;c.beginPath();c.arc(0,0,20,0,TAU);c.fill();c.stroke();zeichen(c,q.rune,10,f,3.2);c.restore();
   if(z.drin){c.save();c.globalCompositeOperation='lighter';for(const [w,h,al] of [[12,'#4fb8ff',.25],[5,'#9fe4ff',.6],[1.8,'#ffffff',1]]){c.strokeStyle=h;c.globalAlpha=al;c.lineWidth=w;c.beginPath();c.moveTo(kx1,ky1);const m=8;for(let i=1;i<=m;i++){const u=i/m,x=kx1+(M-kx1)*u*.82,y=ky1+(M-ky1)*u*.82,j=calm||i===m?0:Math.sin(t*23+i*2.1)*5;c.lineTo(x+j,y-j)}c.stroke()}c.restore();if(!calm&&Math.random()<.5)spruehe(kx1,ky1,1,[CYAN,'#fff'],70)}
-  kristall(kx1,ky1,z.a,z.drin?'#8ff0ff':'#5aa7e8');if(!z.je&&!calm){c.strokeStyle='#ffffffb0';c.lineWidth=2.5;c.beginPath();c.arc(kx1,ky1,28+Math.sin(t*5)*5,0,TAU);c.stroke()}
+  kristall(kx1,ky1,z.a,z.drin?'#8ff0ff':'#5aa7e8');if(!z.je&&!calm){c.strokeStyle='#ffffffb0';c.lineWidth=2.5;c.beginPath();c.arc(kx1,ky1,28+Math.sin(t*5)*5,0,TAU);c.stroke()}}
+  const fr=(q.art==='sphaere'?RA[g.kreis+1]:r)-29;
   // progress as a filling ring, the seal's strength as eight studs that go out one by one
-  c.save();c.lineCap='round';c.lineWidth=7;c.strokeStyle='#0009';c.beginPath();c.arc(M,M,r-29,0,TAU);c.stroke();if(z.sync>.004){c.shadowColor='#7fe9ff';c.shadowBlur=12;c.strokeStyle='#8ff0ff';c.beginPath();c.arc(M,M,r-29,-Math.PI/2,-Math.PI/2+TAU*z.sync);c.stroke()}c.restore();
+  c.save();c.lineCap='round';c.lineWidth=7;c.strokeStyle='#0009';c.beginPath();c.arc(M,M,fr,0,TAU);c.stroke();if(z.sync>.004){c.shadowColor='#7fe9ff';c.shadowBlur=12;c.strokeStyle='#8ff0ff';c.beginPath();c.arc(M,M,fr,-Math.PI/2,-Math.PI/2+TAU*z.sync);c.stroke()}c.restore();
   for(let i=0;i<8;i++){const an=i<Math.ceil(z.siegel*8),x=W/2-84+i*24;c.fillStyle=an?'#ffd56a':'#2a2236';c.strokeStyle=an?'#fff2c0':'#6a5a7a';c.lineWidth=1.6;c.beginPath();c.moveTo(x,W-23);c.lineTo(x+7,W-14);c.lineTo(x,W-5);c.lineTo(x-7,W-14);c.closePath();c.fill();c.stroke()}}
 
  function ereignisse(){for(const e of g.neu.splice(0)){const v=n=>{try{if(!calm)win.navigator.vibrate?.(n)}catch{}};
@@ -124,7 +144,10 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
    else if(e.art==='kerbe'){ton('kerbe');v(8);sage('Falsche Kerbe! Der Stift hält kurz an. Weiter halten.')}
    else if(e.art==='gekoppelt'){ton('koppel');sage('Gekoppelt. Halte die Verbindung.')}
    else if(e.art==='verloren_kurz')erklaere();
-   else if(e.art==='kreis'){blitz=1;ton('kreis');v(30);spruehe(M,M,46,['#ffe08a',CYAN,'#fff'],260);zu=null;zeiger=null;onTeil(fortschritt(g));erklaere()}
+   else if(e.art==='sprung')ton('sprung');
+   else if(e.art==='bucht'){ton('koppel');v(10);sage('In der Bucht bist du sicher. Zieh auf die Bahn zurück, wenn der Weg frei ist.')}
+   else if(e.art==='getroffen'){ruettel=1;ton('daneben');v([20,40,20]);spruehe(...auf(RA[g.kreis],g.k.a),26,['#ff8a4a','#ffd9a0','#fff'],200);sage('Der Wächter hat dich erwischt. Zurück zur letzten Bucht.')}
+   else if(e.art==='kreis'){blitz=1;ton('kreis');v(30);spruehe(M,M,46,['#ffe08a',CYAN,'#fff'],260);zu=null;zeiger=null;aus=false;bahn=0;kr=rr=null;onTeil(fortschritt(g));erklaere()}
    else if(e.art==='zurueck'){ruettel=1;ton('daneben');sage('Das Siegel wirft dich zurück. Dieser Kreis beginnt neu, gelöste Kreise bleiben.')}
    else if(e.art==='verloren'){ende='verloren';box.dataset.vslState=ende;ton('daneben');sage('Das Schloss klemmt. Atme durch und fang noch einmal an.');knoepfe()}
    else if(e.art==='offen'){ende='offen';box.dataset.vslState=ende;blitz=1;ton('offen');v([20,40,60]);spruehe(M,p.stifte.length?SY:M,70,['#ffe9a0','#fff',GOLD],300);const s=onOffen(g);sage(s||'Das Schloss ist offen.');knoepfe()}
@@ -133,12 +156,14 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
   c.globalCompositeOperation='lighter';for(const f of funken){f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=260*dt;c.globalAlpha=Math.max(0,Math.min(1,f.t*2.4));c.fillStyle=f.f;c.beginPath();c.arc(f.x,f.y,f.r,0,TAU);c.fill()}funken=funken.filter(f=>f.t>0);if(blitz>.02){c.globalAlpha=blitz*(calm?.12:.28);c.fillStyle='#fff3cf';c.fillRect(0,0,W,H)}c.restore();
   if(pause){c.save();c.setTransform(k,0,0,k,0,0);c.fillStyle='#0a0705c8';c.fillRect(0,0,W,H);c.fillStyle='#f6e7c4';c.textAlign='center';c.font='700 34px Georgia,serif';c.fillText('Pause',M,M-6);c.font='18px system-ui,sans-serif';c.fillText('Tippen zum Weiterspielen',M,M+28);c.restore()}}
  function tick(ts){if(!root.isConnected||!aktiv()){dispose();return}const dt=letzte?Math.min(.1,(ts-letzte)/1000):0;letzte=ts;if(!pause){t+=dt;if(ende)offenT+=dt;blitz=Math.max(0,blitz-dt*2.2);ruettel=Math.max(0,ruettel-dt*3);
-   if(!ende&&teil(g)==='kreise'&&tasten.size){const s=(tasten.has('ArrowRight')||tasten.has('ArrowDown')?1:0)-(tasten.has('ArrowLeft')||tasten.has('ArrowUp')?1:0);zu=s?g.k.a+s*.045*dt*60:null}
-   weiter(g,dt,{zu});if(g.neu.length)ereignisse()}male(dt);frame=win.requestAnimationFrame(tick)}
+   if(!ende&&teil(g)==='kreise'&&tasten.size){const q=p.kreise[g.kreis],hoch=tasten.has('ArrowUp'),tief=tasten.has('ArrowDown'),frei=q.art!=='sphaere'&&q.art!=='waechter',s=(tasten.has('ArrowRight')||frei&&tief?1:0)-(tasten.has('ArrowLeft')||frei&&hoch?1:0);if(q.art==='sphaere'&&(hoch||tief))bahn=tief?1:0;if(q.art==='waechter'){aus=hoch;zu=s||hoch||tief?g.k.a+q.dreh*(s?.3:0):null}else zu=s?g.k.a+s*.045*dt*60:null}
+   weiter(g,dt,{zu,aus,bahn});if(g.neu.length)ereignisse()}male(dt);frame=win.requestAnimationFrame(tick)}
  const ort=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]},lass=()=>{if(g.halte>=0){loslassen(g);ereignisse()}},hebeAn=i=>{if(druecke(g,i)){wahl=i;gelesenStift=i;erklaere();ton('klick')}};
+ // the finger's angle moves the crystal, its distance from the middle picks the track or a bay
+ const fuehre=(x,y)=>{const d=Math.hypot(x-M,y-M),q=p.kreise[g.kreis],r=RA[g.kreis];if(d<=14)return;zu=Math.atan2(y-M,x-M);if(q.art==='waechter')aus=d>r+(aus?9:15);if(q.art==='sphaere')bahn=d<(r+RA[g.kreis+1])/2?1:0};
  const hoere=(z,n,f,o)=>{z.addEventListener(n,f,o);an.push(()=>z.removeEventListener(n,f,o))};
- hoere(cv,'pointerdown',e=>{e.preventDefault();cv.focus({preventScroll:true});if(pause){pause=false;return}if(ende||zeiger!==null)return;zeiger=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch{}const [x,y]=ort(e);if(teil(g)==='kreise')zu=Math.atan2(y-M,x-M);else{let b=0;p.stifte.forEach((_,i)=>{if(Math.abs(kx(i)-x)<Math.abs(kx(b)-x))b=i});hebeAn(b)}});
- hoere(cv,'pointermove',e=>{if(e.pointerId!==zeiger||teil(g)!=='kreise')return;const [x,y]=ort(e);if(Math.hypot(x-M,y-M)>14)zu=Math.atan2(y-M,x-M)});
+ hoere(cv,'pointerdown',e=>{e.preventDefault();cv.focus({preventScroll:true});if(pause){pause=false;return}if(ende||zeiger!==null)return;zeiger=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch{}const [x,y]=ort(e);if(teil(g)==='kreise')fuehre(x,y);else{let b=0;p.stifte.forEach((_,i)=>{if(Math.abs(kx(i)-x)<Math.abs(kx(b)-x))b=i});hebeAn(b)}});
+ hoere(cv,'pointermove',e=>{if(e.pointerId!==zeiger||teil(g)!=='kreise')return;fuehre(...ort(e))});
  for(const n of ['pointerup','pointercancel','lostpointercapture'])hoere(cv,n,e=>{if(e.pointerId!==zeiger)return;zeiger=null;zu=null;lass()});
  hoere(cv,'contextmenu',e=>e.preventDefault());
  hoere(cv,'keydown',e=>{const pf=e.key.startsWith('Arrow'),raum=e.key===' '||e.key==='Enter';if(!pf&&!raum)return;e.preventDefault();if(pause){pause=false;return}if(ende)return;if(teil(g)==='kreise'){if(pf)tasten.add(e.key);return}if(e.repeat)return;if(raum)hebeAn(wahl);else if(g.halte<0){const s=['ArrowRight','ArrowDown'].includes(e.key)?1:-1,n=p.stifte.length;for(let i=1;i<=n;i++){const j=(wahl+s*i+n*n)%n;if(!g.stifte[j].fest){wahl=j;break}}}});
