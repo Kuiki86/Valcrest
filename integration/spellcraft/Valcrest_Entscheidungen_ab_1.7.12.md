@@ -1915,6 +1915,14 @@ Selbst festgelegt: Preis und Orte der Schmiede; welche Boni unter die Grenze fal
 
 Tests: `katalog-entscheidungen-browser.cjs` (Schmied, Grenze der Boni), `lehren-vollbild-browser.cjs` (Vorlesung nur beim ersten Mal), `scheideweg.test.mjs` und die Browser-Tests der Prüfungsspiele.
 
+## 149 · Mechanische Schlösser als gerendertes Metallschloss (24.12.2026, Autor: „optisch soll es mehr so aussehen“, „magisches Siegel muss am Ende des Schließzylinders noch erkennbar sein“)
+
+- **Aussehen:** schweres, graviertes Metallschloss vor einer alten Eichentür, eigener Entwurf für Valcrest, in 3D modelliert. Stimmung nach dem Vorbild des Autors, Form, Ornamente und Zeichen sind eigene.
+- **Fünf Kammern:** Schlösser mit weniger Stiften haben Blindstücke in den übrigen.
+- **Scherlinie:** Messingeinlage quer durch das Schloss, leuchtet, sobald ein Stift richtig steht. Klammern zeigen wie bisher auf Rang I und II den Spielraum.
+- **Siegel:** Hat das Schloss auch Runenkreise, sitzt der gesprungene blaue Stein in Goldfassung am Ende des Zylinders, darunter ein Licht je gelöstem Kreis. Er liegt immer auf der obersten Ebene.
+- **Regeln unverändert:** Alle beweglichen Teile zeigen den echten Zustand der Runde.
+
 ## 148 · Runenkreise, Schritt 2: Wächterbahn, Sphärensprung, Gegenpol (24.12.2026, Autor: „das ausweich spiel und der spährensprung war nicht im video“)
 
 - **Wächterbahn:** Der Kristall läuft nur in Pfeilrichtung, einmal herum. Wächter kommen entgegen, in Buchten am Außenrand ist er sicher. Ein Treffer kostet ein Drittel des Siegels und führt zur letzten Bucht zurück, beim dritten beginnt der Kreis neu. Jede erzeugte Bahn wird vorher durchgespielt, sie ist immer ohne Treffer zu schaffen.

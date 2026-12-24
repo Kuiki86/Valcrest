@@ -1,6 +1,11 @@
 // View of the Lock & Seal Engine (decision 147): a side cut through the lock, and the rune circles of a seal.
 // Everything on the canvas shows the real state of the round in schloss.mjs; nothing here decides anything.
 import {TAU,ROEM,MECH,MAGIE,FEDERN,KREISE,runde,weiter,druecke,loslassen,teil,fortschritt,imSpalt,runeAn,zielAn,winkel,sprung,waechterAn,TOR_VORHER,WAECHTER} from './schloss.mjs';
+// the lock always has five chambers; locks with fewer pins have blind inserts in the others
+const KAMMERN=[[],[2],[1,3],[1,2,3],[0,1,3,4],[0,1,2,3,4]];
+export const kammerX=(i,n)=>280+((KAMMERN[n]||KAMMERN[5])[i]-2)*72;
+// the lock itself is modelled and rendered for the game (tools/schloss-3d): plate, moving parts, door behind it
+let teile=null;function bilder(win){if(teile)return teile;const t=teile={fertig:false};let n=3;for(const k of ['platte','teile','tuer']){const b=t[k]=new win.Image();b.onload=()=>{if(!--n)t.fertig=true};b.onerror=()=>{if(teile===t)teile=null};b.src=new URL('./schloss-'+k+'.webp',import.meta.url).href}return t}
 const W=560,H=560,INK='#1a110a',GOLD='#e7c06a',CYAN='#8ff0ff';
 const CSS=`.vsl{display:flex;flex-direction:column;gap:8px}.vsl p{margin:0}.vsl canvas{display:block;margin:0 auto;width:min(100%,60dvh,560px);aspect-ratio:1;border:1px solid #a88b58;border-radius:12px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;outline-offset:2px}.vsl-kopf{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.vsl-info{min-height:2.7em}.vsl .row button{min-height:44px;flex:1 1 130px}`;
 // six angular signs, drawn as strokes in a square from -1 to 1
@@ -26,7 +31,7 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
  const verlauf=(x,x0,y0,x1,y1,...s)=>{const v=x.createLinearGradient(x0,y0,x1,y1);s.forEach((f,i)=>v.addColorStop(i/(s.length-1),f));return v};
  const kratzer=(x,n,x0,y0,w,h,f)=>{x.save();x.strokeStyle=f;for(let i=0;i<n;i++){x.globalAlpha=.05+zufall()*.13;x.lineWidth=.5+zufall()*1.1;const a=x0+zufall()*w,b=y0+zufall()*h,l=8+zufall()*46,q=(zufall()-.5)*.5;x.beginPath();x.moveTo(a,b);x.lineTo(a+Math.cos(q)*l,b+Math.sin(q)*l);x.stroke()}x.restore()};
  const niete=(x,a,b,r=6)=>{const v=x.createRadialGradient(a-r*.4,b-r*.4,.5,a,b,r);v.addColorStop(0,'#fff0c0');v.addColorStop(.5,'#b98a3e');v.addColorStop(1,'#4d3212');x.fillStyle=v;x.strokeStyle=INK;x.lineWidth=1.2;x.beginPath();x.arc(a,b,r,0,TAU);x.fill();x.stroke()};
- const SY=300,HUB=112,ZW=Math.min(54,372/Math.max(1,p.stifte.length)-14),kx=i=>p.stifte.length===1?300:112+(i+.5)*(396/p.stifte.length);
+ const SY=312,HUB=112,ZW=50,OB=108,kx=i=>kammerX(i,p.stifte.length),bild=p.stifte.length?bilder(win):null;
  const kasten=!p.stifte.length?null:flaeche(x=>{
   x.fillStyle=verlauf(x,0,0,0,H,'#3a2818','#1d130b');x.fillRect(0,0,W,H);for(let i=0;i<7;i++){x.fillStyle=i%2?'#00000022':'#ffd59a08';x.fillRect(0,i*82,W,80);x.fillStyle='#0006';x.fillRect(0,i*82+80,W,2)}kratzer(x,90,0,0,W,H,'#e0b070');
   x.save();x.shadowColor='#000c';x.shadowBlur=26;x.shadowOffsetY=10;x.fillStyle=verlauf(x,30,40,530,500,'#d9b469','#9a7134','#c79a4c','#6d4a1e');x.beginPath();x.roundRect(34,38,492,470,26);x.fill();x.restore();x.strokeStyle=INK;x.lineWidth=3;x.stroke();
@@ -52,7 +57,7 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
  function feder(a,y0,y1,s,laut){const n=s.art==='hart'?9:s.art==='zaeh'?6:7,b=ZW*.34,f={weich:['#dfe5ea','#7d868e'],hart:['#f2dba0','#8a6424'],zaeh:['#c98a5e','#5f3620'],zitter:['#cfeaff','#5b86ad'],kerbe:['#dfe5ea','#7d868e']}[s.art],w=s.art==='hart'?5:s.art==='zitter'?2.6:3.6;c.lineCap='round';c.lineJoin='round';
   for(const [q,z] of [[w+2.6,INK],[w,f[1]],[w*.42,f[0]]]){c.strokeStyle=z;c.lineWidth=q;c.beginPath();for(let i=0;i<=n*2;i++){const y=y0+(y1-y0)*i/(n*2),x=a+(i%2?b:-b)+(laut?Math.sin(t*70+i)*laut:0);c[i?'lineTo':'moveTo'](x,y)}c.stroke()}}
  function metall(a,y,h,f,rund){const b=ZW/2-5;c.fillStyle=verlauf(c,a-b,0,a+b,0,...f);c.strokeStyle=INK;c.lineWidth=1.8;c.beginPath();if(rund){c.moveTo(a-b,y);c.lineTo(a+b,y);c.lineTo(a+b,y+h-b*.7);c.quadraticCurveTo(a+b*.6,y+h,a,y+h);c.quadraticCurveTo(a-b*.6,y+h,a-b,y+h-b*.7);c.closePath()}else c.roundRect(a-b,y,2*b,h,3);c.fill();c.stroke()}
- function maleStifte(dt){c.drawImage(kasten,0,0,W,H);const h=g.halte,auf=ende==='offen'?Math.min(1,offenT*1.6):0;
+ function maleStifte(dt){if(bild.fertig){box.dataset.vslOptik='3d';return maleSchloss(dt)}c.drawImage(kasten,0,0,W,H);const h=g.halte,auf=ende==='offen'?Math.min(1,offenT*1.6):0;
   // bolt on the right: slides back when the lock opens
   c.save();c.fillStyle=verlauf(c,0,196,0,252,'#e6eaec','#8b9296','#3f4447');c.strokeStyle=INK;c.lineWidth=2.4;c.beginPath();c.roundRect(500-auf*70,196,58,56,6);c.save();c.beginPath();c.rect(527-auf*0,180,40,90);c.clip();c.beginPath();c.roundRect(500-auf*70,196,58,56,6);c.fill();c.stroke();c.restore();c.restore();
   p.stifte.forEach((s,i)=>{const z=g.stifte[i],a=kx(i),x=z.fest?s.mitte:z.x,fuge=SY+(s.mitte-x)*HUB,lang=118-s.mitte*HUB,drin=!z.fest&&imSpalt(s,z.x,g.tol)&&(h===i),fall=z.fest?Math.min(14,(glanz[i]?1-glanz[i]:1)*14):0;glanz[i]=Math.max(0,glanz[i]-dt*1.8);
@@ -70,6 +75,37 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
   if(!ende)for(const [w,f] of [[9,INK],[6,'#8c949a'],[2,'#f3f7f9']]){c.strokeStyle=f;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(-10,hy+20);c.lineTo(Math.max(40,sp-46),hy);c.lineTo(sp-14,hy-2);c.quadraticCurveTo(sp-4,hy-2,sp,Math.min(hy-4,unten+3));c.stroke()}
   c.save();c.translate(92,SY+146);c.rotate(dreh);for(const [w,f] of [[11,INK],[7.5,'#a9793a'],[2.4,'#ffe3a0']]){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(0,0);c.lineTo(0,62);c.lineTo(-54,70);c.stroke()}c.restore();
   if(auf){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=auf*.8;c.fillStyle=verlauf(c,0,SY-26,0,SY+26,'transparent','#ffe28a','transparent');c.fillRect(40,SY-26,480,52);c.restore()}}
+
+ // ---- the rendered lock. Sheet coordinates are canvas units times two.
+ const FEDER={weich:0,kerbe:0,hart:1,zaeh:2,zitter:3},teil3d=(x,y,w,h,dx,dy,dw=w,dh=h)=>c.drawImage(bild.teile,x*2,y*2,w*2,h*2,dx,dy,dw,dh);
+ function draht(pfad,stark,hell){c.lineCap='round';c.lineJoin='round';c.save();c.translate(3,5);c.strokeStyle='#0009';c.lineWidth=stark+1;pfad();c.stroke();c.restore();for(const [w,f,v] of [[1,'#0e0c0b',0],[.8,'#4b4f53',0],[.5,'#9aa1a6',-.09],[.18,hell,-.2]]){c.save();c.translate(v*stark,v*stark);c.strokeStyle=f;c.lineWidth=stark*w;pfad();c.stroke();c.restore()}}
+ function maleSchloss(dt){const h=g.halte,auf=ende==='offen'?Math.min(1,offenT*1.6):0,sanft=auf*auf*(3-2*auf),n=p.stifte.length,belegt=KAMMERN[n]||KAMMERN[5];
+  c.drawImage(bild.tuer,0,0,W,H);if(!calm){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.05+.03*Math.sin(t*7.3)*Math.sin(t*2.9);c.fillStyle='#ff9a40';c.fillRect(0,0,W,H);c.restore()}
+  // the latch looks out behind the plate and slides back when the lock opens
+  teil3d(308,38,158,64,390-sanft*66,201);c.save();c.shadowColor='#000d';c.shadowBlur=20;c.shadowOffsetX=9;c.shadowOffsetY=13;c.drawImage(bild.platte,0,0,W,H);c.restore();
+  c.fillStyle=verlauf(c,46,0,140,0,'#000c','#0007');c.fillRect(47,SY+107,68,33);
+  for(let i=0;i<5;i++)if(!belegt.includes(i))teil3d(508,210,52,322,280+(i-2)*72-26,108);
+  p.stifte.forEach((s,i)=>{const z=g.stifte[i],a=kx(i),x=z.fest?s.mitte:z.x,fuge=SY+(s.mitte-x)*HUB,lang=118-s.mitte*HUB,drin=!z.fest&&h===i&&imSpalt(s,z.x,g.tol),fall=z.fest?Math.min(14,(glanz[i]?1-glanz[i]:1)*14):0;glanz[i]=Math.max(0,glanz[i]-dt*1.8);
+   const laut=h===i&&s.art==='zitter'&&!calm?Math.sin(t*70)*1.3:0,fy=OB+6,fl=fuge-46-fy,q=fl>205?[12,244]:fl>140?[262,170]:[438,112];
+   teil3d(77+FEDER[s.art]*50,q[0],46,q[1],a-23+laut,fy,46,fl);teil3d(17,(s.art==='kerbe'?80:20)+(z.fest?120:0),46,44,a-23,fuge-46);
+   const sp=Math.max(8,lang-14);teil3d(17,270,46,15,a-23,fuge+fall);teil3d(17,360-sp,46,sp,a-23,fuge+fall+14,46,lang-14);
+   // the bore swallows the light at its sides and top
+   c.fillStyle=verlauf(c,a-25,0,a+25,0,'#000d','#0003','#0000','#0004','#000d');c.fillRect(a-25,OB+7,50,SY+110-OB);c.fillStyle=verlauf(c,0,OB+8,0,OB+76,'#000b','#0000');c.fillRect(a-25,OB+8,50,68);
+   if(z.fest||drin){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=z.fest?.3+glanz[i]*.5:.55;c.fillStyle=verlauf(c,0,SY-40,0,SY+40,'#0000',z.fest?'#d9962e':'#ffe9a0','#0000');c.fillRect(a-25,SY-40,50,80);c.restore();if(drin){glut(a,SY,64,'#ffe9a0',.8);blitz=Math.max(blitz,.12)}}
+   // the shear line runs on across the bore; the brackets show how exact it has to be, rank III goes without them
+   c.lineCap='butt';c.lineWidth=z.fest||drin?4.5:2;c.strokeStyle=z.fest?'#ffe08a':drin?'#fffbe0':'#e2ac4c';c.globalAlpha=z.fest||drin?1:.8;c.beginPath();c.moveTo(a-25,SY);c.lineTo(a+25,SY);c.stroke();c.globalAlpha=1;
+   if(p.mech<3&&!z.fest){const o=s.zone*g.tol*HUB;for(const [w,f] of [[4,'#000a'],[2,'#ffe6a8']]){c.lineWidth=w;c.strokeStyle=f;for(const v of [-1,1]){const u=a+v*24;c.beginPath();c.moveTo(u-v*6,SY-o);c.lineTo(u,SY-o);c.lineTo(u,SY+o);c.lineTo(u-v*6,SY+o);c.stroke()}}}
+   if(z.fest){c.fillStyle='#24602f';c.strokeStyle='#ffe9a8';c.lineWidth=1.6;c.beginPath();c.arc(a,SY+34,8.5,0,TAU);c.fill();c.stroke();c.lineWidth=2.6;c.lineCap='round';c.beginPath();c.moveTo(a-4,SY+34);c.lineTo(a-1,SY+37);c.lineTo(a+4.5,SY+30);c.stroke();if(glanz[i])glut(a,SY,70*glanz[i]+20,'#fff0b0',glanz[i])}});
+  if(!ende){const a=kx(wahl),y=SY+160+(calm?0:Math.sin(t*4)*2);c.fillStyle='#ffe3a0';c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(a,y-9);c.lineTo(a+11,y+6);c.lineTo(a-11,y+6);c.closePath();c.stroke();c.fill()}
+  // the pick follows the pin it carries; the wrench turns with every pin that holds
+  const i=h>=0?h:wahl,s=p.stifte[i],z=g.stifte[i],sp=kx(i),unten=h>=0?SY+118-z.x*HUB:SY+126,hy=SY+130+(h>=0?z.x*4:0);dreh+=(g.stifte.filter(q=>q.fest).length/n*.3-dreh)*Math.min(1,dt*5);
+  c.save();c.translate(66,SY+134);c.rotate(dreh);teil3d(336,428,104,112,-94,-2);c.restore();
+  if(!ende)draht(()=>{c.beginPath();c.moveTo(-10,hy+13);c.lineTo(60,hy+2);c.lineTo(sp-20,hy);c.quadraticCurveTo(sp-3,hy,sp-1,Math.min(hy-5,unten+12));c.lineTo(sp,Math.min(hy-7,unten+3))},7,'#ffffff');
+  if(auf){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=auf*.75;c.fillStyle=verlauf(c,0,SY-24,0,SY+24,'transparent','#ffd97a','transparent');c.fillRect(44,SY-24,472,48);c.restore();glut(280,SY,230,'#ffb84a',.3*auf)}
+  // always on top: what is left of the seal, at the end of the cylinder: the spent stone, one light for every circle that was solved
+  if(p.kreise.length){const x=480,y=370,k=p.kreise.length,puls=calm?.6:.55+.3*Math.sin(t*1.7);teil3d(436,296,68,68,x-36,y-36,72,72);glut(x,y,34,'#2f8cff',.3+puls*.35);
+   c.save();c.translate(x,y);c.lineCap='round';c.lineJoin='round';for(const [w,f,o] of [[3,'#1a5cff',.5],[1.1,'#c8f2ff',.6+puls*.4]]){c.strokeStyle=f;c.globalAlpha=o;c.lineWidth=w;c.beginPath();for(const l of [[[-3,-15],[1,-6],[-4,0],[2,6],[-1,15]],[[-4,0],[-14,4]],[[1,-6],[12,-9]],[[2,6],[11,9]]])l.forEach((q,i)=>c[i?'lineTo':'moveTo'](q[0],q[1]));c.stroke()}
+   for(let i=0;i<k;i++){const a=Math.PI/2+(i-(k-1)/2)*.62,u=Math.cos(a)*43,v=Math.sin(a)*43;c.globalAlpha=1;c.fillStyle='#0b1c3a';c.beginPath();c.arc(u,v,4.4,0,TAU);c.fill();c.fillStyle='#a8eaff';c.beginPath();c.arc(u,v,2.6,0,TAU);c.fill();glut(u,v,11,'#4fb8ff',.7)}c.restore()}}
 
  // ---- the stone in the middle: own cut, eight sides. Its facets catch a slowly moving light, brighten with every circle and drift apart when the seal opens.
  const SR=p.kreise.length?Math.min(134,RA[p.kreise.length-1]-31):0,ST=SR*.71,eck=(r,i)=>[Math.cos((i+.5)*TAU/8)*r,Math.sin((i+.5)*TAU/8)*r];
