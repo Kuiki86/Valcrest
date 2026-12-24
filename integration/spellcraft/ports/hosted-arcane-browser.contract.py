@@ -57,6 +57,27 @@ def fill(page,values):
                 piece=shell.locator(f'[data-vct-slot="{n}"]')
             drag(page,piece,slot)
         assert fields.nth(i).input_value()==v,(i,v,fields.nth(i).input_value())
+def replay(page):
+    # Practice table: while the wave is shown again, the laid rings stay visible but translucent.
+    page.evaluate('''()=>{const d=document.createElement('div');d.id='wave-replay';d.style.cssText='position:fixed;inset:0;z-index:99;background:#000';d.innerHTML='<style>'+VcWave.css+'</style><i></i><button>x</button>';document.body.append(d);
+      window.waveReplay=VcWave.mount({p:{cycles:2,seconds:1,speed:12,frequencies:[1,2,3]},selects:[document.createElement('select'),document.createElement('select')],before:d.querySelector('i'),submit:d.querySelector('button'),say(){}})}''')
+    say="document.querySelector('#wave-replay .vcw-say').textContent.startsWith('Ziehe die Ringe')"
+    want=page.evaluate('VcWave.places(2)');cv=page.locator('#wave-replay canvas')
+    # brightness of the spot where the last ring lies, away from the start of the wave
+    seen=lambda: page.evaluate('''q=>{const v=document.querySelector('#wave-replay canvas'),s=v.width/v.clientWidth,x=v.clientWidth*(.06+.88*q.x),y=v.clientHeight*(.4-q.y*.235),d=v.getContext('2d').getImageData((x-24)*s,(y-24)*s,48*s,48*s).data;let n=0;for(let i=0;i<d.length;i+=4)n+=d[i]+d[i+1]+d[i+2];return n/d.length}''',want[-1])
+    cv.click();page.wait_for_function(say,timeout=30000);page.wait_for_timeout(1500);empty=seen()
+    b=cv.bounding_box();w,h=b['width'],b['height']
+    for i,q in enumerate(want):
+        page.mouse.move(b['x']+w*(i+1)/(len(want)+1),b['y']+h*.87);page.mouse.down()
+        page.mouse.move(b['x']+w*(.06+.88*q['x']),b['y']+h*(.4-q['y']*.235),steps=4);page.mouse.up()
+    page.wait_for_timeout(700);laid=seen()-empty
+    page.locator('#wave-replay').get_by_role('button',name='Welle noch einmal zeigen',exact=True).click()
+    page.wait_for_timeout(1100);faint=seen()-empty
+    if os.environ.get('WAVE_SHOT'): page.wait_for_timeout(1100);cv.screenshot(path=os.environ['WAVE_SHOT'])
+    assert laid>1 and .08*laid<faint<.6*laid,('laid rings must turn translucent, not vanish',laid,faint)
+    page.wait_for_function(say,timeout=30000);page.wait_for_timeout(1200)
+    assert seen()-empty>.85*laid,'the rings return to full strength'
+    page.evaluate("window.waveReplay.dispose();document.getElementById('wave-replay').remove()")
 count=0
 wrong_count=0
 try:
@@ -70,6 +91,7 @@ try:
             page.expose_function('vcReviewSubmit',lambda q:call('submit',q))
             page.expose_function('vcReviewHelp',lambda q:call('help',q))
             page.set_content(html);page.add_script_tag(path=str(ports/'hosted-light-chamber.js'));[page.add_script_tag(path=str(ports/f)) for f in ('hosted-spark-chamber.js','hosted-mana-maze.js','hosted-heat-chamber.js','hosted-brew-chamber.js','hosted-forge-chamber.js','hosted-garden-chamber.js','hosted-force-chamber.js','hosted-sphere-chamber.js')];page.add_script_tag(path=str(ports/'hosted-arcane-presenter.js'))
+            replay(page)
             for case in cases:
                 launch=case['launch']
                 try:
