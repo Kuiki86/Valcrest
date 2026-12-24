@@ -7,7 +7,7 @@ const book=read('data/app/08-oberflaeche.js'),basis=read('data/app/01-basis.js')
 
 const slice=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
 const rows=[];
-const c=vm.createContext({console,structuredClone,window:{},S:{hero:{coreXp:{}},spells:[{id:'one',core:'funke',uses:0},{id:'two',core:'funke',uses:0}]},rows,esc:s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x])),CORES:{funke:{n:'Funke'}},H:()=>c.S.hero,maxHp:()=>40});
+const c=vm.createContext({console,structuredClone,window:{},S:{hero:{coreXp:{}},spells:[{id:'one',core:'funke',uses:0},{id:'two',core:'funke',uses:0}]},rows,esc:s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x])),CORES:{funke:{n:'Funke'},abgrundruf:{n:'Ruf des Abgrunds',pakt:1},namenlos:{n:'Die namenlose Hand',pakt:1}},H:()=>c.S.hero,maxHp:()=>40});
 vm.runInContext(read('data/spellcraft-combat-engines.js'),c);
 vm.runInContext(read('data/rc11-assets.js'),c);
 vm.runInContext(slice(basis,'const MGCURVE=','// B02/B04'),c);
@@ -29,7 +29,8 @@ c.S.hero.coreXp.funke=255;c.S.hero.coreMaster={funke:{day:1}};A.equal(run('spell
 c.S.hero.coreXp['pair:009:011']=9999;A.ok(run('sbMastery("pair:009:011",4)').includes('Kernlevel 20/20'));A.ok(run('sbMastery("pair:009:011",4)').includes('Meisterschaft vollendet'));
 c.S.hero.coreXp.funke=0;c.S.spells[0].uses=15;c.S.spells[1].uses=15;
 A.equal(run('coreXP("funke")'),30);A.equal(run('spellRank(S.spells[0])'),2);
-A.equal(run('sbArtCatalogue().length'),45);
+A.equal(run('sbArtCatalogue().length'),45);// decision 141: pictures of the pact appear only with the core
+c.S.hero.cores=['abgrundruf'];A.equal(run('sbArtCatalogue().length'),46);delete c.S.hero.cores;
 A.equal(run('sbArtSet("woven:one",{type:"catalog",id:"frostsplitter"})'),true);
 A.ok(run('sbArtSrc("woven:one","funke")').endsWith('zauber_frostsplitter.webp'));
 A.ok(run('sbArtSrc("woven:two","funke")').endsWith('zauber_funke.webp'));

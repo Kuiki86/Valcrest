@@ -379,7 +379,8 @@ function sbBonuses(rows){return `<details class="sb-bonuses"><summary>Aktive Bon
 // A spellbook illustration is cosmetic. Only vetted catalogue IDs or small,
 // re-encoded raster images live in the regular save; never arbitrary URLs.
 const SB_ART_LIMIT=14000,SB_ART_TOTAL=112000,SB_ART_FILE_MAX=8*1024*1024;
-function sbArtCatalogue(){return Object.entries(window.VC_ASSETS?.core||{}).filter(([id,path])=>/^[a-z0-9_]+$/.test(id)&&/^assets\/[a-z0-9_\/-]+\.webp$/.test(path))}
+// Pictures of the pact stay hidden until the hero knows the core (decision 141).
+function sbArtCatalogue(){return Object.entries(window.VC_ASSETS?.core||{}).filter(([id,path])=>(!CORES[id]?.pakt||S?.hero?.cores?.includes(id))&&/^[a-z0-9_]+$/.test(id)&&/^assets\/[a-z0-9_\/-]+\.webp$/.test(path))}
 function sbArtLocalOk(s){return typeof s==='string'&&s.length<=SB_ART_LIMIT&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s)}
 function sbArtRecord(key){if(!S||!key)return null;return Object.hasOwn(S.spellbookArt||{},key)?S.spellbookArt[key]:null}
 function sbArtTarget(key){if(typeof key!=='string')return null;if(key.startsWith('woven:')){const sp=S?.spells?.find(s=>'woven:'+s.id===key);return sp?{name:sp.name,core:sp.core}:null}

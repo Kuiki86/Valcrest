@@ -355,8 +355,6 @@ const CORES={
  lavastrom:{n:'Lavastrom',sc:'Hervorrufung',el:'feuer',dc:[4,6],k:'dmg',m:3,cond:'slowed',fus:1},
  giftnebel:{n:'Giftnebel',sc:'Druidentum',el:'natur',dc:[3,6],k:'dmg',m:2,cond:'poisoned',fus:1},
  heiligfeuer:{n:'Heiliges Feuer',sc:'Lichtmagie',el:'licht',dc:[3,8],k:'dmg',m:3,cond:'burning',fus:1},
- abgrundruf:{n:'Ruf des Abgrunds',sc:'Eldritch',el:'leere',dc:[3,6],k:'dmg',m:2,cond:'feared',pakt:1,desc:'eine Stimme aus der Tiefe, die nur das Ziel hört'},
- namenlos:{n:'Die namenlose Hand',sc:'Eldritch',el:'leere',dc:[4,8],k:'dmg',m:4,cond:'slowed',pakt:1,desc:'eine Hand aus Leere, die greift und festhält'},
  leerenblitz:{n:'Leerenblitz',sc:'Eldritch',el:'leere',dc:[3,8],k:'dmg',m:3,cond:'stunned',fus:1},
  blutdornen:{n:'Blutdornen',sc:'Blutmagie',el:'blut',dc:[3,6],k:'dmg',m:2,cond:'bleeding',fus:1},
  sternenfall:{n:'Sternenfall',sc:'Hervorrufung',el:'arkan',dc:[5,6],k:'dmg',m:4,fus:1},
@@ -371,6 +369,10 @@ const CORES={
  implosion:{n:'Implosion',sc:'Kraftwirken',el:'erde',dc:[4,6],k:'dmg',m:4,kraft:1,cond:'stunned',implode:1,desc:'reißt alles in einem Punkt zusammen und zerdrückt es; laut und zerstörerisch'}
 };
 const FUSION={feuersturm:['feuer','wind'],seelenfrost:['frost','schatten'],dampfstoss:['feuer','frost'],gewitter:['blitz','wind'],lavastrom:['feuer','erde'],giftnebel:['natur','wind'],heiligfeuer:['licht','feuer'],leerenblitz:['leere','blitz'],blutdornen:['blut','natur'],sternenfall:['licht','arkan']};
+// Cores of the pact (decision 141). Kept apart: the table above is the catalogue that research, shops and lessons are built from.
+Object.assign(CORES,{
+ abgrundruf:{n:'Ruf des Abgrunds',sc:'Eldritch',el:'leere',dc:[3,6],k:'dmg',m:2,cond:'feared',pakt:1,desc:'eine Stimme aus der Tiefe, die nur das Ziel hört'},
+ namenlos:{n:'Die namenlose Hand',sc:'Eldritch',el:'leere',dc:[4,8],k:'dmg',m:4,cond:'slowed',pakt:1,desc:'eine Hand aus Leere, die greift und festhält'}});
 const FUSPRICE=1500;
 const FORB=['Nekromantie','Blutmagie','Eldritch','Dunkle Künste'];
 const plainCore=c=>!CORES[c].fus&&!CORES[c].chrono&&!CORES[c].kraft&&!CORES[c].pakt;
