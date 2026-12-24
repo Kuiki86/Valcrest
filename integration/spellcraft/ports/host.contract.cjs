@@ -18,8 +18,10 @@ for(const [i,origin] of ['gosse','novize','knappe'].entries()){
  }
  roundTrip();
  game.startCombat([{name:'Wache',tier:'normal',level:1}]);A.ok(game.C());roundTrip();
- A.equal(Object.keys(game.CORES).length,45);
- for(const [id,p] of Object.entries(game.CORES)){
+ // The two cores of the pact (decision 141) are deliberately outside the research catalogue.
+ const kerne=Object.entries(game.CORES).filter(([,p])=>!p.pakt),pakt=Object.keys(game.CORES).filter(id=>game.CORES[id].pakt);
+ A.equal(kerne.length,45);A.deepEqual(pakt,['abgrundruf','namenlos']);for(const id of pakt)A.equal(Object.hasOwn(hostIndex.cores,id),false);
+ for(const [id,p] of kerne){
   A.deepEqual(hostIndex.cores[id],{school:p.sc,mana:p.m,element:p.el,native:{kind:p.k,element:p.el,dice:p.dc??null,condition:p.cond??null}});
   if(p.fus)A.deepEqual(fusion.list().find(x=>x.id===id).elements,game.FUSION[id]);
  }
