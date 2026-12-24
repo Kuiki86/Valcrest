@@ -1977,3 +1977,17 @@ Selbst festgelegt (bitte prüfen): alle Zahlen oben; Auren kosten 4 Mana (Blutri
 Selbst festgelegt (bitte prüfen): Fenn bleibt als **Prorektor** ein möglicher Drahtzieher der Novizen-Geschichte, ältere Spielstände ziehen nach. Die Spielleitung kennt die Rektorin als vertrauenswürdig.
 
 Test: `schulleitung.cjs`.
+
+## 146 · Weihwasser (24.12.2026, Autor: „starte mit weihwasser“)
+
+Schließt HOLY-02a an das Spiel an. Grundlage ist die Vorgabe des Autors vom 15.12.: Weihwasser verbrennt Untote, Säure senkt die Rüstung oder einen Widerstand.
+
+- **Gewinnen:** Wer als Knappe „Die Weihe des Wassers“ bestanden hat, weiht einmal am Tag Wasser: eine Phiole je bestandener Stufe, höchstens drei. Kosten: 3 Mana, 30 Minuten und ein Glas je Phiole. Alle Herkünfte können es im Kirchenbezirk kaufen, dort liegen immer zwei Phiolen.
+- **Untote:** 2W6 + halbe Stufe Licht, zwei Runden Brennend und eine Stufe der vorhandenen Korrosion (RK und Waffenschaden −1, drei Runden). Hat der Untote einen natürlichen Widerstand, sinkt stattdessen der stärkste um 20 Prozentpunkte und kommt nach drei Runden zurück.
+- **Lebende** werden nur nass.
+- **In der Geschichte:** einen Ort oder ein Grab segnen oder jemanden prüfen. Der Dungeonmaster darf niemanden nachträglich zum Untoten machen und verrät keine Geheimnisse der Haupthandlung.
+- **Gelebte Tugend** stärkt es wie alle heilige Magie. Nach einem Pakt (143) wird das Glas glühend heiß und ist bis zum neuen Eid nicht benutzbar.
+- **Behoben:** Die Wächterprüfung der Gegner setzte die Rüstung jede Runde auf den Startwert. Dadurch senkte Korrosion (85) nur den Waffenschaden. Jetzt sinkt auch die Rüstung.
+- Regelkern `integration/squire/holy-water.mjs`; das Bild ist der umgefärbte Manatrank (`tools/wimmelbild/weihwasser.py`).
+
+Selbst festgelegt (bitte prüfen): alle Zahlen oben; Dämonen brennen ebenfalls, aber ohne Säure; der Preis entspricht der Giftphiole.

@@ -231,6 +231,7 @@ combatOn('enemyTurnStart',(c,e)=>{if(e.scPlague)spellcraftPlagueTurn(e)});
 combatOn('enemyTurnStart',(c,e)=>{if(e.heldBy)allyHeldTurn(c,e)});
 combatOn('enemyTurnStart',(c,e)=>!!e.scStasis&&spellcraftStasisTurn(e));
 combatOn('roundStart',spellcraftCorrosionTick);
+combatOn('roundStart',weihTick);
 combatOn('roundStart',spellcraftHeroCorrosionTick);
 combatOn('roundStart',c=>{for(const o of c?.g?.combat2?.objects??[])if(o.preservation&&--o.preservation.remaining<=0)delete o.preservation});
 combatOn('combatStart',spellcraftSealCombatStart);
