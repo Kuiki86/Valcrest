@@ -21,6 +21,10 @@ const html=host.replace(end,"\n"+hook+end);
   const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
   await page.goto("http://127.0.0.1:8765/index.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>typeof window.__shopIco?.open==="function");
+  // Every material carries a sign, also the ones that festive clothing adds later; only essences share theirs, in their own colour.
+  const signs=await page.evaluate(()=>{schEnsure();return Object.keys(MATS).map(k=>[k,ico(k,matCol(k),16)])});
+  assert.ok(signs.length>=35);assert.deepEqual(signs.filter(s=>!s[1]).map(s=>s[0]),[],'Materialien ohne Symbol');
+  assert.equal(new Set(signs.filter(s=>s[0]!=='ess_bindung').map(s=>s[1])).size,signs.length-1,'gleiches Symbol in gleicher Farbe');
   for(const name of ['Kaufmann','admin_dev']){
    await page.evaluate(n=>window.__shopIco.open(n),name);
    const tabs=page.locator('#mbox .vc-cat');
