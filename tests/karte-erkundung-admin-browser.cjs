@@ -63,7 +63,8 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    // The catalogue leads to the place, and the travel button is a plain one.
    await page.locator('[data-a="geoKnown"]').click();await page.locator('.vk-catalog details:not([open]) summary').first().click();const row=page.locator('.vk-catalog details[open] [data-a="geoShow"]').last();await row.click();assert.equal(await page.locator('.vk-catalog').isVisible(),false);await page.waitForSelector('.vk-card');
    await page.selectOption('[data-vk-map]','');
-   const border=()=>page.evaluate(()=>getComputedStyle(document.querySelector('.vk-borders')).opacity);assert.equal(await border(),'1');await page.locator('[data-vk-borders]').uncheck();assert.equal(await border(),'0');await page.locator('[data-vk-borders]').check();
+   // The map is rebuilt after the change of plan; wait for it instead of reading a half-built one.
+   const border=n=>page.waitForFunction(n=>{const e=document.querySelector('.vk-borders');return e&&getComputedStyle(e).opacity===n},n,{timeout:15000}).catch(()=>assert.fail(name+': borders, expected opacity '+n));await border('1');await page.locator('[data-vk-borders]').uncheck();await border('0');await page.locator('[data-vk-borders]').check();
    // Events: an exclamation mark at the district and a golden sign at the place, only while they last.
    const ev=()=>page.evaluate(()=>[...document.querySelectorAll('.vk-dist')].filter(e=>e.querySelector('.vk-bang')).map(e=>e.dataset.v).join());
    const day=d=>page.evaluate(d=>{S.day=d;S.flags.train=2;render()},d),old=await page.evaluate(()=>S.day);
