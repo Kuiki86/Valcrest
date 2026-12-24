@@ -7,6 +7,11 @@ on:
     paths: ['data/app/02-speicher-dm.js','data/app/05-orte-darstellung.js','data/app/08-oberflaeche.js','data/app/09-start.js','tests/fsk*.cjs','tests/dm-cloudflare.cjs','tests/ki-fenster-browser.cjs','tests/freitext-schlaf-browser.cjs','tests/dm-v2-capture-prompts.cjs','data/dm-prompt-order.js','tests/dm-prompt-order*.cjs','data/dm-v40-benchmark.js','dm-v40-quality/**','tests/dm-bisher.cjs','data/dm-v2-shadow.js','data/dm-v2-usage.js','data/dm-v2-usage-cost.js','tests/dm-v2-usage-cost.cjs','tests/dm-v2-usage-stress.cjs','tests/dm-v2-host-api.cjs','tests/dm-v2-host-sample.cjs','tests/dm-v2-usage-report.cjs','tests/dm-v2-shadow.cjs','index.html','.github/workflows/dm-v2-integration.yml']
 permissions:
   contents: read
+# Neuer Stand auf demselben Pull Request oder Zweig bricht den überholten Lauf ab; auf main läuft jeder Stand zu Ende
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || (github.ref != 'refs/heads/main' && github.ref) || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   shadow:
     runs-on: ubuntu-latest
