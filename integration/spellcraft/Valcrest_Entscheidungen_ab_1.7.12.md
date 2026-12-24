@@ -2047,3 +2047,15 @@ Löst das Versprechen der Subklasse und den Auftrag aus 111 und 144 ein.
 - Regelkern `integration/squire/tierbegleiter.mjs` auf dem geprüften Planer `wild-companions.mjs`, Zustand unter `S.lanze.tier`. Die drei Porträts in `assets/begleiter` sind Ausschnitte aus Bildern des Autors (24.12., 20:16).
 
 Selbst festgelegt (bitte prüfen): Bindung 10 zu Beginn, +5 bis +8 durch Pflege, +2 durch einen Sieg; der Bär schlägt mit 2W6 statt 3W6, weil er schützt; der Falke hat 10 LP und 1W4 und markiert jede dritte, ab Bindung 50 jede zweite Runde; die Schwellen der Fähigkeiten.
+
+## 151 · Mehr Gesichter für Leute und Gegner (24.12.2026, Autor 20:32: „Hier noch ein paar poraits für dien encounter oder personen von Valcrest“)
+
+Benannte Figuren haben fast alle ein eigenes Porträt. Die vom Autor gelieferten Bilder sind deshalb weitere Gesichter für Rollen, die sich bisher ein Bild teilten (`img/<bild>_2.webp`, `_3.webp`, 384 × 384, auf den Kopf zugeschnitten).
+
+- **Leute:** Adel (Frau), Wache (Mann, zwei neue), Priester, Dieb und Seemann. Der Name entscheidet, wer welches Gesicht bekommt; es bleibt danach gleich.
+- **Alte Spielstände:** Wer dort schon bekannt ist, behält sein bisheriges Gesicht. Nur neu kennengelernte Leute nutzen die neuen Bilder.
+- **Gegner:** Dieb, Söldnerin und Hexe bekommen das Bild, das zu ihrem Geschlecht passt. Räuber, Schläger und Meuchler wechseln sich in der Gruppe ab.
+- Herkunft laut Autor (24.12., 22:49): Midjourney.
+- Vier weitere Bilder tragen eine Künstlersignatur und sind bis zur Klärung der Nutzungsrechte nicht im Repository.
+
+Selbst festgelegt (bitte prüfen): welches Bild zu welcher Rolle gehört.
