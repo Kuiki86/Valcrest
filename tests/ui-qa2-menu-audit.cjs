@@ -29,9 +29,15 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
    await page.screenshot({path:out+'/'+width+'x'+height+'-'+name+'.png',animations:'disabled',timeout:20000});
    console.log('PASS',width,height,name);
   };
+  // Decision 141: ordinary and chosen buttons are plain; the ornate frame belongs to the main action.
+  const plain=async(name,selector)=>{
+   const el=page.locator(selector).first();await el.waitFor({state:'visible'});
+   const bg=await el.evaluate(e=>getComputedStyle(e).backgroundImage);assert.match(bg,/^linear-gradient\([^;]*\)$/,name+' is not plain: '+bg);assert(!bg.includes('url('),name);
+   await page.screenshot({path:out+'/'+width+'x'+height+'-'+name+'.png',animations:'disabled',timeout:20000});console.log('PASS',width,height,name);
+  };
   await check('title','.vc-rule','divider_crystal.webp');
   await page.locator('[data-a="create"]').first().click();
-  await check('creation','.wrap .pick button','button_secondary.webp');
+  await plain('creation','.wrap .pick button');
   await page.evaluate(()=>window.__qa2.init());
   assert.deepEqual(await page.evaluate(()=>window.__qa2.bagWidths()),[5,6,6,6,6,7,7],'wide bag layout thresholds');
   const bags=await page.evaluate(()=>window.__qa2.bags());
@@ -51,7 +57,7 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   for(const tab of ['werte','figur','talente','welt','opt']){
    await page.evaluate(t=>window.__qa2.hero(t),tab);
    const active=page.locator('.htabs button.on');
-   if(await active.count())await check('hero-'+tab,'.htabs button.on','button_primary.webp');
+   if(await active.count())await plain('hero-'+tab,'.htabs button.on');
    else throw Error('missing hero tab '+tab);
   }
   await page.evaluate(()=>window.__qa2.hero('figur'));
@@ -63,7 +69,7 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   console.log('PASS rotation icon skin in both orientations',width,height);
   await check('inventory-slot','.vc-inventory-layout .bag .cell:not(.oc):not(.vc-place-blocked)','inventory_slot_empty.webp');
   await page.evaluate(()=>window.__qa2.dialog('shop'));
-  await check('shop','#mbox [data-a="vcShopSort"]','button_secondary.webp');
+  await plain('shop','#mbox [data-a="vcShopSort"]');
   // UI 2.3: ordinary dialogs must contain keyboard focus and expose their title.
   await page.waitForFunction(()=>document.querySelector('#mbox').contains(document.activeElement));
   assert.equal(await page.locator('#mbox').getAttribute('role'),'dialog');
