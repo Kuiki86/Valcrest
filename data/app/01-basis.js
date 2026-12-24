@@ -227,6 +227,7 @@ const IT={
  ring:{n:'Runenring',ab:'Rng',k:'fokus',sh:[[0,0]],tags:['Schmuck'],v:30},
  feuerbombe:{n:'Feuerbombe',ab:'FB',k:'trank',sh:[[0,0]],tags:['Wurf'],use:{throw:{d:[3,6],el:'feuer',all:1}},v:15},
  giftphiole:{n:'Giftphiole',ab:'Gif',k:'trank',sh:[[0,0]],tags:['Wurf'],use:{throw:{d:[2,4],el:'natur',cond:'poisoned'}},v:12},
+ weihwasser:{n:'Weihwasser',ab:'Wei',k:'trank',sh:[[0,0]],tags:['Wurf','Heilig'],el:'licht',use:{throw:{d:[2,6],el:'licht',holy:1}},v:12,ico:'manatrank'},
  feldration:{n:'Feldration',ab:'Rat',k:'trank',sh:[[0,0]],tags:['Mahlzeit'],use:{meal:{hp:5}},v:4},
  feuersuppe:{n:'Feuersuppe',ab:'Sup',k:'trank',sh:[[0,0]],tags:['Mahlzeit'],use:{meal:{resist:'feuer'}},v:10},
  gelehrtentee:{n:'Gelehrtentee',ab:'Tee',k:'trank',sh:[[0,0]],tags:['Mahlzeit'],use:{meal:{mana:2}},v:8},

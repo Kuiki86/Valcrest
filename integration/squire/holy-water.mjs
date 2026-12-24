@@ -22,3 +22,16 @@ export function createHolyWaterPlanner(policy){
  }
  return Object.freeze({plan});
 }
+// ---- Decision 146: the planner above in the real game, and the consecration as a daily ritual of the squires. ----
+const F=Object.freeze;
+export const REGEL=F({burnRounds:2,corrosionRounds:3,armorReduction:1,resistanceReductionPP:20}),WURF=F([2,6]);
+export const WEIHE=F({mana:3,minuten:30});
+/** Demons burn as well, but the acid only eats what is dead. */
+export const DAEMON=/dämon|teufel|\bimp\b/i;
+/** The strongest natural resistance goes first; without one the armour suffers. */
+export function abwehr(res){const l=Object.entries(res||{}).filter(([,v])=>Number(v)>0).sort((a,b)=>b[1]-a[1]);return l.length?{defenseKind:"natural-resistance",resistanceId:l[0][0]}:{defenseKind:"armor"}}
+/** Vials of one day: one per passed stage of „Die Weihe des Wassers“, as far as the glass lasts. */
+export function weihe(e){
+ const n=Math.min(3,e.stufen|0,e.glas|0),nein=grund=>({ok:false,grund});
+ if(!(e.stufen>0))return nein("lehre");if(e.verstummt)return nein("verstummt");if(e.letzter===e.tag)return nein("heute");if(n<1)return nein("glas");if(!(e.mana>=WEIHE.mana))return nein("mana");
+ return {ok:true,n,glas:n,...WEIHE}}
