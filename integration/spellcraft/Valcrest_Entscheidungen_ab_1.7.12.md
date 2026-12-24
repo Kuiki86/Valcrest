@@ -2006,3 +2006,13 @@ Schließt HOLY-02a an das Spiel an. Grundlage ist die Vorgabe des Autors vom 15.
 - Regelkern `integration/squire/holy-water.mjs`; das Bild ist der umgefärbte Manatrank (`tools/wimmelbild/weihwasser.py`).
 
 Selbst festgelegt (bitte prüfen): alle Zahlen oben; Dämonen brennen ebenfalls, aber ohne Säure; der Preis entspricht der Giftphiole.
+
+## 150 · Beschädigte Unterwäschebilder (24.12.2026, Autor: „Nochmal zur korrektur der beschädigten unterwäsche“)
+
+Beim Freistellen vor schwarzem Hintergrund gingen Teile dunkler Kleidung verloren. Aus den unbeschädigten Originalen des Autors:
+
+- **Repariert (12 Bilder):** Saphir und Schnallengewand (beide Figuren), Schwarz-goldenes Schleiergewand (Rückansicht, beide Figuren), Schwarz-Gold und Elfenbein-Gold (Figur 1), Crop (Rückansicht, beide Figuren).
+- **Neu (2 Bilder):** das Riemchenset für Figur 2, vorn und hinten. Damit gibt es alle 24 Sets für beide Figuren in beiden Ansichten.
+- **Unverändert:** Kennungen, Namen, Preise, Freischaltung und alle übrigen Bilder.
+
+Werkzeug: `tools/figuren-stoff-ergaenzen.py`. Prüfung: `tests/figur-stoff-vollstaendig-browser.cjs`.
