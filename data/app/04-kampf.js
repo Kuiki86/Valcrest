@@ -389,7 +389,7 @@ function cast0(sp,charged,mult=1,queued=false){sfx('spell');if(!queued&&!U.sim)s
  if(!queued&&r.includes('echo'))c.queue.push({sp:clone(sp),mult:.5+m.echoPow,label:'Echo',snap});
  if(!queued&&r.includes('verzoegerung')){c.queue.push({sp:clone(sp),mult:1.3*Math.pow(1.5,charged),label:'Verzögerung',snap});mark('delayed');clog(`${sp.name} wird verzögert und löst nächste Runde aus.`);return}
  const roll=()=>dice(st.d+XS.dice,st.s)+XS.flat+m.spellDmg+Math.floor(h.level/3)+(m.elDice[co.el]?dice(m.elDice[co.el],6):0);
- if(!queued&&FORB.includes(co.sc)){addKorr(1);if(!U.inProc&&mgCorrupt(sp)){if(U.e2src)U.e2src.res='corrupt';return}}
+ if(!queued&&(FORB.includes(co.sc)||wegKorr(co)>1)){addKorr(wegKorr(co));if(!U.inProc&&mgCorrupt(sp)){if(U.e2src)U.e2src.res='corrupt';return}}
  let kind=co.k;if(r.includes('umkehr'))kind=kind==='heal'?'dmg':kind==='dmg'?'heal':kind;
  if(kind==='levit'){c.levR=c.round+2+Math.min(2,charged);c.range='fern';mark('levitate');clog(`${sp.name}: Du hebst vom Boden ab und schwebst außer Reichweite (${c.levR-c.round} Runden).`);return}
  if(kind==='deflect'){c.deflR=c.round+3+Math.min(2,charged);mark('deflect');clog(`${sp.name}: Ein flirrendes Kraftfeld umgibt dich und lenkt Angriffe um (${c.deflR-c.round} Runden).`);return}

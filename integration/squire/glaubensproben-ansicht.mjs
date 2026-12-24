@@ -4,7 +4,7 @@ const BILD={exorzismus:'assets/nachtwache/kapelle.webp',fenster:'assets/nachtwac
 const CSS=`.gpr{display:flex;flex-direction:column;gap:8px}.gpr p{margin:0}.gpr canvas{display:block;width:100%;height:min(46dvh,520px);border:1px solid #8d7a4a;border-radius:8px;background:#15131f;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.gpr[data-gpr-game="fenster"] canvas{height:min(56dvh,600px)}.gpr[data-gpr-game="exorzismus"] canvas{height:min(38dvh,400px)}
 .gpr-bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.gpr-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.gpr-row .gross{flex:1 1 130px;min-height:48px}.gpr-zeugen{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.gpr-zeugen button{min-height:52px;padding:5px 10px;text-align:left;font-size:14px;line-height:1.25;white-space:normal}.gpr-zeugen small{display:block;opacity:.72}.gpr-zeugen button.weg{opacity:.5}.gpr-zeugen button.schatten{background:#07050c;color:#b79cff;text-align:center;border-color:#5a3a90}
 .gpr-orte{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.gpr-orte button{min-height:84px;padding:8px 12px;text-align:left;white-space:normal}.gpr-orte small{display:block;opacity:.85}`;
-export function mountTrials(root,{base,only,passed,onPassed,onBack,seed,mentor='Dein Lehrer',spruch='„Sieh hin, bevor du handelst.“'}){
+export function mountTrials(root,{base,only,passed,onPassed,onBack,seed,mentor='Dein Lehrer',spruch='„Sieh hin, bevor du handelst.“',nur=0}){
  const d=root.ownerDocument,win=d.defaultView,pics={};let over=false,run=0,frame=0;
  const el=(t,c,x)=>{const e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const btn=(t,f,o={})=>{const b=el('button',o.cls,t);b.type='button';b.disabled=!!o.disabled;if(o.id)b.dataset.gpr=o.id;if(f)b.addEventListener('click',f);return b};
@@ -12,8 +12,8 @@ export function mountTrials(root,{base,only,passed,onPassed,onBack,seed,mentor='
  const dispose=()=>{over=true;run++;win.cancelAnimationFrame(frame)},still=()=>!!win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  function menu(note){
   const w=fresh();w.dataset.gprState='menu';if(note)w.append(el('p',null,note));w.append(el('p',null,mentor+': '+spruch));
-  for(const k of only){const g=GAMES[k],done=passed(k),box=el('div','card');box.append(el('b',null,g.name+' ('+done.length+'/3)'),el('p','small mute',g.intro));
-   g.stages.forEach((s,i)=>{const n=i+1,open=n===1||done.includes(n-1),row=el('div','gpr-row');row.append(el('span','small',['I','II','III'][i]+' · '+s.name+(done.includes(n)?' ✓':'')),btn('Üben',()=>void start(k,n,'practice'),{disabled:!open,id:'practice-'+k+n}),btn('Prüfung',()=>void start(k,n,'exam'),{disabled:!open,cls:'pri',id:'exam-'+k+n}));box.append(row)});w.append(box)}
+  for(const k of only){const g=GAMES[k],done=passed(k),box=el('div','card');box.append(el('b',null,g.name+(nur?'':' ('+done.length+'/3)')),el('p','small mute',g.intro));
+   g.stages.forEach((s,i)=>{const n=i+1,open=nur===n||n===1||done.includes(n-1),row=el('div','gpr-row');row.append(el('span','small',['I','II','III'][i]+' · '+s.name+(done.includes(n)?' ✓':'')),btn('Üben',()=>void start(k,n,'practice'),{disabled:!open,id:'practice-'+k+n}),btn(nur?'Rufen':'Prüfung',()=>void start(k,n,'exam'),{disabled:!open,cls:'pri',id:'exam-'+k+n}));if(!nur||nur===n)box.append(row)});w.append(box)}
   w.append(btn('Zurück',()=>{dispose();onBack()},{cls:'ghost',id:'back'}));
  }
  async function start(k,n,mode){
