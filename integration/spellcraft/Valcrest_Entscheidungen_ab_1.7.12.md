@@ -2002,6 +2002,6 @@ Löst das Versprechen der Subklasse und den Auftrag aus 111 und 144 ein.
 - **Es stirbt nie.** Bei 0 LP ist es verletzt bis zum nächsten Schlaf oder bis der Held es mit Kräutern versorgt.
 - **Bindung** 0 bis 100: einmal am Tag Zeit miteinander, einmal am Tag ein gemeinsam gewonnener Kampf. Alle 25 Punkte steigt der Rang. Außerhalb des Kampfes hilft es ab 25 bei Überleben, Einschüchtern oder Wahrnehmung.
 - Der Dungeonmaster darf es auftauchen lassen, aber nicht sterben, entführen oder sprechen lassen.
-- Regelkern `integration/squire/tierbegleiter.mjs` auf dem geprüften Planer `wild-companions.mjs`, Zustand unter `S.lanze.tier`. Bilder: `tools/wimmelbild/begleiter.py`.
+- Regelkern `integration/squire/tierbegleiter.mjs` auf dem geprüften Planer `wild-companions.mjs`, Zustand unter `S.lanze.tier`. Die drei Porträts in `assets/begleiter` sind Ausschnitte aus Bildern des Autors (24.12., 20:16).
 
 Selbst festgelegt (bitte prüfen): Bindung 10 zu Beginn, +5 bis +8 durch Pflege, +2 durch einen Sieg; der Bär schlägt mit 2W6 statt 3W6, weil er schützt; der Falke hat 10 LP und 1W4 und markiert jede dritte, ab Bindung 50 jede zweite Runde; die Schwellen der Fähigkeiten.
