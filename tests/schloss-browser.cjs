@@ -18,7 +18,7 @@ const profiles=[['chromium',{viewport:{width:390,height:844},hasTouch:true,isMob
    const spiele=(art='gut',bis='alles')=>p.evaluate(([art,bis])=>new Promise((ok,nein)=>{const cv=document.querySelector('#mbox .vsl canvas'),g=schlossSpiel.stand(),r=()=>cv.getBoundingClientRect(),n0=g.kreis;let unten=false,warten=0,n=0;
      const zeig=(typ,x,y)=>{const q=r();cv.dispatchEvent(new PointerEvent(typ,{pointerId:7,pointerType:'touch',bubbles:true,cancelable:true,clientX:q.left+x*q.width/560,clientY:q.top+y*q.height/560}))};
      const m=g.p.stifte.length,kx=i=>112+(i+.5)*(396/m);
-     import(new URL('data/schloss/schloss.mjs',document.baseURI)).then(L=>{const los=()=>{if(++n>9000)return nein(Error('zu lange'));if(g.status!=='spielt'||bis==='kreis'&&g.kreis>n0){return ok(g.status)}
+     import(new URL('data/schloss/schloss.mjs',document.baseURI)).then(L=>{const t0=performance.now(),los=()=>{if(++n>9000||performance.now()-t0>24e4)return nein(Error('zu lange: '+JSON.stringify([n,g.kreis,g.zeit,g.k])));if(g.status!=='spielt'||bis==='kreis'&&g.kreis>n0){return ok(g.status)}
       if(L.teil(g)==='kreise'){const v=L.vorspiel(g),q=g.p.kreise[g.kreis],R=[230,172,114],d=q.art==='sphaere'?R[g.kreis+v.bahn]:R[g.kreis]+(v.aus?30:0);for(const typ of ['pointerdown','pointermove'])zeig(typ,280+Math.cos(v.zu)*d,280+Math.sin(v.zu)*d)}
       else if(!unten){if(warten-->0)return requestAnimationFrame(los);const i=g.stifte.findIndex(s=>!s.fest);zeig('pointerdown',kx(i),320);unten=g.halte>=0}
       else{const s=g.p.stifte[g.halte],x=g.stifte[g.halte].x;if(art==='gut'?L.imSpalt(s,x,g.tol*.85):x>.2){zeig('pointerup',kx(g.halte),320);unten=false;warten=25}}

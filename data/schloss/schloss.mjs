@@ -70,7 +70,7 @@ function wache(g,q,k,e){if(Number.isFinite(e.zu))k.je=true;if(!k.je)return;k.t+=
  if(k.bucht<0&&!k.schutz&&waechterAn(q,k.t).some(w=>Math.abs(winkel(w-k.a))<WAECHTER.treffer/g.tol)){k.siegel-=1/WAECHTER.leben;k.bucht=k.letzte;k.weg=q.buchten[k.letzte];k.a=q.start+q.dreh*k.weg;k.schutz=.6;g.neu.push({art:'getroffen'});if(k.siegel<.01){g.fehler++;g.neu.push({art:'zurueck',i:g.kreis});neuerKreis(g)}}}
 // what a careful player would do right now; proves that a guard's track can be passed, and plays the tests
 export function vorspiel(g){const q=g.p.kreise[g.kreis],k=g.k;if(q.art!=='waechter')return{zu:zielAn(q,k.t+DT),bahn:q.art==='sphaere'?sprung(q,k.t+DT).bahn:0};
- const vor=k.a+q.dreh*.7;if(k.bucht<0){const b=q.buchten.findIndex(x=>Math.abs(x-k.weg)<.05);return{zu:vor,aus:b>=0&&b!==k.letzte}}
+ const vor=k.a+q.dreh*.7;if(k.bucht<0){const b=q.buchten.findIndex(x=>Math.abs(x-k.weg)<.09);return{zu:vor,aus:b>=0&&b!==k.letzte}}
  if(Math.abs(k.weg-q.buchten[k.bucht])>.02)return{zu:k.a,aus:true};const ziel=(q.buchten[k.bucht+1]??TAU)-k.weg;for(let u=0;u<=ziel/WAECHTER.tempo+.25;u+=.03){const a=k.a+q.dreh*Math.min(ziel,WAECHTER.tempo*u);if(waechterAn(q,k.t+u).some(w=>Math.abs(winkel(w-a))<WAECHTER.treffer+.12))return{zu:k.a,aus:true}}return{zu:vor,aus:false}}
 function passierbar(k){const g=runde({v:1,id:'',mech:0,magie:1,kreise:[k],stifte:[]});for(let n=0;n<24*120&&g.status==='spielt';n++){schritt(g,vorspiel(g));if(g.neu.some(e=>e.art==='getroffen'))return false}return g.status==='offen'}
 function schritt(g,e){g.zeit+=DT;

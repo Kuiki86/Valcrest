@@ -100,6 +100,8 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
 
  // ---- the seal
  const auf=(r,a)=>[M+Math.cos(a)*r,M+Math.sin(a)*r];
+ // a soft edge around the current path in stacked strokes; blurring whole rings every frame is far too slow on small devices
+ const saum=(f,b)=>{c.save();c.setLineDash([]);c.strokeStyle=f;for(const [w,al] of [[2.3,.07],[1.6,.1],[1,.15],[.5,.2]]){c.globalAlpha=al;c.lineWidth=b*w;c.stroke()}c.restore()};
  function kristall(x,y,a,f,al=1){c.save();c.globalAlpha=al;c.translate(x,y);c.rotate(a+Math.PI/2);c.scale(.86,.86);c.shadowColor=f;c.shadowBlur=18;const v=verlauf(c,-14,-20,14,20,'#ffffff',f,'#1c4f86');c.fillStyle=v;c.beginPath();for(const [i,q] of [[0,-25],[14,-8],[11,13],[0,24],[-11,13],[-14,-8]].entries())c[i?'lineTo':'moveTo'](q[0],q[1]);c.closePath();c.fill();c.shadowBlur=0;c.strokeStyle='#f4ffff';c.lineWidth=1.5;c.stroke();c.globalAlpha=al*.65;c.beginPath();for(const [m,n] of [[[0,-25],[0,24]],[[-14,-8],[14,-8]],[[0,-8],[11,13]],[[0,-8],[-11,13]]]){c.moveTo(...m);c.lineTo(...n)}c.stroke();c.restore()}
  const NISCHE=29;
  function maleWache(q,z,r,dt){const ort=w=>q.start+q.dreh*w,da=calm?0:t;
@@ -119,7 +121,7 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
  function strahl(e){c.globalCompositeOperation='lighter';c.lineCap='round';const m=9;for(const [w,h,al] of [[14,'#3fd8b0',.18],[6,'#7fe8c8',.4],[2,'#ffffff',.95]]){c.strokeStyle=h;c.globalAlpha=al;c.lineWidth=w;c.beginPath();c.moveTo(0,0);for(let i=1;i<=m;i++){const u=i/m;c.lineTo(e*u,calm||i===m?0:Math.sin(t*23+i*2.1)*4.2*Math.sin(u*Math.PI))}c.stroke()}
   // where the beam hits: a short spray that never stands still
   fleck(e,0,24,20,'#c8ffe8',.8);c.strokeStyle='#e4ffc8';c.lineWidth=1.6;for(let i=0;i<8;i++){const q=calm?.6:(t*3.1+i*.37)%1,a=Math.PI+(i-3.5)*.36+Math.sin(i*5+Math.floor(calm?0:t*3.1+i*.37)*2.3)*.25;c.globalAlpha=1-q;c.beginPath();c.moveTo(e+Math.cos(a)*(4+q*14),Math.sin(a)*(4+q*14));c.lineTo(e+Math.cos(a)*(9+q*25),Math.sin(a)*(9+q*25));c.stroke()}}
- function muendung(e,seit){const zeit=calm?0:t,stoss=calm?1:1+.75*Math.exp(-seit*7),L=Math.min(128,Math.max(40,e*.86))*stoss,B=Math.min(44,17+L*.21)*stoss,zuck=n=>calm?0:Math.sin(zeit*17+n*2.4)*.5+Math.sin(zeit*29+n*4.1)*.3+Math.sin(zeit*7.3+n)*.2;c.globalCompositeOperation='lighter';
+ function muendung(e,seit){const zeit=calm?0:t,stoss=calm?1:1+.75*Math.exp(-seit*7),L=Math.min(128,Math.max(40,e*.86))*stoss,B=Math.min(31,12+L*.147)*stoss,zuck=n=>calm?0:Math.sin(zeit*17+n*2.4)*.5+Math.sin(zeit*29+n*4.1)*.3+Math.sin(zeit*7.3+n)*.2;c.globalCompositeOperation='lighter';
   fleck(L*.3,0,L*.86,B*1.75,'#2fdc9a',.42);fleck(-B*.1,0,B*1.5,B*1.5,'#5ff0e0',.4);
   // three nested tongues: round at the crystal, pulled to a point by the beam, their edges licking
   for(const [n,l,b,al,f0,f1,f2] of [[0,1,1,.4,'#35d8c0','#35d860','#8ae02a00'],[1,.86,.7,.4,'#4be0b0','#78e838','#d8e82a00'],[2,.62,.36,.5,'#d8ffe0','#f0e84a','#ffd23a00']]){const v=c.createLinearGradient(-B*b,0,L*l,0);v.addColorStop(0,f0+'00');v.addColorStop(.16,f0);v.addColorStop(.5,f1);v.addColorStop(1,f2);c.fillStyle=v;c.globalAlpha=al;c.beginPath();const p1=[];for(let i=0;i<=9;i++){const u=i/9,h=B*b*Math.sin(Math.PI*Math.pow(u,.48))*(1-u*.35);p1.push([-B*b*.8+(L*l+B*b*.8)*u,h,i])}c.moveTo(p1[0][0],0);for(const seite of [1,-1]){const q=seite>0?p1:[...p1].reverse();for(let i=1;i<q.length;i++){const w=k=>q[k][1]*seite*(1+.3*zuck(q[k][2]*1.3+n*3+(seite>0?0:9)));c.quadraticCurveTo(q[i-1][0],w(i-1),(q[i-1][0]+q[i][0])/2,(w(i-1)+w(i))/2)}c.lineTo(seite>0?L*l:p1[0][0],0)}c.fill()}
@@ -129,7 +131,7 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
   const h=1+.18*zuck(3);fleck(0,0,B*.5*h,B*.38*h,'#ffffff',.9);fleck(L*.3,0,B*.8,B*.16,'#ffe860',.7);fleck(0,0,L*.95,2.6,'#a8c8ff',.8);fleck(0,0,3,B*1.25*h,'#dffff4',.5);c.globalAlpha=1;c.globalCompositeOperation='source-over'}
  function maleSiegel(dt){c.drawImage(siegel,0,0,W,H);const n=p.kreise.length;
   for(let i=0;i<n;i++){const r=RA[i],fertig=i<g.kreis,jetzt=!ende&&(i===g.kreis||i===g.kreis+1&&p.kreise[g.kreis]?.art==='sphaere');c.lineWidth=jetzt?30:24;c.strokeStyle=fertig?'#5a4a1ccc':jetzt?'#3b4a7acc':'#0b091499';c.beginPath();c.arc(M,M,r,0,TAU);c.stroke();
-   if(fertig){c.save();c.shadowColor='#ffd56a';c.shadowBlur=14;c.strokeStyle='#ffe08a';c.lineWidth=3;c.beginPath();c.arc(M,M,r,0,TAU);c.stroke();c.restore();for(let j=0;j<8;j++){const a=j/8*TAU+(calm?0:t*.12*(i%2?-1:1)),[x,y]=auf(r,a);c.save();c.translate(x,y);c.rotate(a+Math.PI/2);zeichen(c,p.kreise[i].rune+j,8,'#fff3c4',2.4);c.restore()}}}
+   if(fertig){c.save();c.strokeStyle='#ffe08a';c.lineWidth=3;c.beginPath();c.arc(M,M,r,0,TAU);saum('#ffd56a',12);c.stroke();c.restore();for(let j=0;j<8;j++){const a=j/8*TAU+(calm?0:t*.12*(i%2?-1:1)),[x,y]=auf(r,a);c.save();c.translate(x,y);c.rotate(a+Math.PI/2);zeichen(c,p.kreise[i].rune+j,8,'#fff3c4',2.4);c.restore()}}}
   maleStein(ende==='offen'?Math.min(1,offenT/1.3):0,ende?1:(g.kreis+(g.k?g.k.sync:0))/n);
   if(ende||teil(g)!=='kreise')return;
   const q=p.kreise[g.kreis],z=g.k,r=RA[g.kreis],nah=(v,n,f)=>v===null?n:v+(n-v)*Math.min(1,dt*f);
@@ -139,7 +141,7 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
   if(sj&&j.bis<TOR_VORHER&&z.je){// the gate opens where the rune will arrive, on the other track; its ring closes like a countdown
    const [tx,ty]=auf(bahnR(1-j.bahn),j.tor),u=j.bis/TOR_VORHER;glut(tx,ty,52,'#b77cff',.75*(1-u)+.2);c.save();c.translate(tx,ty);c.lineCap='round';for(let i=0;i<3;i++){c.save();c.rotate((calm?0:t*(2.2+i))*(i%2?-1:1));c.strokeStyle=['#f0dcff','#b77cff','#7a4bd0'][i];c.lineWidth=3-i*.6;c.beginPath();c.arc(0,0,13+i*5,0,TAU*.68);c.stroke();c.restore()}c.strokeStyle='#ffffff';c.lineWidth=2.5;c.beginPath();c.arc(0,0,27+u*26,0,TAU);c.stroke();c.restore();
    const [fx,fy]=auf(bahnR(j.bahn),j.tor);c.save();c.strokeStyle='#d9b8ff';c.globalAlpha=.8*(1-u)+.2;c.lineWidth=3;c.setLineDash([5,6]);c.lineDashOffset=calm?0:-t*30;c.beginPath();c.moveTo(fx,fy);c.lineTo(tx,ty);c.stroke();c.restore()}
-  if(sp){const [a,b]=auf(258,q.achse),[a2,b2]=auf(258,q.achse+Math.PI);c.save();c.strokeStyle='#d9b8ff';c.shadowColor='#b77cff';c.shadowBlur=16;c.lineWidth=3;c.setLineDash([14,9]);c.lineDashOffset=calm?0:-t*24;c.beginPath();c.moveTo(a,b);c.lineTo(a2,b2);c.stroke();c.restore()}
+  if(sp){const [a,b]=auf(258,q.achse),[a2,b2]=auf(258,q.achse+Math.PI);c.save();c.strokeStyle='#d9b8ff';c.lineWidth=3;c.setLineDash([14,9]);c.lineDashOffset=calm?0:-t*24;c.beginPath();c.moveTo(a,b);c.lineTo(a2,b2);saum('#b77cff',10);c.stroke();c.restore()}
   if(sp||gp){// the crystal's own mirror image, or its shadow on the far side, has to lie on the rune
    const sa=sp?2*q.achse-z.a:z.a+Math.PI,[sx,sy]=auf(r,sa);c.save();c.globalAlpha=.55;c.strokeStyle=sp?'#d9b8ff':'#ffc58a';c.lineWidth=1.8;c.setLineDash([4,7]);c.beginPath();if(gp){const [m,n]=auf(SR+4,z.a),[o,u]=auf(SR+4,sa);c.moveTo(kx1,ky1);c.lineTo(m,n);c.moveTo(o,u)}else c.moveTo(kx1,ky1);c.lineTo(sx,sy);c.stroke();c.restore();kristall(sx,sy,sa,sp?'#c79bff':'#ffb066',.55)}
   const tol=q.toleranz*g.tol;c.save();c.lineCap='round';c.strokeStyle=z.drin?'#fff3b8':'#9fc4ff';c.globalAlpha=z.drin?.95:.5;c.lineWidth=z.drin?6:3;for(const s of [-1,1]){c.beginPath();c.arc(M,M,rr+s*17,ra-tol,ra+tol);c.stroke()}c.restore();
@@ -148,7 +150,7 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
   kristall(kx1,ky1,z.a,z.drin?'#8ff0ff':'#5aa7e8');if(!z.je&&!calm){c.strokeStyle='#ffffffb0';c.lineWidth=2.5;c.beginPath();c.arc(kx1,ky1,28+Math.sin(t*5)*5,0,TAU);c.stroke()}}
   const fr=(q.art==='sphaere'?RA[g.kreis+1]:r)-29;
   // progress as a filling ring, the seal's strength as eight studs that go out one by one
-  c.save();c.lineCap='round';c.lineWidth=7;c.strokeStyle='#0009';c.beginPath();c.arc(M,M,fr,0,TAU);c.stroke();if(z.sync>.004){c.shadowColor='#7fe9ff';c.shadowBlur=12;c.strokeStyle='#8ff0ff';c.beginPath();c.arc(M,M,fr,-Math.PI/2,-Math.PI/2+TAU*z.sync);c.stroke()}c.restore();
+  c.save();c.lineCap='round';c.lineWidth=7;c.strokeStyle='#0009';c.beginPath();c.arc(M,M,fr,0,TAU);c.stroke();if(z.sync>.004){c.strokeStyle='#8ff0ff';c.beginPath();c.arc(M,M,fr,-Math.PI/2,-Math.PI/2+TAU*z.sync);saum('#7fe9ff',13);c.stroke()}c.restore();
   for(let i=0;i<8;i++){const an=i<Math.ceil(z.siegel*8),x=W/2-84+i*24;c.fillStyle=an?'#ffd56a':'#2a2236';c.strokeStyle=an?'#fff2c0':'#6a5a7a';c.lineWidth=1.6;c.beginPath();c.moveTo(x,W-23);c.lineTo(x+7,W-14);c.lineTo(x,W-5);c.lineTo(x-7,W-14);c.closePath();c.fill();c.stroke()}}
 
  function ereignisse(){for(const e of g.neu.splice(0)){const v=n=>{try{if(!calm)win.navigator.vibrate?.(n)}catch{}};
