@@ -8,6 +8,11 @@ on:
     branches: [codex/arcane-research-core]
 permissions:
   contents: read
+# Neuer Stand auf demselben Pull Request oder Zweig bricht den überholten Lauf ab; auf main läuft jeder Stand zu Ende
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || (github.ref != 'refs/heads/main' && github.ref) || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   research:
     runs-on: ubuntu-24.04

@@ -5,6 +5,9 @@ CORE.push('integration/squire/waffengang.mjs','integration/squire/waffengang-ans
 CORE.push('assets/ui_v2/books/folio-parchment.webp','assets/ui_v2/books/folio-turn.webp');
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting()))});
 CORE.push('data/media.json');
+/* Stadtkarte in eigener Zeile, damit neue Einträge oben nicht mit ihr kollidieren. Die Teile der alten Karte gibt es nicht mehr. */
+CORE.push('data/locations/orte.js','data/locations/stadtkarte.js');
+for(const f of ['campus-map.js','depth-sea-map.js','map-projection.js','map-ui.js','master-map.svg']){const i=CORE.indexOf('data/locations/'+f);if(i>=0)CORE.splice(i,1)}
 // Images and music live in their own cache across releases, filed under their content hash from data/media.json (written by
 // tools/stamp-release.cjs). A release only downloads what really changed; without a hash the release cache is used.
 const MEDIA='vcm-1',SCOPE=new URL(self.registration.scope);let mediaMap=null;

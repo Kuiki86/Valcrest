@@ -6,6 +6,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# Neuer Stand auf demselben Pull Request oder Zweig bricht den überholten Lauf ab; auf main läuft jeder Stand zu Ende
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || (github.ref != 'refs/heads/main' && github.ref) || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   regression:
     runs-on: ubuntu-latest
@@ -15,3 +20,5 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/admin-map-v6926.test.mjs
+      - run: node tests/stadtkarte.cjs
+      - run: node tests/location-context.cjs

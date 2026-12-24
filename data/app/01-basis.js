@@ -156,10 +156,10 @@ const PSK={};for(const p of PROFS){SK[PNS[p][0]]=PNS[p][1];PSK[PNS[p][0]]=p}
 const DIST={
  kronhuegel:{n:'Kronhügel',d:'Schloss Valcrest, Thronsaal, Kaserne der Silbernen Lanze',shop:'ruestung'},
  arkanum:{n:'Arkanum',d:'Magierakademie mit Fakultäten jeder Magieschule und Turmbibliothek',shop:'arkan'},
- gildenring:{n:'Gildenring',d:'Diebes-, Händler-, Schmiede-, Alchemisten- und Abenteurergilde, Schwarzes Brett',shop:'waffen'},
+ gildenring:{n:'Gildenring',d:'Händler-, Schmiede-, Alchemisten- und Abenteurergilde, Schwarzes Brett',shop:'waffen'},
  messing:{n:'Messingviertel',d:'Werkstätten, Hextech-Tüftler, Schusswaffenmanufakturen',shop:'hextech'},
  hafen:{n:'Hafen & Markt',d:'Docks, Markt, Tavernen, Arena, Schwarzmarkt',shop:'markt',inn:true},
- gosse:{n:'Die Gosse',d:'Slums unter den Brücken, Kinderbanden, Heiler ohne Lizenz',shop:'schwarz'},
+ gosse:{n:'Die Gosse',d:'Slums unter den Brücken vor der Stadtmauer, nur durch eine Holzpalisade geschützt; Kinderbanden, Heiler ohne Lizenz',shop:'schwarz'},
  tiefe:{n:'Die Tiefe',d:'Kanalisation, Katakomben und Ruinen der Alten, gefährlich',shop:null},
  hain:{n:'Hainmauer',d:'Heiliger Hain am Stadtrand, Druidenkreis und Schamanenlager',shop:'natur'},
  steinbezirk:{n:'Steinbezirk',d:'Viertel der gewöhnlichen Bürger: Wochenmärkte, Handwerkerhöfe, das Gasthaus zum Steinkrug, die Schulen der Kirche und der Galgenplatz; manchmal Jahrmarkt',shop:'buerger',inn:true},
