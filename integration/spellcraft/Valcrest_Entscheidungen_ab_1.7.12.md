@@ -1915,6 +1915,19 @@ Selbst festgelegt: Preis und Orte der Schmiede; welche Boni unter die Grenze fal
 
 Tests: `katalog-entscheidungen-browser.cjs` (Schmied, Grenze der Boni), `lehren-vollbild-browser.cjs` (Vorlesung nur beim ersten Mal), `scheideweg.test.mjs` und die Browser-Tests der Prüfungsspiele.
 
+## 151 · Schlösser Rang IV und V (24.12.2026, Autor: Ideen für höhere Schwierigkeit, Freigabe „Ja“)
+
+- **Allgemein:** Mit dem Rang steigt das Tempo, der Zielbereich wird schmaler (0,30 und 0,27 rad statt 0,34), bleibt auf dem Handy aber breiter als eine Fingerkuppe. Rang IV hat vier, Rang V fünf Kreise. Gelöste Kreise wandern als goldene Bänder an den Rand.
+- **Farbwechsel:** Der Stein wechselt die Farbe (IV zwei, V drei Farben), der Kristall muss binnen einer Sekunde folgen, ohne den Zielbereich zu verlassen. Tippen auf den Stein, zweiter Finger oder Leertaste. Jede Farbe hat ein eigenes Zeichen.
+- **Lauerer (Wächterbahn):** Außen kreisende Augen (IV eins, V zwei) zielen 1,2 Sekunden auf eine Bucht, sie glüht rot, dann feuern sie 2 Sekunden hinein. Wer bleibt, verliert ein Drittel des Siegels und fällt in die nächste sichere Bucht davor zurück. Die Startbucht ist nie Ziel.
+- **Schlick (Wächterbahn, Labyrinth):** Violette Abschnitte gehen im Takt an und aus und bremsen auf 45 %. Sie flackern kurz, bevor sie angehen.
+- **Labyrinth (immer letzter Kreis):** Drei Bahnen, dazwischen drehende Ringe mit je einer Lücke, Riegel quer über die Bahnen. Das Siegel brennt dabei ab (38 und 36 Sekunden). Auf den Bahnen patrouillieren Wächter (IV einer, V zwei), Lauerer (IV einer, V zwei) schießen angekündigt quer durch alle Bahnen. Ein Treffer wirft eine Bahn zurück und kostet 4 Sekunden.
+- **Mechanisch IV und V:** Fünf Stifte wie Rang III, engere Scherlinie, schneller, zwei falsche Kerben.
+- **Lösbar:** Jede Wächterbahn und jedes Labyrinth wird beim Erzeugen in vier Tempi durchgespielt. Ränge I bis III erzeugen unverändert dieselben Schlösser (Prüfsumme im Test).
+- **Behoben:** Ein Finger, der gerade einen Kreis gelöst hat, steuert nicht mehr schon im nächsten.
+
+Selbst festgelegt (bitte prüfen): die genauen Zahlen oben, die Namen „Meisterlich“ und „Legendär“, Reihenfolge der Kreise. Kein Schloss der Spielwelt nutzt IV oder V bisher, nur das Testfeld von `admin_dev`.
+
 ## 149 · Mechanische Schlösser als gerendertes Metallschloss (24.12.2026, Autor: „optisch soll es mehr so aussehen“, „magisches Siegel muss am Ende des Schließzylinders noch erkennbar sein“)
 
 - **Aussehen:** schweres, graviertes Metallschloss vor einer alten Eichentür, eigener Entwurf für Valcrest, in 3D modelliert. Stimmung nach dem Vorbild des Autors, Form, Ornamente und Zeichen sind eigene.
@@ -2057,6 +2070,19 @@ Benannte Figuren haben fast alle ein eigenes Porträt. Die vom Autor gelieferten
 - **Gegner:** Dieb, Söldnerin und Hexe bekommen das Bild, das zu ihrem Geschlecht passt. Räuber, Schläger und Meuchler wechseln sich in der Gruppe ab.
 - Herkunft laut Autor (24.12., 22:49): Midjourney.
 - Vier weitere Bilder tragen eine Künstlersignatur und sind bis zur Klärung der Nutzungsrechte nicht im Repository.
+
+Selbst festgelegt (bitte prüfen): welches Bild zu welcher Rolle gehört.
+
+## 152 · Mehr Gesichter, zweite Runde (24.12.2026, Autor 23:06: „Wieder ein paar portraits … für gegner und charaktere von valcrest“)
+
+Dreiundvierzig weitere Bilder (14 von 23:06, 16 von 23:14, 13 von 23:21 aus NightCafe) nach dem Muster von 151; laut Autor mit KI erzeugt.
+
+- **Männer:** Jäger, fünf Handwerker, Händler, Priester, Dieb, Assassine, drei Adlige, vier Wachen, Seemann und Bettler.
+- **Frauen:** Adlige, Jägerin, drei Druidinnen, Priesterin, Diebin, Assassinin, Magierin, zwei Händlerinnen, Wache und Seefrau.
+- **Gegner:** Magier, zwei Söldner, Söldnerin, Wache, zwei Meuchler, Vampir und drei Untote. Skelette behalten das gepanzerte Skelett, Zombies, Ghule und Wiedergänger bekommen die neuen Bilder.
+- In einer Gruppe wechseln sich die Bilder ab. Womit ein Kampf beginnt, wechselt von Kampf zu Kampf, bleibt innerhalb des Kampfes aber gleich.
+- Das Gesicht einer Person wird beim ersten Anzeigen gespeichert (`face`). Kommen später Bilder dazu, ändert sich niemand.
+- Neun gelieferte Bilder sind bis zur Klärung der Nutzungsrechte nicht im Repository (drei signiert, ein Verkaufsfoto eines Drucks, fünf wirken wie gemalte Künstlerbilder).
 
 Selbst festgelegt (bitte prüfen): welches Bild zu welcher Rolle gehört.
 
