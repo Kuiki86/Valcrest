@@ -887,6 +887,10 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'lz':lzAct(ds.v);return;
  case 'tugendInfo':modal(tugendInfoModal());return;
  case 'ga':gaAct(ds.v);return;
+ case 'schlossLektion':schlossLektion();return;
+ case 'schlossUeben':schlossUeben(ds.v);return;
+ case 'schlossSiegel':schlossSiegel(ds.v);return;
+ case 'schlossTest':schlossTest(ds.v);return;
  case 'book':closeModal();openBook();return;
  case 'bookPrint':try{window.print()}catch(err){toast('Drucken ist hier nicht möglich.')}return;
  case 'fruitUse':heroAct(()=>fruitUse());return;

@@ -1915,6 +1915,21 @@ Selbst festgelegt: Preis und Orte der Schmiede; welche Boni unter die Grenze fal
 
 Tests: `katalog-entscheidungen-browser.cjs` (Schmied, Grenze der Boni), `lehren-vollbild-browser.cjs` (Vorlesung nur beim ersten Mal), `scheideweg.test.mjs` und die Browser-Tests der Prüfungsspiele.
 
+## 147 · Schlösser und Siegel, Schritt 1 (24.12.2026, Auftrag „Lock & Seal Engine“, Freigabe des Autors 15:25)
+
+Jedes Schloss hat zwei unabhängige Schwierigkeiten: **mechanisch** (Stifte) und **magisch** (Runenkreise). Es entsteht fest aus seiner ID, Laden würfelt nichts neu. Geöffnet ist es erst, wenn alle Sicherungen gelöst sind, erst die Kreise, dann die Stifte. Konzept und offene Punkte: `docs/KONZEPT_SCHLOSS_UND_SIEGEL.md`.
+
+- **Mechanisch:** Kammer gedrückt halten, der Stift steigt gegen seine Feder. Loslassen, wenn die Fuge auf der Scherlinie liegt. Rang I hat 2 bis 3 Stifte, II 4, III 5. Federn: weich, hart, zäh, zitternd, falsche Kerbe. Die Mechanik ist erfunden und vereinfacht.
+- **Magisch:** Den Kristall auf der Kreisbahn ziehen. Gleichlauf (auf der Rune bleiben) und Spiegel (das Spiegelbild liegt auf der Rune). Rang I bis III haben 1 bis 3 Kreise. In der Mitte sitzt ein blauer Edelstein in Goldfassung (Wunsch des Autors, eigene Zeichnung): Er wird mit jedem Kreis heller und bricht beim Öffnen auf.
+- **Zinken-Jost:** Das Übungsschloss ist ein zweiter Weg für die Lektion „Schlossknacker“. Zeit, ein Trick am Tag, drei Lektionen und 40 EP bleiben. Vier Fehler, dann klemmt es und man fängt neu an, ohne Kosten. Wer den Trick kann, darf ohne Belohnung weiterüben.
+- **Resonanzverschlüsse:** Der Resonanzschlüssel gibt wie bisher den Zugang. Statt der Probe kann der Held die Kreise lösen: Prüfstand der Prothesenmacher Rang II, Hextech-Werkstatt Rang III. Gelöste Kreise bleiben auch nach dem Laden gelöst.
+- **Würfeln** bleibt überall möglich. Dietriche gehen nicht kaputt.
+- `admin_dev` hat ein Testfeld für alle Kombinationen, ohne Speichern.
+
+Selbst festgelegt (bitte prüfen): Zeitfenster und Tempo; die Hilfe durch Können (Fingerfertigkeit oder Arkanes Wissen weitet die Fenster um höchstens 30 %); die Ränge der beiden Verschlüsse; Josts drei Sprüche.
+
+Tests: `data/schloss/schloss.test.mjs`, `tests/schloss-browser.cjs`.
+
 ## 140 · Die drei dunklen Wege (24.12.2026, Auftrag Teil D, Freigabe des Autors 06:59)
 
 Teil D des Auftrags „Gelebte Tugend und gefallener Paladin“ (K-E08 bis K-E11). Die Synergie „Blutritter“ heißt jetzt „Blutwacht“, damit der Name dem Weg gehört; ihre Kennung und Wirkung sind unverändert.
@@ -1992,7 +2007,7 @@ Schließt HOLY-02a an das Spiel an. Grundlage ist die Vorgabe des Autors vom 15.
 
 Selbst festgelegt (bitte prüfen): alle Zahlen oben; Dämonen brennen ebenfalls, aber ohne Säure; der Preis entspricht der Giftphiole.
 
-## 147 · Der Tierbegleiter des Waldläufers (24.12.2026, Freigabe des Autors 18:36)
+## 148 · Der Tierbegleiter des Waldläufers (24.12.2026, Freigabe des Autors 18:36)
 
 Löst das Versprechen der Subklasse und den Auftrag aus 111 und 144 ein.
 
