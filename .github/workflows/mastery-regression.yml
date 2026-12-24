@@ -5,14 +5,18 @@ on:
       - 'index.html'
       - 'data/engine/mastery-engine.js'
       - 'data/engine/mastery-event-planner.js'
+      - 'data/app/**'
       - 'tests/mastery-regression.cjs'
+      - 'tests/unvollendetes-vermaechtnis-browser.cjs'
       - '.github/workflows/mastery-regression.yml'
   pull_request:
     paths:
       - 'index.html'
       - 'data/engine/mastery-engine.js'
       - 'data/engine/mastery-event-planner.js'
+      - 'data/app/**'
       - 'tests/mastery-regression.cjs'
+      - 'tests/unvollendetes-vermaechtnis-browser.cjs'
       - '.github/workflows/mastery-regression.yml'
   workflow_dispatch:
 permissions:
@@ -26,3 +30,24 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/mastery-regression.cjs
+  browser:
+    name: Unvollendetes Vermächtnis in the real game
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: |
+          for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
+      - name: Practise, rank up and use every path
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
+          node tests/unvollendetes-vermaechtnis-browser.cjs

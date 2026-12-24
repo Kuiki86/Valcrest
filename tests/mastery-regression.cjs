@@ -83,7 +83,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const host=require('./helpers/game-source.cjs').html();
 const start=host.indexOf('function tx(id,payload,fn,o)'),end=host.indexOf('// UI-Ereignis:',start);
 assert.ok(start>=0&&end>start);
-const source=host.slice(start,end).replace('const VC_MASTERY_DEFINITIONS=Object.freeze({});','const VC_MASTERY_DEFINITIONS=fixtureDefinitions;');
+const source=host.slice(start,end).replace(/const VC_MASTERY_DEFINITIONS=Object\.freeze\(\{[\s\S]*?\n\]\}\}\);/,'const VC_MASTERY_DEFINITIONS=fixtureDefinitions;');
 assert.ok(source.includes('const VC_MASTERY_DEFINITIONS=fixtureDefinitions;'));
 function fixture(items=[instance('a',{placed:true})]){
  const c=vm.createContext({VC_MASTERY:m,VC_MASTERY_EVENTS:events,fixtureDefinitions:defs,S:{hero:{cu:100},inv:{items:JSON.parse(JSON.stringify(items))},persist:{revision:0,ledger:[]}},LEDMAX:100});
