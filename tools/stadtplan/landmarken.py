@@ -910,3 +910,42 @@ def grove():
     for r in (12, 9, 6, 3): c.arc(88, 300, r, .5+r, .5+r+5.4); rgb(hx('#56703f')); c.set_line_width(1.5); c.stroke()
 LM.update({'HAI-001':(150,214),'HAI-008':(160,178),'HAI-002':(226,214),'HAI-003':(118,250),'HAI-013':(196,278),'HAI-017':(286,128),'HAI-020':(88,300)})
 big('HAI-011', 262, 288, 11, 8, 20, hx('#7d6a48'), 2); big('HAI-018', 300, 262, 13, 9, -20, hx('#6b5a48'), 2, extra=lambda x, y: glow(x, y, 6, (1, .5, .15), .5)); big('HAI-021', 210, 118, 14, 10, 30, hx('#8a6a42'), 2)
+
+# ---- Places that had no position so far (plan coordinates) ----
+FOOT.extend([Point(329, 770).buffer(13), Point(129, 719).buffer(12), rrect(799, 561, 26, 19), Point(244, 421).buffer(13), rrect(236, 849, 28, 13), Point(161, 241).buffer(14), Point(250, 250).buffer(6)])
+def nachtrag():
+    q = random.Random(31); S = hx('#c3b896')
+    def stein_(x, y, r=1.4): stein(x, y, r, q)
+    # Anlage der neun Türen: round hall, nine doors
+    x, y = 329, 770; f = Point(x, y).buffer(12.4); fill(f, hx('#cdbf95')); line(f, INK, .4)
+    def f():
+        turm(x, y, 8.6, 8, 0, S, top='', wall=S); put(y+8.7, lambda: (disc(x, y-9.6, 8.8, hx('#8f8a78')), circ(x, y-9.6, 8.8, INK, .4), circ(x, y-9.6, 5, INK, .3), disc(x, y-9.6, 1.6, hx('#5b5346')), [seg(x+5*math.cos(a), y-9.6+5*math.sin(a), x+8.6*math.cos(a), y-9.6+8.6*math.sin(a), INK, .3) for a in np.linspace(0, math.tau, 9, endpoint=False)], [pane(x+8.6*math.sin(a), y+8.6*math.cos(a), 1, 0, 0, 0, 1.7*max(.45, math.cos(a)), 4.6, False) for a in (-1.15, -.6, 0, .6, 1.15)]))
+    aufbau(Point(x, y).buffer(30), f)
+    # Historisches Turmfundament
+    x, y = 129, 719; f = Point(x, y).buffer(11); fill(f, hx('#b7bb83')); line(f, INK, .3, .5); disc(x, y, 7, hx('#a99d7c'))
+    for k in range(17):
+        a = k*math.tau/17
+        if k not in (3, 4, 9): h = q.uniform(1, 3.4); P = rrect(x+7.4*math.cos(a), y+7.4*math.sin(a), 2.7, 2.3, math.degrees(a)+90); quad([(P.bounds[0], P.bounds[3]), (P.bounds[2], P.bounds[3]), (P.bounds[2], P.bounds[3]-h), (P.bounds[0], P.bounds[3]-h)], shade(S, .8), .2); t = affinity.translate(P, 0, -h); fill(t, S); line(t, INK, .3)
+    for _ in range(8): stein_(x+q.uniform(-9, 9), y+q.uniform(-8, 9), q.uniform(.7, 1.5))
+    # Historische Grenzsteine
+    f = affinity.scale(Point(236, 849).buffer(1), 14, 6); fill(f, hx('#b7bb83')); line(f, INK, .3, .5)
+    for dx, dy in ((-9, 1.5), (0, -1), (9, 1)):
+        a, b = 236+dx, 850+dy; f = Polygon([(a-1.3, b), (a+1.3, b), (a+1, b-4.6), (a, b-5.6), (a-1, b-4.6)]); fill(affinity.translate(f, 1.4, .8), INK, .25); fill(f, hx('#d8d0b8')); line(f, INK, .35); seg(a-.5, b-3.4, a+.5, b-3.4, INK, .3)
+    # Sabotierte Industrieanlage: burnt hall
+    x, y = 799, 561; f = rrect(x, y, 26, 18); fill(f, hx('#a08b6c')); line(f, INK, .4)
+    def f():
+        prism(rrect(x-3, y, 16, 11), 8, hx('#8a6a56'), win=3.6); put(y+5.8, lambda: (fill(rrect(x-3, y-8, 16, 11), hx('#3a302a')), line(rrect(x-3, y-8, 16, 11), INK, .5), [seg(x-10+k*3.6, y-13.4, x-10+k*3.6, y-2.6, hx('#5b4129'), .9) for k in range(5) if k != 2], glow(x-4, y-8, 6, (1, .5, .15), .5), rauch(x-4, y-10, 6, (.42, .38, .36), .5, 1.6))); schlot(x+9, y+2, 1.8, 10, key=y+6, smoke=0)
+    aufbau(Point(x, y).buffer(34), f); prism(rrect(x-3, y, 16, 11), 8, hx('#8a6a56'), win=3.6)
+    for _ in range(9): stein_(x+q.uniform(-11, 12), y+q.uniform(6.6, 9), q.uniform(.6, 1.3))
+    # Anlagen am Hain: standing stones around a low mound
+    x, y = 244, 421; f = Point(x, y).buffer(12); fill(f, hx('#b3c083')); line(f, INK, .3, .4); fill(affinity.scale(Point(x, y).buffer(1), 5.4, 3.8), hx('#9fb070')); circ(x, y, 5, INK, .25, .5)
+    for k in range(9): a = k*math.tau/9; X, Y = x+9.4*math.cos(a), y+7.4*math.sin(a); h = q.uniform(3, 5); f = Polygon([(X-1, Y), (X+1, Y), (X+.7, Y-h), (X-.6, Y-h-.4)]); fill(affinity.translate(f, 1.3, .7), INK, .22); fill(f, hx('#b8b2a0')); line(f, INK, .3)
+    # Bereiche verdorrter Vegetation
+    x, y = 161, 241; f = Polygon([(x+q.uniform(10, 14)*math.cos(a), y+q.uniform(8, 11)*math.sin(a)) for a in np.linspace(0, math.tau, 15, endpoint=False)]).buffer(1); fill(f, hx('#a8946a')); fill(f.buffer(-4), hx('#8d7a58'), .7)
+    for _ in range(13):
+        a, r = q.uniform(0, 6.3), 10*q.random()**.6; X, Y = x+r*math.cos(a), y+r*.75*math.sin(a); seg(X, Y, X, Y-4, hx('#4a3a2c'), .55); [seg(X, Y-2.6, X+s*1.7, Y-4.6, hx('#4a3a2c'), .35) for s in (-1, 1)]
+    # Gärtnerische Beobachtungsstellen: raised hide
+    aufbau(Point(250, 250).buffer(12), lambda: (put(250.1, lambda: [seg(250+a, 252, 250+a*.7, 244, hx('#6d4f33'), .6) for a in (-3, 3)]), wing(250, 243, 7, 5, 0, 3, 2.4, hx('#6f7f45'), wall=HO, win=2.4, key=251)))
+    # Fluchtroute in Richtung Hain: a trodden path that ends between the trees
+    line(LineString(smooth([(176, 341), (182, 334), (190, 330), (196, 321), (205, 317)], 6, False)), hx('#d8c89a'), 1.2, .8, [2.2, 1.8])
+LATE.append(nachtrag)

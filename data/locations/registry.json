@@ -2120,12 +2120,12 @@
       "id": "MES-012",
       "name": "Sabotierte Industrieanlage",
       "district": "messing",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "revealMode": "pending"
+      "revealMode": "story"
     },
     {
       "id": "MES-013",
@@ -3072,34 +3072,34 @@
       "id": "STE-011",
       "name": "Anlage der neun Türen",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "revealMode": "pending"
+      "revealMode": "story"
     },
     {
       "id": "STE-012",
       "name": "Historisches Turmfundament",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "revealMode": "pending"
+      "revealMode": "story"
     },
     {
       "id": "STE-013",
       "name": "Historische Grenzsteine",
       "district": "steinbezirk",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "revealMode": "pending"
+      "revealMode": "story"
     },
     {
       "id": "STE-014",
@@ -5318,45 +5318,45 @@
       "id": "HAI-004",
       "name": "Anlagen am Hain",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "revealMode": "pending"
+      "revealMode": "story"
     },
     {
       "id": "HAI-005",
       "name": "Bereiche verdorrter Vegetation",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "revealMode": "pending"
+      "revealMode": "story"
     },
     {
       "id": "HAI-006",
       "name": "Gärtnerische Beobachtungsstellen",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "public",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "revealMode": "pending"
+      "revealMode": "story"
     },
     {
       "id": "HAI-007",
       "name": "Fluchtroute in Richtung Hain",
       "district": "hain",
-      "visibility": "review",
+      "visibility": "secret",
       "coordinates": null,
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "revealMode": "pending"
+      "revealMode": "secret"
     },
     {
       "id": "HAI-008",
@@ -6642,6 +6642,28 @@
       "source": "author_approved_2026-12-23",
       "placement": "pending",
       "revealMode": "secret"
+    },
+    {
+      "id": "GOS-108",
+      "name": "Lumpentor",
+      "district": "gosse",
+      "visibility": "public",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-24",
+      "placement": "pending",
+      "revealMode": "story"
+    },
+    {
+      "id": "GOS-109",
+      "name": "Rattentor",
+      "district": "gosse",
+      "visibility": "public",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-24",
+      "placement": "pending",
+      "revealMode": "story"
     },
     {
       "id": "HAF-101",
