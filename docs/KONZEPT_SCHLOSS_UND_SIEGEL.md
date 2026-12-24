@@ -31,9 +31,9 @@ Sie verändern Zauber und werden **nicht** zu Schlossprüfungen, sonst hätte ei
 
 Gebaut nach den Ideen des Autors, siehe Entscheidung 151: schmalerer Zielbereich, Farbwechsel, Lauerer, Schlick, Labyrinth. Bisher nur im Testfeld, noch an keinem Ort der Welt.
 
-## Fertigkeiten, Talente und Zauber (Vorschlag, noch nicht gebaut)
+## Fertigkeiten, Talente und Zauber (gebaut, Entscheidung 152)
 
-| Was | Vorschlag |
+| Was | Wirkung |
 |---|---|
 | Fingerfertigkeit, Arkanes Wissen | wie heute: Zeitfenster und Zielbereich bis 30 % größer |
 | Schlossgespür | I: Federart jedes Stifts sichtbar; II: falsche Kerbe leuchtet; III: Hilfsklammern auch ab Rang III |
@@ -44,9 +44,8 @@ Gebaut nach den Ideen des Autors, siehe Entscheidung 151: schmalerer Zielbereich
 
 ## Nächste Schritte, jeweils nach Freigabe
 
-1. Fertigkeiten, Talente und Zauber wirken lassen (Tabelle oben).
-2. Truhen und Türen der Welt, zuerst an festen Orten. Der Spielleiter erfindet keine Schlösser und öffnet keine.
-3. Siegelbrecher und eigene Siegel anbinden.
+1. Truhen und Türen der Welt, zuerst an festen Orten. Der Spielleiter erfindet keine Schlösser und öffnet keine.
+2. Eigene Siegel anbinden.
 
 ## Offene Entscheidungen
 

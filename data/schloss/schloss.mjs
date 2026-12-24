@@ -45,7 +45,7 @@ export const TEMPO_KRISTALL=6;
 // ---- ranks IV and V. Everything below is a closed formula of time, like the rune itself.
 // colours: the stone changes, the crystal has to follow within FARB_FRIST without leaving the rune
 export const FARB_FRIST=1;
-export function steinFarbe(k,t){if(!k.farben)return null;const ganz=k.farben.takte.reduce((a,b)=>a+b,0);let u=t%ganz,n=Math.floor(t/ganz)*k.farben.takte.length;for(const d of k.farben.takte){if(u<d)return{farbe:n%k.farben.zahl,seit:n?u:9,nr:n};u-=d;n++}return{farbe:n%k.farben.zahl,seit:0,nr:n}}
+export function steinFarbe(k,t){if(!k.farben)return null;const ganz=k.farben.takte.reduce((a,b)=>a+b,0);let u=t%ganz,n=Math.floor(t/ganz)*k.farben.takte.length;for(const d of k.farben.takte){if(u<d)return{farbe:n%k.farben.zahl,seit:n?u:9,nr:n,bis:d-u};u-=d;n++}return{farbe:n%k.farben.zahl,seit:0,nr:n,bis:k.farben.takte[0]}}
 // mire: stretches of a track that switch on and off; a (distance or angle), half width, rhythm
 export const SCHLICK=Object.freeze({bremse:.45,vorher:.5});
 export const schlickAn=(f,t)=>{const u=((t+f.versatz)%f.takt+f.takt)%f.takt,an=u<f.dauer;return{an,bis:an?f.dauer-u:f.takt-u}};
@@ -92,7 +92,7 @@ export function loesbar(p){if(!p.kreise.length&&!p.stifte.length)return false;if
 
 // ---- a round. fort={kreise:n,stifte:[…]} are safeties already solved (from the save); grenze=errors allowed, 0 = none counted
 export function runde(p,{hilfe=0,fort=null,grenze=0}={}){
- const h=Math.max(0,Math.min(1,Number(hilfe)||0)),n=zahl(fort?.kreise,p.kreise.length),fest=p.stifte.map((_,i)=>Array.isArray(fort?.stifte)&&fort.stifte.includes(i)),g={p,tol:1+.3*h,grenze,status:'spielt',fehler:0,rest:0,zeit:0,neu:[],kreis:n,
+ const h=Math.max(0,Math.min(1,Number(hilfe)||0)),n=zahl(fort?.kreise,p.kreise.length),fest=p.stifte.map((_,i)=>Array.isArray(fort?.stifte)&&fort.stifte.includes(i)),g={p,tol:1+.3*h,grenze,status:'spielt',fehler:0,rest:0,zeit:0,lupe:0,w:1,neu:[],kreis:n,
   k:null,stifte:p.stifte.map((s,i)=>({x:fest[i]?s.mitte:0,t:0,fest:fest[i],kerbe:0,warten:0})),halte:-1};if(n<p.kreise.length)neuerKreis(g);pruefe(g);g.neu.length=0;return g}
 function neuerKreis(g){const k=g.p.kreise[g.kreis];if(k.art==='waechter'){g.k={t:0,sync:0,siegel:1,drin:false,je:false,a:k.start,weg:0,bucht:0,letzte:0,schutz:0,bahn:0};return}if(k.art==='labyrinth'){g.k={t:0,sync:0,siegel:1,drin:false,je:false,a:winkel(k.start),bahn:0,ruhe:0,schutz:0,strafe:0};if(Math.abs(winkel(g.k.a-k.riegel[0][0]))<.4)g.k.a=winkel(k.riegel[0][0]+.8);return}g.k={bahn:0,t:0,sync:0,siegel:1,drin:false,je:false,farbe:0,a:winkel(zielAn(k,0)+Math.PI*.6)}}
 export const teil=g=>g.status!=='spielt'?'offen':g.kreis<g.p.kreise.length?'kreise':'stifte';
@@ -102,7 +102,7 @@ export function druecke(g,i){if(teil(g)!=='stifte'||g.halte>=0||!g.stifte[i]||g.
 export function loslassen(g){const i=g.halte;if(i<0)return null;g.halte=-1;const s=g.stifte[i],q=g.p.stifte[i];if(imSpalt(q,s.x,g.tol)){s.fest=true;s.x=q.mitte;g.neu.push({art:'fest',i});pruefe(g);return'fest'}
  if(s.x>.14){g.fehler++;g.neu.push({art:'daneben',i,wie:s.x>q.mitte?'spaet':'frueh'});if(g.grenze&&g.fehler>=g.grenze){g.status='verloren';g.neu.push({art:'verloren'})}return'daneben'}return'leer'}
 // one way around, past the guards. Being caught costs a third of the seal and leads back to the last bay.
-function wache(g,q,k,e){if(Number.isFinite(e.zu))k.je=true;if(!k.je)return;k.t+=DT;k.schutz=Math.max(0,k.schutz-DT);
+function wache(g,q,k,e){if(Number.isFinite(e.zu))k.je=true;if(!k.je)return;k.t+=DT*g.w;k.schutz=Math.max(0,k.schutz-DT);
  if(k.bucht>=0){k.weg+=Math.max(-2*DT,Math.min(2*DT,q.buchten[k.bucht]-k.weg));if(Number.isFinite(e.zu)&&!e.aus)k.bucht=-1}
  else if(Number.isFinite(e.zu)){const b=q.buchten.findIndex(x=>Math.abs(x-k.weg)<=WAECHTER.bucht);if(e.aus&&b>=0){if(k.bucht!==b&&b!==k.letzte)g.neu.push({art:'bucht',i:b});k.bucht=k.letzte=b}else{const d=winkel(e.zu-k.a)*q.dreh;if(d>.01)k.weg+=Math.min(WAECHTER.tempo*DT*(imSchlick(q.schlick,k.weg,k.t)?SCHLICK.bremse:1),d)}}
  k.a=q.start+q.dreh*k.weg;k.sync=Math.max(0,Math.min(1,k.weg/TAU));k.drin=k.bucht>=0;
@@ -111,7 +111,7 @@ function wache(g,q,k,e){if(Number.isFinite(e.zu))k.je=true;if(!k.je)return;k.t+=
  else if(k.bucht>0&&!k.schutz&&beschossen(q,k.bucht,k.t))treffer(g,q,k,k.bucht-1,'strahl')}
 function treffer(g,q,k,b,von){k.siegel-=1/WAECHTER.leben;k.bucht=k.letzte=sichereBucht(q,b,k.t);k.weg=q.buchten[k.letzte];k.a=q.start+q.dreh*k.weg;k.schutz=.6;g.neu.push({art:'getroffen',von});if(k.siegel<.01){g.fehler++;g.neu.push({art:'zurueck',i:g.kreis});neuerKreis(g)}}
 // the labyrinth: along the lane towards the finger, inwards or outwards only where a gap passes
-function irren(g,q,k,e){if(Number.isFinite(e.zu))k.je=true;if(!k.je)return;k.t+=DT;k.ruhe=Math.max(0,k.ruhe-DT);k.schutz=Math.max(0,k.schutz-DT);k.siegel=Math.max(0,1-(k.t+k.strafe)/q.zeit);
+function irren(g,q,k,e){if(Number.isFinite(e.zu))k.je=true;if(!k.je)return;k.t+=DT*g.w;k.ruhe=Math.max(0,k.ruhe-DT);k.schutz=Math.max(0,k.schutz-DT);k.siegel=Math.max(0,1-(k.t+k.strafe)/q.zeit);
  if(Number.isFinite(e.zu)){k.a=winkel(k.a+schub(q,k.bahn,k.a,winkel(e.zu-k.a),k.t,DT));
   if(!k.ruhe&&Number.isInteger(e.bahn)&&e.bahn!==k.bahn){const rein=e.bahn>k.bahn,w=rein?k.bahn:k.bahn-1;if(w>=0&&lueckeBei(q,w,k.t,k.a,g.tol)){k.bahn+=rein?1:-1;k.ruhe=.22;g.neu.push({art:'tor',rein});if(k.bahn<LABYRINTH.bahnen)vomRiegel(q,k)}}}
  const von=k.bahn<LABYRINTH.bahnen&&!k.schutz&&irrGefahr(q,k.bahn,k.a,k.t);if(von){k.strafe+=LABYRINTH.strafe;k.schutz=1.4;k.ruhe=.4;if(k.bahn>0){k.bahn--;vomRiegel(q,k)}g.neu.push({art:'getroffen',von})}
@@ -150,14 +150,17 @@ function irrweg(q,k){const P=irrplan(q),n=Math.min(P.N,Math.round(k.t/ID)),v=(n+
 function passierbar(k){const neu=k.art==='labyrinth'||!!k.lauerer;if(k.lauerer&&k.buchten&&!fahrplan(k).ok[0][0])return false;
  // ranks IV and V are tried at three paces, so that a pass never hangs on a single frame
  for(const halt of neu?[9,4,2,1]:[1]){const g=runde({v:1,id:'',mech:0,magie:1,kreise:[k],stifte:[]});let e=null;for(let n=0;n<(k.zeit?k.zeit*.6:neu?30:24)*120&&g.status==='spielt';n++){if(n%halt===0)e=vorspiel(g);schritt(g,e);if(g.neu.some(e=>e.art==='getroffen'))return false}if(g.status!=='offen'||halt===9&&k.kurz&&g.zeit<k.kurz)return false}return true}
-function schritt(g,e){g.zeit+=DT;
+// a spell of time: everything runs at LUPE speed except the pick and the player's own crystal
+export const LUPE=.5;
+export function zeitlupe(g,sek){if(g.status==='spielt')g.lupe=Math.max(g.lupe,sek)}
+function schritt(g,e){g.zeit+=DT;g.w=g.lupe>0?LUPE:1;g.lupe=Math.max(0,g.lupe-DT);
  if(teil(g)==='kreise'){const q=g.p.kreise[g.kreis],k=g.k;if(q.art==='waechter')return wache(g,q,k,e);if(q.art==='labyrinth')return irren(g,q,k,e);if(q.farben&&Number.isInteger(e.farbe))k.farbe=e.farbe%q.farben.zahl;if(q.art==='sphaere'&&(e.bahn===0||e.bahn===1))k.bahn=e.bahn;if(Number.isFinite(e.zu)){const d=winkel(e.zu-k.a),m=TEMPO_KRISTALL*DT;k.a=winkel(k.a+Math.max(-m,Math.min(m,d)));k.je=true}
   if(!k.je)return;// the seal waits until the crystal is touched for the first time
-  k.t+=DT;let drin=Math.abs(winkel(k.a-zielAn(q,k.t)))<=q.toleranz*g.tol;if(q.art==='sphaere'){const j=sprung(q,k.t);if(j.seit<DT)g.neu.push({art:'sprung'});drin=drin&&(k.bahn===j.bahn||j.seit<SPRUNG_FRIST*g.tol||j.bis<SPRUNG_FRIST*.6)}
-  if(q.farben){const f=steinFarbe(q,k.t);if(f.seit<DT)g.neu.push({art:'farbe',farbe:f.farbe});drin=drin&&(k.farbe===f.farbe||f.seit<FARB_FRIST*g.tol)}if(drin!==k.drin){k.drin=drin;g.neu.push({art:drin?'gekoppelt':'verloren_kurz'})}
-  k.sync=Math.max(0,Math.min(1,k.sync+(drin?DT/q.halten:-DT/q.halten*(q.art==='sphaere'?1.5:1/3))));k.siegel=Math.max(0,Math.min(1,k.siegel+(drin?DT/4:-DT/(q.zehrt||5))));
+  k.t+=DT*g.w;let drin=Math.abs(winkel(k.a-zielAn(q,k.t)))<=q.toleranz*g.tol;if(q.art==='sphaere'){const j=sprung(q,k.t);if(j.seit<DT*g.w)g.neu.push({art:'sprung'});drin=drin&&(k.bahn===j.bahn||j.seit<SPRUNG_FRIST*g.tol||j.bis<SPRUNG_FRIST*.6)}
+  if(q.farben){const f=steinFarbe(q,k.t);if(f.seit<DT*g.w)g.neu.push({art:'farbe',farbe:f.farbe});drin=drin&&(k.farbe===f.farbe||f.seit<FARB_FRIST*g.tol)}if(drin!==k.drin){k.drin=drin;g.neu.push({art:drin?'gekoppelt':'verloren_kurz'})}
+  k.sync=Math.max(0,Math.min(1,k.sync+(drin?DT/q.halten:-DT*g.w/q.halten*(q.art==='sphaere'?1.5:1/3))));k.siegel=Math.max(0,Math.min(1,k.siegel+(drin?DT/4:-DT*g.w/(q.zehrt||5))));
   if(k.sync>=1){g.kreis++;g.neu.push({art:'kreis',i:g.kreis-1});if(g.kreis<g.p.kreise.length)neuerKreis(g);else g.k=null;pruefe(g)}
   else if(k.siegel<=0){const a=k.a;g.fehler++;g.neu.push({art:'zurueck',i:g.kreis});neuerKreis(g);g.k.a=a}return}
- for(let i=0;i<g.stifte.length;i++){const s=g.stifte[i],q=g.p.stifte[i];if(s.fest)continue;if(g.halte===i){const vorher=s.kerbe;hebe(q,s,DT);if(!vorher&&s.kerbe)g.neu.push({art:'kerbe',i})}else if(s.x>0)s.x=Math.max(0,s.x-(1.2+q.kraft*2.2+s.x*3)*DT)}}
+ for(let i=0;i<g.stifte.length;i++){const s=g.stifte[i],q=g.p.stifte[i];if(s.fest)continue;if(g.halte===i){const vorher=s.kerbe;hebe(q,s,DT*g.w);if(!vorher&&s.kerbe)g.neu.push({art:'kerbe',i})}else if(s.x>0)s.x=Math.max(0,s.x-(1.2+q.kraft*2.2+s.x*3)*DT)}}
 // e.zu: angle the finger points at, e.farbe: colour of the crystal, e.bahn: track 0 (outer) or 1 for a sphere jump, lane 0 to 3 (the stone) in a labyrinth, e.aus: finger outside the track (into a bay). A long gap (sleeping tab) is cut off, never replayed.
 export function weiter(g,dt,e={}){if(g.status!=='spielt')return g;g.rest+=Math.max(0,Math.min(.1,dt));const kreis=g.kreis;while(g.rest>=DT&&g.status==='spielt'){g.rest-=DT;schritt(g,e);if(g.kreis!==kreis){g.rest=0;break}}return g}// a finger that has just solved a circle must not already steer in the next one

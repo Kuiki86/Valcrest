@@ -148,7 +148,11 @@ test('decision 86: seals in the adventure are kept by the game, told to the DM a
  s.loc='arkanum';A.equal(g.spellcraftSealDM(),'','only at their place');s.loc='gosse';
  const before=h.mana,lift=g.spellcraftStoryCast('R','',JSON.stringify({remove:v.id}));A.equal(lift.kind,'free');A.equal(h.mana,before,'lifting is free');A.equal(g.spellcraftSeals()[v.id],undefined);
  const k=Object.values(g.spellcraftSeals()).find(x=>x.effect==='alarm').id,b=g.spellcraftStoryCast('B','','seal:'+k);A.equal(g.spellcraftSeals()[k],undefined);A.equal(h.mana,before-fusion.quote('pair:004:015',50,1,{master:false}));
- const f=g.spellcraftStoryCast('B','','foreign');A.ok(f.text.includes('Haupthandlung bleiben unberührt'));A.equal(g.spellcraftStoryCast('B','','seal:nope'),null);
+ // decision 152: the game sets the strength of a foreign seal; within the rank it breaks, above it the player opens the missing circles
+ h.level=1;s.scene={...s.scene,loc:'gosse'};s.schloss={v:1,fremd:{'gosse|Mein Zimmer':{n:0,st:1,kreise:0}}};const f=g.spellcraftStoryCast('B','','foreign');A.equal(f.kind,'free');A.ok(f.text.includes('Haupthandlung bleiben unberührt')&&f.text.includes('1 von 5. Es zerbricht sofort'));A.deepEqual({...s.schloss.fremd['gosse|Mein Zimmer']},{n:1});
+ s.schloss.fremd['gosse|Mein Zimmer']={n:1,st:4,kreise:0};const vor=h.mana,t=g.spellcraftStoryCast('B','','foreign');A.deepEqual([t.kind,t.st,t.rang,t.magie],['schlossSiegel',4,1,4]);A.ok(h.mana<vor,'paid either way');
+ h.profs={Runenschreiber:{lvl:4,xp:0}};A.equal(g.spellcraftStoryCast('B','','foreign').magie,3,'a rune scribe reads it one rank easier');h.profs={};
+ for(const [level,lo,hi] of [[1,1,2],[8,2,4],[20,5,5]]){h.level=level;for(let i=0;i<12;i++){s.scene={...s.scene,ort:'Ort '+i};delete s.schloss.fremd;h.mana=99;const q=g.spellcraftStoryCast('B','','foreign'),st=q.st??Number(/(\d) von 5/.exec(q.text)[1]);A.ok(st>=lo&&st<=hi,level+': '+st)}}s.scene={...s.scene,ort:'Mein Zimmer'};A.equal(g.spellcraftStoryCast('B','','seal:nope'),null);
 });
 test('decision 87: Sphärenwanderung scouts with the spoiler limit; the jump and the other wanderings are told; the anchor needs a seal',()=>{
  const {g,s,h}=setup({W:personal('011','spatial',2),J:fusionEntry('pair:011:schwebefeld','spatialFusion',1),A:fusionEntry('pair:009:011','spatialFusion',1),T:fusionEntry('pair:011:zeitriss','spatialFusion',1)},{'011':30});
