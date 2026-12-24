@@ -902,7 +902,7 @@ function rc11CreatureIdentity(enemy){
 // Explicit combat action: the host selects a live registered target and rolls the probe.
 function rc11CreatureAnalyseAvailable(enemy){
  const rc=globalThis.VC_RC11,identity=rc11CreatureIdentity(enemy),c=C();
- return Boolean(rc?.knowledgeTransition&&identity&&enemy.hp>0&&rc.activeArmor(S.inv.items,'B17')&&!c.rc11Analysed?.includes(identity.targetId)&&!rc11Known('weakness',identity.targetId));
+ return Boolean(rc?.knowledgeTransition&&identity&&enemy.hp>0&&(rc.activeArmor(S.inv.items,'B17')||typeof istJaeger==='function'&&istJaeger())&&!c.rc11Analysed?.includes(identity.targetId)&&!rc11Known('weakness',identity.targetId));
 }
 function rc11CreatureAnalyse(){
  const c=C();if(!c)return false;const enemy=target();

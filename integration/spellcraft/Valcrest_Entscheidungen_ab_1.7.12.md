@@ -2109,3 +2109,20 @@ Selbst festgelegt (bitte prüfen):
 - Alle Texte.
 
 Tests: `lichtweg.test.mjs`, `squire-lichtweg-browser.cjs` (echte Züge mit ersetztem Modell, 320 und 390 Pixel, iPad).
+
+## 154 · Jägerhandwerk (25.12.2026, Freigabe des Autors 24.12., 23:52 und 23:59: „die 15 durchgehen … Wie du vorgeschlagen hast“)
+
+Von 15 ungenutzten Regeldateien des Knappenmoduls werden elf genutzt und vier gelöscht. Dieses Paket schließt fünf an; `exorcism.mjs` steckt schon in 153. Alles gilt nur für Knappen auf dem Pfad der Jagd.
+
+- **Beute** (`wild-hunting`): Erlegte Tiere lassen sich am selben Tag einmal zerlegen, für Leder, Wildfleisch, Horn und Sehnen. Untote, Konstrukte, Geister und Menschen nie.
+- **Fährten** (`tracking-planner`): Einmal am Tag suchen. Der Wurf entscheidet, ob man nur die Richtung oder auch das Tier erkennt. Fährten verblassen nach sechs Stunden. Am Ende kann man das Tier beobachten, jagen oder ziehen lassen.
+- **Lager** (`survival-planner`): Im Hain ein Lager bauen und dort sicher schlafen. Abgekochtes Wasser erlaubt eine zweite kurze Rast, geprüftes Wildfleisch wird zur Feldration. Es gibt keinen Hunger- oder Durstbalken.
+- **Kreaturenkunde** (`bestiary-learning`): Wer ein Tier beobachtet hat, trifft solche Tiere 10 % härter. Wesen des Bestiariums kann der Jäger jetzt auch ohne die Rüstung B17 untersuchen (Art 5 %, Schwachstelle 10 %; nicht zusätzlich zur Rüstung).
+- **Spezialpfeile** (`bow-special`): Gift, Säure, Fessel und Bann. Schnitzen am Feuer, im Kampf als freie Aktion auflegen. Der Pfeil ist mit dem Schuss verbraucht und wirkt nur bei einem Treffer.
+- **Gelöscht:** `martial-attacks`, `martial-mastery`, `practical-exams-preview`, `reading-skill`.
+- **Offen:** `bow-volley` bleibt vorerst ungenutzt. Pfeilregen und Doppelschuss auf zwei Ziele gibt es im Spiel schon (103, `WMP`).
+- Spielteil `data/app/08h-jaegerhandwerk.js`, gespeichert unter `S.lanze.jagd`.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen oben, die Schwierigkeitsgrade (9 bis 17), Kosten der Pfeile (je drei Stück, höchstens neun je Sorte), Preise von Wildfleisch und Horn, welche Tiere in welchem Bezirk leben, alle Texte.
+
+Tests: `jaegerhandwerk.test.mjs`, `squire-jaegerhandwerk-browser.cjs`.
