@@ -1837,3 +1837,21 @@ Tests: `oath-crisis.test.mjs`, `squire-eid-browser.cjs` (echte Züge mit ersetzt
 Selbst festgelegt (bitte prüfen): alle Texte, das Bild vom Scheideweg, drei Diensttage, welche Taten als Dienst zählen, der Waffenschaden des Eidlosen, die Vorschläge für die Grundsätze und die Bedingungen für den Wechsel.
 
 Tests: `scheideweg.test.mjs`, `squire-scheideweg-browser.cjs` (echte Züge mit ersetztem Modell, 320 und 390 Pixel).
+
+## 137 · Die sechs Wege des Vermächtnisses (23.12.2026, Wunsch des Autors 21:57)
+
+„Dieses Item braucht mehr Liebe, Fortschrittsbalken und Infos zu dem Pfad, den man gerade trainiert.“ Das Unvollendete Vermächtnis (`IX-D10`) hatte bisher nur einen Text und keine Wirkung.
+
+- **Grundlage:** die Tabelle im Zusatzregister (`integration/item-expansion/canonical/Zusatzregister.md`) mit sechs Wegen und 20, 60 und 150 Übungen. Gerechnet wird mit der vorhandenen Meisterschafts-Engine (`data/engine/mastery-engine.js`).
+- Ein Weg wirkt und übt nur, wenn seine drei Dinge direkt daneben liegen. Ein Gegenstand erfüllt immer nur eine Anforderung. Wechseln geht jederzeit außer im Kampf, der Fortschritt bleibt erhalten.
+- Die Karte zeigt Rang, Balken, Zahl der Übungen, fehlende Dinge mit Beispielen, wie man übt, und was jeder Rang gibt.
+- Sind alle sechs Wege gemeistert, gibt es +2 auf alle Attribute und einen zweiten aktiven Weg. Vorher steht davon nichts auf der Karte.
+
+Selbst festgelegt (bitte prüfen):
+- Höchstens eine Übung je Kampfrunde und sechs je Kampf, außerhalb eine je halber Stunde Spielzeit. Gelungenes Herstellen zählt immer, weil es Material kostet.
+- Was als Übung zählt: Krieger Waffentreffer; Magier eigene Zauber; Ingenieur ausgelöste Module und Bauen als Hextech-Feinmechaniker; Alchemist hilfreiche Tränke, geworfenes Gift und Brauen; Wanderer gelungene Proben auf Überleben, Natur, Wahrnehmung, Nachforschung, Tierkunde und Sammeln; Schatten gelungene Proben auf Heimlichkeit, Täuschung, Fingerfertigkeit und Treffer gegen Vergiftete oder Geblendete.
+- Welche Gegenstände als alchemistisches Werkzeug, Erkundungswerkzeug und Illusionsitem gelten (Liste `VERM` in `07-systeme-klang.js`).
+- „+2 Erkundung“ heißt +2 Wahrnehmung und Nachforschung. „+2 Hextech- und Reparaturproben“ heißt +2 beim Bauen als Hextech-Feinmechaniker, weil es keine Reparaturprobe gibt.
+- „Aus der Heimlichkeit“ heißt: verschleiert, mit Hinterhalt-Fähigkeit oder höchstens 30 Minuten nach einer gelungenen Heimlichkeitsprobe.
+
+Tests: `mastery-regression.cjs`, `unvollendetes-vermaechtnis-browser.cjs` (echte Angriffe, Zauber, Tränke und Proben, Speichern und Laden, 320 und 390 Pixel, iPad).

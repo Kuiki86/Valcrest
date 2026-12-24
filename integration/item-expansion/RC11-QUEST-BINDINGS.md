@@ -39,7 +39,7 @@ Stand 07.12.2026. Quelle der Bindungen: `integration/item-expansion/v1.5/05_erwe
 | IX-D03 | Truhe im Nichts | quest | A04 „Jenseits der neunten Tür“ | verbindung („Zwei Welten, ein Handschlag“) | ja |
 | IX-D06 | Schachbrett des Strategen | quest | K04 „Der Eid der sechs Meister“ | versoehnt („Der Eid der Sieben“) | ja |
 | IX-D09 | Polarisator der Materie | quest | M06 „Die gebrochene Resonanz“ | harmonie („Die vollkommene Harmonie“) | nein (Mechanik offen) |
-| IX-D10 | Unvollendetes Vermächtnis | quest | M08 „Die Bibliothek der ungelebten Geschichten“ | frei („Ein offenes Ende“) | nein (Mechanik offen) |
+| IX-D10 | Unvollendetes Vermächtnis | quest | M08 „Die Bibliothek der ungelebten Geschichten“ | frei („Ein offenes Ende“) | ja (Mechanik: Entscheidung 137) |
 | IX-F01 | Eidbrecher | loot | K04 „Der Eid der sechs Meister“ | anerkannt („Respekt ohne Vergebung“) | ja |
 | IX-F02 | Hungrige Witwe | loot | G03 „Die Nacht der drei Masken“ | reform („Die kupferne Maske“) | ja |
 | IX-F03 | Donnermorgenstern von Messingstadt | quest | G04 „Branns letzte Esse“ | vereint („Die vereinte Schmiede“) | ja |

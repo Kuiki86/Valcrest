@@ -1440,9 +1440,9 @@ function vcC2LightMap(arena,dark){const L=globalThis.ValcrestCombatLighting;if(!
 
 /* Combat Visuals C: approved manifest sprites in their own depth-sorted layer outside the clipped tiles. Purely graphic: occupancy, hit areas and rules stay in the tiles. */
 /* Vereiste und brennende Felder: eigene Bodentexturen mit Alpha, eine Lage über den Kacheln (assets/combat2/effects, erzeugt mit
-   tools/eistextur.py, gluttextur.py, blitztextur.py, pfuetzen.py, oelflecken.py, giftlachen.py, arkantextur.py und dampfboden.py). Je vier Bilder, gespiegelt acht, fest je Feld; sie greifen über die Feldkante,
+   tools/eistextur.py, gluttextur.py, blitztextur.py, pfuetzen.py, oelflecken.py, giftlachen.py, arkantextur.py, dampfboden.py, blutboden.py und sternboden.py). Je vier Bilder, gespiegelt acht, fest je Feld; sie greifen über die Feldkante,
    damit Nachbarfelder zusammenwachsen. Flammen, Funken, Rauch, Eisnebel, Glitzern, Entladungen, Wasserringe und Platscher zeichnet FeldFeuer (08b). */
-const BODEN_FUS={seelenfrost:'eis',feuersturm:'feuer',lavastrom:'lava',heiligfeuer:'heilig',gewitter:'blitz',dampfstoss:'dampf',giftnebel:'gift'};
+const BODEN_FUS={seelenfrost:'eis',feuersturm:'feuer',lavastrom:'lava',heiligfeuer:'heilig',gewitter:'blitz',dampfstoss:'dampf',giftnebel:'gift',leerenblitz:'leere',blutdornen:'blut',sternenfall:'stern'};
 const bodenOel=o=>!o.dead&&!o.part&&o.type==='oil'&&o.state!=='Brennend';
 const bodenZelle=v=>{const f=v.effects.find(e=>e.type==='fire'),b=v.effects.find(e=>e.type==='electric'),z=f||v.effects.find(e=>e.type==='ice');if(b&&!f)return{art:'blitz',aus:false};const a=v.effects.find(e=>e.type==='arcaneDischarge');if(a&&!f)return{art:'arkan',aus:a.duration<2};const o=v.effects.find(e=>e.type==='oil');if(!z&&(o||v.objects.some(bodenOel)))return{art:'oel',aus:!!o&&o.duration<2&&!v.objects.some(bodenOel)};const n=v.effects.find(e=>e.type==='wet');if(n&&!z&&!v.objects.some(o=>!o.dead&&o.type==='water'))return{art:'nass',aus:n.duration<2};if(z||v.objects.some(o=>!o.dead&&!o.part&&(o.type==='ice'||o.type==='water'&&o.state==='Gefroren')))return{art:f?'feuer':'eis',aus:!!z&&z.duration<2};const d=v.effects.find(e=>e.type==='steam');return d?{art:'dampf',aus:d.duration<2}:null};
 // Kisten und andere Gegenstände, die in der Kachel selbst gezeichnet sind, stehen auf dem Boden: dort liegt die Textur in der Kachel unter ihnen.
@@ -1481,7 +1481,7 @@ const kristallOrte=b=>{const n=(b.x*5+b.y*11+b.x*b.y*7)%16;return b.innen?[]:b.r
 const feldOrt=b=>{const p=gPos(b.x,b.y);return{l:+/left:([\d.]+)/.exec(p)[1],o:+/top:([\d.]+)/.exec(p)[1]}};
 const eisKristalle=F=>F.filter(b=>b.art==='eis').flatMap(b=>{const{l,o}=feldOrt(b);return kristallOrte(b).map(([i,dx,dy,w,f])=>({o:o+dy*20,h:`<span class="kris${b.aus?' aus':''}" style="left:calc(${l}% + var(--gt-w,20%)*${dx});top:calc(${o}% + var(--gt-h,18.5%)*${dy});--kr:${w};--kf:${f?-1:1};background-position:${i%4*100/3}% ${i>3?100:0}%"></span>`}))}).sort((a,b)=>a.o-b.o).map(k=>k.h).join('');
 const bodenLayer=F=>F.filter(b=>!b.innen&&!b.weg&&!b.luft).map(b=>bodenBild(b.x,b.y,b,gPos(b.x,b.y))).join('')+eisKristalle(F);
-const feuerDaten=F=>{const L=F.map(b=>({...feldOrt(b),art:b.art,...(b.aus?{aus:1}:{}),...(b.wind?{x:b.x,y:b.y,wind:b.wind,...(b.stark?{stark:1}:{}),...(b.rohr?{rohr:b.rohr}:{})}:{}),...(b.art==='nass'||b.art==='gift'?{b:b.weg?0:[b.paar||0,bodenForm(b).n,bodenForm(b).m?1:0]}:{}),...(b.art==='arkan'&&ARKAN_RISS[bodenForm(b).n]?{v:ARKAN_RISS[bodenForm(b).n]}:{}),...(b.art==='eis'?{k:kristallOrte(b).map(([i,dx,dy,w])=>[dx,dy,w,i<4?1:0])}:{})}));if(typeof FeldFeuer!=='undefined'){FeldFeuer.merke(L);if(L.length)setTimeout(()=>FeldFeuer.start(),0)}return L.length?JSON.stringify(L):''};
+const feuerDaten=F=>{const L=F.map(b=>({...feldOrt(b),art:b.art,...(b.aus?{aus:1}:{}),...(b.art==='leere'?{x:b.x,y:b.y}:{}),...(b.wind?{x:b.x,y:b.y,wind:b.wind,...(b.stark?{stark:1}:{}),...(b.rohr?{rohr:b.rohr}:{})}:{}),...(b.art==='nass'||b.art==='gift'?{b:b.weg?0:[b.paar||0,bodenForm(b).n,bodenForm(b).m?1:0]}:{}),...(b.art==='arkan'&&ARKAN_RISS[bodenForm(b).n]?{v:ARKAN_RISS[bodenForm(b).n]}:{}),...(b.art==='eis'?{k:kristallOrte(b).map(([i,dx,dy,w])=>[dx,dy,w,i<4?1:0])}:{})}));if(typeof FeldFeuer!=='undefined'){FeldFeuer.merke(L);if(L.length)setTimeout(()=>FeldFeuer.start(),0)}return L.length?JSON.stringify(L):''};
 function bodenNeu(ps,alt){const F=bodenFelder(ps.combat2,ps.fus),h=bodenLayer(F),l=$('.gb-in .bodfl'),c=$('.gb-in .feuerfl');if(l&&h!==bodenLayer(bodenFelder(alt?.combat2,alt?.fus)))l.innerHTML=h;if(c)c.dataset.f=feuerDaten(F)}
 function vcC2SpriteLayer(arena){const A=globalThis.ValcrestCombatAssets,V=globalThis.ValcrestCombatVisual;if(!arena||!A||!V)return'';let out='';
  const GD=gDims();for(let y=0;y<GD.height;y++)for(let x=0;x<GD.width;x++){const v=V.cell(arena,x,y);if(!v)continue;v.objects.forEach((o,oi)=>{const p=!o.dead&&A.path(o.type),g=o.geometry;if(!p||!g||o.part||bodenOel(o)&&bodenZelle(v)?.art==='oel')return;
@@ -1607,6 +1607,130 @@ function rc11DiaryBoard(){
  return pins.length?'<h3>Eigene Gesprächsbelege</h3><p class="small mute">Diese Notizen zählen nicht als bestätigte Questbeweise.</p>'+
   pins.slice().reverse().map(x=>'<details class="card"><summary>'+esc(x.npc)+'</summary>'+rc11DiaryText(x)+
    (S.combat||S.pending?'':'<button data-a="rc11Unpin" data-u="'+esc(String(x.uid))+'" data-v="'+esc(String(x.id))+'">Vom Beweisbrett lösen</button>')+'</details>').join(''):'';
+}
+/* Unvollendetes Vermächtnis (IX-D10): Wege, Anforderungen, Übungen, Wirkung und Karte.
+   Fortschritt und Ränge rechnet die Meisterschafts-Engine (VC_MASTERY), Grundlage ist das Zusatzregister. */
+const VERM_MAX=6,VERM_RANG=['Novize','Adept','Meister'];
+const vermTag=(d,...t)=>(d.tags||[]).some(x=>t.includes(x));
+const vermGift=(d,i)=>d.use?.throw?.cond==='poisoned'||i.def==='bp_s02';
+const VERM={
+ krieger:{n:'Krieger',g:'des Kriegers',ueb:'Triff im Kampf mit einer Waffe.',
+  req:[['Waffe','ein Schwert oder eine Axt',d=>d.k==='waffe'],['Rüstung','ein Lederwams oder Kettenhemd',d=>d.k==='ruestung'],['Schild','ein Holzschild',d=>d.k==='schild']],
+  b:['+10 % Waffenschaden, +1 Rüstungsklasse','10 % weniger physischer Schaden, Betäubung prallt um 10 Prozentpunkte häufiger ab','10 % Chance auf einen Gegenschlag, wenn dich ein Nahkämpfer trifft; unter einem Viertel deiner LP weitere +15 % Waffenschaden']},
+ magier:{n:'Magier',g:'des Magiers',ueb:'Wirke im Kampf selbst einen Zauber.',
+  req:[['Foliant','einer deiner Folianten',d=>d.k==='foliant'],['Fokus','ein Fokuskristall oder Runenring',d=>d.k==='fokus'||vermTag(d,'Fokus')],['Runenstein','ein beliebiger Runenstein',(d,i)=>i.def==='runenstein']],
+  b:['+3 Mana, +10 % Zauberwirkung','+2 Mana, Elementverbindungen wirken 10 % stärker','10 % Chance, nach einem Zauber 1 Mana zurückzuerhalten; nach drei verschiedenen Elementen trifft dein nächster Schadenszauber mit 1W6 Arkan extra (einmal je Kampf)']},
+ ingenieur:{n:'Ingenieur',g:'des Ingenieurs',ueb:'Löse im Kampf ein Hextech-Modul aus oder baue erfolgreich als Hextech-Feinmechaniker.',
+  req:[['Hextech','ein Hextech-Modul',d=>vermTag(d,'Hextech')],['Kristall','ein Reihen- oder Säulenkristall',(d,i)=>vermTag(d,'Kristall')&&d.k==='werkzeug'||i.def==='fokus'],['Werkzeug','ein Wetzstein oder Kletterhaken',d=>vermTag(d,'Werkzeug')&&!vermTag(d,'Artefakt')]],
+  b:['+15 % Schaden durch Hextech','+2 beim Bauen als Hextech-Feinmechaniker, +1 Mana','10 % Chance, dass ein Modul kein Mana kostet; drei verschiedene Module in einem Kampf geben dir einen Schild von 1W6 (einmal)']},
+ alchemist:{n:'Alchemist',g:'des Alchemisten',ueb:'Nutze einen Trank, der wirklich hilft, wirf Gift im Kampf oder braue erfolgreich als Alchemist.',
+  req:[['Trank','ein Heil- oder Manatrank',d=>!!(d.use?.heal||d.use?.mana)],['Gift','eine Giftphiole',vermGift],['Alchemistisches Werkzeug','eine alchemistische Waage oder ein Phiolenhalter',(d,i)=>['bp_s19','bp_s20','IX-D04','IX-A20'].includes(i.def)]],
+  b:['Tränke und Wurfphiolen wirken 20 % stärker','+2 beim Brauen als Alchemist, Gift schadet 10 % mehr','10 % Chance, beim Brauen eine Zutat zu sparen; dein Heil- oder Manatrank nimmt dir einmal je Kampf ein Leiden']},
+ wanderer:{n:'Wanderer',g:'des Wanderers',ueb:'Bestehe Proben auf Überleben, Natur, Wahrnehmung, Nachforschung oder Tierkunde oder sammle Vorräte.',
+  req:[['Erkundungswerkzeug','ein Kletterhaken oder Lampenöl',(d,i)=>['kletterhaken','oel','IX-H03','IX-H04','IX-H07','IX-C26','IX-A21'].includes(i.def)],['Nahrung','eine Feldration',d=>!!d.use?.meal],['Artefakt','ein weiteres Artefakt',d=>vermTag(d,'Artefakt')]],
+  b:['+2 Wahrnehmung und Nachforschung','Mahlzeiten wirken 10 % stärker, Stürze schaden 20 % weniger','+2 Überleben, 10 % Chance auf ein Stück mehr beim Sammeln; du bemerkst andere Zugänge, wenn es sie wirklich gibt']},
+ schatten:{n:'Schatten',g:'des Schattens',ueb:'Bestehe Proben auf Heimlichkeit, Täuschung oder Fingerfertigkeit oder triff im Kampf vergiftete oder geblendete Gegner.',
+  req:[['Dolch','ein Dolch',(d,i)=>i.def==='dolch'||i.def==='IX-F02'],['Gift','eine Giftphiole',vermGift],['Trugbild','ein Spiegelsplitter, Illusionsprojektor oder eine Robe der Illusion',(d,i)=>d.school==='Illusion'||['bp_s13','bp_h10','IX-B05','IX-C11','IX-C13'].includes(i.def)]],
+  b:['+2 Heimlichkeit, +10 % Schattenschaden','+2 Täuschung, Illusionszauber wirken 10 % stärker','+15 % Schaden gegen Vergiftete und Geblendete; dein erster Treffer aus der Heimlichkeit hinterlässt ein Abbild, das den nächsten Nahkampftreffer mit 20 % Chance abfängt']}
+};
+const vermDef=()=>VC_MASTERY_DEFINITIONS['IX-D10'];
+const vermItem=()=>S?.inv?.items?.find(i=>i.def==='IX-D10'&&i.placed)||null;
+const vermPr=it=>VC_MASTERY.project(vermDef(),it?.mastery);
+// Belegt jede der drei Anforderungen mit einem eigenen Nachbarn; ein Gegenstand zählt nicht doppelt.
+function vermReq(it,weg){
+ const R=VERM[weg].req,nb=rc11AdjTo(it).filter(i=>i.dur!==0),kand=R.map(r=>nb.filter(i=>r[2](IT[i.def],i)));
+ let best=[null,null,null];const zahl=a=>a.filter(Boolean).length;
+ (function lege(k,a){if(k===3){if(zahl(a)>zahl(best))best=[...a];return}for(const i of kand[k])if(!a.includes(i))lege(k+1,[...a,i]);lege(k+1,[...a,null])})(0,[]);
+ return best;
+}
+const vermFull=(it,weg)=>vermReq(it,weg).every(Boolean);
+function vermReady(it){const a=it?.mastery?.active;return !!(a&&VERM[a]&&vermFull(it,a))}
+// Volle Meisterschaft in allen sechs Wegen: +2 auf alle Attribute. Ohne M(), weil M() selbst Attribute liest.
+function vermStat(){const it=vermItem();return it?.mastery&&vermPr(it).allMastered?2:0}
+function vermFx(m,placed){
+ const it=placed.find(i=>i.def==='IX-D10');if(!it?.mastery)return;
+ const d=vermDef(),st=vermPr(it).state,n={},cap=new Set();
+ const erlaubt=[...new Set(d.paths.flatMap(p=>p.bonuses.flatMap(b=>Object.keys(b.numeric||{}))))];
+ const wege=[st.active,st.secondary].filter(w=>w&&vermFull(it,w));if(!wege.length)return;
+ for(const w of wege){const b=VC_MASTERY.bonuses(d,{progress:st.progress,active:w},{eligible:true,allowedStats:erlaubt});for(const k in b.numeric)n[k]=(n[k]||0)+b.numeric[k];b.capabilities.forEach(c=>cap.add(c));}
+ m.verm={uid:it.uid,n,cap};const v=k=>n[k]||0;
+ addFx(m,{ac:v('ac'),mana:v('mana'),hexPct:v('hexPct'),potionPct:v('potionPct'),throwPct:v('throwPct'),mealPct:v('mealPct'),elRes:{phys:v('physRes')},dot:{poisoned:v('poisonPct')},elPct:{schatten:v('schattenPct')},check:{Wahrnehmung:v('erkundung'),Nachforschung:v('erkundung'),'Überleben':v('ueberleben'),Heimlichkeit:v('heimlichkeit'),'Täuschung':v('taeuschung')}},'Vermächtnis');
+ if(v('comboPct')){m.combo=m.combo||{};for(const k of['nassblitz','shatter','windfeuer','blutfluch'])m.combo[k]=(m.combo[k]||0)+v('comboPct')}
+}
+const vermN=(k,m)=>(m||M()).verm?.n[k]||0;
+const vermCap=k=>!!M().verm?.cap.has(k);
+const vermText=u=>u.completed?'Vermächtnis: Alle sechs Wege sind gemeistert. Etwas darin ist erwacht.':'Vermächtnis: '+VERM_RANG[u.rankAfter-1]+' auf dem Weg '+VERM[u.path].g;
+// Eine Übung. Höchstens eine je Kampfrunde und sechs je Kampf, außerhalb eine je halber Stunde: Wiederholen bringt nichts.
+function vermUse(weg){
+ if(U.sim||!S?.hero)return;const it=vermItem();if(!it||it.mastery?.active!==weg)return;
+ const c=C(),t=c?(c.vermT=c.vermT||{r:0,n:0}):null,zeit=weg+':'+S.day+':'+Math.floor((S.min||0)/30);
+ if(c?(t.r===c.round||t.n>=VERM_MAX):S.vermT===zeit)return;
+ const vorher=it.mastery.progress?.[weg]||0;let L;
+ try{L=vcMasteryApplyEvent('verm.'+weg)}catch(e){console.warn('Vermächtnis',e);return}
+ if((it.mastery.progress?.[weg]||0)===vorher)return;
+ if(c){t.r=c.round;t.n++}else S.vermT=zeit;U.mc=null;
+ for(const u of L){if(c)clog(vermText(u)+'.');toast(vermText(u))}
+}
+const vermSchwach=e=>!!(e&&(e.cond?.poisoned||e.cond?.blinded));
+const VERM_ON={
+ start(c){const v=S.vermStill;c.vermStill=!!(c.scVeil||(v&&v.d===S.day&&(S.min||0)-v.m<=30));delete S.vermStill},
+ pre(x,s){x.pct+=vermN('weaponPct');if(vermCap('letzterStand')&&H().hp<maxHp()/4)x.pct+=15;if(vermSchwach(x.t))x.pct+=vermN('schwaechePct');s.still=!!(x.manual&&x.first&&(C()?.vermStill||M().ambush))},
+ spellPre(x){x.pct+=vermN('spellPct');if(x.sc==='Illusion')x.pct+=vermN('illusionPct');if(x.dmgSpell&&vermSchwach(x.t))x.pct+=vermN('schwaechePct')},
+ hit(x,s,c){if(!x.manual||!x.primary||!c)return;
+  if(x.kind==='weapon'){vermUse('krieger');if(s.still&&vermCap('abbild')&&!c.vermBild){c.vermBild=1;clog('Vermächtnis: Ein Abbild von dir bleibt im Schatten zurück.')}s.still=false}
+  if(x.pre?.poisoned||x.pre?.blinded)vermUse('schatten');
+  if(x.kind==='spell'&&s.drei===1){s.drei=2;e2x(x.e,dice(1,6),'arkan','Vermächtnis')}},
+ spell(x,s){if(!x.manual)return;vermUse('magier');
+  if(vermCap('manafluss')&&H().mana<maxMana()&&Math.random()<.1){H().mana++;clog('Vermächtnis: 1 Mana fließt zurück.')}
+  if(vermCap('dreiklang')&&!s.drei){s.els=s.els||{};s.els[x.el]=1;if(Object.keys(s.els).length>=3){s.drei=1;clog('Vermächtnis: Drei Elemente klingen zusammen. Dein nächster Schadenszauber trifft härter.')}}},
+ struck(x){if(!x.melee||!(x.n>0)||!x.e||x.e.hp<=0||H().hp<=0||!vermCap('konter')||Math.random()>=.1)return;
+  const w=weaponsInBag().find(i=>!vermTag(IT[i.def],'Fernwaffe','Feuerwaffe')),d=w&&IT[w.def];clog('Vermächtnis: Du schlägst zurück.');
+  e2x(x.e,Math.max(1,(d?dice(d.dice[0],d.dice[1]):dice(1,4))+md(rc11EffectiveStat(H(),'STR'))),'phys','Vermächtnis')}
+};
+function vermHex(p){const c=C();if(!c)return;vermUse('ingenieur');const m=M().verm;if(!m)return;
+ if(p.pay>0&&m.cap.has('freilauf')&&Math.random()<.1){H().mana=Math.min(maxMana(),H().mana+p.pay);clog('Vermächtnis: Das Modul läuft ohne Mana.')}
+ if(m.cap.has('modulschild')&&!c.vermSchild){const k=p.key||U.e2cur?.u;c.vermMods=c.vermMods||[];if(k&&!c.vermMods.includes(k))c.vermMods.push(k);
+  if(c.vermMods.length>=3){c.vermSchild=1;const n=rc11ShieldAmount(dice(1,6),null);spellcraftShieldAdd(c,n);clog('Vermächtnis: Drei Module greifen ineinander, Schild +'+n+'.')}}}
+function vermBild(e){const c=C();if(!c?.vermBild||e.ranged)return false;c.vermBild=0;if(Math.random()>=.2){clog('Dein Abbild zerfällt.');return false}clog(e.name+' trifft nur dein Abbild. Es zerfällt.');return true}
+function vermProbe(skill){
+ if(skill==='Heimlichkeit'&&!S.combat&&vermItem())S.vermStill={d:S.day,m:S.min||0};
+ if(['Überleben','Natur','Wahrnehmung','Nachforschung','Tierkunde'].includes(skill))vermUse('wanderer');
+ if(['Heimlichkeit','Täuschung','Fingerfertigkeit'].includes(skill))vermUse('schatten');
+}
+function vermTrank(d,vor){
+ if(U.hexUse||U.inProc||U.e2in||U.hexOn)return;const h=H(),c=C(),trank=d.use.heal||d.use.mana;
+ if(trank&&c&&!c.vermRein&&vermCap('reinigung')){const k=NEGC.find(k=>k!=='disease'&&h.hc?.[k]);if(k&&heroCleanse(k,{src:'Vermächtnis',manual:true}))c.vermRein=1}
+ if((trank&&(h.hp>vor[0]||h.mana>vor[1]))||d.use.throw?.cond==='poisoned')vermUse('alchemist');
+}
+const vermCraft=p=>p==='Alchemist'?vermN('craftAlchemie'):p==='Hextech-Feinmechaniker'?vermN('craftHextech'):0;
+function vermSpar(p,mats){if(p!=='Alchemist'||!vermCap('sparsam')||Math.random()>=.1)return null;const k=pick(Object.keys(mats).filter(k=>mats[k]>0));if(k)addMat(k,1);return k||null}
+function vermFund(got){const extra=vermCap('fund')&&Math.random()<.1;if(extra){const k=pick(Object.keys(got));got[k]++}vermUse('wanderer');return extra}
+const vermFall=(hp,grund)=>hp<0&&grund==='fall'?Math.ceil(hp*(1-vermN('fallPct')/100)):hp;
+const vermDM=()=>vermCap('zugang')?'\nVermächtnis des Wanderers: Gibt es am Ort wirklich einen anderen Zugang oder Ausweg, lass den Helden ein Zeichen davon bemerken. Erfinde dafür keinen.':'';
+function vermWaehlen(uid,weg,zweit){
+ const it=S.inv.items.find(i=>i.uid===uid&&i.def==='IX-D10');if(!it||!VERM[weg])return;
+ const r=VC_MASTERY[zweit?'selectSecondary':'select'](vermDef(),it.mastery,weg,{inCombat:!!S.combat,eligible:it.placed&&!U.busy});
+ if(!r.ok){toast(S.combat?'Im Kampf kannst du den Weg nicht wechseln.':'Lege das Vermächtnis zuerst in den Rucksack.');return}
+ it.mastery=r.state;U.mc=null;save();render();if(document.querySelector('.vc-owned-item'))panOpen(vcOwnedItemModal(it),'tutD');
+}
+function vermPanel(it){
+ if(it.def!=='IX-D10')return'';const pr=vermPr(it),st=pr.state,G=vermDef().paths[0].thresholds,zu=S.combat||!it.placed;
+ const P=w=>pr.paths.find(p=>p.id===w),rang=p=>p.rank?VERM_RANG[p.rank-1]:'noch ohne Rang';
+ const stand=p=>p.next==null?'der Weg ist vollendet':`${p.uses} von ${p.next} Übungen bis ${VERM_RANG[p.rank]}`;
+ const balken=(pct,t)=>`<div class="bar" role="progressbar" aria-label="${esc(t)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>`;
+ const weg=(w,zweiter)=>{const p=P(w),V=VERM[w],R=it.placed?vermReq(it,w):[null,null,null],voll=R.every(Boolean);
+  return `<h4>${zweiter?'Zweiter Weg':'Weg'} ${V.g}</h4><p class="small">${esc(rang(p))} · ${esc(stand(p))}</p>
+  <div class="verm-bars">${G.map((g,i)=>{const u=i?G[i-1]:0,pct=Math.max(0,Math.min(100,Math.floor((p.uses-u)/(g-u)*100)));return `<div>${balken(pct,VERM_RANG[i])}<span class="${p.rank>i?'on':'mute'}">${VERM_RANG[i]}</span></div>`}).join('')}</div>
+  ${voll?'':`<p class="small err">${it.placed?'Der Weg ruht: Es liegt noch nicht alles daneben. So wirkt er nicht und zählt keine Übung.':'Der Weg ruht, solange das Vermächtnis nicht im Rucksack liegt.'}</p>`}
+  <h5>Muss direkt daneben liegen</h5><ul class="small">${V.req.map((r,i)=>`<li class="${R[i]?'ok':''}">${esc(r[0])}: ${R[i]?esc(itemName(R[i])):'fehlt, zum Beispiel '+esc(r[1])}</li>`).join('')}</ul>
+  ${p.next==null?'':`<h5>So übst du</h5><p class="small">${esc(V.ueb)} Es zählt eine Übung je Kampfrunde, höchstens ${VERM_MAX} je Kampf, außerhalb eine je halber Stunde.</p>`}
+  <h5>Was der Weg gibt</h5><ul class="small">${V.b.map((b,i)=>`<li class="${p.rank>i?'ok':''}"><b>${VERM_RANG[i]}:</b> ${esc(b)}</li>`).join('')}</ul>`};
+ const andere=Object.keys(VERM).filter(w=>w!==st.active&&w!==st.secondary);
+ const zeile=w=>{const p=P(w),V=VERM[w];return `<div class="verm-row"><b>Weg ${V.g}</b><p class="small mute">${esc(p.uses?rang(p)+' · '+stand(p):'Braucht daneben: '+V.req.map(r=>r[0]).join(', '))}</p>${p.uses?balken(Math.floor(p.uses/G[2]*100),V.n):''}<p class="small">${esc(p.rank<3?VERM_RANG[p.rank]+': '+V.b[p.rank]:V.b[2])}</p><button class="sm" data-a="vermWeg" data-u="${esc(it.uid)}" data-v="${w}" ${zu?'disabled':''}>Diesen Weg gehen</button>${pr.allMastered&&st.active?`<button class="sm ghost" data-a="vermZweit" data-u="${esc(it.uid)}" data-v="${w}" ${zu?'disabled':''}>Als zweiten Weg gehen</button>`:''}</div>`};
+ const liste=andere.map(zeile).join('');
+ return `<section class="verm" aria-label="Wege des Vermächtnisses">${pr.allMastered?'<h4>Vollendet</h4><p class="small">Alle sechs Wege sind gemeistert: +2 auf jedes Attribut, und du kannst zwei Wege zugleich gehen.</p>':''}
+ ${st.active?weg(st.active)+(st.secondary?'<hr>'+weg(st.secondary,true):'')+`<details><summary>Andere Wege</summary><p class="small mute">Ein Wechsel kostet nichts, dein Fortschritt bleibt erhalten.${S.combat?' Im Kampf geht es nicht.':''}</p>${liste}</details>`
+ :`<h4>Wähle einen Weg</h4><p class="small">Das Vermächtnis folgt dem, was du tust. Jeder Weg hat drei Ränge, und du kannst später jederzeit wechseln.${it.placed?'':' Lege es dafür zuerst in den Rucksack.'}</p>${liste}`}</section>`;
 }
 function rc11InventoryInfo(it){const rc=globalThis.VC_RC11;if(!rc||!it.placed||!/^IX-/.test(it.def))return '';const m=M(),f=m.rc11Flags||{},parts=[];if(it.def==='IX-B18'){parts.push('Runenanschlüsse: '+(f.b18Ports||0)+'/4');const recipe=rc.runeFormulas.find(q=>q.id===f.b18Formula);if(recipe&&(S.rc11RuneKnowledge||[]).includes(recipe.id))parts.push('Aktive Formel: '+recipe.name);else if(recipe)parts.push('Unbekannte Resonanz');parts.push('Entdeckte Formeln: '+(S.rc11RuneKnowledge||[]).length+'/12');}if(it.def==='IX-D01'||it.def==='IX-B03'||/^IX-A/.test(it.def)){const n=m.rc11Network;if(n&&(it.def==='IX-D01'||it.def==='IX-B03'||n.modules.includes(it.uid)))parts.push('Hextech-Netz: '+n.modules.length+' Module · '+(n.closed?'geschlossen':'offen'));const q=rc.hexSupport(m.rc11HexItems||[],it.uid);if(q.overload)parts.push('Überlastung: +'+q.overload+' %');if(q.zero)parts.push('Nullpunktanschluss aktiv');}if(it.def==='IX-B19'){parts.push('Edelsteinelemente: '+(f.b19Elements||0));if(m.rc11GemElements?.size)parts.push('Kristallresonanz +15 %: '+[...m.rc11GemElements].map(e=>EL[e]?.[0]||e).join(', '));}if(it.def==='IX-B23')parts.push('Immun gegen Dunkelheitsabzüge beim Zaubern');if(it.def==='IX-B04')parts.push('Arkanfokusbonus: '+(f.b04SpellPct||0)+' %');return parts.length?`<div class="small mute" style="margin:6px 0">${parts.map(esc).join(' · ')}</div>`:'';}
 function rc11ArtifactPlan(id,x,y){const rc=globalThis.VC_RC11,c=C(),h=H();if(!rc||!c)return null;const nearby=c.en.filter(e=>e.hp>0&&dHero(e)<=1);const it=S.inv.items.find(i=>i.placed&&i.def==='IX-'+id);return rc.artifactActionPlan(id,{active:!!it,used:id==='C20'?false:!!c['rc11Artifact'+id],mana:h.mana,legal:id==='C06'?Number.isInteger(x)&&Number.isInteger(y)&&inG(x,y):id==='C17'?nearby.length>0:id==='C16'?!!target():true,souls:it?.rc11Souls||0,full:!!M().rc11Flags?.d03Full,wind:rc11Neighbors('C06').some(i=>i.def==='runenstein'&&itemEl(i)==='wind')});}

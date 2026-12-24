@@ -491,20 +491,21 @@ function doCraft(rid,tu){const r=RCP.find(x=>x.id===rid),h=H();if(!vcRecipeKnown
  if(r.out[0]==='@'){tgt=upTargets(r).find(i=>i.uid===tu);if(!tgt)return;mats=upCost(r,tgt);need=r.l+tgt.rar*2}
  if(profLv(r.p)<need){toast('Deine Berufsstufe reicht nicht.');return}
  if(!hasMats(mats)){toast('Dir fehlen Materialien.');return}
- const mst=h.masters&&MASTERS[r.p]?MASTERS[r.p][h.masters[r.p]]:null,mBon=mst&&mst[3].includes(r.out)?3:0;const P=PROF[r.p],dc=8+need*2,n=1+rnd(20),bonus=profLv(r.p)+md(rc11EffectiveStat(h,P.st))+mBon,tot=n+bonus,ok=n===20||(n!==1&&tot>=dc),q=n===20?2:tot>=dc+12?2:tot>=dc+7?1:0;const ch=[];const roll=`W20 ${n} ${sg(bonus)} = ${tot} gegen SG ${dc}`;
+ const mst=h.masters&&MASTERS[r.p]?MASTERS[r.p][h.masters[r.p]]:null,mBon=mst&&mst[3].includes(r.out)?3:0;const P=PROF[r.p],dc=8+need*2,n=1+rnd(20),bonus=profLv(r.p)+md(rc11EffectiveStat(h,P.st))+mBon+(typeof vermCraft==='function'?vermCraft(r.p):0),tot=n+bonus,ok=n===20||(n!==1&&tot>=dc),q=n===20?2:tot>=dc+12?2:tot>=dc+7?1:0;const ch=[];const roll=`W20 ${n} ${sg(bonus)} = ${tot} gegen SG ${dc}`;
  if(!ok){for(const[k,c]of Object.entries(mats))h.mats[k]-=Math.ceil(c/2);profXP(r.p,3,ch);U.craftLog={ok:false,t:`Misslungen (${roll}). Die Hälfte der Materialien ist verloren.`};closeModal();save();render();return}
- for(const[k,c]of Object.entries(mats))h.mats[k]-=c;let res='';
+ for(const[k,c]of Object.entries(mats))h.mats[k]-=c;const gespart=typeof vermSpar==='function'?vermSpar(r.p,mats):null;let res='';
  if(r.out[0]==='$'){const k=r.out.slice(1),qq=(k==='tinte'?2:1)+q;addMat(k,qq);res=qq+'× '+MATS[k]}
  else if(r.out==='#rune'){const free=Object.keys(RUNES).filter(x=>!h.runes.includes(x));if(free.length){const x=pick(free);h.runes.push(x);res='neue Rune entworfen: '+RUNES[x][0]}else{addMat('tinte',3);res='alle Runen bekannt, die Tinte bleibt dir'}}
  else if(r.out[0]==='@'){tgt.rar=Math.min(3,tgt.rar+1);const d=IT[tgt.def];if(d.k==='waffe')tgt.bonus.dmg=tgt.rar;if(d.k==='ruestung'||d.k==='schild')tgt.bonus.ac=[0,0,1,1,2][tgt.rar];if(tgt.rar>=2&&!tgt.prop)tgt.prop=pick(Object.keys(PROPS));res=`${itemName(tgt)} ist jetzt ${RAR[tgt.rar][0]}${tgt.prop?' ('+PROPS[tgt.prop][0]+')':''}`}
  else if(r.out==='#gem'||r.out==='#kristall'){const it=makeItem('juwel',1+(q>=2?1:0));const pool=r.out==='#gem'?Object.keys(GEMS).filter(g=>GEMS[g][1]):Object.keys(GEMS).filter(g=>!GEMS[g][1]);it.gem.g=pick(pool);S.inv.items.push(it);autoPlace(it);res=gemName(it.gem)}
  else{U._co=[];let rar=Math.min(3,q);if(r.out==='ring')rar=Math.max(2,rar);if(r.x&&r.x.rf)rar=Math.max(rar,r.x.rf);const it=makeItem(r.out,rar);if(r.x){if(r.x.el)it.el=r.x.el;if(r.x.ench&&it.ench==null)it.ench=rnd(ENCH.length);if(r.x.rf)it.title=r.nm;for(let i=1;i<(r.x.n||1);i++){const c2=makeItem(r.out,rar);S.inv.items.push(c2);autoPlace(c2);U._co.push(c2)}}if(AFFK.includes(IT[it.def].k)&&(n===20||(q>=2&&profLv(r.p)>=5&&Math.random()<.3))){it.master=1;it.q=Math.max(it.q||100,120);if(it.ench==null)it.ench=rnd(ENCH.length);it.title=null;U.namePend=it.uid}if(mBon&&sockKind(it))it.extraSock=1;S.inv.items.push(it);autoPlace(it);craftPool([it,...U._co],mats);U._co=[];res=`${itemName(it)} (${RAR[it.rar][0]})${it.placed?'':', liegt auf dem Boden'}`}
  profXP(r.p,8+need*4,ch);gainXP(2);
- const masteryChanges=vcMasteryApplyEvent('craft.success');
- for(const change of masteryChanges){const item=S.inv.items.find(i=>i.uid===change.uid);if(item)ch.push(['Meisterschaft: '+itemName(item)+' · '+change.path+' · Rang '+change.rankAfter,1]);}
+ const masteryChanges=vcMasteryApplyEvent({Alchemist:'craft.alchemie','Hextech-Feinmechaniker':'craft.hextech'}[r.p]||'craft.success');
+ for(const change of masteryChanges){const item=S.inv.items.find(i=>i.uid===change.uid);if(item)ch.push([vermText(change),1]);}
+ if(gespart)ch.push(['Vermächtnis: 1× '+MATS[gespart]+' gespart',1]);
  U.craftLog={ok:true,t:`Gelungen (${roll}): ${res}.${ch.length?' '+ch.map(x=>x[0]).join(' · '):''}`};closeModal();save();render();if(U.namePend)setTimeout(()=>modal(nameModal()),40)}
-function gather(){const pool=GATHER[S.loc];if(!pool||S.combat||U.busy)return;const h=H();advMin(120);const got={};const n=1+rnd(2)+(profLv('Kartograf')?1:0)+M().gatherBonus;for(let i=0;i<n;i++){const k=pick(pool);got[k]=(got[k]||0)+1}if(got.kraeuter&&profLv('Kräuterkundiger'))got.kraeuter+=1+Math.floor(profLv('Kräuterkundiger')/4);
- for(const[k,c]of Object.entries(got))addMat(k,c);let t='Gesammelt: '+Object.entries(got).map(([k,c])=>c+'× '+MATS[k]).join(', ')+'.';
+function gather(){const pool=GATHER[S.loc];if(!pool||S.combat||U.busy)return;const h=H();advMin(120);const got={};const n=1+rnd(2)+(profLv('Kartograf')?1:0)+M().gatherBonus;for(let i=0;i<n;i++){const k=pick(pool);got[k]=(got[k]||0)+1}if(got.kraeuter&&profLv('Kräuterkundiger'))got.kraeuter+=1+Math.floor(profLv('Kräuterkundiger')/4);const extra=typeof vermFund==='function'&&vermFund(got);
+ for(const[k,c]of Object.entries(got))addMat(k,c);let t='Gesammelt: '+Object.entries(got).map(([k,c])=>c+'× '+MATS[k]).join(', ')+'.'+(extra?' Dein Vermächtnis führte dich zu einem Stück mehr.':'');
  if(S.loc==='tiefe'&&Math.random()<.15+M().gatherBonus*.15){const gm=makeItem('juwel',1);S.inv.items.push(gm);t+=' Im Geröll glitzert ein '+gemName(gm.gem)+'.'}
  if(S.loc==='tiefe'&&Math.random()<.25){const d2=dice(1,6);h.hp=Math.max(1,h.hp-d2);t+=` Etwas beißt dich in der Dunkelheit: −${d2} LP.`}
  U.craftLog={ok:true,t};save();render()}
