@@ -355,6 +355,8 @@ const CORES={
  lavastrom:{n:'Lavastrom',sc:'Hervorrufung',el:'feuer',dc:[4,6],k:'dmg',m:3,cond:'slowed',fus:1},
  giftnebel:{n:'Giftnebel',sc:'Druidentum',el:'natur',dc:[3,6],k:'dmg',m:2,cond:'poisoned',fus:1},
  heiligfeuer:{n:'Heiliges Feuer',sc:'Lichtmagie',el:'licht',dc:[3,8],k:'dmg',m:3,cond:'burning',fus:1},
+ abgrundruf:{n:'Ruf des Abgrunds',sc:'Eldritch',el:'leere',dc:[3,6],k:'dmg',m:2,cond:'feared',pakt:1,desc:'eine Stimme aus der Tiefe, die nur das Ziel hört'},
+ namenlos:{n:'Die namenlose Hand',sc:'Eldritch',el:'leere',dc:[4,8],k:'dmg',m:4,cond:'slowed',pakt:1,desc:'eine Hand aus Leere, die greift und festhält'},
  leerenblitz:{n:'Leerenblitz',sc:'Eldritch',el:'leere',dc:[3,8],k:'dmg',m:3,cond:'stunned',fus:1},
  blutdornen:{n:'Blutdornen',sc:'Blutmagie',el:'blut',dc:[3,6],k:'dmg',m:2,cond:'bleeding',fus:1},
  sternenfall:{n:'Sternenfall',sc:'Hervorrufung',el:'arkan',dc:[5,6],k:'dmg',m:4,fus:1},
@@ -371,7 +373,7 @@ const CORES={
 const FUSION={feuersturm:['feuer','wind'],seelenfrost:['frost','schatten'],dampfstoss:['feuer','frost'],gewitter:['blitz','wind'],lavastrom:['feuer','erde'],giftnebel:['natur','wind'],heiligfeuer:['licht','feuer'],leerenblitz:['leere','blitz'],blutdornen:['blut','natur'],sternenfall:['licht','arkan']};
 const FUSPRICE=1500;
 const FORB=['Nekromantie','Blutmagie','Eldritch','Dunkle Künste'];
-const plainCore=c=>!CORES[c].fus&&!CORES[c].chrono&&!CORES[c].kraft;
+const plainCore=c=>!CORES[c].fus&&!CORES[c].chrono&&!CORES[c].kraft&&!CORES[c].pakt;
 const canFuse=k=>{const h=H(),[a,b]=FUSION[k];return!h.cores.includes(k)&&h.level>=4&&h.cores.some(c=>CORES[c].el===a)&&h.cores.some(c=>CORES[c].el===b)};
 const FORMS={geschoss:{n:'Geschoss',m:0,x:1,t:'one',hit:0},strahl:{n:'Strahl',m:1,x:1.3,t:'one',hit:2},kegel:{n:'Kegel',m:1,x:.8,t:'two'},flaeche:{n:'Fläche',m:2,x:.6,t:'all'},beruehrung:{n:'Berührung',m:-1,x:1.4,t:'one',hit:0},falle:{n:'Falle',m:0,x:1.6,t:'trap'},waffe:{n:'Waffenbeschichtung',m:0,x:1,t:'coat'},wirbel:{n:'Wirbel (Tornado)',m:2,x:.45,t:'persist',mode:'all',rounds:3},schlange:{n:'Schlange (jagt)',m:2,x:.7,t:'persist',mode:'hunt',rounds:3},drache:{n:'Drache',m:4,x:.9,t:'persist',mode:'dragon',rounds:2},selbst:{n:'Selbst',m:0,x:1,t:'self'}};
 const RUNES={spaltung:['Spaltung','teilt sich in 3 Geschosse, je −40 %',0],echo:['Echo','wirkt nächste Runde erneut mit 50 %',2],kette:['Kette','springt auf bis zu 3 weitere Ziele, −25 % pro Sprung',0],umkehr:['Umkehr','Schaden wird Heilung und umgekehrt',0],blutzoll:['Blutzoll','kostet 2 LP pro Mana statt Mana',0],siphon:['Siphon','heilt 30 % des Schadens, Wirkung −15 %',0],weite:['Weite','mehr Ziele: Einzel → zwei → alle',1],stille:['Stille','lautlos, Wirkung −10 %',0],verzoegerung:['Verzögerung','löst nächste Runde aus, +30 %',0],bindung:['Bindung','Zustände halten doppelt so lange',0],resonanz:['Resonanz','+20 % pro vorherigem Zauber gleichen Elements (max. +60 %)',0],ueberladung:['Überladung','Ladung bis 5 Runden, +10 % Patzerrisiko',0]};
@@ -622,7 +624,7 @@ const BLOODB=[[.10,0,0],[.20,5,0],[.30,10,2],[.40,20,5],[.50,30,10],[.75,40,15],
 function mgBlood(sp,paid){const c=C();if(!c||!paid)return;c.bloodPaid=(c.bloodPaid||0)+paid;const ref=c.hpStart||maxHp();const f=c.bloodPaid/ref;const b=BLOODB.find(x=>f<=x[0]);const red=1-mgRed(sp.core);const pP=b[1]*red/100,pD=b[2]*red/100;const u=Math.random();
  if(u<pP){if(heroCond('poisoned',condDur()))clog('Blutzoll: Das Blut wird giftig – du bist vergiftet.')}else if(u<pP+pD){const h=H();spellcraftDiseaseAdd();clog(`Blutzoll: Eine Krankheit setzt sich fest (Stapel ${h.disease}).`)}}
 // B01: Kontrollverlust bei Korruption
-function mgCorrupt(sp){const k=H().korr||0;const base=k>=100?25:k>=80?20:k>=60?10:k>=40?5:0;if(!base)return false;const p=base*(1-mgRed(sp.core))/100;if(Math.random()<p){const t=`Kontrollverlust (Korruption ${k}): ${sp.name} verpufft. Die Kosten bleiben.`;S.combat?clog(t):toast(t);return true}return false}
+function mgCorrupt(sp){if(paktAktiv())return false;const k=H().korr||0;const base=k>=100?25:k>=80?20:k>=60?10:k>=40?5:0;if(!base)return false;const p=base*(1-mgRed(sp.core))/100;if(Math.random()<p){const t=`Kontrollverlust (Korruption ${k}): ${sp.name} verpufft. Die Kosten bleiben.`;S.combat?clog(t):toast(t);return true}return false}
 // A03: Fusionsforschung
 function fusChance(k){const[a,b]=FUSION[k];const lv=el=>Math.max(0,...H().cores.filter(c=>CORES[c].el===el&&!CORES[c].fus).map(coreLv));const la=lv(a),lb=lv(b),mn=Math.min(la,lb),mx=Math.max(la,lb);const p=Math.min(100,50+4*(mn-5)+2*(mx-5));const fb=Math.min(100-p,Math.max(0,15-mn));return{p,fb,mn,mx,ok:mn>=5}}
 const mgAcademy=()=>!!(S.acad);
