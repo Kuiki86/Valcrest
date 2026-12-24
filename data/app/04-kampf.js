@@ -367,11 +367,11 @@ function spellStats(sp){const c=CORES[sp.core],f=FORMS[sp.form]||FORMS.geschoss,
  {const sr=spellRank(sp);x*=1+.05*sr;if(sr>=3)d++;if(sr>=5)d++;if(sr>=2)mana=Math.max(1,mana-1-(sr>=4?1:0))}
  let t=f.t;if(r.includes('weite')){if(t==='one'){t='two';x=x/f.x*.8}else if(t==='two'){t='all';x=x/f.x*.6}}
  const lim=1+Math.floor(H().level/3);const risk=Math.max(0,(sp.amp||0)-lim)*10+(r.includes('ueberladung')?10:0);
- let hpCost=r.includes('blutzoll')?mana*2:0;if(hasRelic('herz')&&c.el==='leere'){hpCost=mana;x*=2}if(hpCost)mana=0;const rc11RuneCost=globalThis.VC_RC11?.runeManaPlan(S.combat?m.rc11Flags?.b18Formula:null,C()?.rc11Perpetuum,mana,hpCost);if(rc11RuneCost)mana=rc11RuneCost.mana;const rc11VoidDiscount=S.combat&&m.rc11Flags?.d03Full&&!C()?.rc11D03Discount&&!hpCost?Math.min(2,mana):0;mana-=rc11VoidDiscount;const rc11StaffDiscount=S.combat&&!hpCost&&mana>0&&rc11StaffN()>=11&&!C()?.rc11F06Discount?1:0;mana-=rc11StaffDiscount;
+ let hpCost=r.includes('blutzoll')||wegBlutpreis(c.el)?mana*2:0;if(hasRelic('herz')&&c.el==='leere'){hpCost=mana;x*=2}if(hpCost)mana=0;const rc11RuneCost=globalThis.VC_RC11?.runeManaPlan(S.combat?m.rc11Flags?.b18Formula:null,C()?.rc11Perpetuum,mana,hpCost);if(rc11RuneCost)mana=rc11RuneCost.mana;const rc11VoidDiscount=S.combat&&m.rc11Flags?.d03Full&&!C()?.rc11D03Discount&&!hpCost?Math.min(2,mana):0;mana-=rc11VoidDiscount;const rc11StaffDiscount=S.combat&&!hpCost&&mana>0&&rc11StaffN()>=11&&!C()?.rc11F06Discount?1:0;mana-=rc11StaffDiscount;
  const avg=Math.round((d*(c.dc[1]+1)/2+m.spellDmg+(c.k==='heal'?m.heal:0))*x*(r.includes('spaltung')&&t==='one'?1.8:1));
  return{mana,hpCost,rc11Perpetuum:!!rc11RuneCost?.consume,rc11VoidDiscount,rc11StaffDiscount,d,s:c.dc[1],x,t,risk,maxC:r.includes('ueberladung')?5:3,avg,lim,rounds:f.rounds||0}}
 function rc11ChainCost(sps){let used=!!C()?.rc11Perpetuum,voidUsed=!!C()?.rc11D03Discount;let consume=false,consumeVoid=false;const cost=sps.reduce((a,sp)=>{const st=spellStats(sp);let n=st.mana;if(st.rc11Perpetuum){if(used)n++;else{used=true;consume=true;}}if(st.rc11VoidDiscount){if(voidUsed)n+=st.rc11VoidDiscount;else{voidUsed=true;consumeVoid=true;}}return a+n;},0);return {cost,consume,consumeVoid};}
-function payCost(st,sp){const h=H();if(st.hpCost){if(h.hp<=st.hpCost)return false;h.hp-=st.hpCost;if(sp&&S.combat)mgBlood(sp,st.hpCost);return true}if(h.mana<st.mana)return false;h.mana-=st.mana;if(sp&&C()&&st.rc11Perpetuum)C().rc11Perpetuum=true;if(sp&&C()&&st.rc11VoidDiscount)C().rc11D03Discount=true;if(sp&&C()&&st.rc11StaffDiscount)C().rc11F06Discount=true;return true}
+function payCost(st,sp){const h=H();if(st.hpCost){if(h.hp<=st.hpCost)return false;h.hp-=st.hpCost;if(S.combat)S.combat.wegBlut=(S.combat.wegBlut||0)+st.hpCost;if(sp&&S.combat)mgBlood(sp,st.hpCost);return true}if(h.mana<st.mana)return false;h.mana-=st.mana;if(sp&&C()&&st.rc11Perpetuum)C().rc11Perpetuum=true;if(sp&&C()&&st.rc11VoidDiscount)C().rc11D03Discount=true;if(sp&&C()&&st.rc11StaffDiscount)C().rc11F06Discount=true;return true}
 function rc11StaffN(){return Math.max(0,...S.inv.items.filter(i=>i.placed&&i.def==='IX-F06').map(i=>new Set((i.rc11Elements||[]).filter(e=>EL11.includes(e))).size));}
 function rc11PrismCore(sp){const co=CORES[sp.core]||{};return sp.rc11PrismEl?{...co,el:sp.rc11PrismEl,cond:undefined}:co;}
 function rc11KnownElements(){return globalThis.VC_RC11?.prismElements((H().cores||[]).map(k=>CORES[k]))||[];}
@@ -453,7 +453,7 @@ function useAbility(){const c=C(),h=H(),sn=subName();if(!c||!sn||c.used)return;c
    case'doppelganger':c.decoy=(c.decoy||0)+2;break;
    case'spiegelbilder':c.decoy=(c.decoy||0)+3;break;
    case'schattenschritt':attack(w,{adv:true,extra:[2,6],src:nm});if(t&&t.hp>0)spellcraftEnemyWrite(t,"feared",'set',2);break;
-   case'blutopfer':h.hp=Math.max(1,h.hp-5);attack(w,{extra:[3,6],el:'blut',src:nm});break;
+   case'blutopfer':c.wegBlut=(c.wegBlut||0)+Math.min(5,h.hp-1);h.hp=Math.max(1,h.hp-5);attack(w,{extra:[3,6],el:'blut',src:nm});break;
    case'puppenfluch':if(t){spellcraftEnemyWrite(t,"cursed",'set',3);spellcraftEnemyWrite(t,"poisoned",'set',3);hitEnemy(t,dice(2,6)+L,'schatten',{src:nm})}break;
    case'rattenflut':c.persist=c.persist||[];const rf={raw:{d:[1,6],b:Math.ceil(L/2),el:'natur',name:'Rattenflut'},left:3,mode:'all'};c.persist.push(rf);tickPersist(rf);break;
    case'gottschlag':{const v=fxOpen('f:gottschlag',{el:'licht'});if(attack(w,{extra:[3,8],el:'licht',src:nm})===false)fxDrop(v);else fxClose(v);break}
@@ -539,7 +539,7 @@ function rc11AnalysisNarrative(c){
  const facts=rows.filter(q=>q&&typeof q.success==='boolean'&&Object.prototype.hasOwnProperty.call(MON,q.type)&&c.en.some(e=>e.id===q.target&&e.mon===q.type)).map(q=>MON[q.type].n+': '+(q.success?'Schwachstelle erkannt':'keine verlässliche Schwachstelle erkannt'));
  return facts.length?' Bestätigte Kreaturenanalyse: '+facts.join('; ')+'. Nur diese Entdeckungen erzählen, keine zusätzlichen Schwachstellen oder Boni erfinden.':'';
 }
-function victory(){if(U.sim){U.simRes='win';S.combat=null;return}const c=C(),h=H(),m=M();if(c&&c.bestId)bestResolve(c.bestId,'kampf');let xp=0,gold=0;const loot=[],ch=[];sfx('win');
+function victory(){if(U.sim){U.simRes='win';S.combat=null;return}const c=C(),h=H(),m=M();if(c&&c.bestId)bestResolve(c.bestId,'kampf');let xp=0,gold=0;const loot=[],ch=[];sfx('win');wegSieg(c,ch);
  for(const e of c.en.filter(x=>!x.fled&&!x.summon)){codexNote('gegner',e.name,{el:e.el,tier:e.tier,inc:1});if(e.tier==='boss'&&!HOME().troph.includes(e.name))HOME().troph.push(e.name);xp+=Math.round((15+e.L*5)*({normal:1,elite:4,boss:12}[e.tier]));gold+=(dice(1,6)*e.L*({normal:1,elite:3,boss:8}[e.tier]))*50+rnd(50);
   const drops=e.tier==='boss'?2:e.tier==='elite'?1:(Math.random()<.35?1:0);for(let i=0;i<drops;i++)loot.push(rollLoot('beliebig',e.tier));
   if(e.sig&&!h.echoes.includes(e.sig)){const p=(e.tier==='boss'?.12:.03+.01*Math.max(0,md(h.st.WEI)))*m.echo;if(Math.random()<p)offerEcho(e.sig,e.name)}

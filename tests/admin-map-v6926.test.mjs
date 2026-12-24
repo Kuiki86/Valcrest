@@ -37,5 +37,6 @@ assert.equal(ctx.renders,1);
 assert.equal(saved.get('vc.admin.map.mode'),'technical');
 run("S.hero.name='admin_dev';act('rendered')");
 assert.equal(run('vcAdminMapMode()'),'rendered');
-assert.match(html,/vcAdminMapMode\(\)==='technical'\?vcAdminTechnicalMap\(\):imgUrl/);
+// Since 24.12.2026 players use the city map instead of the painted districts; admin_dev keeps both views.
+assert.match(html,/vcAdminMapMode\(\)==='technical'\?vcAdminTechnicalMap\(\):globalThis\.ValcrestCityMap&&!devIsHero\(\)\?'':imgUrl/);
 console.log('Admin map regression passed');

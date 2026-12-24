@@ -29,6 +29,7 @@ async function lauf(b,label,profile){
  // Outside the story the head leaves room for the page; the story keeps the wide view of the city.
  const kopf=v=>p.evaluate(v=>{U.view=v;render();scrollTo(0,0);return document.querySelector('header.hdr').getBoundingClientRect().height},v);
  const weit=await kopf('story');for(const v of ['map','inv','spells','craft','hero']){const h=await kopf(v);if(label!=='rechner'&&label!=='ipad'||h<weit)A.ok(h<=weit-60,v+' '+h+' / '+weit);A.ok(await p.locator('.hdr .m-cu').isVisible());}
+ A.deepEqual(await p.evaluate(()=>Object.keys(GODS).filter(k=>!ICO['g_'+k]||!GODCOL['g_'+k])),[],'a god without a sign');
  // Gods and weapons have a sign of their own; rows that cost too much stay readable.
  for(const [ort,f,n] of [['tempel','templeModal',13],['hafen','trainModal',8]]){await p.evaluate(([o,f])=>{S.loc=o;H().cu=0;render();modal(eval(f)())},[ort,f]);const z=await p.evaluate(()=>[[...document.querySelectorAll('#mbox .opt .vc-sign')].map(e=>e.innerHTML),Math.min(...[...document.querySelectorAll('#mbox .opt:disabled')].map(e=>+getComputedStyle(e).opacity))]);A.ok(z[0].length>=n);A.equal(new Set(z[0]).size,z[0].length,f);A.ok(z[1]>=.75);A.ok(z[0].every(x=>x.includes('<path')));await p.waitForTimeout(150);await shot(ort);await p.evaluate(()=>closeModal());}
  A.doesNotMatch(await p.evaluate(()=>craftView()+chronikModal()),/Einzelrezeptbedarf|Bedarfsanzeige|Story-Rückgrat: Szene/);

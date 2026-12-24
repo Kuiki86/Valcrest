@@ -1,9 +1,10 @@
 # The crossroads (decision 136): a fork on the moor before dawn. Left the chapel, right the open road; undiscovered it lies in fog.
+# A dark way (decision 140) opens as a narrow track into the wood, with a cold light far inside.
 import sys,os
 from paint import *
 from motifs import pi
 OUT=sys.argv[1] if len(sys.argv)>1 else '../../assets/scheideweg/';W,H=1000,640;HZ=330
-def szene(offen):
+def szene(offen,dunkel=False):
     R=random.Random(21);sf=c.ImageSurface(c.FORMAT_ARGB32,W,H);x=c.Context(sf);x.set_line_cap(1);x.set_line_join(1)
     def lin(y0,y1,*st):
         g=c.LinearGradient(0,y0,0,y1);[g.add_color_stop_rgb(t,*col(h)) for t,h in st];return g
@@ -45,6 +46,14 @@ def szene(offen):
             if R.random()<.35:x.set_source_rgba(*col(R.choice(['#c0a888','#5a4c3c'])),.35);x.set_line_width(.8+1.4*z);x.move_to(u,v);x.line_to(u+R.uniform(3,14)*z+2,v+R.uniform(-1,1));x.stroke()
             continue
         x.set_source_rgba(*col(kk),.55);x.set_line_width(.7+1.6*z);x.move_to(u,v);x.line_to(u+math.cos(a)*L,v+math.sin(a)*L);x.stroke()
+    if dunkel:
+        # the gap between the trees, black, with a violet gleam at its end
+        spline(x,[(536,HZ+44),(540,HZ-22),(560,HZ-46),(582,HZ-20),(588,HZ+44)]);x.set_source_rgb(*col('#04050b'));x.fill()
+        rad(561,HZ+10,74,'#9b7cff',.8);rad(561,HZ+14,20,'#efe6ff',.95)
+        weg(spl((536,HZ+42),(528,455),(498,540))+spl((556,540),(580,455),(588,HZ+42)),lin(HZ+40,540,(0,'#6d5da0'),(.35,'#413c5c'),(1,'#6b5d4c')))
+        for q in(-1,1):
+            for i in range(3):a_=561+q*(27+i*9);x.set_source_rgb(*col('#05070c'));x.set_line_width(7-i);x.move_to(a_,HZ+48);x.curve_to(a_-q*4,HZ+4,a_+q*3,HZ-34,561+q*(4+i*7),HZ-60-i*9);x.stroke()
+        for q in(-1,1):x.set_source_rgba(*col('#b49bff'),.5);x.set_line_width(1.2);x.move_to(561+q*24,HZ+44);x.curve_to(561+q*21,HZ+4,561+q*24,HZ-26,561+q*3,HZ-50);x.stroke()
     # signpost: two arms, nothing written on them
     u,v=505,560
     x.save();x.translate(u,v+4);x.scale(40,9);x.arc(0,0,1,0,7);x.restore();x.set_source_rgba(0,0,0,.4);x.fill()
@@ -59,6 +68,7 @@ def szene(offen):
     nebel=np.zeros((H,W),float);yy,xx=np.mgrid[0:H,0:W]
     for _ in range(60 if offen else 120):
         u=R.uniform(0,W) if offen else R.uniform(560,1060);v=R.uniform(HZ-10,HZ+70) if offen else R.gauss(HZ+20,74);a_,b_=R.uniform(80,190),R.uniform(12,30 if offen else 42);nebel+=np.exp(-((xx-u)/a_)**2-((yy-v)/b_)**2)*(.1 if offen else .15)
+    if dunkel:nebel*=1-.92*np.exp(-((xx-560)/86)**4)
     f=np.zeros((H,W,4),np.uint8);f[...,:3]=(150,164,190);f[...,3]=(np.clip(nebel,0,.35 if offen else .84)*255).astype(np.uint8);im.alpha_composite(Image.fromarray(f,'RGBA').filter(ImageFilter.GaussianBlur(6)));return im.convert('RGB')
 os.makedirs(OUT,exist_ok=True)
-for i,n in enumerate(('nebel','offen')):szene(i).save(OUT+n+'.webp',quality=84,method=6);print(n,os.path.getsize(OUT+n+'.webp'))
+for i,n in enumerate(('nebel','offen','dunkel','offen-dunkel')):szene(i%2,i>1).save(OUT+n+'.webp',quality=84,method=6);print(n,os.path.getsize(OUT+n+'.webp'))

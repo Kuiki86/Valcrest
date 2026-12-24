@@ -417,7 +417,7 @@ function geoDistrictSummary(){const api=globalThis.ValcrestMapReveal;return api&
 /* Stadtkarte (Neuzeichnung 23.12.2026, für alle freigegeben vom Autor am 24.12.2026 09:46): Spieler sehen nur, was ihr Held kennt; „Alle Orte“ und „Nebel lüften“ bleiben admin_dev. Namen kommen aus data/locations/orte.js. */
 function geoExplorationPanel(){const api=globalThis.ValcrestCityMap;return api&&S?api.render(S.mapDiscovery,geoRevealFacts(),{admin:devIsHero(),events:obscuraOpen()?['GIL-042']:[],travel:d=>travelMin(S.loc,d),canGo:!S.combat,known:geoKnownRows().length,marks:geoMapEvents()}):'';}
 /* Was heute los ist, für die Stadtkarte: d Stadtteil, id Ort, a Symbol, n Name. Dieselben Auslöser wie distMark, dazu Festtage und das Midnight Obscura. */
-function geoMapEvents(){const L=distEvents();if(feast())L.push({d:'tempel',id:'KIR-004',a:'tempel',n:{de:'Fest des '+GODS[feast()][0],en:'Feast of '+GODS[feast()][0]}});if(obscuraOpen())L.push({d:'gildenring',id:'GIL-042',a:'kultur',n:{de:'Heute Nacht geöffnet',en:'Open tonight'}});return L;}
+function geoMapEvents(){const L=distEvents();if(feast())L.push({d:'tempel',id:'KIR-004',a:'tempel',n:{de:feastName(feast()),en:'Feast of '+GODS[feast()][0]}});if(obscuraOpen())L.push({d:'gildenring',id:'GIL-042',a:'kultur',n:{de:'Heute Nacht geöffnet',en:'Open tonight'}});return L;}
 /* Ortsliste (24.12.2026): nur noch auf Knopfdruck als Fenster. Auf der Stadtkarte sitzt der Knopf in ihrer Kopfzeile. */
 function geoKnownRows(){const api=globalThis.ValcrestMapReveal;return api&&S?api.visible(S.mapDiscovery,geoRevealFacts()):[];}
 function geoRevealPanel(){if(!globalThis.ValcrestMapReveal||!S||globalThis.ValcrestCityMap)return '';return '<div class="geo-cat"><div class="vk-b" role="button" tabindex="0" data-a="geoKnown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 3.5 4.8v13.4c3.5-.2 6.5.2 8.5 1.8 2-1.6 5-2 8.5-1.8V4.8C17 4.6 14 5 12 6.5zM12 6.5V20M6 8.6c1.3 0 2.5.2 3.6.6M6 11.8c1.3 0 2.5.2 3.6.6M18 8.6c-1.3 0-2.5.2-3.6.6M18 11.8c-1.3 0-2.5.2-3.6.6"/></svg>Bekannte Orte · '+geoKnownRows().length+'</div></div>';}
@@ -869,7 +869,7 @@ HELD
 ${heroSheet()}
 
 ORT UND ZEIT
-${dist.n}: ${dist.d}. Tag ${S.day} (${dateTxt()}${restDay()?', Ruhetag der Zwölf: Läden zu, kein Unterricht':''}${feast()?', heute ist das Fest des '+GODS[feast()][0]:''}), ${clock()} Uhr (${TIMES[S.time]}). Wetter: ${wxTxt()}.${isFair()?' Heute ist Jahrmarkt im Steinbezirk: Gaukler, Buden, fahrende Händler, Wettkämpfe, Wahrsagerinnen, Taschendiebe.':''}${S.buffs&&S.buffs.bless?' Der Held trägt den Segen von '+GODS[S.buffs.bless][0]+'.':''}
+${dist.n}: ${dist.d}. Tag ${S.day} (${dateTxt()}${restDay()?', Ruhetag der Zwölf: Läden zu, kein Unterricht':''}${feast()?', heute ist das '+feastName(feast()):''}), ${clock()} Uhr (${TIMES[S.time]}). Wetter: ${wxTxt()}.${isFair()?' Heute ist Jahrmarkt im Steinbezirk: Gaukler, Buden, fahrende Händler, Wettkämpfe, Wahrsagerinnen, Taschendiebe.':''}${S.buffs&&S.buffs.bless?' Der Held trägt den Segen von '+GODS[S.buffs.bless][0]+'.':''}
 
 ${storyPrompt(a)}
 
