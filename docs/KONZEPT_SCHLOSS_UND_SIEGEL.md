@@ -1,6 +1,6 @@
 # Schlösser und Siegel (Lock & Seal Engine)
 
-Stand 24.12.2026. Grundlage ist der Auftrag „Valcrest – Lock & Seal Engine 1.0“ des Autors. Schritt 1 ist gebaut (Entscheidung 147).
+Stand 24.12.2026. Grundlage ist der Auftrag „Valcrest – Lock & Seal Engine 1.0“ des Autors. Schritt 1 (Entscheidung 147) und die weiteren Runenkreise (Entscheidung 148) sind gebaut.
 
 ## Was es im Spiel schon gab
 
@@ -22,13 +22,14 @@ Sie verändern Zauber und werden **nicht** zu Schlossprüfungen, sonst hätte ei
 |---|---|---|
 | Bewegungsrune | Gleichlauf | gebaut |
 | Spiegelrune | Spiegel | gebaut |
-| Gegenpol-Variante | Gegenpol | nächster Schritt |
-| Wächterrune | Wächterbahn | nächster Schritt |
-| Puls, Sphäre, Trägheit, Umkehr, Erinnerung, Schleier, Doppelgänger, Zeit, Resonanz, Chaos | – | nicht freigegeben |
+| Gegenpol-Variante | Gegenpol | gebaut |
+| Wächterrune | Wächterbahn | gebaut |
+| Sphärenrune | Sphärensprung | gebaut |
+| Puls, Trägheit, Umkehr, Erinnerung, Schleier, Doppelgänger, Zeit, Resonanz, Chaos | – | nicht freigegeben |
 
 ## Nächste Schritte, jeweils nach Freigabe
 
-1. Gegenpol und Wächterbahn, dazu Ränge IV und V.
+1. Ränge IV und V mit vier und fünf Kreisen.
 2. Truhen und Türen der Welt, zuerst an festen Orten. Der Spielleiter erfindet keine Schlösser und öffnet keine.
 3. Siegelbrecher und eigene Siegel anbinden.
 
