@@ -2059,3 +2059,11 @@ Benannte Figuren haben fast alle ein eigenes Porträt. Die vom Autor gelieferten
 - Vier weitere Bilder tragen eine Künstlersignatur und sind bis zur Klärung der Nutzungsrechte nicht im Repository.
 
 Selbst festgelegt (bitte prüfen): welches Bild zu welcher Rolle gehört.
+
+## 155 · Treppen und Rampen in der Schrägsicht des Felds (25.12.2026, Autor 00:05: „eigene Treppengrafiken … perspektivisch korrekt“)
+
+- 16 eigene Bilder (Treppe und Rampe, Stein und Holz, eine und zwei Ebenen, beide Richtungen), in Blender modelliert und mit genau der Projektion des Kampffelds gerendert.
+- Ein Aufgang füllt genau ein Feld und endet bündig an der Oberkante des Nachbarfelds. Das Stauchen auf 90 % entfällt.
+- Farbe und Kontrast sind an die Podeste angeglichen. Leitern und Podeste bleiben unverändert.
+
+Werkzeug: `tools/aufgaenge-3d`. Regeln und Wege bleiben gleich.
