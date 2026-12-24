@@ -666,7 +666,7 @@ const VcWave=(()=>{
  }
  // Instruction is entirely local and deliberately has no submit/help/save
  // host callbacks. The original fixed guided example and prediction remain.
- function mountLesson({taskId,mentorName,onClose,onExam}){
+ function mountLesson({taskId,mentorName,lecture:reading=false,onRead,onClose,onExam}){
   must(!current&&M.ids.includes(taskId)&&typeof onClose==='function'&&typeof onExam==='function','HOSTED_LESSON');
   $('lesson').value=taskId;$('seed').value='17';start(true);
   const lecture=$('lecture-section'),bank=$('experiment').closest('section'),main=bank.closest('main');
@@ -679,16 +679,16 @@ const VcWave=(()=>{
   $('submit').textContent='Übung überprüfen';
   $('submit').onclick=()=>{const result=M.check(p,a);put('notice',(result.ok?'Gut gemacht. ':'Noch nicht ganz. ')+result.feedback);};
   const make=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;return b;};
-  const back=make('Zur Vorlesung',()=>show(false)),exam=make('Forschungsprüfung beginnen',onExam),exit=make('Zurück zur Werkstatt',onClose),practiceBtn=make('Zur Übung',()=>show(true));
+  const back=make('Zur Vorlesung',()=>show(false)),exam=make('Forschungsprüfung beginnen',onExam),exit=make('Zurück zur Werkstatt',onClose),practiceBtn=make('Zur Übung',()=>{onRead?.();show(true);});
   const title=document.createElement('h2');title.className='vc-workbench-title';title.textContent=L[taskId].name;hide($('experiment'));hide($('exercise'));hide($('mode'));
   exit.classList.add('vcs-leave');VcStage.tool(exit,'leave','');exam.className='vcs-side';exam.setAttribute('aria-label',exam.textContent);exam.textContent='Prüfung';VcStage.tool(back,'book','Lesen');VcStage.tool($('reset'),'reset','Neu');
   bank.classList.add('vcs-bank');const view=VcStage.mount({bank,title,leave:exit,side:[exam],tools:[back,$('reset')],submit:$('submit')});
-  // The lecture is a book page of its own; the bench is what opens first.
+  // The lecture is a book page of its own. A new lesson opens with it, a known one with the bench (Decision 144).
   const foot=document.createElement('div');foot.className='vcs-reader-foot';foot.append(practiceBtn);lecture.append(foot);lecture.classList.add('vcs-reader');
   function show(practiceMode){lecture.style.display=practiceMode?'none':'';bank.style.setProperty('display',practiceMode?'grid':'none','important');if(practiceMode)view.speak();else{view.hush();lecture.scrollTop=0;}}
   const style=document.createElement('style');style.textContent='.vcs .vcs-reader{box-sizing:border-box;height:100%;overflow:auto;margin:0;padding:18px max(18px,calc(50% - 340px)) 0;border:0;border-radius:0;background:#1a140e;font-size:1.02rem;line-height:1.6}.vcs-reader h2{font-size:1.5rem;margin:0}.vcs-reader .lecture-line{margin:12px 0}.vcs-reader-foot{position:sticky;bottom:0;margin:14px -18px 0;padding:8px 18px max(10px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#1a140e 26%)}.vcs-reader-foot button{width:100%;min-height:48px;font-weight:700;color:#241603;background:linear-gradient(#f3d48c,#c8953e);border-color:#ffe9b8}#visual .deep-lab>p.small{display:none}';document.head.append(style);
   if(taskId==='ARC-001'){const orig=draw;draw=function(){orig();for(const n of $('visual').querySelectorAll('.deep-lab'))hide(n);};draw();}
-  installArt(taskId);const art=document.querySelector('.vc-lab-banner');if(art)lecture.prepend(art);show(true);document.body.dataset.hostedLesson=taskId;
+  installArt(taskId);const art=document.querySelector('.vc-lab-banner');if(art)lecture.prepend(art);show(!reading);document.body.dataset.hostedLesson=taskId;
  }
  // Admin-only caller supplies a current-save guard. No native game API,
  // resource, reward, persistence or unlock callback is passed to this view.

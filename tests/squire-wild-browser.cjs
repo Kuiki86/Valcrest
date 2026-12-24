@@ -36,7 +36,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',wil=k=>'[data-wil="'+k+'"
    await win('lager',1,'practice');A.deepEqual(await hero(),h0,'practice grants nothing');
    await press(p.locator(wil('exam-gefaehrte1')));await state('active');await state('failed',300000);A.deepEqual(await hero(),h0,'doing nothing loses and costs nothing');await press(p.locator(wil('menu')));
    for(const k of ['lager','gefaehrte','pfeile'])for(let n=1;n<=3;n++)await win(k,n,'exam');
-   const h1=await hero();A.deepEqual(h1.done,[3,3,3]);A.equal(h1.xp-h0.xp,360);A.equal(h1.ehre-h0.ehre,9);A.deepEqual(h1.sk.map((v,i)=>v-h0.sk[i]),[1,1,1]);
+   const h1=await hero();A.deepEqual(h1.done,[3,3,3]);A.equal(h1.xp-h0.xp,180);A.equal(h1.ehre-h0.ehre,9);A.deepEqual(h1.sk.map((v,i)=>v-h0.sk[i]),[1,1,1]);
    await win('lager',1,'exam');A.deepEqual(await hero(),h1,'reward only once');await press(p.locator(wil('back')));await p.locator('[data-v="disciplinae:wildnis:open"]').filter({hasText:'9/9'}).waitFor();
    await p.evaluate(async()=>{closeModal();save();await flush()});await p.waitForFunction(()=>!saving&&!dirty);await boot();await press(p.locator('[data-a="continue"]').first());await p.waitForFunction(()=>U.screen==='game');A.deepEqual(await hero(),h1,'after reload');
    A.deepEqual(errors,[]);console.log('PASS Wildnisspiele',label);

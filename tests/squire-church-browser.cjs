@@ -36,7 +36,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',kir=k=>'[data-kir="'+k+'"
    await win('gericht',1,'practice');await win('reliquie',1,'practice');A.deepEqual(await hero(),h0,'practice grants nothing');
    await press(p.locator(kir('exam-siegel1')));await state('active');await state('failed',300000);A.deepEqual(await hero(),h0,'doing nothing loses and costs nothing');await press(p.locator(kir('menu')));
    for(const k of ['siegel','reliquie','gericht'])for(let n=1;n<=3;n++)await win(k,n,'exam');
-   const h1=await hero();A.deepEqual(h1.done,[3,3,3]);A.equal(h1.xp-h0.xp,360);A.equal(h1.ehre-h0.ehre,9);A.deepEqual(h1.sk.map((v,i)=>v-h0.sk[i]),[1,1,1]);A.deepEqual(h1.wahl,[8,11,14]);
+   const h1=await hero();A.deepEqual(h1.done,[3,3,3]);A.equal(h1.xp-h0.xp,180);A.equal(h1.ehre-h0.ehre,9);A.deepEqual(h1.sk.map((v,i)=>v-h0.sk[i]),[1,1,1]);A.deepEqual(h1.wahl,[8,11,14]);
    await win('reliquie',1,'exam');A.deepEqual(await hero(),h1,'reward only once');await press(p.locator(kir('back')));await p.locator('[data-v="disciplinae:kirche:open"]').filter({hasText:'9/9'}).waitFor();
    await p.evaluate(async()=>{closeModal();save();await flush()});await p.waitForFunction(()=>!saving&&!dirty);await boot();await press(p.locator('[data-a="continue"]').first());await p.waitForFunction(()=>U.screen==='game');A.deepEqual(await hero(),h1,'after reload');
    A.deepEqual(errors,[]);console.log('PASS Kirchenspiele',label);

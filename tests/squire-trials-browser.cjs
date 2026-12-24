@@ -33,7 +33,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',gpr=k=>'[data-gpr="'+k+'"
    await begin('exorzismus',1,'exam');await p.evaluate(()=>{const g=window.__trialTest.game,w=[...g.name].reverse();w.forEach((s,i)=>window.__rules.place(g,s,i))});for(let i=0;i<3;i++)await press(p.locator(gpr('sprechen')));await state('failed');A.deepEqual(await hero(),h0);await press(p.locator(gpr('menu')));
    for(const k of ['exorzismus','fenster'])for(let n=1;n<=3;n++)await win(k,n,'exam');await press(p.locator(gpr('back')));await p.locator('[data-v="disciplinae:name:open"]').filter({hasText:'6/6'}).waitFor();
    await enter('wild','wasser');for(let n=1;n<=3;n++)await win('wasser',n,'exam');
-   const h1=await hero();A.deepEqual(h1.done,[3,3,3]);A.equal(h1.xp-h0.xp,360);A.equal(h1.ehre-h0.ehre,9);A.deepEqual(h1.sk.map((v,i)=>v-h0.sk[i]),[1,1,1]);await win('wasser',1,'exam');A.deepEqual(await hero(),h1,'reward only once');
+   const h1=await hero();A.deepEqual(h1.done,[3,3,3]);A.equal(h1.xp-h0.xp,180);A.equal(h1.ehre-h0.ehre,9);A.deepEqual(h1.sk.map((v,i)=>v-h0.sk[i]),[1,1,1]);await win('wasser',1,'exam');A.deepEqual(await hero(),h1,'reward only once');
    await p.evaluate(async()=>{closeModal();save();await flush()});await p.waitForFunction(()=>!saving&&!dirty);await boot();await press(p.locator('[data-a="continue"]').first());await p.waitForFunction(()=>U.screen==='game');A.deepEqual(await hero(),h1,'after reload');
    A.deepEqual(errors,[]);console.log('PASS Name, Licht und Wasser',label);
   }finally{await b.close()}

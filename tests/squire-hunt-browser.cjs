@@ -37,7 +37,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',jag=k=>'[data-jag="'+k+'"
    // the same hand on a very slow device must not count as faster
    if(name==='chromium'){const c=await ctx.newCDPSession(p);await c.send('Emulation.setCPUThrottlingRate',{rate:20});A.equal(await play('feuer',1,'practice'),'passed','slow device');await c.send('Emulation.setCPUThrottlingRate',{rate:1});await press(p.locator(jag('menu')))}
    for(const kind of ['feuer','schuss','lauf','faehrte','korb'])for(let n=1;n<=3;n++){let s;for(let t=0;t<3;t++){s=await play(kind,n,'exam');await press(p.locator(jag('menu')));if(s==='passed')break}A.equal(s,'passed',kind+n)}
-   const h1=await hero();A.deepEqual(h1.done,Array(5).fill([1,2,3]));A.equal(h1.xp-h0.xp,600);A.equal(h1.ehre-h0.ehre,15);A.equal(h1.tier-h0.tier,1);A.equal(h1.natur-h0.natur,1);A.equal(h1.ueb-h0.ueb,1);A.equal(h1.ath-h0.ath,1);A.equal(h1.init-h0.init,1);
+   const h1=await hero();A.deepEqual(h1.done,Array(5).fill([1,2,3]));A.equal(h1.xp-h0.xp,300);A.equal(h1.ehre-h0.ehre,15);A.equal(h1.tier-h0.tier,1);A.equal(h1.natur-h0.natur,1);A.equal(h1.ueb-h0.ueb,1);A.equal(h1.ath-h0.ath,1);A.equal(h1.init-h0.init,1);
    A.equal(await play('schuss',1,'exam'),'passed');A.deepEqual(await hero(),h1,'reward only once');await press(p.locator(jag('menu')));await press(p.locator(jag('back')));await p.locator('[data-v="disciplinae:jagd:open"]').filter({hasText:'15/15'}).waitFor();
    await p.evaluate(async()=>{closeModal();save();await flush()});await p.waitForFunction(()=>!saving&&!dirty);await boot();await press(p.locator('[data-a="continue"]').first());await p.waitForFunction(()=>U.screen==='game');A.deepEqual(await hero(),h1,'after reload');
    A.deepEqual(errors,[]);console.log('PASS Jägerhandwerk',label);

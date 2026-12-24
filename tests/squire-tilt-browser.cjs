@@ -28,7 +28,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',tjo=k=>'[data-tjo="'+k+'"
    await win(1,'practice');A.deepEqual(await hero(),h0,'practice grants nothing');
    await press(p.locator(tjo('exam-1')));await state('active');await state('failed',300000);A.deepEqual(await hero(),h0,'doing nothing loses and costs nothing');await press(p.locator(tjo('menu')));
    const b0=await p.evaluate(()=>LZ().horse.bond);for(let n=1;n<=3;n++)await win(n,'exam');
-   const h1=await hero();A.deepEqual(h1.done,[1,2,3]);A.equal(h1.xp-h0.xp,190);A.equal(h1.ehre-h0.ehre,6);A.equal(h1.tier-h0.tier,1);A.equal(await p.evaluate(()=>S.lanze.horse.bond),b0+15);
+   const h1=await hero();A.deepEqual(h1.done,[1,2,3]);A.equal(h1.xp-h0.xp,95);A.equal(h1.ehre-h0.ehre,6);A.equal(h1.tier-h0.tier,1);A.equal(await p.evaluate(()=>S.lanze.horse.bond),b0+15);
    await win(1,'exam');A.deepEqual(await hero(),h1,'reward only once');await press(p.locator(tjo('back')));await p.locator('[data-v="disciplinae:tjost:open"]').filter({hasText:'3/3'}).waitFor();
    await p.evaluate(async()=>{closeModal();save();await flush()});await p.waitForFunction(()=>!saving&&!dirty);await boot();await press(p.locator('[data-a="continue"]').first());await p.waitForFunction(()=>U.screen==='game');A.deepEqual(await hero(),h1,'after reload');
    A.deepEqual(errors,[]);console.log('PASS Lanzenstechen',label);

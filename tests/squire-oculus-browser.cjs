@@ -31,7 +31,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',ocu=k=>'[data-ocu="'+k+'"
    const h0=await hero();await solve(await play(1,'practice',3));A.deepEqual(await hero(),h0,'practice grants nothing');await p.screenshot({path:out+label+'-uebung.png'});await press(p.locator(ocu('menu')));
    // four misses are allowed, the fifth ends the examination
    let r=await play(1,'exam',11);await p.screenshot({path:out+label+'-pruefung1.png'});for(let i=0;i<5;i++)await tapAt(80,1.5+i*.2);await state('failed');A.deepEqual(await hero(),h0,'failure costs nothing');await press(p.locator(ocu('menu')));
-   await solve(await play(1,'exam',12));const h1=await hero();A.equal(h1.xp-h0.xp,30);A.equal(h1.ehre-h0.ehre,2);A.deepEqual(h1.done,[1]);await press(p.locator(ocu('menu')));
+   await solve(await play(1,'exam',12));const h1=await hero();A.equal(h1.xp-h0.xp,15);A.equal(h1.ehre-h0.ehre,2);A.deepEqual(h1.done,[1]);await press(p.locator(ocu('menu')));
    await solve(await play(1,'exam',13));A.deepEqual(await hero(),h1,'reward only once');await press(p.locator(ocu('menu')));
    await solve(await play(2,'exam',21));await p.screenshot({path:out+label+'-pruefung2.png'});await press(p.locator(ocu('menu')));A.deepEqual((await hero()).done,[1,2]);
    r=await play(3,'exam',31);await p.screenshot({path:out+label+'-pruefung3-start.png'});await press(p.locator(ocu('in')));await press(p.locator(ocu('in')));await solve(r);await p.screenshot({path:out+label+'-pruefung3.png'});
