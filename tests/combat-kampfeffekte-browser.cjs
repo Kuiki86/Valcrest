@@ -48,7 +48,7 @@ async function open(browser,reduced){
   const {page,errors,context}=await open(browser,false);
   await page.evaluate(()=>window.__kfx.start());await page.waitForTimeout(400);
   const ids=await page.evaluate(()=>window.__kfx.ids());
-  assert.equal(new Set(ids.tech).size,45,'45 Waffentechniken');assert.equal(ids.cores.length,45,'45 Zauberkerne');assert.equal(ids.sc.length,24,'24 erforschte Kerne');
+  assert.equal(new Set(ids.tech).size,45,'45 Waffentechniken');assert.equal(ids.cores.length,47,'47 Zauberkerne');assert.equal(ids.sc.length,24,'24 erforschte Kerne');
   const want=[...new Set(ids.tech)].map(x=>'t:'+x).concat(ids.cores.map(x=>'c:'+x),ids.sc.map(x=>'s:'+x));
   assert.deepEqual(await page.evaluate(l=>window.__kfx.own(l),want),[],'jede Technik und jeder Kern hat einen eigenen Effekt');
   // Blendschutz: Weißanteil, Verdeckung, Hell-Dunkel-Wechsel, freie LP-Tafeln

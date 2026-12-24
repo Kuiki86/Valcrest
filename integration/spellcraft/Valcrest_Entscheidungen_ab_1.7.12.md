@@ -1951,3 +1951,17 @@ Test: `feinschliff-browser.cjs`. Teil 2 folgt: Karte, Handwerk, Tempel, Arena, C
 Selbst festgelegt (bitte prüfen): Zeichen und Farben der zwölf Götter, das Datum nur in der Geschichte.
 
 Tests: `feinschliff-browser.cjs`, `karte-erkundung-admin-browser.cjs` (Spielersicht ohne Verrat). Symbole: game-icons.net, CC BY 3.0.
+
+## 143 · Der Pakt (24.12.2026, Wunsch des Autors 08:55 und 08:59)
+
+Der vollständige Verfall am Ende eines dunklen Weges. Auftrag des Autors: ein Pakt mit einem Dämon, der Held verliert seine heiligen Zauber und bekommt Eldritch-Zauber, dazu je Weg eine neue Aura.
+
+- **Der Dämon** ist die namenlose Stimme aus der Nachtwache. Er bekommt keinen Namen und keine Herkunft; der Dungeonmaster darf beides nicht erfinden. Er steuert den Helden nie.
+- **Angebot** erst auf Stufe III eines dunklen Weges und ab 75 Korruption. Der Vertrag steht im Wortlaut auf dem Blatt. Wer „Der wahre Name“ bestanden hat, sieht die beiden Fallen. Unterschrieben wird nur mit doppelter Bestätigung.
+- **Gewinn:** Element +25 % statt +15 %, Leerenblick und der neue Kern Ruf des Abgrunds, nach zwei Diensten Die namenlose Hand; einmal je Kampf für drei Runden eine Dämonengestalt. Verbotene Magie verpufft nicht mehr durch Korruption.
+- **Preis:** Korruption 100, keine Läuterung. Alle heiligen Zauber und Kerne verstummen. Sie liegen unverändert im Vertrag und kommen mit dem neu gesprochenen Eid zurück. Alle paar Tage ein Dienst; wer ablehnt, verliert der Reihe nach ein Viertel der LP (nie tödlich), eine Erinnerung oder die Gunst einer Figur.
+- **Auren der Wege** (schon ohne Pakt, Rang gleich Stufe, mit Pakt einer mehr): Aura des Grabes (Nekromantie) verflucht, Aura des Blutdursts entzieht LP und heilt, Aura der Leere treibt in den Wahnsinn. Es gelten die Regeln der vorhandenen Auren aus Entscheidung 91.
+- **Rückweg:** drei Zeugen an drei Tagen, dann die Prüfung „Der Namenlose“ aus dem Spiel „Der wahre Name“. Danach wie bei jedem dunklen Weg Bekenntnis, Buße, Weihe und Eid.
+- Regelkern `integration/squire/daemonenpakt.mjs`, Zustand unter `S.lanze.pakt`.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen oben; Auren kosten 4 Mana (Blutritter 8 LP) mit 15 % Verflucht, 1 LP und 10 % Wahnsinn je Rang; drei Tage Pause und Frist je Dienst; auf einem dunklen Weg gibt Magie des eigenen Elements 2 statt 1 Korruption, beim Schattenpaladin auch Voodoo. Als heilig gelten Lichtmagie, Licht-Kerne, der Segen der Vitalität und ihre Verbindungen. Waffentechniken bleiben.
