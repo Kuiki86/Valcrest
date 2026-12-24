@@ -1,0 +1,193 @@
+"""Magierakademie Valcrest: one irregular castle outline on a rock, furnished floor by floor."""
+from stil import *
+Y = lambda y: (y-150)*1.1+128
+bx = lambda a, b, c_, d: box(a, Y(b), c_, Y(d)); pg = lambda P: Polygon([(x, Y(y)) for x, y in P]); kreis = lambda x, y, r: Point(x, y).buffer(r, 24)
+cen = lambda g: ((g.bounds[0]+g.bounds[2])/2, (g.bounds[1]+g.bounds[3])/2)
+R0 = (496, Y(312)); RR = 112; HOF = bx(312, 486, 596, 700); GAL = bx(268, 446, 640, 740)
+AL = ['#e8b93a', '#5f7fb8', '#d0632e', '#5f8f45', '#2f7f93', '#a3303a', '#c76a9a', '#8a6fc0', '#5b5566', '#c9a24a', '#4f9a7a', '#7fb8d8']
+HAUS = [('ARK-005', 104, 262, '#3f7ea6'), ('ARK-006', 372, 190, '#8d9ab8'), ('ARK-007', 926, 232, '#5f8250'), ('ARK-004', 58, 506, '#b0503a'), ('ARK-008', 902, 826, '#54408a')]
+ohne = lambda g, *k: g.difference(unary_union([x.buffer(14, join_style=2) if i else x.buffer(14) for i, x in enumerate(k)]))
+ROT = kreis(*R0, RR)
+TT = [kreis(394, Y(431), 21), kreis(598, Y(431), 21)]                                   # stair turrets at the foot of the rotunda
+NW = bx(124, 292, 384, 424).difference(ROT.buffer(14)).difference(TT[0].buffer(14)).difference(okt(104, Y(262), 40).buffer(14)); NW = max(getattr(NW, 'geoms', [NW]), key=lambda k: k.area)
+NO = bx(612, 300, 700, 424).difference(ROT.buffer(14)).difference(TT[1].buffer(14)); NO = max(getattr(NO, 'geoms', [NO]), key=lambda k: k.area)
+GARTEN = bx(716, 252, 926, 414).difference(okt(926, Y(232), 40).buffer(14))
+W1 = bx(142, 440, 253, 560); W2 = pg([(94, 575), (253, 575), (253, 666), (110, 666), (94, 652)]); W3 = bx(118, 681, 253, 756)
+SW1 = pg([(118, 773), (262, 773), (262, 866), (84, 866), (84, 806)]); SW2 = pg([(84, 881), (262, 881), (262, 984), (140, 984), (84, 938)])
+HALLE = pg([(290, 755), (612, 755), (622, 766), (622, 962), (606, 978), (300, 978), (284, 962), (284, 766)])
+O0 = bx(638, 767, 694, 962); O1 = bx(655, 440, 838, 556); O2 = pg([(655, 571), (892, 571), (944, 622), (892, 668), (655, 668)]); O3 = bx(655, 683, 850, 752); O4 = bx(710, 767, 846, 862)
+TOR = bx(414, 994, 492, 1046); GT = [okt(368, Y(1024), 30), okt(538, Y(1024), 30)]
+EM = {k: okt(x, Y(y), r) for k, x, y, r in (('s1', 268, 770, 15), ('s2', 638, 770, 15))}
+PLATZ = pg([(20, 480), (30, 260), (150, 190), (330, 120), (560, 150), (760, 190), (960, 170), (990, 330), (930, 460), (985, 620), (960, 900), (800, 960), (690, 1050), (560, 1100), (340, 1100), (180, 1060), (40, 960), (20, 760)])
+WIESE = [(650, 200, 74), (245, 215, 62), (985, 560, 66), (20, 640, 50), (760, 1010, 60), (250, 1130, 52), (940, 700, 34), (55, 380, 30)]
+def umfeld(s, aus): umgebung(s, aus, [([(453, Y(1040)), (452, 1160), (470, 1210), (440, 1296)], 58), ([(640, Y(230)), (690, 150), (668, 90), (740, 40), (790, -20)], 34)], (0,), WIESE)
+def runde_regale(s, c, r, n, d=10, luecke=()):
+    """Curved book cases."""
+    for k in range(n):
+        if k in luecke: continue
+        a0, a1 = k*math.tau/n+.05-math.pi/2, (k+1)*math.tau/n-.05-math.pi/2; P = [(c[0]+z*math.cos(a), c[1]+z*math.sin(a)) for z, A in ((r, np.linspace(a0, a1, 7)), (r-d, np.linspace(a1, a0, 7))) for a in A]; g = Polygon(P); s.obj(g, hx('#7d5c3a'), .9, 2)
+        for a in np.arange(a0+.012, a1-.01, 2.3/r): s.c.move_to(c[0]+(r-2)*math.cos(a), c[1]+(r-2)*math.sin(a)); s.c.line_to(c[0]+(r-d+2)*math.cos(a), c[1]+(r-d+2)*math.sin(a)); s.rgb(shade(hx(s.q.choice(['#a88a62', '#8f6a4a', '#b99b72', '#7a6a58', '#94604a'])), 1)); s.c.set_line_width(1.8); s.c.stroke()
+class Haus:
+    """The shell: which rooms exist on a floor, their doors and what stands in the shared parts."""
+    def __init__(h, seed, tief=False): h.p = Stich(tief=tief, seed=seed); h.g = {}
+    def r(h, k, g, boden, id=None, f=None): h.g[k] = h.p.raum(g, boden, id, f); return h.g[k]
+    def t(h, *P, w=20): [h.p.tuer(h.g[a], h.g[b], w) for a, b in P]
+    def ecken(h, luft, haus=True):
+        p = h.p
+        for (i, x, y, k) in HAUS:
+            c = (x, Y(y)); f = (lambda c, k: lambda s, g: (s.teppich(c[0], c[1], 40, 40, k), s.runde(c[0], c[1], 9, 5), s.wendel(c[0], c[1]-26, 10), s.kamin(c[0], c[1]+31, 180)))(c, k) if haus else (lambda c, k: lambda s, g: (s.wendel(c[0], c[1]-26, 10), [s.bett(c[0]-19+j*19, c[1]+12, 0, k) for j in range(3)]))(c, k)
+            h.r(i, okt(*c, 40), 'stein', i if haus else None, f)
+        for k in (0, 1): h.r(f'tt{k}', TT[k], 'stein', None, lambda s, g: s.wendel(*cen(g), 19))
+        h.gang('ARK-006', 'nw', [(372, Y(190)), (340, Y(330))]); h.gang('ARK-005', 'nw', [(104, Y(262)), (165, Y(330))]); h.gang('ARK-004', 'w1', [(58, Y(506)), (160, Y(506))]); h.gang('ARK-008', 'o4', [(902, Y(826)), (820, Y(826))]); h.gang('ARK-007', 'gart' if luft else 'no', [(926, Y(232)), (860, Y(330))] if luft else [(926, Y(232)), (690, Y(320))])
+    def gang(h, a, b, L, w=9):
+        if a not in h.g or b not in h.g: return
+        A, B = h.g[a], h.g[b]; m = LineString(L).buffer(w, cap_style=2).difference(A.buffer(6)).difference(B.buffer(6)); m = [k for k in getattr(m, 'geoms', [m]) if k.distance(A) < 8 and k.distance(B) < 8]
+        if m: h.p.raum(m[0], 'stein')
+        u = LineString(L); [h.p.D.append((q.x, q.y, math.degrees(math.atan2(L[1][1]-L[0][1], L[1][0]-L[0][0]))+90, 17, False)) for G in (A, B) for q in [u.intersection(G.exterior.buffer(.1)).centroid] if not q.is_empty]
+    def galerie(h, hof):
+        def f(s, g):
+            [s.pflanze(x, y, 7) for x in (280, 628) for y in (Y(462), Y(560), Y(640), Y(724))]
+            hof(s, HOF)
+        h.r('gal', GAL.difference(TT[0].buffer(14)).difference(TT[1].buffer(14)), 'stein', None, f)
+    def saeulen(h):
+        x0, y0, x1, y1 = HOF.bounds
+        def f(s):
+            s.line(HOF, INK, 5.4, .9); s.line(HOF, hx('#b9ad95'), 3.6)
+            for x in np.linspace(x0, x1, 10): [s.saeule(x, y, 5) for y in (y0, y1)]
+            for y in np.linspace(y0, y1, 8)[1:-1]: [s.saeule(x, y, 5) for x in (x0, x1)]
+        h.p.spaeter.append(f)
+def innenhof(s, g):
+    x, y = cen(g); s.boden(g, 'gras'); w = hx('#dccfab')
+    for k in (rr(x, y, g.bounds[2]-g.bounds[0], 24), rr(x, y, 24, g.bounds[3]-g.bounds[1]), okt(x, y, 46)): s.boden(k, 'stein')
+    k = unary_union([rr(x, y, g.bounds[2]-g.bounds[0], 24), rr(x, y, 24, g.bounds[3]-g.bounds[1]), okt(x, y, 46)]); s.line(k, INK, .9); s.beet(g.difference(k.buffer(5)), 330)
+    for a in (-1, 1):
+        for b in (-1, 1): [s.baum(x+a*u, y+b*v, r) for u, v, r in ((104, 84, 19), (66, 92, 13), (118, 44, 14))]
+    s.brunnen(x, y, 26); [s.disc(x+20*math.cos(t), y+20*math.sin(t), 4.2, hx(HAUS[i][3])) or s.circ(x+20*math.cos(t), y+20*math.sin(t), 4.2, INK, .6) for i, t in enumerate(np.arange(-1.57, 4.6, math.tau/5)[:5])]
+def gartenhof(s, g):
+    s.boden(g, 'gras'); x, y = 816, Y(334); W = [rr(x, y, 200, 13), rr(x, y, 13, 170), rr(x, y, 230, 11, 45), rr(x, y, 230, 11, -45), okt(x, y, 24)]; k = unary_union(W).intersection(g); s.boden(k, 'stein'); s.line(k, INK, .8); s.beet(g.difference(k.buffer(3)), 620); s.brunnen(x, y, 13); [s.baum(a, Y(b), r) for a, b, r in ((742, 276, 14), (736, 392, 15), (884, 396, 16), (902, 330, 12), (806, 270, 12), (762, 396, 11))]
+def halle_unten(s, g):
+    x, (a, b) = 453, (g.bounds[1], g.bounds[3])
+    for k in range(5): X = 333+k*60; s.tisch(X, (a+b)/2+20, 118, 13, 90, True); s.line(rr(X, (a+b)/2+20, 3, 116), hx(HAUS[k][3]), 2.6)
+    s.obj(rr(x, a+17, 190, 20), hx('#a89c84'), .8); s.tisch(x, a+17, 150, 11, 0, False); [s.saeule(X, y, 6.5) for X in (303, 603) for y in np.linspace(a+34, b-24, 5)]
+    [banner(s, X, a+3, k_) for X, k_ in ((330, HAUS[0][3]), (576, HAUS[4][3]))]
+def banner(s, x, y, k='#7a3f42', w=17, h=40):
+    g = Polygon([(x-w/2, y), (x+w/2, y), (x+w/2, y+h), (x, y+h-9), (x-w/2, y+h)]); s.fill(affinity.translate(g, 2, 3), INK, .3); s.fill(g, mix(hx(k), hx('#6a5040'), .3)); s.line(g, INK, 1); s.line(g.buffer(-2.4), hx('#d9c48a'), .7); s.stern(x, y+h*.42, 5.4)
+def stern(s, x, y, r, col=hx('#ead9a4')): s.fill(Polygon([(x+(r if k % 2 == 0 else r*.36)*math.sin(k*math.pi/8), y-(r if k % 2 == 0 else r*.36)*math.cos(k*math.pi/8)) for k in range(16)]), col)
+Stich.stern = stern
+def torhaus(h):
+    h.r('tor', TOR, 'stein', None, lambda s, g: [s.saeule(x, y, 5) for x in (426, 480) for y in (g.bounds[1]+12, g.bounds[3]-12)]); [h.r(f'gt{k}', GT[k], 'stein', None, lambda s, g: (s.tisch(*cen(g), 18, 9),)) for k in (0, 1)]; [h.p.D.append((x, Y(1024), 90, 13, False)) for x in (406, 500)]; h.p.aussen(453, TOR.bounds[3]+9, 0, 48)
+    def f(s):
+        y = TOR.bounds[3]+20+24; [s.fill(rr(453, y+k*7, 62+k*5, 7), shade(hx('#d0c3a2'), 1-.03*k)) or s.line(rr(453, y+k*7, 62+k*5, 7), INK, .8) for k in range(4)]; [banner(s, x, y-22, '#7a3f42', 19, 44) for x in (404, 502)]
+    h.p.spaeter.append(f)
+def kelterraum(s, g): [s.fass(x, y, 7) for x, y in ()]
+def erdgeschoss():
+    h = Haus(11); p = h.p; r = h.r
+    def portal(s, g): s.portal(*R0, 46); [s.saeule(R0[0]+92*math.cos(a), R0[1]+92*math.sin(a), 6) for a in np.arange(math.pi/12, 6.3, math.pi/6)]; [s.kristall(R0[0]+72*math.cos(a), R0[1]+72*math.sin(a), 5) for a in np.arange(math.pi/4, 6.3, math.pi/2)]
+    r('rot', ROT, 'mosaik', 'ARK-072', portal)
+    def lesen(s, g):
+        x0, y0, x1, y1 = g.bounds; [s.regal(x, y0+8, 52) for x in (172, 232, 292)]; [s.regal(x, y1-8, 50) for x in (154, 210, 266, 320)]; s.regal(x0+8, y0+60, 60, 90)
+        [s.tisch(x, y, 58, 15) for x in (206, 280) for y in (y0+42, y0+72, y0+108)]; s.tisch(148, y0+76, 60, 13, 90); [s.pflanze(x, y, 8) for x, y in ((340, y0+18), (352, y0+44), (140, y1-24))]; s.kamin(350, y1-9, 180)
+    r('nw', NW, 'stein', 'ARK-016', lesen); r('no', NO, 'stein', None, lambda s, g: ([s.regal(g.bounds[2]-8, y, 30, 90) for y in (g.bounds[1]+30, g.bounds[1]+74, g.bounds[1]+112)], [s.tisch(662, y, 28, 12) for y in (g.bounds[1]+34, g.bounds[1]+82)]))
+    r('gart', GARTEN, 'gras', None, gartenhof)
+    r('w1', W1, 'holz', 'ARK-018', lambda s, g: (s.regal(197, g.bounds[1]+8, 90), [s.regal(x, y, 40) for x in (172, 224) for y in (g.bounds[1]+36, g.bounds[1]+58)], [s.tisch(x, g.bounds[3]-32, 32, 12) for x in (172, 222)]))
+    r('w2', W2, 'holz', 'ARK-019', lambda s, g: ([s.tisch(118+k*32, g.bounds[1]+38+j*32, 20, 11) for k in range(4) for j in (0, 1)], [s.regal(130+k*46, g.bounds[1]+8, 38) for k in range(3)]))
+    r('w3', W3, 'stein', 'ARK-020', lambda s, g: (s.tisch(185, g.bounds[1]+50, 96, 13, 0, False), [s.regal(145+k*42, g.bounds[1]+8, 36) for k in range(3)], s.regal(127, g.bounds[1]+48, 44, 90), s.pflanze(240, g.bounds[3]-12)))
+    for k, g, x in (('s1', SW1, 178), ('s2', SW2, 188)): r(k, g, 'holz', 'ARK-026', lambda s, g, x=x: s.hoersaal(x, g.bounds[1]+10, 26, 6, 18, 162, 10.5))
+    r('hal', HALLE, 'stein', 'ARK-075', halle_unten)
+    r('kue', O0, 'kachel', None, lambda s, g: (s.kamin(666, g.bounds[1]+8), s.kamin(666, g.bounds[3]-8, 180), s.tisch(666, cen(g)[1], 90, 14, 90, False), [s.fass(684, cen(g)[1]-50+k*14, 5.4) for k in range(7)]))
+    r('o1', O1, 'mosaik', 'ARK-076', lambda s, g: (lambda x, y: (s.fill(affinity.scale(Point(x, y).buffer(1), 72, 46), hx('#d9c698')), s.line(affinity.scale(Point(x, y).buffer(1), 72, 46), INK, 1.5), s.line(affinity.scale(Point(x, y).buffer(1), 67, 41), INK, .6), [s.kreis(x+z*36, y, 15, k, 5) for z, k in ((-1, '#a3303a'), (1, '#33558a'))], s.baenke(x, g.bounds[1]+9, 170, 1), s.baenke(x, g.bounds[3]-9, 170, 1)))(*cen(g)))
+    r('o2', O2, 'stein', 'ARK-011', lambda s, g: (s.obj(rr(908, cen(g)[1], 24, 58), hx('#a89c84')), s.tisch(906, cen(g)[1], 44, 9, 90, False), [s.obj(rr(690+k*17, cen(g)[1]+z*26, 5, 38), hx('#b08a5c'), .6, 1.2) for k in range(11) for z in (-1, 1)], s.teppich(780, cen(g)[1], 210, 9)))
+    r('o3', O3, 'stein', 'ARK-060', lambda s, g: ([s.obj(rr(680+k*29, y, 18, 13), hx('#c9d2c4')) or s.disc(680+k*29, y, 3.6, hx(s.q.choice(AL))) or s.circ(680+k*29, y, 3.6, INK, .5) for k in range(6) for y in (g.bounds[1]+17, g.bounds[3]-15)],))
+    r('o4', O4, 'mosaik', 'ARK-068', lambda s, g: ([s.kreis(744+i*66, g.bounds[1]+28+j*46, 17, k, n) or s.seg(730+i*66, g.bounds[1]+14+j*46, 760+i*66, g.bounds[1]+44+j*46, INK, 1.1, .7) for i, j, k, n in ((0, 0, '#a3303a', 3), (1, 0, '#5b46a0', 5), (0, 1, '#2f7f93', 7), (1, 1, '#4b7134', 4))],))
+    h.galerie(innenhof); h.ecken(True); torhaus(h); p.zone(HOF, 'ARK-039')
+    h.t(('nw', 'w1'), ('w1', 'w2'), ('w2', 'w3'), ('w1', 'gal'), ('w2', 'gal'), ('w3', 'gal'), ('o1', 'gal'), ('o1', 'o2'), ('o2', 'o3'), ('o2', 'gal'), ('o3', 'gal'), ('o3', 'o4'), ('no', 'o1'), ('no', 'gart'), ('o1', 'gart'), ('s1', 's2'), ('s1', 'hal'), ('s2', 'hal'), ('kue', 'hal'), ('kue', 'o4'), ('w3', 's1')); h.t(('hal', 'tor'), w=44)
+    p.D += [(R0[0], R0[1]+RR+7, 0, 46, True), (453, Y(747.5), 0, 58, True)]; stiege(h); h.saeulen(); return h, 'innen_akademie_0', 0
+def stiege(h):
+    """Short links from the gallery to the rotunda, its turrets and the north hall."""
+    p = h.p; a = R0[1]+RR; g = box(476, a+6, 516, GAL.bounds[1]-3)
+    if g.bounds[3]-g.bounds[1] > 3: p.raum(g, 'stein')
+    p.D += [(496, GAL.bounds[1]-6, 0, 40, True), (394, TT[0].bounds[3]+6, 0, 14, False), (598, TT[1].bounds[3]+6, 0, 14, False), (R0[0]-RR*.98-7, R0[1]+22, 100, 20, False), (R0[0]+RR*.98+7, R0[1]+22, 80, 18, False)]
+    h.t(('nw', 'gal' if 'gal' in h.g else 'ring'))
+def rohre(s, c, r0, r1, n, k='#2f9db0'): [s.seg(c[0]+r0*math.cos(a), c[1]+r0*math.sin(a), c[0]+r1*math.cos(a), c[1]+r1*math.sin(a), hx('#b98a4a'), 6) or s.seg(c[0]+r0*math.cos(a), c[1]+r0*math.sin(a), c[0]+r1*math.cos(a), c[1]+r1*math.sin(a), hx(k), 1.8) for a in np.arange(math.pi/n, 6.28, math.tau/n)]
+def empore(s, g):
+    """Great hall seen from its gallery: the floor lies one storey deeper."""
+    a, b, c_, d = g.bounds; v = pg([(326, 790), (580, 790), (588, 798), (588, 940), (580, 948), (326, 948), (318, 940), (318, 798)]); s.fill(v, hx('#cdbf9c')); s.boden(v, 'stein'); s.fill(v, INK, .12)
+    s.clip(v); [s.line(v, INK, k, .06) for k in (8, 18, 30, 44, 60)]
+    for x in np.linspace(346, 560, 5): [s.seg(x+z, v.bounds[1]+30+k*6, x+z, v.bounds[1]+46+k*6, INK, .8, .3) for z in (-4, 4) for k in (4, 14)]
+    s.windrose(453, (v.bounds[1]+v.bounds[3])/2+34, 30); s.off(); s.line(v, INK, 5, .9); s.line(v, hx('#b9ad95'), 3.2)
+    for x in np.linspace(v.bounds[0], v.bounds[2], 9): [s.saeule(x, y, 4.6) for y in (v.bounds[1], v.bounds[3])]
+    for y in np.linspace(v.bounds[1], v.bounds[3], 6)[1:-1]: [s.saeule(x, y, 4.6) for x in (v.bounds[0], v.bounds[2])]
+    [banner(s, x, v.bounds[1]+3, k) for x, k in ((372, '#7a3f42'), (453, '#7a3f42'), (534, '#7a3f42'))]; [s.regal(x, y, 11*2, 90) for x in (a+7, c_-7) for y in np.linspace(b+44, d-44, 5)]; [s.tisch(x, d-9, 30, 9, 0, False) for x in (346, 400, 506, 560)]
+def obergeschoss():
+    h = Haus(13); p = h.p; r = h.r
+    def bib(s, g): runde_regale(s, R0, RR-4, 12, 11, (6,)); runde_regale(s, R0, RR-32, 8, 9, (0, 2, 4, 6)); [s.tisch(R0[0]+68*math.cos(a), R0[1]+68*math.sin(a), 26, 11, math.degrees(a)+90) for a in np.arange(0, 6.2, math.pi/2)]; s.windrose(*R0, 26)
+    r('rot', ROT, 'mosaik', 'ARK-015', bib)
+    def karten(s, g):
+        y0, y1 = g.bounds[1], g.bounds[3]
+        for i, (x, y, w, z) in enumerate(((186, y0+46, 66, 42), (276, y0+46, 66, 42), (186, y0+106, 66, 42), (276, y0+106, 66, 42))):
+            s.obj(rr(x, y, w, z), hx('#efe3c4')); s.fill(Polygon(smooth([(x-w*.3+k, y+j) for k, j in ((0, -8), (14, -14), (30, -6), (40, 4), (22, 13), (6, 9), (0, -8))], 5)), hx(('#8fa9a2', '#a3a878', '#c2a878', '#9a94a8')[i]), .8); s.line(LineString(smooth([(x-w*.4+t*w*.16, y+s.q.uniform(-14, 14)) for t in range(6)], 5)), hx('#8f5a4c'), 1); s.glow(x, y, 38, (.6, .95, .85), .2)
+        [s.regal(x, y0+8, 50) for x in (176, 236, 296)]; [s.regal(x, y1-8, 50) for x in (160, 230)]; s.pflanze(350, y0+16)
+    r('nw', NW, 'mosaik', 'ARK-055', karten); r('no', NO, 'holz', None, lambda s, g: ([s.regal(g.bounds[2]-8, y, 30, 90) for y in (g.bounds[1]+30, g.bounds[1]+66, g.bounds[1]+112)], [s.tisch(662, y, 30, 12) for y in (g.bounds[1]+30, g.bounds[1]+70, g.bounds[1]+110)]))
+    r('gart', GARTEN, 'gras', None, gartenhof)
+    r('w1', W1, 'kachel', 'ARK-032', lambda s, g: (s.labor(197, g.bounds[1]+14, 88), s.obj(okt(197, cen(g)[1]+6, 24), hx('#c3ad80')), [s.circ(197, cen(g)[1]+6, k, INK, .7) for k in (16, 10, 4)], s.labor(172, g.bounds[3]-18, 44), s.kristall(236, g.bounds[3]-26, 6)))
+    r('w2', W2, 'holz', 'ARK-027', lambda s, g: (s.obj(rr(174, g.bounds[1]+7, 60, 5), hx('#5f6f62')), s.tisch(174, g.bounds[1]+24, 34, 9, 0, False), [s.tisch(120+k*36, g.bounds[1]+54+j*24, 24, 9) for k in range(4) for j in (0, 1)]))
+    r('w3', W3, 'holz', 'ARK-033', lambda s, g: ([s.regal(x, y, 46) for x in (150, 206) for y in (g.bounds[1]+8, g.bounds[1]+36, g.bounds[3]-8)], s.pflanze(242, g.bounds[1]+16)))
+    r('s1', SW1, 'kachel', 'ARK-031', lambda s, g: ([s.labor(x, g.bounds[1]+36, 62, 90) for x in (116, 150, 200, 234)], s.labor(178, g.bounds[1]+12, 90), s.regal(174, g.bounds[3]-8, 140)))
+    r('s2', SW2, 'metall', 'ARK-030', lambda s, g: ([s.circ(186, cen(g)[1], k, hx('#4f8f98'), 1.4, .8) for k in (14, 24, 34, 44)], s.kristall(186, cen(g)[1], 11, '#b79af0'), [s.obj(rr(186+44*math.cos(a), cen(g)[1]+44*math.sin(a), 6, 15, math.degrees(a)), hx('#b98a4a')) for a in np.arange(0, 6.2, math.pi/4)], s.regal(120, g.bounds[1]+8, 50)))
+    r('hal', HALLE, 'stein', None, empore)
+    r('kue', O0, 'holz', 'ARK-027', lambda s, g: (s.obj(rr(666, g.bounds[1]+7, 34, 5), hx('#5f6f62')), [s.tisch(666, g.bounds[1]+34+k*28, 32, 9) for k in range(6)]))
+    r('o1', O1, 'stein', 'ARK-012', lambda s, g: ([s.kreis(682+k*43, cen(g)[1]+12, 16, k_, 5) for k, k_ in enumerate(('#8f4a4c', '#3f7a86', '#6b5a96', '#5f7a48'))], [s.tisch(682+k*43, g.bounds[3]-18, 28, 10) for k in range(4)], [s.regal(680+k*44, g.bounds[1]+8, 38) for k in range(4)]))
+    r('o2', O2, 'holz', 'ARK-038', lambda s, g: (s.teppich(800, cen(g)[1]+4, 120, 58, '#6b5a96'), s.tisch(812, cen(g)[1], 20, 58, 0, False), s.obj(rr(832, cen(g)[1], 11, 13), hx('#8f4a4c')), [s.obj(rr(782, cen(g)[1]+z*16, 9, 9), hx('#a9774a')) for z in (-1, 1)], [s.regal(690+k*52, g.bounds[1]+8, 46) for k in range(4)], [s.regal(690+k*52, g.bounds[3]-8, 46) for k in (0, 2, 3)], s.runde(700, cen(g)[1]+4, 12, 5), s.kamin(912, cen(g)[1], 90), s.pflanze(880, g.bounds[1]+20), s.kristall(812, cen(g)[1]-20, 4)))
+    r('o3', O3, 'holz', 'ARK-103', lambda s, g: ([s.regal(684+k*50, y, 42) for k in (0, 1, 3) for y in (g.bounds[1]+8, g.bounds[3]-8)], [s.truhe(x, cen(g)[1]) for x in (676, 700)], s.tisch(768, cen(g)[1], 60, 13), s.disc(832, cen(g)[1], 8, hx('#8fa9a2')), s.circ(832, cen(g)[1], 8, INK, .8)))
+    r('o4', O4, 'holz', 'ARK-104', lambda s, g: ([s.regal(738+k*50, g.bounds[1]+8, 42) for k in (0, 1)], s.disc(778, cen(g)[1]+8, 25, hx('#4a5670')), s.circ(778, cen(g)[1]+8, 25, hx('#b98a4a'), 3), s.circ(778, cen(g)[1]+8, 27, INK, .8), [s.disc(778+s.q.uniform(-16, 16), cen(g)[1]+8+s.q.uniform(-14, 14), 1, (1, 1, .8)) for _ in range(20)], [s.obj(rr(x, cen(g)[1]+12, 24, 36), hx('#efe3c4')) for x in (732, 826)]))
+    def luft(s, g): innenhof(s, g); s.fill(g, INK, .07); [s.line(g, INK, k, .05) for k in (10, 22, 36)]
+    h.galerie(luft); h.ecken(True, False); [h.r(f'gt{k}', GT[k], 'stein', None, lambda s, g: s.wendel(*cen(g), 20)) for k in (0, 1)]
+    h.t(('nw', 'w1'), ('w1', 'w2'), ('w2', 'w3'), ('w1', 'gal'), ('w2', 'gal'), ('w3', 'gal'), ('o1', 'gal'), ('o2', 'gal'), ('o3', 'gal'), ('o3', 'o4'), ('no', 'o1'), ('s1', 's2'), ('s1', 'hal'), ('s2', 'hal'), ('kue', 'hal'), ('kue', 'o4'), ('w3', 's1'), ('gt0', 'hal'), ('gt1', 'hal'), w=17)
+    p.D += [(R0[0], R0[1]+RR+7, 0, 46, True), (453, Y(747.5), 0, 58, True)]; stiege(h); h.saeulen(); h.tordach = [(bx(396, 988, 510, 1052), 'v')]; return h, 'innen_akademie_1', 1
+def dachgeschoss():
+    h = Haus(14); p = h.p; r = h.r
+    def nexus(s, g): s.glow(*R0, 104, (.45, .85, .95), .55); rohre(s, R0, 30, 104, 6); [s.circ(*R0, k, hx(c), w) for k, c, w in ((92, '#b98a4a', 5), (72, '#2f9db0', 1.8), (50, '#b98a4a', 3))]; s.kristall(*R0, 21); [s.disc(R0[0]+92*math.cos(a), R0[1]+92*math.sin(a), 7, hx(HAUS[i][3])) or s.circ(R0[0]+92*math.cos(a), R0[1]+92*math.sin(a), 7, INK, 1) for i, a in enumerate(np.arange(-math.pi/2, 4.6, math.tau/5)[:5])]
+    r('rot', ROT, 'metall', 'ARK-105', nexus)
+    r('nw', NW, 'holz', 'ARK-009', lambda s, g: ([s.regal(x, y, 50) for x in (166, 226, 286) for y in (g.bounds[1]+8, g.bounds[1]+42, g.bounds[1]+76)], [s.kristall(146+k*25, g.bounds[3]-24, 5, '#b79af0') for k in range(8)], s.tisch(344, g.bounds[1]+52, 40, 12, 90)))
+    r('no', NO, 'stein', None, lambda s, g: ([s.regal(g.bounds[2]-8, y, 30, 90) for y in (g.bounds[1]+30, g.bounds[1]+74, g.bounds[1]+112)], s.tisch(660, g.bounds[1]+76, 44, 13, 90)))
+    r('gart', GARTEN, 'gras', None, gartenhof)
+    r('w1', W1, 'dunkel', 'ARK-061', lambda s, g: ([s.circ(*cen(g), k, INK, .7, .4) for k in range(12, 60, 9)], s.disc(*cen(g), 11, hx('#efe6d0')), s.circ(*cen(g), 11, INK, 1)))
+    def ungelebt(s, g): runde_regale(s, cen(g), 42, 6, 9, (3,)); s.runde(*cen(g), 10, 4); s.glow(*cen(g), 40, (.8, .75, 1), .3); [s.regal(x, g.bounds[1]+48, 60, 90) for x in (106, 242)]
+    r('w2', W2, 'holz', 'ARK-045', ungelebt); r('w3', W3, 'stein', None, lambda s, g: (s.teppich(185, cen(g)[1], 110, 16), [s.statue(x, g.bounds[1]+18) for x in (142, 176)], s.pflanze(238, g.bounds[3]-14)))
+    welt = lambda s, x, y, k: (s.glow(x, y, 22, hx(k), .35), s.obj(rr(x, y+13, 15, 7), hx('#a27d52')), s.disc(x, y, 12, hx(k)), s.fill(affinity.rotate(affinity.scale(Point(x-3, y-1).buffer(1), 6, 3.4), 30), hx('#dbe0b8'), .85), s.circ(x, y, 12, INK, 1), s.disc(x-4, y-5, 2.2, (1, 1, 1), .8))
+    WK = ['#6f9aa2', '#7f8f5c', '#8a7ea0', '#b0905c', '#7088a0', '#a07a8a']
+    r('s1', SW1, 'mosaik', 'ARK-066', lambda s, g: [welt(s, 122+i*37, g.bounds[1]+30+j*42, WK[(i*2+j) % 6]) for i in range(4) for j in (0, 1)]); r('s2', SW2, 'mosaik', 'ARK-066', lambda s, g: [welt(s, 118+i*38+(16 if j else 0), g.bounds[1]+30+j*42, WK[(i+j*3+1) % 6]) for j in (0, 1) for i in range(4-j)])
+    r('o1', O1, 'stein', 'ARK-049', lambda s, g: ([s.spiegel(668+k*22.5, y) for k in range(8) for y in (g.bounds[1]+8, g.bounds[3]-7)], [s.spiegel(676+k*28, cen(g)[1]+(15 if k % 2 else -15), 45 if k % 2 else -45) for k in range(6)], [s.spiegel(690+k*28, cen(g)[1]+(42 if k % 2 else -42), -45 if k % 2 else 45) for k in range(5)]))
+    r('o2', O2, 'holz', 'ARK-065', lambda s, g: ([s.obj(rr(680+k*34, y, 21, 15), hx('#c9d2c4')) or s.disc(680+k*34, y, s.q.uniform(3, 5), hx(s.q.choice(AL))) or s.circ(680+k*34, y, 5, INK, .5) for k in range(7) for y in (g.bounds[1]+18, cen(g)[1]+4, g.bounds[3]-16) if not (k > 5 and y != cen(g)[1]+4)], s.statue(912, cen(g)[1])))
+    def luft(s, g): innenhof(s, g); s.fill(g, INK, .14); [s.line(g, INK, k, .06) for k in (10, 22, 36, 52)]
+    h.galerie(luft); h.ecken(True, False); h.t(('nw', 'w1'), ('w1', 'w2'), ('w2', 'w3'), ('w1', 'gal'), ('w2', 'gal'), ('w3', 'gal'), ('o1', 'gal'), ('o2', 'gal'), ('no', 'o1'), ('s1', 's2'), ('w3', 's1'), w=17)
+    p.D += [(R0[0], R0[1]+RR+7, 0, 46, True)]; stiege(h); h.saeulen(); h.dach = [(bx(330, 984, 576, 1052), 'v'), (O4.buffer(17, join_style=2), 'h'), (O3.buffer(17, join_style=2), 'h'), (bx(622, 758, 712, 978), 'v'), (bx(276, 752, 630, 990), 'h')]; return h, 'innen_akademie_2', 2
+def keller():
+    h = Haus(12, True); p = h.p; r = h.r; M = cen(HOF); fackel = lambda s, x, y: (s.glow(x, y, 26, (1, .78, .4), .5), s.disc(x, y, 2.4, (1, .85, .5)), s.circ(x, y, 2.4, INK, .5))
+    r('rot', ROT, 'metall', 'ARK-034', lambda s, g: (s.glow(*R0, 80, (.45, .85, .95), .4), rohre(s, R0, 32, 106, 8), s.disc(*R0, 32, hx('#b99a68')), s.circ(*R0, 32, INK, 1.4), s.circ(*R0, 25, INK, .7), s.kristall(*R0, 14)))
+    r('nw', NW, 'dunkel', 'ARK-017', lambda s, g: ([s.regal(x, y, 50) for x in (166, 226, 286) for y in (g.bounds[1]+8, g.bounds[1]+38, g.bounds[1]+68, g.bounds[1]+98)], [s.truhe(146+k*24, g.bounds[3]-12) for k in range(4)], fackel(s, 348, g.bounds[1]+30)))
+    r('no', NO, 'dunkel', None, lambda s, g: [s.fass(g.bounds[2]-12-j*17, g.bounds[1]+20+k*18, 7) for k in range(7) for j in (0, 1)])
+    r('gart', bx(724, 262, 916, 412).difference(okt(926, Y(232), 40).buffer(16)), 'stein', 'ARK-002', lambda s, g: (lambda e: (s.boden(e, 'wasser'), s.line(e, INK, 1.6), [s.obj(Point(820+76*math.cos(a), cen(g)[1]+6+60*math.sin(a)).buffer(8, 3), hx('#a59a82')) for a in np.arange(0, 6.2, math.pi/7)], s.obj(Point(820, cen(g)[1]+6).buffer(12, 3), hx('#b7ad99')), s.kristall(820, cen(g)[1]+4, 5)))(affinity.scale(Point(820, cen(g)[1]+6).buffer(1, 32), 72, 56)))
+    r('w1', W1, 'metall', 'ARK-071', lambda s, g: (s.fill(rr(*cen(g), 66, 78), hx('#4c4a4c')), s.line(rr(*cen(g), 66, 78), hx('#c9c5b8'), 3), s.circ(*cen(g), 18, hx('#c9c5b8'), 2), s.seg(cen(g)[0]-13, cen(g)[1]-13, cen(g)[0]+13, cen(g)[1]+13, hx('#c9c5b8'), 2), [s.disc(cen(g)[0]+x*44, cen(g)[1]+y*50, 4, hx('#c9c5b8')) or s.circ(cen(g)[0]+x*44, cen(g)[1]+y*50, 4, INK, .7) for x in (-1, 1) for y in (-1, 1)]))
+    r('w2', W2, 'erde', None, lambda s, g: ([s.fass(108+k*18, g.bounds[1]+17, 7.4) for k in range(8)], [s.regal(x, g.bounds[1]+58, 50) for x in (130, 200)], [s.truhe(130+k*24, g.bounds[3]-12) for k in range(3)])); r('w3', W3, 'dunkel', None, lambda s, g: (s.runde(180, cen(g)[1], 12, 5), fackel(s, 136, g.bounds[1]+18), fackel(s, 236, g.bounds[1]+18)))
+    r('s', unary_union([SW1, SW2, pg([(90, 860), (262, 860), (262, 890), (90, 890)])]), 'dunkel', 'ARK-046', lambda s, g: (s.kreis(180, cen(g)[1]+4, 56, '#5f7f58', 5), [s.sarg(128+k*30, g.bounds[1]+27) for k in range(5)], [s.disc(180+74*math.cos(a), cen(g)[1]+4+74*math.sin(a), 3, (.75, 1, .7)) or s.glow(180+74*math.cos(a), cen(g)[1]+4+74*math.sin(a), 20, (.55, 1, .55), .5) for a in np.arange(.3, 6.4, math.tau/7)]))
+    r('hal', HALLE, 'stein', 'ARK-047', lambda s, g: ([s.bett(306+k*27, g.bounds[1]+y, 0, HAUS[(k+j) % 5][3]) for k in range(12) for j, y in enumerate((26, 92, 158, 222)) if not (j == 0 and 4 < k < 7)], [s.saeule(x, y, 7) for x in (346, 453, 560) for y in (g.bounds[1]+59, g.bounds[1]+125, g.bounds[1]+190)]))
+    r('kue', O0, 'kachel', None, lambda s, g: (s.tisch(666, cen(g)[1]-30, 80, 14, 90), [s.regal(650, y, 40, 90) for y in (g.bounds[1]+34, g.bounds[3]-34)], [s.truhe(682, g.bounds[3]-20-k*16) for k in range(3)]))
+    r('o1', O1, 'erde', 'ARK-052', lambda s, g: ([s.kristall(674+k*25+s.q.uniform(-5, 5), g.bounds[1]+30+j*38+s.q.uniform(-6, 6), s.q.uniform(5, 10), s.q.choice(['#8fd0d6', '#b3a2dc', '#9fd0b0', '#e0b0c8'])) for k in range(7) for j in (0, 1)], s.labor(746, g.bounds[3]-14, 130)))
+    r('o2', O2, 'kachel', 'ARK-003', lambda s, g: ([s.labor(690+k*62, g.bounds[1]+16, 50) for k in range(3)], [s.labor(690+k*62, g.bounds[3]-16, 50) for k in (0, 2)], s.kreis(860, cen(g)[1], 28, '#8f4a4c', 5), s.labor(734, cen(g)[1], 80)))
+    r('ring', GAL.difference(box(HOF.bounds[0], HOF.bounds[1], HOF.bounds[2], HOF.bounds[3])).difference(TT[0].buffer(14)).difference(TT[1].buffer(14)), 'dunkel', None, lambda s, g: [fackel(s, x, y) for x, y in ((290, Y(500)), (290, Y(690)), (618, Y(500)), (618, Y(690)), (370, Y(722)), (536, Y(722)), (453, Y(464)))])
+    r('sieg', okt(*M, 72), 'metall', 'ARK-036', lambda s, g: (s.kreis(*M, 50, '#3f8a96', 7), s.kristall(*M, 11))); r('schl', box(M[0]-26, M[1]+86, M[0]+26, HOF.bounds[3]-15), 'metall', 'ARK-035', lambda s, g: [s.seg(x, g.bounds[1], x, g.bounds[3], hx('#b98a4a'), 3.4) for x in (M[0]-16, M[0]+16)])
+    for k in (0, 1): r(f'tt{k}', TT[k], 'stein', None, lambda s, g: s.wendel(*cen(g), 19))
+    h.t(('nw', 'w1'), ('w1', 'w2'), ('w2', 'w3'), ('w1', 'ring'), ('w2', 'ring'), ('w3', 'ring'), ('o1', 'ring'), ('o2', 'ring'), ('no', 'o1'), ('no', 'gart'), ('gart', 'o1'), ('o1', 'o2'), ('s', 'hal'), ('kue', 'hal'), ('w3', 's'), ('sieg', 'schl'), ('schl', 'ring'))
+    p.D += [(R0[0], R0[1]+RR+7, 0, 46, True), (453, Y(747.5), 0, 40, False)]; stiege(h); return h, 'innen_akademie_k1', -1
+def fertig(h, n, f, OUT):
+    d = getattr(h, 'dach', None); t = getattr(h, 'tordach', None); h.p.titel = (450, 360); h.p.basis = erdgeschoss()[0].p.umriss(); h.p.bau(d if d is not None else t, umfeld=None if h.p.tief else umfeld); h.p.ende(n+'.webp'); raeume(h.p, 'ARK-010', f, n, OUT)
+def raeume(p, m, f, n, OUT):
+    R = OUT['maps'].setdefault(m, {'floors': {}, 'rooms': {}}); R['floors'][f] = n+'.webp'
+    for g, b, i in p.R+p.Z:
+        if i: c = g.centroid if g.contains(g.centroid) else g.representative_point(); R['rooms'].setdefault(i, []).append({'f': f, 'x': round(c.x), 'y': round(c.y), 'p': [[round(a), round(b)] for a, b in g.simplify(1.5).exterior.coords[:-1]]})
+if __name__ == '__main__':
+    import sys
+    OUT = {'maps': {}}
+    for k in sys.argv[1:] or ['keller', 'erdgeschoss', 'obergeschoss', 'dachgeschoss']: fertig(*globals()[k](), OUT)
+    print(len(OUT['maps']['ARK-010']['rooms']))

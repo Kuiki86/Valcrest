@@ -1,7 +1,7 @@
 'use strict';
 // Ortsdatenbank (orte.js): vollständig, zweisprachig, ohne überlagerte Punkte und gleichlautend mit Register, Aufdeckung und DM-Kontext.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const db=require('../data/locations/orte.js'),reveal=require('../data/locations/map-reveal.js'),map=require('../data/locations/stadtkarte.js'),dm=require('../data/locations/dm-context.js');
+const db=require('../data/locations/orte.js'),reveal=require('../data/locations/map-reveal.js'),levels=require('../data/locations/ebenen.js'),map=require('../data/locations/stadtkarte.js'),dm=require('../data/locations/dm-context.js');
 const registry=require('../data/locations/registry.json');
 const file=n=>fs.readFileSync(path.join(__dirname,'..',n),'utf8');
 const ids=db.rows.map(r=>r.id);assert.equal(new Set(ids).size,ids.length,'Kennungen eindeutig');
@@ -37,13 +37,29 @@ assert.equal(s('KIR-038'),'');assert.equal(s('KIR-038',{'KIR-038':'visited'}),''
 assert.equal(s('HAF-001'),'');assert.equal(s('HAF-001',{},{mature:true}),'open');assert.equal(s('KIR-002',{},{},true),'');
 assert.equal(s('GIL-042'),'');assert.equal(s('GIL-042',{},{},false,['GIL-042']),'open');
 assert.equal(dm.select({district:'steinbezirk',text:'Krämerei Holm'})[0].n,'Krämerei Holm');
+// Ebenen: jeder Raum der großen Gebäude und jeder Ort unter der Stadt liegt auf einer Karte, jedes Bild ist da.
+for(const [m,b] of Object.entries(levels.BAU)){
+ assert(db.get(m),m);assert.deepEqual(b.f.map(f=>f.n),[...b.f.map(f=>f.n)].sort((x,y)=>x-y));assert(b.f.some(f=>f.n===0),m+': Ebene 0');
+ for(const f of b.f){assert(fs.existsSync(path.join(__dirname,'..',f.img)),f.img);for(const l of db.LANGS)assert(f.t[l],m+': Name der Ebene fehlt in '+l)}
+ for(const r of db.rows)if(r.in===m)assert(b.r[r.id],r.id+' fehlt im Grundriss');
+ for(const [id,ps] of Object.entries(b.r)){assert(db.get(id),id);for(const p of ps)assert(b.f.some(f=>f.n===p.f)&&p.p.length>2,id)}
+}
+// The altars carry the Twelve of the Liber Duodecim (author 24.12.2026).
+{const book=JSON.parse(file('data/books/liber-duodecim/manifest.json')).chapters.map(c=>file('data/books/liber-duodecim/'+c.path).match(/^# [IVX]+ – ([^:]+):/m)[1]);assert.deepEqual(levels.BAU['KIR-004'].w.map(w=>w.t),book);assert(levels.BAU['KIR-004'].w.every(w=>levels.BAU['KIR-004'].r[w.r]))}
+for(const u of [1,2,3]){const net=levels.UNTER[-u];assert(fs.existsSync(path.join(__dirname,'..',net.img)));assert(Math.max(...net.e)<net.n.length/2);for(const r of db.rows)if(r.u===u)assert(net.o[r.id]!==undefined,r.id+' ohne Gang')}
+// Nebel: ohne Entdeckung zu, ein Besuch öffnet mehr als eine Entdeckung, zwei besuchte Nachbarn öffnen den Weg dazwischen.
+{const net=levels.UNTER[-1],n=L=>map.clear(net,L).filter(v=>v>0).length,o=(id,s)=>({r:db.get(id),s});
+ assert.equal(n([]),0);assert.equal(n([o('TIE-019','unknown')]),0);assert(n([o('TIE-019','visited')])>n([o('TIE-019','discovered')]));
+ const [a,b]=net.k.slice().sort((x,y)=>y[2].length-x[2].length)[0];assert(n([o(a,'visited'),o(b,'visited')])>n([o(a,'visited')])+n([o(b,'visited')])-n([]));}
+assert.equal(s('TIE-001'),'open');assert.equal(s('TIE-019'),'');assert.equal(s('KRH-040',{},{},true),'unknown');
+for(const id of ['STE-011','STE-012','STE-013','MES-012','HAI-004','HAI-005','HAI-006','HAI-007','GOS-108','GOS-109'])assert(db.get(id)?.x!==undefined,id+' fehlt auf der Karte');
 // Auslieferung.
 const html=require('./helpers/game-source.cjs').html(),sw=file('sw.js');
 // Wirksame Liste des Service Workers: jede Datei muss es geben, sonst lässt er sich nicht einrichten.
 const core=new Function('self','caches',sw+';return CORE')({addEventListener(){},registration:{scope:'http://x/'}},{});
 for(const p of core)assert(p==='./'||fs.existsSync(path.join(__dirname,'..',p)),p+' fehlt');
-for(const f of ['orte.js','stadtkarte.js'])assert(core.includes('data/locations/'+f),f+' fehlt im Service Worker');
-for(const f of ['orte.js','map-reveal.js','stadtkarte.js']){assert(html.includes('src="data/locations/'+f+'"'),f);assert(sw.includes('data/locations/'+f),f)}
+for(const f of ['orte.js','ebenen.js','stadtkarte.js'])assert(core.includes('data/locations/'+f),f+' fehlt im Service Worker');
+for(const f of ['orte.js','ebenen.js','map-reveal.js','stadtkarte.js']){assert(html.includes('src="data/locations/'+f+'"'),f);assert(sw.includes('data/locations/'+f),f)}
 assert(html.indexOf('locations/orte.js')<html.indexOf('locations/map-reveal.js'));
 for(const n of ['uebersicht',1,2,3,4])assert(fs.existsSync(path.join(__dirname,'../img/stadtplan_'+n+'.webp')));assert(/^<svg/.test(file('data/locations/hoehenlinien.svg')));
 for(const f of ['map-ui.js','map-projection.js','campus-map.js','depth-sea-map.js','master-map.js'])assert(!html.includes(f)&&!core.some(p=>p.endsWith('/'+f)),f+' ist abgelöst');
