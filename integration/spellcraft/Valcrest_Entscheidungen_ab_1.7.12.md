@@ -1857,3 +1857,19 @@ Tests: `mastery-regression.cjs`, `unvollendetes-vermaechtnis-browser.cjs` (echte
 Selbst festgelegt (bitte prüfen): die zehn Flüstertexte, der kurze Text vor dem Befragen, Farben und Symbole.
 
 Tests: `nexus-vollbild-browser.cjs` (320 und 390 Pixel, Querformat, Rechner, iPad), `native-nexus-story-browser.cjs`, `browser_nexus_gestures.py`, `arcane-source-pin.contract.cjs`.
+
+## 139 · Alle 123 Lehren als ganze Seite (24.12.2026, Wunsch des Autors 00:33)
+
+„Nach diesem Vorgehen bitte alle Lehren des Magiers einmal korrigieren und durchgucken, UI anpassen.“
+
+- Forschungswerkstatt, Übung, Vorlesung und Prüfung füllen die ganze Seite. Das Bild steht oben, „Prüfen“ ist immer sichtbar. Nur die Regler darunter scrollen, wenn eine Lehre viele davon hat.
+- **Flüstern:** Die Aufgabe erscheint kurz als Gedanke über dem Bild und bleibt als kurzer Auftrag darunter stehen.
+- **Klare Aufgaben:** Fast alle Aufgabentexte sind neu geschrieben, mit denselben Zahlen und Bedingungen. Der ursprüngliche Wortlaut steht in der Prüfung unter „Buch“. Werte, die im Bild stehen, wiederholt der Text nicht immer.
+- Zahlen erscheinen mit Komma und gerundet, Schalter heißen „nein/ja“ statt „0/1“, ausgewählte Knöpfe sind lesbar. Beschriftungen in den Bildern sind auf dem Handy größer.
+- Eine Lehre beginnt mit der Übung. Die Vorlesung ist eine eigene Leseseite hinter „Lesen“. Den Rat des Lehrmeisters gibt es weiterhin in drei Stufen, hinter „Rat“.
+- **Werkstattliste:** Zeit, Mana, Material, Erfahrung und Verlust stehen als farbige Zeichen auf der Karte. Der vollständige Text bleibt für Vorleseprogramme erhalten.
+- Aufgaben, Lösungen, Kosten, Prüfung, Belohnung und Speicherung sind unverändert. Der Lehrkern ist nicht angefasst. Das Admin-Labor behält seine Ansicht.
+
+Selbst festgelegt (bitte prüfen): alle neu formulierten Aufgabentexte, der Start mit der Übung statt der Vorlesung, Farben und Zeichen der Kosten.
+
+Tests: `lehren-vollbild-browser.cjs` (123 Aufgabentexte in je 40 Varianten; 123 Lehren bei 390 und 320 Pixel und im Querformat; der echte Weg durch das Spiel auf Handy, Rechner und iPad), `hosted-arcane-browser.contract.py`, `admin-research-browser.cjs`.
