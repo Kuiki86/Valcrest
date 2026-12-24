@@ -2059,3 +2059,15 @@ Benannte Figuren haben fast alle ein eigenes Porträt. Die vom Autor gelieferten
 - Vier weitere Bilder tragen eine Künstlersignatur und sind bis zur Klärung der Nutzungsrechte nicht im Repository.
 
 Selbst festgelegt (bitte prüfen): welches Bild zu welcher Rolle gehört.
+
+## 152 · Mehr Gesichter, zweite Runde (24.12.2026, Autor 23:06: „Wieder ein paar portraits … für gegner und charaktere von valcrest“)
+
+Vierzehn weitere Bilder nach dem Muster von 151; laut Autor mit KI erzeugt.
+
+- **Leute:** Jäger, zwei Handwerker, Dieb, Assassine, Adliger und Wache.
+- **Gegner:** Magier, zwei Meuchler, Vampir und drei Untote. Skelette behalten das gepanzerte Skelett, Zombies, Ghule und Wiedergänger bekommen die neuen Bilder.
+- In einer Gruppe wechseln sich die Bilder ab. Womit ein Kampf beginnt, wechselt von Kampf zu Kampf, bleibt innerhalb des Kampfes aber gleich.
+- Das Gesicht einer Person wird beim ersten Anzeigen gespeichert (`face`). Kommen später Bilder dazu, ändert sich niemand.
+- Sechs gelieferte Bilder sind bis zur Klärung der Nutzungsrechte nicht im Repository (zwei signiert, ein Verkaufsfoto eines Drucks, drei wirken wie gemalte Künstlerbilder).
+
+Selbst festgelegt (bitte prüfen): welches Bild zu welcher Rolle gehört.
