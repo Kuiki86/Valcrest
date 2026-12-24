@@ -475,7 +475,7 @@ function heroView(){const h=H(),o=O(),m=M(),p=h.pend;
  if(p.core){const av=Object.keys(CORES).filter(c=>!h.cores.includes(c)&&plainCore(c));pend+=`<p><b>Neuer Zauberkern:</b></p><div class="pick">${av.map(c=>`<button data-a="learnCore" data-v="${c}">${CORES[c].n} <span class="small mute">${CORES[c].sc}</span></button>`).join('')}</div>`}
  const path=h.path!=null?PATHS[h.origin][h.path][0]+(h.sub!=null?' · '+PATHS[h.origin][h.path][1][h.sub][0]:''):'ab Stufe 2';
  // Name, Klasse, Stufe und EP stehen schon in der Kopfzeile; hier nur, was dort fehlt.
- return`<p class="mute hero-lead" style="margin:0 0 10px">${esc(o.n)} · Pfad: ${esc(path)}</p>
+ return`<p class="mute hero-lead" style="margin:0 0 10px">${esc(o.n)} · Pfad: ${esc(path)}${typeof wegName==='function'&&wegName()?' · '+esc(wegName()):''}</p>
  ${pend?`<div class="card" style="border-color:var(--hex);margin-bottom:12px"><h3>Stufenaufstieg</h3>${pend}</div>`:''}
  <div class="htabs">${[['werte','Werte'],['figur','Inventar'],['talente','Talente'],['welt','Welt'],['opt','Optionen']].filter(([k])=>k!=='talente'||unl('talente')).map(([k,n])=>`<button class="${(U.htab||'werte')===k?'on':''}" data-a="htab" data-v="${k}">${n}${k==='talente'&&((h.tDisc||[]).length||p.attr)?' •':''}</button>`).join('')}</div>
  <div class="hsec" ${U.htab==='figur'?'':'hidden'}>${U.htab==='figur'?`<div class="card vc-inventory-layout vc-adaptive-inventory"><span class="vc-panel-ornaments" aria-hidden="true"><i></i><i></i><i></i><i></i></span><section>${figurView()}</section><section>${invView()}</section>${vcActiveBonuses()}</div>${vcWardrobeBag()}`:''}</div>
