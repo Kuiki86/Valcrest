@@ -14,8 +14,11 @@ Orte, Namen und Übersetzungen stehen **nicht** im Bild, sondern in `data/locati
 
 ## Innenkarten und Ebenen unter der Stadt (`innen/`)
 
-- `gebaeude.py` zeichnet die Stockwerke von Schloss Valcrest, Tempel der Zwölf Götter und Magierakademie. Räume stehen dort als Daten: Umriss, Boden, Kennung aus `orte.js`, Einrichtung. Wände und Türen entstehen daraus.
-- `unter.py ../../..` zeichnet Kanalisation, Katakomben und Ruinen. Die Kanäle folgen den Straßen aus `stadt.pkl`. Die Gangpunkte landen in `unter.json`.
-- `ebenen.py` schreibt aus beidem `data/locations/ebenen.js`. Die WebP-Bilder kommen nach `img/`.
+- `stil.py` ist die Zeichenhand: gealtertes Pergament, Tusche, Zinnenmauern mit Tiefe, Fels, Bäume, Dächer. Es baut auf `kit.py` und `plan.py` auf.
+- `akademie.py` zeichnet die vier Stockwerke der Magierakademie, `gebaeude.py` Schloss Valcrest und den Tempel der Zwölf Götter und danach alles zusammen. Räume stehen als Daten da: Umriss, Boden, Kennung aus `orte.js`, Einrichtung. Wände und Türen entstehen daraus.
+- `unter.py ../../..` zeichnet Kanalisation, Katakomben und Ruinen. Die Kanäle folgen den Haupt- und Nebenstraßen aus `stadt.pkl`. `LAGE` hält fest, unter welchem Viertel ein Ort liegt. Die Einrichtung der Kammern steht in `kammern.py`.
+- `ebenen.py [Ordner]` schreibt aus `gebaeude.json` und `unter.json` die Datei `data/locations/ebenen.js`. Die WebP-Bilder kommen nach `img/`. Die Schriftrolle bleibt im Bild leer, das Spiel setzt den Namen in der gewählten Sprache ein.
+
+`../grenzen.py <Repo>` berechnet aus den Häuserblöcken die gestrichelten Stadtteilgrenzen (`data/locations/stadtteile.svg`).
 
 Der Nebel ist kein Bild. `stadtkarte.js` berechnet ihn aus den entdeckten Orten und speichert nichts.
