@@ -58,10 +58,13 @@ function build(){const box=$('[data-vk-marks]');if(!box)return;const db=P(),all=
  if(surface())for(const[k,d]of Object.entries(db.DISTRICTS))if(k!=='tiefe'){const e=events('d',k);h+='<div role="button" tabindex="0" class="vk-dist" data-vk="district" data-v="'+k+'"'+(e.length?' title="'+esc(say(e))+'" aria-label="'+esc(db.pick(d.n)+': '+say(e))+'"':'')+'>'+esc(db.pick(d.n))+(e.length?'<b class="vk-bang" aria-hidden="true">!</b>':'')+'</div>'}
  const L=all.filter(o=>!st.kind||o.r.a===st.kind).flatMap(o=>spots(o.r).map(p=>({...o,p}))).sort((a,b)=>a.r.e-b.r.e);
  for(const{r,s}of L){const c=db.KINDS[r.a]?.c||'#6f6242',ev=events('id',r.id);h+='<div role="button" tabindex="0" class="vk-m vk-e'+r.e+(s==='unknown'?' vk-un':s==='blocked'?' vk-bl':s==='rumored'?' vk-ru':'')+(st.map?' vk-room':ev.length?' vk-ev':'')+'" data-geo-place="'+r.id+'" style="--c:'+c+'" title="'+esc(db.pick(r.n)+(ev.length?': '+say(ev):''))+'">'+icon(ev[0]?.a||r.a)+'<span>'+esc(db.pick(r.n))+'</span></div>'}
+ const W=st.map?(LV().BAU[st.map].w||[]).filter(w=>w.f===st.f&&all.some(o=>o.r.id===w.r&&o.s!=='rumored')):[];   // Altarnamen und Ähnliches, erst wenn der Raum bekannt ist
+ for(const w of W)h+='<div class="vk-word">'+esc(w.t)+'</div>';
  if(!surface())h+='<div class="vk-title">'+esc(st.map?db.name(st.map):db.text('u'+-st.f))+'</div>';
  box.innerHTML=h;const el=box.children;let i=0;
  if(surface())for(const[k,d]of Object.entries(db.DISTRICTS))if(k!=='tiefe')marks.push({t:'d',x:d.x,y:d.y,el:el[i++]});
- for(const{r,p}of L){const m={t:'m',id:r.id,e:r.e,ev:!st.map&&events('id',r.id).length>0,x:p.x,y:p.y,el:el[i++]};if(st.map){const X=p.p.map(q=>q[0]),Y=p.p.map(q=>q[1]),n=db.pick(r.n);m.room=[Math.max(...X)-Math.min(...X),Math.max(...Y)-Math.min(...Y),Math.max(...n.split(/[ -]/).map(w=>w.length)),n.length]}marks.push(m)}
+ for(const{r,p}of L){const m={t:'m',id:r.id,e:r.e,ev:!st.map&&events('id',r.id).length>0,x:p.x,y:p.y,el:el[i++]};if(st.map){const X=p.p.map(q=>q[0]),Y=p.p.map(q=>q[1]),n=db.pick(r.n);m.room=[...(p.w||[Math.max(...X)-Math.min(...X),Math.max(...Y)-Math.min(...Y)]),Math.max(...n.split(/[ -]/).map(w=>w.length)),n.length]}marks.push(m)}
+ for(const w of W)marks.push({t:'w',x:w.x,y:w.y,el:el[i++]});
  if(!surface()){const s=(st.map?LV().BAU[st.map]:LV().UNTER[st.f]).s,e=el[i];marks.push({t:'s',x:s[0],y:s[1]+2,sw:s[2],n:e.textContent.length,el:e})}
  for(const m of marks){const b=m.el.getBoundingClientRect();m.w=b.width;m.h=b.height;if(m.t==='m')m.lw=m.el.lastChild.getBoundingClientRect().width}
  fog(all);const hint=$('[data-vk-hint]');if(hint)hint.textContent=(st.opt.admin?T('draft')+'. ':'')+T(st.map?'inhint':st.f?'under':'hint');
@@ -91,6 +94,7 @@ function paint(){raf=0;const pl=$('[data-vk-plane]');if(!pl||!size)return;clamp(
  const u=size/1000*st.k,taken=[],hit=(a)=>taken.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]),top=!!(st.kind||!surface());
  const order=marks.slice().sort((a,b)=>(b.id===st.sel)-(a.id===st.sel)||(b.ev===true)-(a.ev===true)||(a.t==='m')-(b.t==='m')||(a.e||0)-(b.e||0));
  for(const m of order){const x=st.x+m.x*u,y=st.y+m.y*u;let on=x>-30&&y>-30&&x<size+30&&y<size*RATIO+30,lab=false;const s=m.id===st.sel;
+  if(m.t==='w'){const f=Math.min(12*u,17);m.el.style.display=on&&f>=6.6?'':'none';m.el.style.fontSize=f.toFixed(1)+'px';m.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-50%)';continue}
   if(m.t==='s'){m.el.style.fontSize=(Math.min(34,m.sw*.84/(m.n*.66))*u).toFixed(2)+'px';m.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-50%)';continue}
   if(m.room){   // Raumname als Kartenschrift: so groß, wie er in den Raum passt; sonst nur ein Punkt
    const[w,h,word,len]=m.room,W=w*u*.94;let f=Math.min(26*u,W/(word*.53),18);while(f>6&&Math.ceil(len*.5*f/W)*f*1.1>h*u*.86)f*=.94;const dot=f<6.6;m.el.classList.toggle('dot',dot);m.el.classList.toggle('sel',s);m.el.style.display=on?'':'none';m.el.style.width=dot?'':W.toFixed(1)+'px';m.el.style.fontSize=f.toFixed(1)+'px';m.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-50%)';continue}

@@ -44,6 +44,8 @@ for(const [m,b] of Object.entries(levels.BAU)){
  for(const r of db.rows)if(r.in===m)assert(b.r[r.id],r.id+' fehlt im Grundriss');
  for(const [id,ps] of Object.entries(b.r)){assert(db.get(id),id);for(const p of ps)assert(b.f.some(f=>f.n===p.f)&&p.p.length>2,id)}
 }
+// The altars carry the Twelve of the Liber Duodecim (author 24.12.2026).
+{const book=JSON.parse(file('data/books/liber-duodecim/manifest.json')).chapters.map(c=>file('data/books/liber-duodecim/'+c.path).match(/^# [IVX]+ – ([^:]+):/m)[1]);assert.deepEqual(levels.BAU['KIR-004'].w.map(w=>w.t),book);assert(levels.BAU['KIR-004'].w.every(w=>levels.BAU['KIR-004'].r[w.r]))}
 for(const u of [1,2,3]){const net=levels.UNTER[-u];assert(fs.existsSync(path.join(__dirname,'..',net.img)));assert(Math.max(...net.e)<net.n.length/2);for(const r of db.rows)if(r.u===u)assert(net.o[r.id]!==undefined,r.id+' ohne Gang')}
 // Nebel: ohne Entdeckung zu, ein Besuch öffnet mehr als eine Entdeckung, zwei besuchte Nachbarn öffnen den Weg dazwischen.
 {const net=levels.UNTER[-1],n=L=>map.clear(net,L).filter(v=>v>0).length,o=(id,s)=>({r:db.get(id),s});

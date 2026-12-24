@@ -68,7 +68,8 @@ def palast():
     ts = [p.raum(kreis(x, y, 54), 'stein', None, lambda s, g: s.wendel(*cen(g), 34)) for x, y in T4]; wt = [p.raum(kreis(x, 400, 26), 'stein', None, lambda s, g: s.wendel(*cen(g), 20)) for x in (333, 667)]
     p.tuer(harch, rarch); p.tuer(wt[0], rarch, 12); p.tuer(wt[1], rarch, 12); [p.raum(kreis(x, y, 24), 'stein', None, lambda s, g: s.wendel(*cen(g), 17)) for x, y in ERKER]; p.basis = BURG; p.bau(dach, umfeld=lambda s, a: (schlossberg(s, a), schlosshof(s))); fertig(p, 'KRH-002', 2, 'innen_schloss_2')
 # ==================================================================== Tempel der Zwölf Götter
-AL = ['#e8b93a', '#5f7fb8', '#d0632e', '#5f8f45', '#2f7f93', '#a3303a', '#c76a9a', '#8a6fc0', '#5b5566', '#c9a24a', '#4f9a7a', '#7fb8d8']
+# the Twelve of the Liber Duodecim, in the order of its chapters, clockwise from the north; colour after their sign
+GOETTER = [('Aurelion', '#e8b93a'), ('Sophyria', '#4f6fb0'), ('Valerius', '#a3303a'), ('Amarythia', '#d07a9a'), ('Lucerian', '#f0dc8a'), ('Sylvaria', '#4b7134'), ('Virentia', '#94b35a'), ('Ferron', '#c8652a'), ('Thalor', '#2f7f93'), ('Mercalion', '#7a5fb0'), ('Vesperia', '#b5482a'), ('Morthalion', '#4b4650')]; AL = [k for _, k in GOETTER]
 def tempel():
     cx, cy = 500, 540
     def saeulen(p, r=374, ry=452):
@@ -115,4 +116,5 @@ def tempel():
 if __name__ == '__main__':
     import akademie
     palast(); tempel(); [akademie.fertig(*getattr(akademie, k)(), OUT) for k in ('keller', 'erdgeschoss', 'obergeschoss', 'dachgeschoss')]
+    OUT['maps']['KIR-004']['worte'] = [{'f': 0, 'r': 'KIR-019', 't': n, 'x': round(500+124*math.cos(math.radians(k*30-90))), 'y': round(540+124*math.sin(math.radians(k*30-90)))} for k, (n, _) in enumerate(GOETTER)]; OUT['maps']['KIR-004']['rooms']['KIR-019'][0]['w'] = [150, 110]
     OUT['maps']['ARK-010']['schild'] = [450, 48, 360]; json.dump(OUT, open('gebaeude.json', 'w'))
