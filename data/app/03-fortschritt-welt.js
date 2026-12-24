@@ -1392,7 +1392,11 @@ function tierFx(m){const s=tierDa();if(!s)return;const h=TIE.hilfe(s);if(h)m.che
 function tierKommt(c){if(!c?.g)return;if(c.duel||c.rc11Vision){const a=tierUnit(c);if(a){allyRemove(c,a);U.mc=null}return}if(c.tierDa)return;const s=tierDa();if(!s||U.sim)return;const z=spellcraftConstructCell(c);if(!z)return;c.tierDa=1;
  const o=s.art==='falke'?{...TIE.FALKE,ac:13,atk:2+Math.floor(H().level/3)}:spellcraftSummonOriginal(s.art==='baer'?'bear':'wolf'),p=TIE.prozent(s)/100,hp=Math.max(1,Math.round(o.hp*p));
  allyAdd(c,{kind:'tier',art:'tier:'+s.art,name:s.name,x:z[0],y:z[1],hp,max:hp,ac:o.ac,atk:o.atk+(s.art==='wolf'&&TIE.rang(s)>=3?2:0),movement:o.movement});U.mc=null}
-function tierSchritt(c,a,t,n){for(let i=0;i<n;i++){if(spellcraftAdj(a,t))return;const d=(x,y)=>Math.max(Math.abs(x-t.x),Math.abs(y-t.y)),z=gNb(a.x,a.y).filter(([x,y])=>gFree(x,y)).sort((p,q)=>d(...p)-d(...q))[0];if(!z||d(...z)>=d(a.x,a.y))return;const von=[a.x,a.y];[a.x,a.y]=z;if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',von,z,a.sz||1,a)}}
+// Shortest way round crates and figures; if the target is walled in, as near as possible.
+function tierSchritt(c,a,t,n){if(spellcraftAdj(a,t))return;const d=(x,y)=>Math.max(Math.abs(x-t.x),Math.abs(y-t.y)),nah=(x,y)=>d(x,y)<=Math.max(1,t.sz||1)&&spellcraftAdj({x,y},t),von=new Map([[gk(a.x,a.y),null]]),q=[[a.x,a.y]];let ziel=null,best=[a.x,a.y];
+ for(let i=0;i<q.length&&!ziel;i++){const [x,y]=q[i];if(i&&nah(x,y)){ziel=q[i];break}if(d(x,y)<d(...best))best=q[i];for(const z of gNb(x,y).sort((p,r)=>d(...p)-d(...r)))if(!von.has(gk(...z))&&gFree(...z)){von.set(gk(...z),q[i]);q.push(z)}}
+ const weg=[];for(let z=ziel||best;z&&(z[0]!==a.x||z[1]!==a.y);z=von.get(gk(...z)))weg.unshift(z);
+ for(const z of weg.slice(0,n)){const alt=[a.x,a.y];[a.x,a.y]=z;if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',alt,z,a.sz||1,a)}}
 function tierBiss(c,a,t,s,st){const r0=1+rnd(20),r=st.blind?Math.min(r0,1+rnd(20)):r0,rg=TIE.rang(s);if(r===1||r!==20&&r+a.atk<t.ac){clog(`${a.name} verfehlt ${t.name}.`);return}
  const w=s.art==='wolf'?[2,6]:s.art==='baer'?TIE.BAER_WURF:TIE.FALKE.dice;hitEnemy(t,Math.max(1,Math.round((dice(w[0],w[1])+Math.floor(H().level/5))*TIE.prozent(s)/100)),'phys',{src:a.name});if(t.hp<=0)return;
  if(s.art==='wolf'&&rg>=4){spellcraftEnemyWrite(t,'bleeding','max',2);clog(`${t.name} blutet.`)}
@@ -1400,7 +1404,7 @@ function tierBiss(c,a,t,s,st){const r0=1+rnd(20),r=st.blind?Math.min(r0,1+rnd(20
  if(s.art==='baer'&&rg>=3){const q=spellcraftPlagueResists(t,Math.min(4,rg));if(!q.resisted&&enemyApplyControlAware(t,'stunned',1,null,'set'))clog(`${a.name} wirft ${t.name} um (${q.txt}).`)}}
 function tierHandelt(c,a,st={}){const s=tier();if(!s||!c.g)return;const held={x:c.g.h[0],y:c.g.h[1]},mv=st.slow?Math.max(1,Math.floor(a.movement/2)):a.movement,cmd=s.befehl;U.mc=null;let t=null;
  if(cmd==='follow'||cmd==='protect')tierSchritt(c,a,held,mv);
- if(cmd==='attack'){t=target()&&target().hp>0?target():alive()[0];if(t)tierSchritt(c,a,t,mv)}else if(cmd==='protect')t=alive().find(e=>dHero(e)<=1&&spellcraftAdj(a,e));else if(cmd==='hold')t=alive().find(e=>spellcraftAdj(a,e));
+ if(cmd==='attack'){t=target()&&target().hp>0?target():alive()[0];if(t)tierSchritt(c,a,t,mv);if(t&&!spellcraftAdj(a,t))t=alive().find(e=>spellcraftAdj(a,e))}else if(cmd==='protect')t=alive().find(e=>dHero(e)<=1&&spellcraftAdj(a,e));else if(cmd==='hold')t=alive().find(e=>spellcraftAdj(a,e));
  if(s.art==='falke'){for(const e of alive())if(e.veil&&!e.scInsight?.veil){(e.scInsight??={}).veil=true;clog(`${a.name} kreist über ${e.name}: ${spellcraftVeilText(e)}.`)}const z=target()&&target().hp>0?target():alive()[0];if(z&&TIE.markiert(s,c.round)){spellcraftEnemyWrite(z,'marked','max',2);clog(`${a.name} zeigt dir die Schwachstelle von ${z.name}: markiert.`)}}
  if(t&&spellcraftAdj(a,t))tierBiss(c,a,t,s,st)}
 function tierSieg(c,ch){const s=tier();if(!s||!tierUnit(c)||S.flags.tierKampf===S.day)return;S.flags.tierKampf=S.day;S.lanze.tier=TIE.naeher(s,TIE.KAMPF);ch.push([`+${TIE.KAMPF} Bindung ${s.name}`,1])}
