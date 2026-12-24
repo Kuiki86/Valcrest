@@ -32,14 +32,27 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    const saved=()=>page.evaluate(()=>JSON.stringify([S.loc,S.min,S.day,S.scene,S.mapDiscovery,S.locationKnowledge,S.inv.items.length]));
    const before=await saved();
    const find=async q=>{await page.fill('[data-vk-find]',q);await page.locator('[data-vk-go]').first().click();return page.locator('.vk-card strong').innerText()};
-   assert.equal(await find('Lumpen'),'Lumpenmarkt');
+   assert.equal(await find('Lumpenm'),'Lumpenmarkt');
    await page.evaluate(()=>{localStorage.setItem('valcrest.dmLang','en');render()});
    await page.waitForFunction(()=>document.querySelector('.vk-card strong')?.textContent==='Rag Market');
    assert.equal(await find('Hospital der Kirche'),'Hospital of the Twelve','old German names still lead to the place');
    await page.evaluate(()=>{localStorage.setItem('valcrest.dmLang','de');render()});
-   await page.locator('[data-vk="layer"][data-v="1"]').click();
-   await page.waitForFunction(()=>document.querySelector('.vk-view.deep .vk-tunnel path'));
-   await page.locator('[data-vk="layer"][data-v="0"]').click();
+   // Levels: round buttons, fog over everything undiscovered, floor plans of the great buildings.
+   assert.deepEqual(await page.locator('.vk-fl').allInnerTexts(),['−3','−2','−1','0']);
+   await page.locator('.vk-fl[data-v="-1"]').click();
+   const mist=(x,y)=>page.evaluate(([x,y])=>document.querySelector('.vk-fog').getContext('2d').getImageData(x/2,y/2,1,1).data[3],[x,y]);
+   assert.equal(await page.locator('.vk-fname').innerText(),'Kanalisation');
+   assert(await mist(180,1122)<40,name+': the entrance lies open');assert(await mist(600,300)>240,name+': the rest lies in fog');
+   assert.equal(await page.locator('[data-geo-place="TIE-019"]').count(),0,'nothing under the fog is named');
+   await page.locator('[data-vk-lift]').check();assert.equal(await page.locator('[data-geo-place="TIE-019"]').count(),1);assert.equal(await page.locator('.vk-fog').isVisible(),false);await page.locator('[data-vk-lift]').uncheck();
+   await page.selectOption('[data-vk-map]','ARK-010');
+   assert.deepEqual(await page.locator('.vk-fl').allInnerTexts(),['−1','0','+1','+2']);
+   for(const n of ['-1','1','2','0']){await page.locator('.vk-fl[data-v="'+n+'"]').click();await page.waitForFunction(()=>{const i=document.querySelector('.vk-base img');return i?.complete&&i.naturalWidth>1000})}
+   await page.selectOption('[data-vk-map]','');
+   await find('Schloss Valcrest');await page.locator('.vk-card [data-vk="open"]').click();
+   assert.equal(await page.locator('[data-vk-map]').inputValue(),'KRH-002');
+   assert(await mist(500,400)>240,name+': an undiscovered room lies in fog');assert(await mist(430,850)<10,name+': the courtyard does not');
+   await page.selectOption('[data-vk-map]','');
    await page.locator('[data-vk="in"]').click();
    await page.waitForFunction(()=>ValcrestCityMap.state.k>1.5);
    assert.equal(await saved(),before,name+': the map never writes the save');

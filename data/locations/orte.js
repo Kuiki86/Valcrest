@@ -234,6 +234,7 @@ const rows=[
 {"id":"MES-021","d":"messing","a":"industrie","e":3,"n":{"de":"Kristallraffinerie","en":"Crystal Refinery"},"x":863.1,"y":543.7,"h":52},
 {"id":"MES-007","d":"messing","a":"industrie","e":3,"n":{"de":"Vells Hextech-Produktionsanlagen","en":"Vell's Hextech Works"},"x":821.4,"y":526.8,"h":59},
 {"id":"MES-008","d":"messing","a":"industrie","e":4,"n":{"de":"Resonatoranlage","en":"Resonator Plant"},"in":"MES-007","h":59},
+{"id":"MES-012","d":"messing","a":"ruine","e":3,"n":{"de":"Sabotierte Industrieanlage","en":"Sabotaged Works"},"x":799,"y":561,"h":50},
 {"id":"MES-106","d":"messing","a":"magie","e":2,"n":{"de":"Hextech-Labor der Messinggilde","en":"Brass Guild Hextech Laboratory"},"x":834.2,"y":606.8,"h":44},
 {"id":"MES-107","d":"messing","a":"industrie","e":1,"n":{"de":"Hexgate-Großbaustelle","en":"Hexgate Construction Site"},"x":886,"y":782,"h":21},
 {"id":"MES-033","d":"messing","a":"ruine","e":3,"n":{"de":"Verlassene Waffenfabrik","en":"Abandoned Arms Factory"},"x":768.0,"y":855.2,"h":22},
@@ -272,6 +273,9 @@ const rows=[
 {"id":"STE-008","d":"steinbezirk","a":"wohnen","e":3,"n":{"de":"Maras Wohnhaus","en":"Mara's House"},"x":185.8,"y":560.8,"h":52},
 {"id":"STE-009","d":"steinbezirk","a":"wohnen","e":3,"n":{"de":"Wohnbereiche der Veteranen","en":"Veterans' Quarters"},"x":173.8,"y":797.6,"h":35},
 {"id":"STE-007","d":"steinbezirk","a":"wohnen","e":3,"n":{"de":"Wohnhäuser und Wohnhöfe","en":"Homes and Courtyards"},"x":232.8,"y":814.0,"h":35},
+{"id":"STE-011","d":"steinbezirk","a":"ruine","e":3,"n":{"de":"Anlage der neun Türen","en":"Hall of Nine Doors"},"x":329,"y":770,"h":42},
+{"id":"STE-012","d":"steinbezirk","a":"ruine","e":3,"n":{"de":"Historisches Turmfundament","en":"Old Tower Foundation"},"x":129,"y":719,"h":41},
+{"id":"STE-013","d":"steinbezirk","a":"ruine","e":3,"n":{"de":"Historische Grenzsteine","en":"Old Boundary Stones"},"x":236,"y":850,"h":33},
 {"id":"STE-108","d":"steinbezirk","a":"platz","e":1,"n":{"de":"Westtor","en":"West Gate"},"x":106,"y":640,"h":45},
 {"id":"STE-014","d":"steinbezirk","a":"platz","e":2,"n":{"de":"Platz der vier Brunnen","en":"Four Fountains Square"},"x":170,"y":694,"h":42},
 {"id":"STE-034","d":"steinbezirk","a":"platz","e":3,"n":{"de":"Platz der Wanderbarden","en":"Wandering Bards' Square"},"x":240.7,"y":786.3,"h":37},
@@ -378,6 +382,8 @@ const rows=[
 {"id":"GOS-031","d":"gosse","a":"ruine","e":5,"n":{"de":"Flüsterbrunnen","en":"Whispering Well"},"x":266.5,"y":1027.6,"h":11},
 {"id":"GOS-049","d":"gosse","a":"ruine","e":5,"n":{"de":"Untergrunddruckerei","en":"Underground Press"},"x":465.8,"y":1032.9,"h":7},
 {"id":"GOS-012","d":"gosse","a":"ruine","e":5,"n":{"de":"Versteck des Informanten","en":"Informant's Hiding Place"},"x":376.9,"y":924.6,"h":21},
+{"id":"GOS-108","d":"gosse","a":"platz","e":1,"n":{"de":"Lumpentor","en":"Rag Gate"},"x":199,"y":878,"h":28},
+{"id":"GOS-109","d":"gosse","a":"platz","e":1,"n":{"de":"Rattentor","en":"Rat Gate"},"x":487,"y":891,"h":30},
 {"id":"HAF-009","d":"hafen","a":"gast","e":1,"n":{"de":"Taverne Rote Sirene","en":"The Red Siren Tavern"},"x":705.0,"y":1002.4,"h":8},
 {"id":"HAF-101","d":"hafen","a":"gast","e":2,"n":{"de":"Herberge Zur Koje","en":"The Bunk Hostel"},"x":741.2,"y":1010.6,"h":7},
 {"id":"HAF-102","d":"hafen","a":"gast","e":2,"n":{"de":"Kneipe Zum Letzten Anker","en":"The Last Anchor"},"x":718.7,"y":1037.7,"h":5},
@@ -444,6 +450,10 @@ const rows=[
 {"id":"HAI-103","d":"hain","a":"platz","e":1,"n":{"de":"Hainpforte","en":"Grove Gate"},"x":138,"y":244,"h":88},
 {"id":"HAI-019","d":"hain","a":"platz","e":3,"n":{"de":"Pfad der stillen Schritte","en":"Path of Quiet Steps"},"x":213.5,"y":329.2,"h":80},
 {"id":"HAI-001","d":"hain","a":"natur","e":1,"n":{"de":"Heiliger Hain","en":"Sacred Grove"},"x":184,"y":304,"h":81},
+{"id":"HAI-004","d":"hain","a":"ruine","e":3,"n":{"de":"Anlagen am Hain","en":"Stones by the Grove"},"x":244,"y":421,"h":73},
+{"id":"HAI-005","d":"hain","a":"natur","e":3,"n":{"de":"Bereiche verdorrter Vegetation","en":"Withered Ground"},"x":161,"y":241,"h":85},
+{"id":"HAI-006","d":"hain","a":"natur","e":3,"n":{"de":"Gärtnerische Beobachtungsstellen","en":"Gardeners’ Lookouts"},"x":250,"y":247,"h":93},
+{"id":"HAI-007","d":"hain","a":"ruine","e":5,"n":{"de":"Fluchtroute in Richtung Hain","en":"Escape Route to the Grove"},"x":189,"y":329,"h":79},
 {"id":"HAI-008","d":"hain","a":"natur","e":2,"n":{"de":"Baum der ersten Wurzeln","en":"Tree of the First Roots"},"x":194,"y":268,"h":85},
 {"id":"HAI-016","d":"hain","a":"natur","e":2,"n":{"de":"Bienenhain","en":"Bee Grove"},"x":147.2,"y":305.1,"h":80},
 {"id":"HAI-010","d":"hain","a":"natur","e":2,"n":{"de":"Garten der Jahreszeiten","en":"Garden of the Seasons"},"x":272.0,"y":357.5,"h":82},
@@ -515,10 +525,11 @@ const TEXT={
  title:{de:'Stadtkarte',en:'City Map'},draft:{de:'Vorschau für admin_dev · Reisen weiterhin je Stadtteil',en:'Preview for admin_dev · travel still by district'},
  city:{de:'Stadt',en:'City'},u1:{de:'Kanalisation',en:'Sewers'},u2:{de:'Katakomben',en:'Catacombs'},u3:{de:'Ruinen der Alten',en:'Ruins of the Ancients'},
  heights:{de:'Höhenlinien',en:'Contour lines'},all:{de:'Alle Orte zeigen (admin)',en:'Show all places (admin)'},kinds:{de:'Alle Arten',en:'All kinds'},find:{de:'Ort suchen',en:'Find a place'},none:{de:'Kein bekannter Ort passt dazu.',en:'No known place matches.'},
- whole:{de:'Ganze Stadt',en:'Whole city'},zoomIn:{de:'Näher heran',en:'Zoom in'},zoomOut:{de:'Weiter weg',en:'Zoom out'},close:{de:'Schließen',en:'Close'},
+ whole:{de:'Ganze Karte',en:'Whole map'},zoomIn:{de:'Näher heran',en:'Zoom in'},zoomOut:{de:'Weiter weg',en:'Zoom out'},close:{de:'Schließen',en:'Close'},
  height:{de:'{h} m über dem Hafen',en:'{h} m above the harbour'},rooms:{de:'Im Gebäude',en:'Inside'},hidden:{de:'Weitere Räume sind noch unentdeckt.',en:'More rooms remain undiscovered.'},inside:{de:'Gehört zu: {p}',en:'Part of: {p}'},
  go:{de:'Zum Stadtteil gehen · {m} Min.',en:'Go to this district · {m} min.'},here:{de:'Du bist in diesem Stadtteil.',en:'You are in this district.'},rumored:{de:'Nur ein Hinweis',en:'Only a hint'},discovered:{de:'Entdeckt',en:'Discovered'},visited:{de:'Besucht',en:'Visited'},mapped:{de:'Kartiert',en:'Mapped'},open:{de:'Allgemein bekannt',en:'Common knowledge'},unknown:{de:'Noch unentdeckt',en:'Undiscovered'},blocked:{de:'Gesperrt',en:'Closed'},
- noplace:{de:'Ohne festen Punkt',en:'Without a fixed position'},hint:{de:'Ziehen zum Verschieben, zwei Finger zum Zoomen. Beim Heranzoomen erscheinen mehr Orte.',en:'Drag to move, pinch to zoom. More places appear as you zoom in.'},under:{de:'Unter der Stadt sind nur Orte eingezeichnet, die du schon kennst.',en:'Below the city, only places you already know are shown.'},de:{de:'Im Spiel: {n}',en:'In the game: {n}'}};
+ noplace:{de:'Ohne festen Punkt',en:'Without a fixed position'},hint:{de:'Ziehen zum Verschieben, zwei Finger zum Zoomen. Beim Heranzoomen erscheinen mehr Orte.',en:'Drag to move, pinch to zoom. More places appear as you zoom in.'},under:{de:'Nebel verdeckt, was noch niemand erkundet hat. Er lichtet sich um jeden Ort, den du entdeckst.',en:'Fog hides what no one has explored yet. It lifts around every place you discover.'},inhint:{de:'Räume im Nebel hast du noch nicht entdeckt.',en:'Rooms in the fog are still undiscovered.'},
+ maps:{de:'Karte wählen',en:'Choose a map'},floors:{de:'Ebene wählen',en:'Choose a level'},plan:{de:'Innenplan öffnen',en:'Open floor plan'},lift:{de:'Nebel lüften (admin)',en:'Lift the fog (admin)'},de:{de:'Im Spiel: {n}',en:'In the game: {n}'}};
 const byId=new Map(rows.map(r=>[r.id,r]));
 const norm=x=>String(x||'').normalize('NFKC').trim().toLowerCase();
 /* Die Sprache kommt aus der Spieleinstellung (KI-Dungeonmaster → Sprache der Erzählung). */

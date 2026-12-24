@@ -11,3 +11,11 @@ Die Umrisse stehen in `lage.py`: `WALL` Stadtmauer außen, `BORDER` Stadtmauer z
 Benötigt: numpy, scipy, scikit-image, shapely, networkx, cairocffi, Pillow. Beide Skripte im selben Ordner starten.
 
 Orte, Namen und Übersetzungen stehen **nicht** im Bild, sondern in `data/locations/orte.js`. Wer Straßen oder Wahrzeichen verschiebt, passt dort `x` und `y` an; `node tests/stadtkarte.cjs` prüft das Ergebnis.
+
+## Innenkarten und Ebenen unter der Stadt (`innen/`)
+
+- `gebaeude.py` zeichnet die Stockwerke von Schloss Valcrest, Tempel der Zwölf Götter und Magierakademie. Räume stehen dort als Daten: Umriss, Boden, Kennung aus `orte.js`, Einrichtung. Wände und Türen entstehen daraus.
+- `unter.py ../../..` zeichnet Kanalisation, Katakomben und Ruinen. Die Kanäle folgen den Straßen aus `stadt.pkl`. Die Gangpunkte landen in `unter.json`.
+- `ebenen.py` schreibt aus beidem `data/locations/ebenen.js`. Die WebP-Bilder kommen nach `img/`.
+
+Der Nebel ist kein Bild. `stadtkarte.js` berechnet ihn aus den entdeckten Orten und speichert nichts.
