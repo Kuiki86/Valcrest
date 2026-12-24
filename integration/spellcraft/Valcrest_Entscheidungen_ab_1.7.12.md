@@ -1915,6 +1915,19 @@ Selbst festgelegt: Preis und Orte der Schmiede; welche Boni unter die Grenze fal
 
 Tests: `katalog-entscheidungen-browser.cjs` (Schmied, Grenze der Boni), `lehren-vollbild-browser.cjs` (Vorlesung nur beim ersten Mal), `scheideweg.test.mjs` und die Browser-Tests der Prüfungsspiele.
 
+## 151 · Schlösser Rang IV und V (24.12.2026, Autor: Ideen für höhere Schwierigkeit, Freigabe „Ja“)
+
+- **Allgemein:** Mit dem Rang steigt das Tempo, der Zielbereich wird schmaler (0,30 und 0,27 rad statt 0,34), bleibt auf dem Handy aber breiter als eine Fingerkuppe. Rang IV hat vier, Rang V fünf Kreise. Gelöste Kreise wandern als goldene Bänder an den Rand.
+- **Farbwechsel:** Der Stein wechselt die Farbe (IV zwei, V drei Farben), der Kristall muss binnen einer Sekunde folgen, ohne den Zielbereich zu verlassen. Tippen auf den Stein, zweiter Finger oder Leertaste. Jede Farbe hat ein eigenes Zeichen.
+- **Lauerer (Wächterbahn):** Außen kreisende Augen (IV eins, V zwei) zielen 1,2 Sekunden auf eine Bucht, sie glüht rot, dann feuern sie 2 Sekunden hinein. Wer bleibt, verliert ein Drittel des Siegels und fällt in die nächste sichere Bucht davor zurück. Die Startbucht ist nie Ziel.
+- **Schlick (Wächterbahn, Labyrinth):** Violette Abschnitte gehen im Takt an und aus und bremsen auf 45 %. Sie flackern kurz, bevor sie angehen.
+- **Labyrinth (immer letzter Kreis):** Drei Bahnen, dazwischen drehende Ringe mit je einer Lücke, Riegel quer über die Bahnen. Das Siegel brennt dabei ab (34 und 31 Sekunden).
+- **Mechanisch IV und V:** Fünf Stifte wie Rang III, engere Scherlinie, schneller, zwei falsche Kerben.
+- **Lösbar:** Jede Wächterbahn und jedes Labyrinth wird beim Erzeugen in vier Tempi durchgespielt. Ränge I bis III erzeugen unverändert dieselben Schlösser (Prüfsumme im Test).
+- **Behoben:** Ein Finger, der gerade einen Kreis gelöst hat, steuert nicht mehr schon im nächsten.
+
+Selbst festgelegt (bitte prüfen): die genauen Zahlen oben, die Namen „Meisterlich“ und „Legendär“, Reihenfolge der Kreise. Kein Schloss der Spielwelt nutzt IV oder V bisher, nur das Testfeld von `admin_dev`.
+
 ## 149 · Mechanische Schlösser als gerendertes Metallschloss (24.12.2026, Autor: „optisch soll es mehr so aussehen“, „magisches Siegel muss am Ende des Schließzylinders noch erkennbar sein“)
 
 - **Aussehen:** schweres, graviertes Metallschloss vor einer alten Eichentür, eigener Entwurf für Valcrest, in 3D modelliert. Stimmung nach dem Vorbild des Autors, Form, Ornamente und Zeichen sind eigene.
