@@ -27,9 +27,20 @@ Sie verändern Zauber und werden **nicht** zu Schlossprüfungen, sonst hätte ei
 | Sphärenrune | Sphärensprung | gebaut |
 | Puls, Trägheit, Umkehr, Erinnerung, Schleier, Doppelgänger, Zeit, Resonanz, Chaos | – | nicht freigegeben |
 
+## Ideen für die Ränge IV und V (Autor, 24.12.2026, noch nicht gebaut)
+
+| Idee des Autors | Gilt für | Vorschlag zur Umsetzung |
+|---|---|---|
+| Höheres Tempo und dazu ein kleinerer Zielbereich | alle Synchronkreise | beides steigt mit dem Rang, aber nie so weit, dass der Bereich schmaler als eine Fingerkuppe wird |
+| Außen kreisende Objekte feuern 2 Sekunden lang einen Strahl in eine Bucht | Wächterbahn | „Lauerer“: Die Bucht glüht vor dem Schuss auf, dann ist sie 2 Sekunden lang nicht sicher |
+| Bereiche, die an- und ausgehen und verlangsamen | Wächterbahn, Labyrinth | „Schlickrune“: Abschnitt der Bahn, im Takt an und aus, eingeschaltet halbes Tempo |
+| Der Kristall in der Mitte wechselt die Farbe, der eigene muss rechtzeitig folgen, ohne den Bereich zu verlassen | Synchronkreise | „Farbwechsel“: Tippen mit dem zweiten Finger oder Leertaste; jede Farbe hat zusätzlich eine eigene Form |
+
+Für alle gilt: Jede Gefahr kündigt sich an, jede erzeugte Bahn wird vorher durchgespielt und ist ohne Treffer zu schaffen, die Bildrate ändert die Schwierigkeit nicht. Farbe ist nie das einzige Zeichen.
+
 ## Nächste Schritte, jeweils nach Freigabe
 
-1. Ränge IV und V mit vier und fünf Kreisen.
+1. Ränge IV und V mit vier und fünf Kreisen und den Ideen oben.
 2. Truhen und Türen der Welt, zuerst an festen Orten. Der Spielleiter erfindet keine Schlösser und öffnet keine.
 3. Siegelbrecher und eigene Siegel anbinden.
 
