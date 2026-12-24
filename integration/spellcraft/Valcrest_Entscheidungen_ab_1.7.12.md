@@ -1921,7 +1921,7 @@ Tests: `katalog-entscheidungen-browser.cjs` (Schmied, Grenze der Boni), `lehren-
 - **Farbwechsel:** Der Stein wechselt die Farbe (IV zwei, V drei Farben), der Kristall muss binnen einer Sekunde folgen, ohne den Zielbereich zu verlassen. Tippen auf den Stein, zweiter Finger oder Leertaste. Jede Farbe hat ein eigenes Zeichen.
 - **Lauerer (Wächterbahn):** Außen kreisende Augen (IV eins, V zwei) zielen 1,2 Sekunden auf eine Bucht, sie glüht rot, dann feuern sie 2 Sekunden hinein. Wer bleibt, verliert ein Drittel des Siegels und fällt in die nächste sichere Bucht davor zurück. Die Startbucht ist nie Ziel.
 - **Schlick (Wächterbahn, Labyrinth):** Violette Abschnitte gehen im Takt an und aus und bremsen auf 45 %. Sie flackern kurz, bevor sie angehen.
-- **Labyrinth (immer letzter Kreis):** Drei Bahnen, dazwischen drehende Ringe mit je einer Lücke, Riegel quer über die Bahnen. Das Siegel brennt dabei ab (34 und 31 Sekunden).
+- **Labyrinth (immer letzter Kreis):** Drei Bahnen, dazwischen drehende Ringe mit je einer Lücke, Riegel quer über die Bahnen. Das Siegel brennt dabei ab (38 und 36 Sekunden). Auf den Bahnen patrouillieren Wächter (IV einer, V zwei), Lauerer (IV einer, V zwei) schießen angekündigt quer durch alle Bahnen. Ein Treffer wirft eine Bahn zurück und kostet 4 Sekunden.
 - **Mechanisch IV und V:** Fünf Stifte wie Rang III, engere Scherlinie, schneller, zwei falsche Kerben.
 - **Lösbar:** Jede Wächterbahn und jedes Labyrinth wird beim Erzeugen in vier Tempi durchgespielt. Ränge I bis III erzeugen unverändert dieselben Schlösser (Prüfsumme im Test).
 - **Behoben:** Ein Finger, der gerade einen Kreis gelöst hat, steuert nicht mehr schon im nächsten.

@@ -52,17 +52,24 @@ export const schlickAn=(f,t)=>{const u=((t+f.versatz)%f.takt+f.takt)%f.takt,an=u
 const imSchlick=(felder,x,t)=>!!felder?.some(f=>Math.abs(winkel(x-f.a))<f.halb&&schlickAn(f,t).an);
 // lurkers circle outside the bays: they travel, take aim (the bay glows), then fire into it for two seconds. Bay 0 is never their target.
 export const LAUERER=Object.freeze({fahrt:1.7,zielt:1.2,feuert:2});
-export function lauererAn(k,j,t){const L=k.lauerer[j],Z=LAUERER.fahrt+LAUERER.zielt+LAUERER.feuert,m=L.folge.length,T=t+L.versatz,n=Math.floor(T/Z),u=T-n*Z,her=k.buchten[L.folge[(n-1+m)%m]],ziel=L.folge[n%m],hin=k.buchten[ziel];
+export function lauererAn(k,j,t){const L=k.lauerer[j],orte=k.orte||k.buchten,Z=LAUERER.fahrt+LAUERER.zielt+LAUERER.feuert,m=L.folge.length,T=t+L.versatz,n=Math.floor(T/Z),u=T-n*Z,her=orte[L.folge[(n-1+m)%m]],ziel=L.folge[n%m],hin=orte[ziel];
  if(u<LAUERER.fahrt){const v=u/LAUERER.fahrt;return{weg:her+winkel(hin-her)*v*v*(3-2*v),ziel,phase:'fahrt',bis:LAUERER.fahrt-u}}return u<LAUERER.fahrt+LAUERER.zielt?{weg:hin,ziel,phase:'zielt',bis:LAUERER.fahrt+LAUERER.zielt-u}:{weg:hin,ziel,phase:'feuert',bis:Z-u}}
 export const beschossen=(k,i,t)=>!!k.lauerer?.some((_,j)=>{const l=lauererAn(k,j,t);return l.phase==='feuert'&&l.ziel===i});
 const sichereBucht=(k,i,t)=>{while(i>0&&beschossen(k,i,t))i--;return i};
-// labyrinth: three lanes from the outside in, a turning wall with gaps inside each, bars across the lanes. The seal burns down like a fuse.
-export const LABYRINTH=Object.freeze({bahnen:3,tempo:1.9,abstand:.15});
+// labyrinth: three lanes from the outside in, a turning wall with a gap inside each, bars across the lanes. The seal burns down like a fuse.
+// Guards patrol a stretch of a lane; lurkers fire straight through all lanes. A hit costs time and throws the crystal one lane back.
+export const LABYRINTH=Object.freeze({bahnen:3,tempo:1.9,abstand:.15,strafe:4,strahl:.15});
+export const streifeAn=(s,t)=>s.mitte+s.weite*Math.sin(s.puls*t+s.phase);
+export function irrGefahr(q,bahn,a,t,rand=0){if(q.streifen.some(s=>s.bahn===bahn&&Math.abs(winkel(streifeAn(s,t)-a))<WAECHTER.treffer*[.8,1,1.3][bahn]+rand))return'waechter';for(let j=0;j<q.lauerer.length;j++){const l=lauererAn(q,j,t);if(l.phase==='feuert'&&Math.abs(winkel(l.weg-a))<LABYRINTH.strahl+rand)return'strahl'}return null}
 export const wandAn=(k,j,t)=>k.waende[j].luecken.map(a=>a+k.waende[j].v*t);
 export const lueckeBei=(k,j,t,a,tol=1)=>wandAn(k,j,t).some(x=>Math.abs(winkel(x-a))<=k.waende[j].halb*tol);
-const labyrinth=(r,rang)=>{const V=rang>4,z=()=>r()*TAU,feld=()=>({a:z(),halb:.34+r()*.12,takt:3+r()*1.2,dauer:1.6+r()*.5,versatz:r()*4});return{zeit:V?31:34,kurz:V?9:6,
- waende:[0,1,2].map(j=>{const a=z();return{luecken:[a],halb:(V?[.16,.2,.3]:[.18,.23,.34])[j],v:(r()<.5?-1:1)*((V?.2:.14)+r()*.12)}}),
- riegel:[0,1,2].map(j=>{const a=z();return V&&j<2?[a,a+Math.PI*(.7+r()*.6)]:[a]}),schlick:[0,1,2].map(j=>Array.from({length:V&&j<2?2:1},feld))}};
+const labyrinth=(r,rang)=>{const V=rang>4,z=()=>r()*TAU,feld=()=>({a:z(),halb:.34+r()*.12,takt:3+r()*1.2,dauer:1.6+r()*.5,versatz:r()*4}),
+ riegel=[0,1,2].map(j=>{const a=z();return V&&j<2?[a,a+Math.PI*(.7+r()*.6)]:[a]}),
+ // a patrol keeps to one stretch between two bars
+ streifen=(V?[0,1]:[1]).map(bahn=>{const l=riegel[bahn].map(a=>(a%TAU+TAU)%TAU).sort((a,b)=>a-b),i=Math.floor(r()*l.length),lang=(l[i+1]??l[0]+TAU)-l[i],weite=Math.min(.95,lang/2-.35);return{bahn,mitte:l[i]+.35+weite+r()*Math.max(0,lang-.7-2*weite),weite,puls:.75+r()*.35,phase:z()}}),
+ orte=Array.from({length:6},(_,i)=>i*TAU/6+(r()-.5)*.6);
+ return{zeit:V?36:38,kurz:V?9:6,waende:[0,1,2].map(j=>({luecken:[z()],halb:(V?[.16,.2,.3]:[.18,.23,.34])[j],v:(r()<.5?-1:1)*((V?.2:.14)+r()*.12)})),riegel,schlick:[0,1,2].map(j=>Array.from({length:V&&j<2?2:1},feld)),
+  streifen,orte,lauerer:Array.from({length:V?2:1},(_,j)=>{const folge=[];while(folge.length<6){const b=Math.floor(r()*6);if(b!==folge.at(-1)&&!(folge.length===5&&b===folge[0]))folge.push(b)}return{folge,versatz:j*2.4+r()*1.2}})}};
 function kreis45(r,art,i,M,rang){const V=rang>4,ruhig=art==='sphaere'?.78:1,puls=.8+r()*.35,tempo=((V?.92:.84)+r()*.12)*ruhig,k={art,start:r()*TAU,dreh:r()<.5?-1:1,tempo,puls,schwung:(V?1.35:1.2)*tempo/puls,phase:r()*TAU,achse:r()*Math.PI,rune:Math.floor(r()*6),toleranz:M.toleranz,halten:M.halten,zehrt:M.zehrt};
  if(art==='sphaere')k.takte=Array.from({length:6},()=>(V?1.9:2.1)+r()*1.4);
  if(M.farben[i])k.farben={zahl:M.farben[i],takte:Array.from({length:6},()=>(V?2.6:3)+r()*1.6)};
@@ -87,7 +94,7 @@ export function loesbar(p){if(!p.kreise.length&&!p.stifte.length)return false;if
 export function runde(p,{hilfe=0,fort=null,grenze=0}={}){
  const h=Math.max(0,Math.min(1,Number(hilfe)||0)),n=zahl(fort?.kreise,p.kreise.length),fest=p.stifte.map((_,i)=>Array.isArray(fort?.stifte)&&fort.stifte.includes(i)),g={p,tol:1+.3*h,grenze,status:'spielt',fehler:0,rest:0,zeit:0,neu:[],kreis:n,
   k:null,stifte:p.stifte.map((s,i)=>({x:fest[i]?s.mitte:0,t:0,fest:fest[i],kerbe:0,warten:0})),halte:-1};if(n<p.kreise.length)neuerKreis(g);pruefe(g);g.neu.length=0;return g}
-function neuerKreis(g){const k=g.p.kreise[g.kreis];if(k.art==='waechter'){g.k={t:0,sync:0,siegel:1,drin:false,je:false,a:k.start,weg:0,bucht:0,letzte:0,schutz:0,bahn:0};return}if(k.art==='labyrinth'){g.k={t:0,sync:0,siegel:1,drin:false,je:false,a:winkel(k.start),bahn:0,ruhe:0};if(Math.abs(winkel(g.k.a-k.riegel[0][0]))<.4)g.k.a=winkel(k.riegel[0][0]+.8);return}g.k={bahn:0,t:0,sync:0,siegel:1,drin:false,je:false,farbe:0,a:winkel(zielAn(k,0)+Math.PI*.6)}}
+function neuerKreis(g){const k=g.p.kreise[g.kreis];if(k.art==='waechter'){g.k={t:0,sync:0,siegel:1,drin:false,je:false,a:k.start,weg:0,bucht:0,letzte:0,schutz:0,bahn:0};return}if(k.art==='labyrinth'){g.k={t:0,sync:0,siegel:1,drin:false,je:false,a:winkel(k.start),bahn:0,ruhe:0,schutz:0,strafe:0};if(Math.abs(winkel(g.k.a-k.riegel[0][0]))<.4)g.k.a=winkel(k.riegel[0][0]+.8);return}g.k={bahn:0,t:0,sync:0,siegel:1,drin:false,je:false,farbe:0,a:winkel(zielAn(k,0)+Math.PI*.6)}}
 export const teil=g=>g.status!=='spielt'?'offen':g.kreis<g.p.kreise.length?'kreise':'stifte';
 export const fortschritt=g=>({kreise:g.kreis,stifte:g.stifte.flatMap((s,i)=>s.fest?[i]:[])});
 function pruefe(g){if(g.status==='spielt'&&g.kreis>=g.p.kreise.length&&g.stifte.every(s=>s.fest)){g.status='offen';g.neu.push({art:'offen'})}}
@@ -104,11 +111,13 @@ function wache(g,q,k,e){if(Number.isFinite(e.zu))k.je=true;if(!k.je)return;k.t+=
  else if(k.bucht>0&&!k.schutz&&beschossen(q,k.bucht,k.t))treffer(g,q,k,k.bucht-1,'strahl')}
 function treffer(g,q,k,b,von){k.siegel-=1/WAECHTER.leben;k.bucht=k.letzte=sichereBucht(q,b,k.t);k.weg=q.buchten[k.letzte];k.a=q.start+q.dreh*k.weg;k.schutz=.6;g.neu.push({art:'getroffen',von});if(k.siegel<.01){g.fehler++;g.neu.push({art:'zurueck',i:g.kreis});neuerKreis(g)}}
 // the labyrinth: along the lane towards the finger, inwards or outwards only where a gap passes
-function irren(g,q,k,e){if(Number.isFinite(e.zu))k.je=true;if(!k.je)return;k.t+=DT;k.ruhe=Math.max(0,k.ruhe-DT);k.siegel=Math.max(0,1-k.t/q.zeit);
+function irren(g,q,k,e){if(Number.isFinite(e.zu))k.je=true;if(!k.je)return;k.t+=DT;k.ruhe=Math.max(0,k.ruhe-DT);k.schutz=Math.max(0,k.schutz-DT);k.siegel=Math.max(0,1-(k.t+k.strafe)/q.zeit);
  if(Number.isFinite(e.zu)){k.a=winkel(k.a+schub(q,k.bahn,k.a,winkel(e.zu-k.a),k.t,DT));
-  if(!k.ruhe&&Number.isInteger(e.bahn)&&e.bahn!==k.bahn){const rein=e.bahn>k.bahn,w=rein?k.bahn:k.bahn-1;if(w>=0&&lueckeBei(q,w,k.t,k.a,g.tol)){k.bahn+=rein?1:-1;k.ruhe=.22;g.neu.push({art:'tor',rein});if(k.bahn<LABYRINTH.bahnen)for(const s of q.riegel[k.bahn]){const d=winkel(k.a-s);if(Math.abs(d)<LABYRINTH.abstand)k.a=winkel(s+(d<0?-1:1)*LABYRINTH.abstand)}}}}
+  if(!k.ruhe&&Number.isInteger(e.bahn)&&e.bahn!==k.bahn){const rein=e.bahn>k.bahn,w=rein?k.bahn:k.bahn-1;if(w>=0&&lueckeBei(q,w,k.t,k.a,g.tol)){k.bahn+=rein?1:-1;k.ruhe=.22;g.neu.push({art:'tor',rein});if(k.bahn<LABYRINTH.bahnen)vomRiegel(q,k)}}}
+ const von=k.bahn<LABYRINTH.bahnen&&!k.schutz&&irrGefahr(q,k.bahn,k.a,k.t);if(von){k.strafe+=LABYRINTH.strafe;k.schutz=1.4;k.ruhe=.4;if(k.bahn>0){k.bahn--;vomRiegel(q,k)}g.neu.push({art:'getroffen',von})}
  k.sync=k.bahn/LABYRINTH.bahnen;if(k.bahn>=LABYRINTH.bahnen){k.sync=1;g.kreis++;g.neu.push({art:'kreis',i:g.kreis-1});if(g.kreis<g.p.kreise.length)neuerKreis(g);else g.k=null;pruefe(g)}
  else if(k.siegel<=0){g.fehler++;g.neu.push({art:'zurueck',i:g.kreis});neuerKreis(g)}}
+function vomRiegel(q,k){for(const s of q.riegel[k.bahn]){const d=winkel(k.a-s);if(Math.abs(d)<LABYRINTH.abstand)k.a=winkel(s+(d<0?-1:1)*LABYRINTH.abstand)}}
 // how far one step leads along a lane: slower in the mire, never through a bar
 function schub(q,bahn,a,d,t,dt){const s=Math.sign(d);let m=Math.min(Math.abs(d),LABYRINTH.tempo*(imSchlick(q.schlick[bahn],a,t)?SCHLICK.bremse:1)*dt);for(const b of q.riegel[bahn]){const x=((b-a)*s%TAU+TAU)%TAU-LABYRINTH.abstand;if(x<m&&x>-LABYRINTH.abstand*.5)m=Math.max(0,x)}return s*m}
 // what a careful player would do right now; proves that a guard's track can be passed, and plays the tests
@@ -124,10 +133,21 @@ function fahrplan(q){let P=PLAN.get(q);if(P)return P;const n=q.buchten.length,ok
  P={ok,los};PLAN.set(q,P);return P}
 function fahre(q,k){const vor=k.a+q.dreh*.7;if(k.bucht<0){const b=q.buchten.findIndex(x=>Math.abs(x-k.weg)<.09);return{zu:vor,aus:b>=0&&b!==k.letzte}}if(Math.abs(k.weg-q.buchten[k.bucht])>.02)return{zu:k.a,aus:true};
  const P=fahrplan(q),j=Math.min(PN,Math.round(k.t/PD));return k.t<PN*PD&&P.los[k.bucht][j]||k.t>=PN*PD&&!waechterAn(q,k.t+.3).some(w=>Math.abs(winkel(w-k.a))<.9)||!P.ok[k.bucht][j]&&k.bucht>0&&beschossen(q,k.bucht,k.t+.35)?{zu:vor,aus:false}:{zu:k.a,aus:true}}
-// both ways around are tried in thought; the one that meets the gap first is taken
-function irrweg(q,k){let best=null;for(const s of [1,-1]){let a=k.a,t=k.t;for(let n=0;n<260;n++){if(lueckeBei(q,k.bahn,t,a,.7)){if(!best||t<best.t)best={t,s};break}a+=schub(q,k.bahn,a,s,t,.05);t+=.05}}
- if(lueckeBei(q,k.bahn,k.t,k.a,.8))return{zu:k.a,bahn:k.bahn+1};return{zu:k.a+(best?.s??1)*.6,bahn:k.bahn}}
-function passierbar(k){const neu=k.art==='labyrinth'||!!k.lauerer;if(k.lauerer&&!fahrplan(k).ok[0][0])return false;
+// the way through a labyrinth: earliest arrival from every lane, angle and moment, worked out backwards on a grid once per circle
+const IA=66,ID=.05,IB=TAU/IA,IRR=new WeakMap();
+function irrplan(q){let P=IRR.get(q);if(P)return P;const N=Math.ceil(q.zeit/ID),F=65535,T=new Uint16Array((N+2)*3*IA).fill(F),fest=new Uint8Array(3*IA),quer=new Uint8Array(3*IA);
+ for(let l=0;l<3;l++)for(let i=0;i<IA;i++){const a=i*IB;fest[l*IA+i]=q.riegel[l].some(b=>Math.abs(winkel(b-a))<LABYRINTH.abstand+.02)?1:0}
+ for(let n=N;n>=0;n--){const t=n*ID,strahl=[],streife=q.streifen.map(s=>[s.bahn,winkel(streifeAn(s,t))]),luecke=[0,1,2].map(j=>winkel(q.waende[j].luecken[0]+q.waende[j].v*t));for(let j=0;j<q.lauerer.length;j++)for(const d of [-.1,.15]){const l=lauererAn(q,j,Math.max(0,t+d));if(l.phase==='feuert')strahl.push(l.weg)}
+  for(let l=2;l>=0;l--){const aktiv=q.schlick[l].filter(f=>schlickAn(f,t).an);for(let i=0;i<IA;i++){const o=l*IA+i,a=i*IB;if(fest[o]||strahl.some(b=>Math.abs(winkel(b-a))<LABYRINTH.strahl+.1)||streife.some(([b,w])=>b===l&&Math.abs(winkel(w-a))<WAECHTER.treffer*[.8,1,1.3][l]+.14))continue;
+   const v=(n+1)*3*IA;let best=T[v+o];if(!(n%3)||!aktiv.some(f=>Math.abs(winkel(f.a-a))<f.halb+.05)){best=Math.min(best,T[v+l*IA+(i+1)%IA],T[v+l*IA+(i+IA-1)%IA])}
+   if(Math.abs(winkel(luecke[l]-a))<q.waende[l].halb*.62)best=l===2?n:Math.min(best,T[v+(l+1)*IA+i]);T[n*3*IA+o]=best}}}
+ P={T,N,fest,F};IRR.set(q,P);return P}
+function irrweg(q,k){const P=irrplan(q),n=Math.min(P.N,Math.round(k.t/ID)),v=(n+1)*3*IA,l=k.bahn;let i=((Math.round(k.a/IB)%IA)+IA)%IA;if(P.fest[l*IA+i]){for(const d of [1,-1,2,-2])if(!P.fest[l*IA+(i+d+IA)%IA]){i=(i+d+IA)%IA;break}}
+ const wert=(b,d)=>P.T[v+b*IA+(i+d+IA)%IA],hier=wert(l,0),re=wert(l,1),li=wert(l,-1);if(!k.ruhe&&lueckeBei(q,l,k.t,k.a,.8)&&(l===2||P.T[v+(l+1)*IA+i]<P.F))return{zu:k.a,bahn:l+1};
+ // nothing planned from here (after a hit): away from the danger, then on towards the gap
+ if(Math.min(hier,re,li)===P.F){const s=[1,-1].find(s=>!irrGefahr(q,l,k.a+s*.3,k.t+.2,.1))??1;return irrGefahr(q,l,k.a,k.t+.25,.15)?{zu:k.a+s*.5,bahn:l}:{zu:k.a,bahn:l}}
+ return{zu:hier<=re&&hier<=li?k.a:k.a+(re<li?1:-1)*.24,bahn:l}}
+function passierbar(k){const neu=k.art==='labyrinth'||!!k.lauerer;if(k.lauerer&&k.buchten&&!fahrplan(k).ok[0][0])return false;
  // ranks IV and V are tried at three paces, so that a pass never hangs on a single frame
  for(const halt of neu?[9,4,2,1]:[1]){const g=runde({v:1,id:'',mech:0,magie:1,kreise:[k],stifte:[]});let e=null;for(let n=0;n<(k.zeit?k.zeit*.6:neu?30:24)*120&&g.status==='spielt';n++){if(n%halt===0)e=vorspiel(g);schritt(g,e);if(g.neu.some(e=>e.art==='getroffen'))return false}if(g.status!=='offen'||halt===9&&k.kurz&&g.zeit<k.kurz)return false}return true}
 function schritt(g,e){g.zeit+=DT;
