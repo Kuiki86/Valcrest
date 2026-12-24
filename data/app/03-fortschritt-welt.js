@@ -323,8 +323,7 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
  const scalar={weigh:'MEC-001',mirror:'OPT-001',nodeRead:'ELE-006'}[t?.trial];
  if(!t||t.status!=='open'||(scalar?scalar!==t.taskId||![0,1,2].includes(t.stage):t.trial!=='arcane-structured-v1'||t.structured?.seed!==t.seed||typeof t.structured.modelRevision!=='string'))throw Error('WORKSHOP_STRUCTURED_ATTEMPT');
  const doc=root.ownerDocument,frame=doc.createElement('iframe');let mounted=null,closed=false;
- frame.title='Forschungslabor';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
- frame.style.cssText='display:block;width:100%;height:min(72dvh,780px);border:0;border-radius:8px;background:#101820';
+ frame.title='Forschungslabor';frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.className='lehre-frame';
  const status=doc.createElement('p');status.setAttribute('role','status');status.textContent='Das Labor wird vorbereitet …';
  root.replaceChildren(status,frame);
  function dispose(){if(closed)return;closed=true;try{mounted?.dispose();}catch(_){}frame.remove();status.remove();onClose();}
@@ -349,8 +348,7 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
 // Read-only instruction uses the original pinned lab. No native start,
  // reservation or reward is created until the player explicitly enters the exam.
 function spellcraftMountResearchLesson(root,row,{onClose,onExam}){
- const frame=root.ownerDocument.createElement('iframe');frame.title='Unterricht · '+row.name;frame.setAttribute('sandbox','allow-scripts allow-same-origin');
- frame.style.cssText='display:block;width:100%;height:min(72dvh,780px);border:0;border-radius:8px;background:#101820';
+ const frame=root.ownerDocument.createElement('iframe');frame.title='Unterricht · '+row.name;frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.className='lehre-frame';
  let closed=false;
  const close=()=>{if(closed)return;closed=true;frame.remove();onClose();};
  frame.addEventListener('load',()=>{
@@ -514,7 +512,7 @@ async function spellcraftOpenResearchWorkshop(discipline=null){
   if(!current()||$('#modal').classList.contains('on'))return;
   const initial=api.listResearch();
   if(initial.runId!==run||initial.saveRevision!==S.persist.revision)throw Error('WORKSHOP_CONTEXT');
-  modal('<h2>Forschungswerkstatt'+(discipline===null?'':' · '+esc(DEV_LEHRE[discipline][0]))+'</h2><div id="vc-native-research-workshop"></div>');
+  modal('<h2>Forschungswerkstatt'+(discipline===null?'':' · '+esc(DEV_LEHRE[discipline][0]))+'</h2><div id="vc-native-research-workshop"></div>');$('#modal').classList.add('nexus');
   const root=document.getElementById('vc-native-research-workshop'),shell=$('#modal'),box=$('#mbox');
   if(!root||!shell.classList.contains('on')||!box.contains(root))throw Error('WORKSHOP_MODAL');
   let observer,panel,disposed=false;

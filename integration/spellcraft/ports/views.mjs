@@ -112,19 +112,25 @@ export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,re
  function draw(){
   if(closed)return;root.replaceChildren();
   if(!Array.isArray(view?.rows)||view.runId!==initial.runId||!Number.isSafeInteger(view.saveRevision)||view.saveRevision!==expected)throw Error('WORKSHOP_SELECTION');
-  el(root,'p','Verfügbare Forschungsaufträge');
+  el(root,'p','Verfügbare Forschungsaufträge').className='lehre-angabe';
   if(!view.rows.length)el(root,'p','Hier ist aktuell keine offene Forschungsaufgabe verfügbar.');
   for(const row of view.rows){
-   const box=el(root,'section');box.className='card';box.dataset.researchTask=row.taskId;box.dataset.researchMode=row.study===true?'study':'assignment';el(box,'h3',row.name);el(box,'p',row.study===true?row.mentorName+' · Freies Studium':row.mentorName);
-   el(box,'p',row.resume?'Begonnen · ohne erneute Kosten':row.minutes+' Minuten Spielzeit');
+   const box=el(root,'section');box.className='card';box.dataset.researchTask=row.taskId;box.dataset.researchMode=row.study===true?'study':'assignment';el(box,'h3',row.name);el(box,'p',row.study===true?row.mentorName+' · Freies Studium':row.mentorName).className='lehre-mentor';
+   // The whole quote stays readable for screen readers; the eye gets short signs.
+   const say=el(box,'div');say.className='lehre-angabe';
+   el(say,'p',row.resume?'Begonnen · ohne erneute Kosten':row.minutes+' Minuten Spielzeit');
    const cost=row.costs,integer=n=>Number.isSafeInteger(n)&&n>=0;
    if(!cost||!integer(cost.mana)||!integer(cost.baseResearchXP)||!Array.isArray(cost.materials)||
     !cost.materials.every(m=>typeof m.name==='string'&&integer(m.amount)&&m.amount>0)||
     ![cost.failurePercent,cost.abortPercent].every(n=>integer(n)&&n<=100))throw Error('WORKSHOP_COST_QUOTE');
    const materials=cost.materials.map(m=>m.amount+' × '+m.name).join(', ');
-   el(box,'p',row.resume?'Für diesen Versuch fallen keine neuen Startkosten an.':'Ressourcen beim Start: '+cost.mana+' Mana · '+(materials||'keine Materialien'));
-   el(box,'p','Verlust bei Fehlschlag: '+cost.failurePercent+' % · bei Abbruch: '+cost.abortPercent+' %');
-   el(box,'p','Basis-Forschungs-XP beim ersten Erfolg: '+cost.baseResearchXP+' (zuzüglich möglichem Hilfebonus)');
+   el(say,'p',row.resume?'Für diesen Versuch fallen keine neuen Startkosten an.':'Ressourcen beim Start: '+cost.mana+' Mana · '+(materials||'keine Materialien'));
+   el(say,'p','Verlust bei Fehlschlag: '+cost.failurePercent+' % · bei Abbruch: '+cost.abortPercent+' %');
+   el(say,'p','Basis-Forschungs-XP beim ersten Erfolg: '+cost.baseResearchXP+' (zuzüglich möglichem Hilfebonus)');
+   const signs=el(box,'div');signs.className='lehre-zeichen';signs.setAttribute('aria-hidden','true');const sign=(kind,text)=>{const s=el(signs,'span',text);s.dataset.art=kind;};
+   if(row.resume)sign('weiter','Begonnen, kostet nichts mehr');
+   else{sign('zeit',row.minutes+' min');if(cost.mana)sign('mana',cost.mana+' Mana');for(const m of cost.materials)sign('stoff',m.amount+' '+m.name);if(!cost.mana&&!cost.materials.length)sign('frei','kostenlos');}
+   sign('ep','+'+cost.baseResearchXP+' EP');if(!row.resume&&cost.failurePercent&&(cost.mana||cost.materials.length))sign('risiko','Fehlschlag −'+cost.failurePercent+' %');
    const b=button(box,row.resume?'Versuch fortsetzen':'Aufgabe öffnen',async()=>{
     if(pending||closed)return;
     try{
@@ -169,7 +175,7 @@ export function mountWorkshopSelection(root,{api,initial,active,newId,onClose,re
     finally{pending=false;}
    });
   }
-  button(root,'Schließen',onClose);root.append(status);
+  button(root,'Schließen',onClose).className='nexus-close';root.append(status);
  }
  draw();return Object.freeze({dispose});
 }

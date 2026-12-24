@@ -158,6 +158,7 @@ async function open(page,id){
    await teaching.locator('[data-research-task="ARC-001"]').getByRole('button',{name:'Unterricht & Übung',exact:true}).click();
    const lesson=q.frameLocator(panelId+' iframe');
    await lesson.locator('body[data-hosted-lesson="ARC-001"]').waitFor({timeout:30000});
+   A.ok(await lesson.locator('#goal').isVisible());await lesson.getByRole('button',{name:'Zur Vorlesung',exact:true}).click();
    const art=lesson.locator('.vc-lab-banner img');await art.waitFor({state:'visible'});
    await A.doesNotReject(async()=>{await art.evaluate(img=>img.decode());});
    A.equal(await art.getAttribute('src'),'visuals/lab-art/n2-background-ARC.webp');
