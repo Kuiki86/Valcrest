@@ -20,3 +20,5 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/admin-map-v6926.test.mjs
+      - run: node tests/stadtkarte.cjs
+      - run: node tests/location-context.cjs
