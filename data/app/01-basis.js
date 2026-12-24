@@ -27,19 +27,25 @@ const ELCOND={feuer:['burning',.35],frost:['wet',.5],blitz:['stunned',.2],erde:[
 const RAR=[['Gewöhnlich','#c9d3d0'],['Ungewöhnlich','#6bd06b'],['Selten','#6aa8ff'],['Episch','#c08bff'],['Legendär','#ffb347']];
 const TIMES=['Morgen','Mittag','Abend','Nacht'];
 const FACTIONS=['Krone','Akademie','Silberne Lanze','Schattenhand','Händlerbund','Messinggilde','Druidenkreis','Kult der Tiefe','Kirche der Zwölf','Bürgerschaft','Senat'];
+/* Die Zwölf aus dem Liber Duodecim, in der Reihenfolge seiner Kapitel (Autor 24.12.2026): Name, Bereich, Segen, Wirkung, Artikel im Genitiv.
+   Die Reihenfolge gibt auch die Monate vor. */
 const GODS={
- aurelion:['Aurelion','Sonne und Gerechtigkeit','Licht +20 %, +1 Rüstungsklasse',{elPct:{licht:20},ac:1}],
- nyxara:['Nyxara','Nacht und Geheimnisse','Heimlichkeit +3, Täuschung +2',{check:{Heimlichkeit:3,'Täuschung':2}}],
- thorgrim:['Thorgrim','Schmiede und Feuer','Feuer +20 %, Schmiedekunst +2',{elPct:{feuer:20},check:{Schmiedekunst:2}}],
- sylvaine:['Sylvaine','Wälder und Tiere','Natur +20 %, Tierkunde +3',{elPct:{natur:20},check:{Tierkunde:3}}],
- maraveth:['Maraveth','Meer und Reisende','Überleben +3, Athletik +2',{check:{'Überleben':3,Athletik:2}}],
- kaelor:['Kaelor','Krieg und Ehre','+1 Rüstungsklasse, Einschüchtern +3',{ac:1,check:{'Einschüchtern':3}}],
- veyla:['Veyla','Liebe und Künste','Auftreten +3, Überzeugen +2',{check:{Auftreten:3,'Überzeugen':2}}],
- orrin:['Orrin','Wissen und Schrift','Arkanes Wissen +3, +1 Zauberschaden',{check:{'Arkanes Wissen':3},spellDmg:1}],
- mortis:['Mortis','Tod und Übergang','Schatten +20 %, Religion +2',{elPct:{schatten:20},check:{Religion:2}}],
- fennra:['Fennra','Ernte und Heilung','+3 Heilung, Medizin +3',{heal:3,check:{Medizin:3}}],
- tyrnas:['Tyrnas','Handel und Glück','+15 % Gold, Überzeugen +2',{goldPct:15,check:{'Überzeugen':2}}],
- zephris:['Zephris','Stürme und Himmel','Blitz und Wind +20 %',{elPct:{blitz:20,wind:20}}]};
+ aurelion:['Aurelion','Ordnung und Gerechtigkeit','+1 Rüstungsklasse, Überzeugen +2',{ac:1,check:{'Überzeugen':2}},'des'],
+ sophyria:['Sophyria','Weisheit und Erkenntnis','Arkanes Wissen +3, +1 Zauberschaden',{check:{'Arkanes Wissen':3},spellDmg:1},'der'],
+ valerius:['Valerius','Schwert und Tapferkeit','+1 Rüstungsklasse, Einschüchtern +3',{ac:1,check:{'Einschüchtern':3}},'des'],
+ amarythia:['Amarythia','Liebe und Mitgefühl','Auftreten +3, Überzeugen +2',{check:{Auftreten:3,'Überzeugen':2}},'der'],
+ lucerian:['Lucerian','Licht und Wahrheit','Licht +20 %, Einblick +2',{elPct:{licht:20},check:{Einblick:2}},'des'],
+ sylvaria:['Sylvaria','Wildnis und Freiheit','Natur +20 %, Tierkunde +3',{elPct:{natur:20},check:{Tierkunde:3}},'der'],
+ virentia:['Virentia','Wachstum und Fürsorge','+3 Heilung, Medizin +3',{heal:3,check:{Medizin:3}},'der'],
+ ferron:['Ferron','Schmiede und Schaffenskraft','Feuer +20 %, Schmiedekunst +2',{elPct:{feuer:20},check:{Schmiedekunst:2}},'des'],
+ thalor:['Thalor','Stürme und Wandel','Blitz und Wind +20 %',{elPct:{blitz:20,wind:20}},'des'],
+ mercalion:['Mercalion','Wege und Schicksal','+15 % Gold, Heimlichkeit +2',{goldPct:15,check:{Heimlichkeit:2}},'des'],
+ vesperia:['Vesperia','Herdfeuer und Gemeinschaft','Überleben +3, Athletik +2',{check:{'Überleben':3,Athletik:2}},'der'],
+ morthalion:['Morthalion','Tod und Vergänglichkeit','Schatten +20 %, Religion +2',{elPct:{schatten:20},check:{Religion:2}},'des']};
+const feastName=k=>'Fest '+GODS[k][4]+' '+GODS[k][0];
+// Spielstände von vor dem 24.12.2026 tragen den Segen unter dem früheren Schlüssel
+const GODOLD={nyxara:'mercalion',thorgrim:'ferron',sylvaine:'sylvaria',maraveth:'vesperia',kaelor:'valerius',veyla:'amarythia',orrin:'sophyria',mortis:'morthalion',fennra:'virentia',tyrnas:'mercalion',zephris:'thalor'};
+const godFix=b=>{if(b&&b.bless&&!GODS[b.bless]){if(GODOLD[b.bless])b.bless=GODOLD[b.bless];else delete b.bless}return b};
 // Lesson order (decision 58, author 16.12.2026): the simplest core first
 // (lowest mana in the game data; ties keep the previous order).
 const SUBJ={
@@ -71,7 +77,7 @@ const BONDPERK={schattenhand:['Gildenmitglied der Schattenhand','Fingerfertigkei
 const WEEK=['Erstag','Zweitag','Markttag','Schmiedetag','Gelehrtentag','Waagtag','Zwölfertag'];
 const MONTHS=Object.keys(GODS);
 const wday=()=>WEEK[(S.day-1)%7];const restDay=()=>(S.day-1)%7===6;
-const dom=()=>(S.day-1)%30+1;/*H1*/const heistMo=()=>Math.floor((S.day-1)/30);const heistReady=()=>S.heistMo!==heistMo();const heistWait=()=>`Diesen Monat gab es schon einen Coup. Der nächste ist ab dem 1. ${MONTHS[(heistMo()+1)%12]} möglich (noch ${30-((S.day-1)%30)} Tage).`;const month=()=>MONTHS[Math.floor((S.day-1)/30)%12];
+const dom=()=>(S.day-1)%30+1;/*H1*/const heistMo=()=>Math.floor((S.day-1)/30);const heistReady=()=>S.heistMo!==heistMo();const heistWait=()=>`Diesen Monat gab es schon einen Coup. Der nächste ist ab dem 1. ${GODS[MONTHS[(heistMo()+1)%12]][0]}-Mond möglich (noch ${30-((S.day-1)%30)} Tage).`;const month=()=>MONTHS[Math.floor((S.day-1)/30)%12];
 const feast=()=>dom()===15?month():null;
 const dateTxt=()=>`${wday()}, ${dom()}. ${GODS[month()][0]}-Mond`;
 const RIVALS={novize:['Cassian Vorel','ehrgeiziger Mitschüler aus dem Adelshaus Vorel'],knappe:['Dorian Kael','Knappe, Sohn eines Hauptmanns der Lanze'],gosse:['Mara Krähe','Anführerin der Kinderbande vom Fischmarkt']};
@@ -1554,5 +1560,5 @@ function vcMasteryApplyEvent(event){
 function txUI(kind,payload,fn){const P=persistInit();const rv=U.viewRev!=null?U.viewRev:P.revision;const res=tx(kind+':'+rv+':'+dig(payload),{kind,payload},fn);if(res.status==='rollback'){toast('Aktion abgebrochen – Zustand unverändert.');render()}return res}
 function migrate(){persistMigrate();geoKnowledgeSync();vcSaveBaseline(lkey(U.slot||1));if(typeof tugendEnsure==='function')void tugendEnsure();try{uwPurge()}catch(e){}try{if(S&&S.persist&&!S.combat&&(S.persist.content_versions||{}).echo!=='RC2'){localStorage.setItem('valcrest-backup-pre-rc2-'+(U.slot||1),JSON.stringify(S));S.persist.content_versions=Object.assign({},S.persist.content_versions,{echo:'RC2',backpack:'RC2',weapon:'RC2',ua:'RC2'})}}catch(e){}const h=H();if(!S.prolog)S.prolog={phase:'main'};if(!S.uwStory){S.uwStory=1;const txt=[...(S.kanon||[]),...(S.memory||[])].join('\n');const m=txt.match(/^(?=.*(Untergewand|Unterwäsche|Unterkleid|Wäsche))(?=.*(gekauft|kaufte|erstanden|geschenkt)).*$/im);if(m&&!S.inv.items.some(i=>IT[i.def]&&IT[i.def].k==='unter')){const l=m[0].toLowerCase();const st=/seide/.test(l)?'seide':/leder|riem/.test(l)?'leder':/samt/.test(l)?'samt':/spitze/.test(l)?'spitze':'leinen';const fw=(l.match(/(weiß|weiss|schwarz|rot|blau|lavendel|elfenbein|indigo|nachtblau|weinrot|silber)/)||[])[1];const ch=[];uwGrant(st,fw==='weiß'?'weiss':fw,/trägt/.test(txt),ch);S.log.push({who:'sys',text:'Nachgereicht aus der Geschichte: '+ch.map(c=>c[0].replace('Untergewand: ','')).join(', ')+' liegt jetzt im Kleiderbeutel (Held → Inventar).',chips:ch})}}
  S.uwG5=1;S.uwAll=1;/* keine Gratis-Lieferungen: Untergewänder gibt es nur beim Händler */
- for(const i of S.inv.items)if(isClothing(i)&&i.placed){if(isUnter(i)&&!S.uwSel)S.uwSel=i.uid;i.placed=false}S.uwGift=1;if(!S.gewand){S.gewand=1;const gw={gosse:'flickenwams',novize:'novizengewand'}[h.origin];if(gw&&!S.inv.items.some(i=>IT[i.def]&&IT[i.def].k==='ruestung'))S.inv.items.push(makeItem(gw,0))}if(!S.story)S.story=newStory();h.mats=h.mats||{staub:3,tinte:1};h.util=h.util||{...(ORIG[h.origin].util||{})};h.echoBonus=h.echoBonus||0;if(S.veil===undefined)S.veil=null;for(const sp of S.spells)sp.traits=sp.traits||[];h.mast=h.mast||{};h.bonds=h.bonds||{};h.talents=h.talents||{};if(!h.tDisc){h.tDisc=[];h.tRes=[];const st={novize:['manasicht','runenlesen'],gosse:['schlossgespuer','gassenkarte'],knappe:['schlachtinstinkt','eiserner_wille']}[h.origin]||[];h.tDisc.push(...st.filter(k=>!talRank(k)),'menschenkenner')}if(h.cu===undefined){h.cu=Math.round((h.gold||0)*50);delete h.gold}if(S.min===undefined){S.min=[420,720,1080,1380][S.time||0];S.awake=(S.awake||0)*4}S.boni=S.boni||[];S.flags=S.flags||{};h.korr=h.korr||0;h.echoBook=h.echoBook||[...h.echoes];h.masters=h.masters||{};for(const it of S.inv.items){it.gems=it.gems||[];if(it.sock){const gg=Object.keys(GEMS).find(g=>GEMS[g][1]===it.sock)||'amethyst';it.gems.push({g:gg,t:2});delete it.sock}}S.wanted=S.wanted||0;if(!S.rival){const rv=RIVALS[h.origin];S.rival={name:rv[0],role:rv[1],w:0,l:0,notes:[]};S.npcs[rv[0]]=S.npcs[rv[0]]||{role:'Rivale, '+rv[1],rel:-5,notes:[],rival:1}}if(h.level>=2&&h.path==null)h.pend.path=1;if(h.level>=5&&h.sub==null)h.pend.sub=1;S.lore=S.lore||[];S.study=S.study||{};S.flags=S.flags||{};S.buffs=S.buffs||{};const np={};for(const[k,v]of Object.entries(h.profs||{})){const k2=k==='Hextech-Mechaniker'?'Hextech-Feinmechaniker':k;if(PROF[k2])np[k2]=typeof v==='number'?{lvl:Math.max(1,v),xp:0}:v}h.profs=np}
+ for(const i of S.inv.items)if(isClothing(i)&&i.placed){if(isUnter(i)&&!S.uwSel)S.uwSel=i.uid;i.placed=false}S.uwGift=1;if(!S.gewand){S.gewand=1;const gw={gosse:'flickenwams',novize:'novizengewand'}[h.origin];if(gw&&!S.inv.items.some(i=>IT[i.def]&&IT[i.def].k==='ruestung'))S.inv.items.push(makeItem(gw,0))}if(!S.story)S.story=newStory();h.mats=h.mats||{staub:3,tinte:1};h.util=h.util||{...(ORIG[h.origin].util||{})};h.echoBonus=h.echoBonus||0;if(S.veil===undefined)S.veil=null;for(const sp of S.spells)sp.traits=sp.traits||[];h.mast=h.mast||{};h.bonds=h.bonds||{};h.talents=h.talents||{};if(!h.tDisc){h.tDisc=[];h.tRes=[];const st={novize:['manasicht','runenlesen'],gosse:['schlossgespuer','gassenkarte'],knappe:['schlachtinstinkt','eiserner_wille']}[h.origin]||[];h.tDisc.push(...st.filter(k=>!talRank(k)),'menschenkenner')}if(h.cu===undefined){h.cu=Math.round((h.gold||0)*50);delete h.gold}if(S.min===undefined){S.min=[420,720,1080,1380][S.time||0];S.awake=(S.awake||0)*4}S.boni=S.boni||[];S.flags=S.flags||{};h.korr=h.korr||0;h.echoBook=h.echoBook||[...h.echoes];h.masters=h.masters||{};for(const it of S.inv.items){it.gems=it.gems||[];if(it.sock){const gg=Object.keys(GEMS).find(g=>GEMS[g][1]===it.sock)||'amethyst';it.gems.push({g:gg,t:2});delete it.sock}}S.wanted=S.wanted||0;if(!S.rival){const rv=RIVALS[h.origin];S.rival={name:rv[0],role:rv[1],w:0,l:0,notes:[]};S.npcs[rv[0]]=S.npcs[rv[0]]||{role:'Rivale, '+rv[1],rel:-5,notes:[],rival:1}}if(h.level>=2&&h.path==null)h.pend.path=1;if(h.level>=5&&h.sub==null)h.pend.sub=1;S.lore=S.lore||[];S.study=S.study||{};S.flags=S.flags||{};S.buffs=godFix(S.buffs||{});const np={};for(const[k,v]of Object.entries(h.profs||{})){const k2=k==='Hextech-Mechaniker'?'Hextech-Feinmechaniker':k;if(PROF[k2])np[k2]=typeof v==='number'?{lvl:Math.max(1,v),xp:0}:v}h.profs=np}
 const runeSlots=()=>1+Math.max(0,castMod())+(H().origin==='novize'?1:0)+(hasRelic('kompass')?1:0)+M().runeSlot;
