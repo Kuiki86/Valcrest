@@ -1918,7 +1918,7 @@ Tests: `katalog-entscheidungen-browser.cjs` (Schmied, Grenze der Boni), `lehren-
 Jedes Schloss hat zwei unabhängige Schwierigkeiten: **mechanisch** (Stifte) und **magisch** (Runenkreise). Es entsteht fest aus seiner ID, Laden würfelt nichts neu. Geöffnet ist es erst, wenn alle Sicherungen gelöst sind, erst die Kreise, dann die Stifte. Konzept und offene Punkte: `docs/KONZEPT_SCHLOSS_UND_SIEGEL.md`.
 
 - **Mechanisch:** Kammer gedrückt halten, der Stift steigt gegen seine Feder. Loslassen, wenn die Fuge auf der Scherlinie liegt. Rang I hat 2 bis 3 Stifte, II 4, III 5. Federn: weich, hart, zäh, zitternd, falsche Kerbe. Die Mechanik ist erfunden und vereinfacht.
-- **Magisch:** Den Kristall auf der Kreisbahn ziehen. Gleichlauf (auf der Rune bleiben) und Spiegel (das Spiegelbild liegt auf der Rune). Rang I bis III haben 1 bis 3 Kreise.
+- **Magisch:** Den Kristall auf der Kreisbahn ziehen. Gleichlauf (auf der Rune bleiben) und Spiegel (das Spiegelbild liegt auf der Rune). Rang I bis III haben 1 bis 3 Kreise. In der Mitte sitzt ein blauer Edelstein in Goldfassung (Wunsch des Autors, eigene Zeichnung): Er wird mit jedem Kreis heller und bricht beim Öffnen auf.
 - **Zinken-Jost:** Das Übungsschloss ist ein zweiter Weg für die Lektion „Schlossknacker“. Zeit, ein Trick am Tag, drei Lektionen und 40 EP bleiben. Vier Fehler, dann klemmt es und man fängt neu an, ohne Kosten. Wer den Trick kann, darf ohne Belohnung weiterüben.
 - **Resonanzverschlüsse:** Der Resonanzschlüssel gibt wie bisher den Zugang. Statt der Probe kann der Held die Kreise lösen: Prüfstand der Prothesenmacher Rang II, Hextech-Werkstatt Rang III. Gelöste Kreise bleiben auch nach dem Laden gelöst.
 - **Würfeln** bleibt überall möglich. Dietriche gehen nicht kaputt.

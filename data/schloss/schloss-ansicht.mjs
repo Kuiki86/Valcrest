@@ -71,15 +71,40 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
   c.save();c.translate(92,SY+146);c.rotate(dreh);for(const [w,f] of [[11,INK],[7.5,'#a9793a'],[2.4,'#ffe3a0']]){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(0,0);c.lineTo(0,62);c.lineTo(-54,70);c.stroke()}c.restore();
   if(auf){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=auf*.8;c.fillStyle=verlauf(c,0,SY-26,0,SY+26,'transparent','#ffe28a','transparent');c.fillRect(40,SY-26,480,52);c.restore()}}
 
+ // ---- the stone in the middle: own cut, eight sides. Its facets catch a slowly moving light, brighten with every circle and drift apart when the seal opens.
+ const SR=p.kreise.length?Math.min(134,RA[p.kreise.length-1]-31):0,ST=SR*.71,eck=(r,i)=>[Math.cos((i+.5)*TAU/8)*r,Math.sin((i+.5)*TAU/8)*r];
+ const FACETTEN=[];for(let i=0;i<8;i++){const T=eck(ST*.5,i),T2=eck(ST*.5,i+1),A=eck(ST*.79,i+.5),A0=eck(ST*.79,i-.5),O=eck(ST,i),O2=eck(ST,i+1);
+  for(const [q,steil] of [[[[0,0],T,T2],.12],[[T,T2,A],.5],[[T,A,O,A0],.72],[[O,O2,A],1]]){const x=q.reduce((u,v)=>u+v[0],0)/q.length,y=q.reduce((u,v)=>u+v[1],0)/q.length;FACETTEN.push({q,x,y,a:Math.atan2(y,x),steil,eigen:zufall(),innen:steil===.12})}}
+ const BLAU=[[6,18,92],[16,58,186],[34,116,236],[84,190,255],[214,248,255]],blau=v=>{v=Math.max(0,Math.min(.999,v))*(BLAU.length-1);const i=Math.floor(v),f=v-i;return'rgb('+BLAU[i].map((q,j)=>Math.round(q+(BLAU[i+1][j]-q)*f)).join()+')'};
+ const fassung=!SR?null:flaeche(x=>{x.translate(M,M);const ring=(r,b,...f)=>{const v=x.createLinearGradient(-r*.7,-r,r*.7,r);f.forEach((q,i)=>v.addColorStop(i/(f.length-1),q));x.strokeStyle=v;x.lineWidth=b;x.beginPath();x.arc(0,0,r,0,TAU);x.stroke()};
+  x.save();x.shadowColor='#000c';x.shadowBlur=18;x.shadowOffsetY=5;ring(SR*.89,SR*.22,'#fff3c0','#e0ae48','#9a6a1e','#f3cf74','#6b4410');x.restore();
+  ring(SR*.995,SR*.035,'#6b4410','#fff0b4','#a8741f','#fff0b4');ring(SR*.785,SR*.045,'#5a380c','#ffeaa0','#7a5116','#ffe594');
+  for(const r of [SR*1.012,SR*.765]){x.strokeStyle=INK;x.lineWidth=1.4;x.beginPath();x.arc(0,0,r,0,TAU);x.stroke()}
+  const m=Math.round(SR*.5);for(let i=0;i<m;i++){const a=i/m*TAU,u=Math.cos(a)*SR*.955,w=Math.sin(a)*SR*.955,r=SR*.026;const v=x.createRadialGradient(u-r*.4,w-r*.4,.2,u,w,r);v.addColorStop(0,'#fffbe2');v.addColorStop(.55,'#d9a63f');v.addColorStop(1,'#6b4410');x.fillStyle=v;x.beginPath();x.arc(u,w,r,0,TAU);x.fill()}
+  // the dark bed under the stone
+  const v=x.createRadialGradient(0,0,2,0,0,SR*.76);v.addColorStop(0,'#1b3f86');v.addColorStop(1,'#060a22');x.fillStyle=v;x.beginPath();x.arc(0,0,SR*.762,0,TAU);x.fill()});
+ function glanzstern(x,y,r,a){if(a<=0)return;c.save();c.globalAlpha=a;c.globalCompositeOperation='lighter';c.translate(x,y);c.rotate(.35);c.fillStyle='#ffffff';for(let i=0;i<4;i++){c.rotate(Math.PI/2);c.beginPath();c.moveTo(0,-r*(i%2?.62:1));c.lineTo(r*.07,0);c.lineTo(-r*.07,0);c.fill()}c.restore();glut(x,y,r*.55,'#cfefff',a*.8)}
+ function maleStein(o,ladung){const zeit=calm?0:t,licht=-2.2+Math.sin(zeit*.35)*.55,weg=1-(1-o)*(1-o);c.drawImage(fassung,0,0,W,H);c.save();c.translate(M,M);
+  // signs engraved in the gold; those of solved circles glow
+  const n=p.kreise.length,z=n*2;for(let j=0;j<z;j++){const a=j/z*TAU-Math.PI/2+TAU/z/2,an=ende==='offen'||j%n<g.kreis;c.save();c.rotate(a+Math.PI/2);c.translate(0,-SR*.865);c.shadowColor=an?'#bff4ff':'transparent';c.shadowBlur=an?10:0;zeichen(c,p.kreise[j%n].rune+j,SR*.05,an?'#0d4a78':'#3a2408',SR*.034);zeichen(c,p.kreise[j%n].rune+j,SR*.05,an?'#d8fbff':'#7a5316',SR*.017);c.restore()}
+  if(o)glut(0,0,ST*(1+weg*1.5),'#9fe6ff',.95);
+  for(const f of FACETTEN){const hell=Math.cos(f.a-licht)*f.steil*.36+(f.innen?.5:.42)+(f.eigen-.5)*.34+Math.sin(zeit*(.5+f.eigen*.6)+f.eigen*20)*.07+ladung*.17-f.y/ST*.12;
+   c.save();c.globalAlpha=1-weg*.35;c.translate(f.x*weg*(.5+f.eigen*.4),f.y*weg*(.5+f.eigen*.4));if(weg){c.translate(f.x,f.y);c.rotate((f.eigen-.5)*weg*1.1);c.scale(1-weg*.22,1-weg*.22);c.translate(-f.x,-f.y)}
+   c.beginPath();f.q.forEach((q,i)=>c[i?'lineTo':'moveTo'](q[0],q[1]));c.closePath();const v=c.createLinearGradient(f.x-ST*.25,f.y-ST*.25,f.x+ST*.25,f.y+ST*.25);v.addColorStop(0,blau(hell+.13));v.addColorStop(1,blau(hell-.13));c.fillStyle=v;c.fill();c.strokeStyle=f.innen?'#bfeaff30':'#d8f6ff66';c.lineWidth=f.innen?.8:1.1;c.stroke();c.restore()}
+  if(!o){// deep glow, a curved reflection over the upper half, two glints that take turns
+   glut(0,ST*.12,ST*(.45+ladung*.5),'#55c8ff',.25+ladung*.5);c.save();c.beginPath();for(let i=0;i<8;i++)c[i?'lineTo':'moveTo'](...eck(ST,i));c.closePath();c.clip();c.globalAlpha=.2;const v=c.createLinearGradient(0,-ST,0,ST*.1);v.addColorStop(0,'#ffffff');v.addColorStop(1,'#ffffff00');c.fillStyle=v;c.beginPath();c.ellipse(-ST*.12,-ST*.72,ST*1.15,ST*.72,-.18,0,TAU);c.fill();c.restore();
+   const u=zeit*.55;glanzstern(...eck(ST*.5,4),ST*.36,calm?.7:Math.max(0,Math.sin(u*TAU/2.4)));glanzstern(...eck(ST*.79,.5),ST*.42,calm?.7:Math.max(0,Math.sin(u*TAU/2.4+Math.PI)))}
+  // eight claws hold the stone and let go when the seal opens
+  for(let i=0;i<8;i++){const [x,y]=eck(ST*(1.03+weg*.2),i);c.save();c.translate(x,y);c.rotate(Math.atan2(y,x)+Math.PI/2);const b=SR*.05,h=SR*.085*(1-weg*.35),v=c.createLinearGradient(-b,0,b,0);for(const [q,f] of [[0,'#7a5116'],[.35,'#fff3c4'],[.65,'#e2b14c'],[1,'#5a380c']])v.addColorStop(q,f);c.fillStyle=v;c.strokeStyle=INK;c.lineWidth=1.3;c.beginPath();c.roundRect(-b,-h*.7,2*b,h*1.75,b);c.fill();c.stroke();c.restore()}
+  c.restore()}
+
  // ---- the seal
  const auf=(r,a)=>[M+Math.cos(a)*r,M+Math.sin(a)*r];
  function kristall(x,y,a,f,al=1){c.save();c.globalAlpha=al;c.translate(x,y);c.rotate(a+Math.PI/2);c.scale(.86,.86);c.shadowColor=f;c.shadowBlur=18;const v=verlauf(c,-14,-20,14,20,'#ffffff',f,'#1c4f86');c.fillStyle=v;c.beginPath();for(const [i,q] of [[0,-25],[14,-8],[11,13],[0,24],[-11,13],[-14,-8]].entries())c[i?'lineTo':'moveTo'](q[0],q[1]);c.closePath();c.fill();c.shadowBlur=0;c.strokeStyle='#f4ffff';c.lineWidth=1.5;c.stroke();c.globalAlpha=al*.65;c.beginPath();for(const [m,n] of [[[0,-25],[0,24]],[[-14,-8],[14,-8]],[[0,-8],[11,13]],[[0,-8],[-11,13]]]){c.moveTo(...m);c.lineTo(...n)}c.stroke();c.restore()}
  function maleSiegel(dt){c.drawImage(siegel,0,0,W,H);const n=p.kreise.length;
   for(let i=0;i<n;i++){const r=RA[i],fertig=i<g.kreis,jetzt=i===g.kreis&&!ende;c.lineWidth=jetzt?30:24;c.strokeStyle=fertig?'#5a4a1ccc':jetzt?'#3b4a7acc':'#0b091499';c.beginPath();c.arc(M,M,r,0,TAU);c.stroke();
    if(fertig){c.save();c.shadowColor='#ffd56a';c.shadowBlur=14;c.strokeStyle='#ffe08a';c.lineWidth=3;c.beginPath();c.arc(M,M,r,0,TAU);c.stroke();c.restore();for(let j=0;j<8;j++){const a=j/8*TAU+(calm?0:t*.12*(i%2?-1:1)),[x,y]=auf(r,a);c.save();c.translate(x,y);c.rotate(a+Math.PI/2);zeichen(c,p.kreise[i].rune+j,8,'#fff3c4',2.4);c.restore()}}}
-  const mitte=ende==='offen'?Math.min(1,offenT):0,rr=RA[n-1]-32;// the seal in the middle breaks open
-  c.save();c.translate(M,M);const v=c.createRadialGradient(-rr*.3,-rr*.4,2,0,0,rr);v.addColorStop(0,'#ffe9b4');v.addColorStop(.5,'#b58436');v.addColorStop(1,'#4a2f10');for(const q of [-1,1]){c.save();c.translate(q*mitte*rr*.55,0);c.rotate(q*mitte*.25);c.beginPath();c.arc(0,0,rr,q<0?Math.PI/2:-Math.PI/2,q<0?Math.PI*1.5:Math.PI/2);c.closePath();c.fillStyle=v;c.fill();c.strokeStyle=INK;c.lineWidth=2;c.stroke();c.restore()}
-  if(mitte)glut(0,0,rr*2.2*mitte+20,'#fff2b0',.9);else{c.rotate(calm?0:t*.05);for(let j=0;j<3;j++){c.save();c.rotate(j*TAU/3);c.translate(0,-rr*.5);zeichen(c,j*2+1,rr*.2,'#3a2408',4);zeichen(c,j*2+1,rr*.2,j<g.kreis?'#fff2b0':'#8a622a',2);c.restore()}}c.restore();
+  maleStein(ende==='offen'?Math.min(1,offenT/1.3):0,ende?1:(g.kreis+(g.k?g.k.sync:0))/n);
   if(ende||teil(g)!=='kreise')return;
   const q=p.kreise[g.kreis],z=g.k,r=RA[g.kreis],ra=runeAn(q,z.t),ziel=zielAn(q,z.t),sp=q.art==='spiegel',[rx,ry]=auf(r,ra),[kx1,ky1]=auf(r,z.a);
   if(sp){const [a,b]=auf(258,q.achse),[a2,b2]=auf(258,q.achse+Math.PI);c.save();c.strokeStyle='#d9b8ff';c.shadowColor='#b77cff';c.shadowBlur=16;c.lineWidth=3;c.setLineDash([14,9]);c.lineDashOffset=calm?0:-t*24;c.beginPath();c.moveTo(a,b);c.lineTo(a2,b2);c.stroke();c.restore();
