@@ -1,5 +1,5 @@
 'use strict';
-// Author 22./23.12.2026: the redrawn city map (Stadtkarte) stays a preview for admin_dev only. Everyone keeps the district map and the list of known places.
+// The redrawn city map (Stadtkarte) is open to everyone since 24.12.2026 (author, 09:46): players see what their hero knows, admin_dev may lift the rest.
 const assert=require('node:assert/strict');
 const pw=require('playwright');
 const images=require('node:fs').existsSync(require('node:path').join(__dirname,'../img/innen_akademie_0.webp'));   // one CI job checks out the tree without img/
@@ -22,11 +22,18 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    },heroName);
    const player=await look('Spielerin');
    assert.equal(player.admin,false);
-   assert.equal(player.exploration,false,name+': exploration map hidden for players');
-   assert.equal(player.known,true,name+': list of known places stays');
+   assert.equal(player.exploration,true,name+': the city map is open to players');
+   assert.equal(player.known,true,name+': list of known places stays');assert.equal(await page.locator('.map.painted').count(),0,'one map, not two');
+   // No spoilers: neither the switches nor anything the hero does not know, on the map, below the city, in buildings or through the search.
+   await page.waitForSelector('[data-geo-place]',{state:'attached'});assert.equal(await page.locator('[data-vk-all],[data-vk-lift]').count(),0);
+   const secret=await page.evaluate(()=>{const known=new Set(ValcrestMapReveal.visible(S.mapDiscovery,geoRevealFacts()).map(r=>r.id)),out=[],look=w=>{for(const e of document.querySelectorAll('[data-geo-place]')){const r=ValcrestPlaces.get(e.dataset.geoPlace);if(!known.has(r.id)&&!(r.u===undefined&&r.e<=2||r.u===1&&r.e===1)&&!geoMapEvents().some(x=>x.id===r.id))out.push(w+' '+r.id)}};look('city');const st=ValcrestCityMap.state;
+    for(const f of [-1,-2,-3]){st.f=f;render();ValcrestCityMap.refresh?.();look('level'+f)}st.f=0;for(const m of Object.keys(ValcrestLevels.BAU))for(const f of ValcrestLevels.floors(m)){st.map=m;st.f=f;render();ValcrestCityMap.refresh?.();look(m+f)}st.map='';st.f=0;render();return out});
+   assert.deepEqual(secret,[],name+': nothing undiscovered is named');
+   const hidden=await page.evaluate(()=>{const known=new Set(ValcrestMapReveal.visible(S.mapDiscovery,geoRevealFacts()).map(r=>r.id));const r=ValcrestPlaces.rows.find(r=>r.e===5&&!known.has(r.id)&&r.u===undefined&&r.x!==undefined);return ValcrestPlaces.pick(r.n)});
+   await page.waitForSelector('[data-vk-find]');await page.fill('[data-vk-find]',hidden);assert.equal(await page.locator('[data-vk-go]').count(),0,'the search does not reveal '+hidden);await page.fill('[data-vk-find]','');
    // The list of known places opens on demand only (24.12.2026).
    assert.equal(await page.locator('.vk-catalog').count(),0,'the list is not shown permanently');
-   await page.locator('[data-a="geoKnown"]').click();assert(await page.locator('.vk-catalog .vk-line').count()>5);assert.equal(await page.locator('.vk-catalog [data-a="geoShow"]').count(),0);await page.locator('.vk-catalog [data-a="close"]').click();
+   await page.locator('[data-a="geoKnown"]').click();assert(await page.locator('.vk-catalog .vk-line').count()>5);assert(await page.locator('.vk-catalog [data-a="geoShow"]').count()>0);await page.locator('.vk-catalog [data-a="close"]').click();
    const admin=await look('admin_dev');
    assert.equal(admin.admin,true);
    assert.equal(admin.exploration,true,name+': admin_dev still sees the exploration map');
@@ -73,7 +80,7 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    await page.waitForFunction(()=>ValcrestCityMap.state.k>1.5);
    assert.equal(await saved(),before,name+': the map never writes the save');
    assert.deepEqual(errors,[]);
-   console.log(name+': Stadtkarte nur für admin_dev, Namen in Deutsch und Englisch');
+   console.log(name+': Stadtkarte für alle ohne Verrat, Namen in Deutsch und Englisch');
   }finally{await browser.close()}
  }
 })().catch(e=>{console.error(e);process.exit(1)});
