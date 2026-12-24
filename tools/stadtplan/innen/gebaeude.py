@@ -115,6 +115,6 @@ def tempel():
 
 if __name__ == '__main__':
     import akademie
-    palast(); tempel(); [akademie.fertig(*getattr(akademie, k)(), OUT) for k in ('keller', 'erdgeschoss', 'obergeschoss', 'dachgeschoss')]
+    palast(); tempel(); [akademie.fertig(*getattr(akademie, k)(), OUT) for k in ('siegelgeschoss', 'keller', 'erdgeschoss', 'obergeschoss', 'dachgeschoss', 'sternkuppel')]
     OUT['maps']['KIR-004']['worte'] = [{'f': 0, 'r': 'KIR-019', 't': n, 'x': round(500+124*math.cos(math.radians(k*30-90))), 'y': round(540+124*math.sin(math.radians(k*30-90)))} for k, (n, _) in enumerate(GOETTER)]; OUT['maps']['KIR-004']['rooms']['KIR-019'][0]['w'] = [150, 110]
     OUT['maps']['ARK-010']['schild'] = [450, 48, 360]; json.dump(OUT, open('gebaeude.json', 'w'))

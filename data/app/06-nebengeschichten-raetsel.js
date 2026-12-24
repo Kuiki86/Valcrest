@@ -21,7 +21,7 @@ function sqUnlock(k,ch){const Z=SQS();Z.gate=Z.gate||{};if(Z.gate[k])return'';Z.
 function sqAvail(q){const x=sqQ(q.id);if(x||!sqMine(q)||!sqGate(q))return false;if(H().level<(q.lv||1))return false;if((q.akt||0)>sqAct())return false;return sqStOk(q,q.st[0])}
 function sqPick(q){if(!q.sec)return null;return pick(q.sec.v).id}
 function sqNext(q,i){let n=i+1;while(n<q.st.length&&q.st[n].rom&&!S.mature)n++;return n}
-function sqStart(id,ch){const q=SQ[id];if(!q)return null;const Z=SQS();if(Z.q[id])return Z.q[id];const x={ph:'aktiv',st:0,sec:sqPick(q),log:[],t:S.day,sc:[]};if(q.v)x.v=sqVarInit(q);if(q.frei)x.dn=[];Z.q[id]=x;Z.foc=id;Z.heat=5;
+function sqStart(id,ch){const q=SQ[id];if(!q)return null;const Z=SQS();if(Z.q[id])return Z.q[id];const x={ph:'aktiv',st:0,sec:sqPick(q),log:[],t:S.day,sc:[]};if(q.v)x.v=sqVarInit(q);if(q.frei)x.dn=[];Z.q[id]=x;Z.foc=id;Z.heat=5;if(id==='M05')geoKnowledgeSync();
  S.quests=S.quests||[];S.quests.push({id:'sq_'+id,title:q.n,goal:q.d,giver:'Nebengeschichte',notes:[],done:false});ch&&ch.push(['Nebengeschichte: '+q.n,1]);return x}
 function sqQuestNote(id,t){const Q=(S.quests||[]).find(z=>z.id==='sq_'+id);if(Q){Q.notes=Q.notes||[];Q.notes.push(t);if(Q.notes.length>8)Q.notes.shift()}}
 function sqWs(w){const Z=SQS();for(const[k,v]of Object.entries(w||{}))if(SQD.ws[k])Z.ws[k]=clamp((Z.ws[k]||0)+v,-3,3)}

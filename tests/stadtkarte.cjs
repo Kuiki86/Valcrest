@@ -44,6 +44,8 @@ for(const [m,b] of Object.entries(levels.BAU)){
  for(const r of db.rows)if(r.in===m)assert(b.r[r.id],r.id+' fehlt im Grundriss');
  for(const [id,ps] of Object.entries(b.r)){assert(db.get(id),id);for(const p of ps)assert(b.f.some(f=>f.n===p.f)&&p.p.length>2,id)}
 }
+// The planetarium stands exactly above the Nexus; the sealed level names its door and its key (author 24.12.2026).
+{const A=levels.BAU['ARK-010'],[p]=A.r['ARK-107'],[n]=A.r['ARK-105'];assert.equal(p.f,3);assert.equal(n.f,2);assert(Math.hypot(p.x-n.x,p.y-n.y)<=2);const s=A.f.find(f=>f.n===-2);assert.deepEqual([s.x,s.d],['ARK-108','ARK-036']);assert(A.r['ARK-108'].every(r=>r.f===-2))}
 // The altars carry the Twelve of the Liber Duodecim (author 24.12.2026).
 {const book=JSON.parse(file('data/books/liber-duodecim/manifest.json')).chapters.map(c=>file('data/books/liber-duodecim/'+c.path).match(/^# [IVX]+ – ([^:]+):/m)[1]);assert.deepEqual(levels.BAU['KIR-004'].w.map(w=>w.t),book);assert(levels.BAU['KIR-004'].w.every(w=>levels.BAU['KIR-004'].r[w.r]))}
 for(const u of [1,2,3]){const net=levels.UNTER[-u];assert(fs.existsSync(path.join(__dirname,'..',net.img)));assert(Math.max(...net.e)<net.n.length/2);for(const r of db.rows)if(r.u===u)assert(net.o[r.id]!==undefined,r.id+' ohne Gang')}
