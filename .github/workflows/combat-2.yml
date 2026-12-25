@@ -7,6 +7,9 @@ on:
       - 'data/locations/registry.json'
       - 'tests/combat-*.cjs'
       - 'data/app/**'
+      - 'data/tasche/**'
+      - 'tests/hinterhalt-*.cjs'
+      - 'tests/taschendiebstahl-*.cjs'
       - 'tests/story-*.cjs'
       - 'tests/figur-*.cjs'
       - 'tests/fixtures/story-links-reference.js'
@@ -88,6 +91,9 @@ jobs:
           node tests/combat-leerlauf-browser.cjs
           node tests/figur-rueckansicht-browser.cjs
           node tests/figur-stoff-vollstaendig-browser.cjs
+          node tests/hinterhalt-browser.cjs
+          node tests/taschendiebstahl-browser.cjs
+          node --test data/tasche/tasche.test.mjs
   ipad-webkit:
     # RC39-Szenarien auf dem iPad-Profil in WebKit, Hoch- und Querformat (tests/rc11-ipad.cjs).
     runs-on: ubuntu-24.04
