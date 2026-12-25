@@ -556,7 +556,7 @@ TG = rrect(548, 764, 24, 22, 78); need(TG)
 @later
 def deepgate():
     pass
-LM['TIE-001'] = (552, 762)
+LM['GOS-028'] = (552, 764)
 
 # ---- Hafen: arena, markets, docks ----
 need(GR['arena'], GR['markt'], GR['fisch'])
@@ -589,6 +589,15 @@ def docks():
     # lighthouse, quarantine island, wreck, submerged abbey
     f = affinity.scale(Point(960, 852).buffer(1), 13, 10); fill(f, hx('#cbbd97')); line(f, INK, .7); hachure(list(f.exterior.coords), -1, 40, 3); leucht()
     f = Polygon(smooth_([(806,926),(832,914),(862,922),(866,944),(838,956),(810,948)])); fill(f, hx('#b9bd8a')); line(f, INK, .8); house(rrect(836, 934, 14, 9, 8), hx('#7d7a78'), 2); house(rrect(822, 938, 7, 7, 8), hx('#7d7a78'), 2); wood(f, .01, 1.6, 2.4)
+    # floating market: boats under awnings around a raft
+    f = rrect(640, 858, 15, 9, 12); fill(affinity.translate(f, 1.4, 1.8), INK, .3); fill(f, hx('#b0906a')); line(f, INK, .5); [seg(634+k*2.6, 853+k*.5, 633+k*2.6, 861+k*.5, INK, .2, .6) for k in range(6)]
+    for x, y, w, k in ((628,851,24,'#b5533f'),(641,847,8,'#d9b45a'),(653,854,-22,'#5f8a7a'),(652,866,18,'#b5533f'),(638,870,4,'#4f7f86'),(625,863,-30,'#d9b45a')):
+        ship(x, y, 13, w, hx('#efe2be')); q = rrect(x, y, 6.4, 4.6, w); cast(q, 1.2); fill(q, hx(k)); line(q, INK, .4); a = math.radians(w); [seg(x+j*1.7*math.cos(a)+2.3*math.sin(a), y+j*1.7*math.sin(a)-2.3*math.cos(a), x+j*1.7*math.cos(a)-2.3*math.sin(a), y+j*1.7*math.sin(a)+2.3*math.cos(a), hx('#f3e6c4'), .7) for j in (-1, 0, 1)]
+    # anchor buoy
+    [circ(610, 923, k, INK, .3, .5) for k in (5, 7.4)]; disc(610.6, 923, 3.2, INK, .3); disc(610, 922, 3, hx('#a5402f')); circ(610, 922, 3, INK, .5); disc(610, 922, 1.5, hx('#efe2be')); seg(610, 922, 610, 915.5, INK, .7); fill(Polygon([(610, 915.5), (614, 917), (610, 918.4)]), hx('#a5402f'))
+    # sunken abbey: walls below the surface, one broken gable above it
+    ab = unary_union([rrect(236, 968, 34, 11, -14), rrect(241, 967, 9, 27, -14)]); fill(ab, hx('#cfd6bd'), .3); line(ab, INK, .7, .5); line(ab.buffer(-1.8), INK, .4, .35); [disc(236+k*5*math.cos(math.radians(-14)), 968+k*5*math.sin(math.radians(-14)), .8, INK, .4) for k in range(-3, 4)]
+    q = Polygon([(217, 974), (217, 962), (219, 958), (220.4, 961), (222.5, 955), (225, 960.5), (225.5, 973)]); cast(q, 1.5); fill(q, STONE); line(q, INK, .55); disc(221.2, 965, 1.5, hx('#4a5a5c')); circ(221.2, 965, 1.5, INK, .4); [circ(221, 974, k, INK, .3, .45) for k in (6, 8.5)]
     for q in ((118,940,60),(150,960,-20),(96,966,130)):
         c.save(); c.translate(q[0], q[1]); c.rotate(math.radians(q[2])); c.move_to(-10, 0); c.curve_to(-8, -4, 4, -4, 10, 0); rgb(INK, .8); c.set_line_width(.7); c.stroke(); [seg(k, -2.6, k, 2, INK, .45, .7) for k in (-6, -3, 0, 3, 6)]; seg(-1, 4, 2, -9, INK, .8, .8); c.restore()
 LM.update({'HAF-004':(790,848),'HAF-028':(960,850),'HAF-029':(868,832),'HAF-042':(836,934),'HAF-043':(122,950),'HAF-026':(236,966),'HAF-016':(664,838),'HAF-017':(748,824),'HAF-019':(706,850),'HAF-047':(906,828),'HAF-041':(640,858),'HAF-018':(800,808),'HAF-025':(610,922)})

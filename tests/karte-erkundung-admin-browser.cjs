@@ -77,8 +77,11 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    assert.equal(await find('Hospital der Kirche'),'Hospital of the Twelve','old German names still lead to the place');
    await page.evaluate(()=>{localStorage.setItem('valcrest.dmLang','de');render()});
    // Levels: round buttons, fog over everything undiscovered, floor plans of the great buildings.
-   assert.deepEqual(await floors(),['−1','0']);
+   // admin_dev starts without fog and may switch on what players see.
+   assert.deepEqual(await floors(),['−3','−2','−1','0'],name+': admin_dev has no fog of war');
    await page.locator('.vk-fl[data-v="-1"]').click();
+   assert.equal(await page.locator('[data-vk-lift]').isChecked(),true);assert.equal(await page.locator('.vk-fog').isVisible(),false);await count('[data-geo-place="TIE-019"]',1);
+   await page.locator('[data-vk-lift]').uncheck();assert.deepEqual(await floors(),['−1','0']);
    // The fog is painted after the panel is built: wait for it instead of reading an empty canvas.
    const drawn=()=>page.waitForFunction(()=>document.querySelector('.vk-fog')?.getContext('2d').getImageData(4,4,1,1).data[3]>240);
    const mist=(x,y)=>page.evaluate(([x,y])=>document.querySelector('.vk-fog').getContext('2d').getImageData(x/2,y/2,1,1).data[3],[x,y]);

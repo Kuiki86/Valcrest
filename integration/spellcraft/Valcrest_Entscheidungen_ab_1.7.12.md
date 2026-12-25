@@ -2141,3 +2141,20 @@ Von 15 ungenutzten Regeldateien des Knappenmoduls werden elf genutzt und vier ge
 Selbst festgelegt (bitte prüfen): alle Zahlen oben, die Schwierigkeitsgrade (9 bis 17), Kosten der Pfeile (je drei Stück, höchstens neun je Sorte), Preise von Wildfleisch und Horn, welche Tiere in welchem Bezirk leben, alle Texte.
 
 Tests: `jaegerhandwerk.test.mjs`, `squire-jaegerhandwerk-browser.cjs`.
+
+## 160 · Kartenprüfung, admin_dev ohne Nebel (25.12.2026, Autor 07:15: „Karten Auditieren … admin_dev hat kein fog of war“)
+
+Beschlossen: `admin_dev` sieht alle Karten und Ebenen von Anfang an ohne Nebel. Ohne Haken bei „Nebel lüften“ zeigt die Karte die Sicht der Spielenden.
+
+Geprüft wurden alle 505 Orte, Straßen, Tore, Türen, Treppen und Gänge. Berichtigt:
+
+- **Tore:** Osttor, Westtor und Hainpforte haben innen Anschluss an das Straßennetz und außen eine Landstraße.
+- **Kanäle:** Die Kanalzugänge (GOS-028) liegen jetzt am gezeichneten Kanaltor. Vom Tor und von KRH-008, STE-110 und GOS-031 führt je ein Schacht in die Kanalisation.
+- **Ebenen:** Treppen verbinden −1 mit −2 (drei) und −2 mit −3 (zwei), auf beiden Karten an derselben Stelle.
+- **Innenpläne:** Seitenflügel und Reliquienkammer des Tempels haben offene Türen; Krypta, Schlosskeller und Torhaus der Akademie haben ihre Treppe auch im Erdgeschoss.
+- **Gezeichnet statt leer:** Schwimmender Markt, Ankerboje, Versunkene Abtei, Übungswald.
+- **ARK-074** lag auf dem Duellhof und ist verschoben.
+
+Ohne festen Punkt bleiben GIL-019 (Verteiltes Informationsarchiv) und HAF-027 (Schiff ohne Morgen).
+
+Tests: `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.
