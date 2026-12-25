@@ -1453,21 +1453,26 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
  .folio-reader[data-folio-layout]>:is([data-book-test-status],[data-lib-status]) button{min-height:32px;font-size:12px;padding:4px 9px}
  .folio-reader[data-folio-layout]>:is([data-book-test-status],[data-lib-status]) span{font-size:10px;line-height:1.15;max-width:42ch}
  .folio-turn-leaf{
-  position:absolute;top:var(--folio-turn-top);width:var(--folio-turn-width);height:var(--folio-turn-height);z-index:3;pointer-events:none;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+  position:absolute;top:0;width:50%;height:100%;z-index:3;pointer-events:none;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
   animation-duration:.46s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.36,.1,.25,1);
  }
  .folio-turn-face{
   position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  background:transparent url("assets/ui_v2/books/folio-turn.webp") center/contain no-repeat;
   filter:drop-shadow(0 3px 5px #5e391f77);
  }
+ .folio-stage[data-mode="single"] .folio-turn-leaf{width:100%}
+ /* The open book's own page, cut out along its edge. Which page a face shows depends on where it lies flat. */
+ .folio-turn-face::before{content:"";position:absolute;inset:0;background:var(--folio-image) left center/200% 100% no-repeat;clip-path:var(--folio-page-left)}
+ .folio-turn-leaf[data-side="right"] .folio-turn-front::before,
+ .folio-turn-leaf:is([data-side="left"],[data-side="single"]) .folio-turn-reverse::before{background-position:right center;clip-path:var(--folio-page-right)}
+ .folio-turn-face button:disabled{opacity:1!important}
  .folio-turn-reverse{transform:rotateY(180deg)}
  .folio-turn-leaf[data-side="right"]{left:50%;transform-origin:left center;animation-name:folio-forward}
  .folio-turn-leaf[data-side="left"]{right:50%;transform-origin:right center;animation-name:folio-back}
  .folio-turn-leaf[data-side="single"]{right:0;transform-origin:right center;animation-name:folio-single-forward}
  .folio-turn-leaf[data-side="single"][data-direction="back"]{animation-name:folio-back}
- /* Keep the same measured text box on the narrower moving parchment. */
- .folio-turn-face>.folio-field{left:var(--folio-turn-left-text);width:var(--folio-turn-text-width);top:var(--folio-turn-text-top);height:var(--folio-turn-text-height)}
+ /* The text lies on the moving page exactly where it lies in the open book. */
+ .folio-turn-face>.folio-field{left:var(--folio-turn-left-text);width:var(--folio-turn-text-width);top:var(--folio-top);height:var(--folio-height)}
  .folio-turn-leaf[data-side="right"] .folio-turn-front>.folio-field,
  .folio-turn-leaf[data-side="left"] .folio-turn-reverse>.folio-field{left:var(--folio-turn-right-text)}
  @keyframes folio-forward{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
