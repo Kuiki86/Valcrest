@@ -1002,11 +1002,11 @@ async function fskStart(who,wish){if(U.busy||S.combat||!fskReady()||!fskPartners
 /* ============ admin_dev: Testaufgaben ============ */
 function devOffers(){if(!devIsHero()||S.combat)return[];const ok=S.mature;
  return[`<button class="opt" data-a="devBordell" ${ok?'':'disabled'}><span><b>Testaufgabe: Bordell besuchen</b><br><span class="small mute">${ok?'admin_dev · Rote Laterne am Hafen, danach FSK-18-Szene testen':'admin_dev · erst den reifen Modus (18+) einschalten'}</span></span></button>`,
-  `<button class="opt" data-a="devStufe"><span><b>Testaufgabe: Stufe wählen</b><br><span class="small mute">admin_dev · jetzt Stufe ${H().level}, mit allem, was ein Aufstieg bringt</span></span></button>`,
    `<button class="opt" data-a="devPruegel"><span><b>Testaufgabe: Prügeln</b><br><span class="small mute">admin_dev · Schlägerei in einem zufälligen Ortsteil</span></span></button>`,
   `<button class="opt" data-a="devPruegel" data-v="schleich"><span><b>Testaufgabe: Anschleichen</b><br><span class="small mute">admin_dev · unentdeckt in einen Kampf gehen</span></span></button>`,
   `<button class="opt" data-a="lampeTest"><span><b>Testaufgabe: Die siebte Lampe</b><br><span class="small mute">admin_dev · Nebengeschichte mit der Rektorin von vorn</span></span></button>`,
    `<button class="opt" data-a="vertragTest"><span><b>Testaufgabe: Der Vertrag mit der Tiefe</b><br><span class="small mute">admin_dev · nur als Novize; setzt Eldritch-Paktierer und Stufe 14</span></span></button>`,
+  `<button class="opt" data-a="devStufe"><span><b>Testaufgabe: Stufe wählen</b><br><span class="small mute">admin_dev · jetzt Stufe ${H().level}, mit allem, was ein Aufstieg bringt</span></span></button>`,
   `<button class="opt" data-a="rolleTest"><span><b>Testaufgabe: Ausweichrolle</b><br><span class="small mute">admin_dev · alle drei Stufen</span></span></button>`,
   `<button class="opt" data-a="tascheTest"><span><b>Testaufgabe: Taschendiebstahl</b><br><span class="small mute">admin_dev · alle drei Schwierigkeiten</span></span></button>`,
   `<button class="opt" data-a="schlossTest"><span><b>Testaufgabe: Schlösser</b><br><span class="small mute">admin_dev · Stifte und Runenkreise in jeder Kombination</span></span></button>`,
