@@ -45,6 +45,11 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    await page.evaluate(()=>ValcrestCityMap.district('hafen'));assert.equal(await page.locator('.vk-area strong').innerText(),'Hafen & Markt');await count('.vk-area [data-a="go"][data-d="hafen"]',1);
    await page.locator('.vk-area .vk-x').click();await count('.vk-area',0);
    const floors=()=>page.locator('.vk-floors .vk-fl').allInnerTexts();
+   // Compact panel (author 25.12.2026): the window is lower than the map and still shows all of it; small to look at, 40 px to touch.
+   await page.locator('[data-vk="home"]').click();
+   await page.waitForFunction(()=>{const b=q=>document.querySelector(q).getBoundingClientRect(),p=b('.vk-plane'),v=b('.vk-view');return v.height>200&&p.top>=v.top-1&&p.bottom<=v.bottom+1&&p.left>=v.left-1&&p.right<=v.right+1});
+   const box=await page.evaluate(()=>{const b=q=>document.querySelector(q).getBoundingClientRect(),p=b('.vk-plane');return{high:b('.vk-view').height/innerHeight,ratio:p.height/p.width,touch:[...document.querySelectorAll('.vk-head [role=button],.vk-floors [role=button],.vk-zoom [role=button],.vk select,.vk input[type=search]')].map(e=>{const r=e.getBoundingClientRect();return Math.min(r.width,r.height)})}});
+   assert(box.high<.5,name+': the map leaves room for the place below');assert(Math.abs(box.ratio-1.28)<.01,name+': the map keeps its shape');assert(box.touch.length>8&&box.touch.every(n=>n>=39.5),name+': touch targets '+box.touch);
    assert.deepEqual(await floors(),['−1','0'],'catacombs and ruins stay unknown at first');
    await page.locator('.vk-floors .vk-fl[data-v="-1"]').click();await count('.vk-area [data-a="go"][data-d="tiefe"]',1);
    await count('[data-geo-place="TIE-019"]',0,'nothing under the fog is named');
