@@ -1,4 +1,5 @@
 """Draws the Valcrest city plan (parchment, ink and watercolour) from stadt.pkl."""
+from shapely.ops import substring
 import pickle, math, random, sys
 import numpy as np, cairocffi as C
 from PIL import Image, ImageFilter
@@ -147,6 +148,13 @@ def lane(q):
         p0, p1, p2, p3 = P[max(i-1, 0)], P[i], P[i+1], P[min(i+2, len(P)-1)]
         for t in np.linspace(0, 1, 6, endpoint=False): o.append(tuple(.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t**3)))
     return o+[tuple(P[-1])]
+# Copper Bridge: a ramp at either end, streets that lead there, a bridgehead where the deck begins
+def rampe(v, end):
+    L = v.length; at = lambda d: v.interpolate(d if end == 0 else L-d); p, q = at(0), at(6); a = math.atan2(p.y-q.y, p.x-q.x); m = at(RAMPE); o = (p.x+math.cos(a)*5, p.y+math.sin(a)*5)
+    e = lambda c, t, w: (c[0]-math.sin(t)*w, c[1]+math.cos(t)*w)
+    k = at(RAMPE+1); b = math.atan2(m.y-k.y, m.x-k.x); l, rr_ = [e((m.x, m.y), b, 4.8), e((p.x, p.y), a, 6.4), e(o, a, 9)], [e((m.x, m.y), b, -4.8), e((p.x, p.y), a, -6.4), e(o, a, -9)]
+    return Polygon(l+rr_[::-1]), l, rr_, (m.x, m.y), b
+RAMPE = 21; RAMPEN = [rampe(D['viaduct'], k) for k in (0, 1)]
 WEGE = unary_union([way([(764,458),(760.5,447),(765,436),(769.5,426),(776,419)], 5.2),                              # town, gate, bridge
     way([(769,427),(767,413),(768,400),(773,386),(773,369),(767,360),(757,356)], 2.8), way([(768,400),(762,399)], 2.2), way([(773,381),(768,381)], 2.2), way([(773,369),(768,369)], 2.2),   # beds, greenhouses, arena
     way([(719,289.5),(725,293),(724,306),(725,324),(730,341),(742,352)], 3),                                              # river bridge to the arena
@@ -155,7 +163,8 @@ WEGE = unary_union([way([(764,458),(760.5,447),(765,436),(769.5,426),(776,419)],
     # the three city gates: a street to the next road inside, a country road outside
     way([(909,650),(904,661),(896,669),(880,673),(860,678),(838,684)], 4.4), way([(909,650),(930,654),(958,648),(982,653),(1006,651)], 4.6),
     way([(106,640),(114,640),(126,638)], 4.8), way([(106,640),(84,644),(58,639),(28,645),(-6,641)], 4.6),
-    way([(138,244),(149,251),(161,251),(174,240)], 3), way([(138,244),(129,234),(113,238),(98,256),(76,272),(40,280),(-6,276)], 3)]).difference(river)
+    way([(138,244),(149,251),(161,251),(174,240)], 3), way([(138,244),(129,234),(113,238),(98,256),(76,272),(40,280),(-6,276)], 3),
+    Point(108.6, 805).buffer(9.5), way([(110.6,806.3),(130.2,774.9),(132,774.6),(163.7,733.6)], 5.2), way([(112,808),(139.7,836.8),(172.3,816),(195,825.9)], 4.8), way([(303,541),(311,545),(320,546),(329,541),(336,531)], 4.6), *[r[0].buffer(1.2) for r in RAMPEN]]).difference(river)
 fill(unary_union([b.buffer(1.5) for d, b in D['blocks'] if d == 'arkanum']).intersection(box(700, 255, 731, 365)).difference(D['grounds']['academy'][0]), LAWN); WALD = box(738, 100, 900, 158); fill(D['roadpoly'][1].buffer(3.2).intersection(WALD).difference(river.buffer(9)).difference(D['grounds']['academy'][0]), LAWN)
 D['roadpoly'][1] = D['roadpoly'][1].difference(box(742, 100, 900, 166)).difference(box(918, 396, 940, 418)).union(WEGE)
 for r in (1, 2, 3): line(D['roadpoly'][r], INK, .75, .5)
@@ -213,7 +222,7 @@ def gate(x, y, rot, name):
 # landmarks need free ground: collect their footprints first
 LM = {}; ZF = []
 GR1 = GR; GR = {k: v[0] for k, v in D['grounds0'].items()}   # landmarks are drawn in draft coordinates, zone by zone
-exec(open('landmarken.py', encoding='utf8').read()); FOOT.extend([WEGE, box(700, 262, 731, 362)])
+exec(open('landmarken.py', encoding='utf8').read()); FOOT.extend([WEGE, box(700, 262, 731, 362), affinity.scale(Point(*lage.W(318, 390)).buffer(1), 12, 9), box(lage.W(318, 390)[0]-7, lage.W(318, 390)[1], lage.W(318, 390)[0]+7, lage.W(318, 390)[1]+13)])
 taken = unary_union([f.buffer(1.0) for f in FOOT]); pt = prep(taken)
 kept = []
 for d, p in D['houses']:
@@ -263,14 +272,30 @@ for k, g in GATES.items(): gate(*g, k)
 # quays
 for b in D['bridges']:
     m = b.intersection(river.buffer(6)); line(m, INK, 9.6, .9); line(m, hx('#cdbb95'), 8.4); line(m, hx('#efe2be'), 5.4)
-v = D['viaduct']
-line(affinity.translate(v, 4.4, 6.4), INK, 9, .30); line(v, INK, 9.6); line(v, hx('#b99a6b'), 8.4); line(v, hx('#dcc697'), 5)
+v = substring(D['viaduct'], RAMPE+3, D['viaduct'].length-RAMPE-3)
+line(affinity.translate(v, 4.4, 6.4), INK, 9, .30)
+for g, l, r, m, a in RAMPEN:                                                   # slopes down to the street and widens into it
+    fill(affinity.translate(Polygon(l[:2]+r[:2][::-1]), 2.2, 3.2), INK, .22); fill(g, ST); P0, P1 = Polygon(l[:2]+r[:2][::-1]), (l[1], r[1]); fill(P0, hx('#dcc697'), .85)
+    for k in range(1, 7): t = k/7; A = [l[0][j]+(l[1][j]-l[0][j])*t for j in (0, 1)]; B = [r[0][j]+(r[1][j]-r[0][j])*t for j in (0, 1)]; seg(*A, *B, INK, .4, .5-.05*k)
+    for e in (l, r): line(LineString(e[:2]), INK, 2.6); line(LineString(e[:2]), hx('#b99a6b'), 1.5); disc(*e[1], 1.7, hx('#b99a6b')); circ(*e[1], 1.7, INK, .5)
+line(v, INK, 9.6); line(v, hx('#b99a6b'), 8.4); line(v, hx('#dcc697'), 5)
 n = int(v.length/13)
 for i in range(n+1):
     p = v.interpolate(i/n, normalized=True); q = v.interpolate(min(1, i/n+.002), normalized=True); a = math.atan2(q.y-p.y, q.x-p.x) if i < n else 0
-    seg(p.x-math.sin(a)*4.6, p.y+math.cos(a)*4.6, p.x+math.sin(a)*4.6, p.y-math.cos(a)*4.6, INK, .55, .55)
-    if i % 4 == 0:
+    if 0 < i < n: seg(p.x-math.sin(a)*4.6, p.y+math.cos(a)*4.6, p.x+math.sin(a)*4.6, p.y-math.cos(a)*4.6, INK, .55, .55)
+    if i % 4 == 0 and 2 < i < n-2:
         for s in (-1, 1): tower(p.x-math.sin(a)*5*s, p.y+math.cos(a)*5*s, 1.9, hx('#b4763f'))
+for g, l, r, m, a in RAMPEN:                                                   # bridgehead: two copper-roofed towers and an arch
+    f = affinity.rotate(box(m[0]-2.6, m[1]-7, m[0]+2.6, m[1]+7), math.degrees(a), origin=m); cast(f, 3); fill(f, hx('#cbb994')); line(f, INK, .6); line(affinity.rotate(LineString([(m[0], m[1]-6), (m[0], m[1]+6)]), math.degrees(a), origin=m), INK, .4, .6)
+    for z in (-1, 1): tower(m[0]-math.sin(a)*7.4*z, m[1]+math.cos(a)*7.4*z, 3.8, hx('#b4763f'))
+# spring of the grove brook, and the grate through which the mill pond drains into the sewers
+def quelle():
+    st = random.getstate(); random.seed(9); b = min(brook.exterior.coords, key=lambda p: p[1]); x, y = b[0]-1, b[1]-1; g = affinity.scale(Point(x, y).buffer(1), 8.4, 6); fill(g.buffer(3.4), hx('#a9b77c')); water(g, .8)
+    for k in range(13): a = k*math.tau/13; (.9 < a < 1.9) or (disc(x+9.4*math.cos(a)+.6, y+7*math.sin(a)+.9, 1.7, INK, .3), disc(x+9.4*math.cos(a), y+7*math.sin(a), random.uniform(1.3, 2.1), hx(random.choice(['#b9ad95', '#a89c84', '#c4b99f']))), circ(x+9.4*math.cos(a), y+7*math.sin(a), 1.7, INK, .4))
+    [circ(x, y, k, INK, .3, .4) for k in (1.6, 3.2)]
+    x, y = lage.W(318, 390); f = box(x-5.4, y+6.4, x+5.4, y+11.6); cast(f, 2); fill(f, hx('#b9ad95')); line(f, INK, .6); o = box(x-3, y+6.4, x+3, y+9.8); fill(o, INK, .85); [seg(x+k, y+6.4, x+k, y+9.8, hx('#8d8778'), .6) for k in (-1.7, 0, 1.7)]
+    random.setstate(st)
+quelle()
 draw_harbour()
 wood(outside, .0016, 3, 5.4)
 def compass(x, y, r):
