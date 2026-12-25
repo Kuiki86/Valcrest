@@ -2229,6 +2229,19 @@ Ohne festen Punkt bleiben GIL-019 (Verteiltes Informationsarchiv) und HAF-027 (S
 
 Tests: `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.
 
+## 161 · Der erste Akt des Novizen folgt dem Lageplan der Akademie (25.12.2026, Autor 13:14: „du entwickelst die Änderungen an der Story/den Texten“)
+
+Die Szenentexte HN01 bis HN08 nennen Stockwerke nach einem alten Bauplan. Zwölf Räume lagen dort auf einer anderen Ebene als auf der Stadtkarte, zum Beispiel die Siegelkammer auf −3 statt im Keller.
+
+- **Es gilt die Karte.** Die Texte des Autors bleiben unverändert. Der Spielleiter bekommt zu 27 Szenen die Ebene aus dem Lageplan dazu, verbindlich vor der alten Zahl. Verschiebt die Karte einen Raum, zieht die Angabe von selbst nach.
+- **Weg im Keller:** Altes Archiv, Siegelschleuse, Versiegelte Vorhalle, inneres Tor, Siegelkammer. Das innere Tor aus HN06-S04 ist die Tür, die in HN07-S03 aufgebrochen ist.
+- **Sternwarte:** eigenes Gebäude auf dem Akademiegelände, kein Stockwerk.
+- Was unter der Siegelkammer liegt, erwähnt der Spielleiter in diesen Szenen nicht.
+
+Selbst festgelegt (bitte prüfen): Ebenen für Stellen ohne eigenen Raum (Versorgungsgang, Vorhalle und Versorgungsausgang im Keller; Untersuchungszimmer, dunkler Unterrichtsflur und Protokollzimmer im ersten Stock); der Archivschalter ist die Öffentliche Archivstelle.
+
+Test: `akademie-stockwerke.cjs`.
+
 ## 162 · Die Akademie-Karte folgt den Novizen-Szenen HN01 bis HN09 (25.12.2026, Auftrag des Autors 13:36)
 
 Die Stockwerke der Karte gelten. Kein vorhandener Raum ist umgezogen. Die Story-Seite gehört zu Entscheidung 161 (PR #406).
@@ -2241,8 +2254,8 @@ Die Stockwerke der Karte gelten. Kein vorhandener Raum ist umgezogen. Die Story-
 - **Szenen ergänzt:** HN02-S04 `ARK-020`, HN04-S01 `ARK-026`, HN05-S04 und HN08-S04 `ARK-039`, HN06-S05 und HN07-S02 `ARK-017`, HN08-S01 `ARK-038`, HN09-S01 `ARK-011`, HN09-S02 `ARK-021`. Ein Ort wird erst zum Gerücht, wenn seine Szene abgeschlossen ist.
 - **Folge für Entscheidung 145:** Auf die Siegelkammer weist nur noch HN07-S03 hin. Die Rektorin muss sie den anderen Herkünften selbst zeigen.
 
-Selbst festgelegt (bitte prüfen): Hofarchiv als Ort der Kronsiegel-Register; Lage der Siegelplatte; Treppe in der Mauer; die Schleuse ist um eine halbe Fliese tiefer gezeichnet, damit ihre drei Räder zu sehen sind.
+Selbst festgelegt (bitte prüfen): Hofarchiv als Ort der Kronsiegel-Register; Lage der Siegelplatte; Treppe in der Mauer; die Schleuse ist ein Stück größer gezeichnet, damit ihre drei Räder zu sehen sind.
 
 Offen: HN18-S02 bis S04 hängen an `HAF-018`, `HAF-019` und `HAF-020`, spielen aber wohl ebenfalls auf der Reise. Versorgungsgang, Versorgungsausgang, Untersuchungszimmer und Protokollzimmer sind erst vorgeschlagen.
 
-Test: `stadtkarte.cjs`.
+Tests: `stadtkarte.cjs`, `akademie-stockwerke.cjs`.
