@@ -6297,6 +6297,78 @@
       "revealMode": "story"
     },
     {
+      "id": "ARK-110",
+      "name": "Versorgungsgang",
+      "district": "arkanum",
+      "visibility": "restricted",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-25",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HN02-S02"
+      ],
+      "sceneTitleMatches": [
+        "HN02-S02"
+      ],
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
+    },
+    {
+      "id": "ARK-111",
+      "name": "Versorgungsausgang",
+      "district": "arkanum",
+      "visibility": "restricted",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-25",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HN07-S04"
+      ],
+      "sceneTitleMatches": [
+        "HN07-S04"
+      ],
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
+    },
+    {
+      "id": "ARK-112",
+      "name": "Untersuchungszimmer",
+      "district": "arkanum",
+      "visibility": "restricted",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-25",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HN02-S03"
+      ],
+      "sceneTitleMatches": [
+        "HN02-S03"
+      ],
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
+    },
+    {
+      "id": "ARK-113",
+      "name": "Protokollzimmer",
+      "district": "arkanum",
+      "visibility": "restricted",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-25",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HN05-S05"
+      ],
+      "sceneTitleMatches": [
+        "HN05-S05"
+      ],
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
+    },
+    {
       "id": "GIL-101",
       "name": "Brisas Klingenkontor",
       "district": "gildenring",
