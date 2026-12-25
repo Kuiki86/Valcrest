@@ -645,7 +645,7 @@ function storyView(){try{vcStripCheck()}catch(_){}const ents=S.log.map((e,i)=>{i
  else if(U.busy)ctl=fskWaitBar();
  else{
   ctl+=fskBar();
-  if(!S.talk)ctl+=(typeof lampePanel==='function'?lampePanel():'')+offersPanel()+dmChestTakePanel()+(typeof schlossWeltPanel==='function'?schlossWeltPanel():'');
+  if(!S.talk)ctl+=(typeof lampePanel==='function'?lampePanel():'')+(typeof vertragPanel==='function'?vertragPanel():'')+offersPanel()+dmChestTakePanel()+(typeof schlossWeltPanel==='function'?schlossWeltPanel():'');
   if(S.veil&&!S.talk)ctl+=`<div class="card small" style="border-color:var(--xp);margin-bottom:10px">Verschleierung gespürt (${VEILN[S.veil.type]}): ${esc(S.veil.hint||'etwas liegt verborgen')}</div>`;
   if(S.pending){const p=S.pending;ctl+=`<div class="card"><p style="margin:0 0 8px">Probe nötig${p.reason?': '+esc(p.reason):''}</p><div style="margin-bottom:10px">${probeTag(p.skill,p.stat,p.dc,false,p.context)}</div><button class="pri" data-a="rollPending">W20 würfeln</button></div>`}
   if(!S.pending)ctl+=tugendFrage();
@@ -1005,7 +1005,8 @@ function devOffers(){if(!devIsHero()||S.combat)return[];const ok=S.mature;
   `<button class="opt" data-a="devPruegel"><span><b>Testaufgabe: Prügeln</b><br><span class="small mute">admin_dev · Schlägerei in einem zufälligen Ortsteil</span></span></button>`,
   `<button class="opt" data-a="devPruegel" data-v="schleich"><span><b>Testaufgabe: Anschleichen</b><br><span class="small mute">admin_dev · unentdeckt in einen Kampf gehen</span></span></button>`,
   `<button class="opt" data-a="lampeTest"><span><b>Testaufgabe: Die siebte Lampe</b><br><span class="small mute">admin_dev · Nebengeschichte mit der Rektorin von vorn</span></span></button>`,
-  `<button class="opt" data-a="tascheTest"><span><b>Testaufgabe: Taschendiebstahl</b><br><span class="small mute">admin_dev · alle drei Schwierigkeiten</span></span></button>`,
+  `<button class="opt" data-a="vertragTest"><span><b>Testaufgabe: Der Vertrag mit der Tiefe</b><br><span class="small mute">admin_dev · nur als Novize; setzt Eldritch-Paktierer und Stufe 14</span></span></button>`,
+   `<button class="opt" data-a="tascheTest"><span><b>Testaufgabe: Taschendiebstahl</b><br><span class="small mute">admin_dev · alle drei Schwierigkeiten</span></span></button>`,
   `<button class="opt" data-a="schlossTest"><span><b>Testaufgabe: Schlösser</b><br><span class="small mute">admin_dev · Stifte und Runenkreise in jeder Kombination</span></span></button>`,
   ...(typeof devLehreAllowed==='function'&&devLehreAllowed()?[`<button class="opt" data-a="devLehre"><span><b>Lehre</b><br><span class="small mute">admin_dev · Forschungswerkstätten auswählen</span></span></button>`]:[]),
   ...(typeof devManuscriptAllowed==='function'&&devManuscriptAllowed()?[`<button class="opt" data-a="devManuscript"><span><b>Testaufgabe: Liber Duodecim lesen</b><br><span class="small mute">admin_dev · vollständige redaktionelle Buchvorschau und einmalige Test-Lektüre</span></span></button>`]:[])]}

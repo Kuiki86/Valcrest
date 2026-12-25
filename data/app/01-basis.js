@@ -1145,7 +1145,7 @@ const btInfo=(id,n)=>`<button class="ibtn" data-a="btInfo" data-v="${esc(id)}" a
 function btInfoText(id){const c=C();if(!c)return null;const [k,a,b]=String(id).split(':');
  if(k==='wm'){const w=S.inv.items.find(i=>i.uid===a),o=w&&wmList(w,target()).find(o=>o.x.id===b);if(!o)return null;const once=o.k==='S'||o.k==='M'||o.x.once;
   return{n:o.x.n,sub:{I:'Technik Ⅰ',II:'Technik Ⅱ',S:'Signatur der Waffe',M:'Meistertechnik',P:'Prüfungstechnik',W:'Technik deines Weges'}[o.k]+' · '+itemName(w),d:o.k==='W'?o.x.kurz:o.x.d,use:o.k==='W'?'Einmal pro Runde, danach '+o.x.cd+(o.x.cd===1?' Zug':' Züge')+' Pause.':(once?'Einmal pro Kampf':'Einmal pro Runde')+(o.x.cd2?', nicht in zwei Zügen hintereinander':'')+'.',why:o.why}}
- if(k==='sub'&&subName()){const x=SUBAB[subName()];return{n:x[3],sub:subName(),d:x[4],use:'Einmal pro Kampf.',why:c.used?'in diesem Kampf verbraucht':''}}
+ if(k==='sub'&&subName()){const x=SUBAB[subName()];return{n:x[3],sub:subName(),d:typeof vertragFaehigkeit==='function'?vertragFaehigkeit(x[4]):x[4],use:'Einmal pro Kampf.',why:c.used?'in diesem Kampf verbraucht':''}}
  return{wind:{n:'Zweiter Atem',sub:'Krieger',d:'Heilt 1W10 + deine Stufe.',use:'Einmal pro Schlaf.'},
   weg:{n:'Zurückweichen',sub:'Bewegung',d:'Du rückst ein Stück vom Ziel ab. Steht ein Gegner neben dir, darf er dich dabei angreifen (Gelegenheitsangriff).',use:'Kostet Bewegung.'},
   stoss:{n:'Wegstoßen',sub:'Stärke',d:'Du stößt das Ziel ein Feld zurück. Prallt es gegen Wand, Deckung oder ein Fass, tut das weh.',use:'Kostet deine Aktion.'},

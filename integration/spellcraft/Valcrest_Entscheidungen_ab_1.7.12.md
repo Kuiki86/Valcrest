@@ -2258,3 +2258,21 @@ Nebengeschichte A06 mit Rektorin Maelis: Sie öffnet mit dem Helden das versiege
 Selbst festgelegt (bitte prüfen): alle Minuten und Schwierigkeiten (12 bis 15), Belohnung 170 bis 190 EP und Ansehen 4 bis 6, „Aurelias Absage“ (+1 Konzentration) ab zwei beruhigten Zellen; vertraut ist, wer mindestens 30 Beziehung hat und erwachsen ist; Fehlversuche kosten fünf Minuten; ältere Helden im dritten Akt haben zehn Tage, bevor Maelis allein handelt; alle Texte.
 
 Tests: `data/lampe/lampe.test.cjs`, `siebte-lampe-browser.cjs`.
+
+## 165 · Der Vertrag mit der Tiefe (25.12.2026, Freigabe des Autors 17:23 „Ja“ zum Entwurf und 17:40 „Ok“ zum Einbau)
+
+Die Subklasse Eldritch-Paktierer bekommt den Pakt, der ihr den Namen gibt. Anders als beim Dämonenpakt des Knappen (143) schreibt der Held den Vertrag selbst.
+
+- **Drei Wesen zur Wahl:** die Lauschende, der Zähler, die Schwelle. Keines lügt, droht oder verlangt etwas, das nicht im Vertrag steht. Keines dient dem Schläfer. Die Stimme im Spiegel (Begegnung „Das Flüstern hinter dem Spiegel“) ist ein anderes Wesen; beides bleibt getrennt.
+- **Drei Klauseln:** was der Held gibt (Blut, eine Erinnerung, einen Sinn), was er bekommt (hängt am Wesen), wann es endet (Frist, auf sein Wort, ohne Ende). Der Baustein bestimmt die Regel, der Spieler schreibt den Satz. Alle Folgen stehen vor der Unterschrift offen auf dem Blatt.
+- **Der Name** kommt vom Spieler. Erst mit ihm gilt der Vertrag; bis dahin kann das Blatt zerrissen werden.
+- **Vier Stufen** (5, 8, 11, 14): Vor den Nachträgen stellt das Wesen eine Frage, der Spieler antwortet in eigenen Worten, das Wesen lernt daraus. Schweigen ist erlaubt. Am Ende schreibt es selbst einen vierten Satz; annehmen, lassen oder beenden.
+- **Ausstieg** folgt der dritten Klausel. Ohne Ende geht es nur, indem der Held dem Wesen den Namen nimmt. Was gegeben wurde, kommt zurück. Leere +20 % und Ruf der Tiefe bleiben immer.
+- **Vareks linke Hand** bleibt eine Andeutung; der Spielleiter erklärt sie nicht.
+- **Der Spielleiter** kann den Vertrag weder schließen noch ändern noch beenden. Er bekommt den Stand und feste Regeln: höchstens einmal je Szene, höchstens zwei Sätze, keine Herkunft, keine Verbindung zu Göttern.
+- Alte Paktierer laden unverändert und spielen ohne Vertrag wie bisher. Varek lässt sie einmal rufen.
+- Regeln und Texte `data/vertrag/vertrag.js`, Spielteil `data/app/08m-vertrag.js`, gespeichert unter `S.vertrag`. `admin_dev` kann ihn als Novize von vorn beginnen.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen (2W6 LP, Wahrnehmung −1 je Stufe, 30 Tage, +5 auf eine Probe am Tag, Sprung bis 3 Felder, +5 Korruption); mindestens drei Tage zwischen zwei Fragen; die Gaben von Zähler und Lauschender wirken von selbst beim ersten passenden Wurf; nach einem beendeten Vertrag gibt es keinen zweiten; Götternamen und „Schläfer“ sind als Namen gesperrt; ruht der Vertrag nach der Frist, ruhen Preis und Gabe; die Szene mit dem Handschuh (Stufe 11) und alle Antworten der Wesen.
+
+Tests: `data/vertrag/vertrag.test.cjs`, `vertrag-browser.cjs`.
