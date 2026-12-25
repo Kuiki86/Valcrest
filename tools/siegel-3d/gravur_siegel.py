@@ -17,6 +17,7 @@ im.filter(ImageFilter.GaussianBlur(1.6)).save(O+'grav_email.png')
 # outer ring: 12 signs in lozenges, vines between them
 im,d=neu(110)
 for i in range(12):
+    if i==3:continue # the lamps sit here
     a=i/12*math.tau;x,y=drehen(257,a);stern(d,x,y,8,3,4,245,a+math.pi/2)
     for s in (-1,1):
         for k in range(1,4):b=a+s*k*.058;x,y=drehen(257+(1.6 if k%2 else -1.6),b);d.ellipse(((x-(2.7-k*.45))*S,(y-(2.7-k*.45))*S,(x+(2.7-k*.45))*S,(y+(2.7-k*.45))*S),fill=235)

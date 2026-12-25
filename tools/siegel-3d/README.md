@@ -1,10 +1,10 @@
 # Siegel in 3D
 
-Quelle von `data/schloss/siegel-platte.webp` und `siegel-teile.webp`. Eigener Entwurf, gerendert mit Blender als Python-Paket (`bpy` 5.3) und dem Werkzeug aus `tools/schloss-3d`. Der blaue Stein kommt weiterhin aus dem Bild des Autors.
+Quelle von `data/schloss/siegel-platte.webp`, `siegel-fassung.webp` und `siegel-teile.webp`. Eigener Entwurf, gerendert mit Blender als Python-Paket (`bpy` 5.3) und dem Werkzeug aus `tools/schloss-3d`. Den Stein zeichnet das Spiel selbst.
 
 ```
 python gravur_siegel.py
-for n in platte teile; do NUR=$n GR=1120 SPP=56 python r_siegel.py; done
+for n in platte fassung teile; do NUR=$n GR=1120 SPP=56 python r_siegel.py; done
 python packen.py ../../data/schloss
 ```
 
