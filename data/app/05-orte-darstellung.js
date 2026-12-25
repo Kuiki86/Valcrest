@@ -645,7 +645,7 @@ function storyView(){try{vcStripCheck()}catch(_){}const ents=S.log.map((e,i)=>{i
  else if(U.busy)ctl=fskWaitBar();
  else{
   ctl+=fskBar();
-  if(!S.talk)ctl+=(typeof lampePanel==='function'?lampePanel():'')+offersPanel()+dmChestTakePanel()+(typeof schlossWeltPanel==='function'?schlossWeltPanel():'');
+  if(!S.talk)ctl+=(typeof lampePanel==='function'?lampePanel():'')+(typeof vertragPanel==='function'?vertragPanel():'')+offersPanel()+dmChestTakePanel()+(typeof schlossWeltPanel==='function'?schlossWeltPanel():'');
   if(S.veil&&!S.talk)ctl+=`<div class="card small" style="border-color:var(--xp);margin-bottom:10px">Verschleierung gespürt (${VEILN[S.veil.type]}): ${esc(S.veil.hint||'etwas liegt verborgen')}</div>`;
   if(S.pending){const p=S.pending;ctl+=`<div class="card"><p style="margin:0 0 8px">Probe nötig${p.reason?': '+esc(p.reason):''}</p><div style="margin-bottom:10px">${probeTag(p.skill,p.stat,p.dc,false,p.context)}</div><button class="pri" data-a="rollPending">W20 würfeln</button></div>`}
   if(!S.pending)ctl+=tugendFrage();
@@ -1002,9 +1002,11 @@ async function fskStart(who,wish){if(U.busy||S.combat||!fskReady()||!fskPartners
 /* ============ admin_dev: Testaufgaben ============ */
 function devOffers(){if(!devIsHero()||S.combat)return[];const ok=S.mature;
  return[`<button class="opt" data-a="devBordell" ${ok?'':'disabled'}><span><b>Testaufgabe: Bordell besuchen</b><br><span class="small mute">${ok?'admin_dev · Rote Laterne am Hafen, danach FSK-18-Szene testen':'admin_dev · erst den reifen Modus (18+) einschalten'}</span></span></button>`,
-  `<button class="opt" data-a="devPruegel"><span><b>Testaufgabe: Prügeln</b><br><span class="small mute">admin_dev · Schlägerei in einem zufälligen Ortsteil</span></span></button>`,
+   `<button class="opt" data-a="devPruegel"><span><b>Testaufgabe: Prügeln</b><br><span class="small mute">admin_dev · Schlägerei in einem zufälligen Ortsteil</span></span></button>`,
   `<button class="opt" data-a="devPruegel" data-v="schleich"><span><b>Testaufgabe: Anschleichen</b><br><span class="small mute">admin_dev · unentdeckt in einen Kampf gehen</span></span></button>`,
   `<button class="opt" data-a="lampeTest"><span><b>Testaufgabe: Die siebte Lampe</b><br><span class="small mute">admin_dev · Nebengeschichte mit der Rektorin von vorn</span></span></button>`,
+   `<button class="opt" data-a="vertragTest"><span><b>Testaufgabe: Der Vertrag mit der Tiefe</b><br><span class="small mute">admin_dev · nur als Novize; setzt Eldritch-Paktierer und Stufe 14</span></span></button>`,
+  `<button class="opt" data-a="devStufe"><span><b>Testaufgabe: Stufe wählen</b><br><span class="small mute">admin_dev · jetzt Stufe ${H().level}, mit allem, was ein Aufstieg bringt</span></span></button>`,
   `<button class="opt" data-a="rolleTest"><span><b>Testaufgabe: Ausweichrolle</b><br><span class="small mute">admin_dev · alle drei Stufen</span></span></button>`,
   `<button class="opt" data-a="tascheTest"><span><b>Testaufgabe: Taschendiebstahl</b><br><span class="small mute">admin_dev · alle drei Schwierigkeiten</span></span></button>`,
   `<button class="opt" data-a="schlossTest"><span><b>Testaufgabe: Schlösser</b><br><span class="small mute">admin_dev · Stifte und Runenkreise in jeder Kombination</span></span></button>`,
@@ -1012,6 +1014,12 @@ function devOffers(){if(!devIsHero()||S.combat)return[];const ok=S.mature;
   ...(typeof devManuscriptAllowed==='function'&&devManuscriptAllowed()?[`<button class="opt" data-a="devManuscript"><span><b>Testaufgabe: Liber Duodecim lesen</b><br><span class="small mute">admin_dev · vollständige redaktionelle Buchvorschau und einmalige Test-Lektüre</span></span></button>`]:[])]}
 function devBordell(){if(!devIsHero()||U.busy||S.combat||!S.mature)return;devFund();if(S.loc!=='hafen'){npcChangeDistrict('hafen');S.safe=false;S.scene=null;S.veil=null}if(!nightOpen()){S.min=21*60;S.time=PH(21)}U.view='story';visitVenue('laterne');if(!fskReady())setTimeout(()=>{U.fskMsg='Für die Testszene: 18+-Erzähler einrichten.';modal(fskModal())},400)}
 const DEV_BRAWLERS=['Hafenschläger','Betrunkener Seemann','Gassenraufbold','Türsteher','Zornige Fuhrfrau','Gildenlehrling mit Knüppel','Marktbursche'];
+/* admin_dev raises the hero through the real level-up (decision 170): attribute points, cores, path and subclass come along. Never down. */
+const DEV_STUFE_MAX=30;
+function devStufeAuf(ziel){if(!devIsHero())return 0;const h=H(),von=h.level,rest=h.xp;ziel=Math.min(DEV_STUFE_MAX,Math.floor(Number(ziel)));if(!(ziel>von))return 0;while(h.level<ziel){h.xp=xpNeed(h.level);gainXP(0,null,true)}h.xp=Math.min(rest,xpNeed(h.level)-1);U.mc=null;h.hp=maxHp();h.mana=maxMana();return h.level-von}
+const devStufeFrei=()=>devIsHero()&&!S.combat&&!S.suspendedCombat&&!S.pending&&!S.talk&&!U.busy&&!U.play&&!U.saveConflict&&!S.persistPending;
+function devStufeModal(){const L=H().level;return`<h2>Stufe · admin_dev</h2><p>Jetzt Stufe <b>${L}</b>. Es geht nur aufwärts, höchstens bis ${DEV_STUFE_MAX}.</p><p class="small mute">Ab Stufe 8 beginnt der zweite Akt, ab 15 der dritte. Nebengeschichten, die du nicht begonnen hast, laufen dann ohne dich weiter.</p>${L<DEV_STUFE_MAX?`<div class="opts">${[1,5].filter(n=>L+n<=DEV_STUFE_MAX).map(n=>`<button class="opt" data-a="devStufe" data-v="${L+n}"><span><b>+${n}</b> · Stufe ${L+n}</span></button>`).join('')}</div><label class="small" for="devStufeZiel" style="display:block;margin:12px 0 6px">Wunschstufe</label><div class="row"><input id="devStufeZiel" type="number" inputmode="numeric" min="${L+1}" max="${DEV_STUFE_MAX}" style="min-height:44px;width:7em"><button class="pri" data-a="devStufe" data-v="ziel">Aufsteigen</button></div>`:''}<button class="ghost" data-a="close">Schließen</button>`}
+function devStufe(v){if(!devIsHero())return;if(!devStufeFrei()){toast('Gerade nicht möglich.');return}if(!v){modal(devStufeModal());return}const L=H().level,z=Number(v==='ziel'?$('#devStufeZiel')?.value:v);if(!Number.isInteger(z)||z<=L||z>DEV_STUFE_MAX){toast('Wähle eine Stufe von '+(L+1)+' bis '+DEV_STUFE_MAX+'.');return}devStufeAuf(z);closeModal();U.view='hero';U.htab='werte';save();render();toast('Stufe '+z+'. Deine Punkte und Wahlen warten hier.')}
 function devPruegel(still=false){if(!devIsHero()||U.busy||S.combat)return;const h=H(),opts=Object.keys(DIST).filter(k=>k!==S.loc),d=pick(opts.length?opts:Object.keys(DIST));
  npcChangeDistrict(d);S.safe=false;S.veil=null;S.talk=null;let place=null;try{const ps=(globalThis.ValcrestLocationContext?.select({district:d,state:S.locationKnowledge,mature:S.mature===true,text:'',house:null})||[]).filter(p=>!p.blocked);place=ps.length?pick(ps):null}catch(e){}
  S.scene=place?{ort:place.n,anwesend:[]}:null;U.view='story';const n=1+rnd(2),foes=[];for(let i=0;i<n;i++)foes.push({name:pick(DEV_BRAWLERS),tier:'normal',element:'phys',level:Math.max(1,h.level-(n>1?1:0))});

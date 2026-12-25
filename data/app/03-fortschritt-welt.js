@@ -696,6 +696,7 @@ function chkBonus(skill,stat,consume,context){
  const bs=(S.boni||[]).filter(b=>b.k===skill||b.k===stat);
  if(skill==='Einblick'&&S.rc11Narrative?.keepsakes&&rc11KeepsakeBonus(skill))bs.push({k:'Andenken',v:1});
  {const fb=typeof spellcraftStoryFormBonus==='function'?spellcraftStoryFormBonus(skill):null;if(fb)bs.push(fb);}
+ {const v=typeof vertragBonus==='function'?vertragBonus(skill,consume):null;if(v)bs.push(v)}
  if(context==='rc11-route-flee'&&skill==='Akrobatik'&&S.combat&&!S.combat.duel&&rc11RouteEligible()&&S.rc11Narrative.routeFleeDay!==S.day){
   bs.push({k:'Heimwegfaden',v:2});
   if(consume)S.rc11Narrative.routeFleeDay=S.day;
@@ -713,6 +714,7 @@ function probeTag0(skill,stat,dc,context){const b=chkBonus(skill,stat,false,cont
 function check(skill,stat,dc,context){sfx('dice');const h=H();const cb=chkBonus(skill,stat,true,context);stat=cb.stat;let bonus=cb.bonus;let note='';if(S.deja){bonus+=2;note=' (Déjà-vu +2)';S.deja=null}if(cb.used.length)note+=' (Bonus: '+cb.used.map(b=>b.k+' '+sg(b.v)).join(', ')+')';
  let n=1+rnd(20),tot=n+bonus,ok=n===20||(n!==1&&tot>=dc);const heistFail=()=>{if(S.heist&&S.heist.on&&!ok){S.heist.alarm++;note+=` · Alarm ${S.heist.alarm}/3`}};
  if(!ok&&hasRelic('auge')&&!S.flags.auge){S.flags.auge=1;const n2=1+rnd(20);note+=` · Auge der Chronistin: ${n} → ${n2}`;n=n2;tot=n+bonus;ok=n===20||(n!==1&&tot>=dc)}
+ if(!ok&&typeof vertragProbe==='function'){const v=vertragProbe(n);if(v){note+=v.note;n=v.n;tot=n+bonus;ok=n===20||(n!==1&&tot>=dc)}}
  heistFail();if(n===20&&skill&&Math.random()<.35){const pool=talPool(skill);if(pool.length)discoverTalent(pick(pool),'kritischer Erfolg in '+skill)}if(ok&&skill&&wissTick(skill))note+=' · Wissbegier: Forschung −5 min';const lbl=(skill||STL[stat]);const res=n===20?'Kritischer Erfolg':n===1?'Patzer':ok?'Erfolg':'Misserfolg';
  if(ok&&skill&&typeof vermProbe==='function')vermProbe(skill);
  return{ok,txt:`${lbl}${praekLvl(dc)>=3?' SG '+dc:''}: W20 ${n} ${sg(bonus)} = ${tot} → ${res}${note}`,dmTxt:`${lbl} SG ${dc}: W20 ${n} ${sg(bonus)} = ${tot} → ${res}${note}`,n,tot}}
@@ -2087,7 +2089,7 @@ function libHere(){const ort=vcPlace();if(!ort)return [];return LIB_BOOKS.map(b=
 // so the prompt hint and the shown covers agree for the same turn.
 function libPick(){const fol=folHere(),eds=libEdHere().map(b=>b.id),read=S.libRead||{},seen=S.libSeen||{};return libHere().map((h,i)=>({...h,i})).sort((x,y)=>(read[x.b.id]?1:0)-(read[y.b.id]?1:0)||x.pr-y.pr||(seen[x.b.id]||0)-(seen[y.b.id]||0)||x.i-y.i).map(x=>x.b.id).concat(fol.slice(1)).reduce((o,id)=>o.length<3?[...o,id]:o,[...eds,...fol.slice(0,1)])}
 function libFind(a){return libSearchIntent(a)?libPick():[]}
-function libDM(a){return libFundDM(a)+folPrompt()}
+function libDM(a){return libFundDM(a)+folPrompt()+(typeof vertragDM==='function'?vertragDM():'')}
 function libFundDM(a){try{const ids=libFind(a);if(!ids.length)return'';return '\n\nBÜCHERFUND (vom Spiel festgelegt): Sucht die Figur hier, findet sie genau diese Bücher: '+ids.map(id=>{const b=libGet(id);return (b.ed?'eine seltene alte Abschrift von ':'')+'„'+b.t+'“ ('+LIB_SERIES[b.s].n+')'}).join(', ')+'. Erwähne den Fund kurz. Erfinde keine weiteren Titel, keinen Inhalt und keine Belohnung; das Spiel zeigt die Bücher selbst zum Lesen an.'}catch(_){return''}}
 function libRecord(e,a,ch){const ids=libFind(a);if(!ids.length||!e)return;e.books=ids;S.libSeen=S.libSeen||{};for(const id of ids)S.libSeen[id]=(S.libSeen[id]||0)+1;ch.push(['Bücher entdeckt: '+ids.length,1])}
 // Pictogram covers by the author (assets/ui_v2/book-covers/<Reihe>_<Band>.svg).

@@ -2344,3 +2344,42 @@ Alle vier sind im Nebel, bis die Szene gespielt oder der Raum entdeckt ist.
 Selbst festgelegt (bitte prüfen): der Gang hinter dem Gitter und wohin er führt; das Wachkonstrukt aus HN07-S04 steht nicht auf der Karte.
 
 Test: `stadtkarte.cjs`.
+
+## 168 · Die neuen Akademie-Räume gelten auch im Erzählen (25.12.2026, Auftrag des Autors 20:12)
+
+Fünf Szenen des ersten Novizen-Akts nennen dem Spielleiter jetzt ihren eigenen Raum statt einer bloßen Ebene (161, 165, 167). Die Stockwerke ändern sich dadurch nicht.
+
+- HN02-S02 Versorgungsgang `ARK-110`, HN02-S03 Untersuchungszimmer `ARK-112`, HN05-S05 Protokollzimmer `ARK-113`, HN06-S04 Versiegelte Vorhalle `ARK-109`, HN07-S04 Versorgungsausgang `ARK-111`. Der dunkle Unterrichtsflur (HN05-S02) hat keinen Raum und bleibt im ersten Stock.
+- **Einrichtung wie auf der Karte:** Zu diesen fünf Szenen und zur Siegelkammer (HN07-S03) bekommt der Spielleiter in einem Satz, was dort zu sehen ist. Die Szenentexte bleiben unverändert.
+- **Verschwiegen bleibt:** die Bedeutung der dreizehn Zeichen und alles unter der Siegelkammer. Das Wachkonstrukt steht nur im Szenentext.
+
+Test: `akademie-stockwerke.cjs`.
+
+## 169 · Der Vertrag mit der Tiefe (25.12.2026, Freigabe des Autors 17:23 „Ja“ zum Entwurf und 17:40 „Ok“ zum Einbau)
+
+Die Subklasse Eldritch-Paktierer bekommt den Pakt, der ihr den Namen gibt. Anders als beim Dämonenpakt des Knappen (143) schreibt der Held den Vertrag selbst.
+
+- **Drei Wesen zur Wahl:** die Lauschende, der Zähler, die Schwelle. Keines lügt, droht oder verlangt etwas, das nicht im Vertrag steht. Keines dient dem Schläfer. Die Stimme im Spiegel (Begegnung „Das Flüstern hinter dem Spiegel“) ist ein anderes Wesen; beides bleibt getrennt.
+- **Drei Klauseln:** was der Held gibt (Blut, eine Erinnerung, einen Sinn), was er bekommt (hängt am Wesen), wann es endet (Frist, auf sein Wort, ohne Ende). Der Baustein bestimmt die Regel, der Spieler schreibt den Satz. Alle Folgen stehen vor der Unterschrift offen auf dem Blatt.
+- **Der Name** kommt vom Spieler. Erst mit ihm gilt der Vertrag; bis dahin kann das Blatt zerrissen werden.
+- **Vier Stufen** (5, 8, 11, 14): Vor den Nachträgen stellt das Wesen eine Frage, der Spieler antwortet in eigenen Worten, das Wesen lernt daraus. Schweigen ist erlaubt. Am Ende schreibt es selbst einen vierten Satz; annehmen, lassen oder beenden.
+- **Ausstieg** folgt der dritten Klausel. Ohne Ende geht es nur, indem der Held dem Wesen den Namen nimmt. Was gegeben wurde, kommt zurück. Leere +20 % und Ruf der Tiefe bleiben immer.
+- **Vareks linke Hand** bleibt eine Andeutung; der Spielleiter erklärt sie nicht.
+- **Der Spielleiter** kann den Vertrag weder schließen noch ändern noch beenden. Er bekommt den Stand und feste Regeln: höchstens einmal je Szene, höchstens zwei Sätze, keine Herkunft, keine Verbindung zu Göttern.
+- Alte Paktierer laden unverändert und spielen ohne Vertrag wie bisher. Varek lässt sie einmal rufen.
+- Regeln und Texte `data/vertrag/vertrag.js`, Spielteil `data/app/08m-vertrag.js`, gespeichert unter `S.vertrag`. `admin_dev` kann ihn als Novize von vorn beginnen.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen (2W6 LP, Wahrnehmung −1 je Stufe, 30 Tage, +5 auf eine Probe am Tag, Sprung bis 3 Felder, +5 Korruption); mindestens drei Tage zwischen zwei Fragen; die Gaben von Zähler und Lauschender wirken von selbst beim ersten passenden Wurf; nach einem beendeten Vertrag gibt es keinen zweiten; Götternamen und „Schläfer“ sind als Namen gesperrt; ruht der Vertrag nach der Frist, ruhen Preis und Gabe; die Szene mit dem Handschuh (Stufe 11) und alle Antworten der Wesen.
+
+Tests: `data/vertrag/vertrag.test.cjs`, `vertrag-browser.cjs`.
+
+## 170 · admin_dev wählt seine Stufe (25.12.2026, Autor 21:52: „Ja genau so“)
+
+- „Testaufgabe: Stufe wählen“ hebt den Testhelden um 1, um 5 oder auf eine Wunschstufe. Andere Helden sehen sie nicht, und die Funktion tut bei ihnen nichts.
+- Es ist der echte Stufenaufstieg: Attributpunkte, Kerne, Pfad und Subklasse kommen mit und warten auf der Heldenseite.
+- Nur aufwärts, weil sich vergebene Punkte nicht sauber zurücknehmen lassen. Nicht im Kampf und nicht in einer offenen Szene.
+- Die Testaufgaben „Die siebte Lampe“ und „Der Vertrag mit der Tiefe“ steigen auf demselben Weg auf, statt nur die Zahl zu setzen.
+
+Selbst festgelegt (bitte prüfen): höchstens Stufe 30.
+
+Test: `admin-stufe-browser.cjs`.
