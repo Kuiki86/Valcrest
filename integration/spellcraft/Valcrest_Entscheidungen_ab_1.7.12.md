@@ -2228,3 +2228,21 @@ Geprüft wurden alle 505 Orte, Straßen, Tore, Türen, Treppen und Gänge. Beric
 Ohne festen Punkt bleiben GIL-019 (Verteiltes Informationsarchiv) und HAF-027 (Schiff ohne Morgen).
 
 Tests: `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.
+
+## 162 · Die Akademie-Karte folgt den Novizen-Szenen HN01 bis HN09 (25.12.2026, Auftrag des Autors 13:36)
+
+Die Stockwerke der Karte gelten. Kein vorhandener Raum ist umgezogen. Die Story-Seite gehört zu Entscheidung 161 (PR #406).
+
+- **Neuer Raum `ARK-109` Versiegelte Vorhalle** (−1, HN06-S04): Umgang um die Siegelkammer mit 13 verwitterten Zeichen und sechs Nischen mit erloschenen Lampen. Der Weg ist Schleuse, Vorhalle, inneres Tor, Siegelkammer. Einen direkten Weg gibt es nicht mehr. Die Zeichen sind Zufallsstriche und werden nirgends erklärt.
+- **Siegelkammer:** leerer Buchsockel vor dem Kristall (HN07-S03).
+- **Abgang nach −2:** eine geschlossene Platte an einer der sieben Spitzen des Siegels, ohne Beschriftung. Auf −2 zeigt eine gestrichelte Linie dieselbe Stelle. Von dort führt eine Treppe in der Mauer in den Umgang, also vor das rote Siegel. Der alte Treppenraum im Süden, unter dem Notquartier, entfällt.
+- **−2 unverändert:** 7 Lampen, 6 Zellen, 7 Leitungen, 7 Ketten, rotes Siegel. Die siebte Zelle fehlt mit Absicht. Freigabe weiter über `ARK-108`, Hinweis über `ARK-036`.
+- **Szenen berichtigt:** HK18-S02 (Siegel der Krone) gehört zum Hofarchiv `KRH-019` statt zur Siegelkammer der Akademie. HN18-S01 spielt auf der Reise vor der Heimkehr und hängt nicht mehr an der Botenstube der Gosse `GOS-021`.
+- **Szenen ergänzt:** HN02-S04 `ARK-020`, HN04-S01 `ARK-026`, HN05-S04 und HN08-S04 `ARK-039`, HN06-S05 und HN07-S02 `ARK-017`, HN08-S01 `ARK-038`, HN09-S01 `ARK-011`, HN09-S02 `ARK-021`. Ein Ort wird erst zum Gerücht, wenn seine Szene abgeschlossen ist.
+- **Folge für Entscheidung 145:** Auf die Siegelkammer weist nur noch HN07-S03 hin. Die Rektorin muss sie den anderen Herkünften selbst zeigen.
+
+Selbst festgelegt (bitte prüfen): Hofarchiv als Ort der Kronsiegel-Register; Lage der Siegelplatte; Treppe in der Mauer; die Schleuse ist um eine halbe Fliese tiefer gezeichnet, damit ihre drei Räder zu sehen sind.
+
+Offen: HN18-S02 bis S04 hängen an `HAF-018`, `HAF-019` und `HAF-020`, spielen aber wohl ebenfalls auf der Reise. Versorgungsgang, Versorgungsausgang, Untersuchungszimmer und Protokollzimmer sind erst vorgeschlagen.
+
+Test: `stadtkarte.cjs`.

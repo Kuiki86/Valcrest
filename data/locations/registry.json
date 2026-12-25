@@ -352,7 +352,8 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
-        "HK04-S02"
+        "HK04-S02",
+        "HK18-S02"
       ],
       "sceneTitleMatches": [
         "HK04-S02"
@@ -1000,7 +1001,8 @@
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
-        "HN01-S01"
+        "HN01-S01",
+        "HN09-S01"
       ],
       "sceneTitleMatches": [
         "HN01-S01"
@@ -1101,7 +1103,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
-        "HN06-S02"
+        "HN06-S02",
+        "HN06-S05",
+        "HN07-S02"
       ],
       "sceneTitleMatches": [
         "HN06-S02"
@@ -1157,7 +1161,8 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
-        "HN08-S03"
+        "HN08-S03",
+        "HN02-S04"
       ],
       "sceneTitleMatches": [
         "HN08-S03"
@@ -1175,7 +1180,8 @@
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
-        "HN01-S02"
+        "HN01-S02",
+        "HN09-S02"
       ],
       "sceneTitleMatches": [
         "HN01-S02"
@@ -1262,6 +1268,9 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN04-S01"
+      ],
       "parentCandidate": "ARK-010",
       "revealMode": "story"
     },
@@ -1433,12 +1442,10 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
-        "HN07-S03",
-        "HK18-S02"
+        "HN07-S03"
       ],
       "sceneTitleMatches": [
-        "HN07-S03",
-        "HK18-S02"
+        "HN07-S03"
       ],
       "revealMode": "story"
     },
@@ -1473,6 +1480,9 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
+      "sceneCandidates": [
+        "HN08-S01"
+      ],
       "parentCandidate": "ARK-010",
       "revealMode": "story"
     },
@@ -1487,7 +1497,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
-        "HN12-S03"
+        "HN12-S03",
+        "HN05-S04",
+        "HN08-S04"
       ],
       "sceneTitleMatches": [
         "HN12-S03"
@@ -4255,12 +4267,10 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
-        "HG11-S03",
-        "HN18-S01"
+        "HG11-S03"
       ],
       "sceneTitleMatches": [
-        "HG11-S03",
-        "HN18-S01"
+        "HG11-S03"
       ],
       "revealMode": "story"
     },
@@ -6279,6 +6289,24 @@
       "source": "author_approved_2026-12-24",
       "placement": "pending",
       "revealMode": "secret"
+    },
+    {
+      "id": "ARK-109",
+      "name": "Versiegelte Vorhalle",
+      "district": "arkanum",
+      "visibility": "restricted",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-25",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HN06-S04"
+      ],
+      "sceneTitleMatches": [
+        "HN06-S04"
+      ],
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
     },
     {
       "id": "GIL-101",
