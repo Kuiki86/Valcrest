@@ -82,6 +82,13 @@ const PLACE={'ark-forbidden-library':['arkanum','Verbotener Bücherturm'],'krh-t
   await at(l2,o2);await open(e2.id);await page.evaluate(()=>{const q=U.book;S.libEd={[q.id]:q.manuscript.chapters.map(c=>c.id)};libStatusUpdate(q)});
   await finish.click();await page.locator('[data-a="echoSwap"][data-i="-1"]').click();
   const b2=await echoes();assert.equal(b2.on.includes(k2),false);assert(b2.book.includes(k2));
+  // Every volume has its own binding, an old copy another one than the ordinary volume, and each page outline is complete.
+  const einband=await page.evaluate(()=>({buch:[...LIB_BOOKS,...FOL_BOOKS].map(b=>[b.s,vcFolioSkinId(b.id)]),alt:Object.values(libEditions.by).map(b=>[vcFolioSkinId(b.id),vcFolioSkinId(b.ed.titleId)]),
+   pfad:Object.entries(VC_FOLIO_SKINS).map(([k,x])=>{const n=x.page.split(' ').map(Number);return[k,n.length%2===0&&n.length>=20&&n.every((v,i)=>v>0&&v<=(i%2?100:50)),CSS.supports('clip-path',vcFolioPagePath(x,'right'))]})}));
+  for(const serie of new Set(einband.buch.map(x=>x[0]))){const l=einband.buch.filter(x=>x[0]===serie).map(x=>x[1]);assert.equal(new Set(l).size,l.length,serie+': jeder Band sieht anders aus')}
+  assert.equal(new Set(einband.buch.map(x=>x[1])).size,16,'alle Einbände kommen vor');
+  assert.ok(einband.alt.length&&einband.alt.every(([a,b])=>a!==b),'Alte Abschrift ist ein anderes Buch');
+  assert.deepEqual(einband.pfad.filter(x=>!x[1]||!x[2]),[],'Seitenumriss je Einband');
   assert.deepEqual(errors,[]);
   console.log('Sonderausgaben: Gerücht, Fundort, vollständiges Lesen, ein Echo, keine Doppelvergabe');
  }finally{await browser.close()}
