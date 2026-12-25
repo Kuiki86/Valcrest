@@ -1041,6 +1041,7 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'fskToDm':fskToDm();return;
  case 'fskAskDm':fskAskDm();return;
  case 'devBordell':devBordell();return;
+ case 'devStufe':devStufe(ds.v);return;
  case 'devPruegel':devPruegel(ds.v==='schleich');return;
  case 'tascheLektion':tascheLektion();return;
  case 'tascheUeben':tascheUeben(ds.v);return;

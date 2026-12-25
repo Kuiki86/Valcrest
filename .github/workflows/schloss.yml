@@ -7,6 +7,7 @@ on:
       - 'data/vertrag/**'
       - 'tests/siebte-lampe-browser.cjs'
       - 'tests/vertrag-browser.cjs'
+      - 'tests/admin-stufe-browser.cjs'
       - 'data/rc11-rules.js'
       - 'data/app/**'
       - 'index.html'
@@ -47,6 +48,7 @@ jobs:
           node tests/schloss-browser.cjs
           node tests/siebte-lampe-browser.cjs
           node tests/vertrag-browser.cjs
+          node tests/admin-stufe-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -55,3 +57,4 @@ jobs:
             test-results/schloss
             test-results/siebte-lampe
             test-results/vertrag
+            test-results/admin-stufe
