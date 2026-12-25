@@ -27,9 +27,13 @@ for f in sorted(glob.glob(os.path.join(quelle, '*.png'))):
     name = os.path.basename(f)[:-4]
     art = name.split('-')[1]
     b = np.array(Image.open(f).convert('RGBA'))
-    v = np.array(Image.open(os.path.join(ziel, art + '-1.webp')).convert('RGBA'))
     l = lab(b[..., :3])
-    (m1, s1), (m2, s2) = kennwerte(l, b[..., 3]), kennwerte(lab(v[..., :3]), v[..., 3])
+    m1, s1 = kennwerte(l, b[..., 3])
+    if art == 'iron':                        # zu Eisen gibt es kein Podest: nur dunkler und kräftiger
+        m2, s2 = m1 * (.72, 1, 1), s1 * 1.35
+    else:
+        v = np.array(Image.open(os.path.join(ziel, art + '-1.webp')).convert('RGBA'))
+        m2, s2 = kennwerte(lab(v[..., :3]), v[..., 3])
     g = np.clip(s2 / s1, .85, 1.35)
     n = (l - m1) * g + m2
     n = np.clip(cv2.cvtColor(n.astype(np.float32), cv2.COLOR_LAB2RGB), 0, 1)

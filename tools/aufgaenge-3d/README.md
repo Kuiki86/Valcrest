@@ -1,6 +1,6 @@
-# Treppen und Rampen in 3D
+# Treppen, Rampen und Leitern in 3D
 
-Quelle der 16 Bilder `assets/combat2/height/{stairs,ramp}-{stone,wood}-{1,2}-{ne,nw}.webp`. Eigener Entwurf nach dem Aussehen der Podeste daneben, modelliert und gerendert mit Blender als Python-Paket (`bpy` 5.3) und `shapely`.
+Quelle der 20 Bilder `{stairs,ramp}-{stone,wood}-{1,2}-{ne,nw}.webp` und `ladder-{wood,iron}-2-{ne,nw}.webp` in `assets/combat2/height`. Die flache Treppe ist eine halbe Kachel lang, Leitern gibt es nur für zwei Ebenen. Eigener Entwurf nach dem Aussehen der Podeste daneben, modelliert und gerendert mit Blender als Python-Paket (`bpy` 5.3) und `shapely`.
 
 ```
 GR=.8 SPP=72 python3 aufgaenge.py /tmp/auf

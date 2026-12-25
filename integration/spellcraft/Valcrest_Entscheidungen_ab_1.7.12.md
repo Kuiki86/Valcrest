@@ -1915,6 +1915,34 @@ Selbst festgelegt: Preis und Orte der Schmiede; welche Boni unter die Grenze fal
 
 Tests: `katalog-entscheidungen-browser.cjs` (Schmied, Grenze der Boni), `lehren-vollbild-browser.cjs` (Vorlesung nur beim ersten Mal), `scheideweg.test.mjs` und die Browser-Tests der Prüfungsspiele.
 
+## 152 · Fertigkeiten, Talente und Zauber wirken auf Schlösser (25.12.2026, Autor: Fragen zu Fertigkeiten, Runenschreiber, Chronomantie und Siegelbrecher, Freigabe des Vorschlags)
+
+- **Fingerfertigkeit, Arkanes Wissen:** wie bisher, Zeitfenster und Zielbereich bis 30 % größer.
+- **Schlossgespür:** I zeigt die Federart jedes Stifts, II die Stelle, an der eine falsche Kerbe hält, III die Hilfsklammern auch ab Rang III.
+- **Runenlesen:** I zeigt alle Kreise vorab, II kündigt Tor, Lauerer und Farbwechsel früher an, III zeigt die nächste Farbe im Stein.
+- **Runenschreiber:** Ab Stufe 4 zählt ein magisches Siegel einen Rang niedriger, mit der Meisterschaft „Siegelmeister“ zwei, nie unter Rang I.
+- **Zeitschleife:** Wer sie kennt, dehnt für 4 Mana 6 Sekunden lang die Zeit. Alles läuft halb so schnell, nur Dietrich und eigener Kristall nicht. Beliebig oft, solange das Mana reicht.
+- **Siegelbrecher (ändert 86):** Reicht der Rang des Zaubers an das Siegel heran, bricht es sofort. Liegt er darunter, bricht er so viele äußere Kreise, wie er Ränge hat, die übrigen löst der Spieler. Das gilt für die Resonanzverschlüsse und für fremde Zaubersiegel in der Geschichte. Bisher zerbrach alles bis Rang + 1 erzählerisch.
+
+Selbst festgelegt (bitte prüfen):
+- Die Stärke fremder Siegel legt das Spiel je Ort fest: 1 plus ein Rang je vier Stufen des Helden, um höchstens einen Rang gestreut, höchstens V. Sie bleibt, bis das Siegel bricht. Gelöste Kreise bleiben bei einem zweiten Versuch gelöst.
+- Bricht der Spieler ab, ist das Mana verbraucht und das Siegel hält.
+- 4 Mana, 6 Sekunden und halbes Tempo der Zeitschleife.
+- Ändert sich der Rang des Runenschreibers während eines angefangenen Siegels, beginnt dieses neu.
+
+## 151 · Schlösser Rang IV und V (24.12.2026, Autor: Ideen für höhere Schwierigkeit, Freigabe „Ja“)
+
+- **Allgemein:** Mit dem Rang steigt das Tempo, der Zielbereich wird schmaler (0,30 und 0,27 rad statt 0,34), bleibt auf dem Handy aber breiter als eine Fingerkuppe. Rang IV hat vier, Rang V fünf Kreise. Gelöste Kreise wandern als goldene Bänder an den Rand.
+- **Farbwechsel:** Der Stein wechselt die Farbe (IV zwei, V drei Farben), der Kristall muss binnen einer Sekunde folgen, ohne den Zielbereich zu verlassen. Tippen auf den Stein, zweiter Finger oder Leertaste. Jede Farbe hat ein eigenes Zeichen.
+- **Lauerer (Wächterbahn):** Außen kreisende Augen (IV eins, V zwei) zielen 1,2 Sekunden auf eine Bucht, sie glüht rot, dann feuern sie 2 Sekunden hinein. Wer bleibt, verliert ein Drittel des Siegels und fällt in die nächste sichere Bucht davor zurück. Die Startbucht ist nie Ziel.
+- **Schlick (Wächterbahn, Labyrinth):** Violette Abschnitte gehen im Takt an und aus und bremsen auf 45 %. Sie flackern kurz, bevor sie angehen.
+- **Labyrinth (immer letzter Kreis):** Drei Bahnen, dazwischen drehende Ringe mit je einer Lücke, Riegel quer über die Bahnen. Das Siegel brennt dabei ab (38 und 36 Sekunden). Auf den Bahnen patrouillieren Wächter (IV einer, V zwei), Lauerer (IV einer, V zwei) schießen angekündigt quer durch alle Bahnen. Ein Treffer wirft eine Bahn zurück und kostet 4 Sekunden.
+- **Mechanisch IV und V:** Fünf Stifte wie Rang III, engere Scherlinie, schneller, zwei falsche Kerben.
+- **Lösbar:** Jede Wächterbahn und jedes Labyrinth wird beim Erzeugen in vier Tempi durchgespielt. Ränge I bis III erzeugen unverändert dieselben Schlösser (Prüfsumme im Test).
+- **Behoben:** Ein Finger, der gerade einen Kreis gelöst hat, steuert nicht mehr schon im nächsten.
+
+Selbst festgelegt (bitte prüfen): die genauen Zahlen oben, die Namen „Meisterlich“ und „Legendär“, Reihenfolge der Kreise. Kein Schloss der Spielwelt nutzt IV oder V bisher, nur das Testfeld von `admin_dev`.
+
 ## 149 · Mechanische Schlösser als gerendertes Metallschloss (24.12.2026, Autor: „optisch soll es mehr so aussehen“, „magisches Siegel muss am Ende des Schließzylinders noch erkennbar sein“)
 
 - **Aussehen:** schweres, graviertes Metallschloss vor einer alten Eichentür, eigener Entwurf für Valcrest, in 3D modelliert. Stimmung nach dem Vorbild des Autors, Form, Ornamente und Zeichen sind eigene.
@@ -2060,10 +2088,51 @@ Benannte Figuren haben fast alle ein eigenes Porträt. Die vom Autor gelieferten
 
 Selbst festgelegt (bitte prüfen): welches Bild zu welcher Rolle gehört.
 
-## 155 · Treppen und Rampen in der Schrägsicht des Felds (25.12.2026, Autor 00:05: „eigene Treppengrafiken … perspektivisch korrekt“)
+## 152 · Mehr Gesichter, zweite Runde (24.12.2026, Autor 23:06: „Wieder ein paar portraits … für gegner und charaktere von valcrest“)
 
-- 16 eigene Bilder (Treppe und Rampe, Stein und Holz, eine und zwei Ebenen, beide Richtungen), in Blender modelliert und mit genau der Projektion des Kampffelds gerendert.
-- Ein Aufgang füllt genau ein Feld und endet bündig an der Oberkante des Nachbarfelds. Das Stauchen auf 90 % entfällt.
-- Farbe und Kontrast sind an die Podeste angeglichen. Leitern und Podeste bleiben unverändert.
+Dreiundvierzig weitere Bilder (14 von 23:06, 16 von 23:14, 13 von 23:21 aus NightCafe) nach dem Muster von 151; laut Autor mit KI erzeugt.
 
-Werkzeug: `tools/aufgaenge-3d`. Regeln und Wege bleiben gleich.
+- **Männer:** Jäger, fünf Handwerker, Händler, Priester, Dieb, Assassine, drei Adlige, vier Wachen, Seemann und Bettler.
+- **Frauen:** Adlige, Jägerin, drei Druidinnen, Priesterin, Diebin, Assassinin, Magierin, zwei Händlerinnen, Wache und Seefrau.
+- **Gegner:** Magier, zwei Söldner, Söldnerin, Wache, zwei Meuchler, Vampir und drei Untote. Skelette behalten das gepanzerte Skelett, Zombies, Ghule und Wiedergänger bekommen die neuen Bilder.
+- In einer Gruppe wechseln sich die Bilder ab. Womit ein Kampf beginnt, wechselt von Kampf zu Kampf, bleibt innerhalb des Kampfes aber gleich.
+- Das Gesicht einer Person wird beim ersten Anzeigen gespeichert (`face`). Kommen später Bilder dazu, ändert sich niemand.
+- Neun gelieferte Bilder sind bis zur Klärung der Nutzungsrechte nicht im Repository (drei signiert, ein Verkaufsfoto eines Drucks, fünf wirken wie gemalte Künstlerbilder).
+
+Selbst festgelegt (bitte prüfen): welches Bild zu welcher Rolle gehört.
+
+## 153 · Der Weg des Lichts (24.12.2026, Autor 23:24: „Paladin ist insgesamt ein sehr besonderer Gang mit spezieller Weiterentwicklung“, Freigabe 23:52, Höhepunkt „Göttliche Reinkarnation“)
+
+Bisher war nur der Fall des Paladins ausgebaut (135, 136, 140, 143). Jetzt hat auch der treue Paladin einen eigenen Weg.
+
+- **Die Eidnacht:** Wer auf Stufe 5 Paladin wählt, wacht zuerst drei Stunden in der Kapelle. Die Antworten schlagen nur einen Eid vor; den Eid wählt und spricht der Spieler. Bestehende Paladine behalten alles und können die Nacht nachholen.
+- **Drei Eide:** Schutz (Mut, Standhaftigkeit), Gerechtigkeit (Gerechtigkeit, Weisheit), Gnade (Mitgefühl, Opfer). Jeder hat eine eigene Aura und eine Kraft, die einmal je Kampf wirkt.
+- **Vier Stufen:** Das erste Licht · Die geweihte Waffe · Der Bann · Göttliche Reinkarnation. Ab Stufe II zählen gelebte Tugend und eine bestandene Prüfung in der Geschichte.
+- **Der Exorzismus** ist die Prüfung der dritten Stufe. Er folgt dem bisher ungenutzten Regelkern `exorcism.mjs`: Hinsehen, Vorbereiten (kostet ein Weihwasser), Standhalten, beim Namen rufen und Versiegeln (die beiden vorhandenen Kirchenspiele, mittlere Stufe), Bleiben (an einem anderen Tag).
+- **Göttliche Reinkarnation:** Fällt der Held, steht er einmal je Tag wieder auf. Das Licht trifft Gegner in der Nähe, und drei Runden trägt er die Lichtgestalt.
+- **Nach der Umkehr:** Wer seinen Eid niedergelegt hatte und als Büßer zurückkam, beginnt mit einer neuen Eidnacht. Er wird mit seinen Narben wiedergeboren, der Gezeichneten Gestalt.
+- Ab Phase 3 der Krise ruht der ganze Weg. Wer den Eid niederlegt, verliert ihn. Der Spielleiter vergibt weder Stufen noch Kräfte.
+- **Behoben:** Der Blutritter fand beim Kampf für andere nie Zeugen, weil die Anwesenden unter einem anderen Namen gespeichert sind.
+- Regelkern `integration/squire/lichtweg.mjs`, Spielteil `data/app/08g-lichtweg.js`, gespeichert unter `S.lanze.licht`. `admin_dev` kann die Stufe setzen.
+
+Selbst festgelegt (bitte prüfen):
+- Schwellen: Durchschnitt der beiden Eid-Tugenden 60, 70 und 80; für Stufe IV zusätzlich alle sechs Tugenden im Schnitt 70.
+- Heilige Magie +5 % je Stufe ab II; geweihte Waffe +1W4, +1W6, +1W8 Licht.
+- Auren (4 Mana, Radius Stufe + 1): Schutz −1 je Stufe auf Angriffe der Gegner, Gerechtigkeit 15 % je Stufe Markiert, Gnade 1 LP je Stufe und Runde.
+- Kräfte: „Bis hierher“ 10 + 5 je Stufe Schild und Zurückdrängen; „Das Urteil“ (2 + Stufe)W8 Licht, gegen Untote, Verfluchte und Markierte die Hälfte mehr; „Handauflegen“ 8 + 6 je Stufe LP und ein Zustand endet.
+- Reinkarnation: 50 % LP, 4W8 Licht in drei Feldern, Geblendet; Lichtgestalt +3 Waffenschaden und 40 % gegen Zustände. Gezeichnet: 35 % LP, +5 Waffenschaden, 3 LP je Treffer.
+- Alle Texte.
+
+Tests: `lichtweg.test.mjs`, `squire-lichtweg-browser.cjs` (echte Züge mit ersetztem Modell, 320 und 390 Pixel, iPad).
+
+## 155 · Treppen, Rampen und Leitern in der Schrägsicht des Felds (25.12.2026, Autor 00:05 und 06:57)
+
+- 20 eigene Bilder (Treppe, Rampe, Leiter), in Blender modelliert und mit genau der Projektion des Kampffelds gerendert. Farbe und Kontrast sind an die Podeste angeglichen.
+- Die flache Treppe (eine Ebene) ist nur eine halbe Kachel lang. Rampen und die Treppe über zwei Ebenen füllen eine Kachel.
+- Leitern stehen nur noch an hohen Kanten, also bei zwei Ebenen Unterschied. Wo bisher eine Leiter eine Ebene überbrückte, steht jetzt eine Treppe.
+- Aufgänge werden in der Tiefenreihenfolge der Kacheln gezeichnet: Was weiter hinten steht, wird von vorderen Podesten und Treppen verdeckt.
+- Die Leiter beendet weiterhin die Bewegung. Podeste bleiben unverändert.
+
+Vom Umsetzer gewählt, bitte prüfen: neue hohe Kanten mit Leiter in Frachtstapel, Wehrgang, Fabrik mit Laufsteg und Baustelle; keine Leiter mehr an Kaimauer, Terrassen und Sackgasse, weil es dort keine freie hohe Kante gibt.
+
+Werkzeug: `tools/aufgaenge-3d`.

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Treppen und Rampen des Kampffelds: modelliert in Blender (Paket bpy 5.3) und mit genau der Schrägsicht des Spielfelds gerendert.
+"""Treppen, Rampen und Leitern des Kampffelds: modelliert in Blender (Paket bpy 5.3) und mit genau der Schrägsicht des Spielfelds gerendert.
 
 Das Feld ist eine 2:1-Rautenprojektion (30 Grad Kameraneigung, ohne Fluchtpunkt). Eine Ebene hebt eine Kachel um 0,45 Kachelhöhen,
-das sind EBENE Kachelseiten. Ein Aufgang füllt genau eine Kachel und endet bündig an der Oberkante des Nachbarfelds.
+das sind EBENE Kachelseiten. Ein Aufgang endet bündig an der Oberkante des Nachbarfelds: Rampen und die Treppe über zwei
+Ebenen füllen eine Kachel, die flache Treppe eine halbe, die Leiter lehnt an einer Kante von zwei Ebenen.
 Das Bild ist BREIT Kachelbreiten breit, die Kachelmitte liegt bei FUSS seiner Höhe (siehe .gzk-step in index.html).
 
 Aufruf: SPP=96 python3 aufgaenge.py ZIELORDNER [name-teil …]      z. B. stairs-stone-1-ne
@@ -172,9 +173,9 @@ def kiesel(mat, u, v, r, M):
     b = o.modifiers.new('Fase', 'BEVEL'); b.width = r * .12; b.segments = 2
 
 
-def stein_wange(v0, v1, H, S, M, stufe):
+def stein_wange(v0, v1, H, S, M, stufe, L=1.):
     """Gemauerte Wange: Steinreihen unter der Schräge, darauf Decksteine, hinten ein Pfeiler."""
-    pf = .84                                 # der Pfeiler beginnt hier
+    pf = L - .16                             # der Pfeiler beginnt hier
     hoch = lambda u: stufe * .55 + (H - stufe * .55) * min(1, max(0, (u - .1) / (pf - .1)))
     linie = Polygon([(0, 0), (pf, 0), (pf, hoch(pf)), (.1, hoch(.1)), (0, hoch(0))])
     prisma(linie.buffer(-.004), v0 + .012, v1 - .012, S['fuge'], M, 0)
@@ -200,41 +201,41 @@ def stein_wange(v0, v1, H, S, M, stufe):
     # Pfeiler mit Haube, bündig mit dem oberen Feld
     for i in range(k := max(2, round((H + .02) / .13))):
         h = (H + .02) / k
-        kasten((pf - .004, v0 - .004, i * h + .003), (.998, v1 + .004, (i + 1) * h - .002), S['stein'], .003, .012, M)
-    kasten((pf - .022, v0 - .016, H + .02), (1.004, v1 + .016, H + .115), S['stein'], .003, .018, M)
+        kasten((pf - .004, v0 - .004, i * h + .003), (L - .002, v1 + .004, (i + 1) * h - .002), S['stein'], .003, .012, M)
+    kasten((pf - .022, v0 - .016, H + .02), (L + .004, v1 + .016, H + .115), S['stein'], .003, .018, M)
 
 
-def stein(H, n, rampe, S, M):
+def stein(H, n, rampe, S, M, L=1.):
     st = H / n
     for v in (0, 1 - W):
-        stein_wange(v, v + W, H, S, M, st if not rampe else H / (4 if H < .5 else 7))
+        stein_wange(v, v + W, H, S, M, st if not rampe else H / (4 if H < .5 else 7), L)
     a, b = W + .002, 1 - W - .002
     if rampe:
         prisma(Polygon([(.0, 0), (.995, 0), (.995, H - .035), (.93, H - .035), (0, .0)]), a, b, S['fuge'], M, 0)
-        L = math.hypot(.93, H); r = Vector((.93, 0, H)) / L; N = Vector((-r.z, 0, r.x)); m = round(L / .165)
+        l = math.hypot(.93, H); r = Vector((.93, 0, H)) / l; N = Vector((-r.z, 0, r.x)); m = round(l / .165)
         for i in range(m):
             teil = [a] + sorted(a + (b - a) * (x + random.uniform(-.05, .05)) for x in ((.36, .7) if i % 2 else (.5,))) + [b]
             for x, y in zip(teil, teil[1:]):
-                p, q = r * (L * i / m + .004), r * (L * (i + 1) / m - .004); vm = Vector((0, (x + y) / 2, 0))
+                p, q = r * (l * i / m + .004), r * (l * (i + 1) / m - .004); vm = Vector((0, (x + y) / 2, 0))
                 balken(p - N * .02 + vm, q - N * .02 + vm, y - x - .006, .045, S['stein'], M, .008, .003)
         kasten((.925, a, H - .06), (.998, b, H), S['stein'], .002, .009, M)
         return
     for i in range(n):
-        u, z = i / n, (i + 1) * st
+        u, z = L * i / n, (i + 1) * st
         teil = [a] + sorted(a + (b - a) * (x + random.uniform(-.05, .05)) for x in ((.34, .69) if i % 2 else (.5,))) + [b]
         for x, y in zip(teil, teil[1:]):
-            kasten((u + .001, x + .002, max(0, z - st * 1.6)), (min(.998, u + 1.7 / n), y - .002, z), S['stein'], .003, .014, M)
+            kasten((u + .001, x + .002, max(0, z - st * 1.6)), (min(L - .002, u + 1.7 * L / n), y - .002, z), S['stein'], .003, .014, M)
 
 
-def holz(H, n, rampe, S, M):
-    st = H / n; pf = .885; g = .085; oben = lambda u: st * .8 + (H + .035 - st * .8) * min(1, max(0, (u - .08) / (pf - .08)))
+def holz(H, n, rampe, S, M, L=1.):
+    st = H / n; pf = L - .115; g = .085; oben = lambda u: st * .8 + (H + .035 - st * .8) * min(1, max(0, (u - .08) / (pf - .08)))
     for v, innen in ((g / 2, 1), (1 - g / 2, -1)):
         kasten((pf, v - g / 2, 0), (pf + g + .02, v + g / 2, H + .06), S['holz'], .002, .01, M, 'z')
-        kasten((pf - .015, v - g / 2 - .014, H + .05), (1.003, v + g / 2 + .014, H + .135), S['holz'], .002, .016, M)
+        kasten((pf - .015, v - g / 2 - .014, H + .05), (L + .003, v + g / 2 + .014, H + .135), S['holz'], .002, .016, M)
         kasten((0, v - g / 2, 0), (.095, v + g / 2, oben(.08) + .05), S['holz'], .002, .012, M, 'z')
         balken((.05, v, oben(.05) - .012), (pf + .03, v, oben(pf) - .012), g * .95, .085, S['holz'], M, .011)
         # Bretterwand, Schwelle und Strebe unter der Wange
-        for i in range(k := 8):
+        for i in range(k := round(8 * L)):
             x0, x1 = .09 + (pf - .09) * i / k, .09 + (pf - .09) * (i + 1) / k
             kasten((x0 + .002, v - .012, 0), (x1 - .002, v + .012, max(.02, oben(x0) - .03)), S['dunkel'], .001, .004, M, 'z')
         aus = v - innen * .022
@@ -243,30 +244,50 @@ def holz(H, n, rampe, S, M):
             balken((pf - .02, aus, H * .16), (.47, aus, oben(.47) - .06), .036, .05, S['holz'], M, .007)
             balken((pf + .02, aus, H * .52), (.6, aus, H * .52), .036, .05, S['holz'], M, .007)
         else:
-            balken((pf - .01, aus, .07), (.58, aus, oben(.58) - .06), .036, .045, S['holz'], M, .007)
-        for u in (.3, .66):                    # Eisenbänder mit Nägeln
+            balken((pf - .01, aus, .07), (.58 * L, aus, oben(.58 * L) - .06), .036, .045, S['holz'], M, .007)
+        for u in (.3 * L, .66 * L):                    # Eisenbänder mit Nägeln
             r = math.atan2(oben(pf) - oben(.05), pf - .05); c = Vector((u, v, oben(u) - .012))
             balken(c - Vector((math.cos(r), 0, math.sin(r))) * .012, c + Vector((math.cos(r), 0, math.sin(r))) * .012, g + .006, .094, S['eisen'], M, .003, 0)
         for z in ((H + .092),):
             for d in (-1,):
                 bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=6, radius=.013)
-                o = bpy.context.object; o.data.materials.append(S['eisen']); o.matrix_world = M @ Matrix.Translation(((pf - .015 + 1.003) / 2, v - innen * (g / 2 + .015), z))
+                o = bpy.context.object; o.data.materials.append(S['eisen']); o.matrix_world = M @ Matrix.Translation(((pf - .015 + L + .003) / 2, v - innen * (g / 2 + .015), z))
     a, b = g + .002, 1 - g - .002
     if rampe:
-        L = math.hypot(.97, H); r = Vector((.97, 0, H)) / L; N = Vector((-r.z, 0, r.x)); m = round(L / .115)
+        l = math.hypot(.97, H); r = Vector((.97, 0, H)) / l; N = Vector((-r.z, 0, r.x)); m = round(l / .115)
         prisma(Polygon([(.02, 0), (.985, 0), (.985, H - .05), (.95, H - .05)]), a, b, S['schwarz'], M, 0)
         for i in range(m):
-            p, q = r * (L * i / m + .003), r * (L * (i + 1) / m - .003); mi = (p + q) / 2 - N * .016
+            p, q = r * (l * i / m + .003), r * (l * (i + 1) / m - .003); mi = (p + q) / 2 - N * .016
             R = Matrix.Rotation(-math.atan2(r.z, r.x), 4, 'Y')
             kasten((-(q - p).length / 2, a, -.017), ((q - p).length / 2, b, .017), S['holz'], .0025, .007, M @ Matrix.Translation(mi) @ R, 'v')
         return
     for i in range(n):
-        u, z = i / n, (i + 1) * st
+        u, z = L * i / n, (i + 1) * st
         kasten((u + .03, a, z - st), (u + .045, b, z - .03), S['dunkel'], .001, .003, M, 'v')
-        t = 1 / n + .02
-        for x0, x1 in ((u, u + t * .5 - .002), (u + t * .5 + .002, min(.998, u + t))):
-            kasten((x0, a, z - .034), (min(.998, x1), b, z), S['holz'], .0018, .007, M, 'v')
-    prisma(Polygon([(.05, 0), (.985, 0), (.985, H - .05)]), a, b, S['schwarz'], M, 0)
+        t = L / n + .02
+        for x0, x1 in ((u, u + t * .5 - .002), (u + t * .5 + .002, min(L - .002, u + t))):
+            kasten((x0, a, z - .034), (min(L - .002, x1), b, z), S['holz'], .0018, .007, M, 'v')
+    prisma(Polygon([(.05, 0), (L - .015, 0), (L - .015, H - .05)]), a, b, S['schwarz'], M, 0)
+
+
+def leiter(H, S, M, eisen):
+    """Angelehnte Leiter in der Mitte der Kante: Fuß im unteren Feld, Holme ragen über die Oberkante hinaus."""
+    m = S['eisen'] if eisen else S['holz']; b = .036 if eisen else .05; halb = .165
+    fuss, kopf = Vector((.70, 0, 0)), Vector((.985, 0, H + .16)); d = kopf - fuss; lang = d.length; r = d / lang
+    for v in (.5 - halb, .5 + halb):
+        q = Vector((0, v, 0)); balken(fuss + q, kopf + q, b, b * 1.25, m, M, .009, .0015)
+        kasten((.70 - b * .8, v - b * .8, 0), (.70 + b * .8, v + b * .8, .022), S['eisen'], .001, .006, M)
+        if not eisen:                          # Eisenkappen oben
+            balken(kopf + q - r * .03, kopf + q + r * .006, b + .008, b * 1.25 + .008, S['eisen'], M, .004, 0)
+    n = round(lang / .105)
+    for i in range(1, n):
+        p = fuss + r * (lang * i / n); t = .013 if eisen else .017
+        bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=t, depth=2 * halb + b * .7)
+        o = bpy.context.object; o.data.materials.append(m)
+        o.matrix_world = M @ Matrix.Translation((p.x, .5, p.z)) @ Matrix.Rotation(math.pi / 2, 4, 'X')
+        for v in (.5 - halb, .5 + halb):       # Wicklung oder Schelle an jeder zweiten Sprosse
+            if i % 2:
+                balken(p + Vector((0, v, 0)) - r * .014, p + Vector((0, v, 0)) + r * .014, b + .007, b * 1.25 + .007, S['eisen'] if eisen else S['seil'], M, .004, 0)
 
 
 def szene(name):
@@ -281,6 +302,7 @@ def szene(name):
         S['holz'] = stoff('Holz', ((.085, .03, .010), (.30, .125, .042), (.52, .25, .092)), holz=True, kante=(1., .62, .28), glanz=.58)
         S['dunkel'] = stoff('Brett', ((.03, .012, .005), (.10, .042, .017), (.17, .075, .03)), holz=True, kante=(.35, .18, .08))
         S['schwarz'] = stoff('Hohl', ((.008, .004, .002), (.012, .006, .003), (.016, .008, .004)))
+        S['seil'] = stoff('Seil', ((.10, .065, .03), (.27, .19, .10), (.45, .34, .2)), holz=True, kante=(.7, .55, .35))
         S['eisen'] = stoff('Eisen', ((.05, .045, .042), (.12, .105, .095), (.22, .2, .18)), kante=(.6, .52, .45), glanz=.4)
     S['kiesel'] = stoff('Kiesel', ((.12, .09, .075), (.27, .21, .175), (.42, .34, .28)), kante=(.85, .7, .55))
     blatt = stoff('Blatt', ((.05, .06, .004), (.17, .19, .012), (.42, .42, .04)), kante=(.55, .55, .08))
@@ -291,12 +313,22 @@ def szene(name):
     else:
         M = Matrix.Translation((.5, -.5, 0)) @ Matrix.Rotation(math.pi / 2, 4, 'Z')
         aussen = 0
-    {'stone': stein, 'wood': holz}[mat](H, {1: 4, 2: 7}[ebenen], art == 'ramp', S, M)
+    if art == 'ladder':
+        leiter(H, S, M, mat == 'iron')
+        for v in (.27, .72):
+            gras(blatt, .73, v, M, .7)
+        lang = 1.
+    else:
+        # die flache Treppe ist nur eine halbe Kachel lang und lehnt an der Kante; damit sind beide Treppen gleich steil
+        lang = .5 if art == 'stairs' and ebenen == 1 else 1.
+        {'stone': stein, 'wood': holz}[mat](H, {1: 4, 2: 7}[ebenen], art == 'ramp', S, M @ Matrix.Translation((1 - lang, 0, 0)), lang)
     av = lambda d: 1 + d if aussen else -d
-    for u, d, g in ((.985, .03, 1.15), (.47, .025, .85), (.12, .03, .8), (.03, .0, .75)):
-        gras(blatt, u - (.05 if u < .1 else 0), av(d), M, g)
-    gras(blatt, -.03, 0 + .02 if aussen else .98, M, .95); gras(blatt, .06, av(-1.03), M, .8)
-    for u, d, r in ((.8, .06, .055), (.69, .055, .028)):
+    an = lambda u: 1 - lang + lang * u
+    for u, d, g in ((.985, .03, 1.15), (.47, .025, .85), (.12, .03, .8), (.03, .0, .75)) if art != 'ladder' else ():
+        gras(blatt, an(u) - (.05 if u < .1 else 0), av(d), M, g)
+    if art != 'ladder':
+        gras(blatt, an(0) - .03, 0 + .02 if aussen else .98, M, .95); gras(blatt, an(0) + .06, av(-1.03), M, .8)
+    for u, d, r in ((.8, .06, .055), (.69, .055, .028)) if art != 'ladder' else ():
         kiesel(S['kiesel'], u, av(d), r, M)
     # Kamera: 45 Grad gedreht, 30 Grad geneigt, ohne Fluchtpunkt
     k = bpy.data.cameras.new('Kamera'); k.type = 'ORTHO'; k.ortho_scale = BREIT * math.sqrt(2)
@@ -323,7 +355,7 @@ def szene(name):
 if __name__ == '__main__':
     ziel, wahl = sys.argv[1], sys.argv[2:]
     os.makedirs(ziel, exist_ok=True)
-    for name in [f'{a}-{m}-{e}-{r}' for a in ('stairs', 'ramp') for m in ('stone', 'wood') for e in (1, 2) for r in ('ne', 'nw')]:
+    for name in [f'{a}-{m}-{e}-{r}' for a in ('stairs', 'ramp') for m in ('stone', 'wood') for e in (1, 2) for r in ('ne', 'nw')] + [f'ladder-{m}-2-{r}' for m in ('wood', 'iron') for r in ('ne', 'nw')]:
         if wahl and not any(w in name for w in wahl):
             continue
         sc = szene(name)

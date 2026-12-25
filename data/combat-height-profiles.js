@@ -1,5 +1,5 @@
 /* Combat 2: height profiles per place (author decision 08.12.2026). Content only: it chooses where levels and
-   connectors lie; the rules (levels 0-2, stairs/ramp +1, ladder ends movement, +1 to hit from above, falls) stay in
+   connectors lie (ladders only at high edges, two levels, author 25.12.2026); the rules (levels 0-2, stairs/ramp +1, ladder ends movement, +1 to hit from above, falls) stay in
    data/combat-elevation.js. Only 5x5 arenas. The hero starts bottom centre (2,4), so row 4 always stays at level 0.
    Large stairs bridge two levels (Terrassen: Freitreppe in the middle, Burghof: Wehrgang on level 2).
    Places: Hafen/Docks, Burghof/Hof, Markt, Gosse (terraces, dead ends with a raised horseshoe where assassins lurk),
@@ -13,20 +13,20 @@ const f=Object.freeze;
 const L=(id,name,z,links,lurk=[],material="stone",ladder="wood")=>f({id,name,z:f(z),links:f(links.map(l=>f(l))),lurk:f(lurk.map(p=>f(p))),material,ladder});
 const LAYOUTS=f({
  hafen:f([
-  L("kaimauer","Kaimauer",["11111","11111","00000","00000","00000"],[[0,1,0,2,"treppe"],[4,1,4,2,"leiter"]],[[1,0],[3,0]]),
-  L("frachtstapel","Frachtstapel",["00012","00011","00000","00000","00000"],[[3,1,3,2,"leiter"],[4,1,4,0,"leiter"]],[[4,0]],"wood")]),
+  L("kaimauer","Kaimauer",["11111","11111","00000","00000","00000"],[[0,1,0,2,"treppe"],[4,1,4,2,"treppe"]],[[1,0],[3,0]]),
+  L("frachtstapel","Frachtstapel",["00022","00012","00000","00000","00000"],[[3,1,3,2,"treppe"],[3,1,3,0,"treppe"],[4,1,4,2,"leiter"]],[[4,0]],"wood")]),
  hof:f([
-  L("wehrgang","Wehrgang",["22000","20000","20000","00000","00000"],[[0,2,0,3,"treppe"]],[[0,0],[1,0]]),
+  L("wehrgang","Wehrgang",["22000","20000","20000","00000","00000"],[[0,2,0,3,"treppe"],[1,0,1,1,"leiter"]],[[0,0],[1,0]]),
   L("freitreppe","Freitreppe",["01110","00100","00000","00000","00000"],[[2,1,2,2,"treppe"]],[[1,0],[3,0]])]),
  markt:f([
   L("buehne","Bühne",["11000","11000","00000","00000","00000"],[[1,1,1,2,"treppe"],[0,1,0,2,"treppe"]],[[0,0]],"wood"),
   L("brunnenrand","Brunnenrand",["00000","00000","00100","00000","00000"],[[2,2,2,3,"rampe"],[2,2,1,2,"rampe"]])]),
  gosse:f([
-  L("terrassen","Terrassen",["22222","11011","00000","00000","00000"],[[0,1,0,0,"leiter"],[3,1,3,0,"treppe"],[1,2,1,1,"treppe"],[4,2,4,1,"leiter"],[2,1,2,0,"treppe"]],[[0,0],[4,0]]),
-  L("sackgasse","Sackgasse mit Hufeisen",["01110","01010","01010","00000","00000"],[[0,1,1,1,"leiter"],[4,1,3,1,"leiter"]],[[1,0],[2,0],[3,0],[1,1],[3,1]])]),
+  L("terrassen","Terrassen",["22222","11011","00000","00000","00000"],[[3,1,3,0,"treppe"],[1,2,1,1,"treppe"],[4,2,4,1,"treppe"],[2,1,2,0,"treppe"]],[[0,0],[4,0]]),
+  L("sackgasse","Sackgasse mit Hufeisen",["01110","01010","01010","00000","00000"],[[1,2,1,3,"treppe"],[3,2,3,3,"treppe"]],[[1,0],[2,0],[3,0],[1,1],[3,1]])]),
  messing:f([
-  L("laufsteg","Fabrik mit Laufsteg",["21111","10000","00000","00000","00000"],[[0,1,0,0,"leiter"],[4,0,4,1,"treppe"],[0,2,0,1,"leiter"]],[[0,0],[2,0]],"wood","iron"),
-  L("baustelle","Baustelle mit Gerüst",["00021","00011","00000","00000","00000"],[[3,1,3,0,"leiter"],[4,1,4,2,"rampe"],[3,1,3,2,"leiter"]],[[3,0]],"wood")])
+  L("laufsteg","Fabrik mit Laufsteg",["22111","10000","00000","00000","00000"],[[0,1,0,0,"treppe"],[4,0,4,1,"treppe"],[0,2,0,1,"treppe"],[1,0,1,1,"leiter"]],[[0,0],[2,0]],"wood","iron"),
+  L("baustelle","Baustelle mit Gerüst",["00022","00021","00000","00000","00000"],[[4,1,4,0,"treppe"],[4,1,4,2,"rampe"],[3,1,3,2,"leiter"]],[[3,0]],"wood")])
 });
 /* Override profiles that are indoors: no heights there. */
 const INDOOR=f(new Set(["stable","throne","chapel","tavern","bath","obscura","library","laboratory","mirrorHall","morgue","crematorium","sewer","cave","crystalMine"]));
