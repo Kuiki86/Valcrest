@@ -127,7 +127,7 @@ def obergeschoss():
         for i, (x, y, w, z) in enumerate(((186, y0+46, 66, 42), (276, y0+46, 66, 42), (186, y0+106, 66, 42), (276, y0+106, 66, 42))):
             s.obj(rr(x, y, w, z), hx('#efe3c4')); s.fill(Polygon(smooth([(x-w*.3+k, y+j) for k, j in ((0, -8), (14, -14), (30, -6), (40, 4), (22, 13), (6, 9), (0, -8))], 5)), hx(('#8fa9a2', '#a3a878', '#c2a878', '#9a94a8')[i]), .8); s.line(LineString(smooth([(x-w*.4+t*w*.16, y+s.q.uniform(-14, 14)) for t in range(6)], 5)), hx('#8f5a4c'), 1); s.glow(x, y, 38, (.6, .95, .85), .2)
         [s.regal(x, y0+8, 50) for x in (176, 236, 296)]; [s.regal(x, y1-8, 50) for x in (160, 230)]; s.pflanze(350, y0+16)
-    r('nw', NW, 'mosaik', 'ARK-055', karten); r('no', NO, 'holz', None, lambda s, g: ([s.regal(g.bounds[2]-8, y, 30, 90) for y in (g.bounds[1]+30, g.bounds[1]+66, g.bounds[1]+112)], [s.tisch(662, y, 30, 12) for y in (g.bounds[1]+30, g.bounds[1]+70, g.bounds[1]+110)]))
+    r('nw', NW, 'mosaik', 'ARK-055', karten); r('no', NO, 'kachel', 'ARK-112', untersuchung)
     r('gart', GARTEN, 'gras', None, gartenhof)
     r('w1', W1, 'kachel', 'ARK-032', lambda s, g: (s.labor(197, g.bounds[1]+14, 88), s.obj(okt(197, cen(g)[1]+6, 24), hx('#c3ad80')), [s.circ(197, cen(g)[1]+6, k, INK, .7) for k in (16, 10, 4)], s.labor(172, g.bounds[3]-18, 44), s.kristall(236, g.bounds[3]-26, 6)))
     r('w2', W2, 'holz', 'ARK-027', lambda s, g: (s.obj(rr(174, g.bounds[1]+7, 60, 5), hx('#5f6f62')), s.tisch(174, g.bounds[1]+24, 34, 9, 0, False), [s.tisch(120+k*36, g.bounds[1]+54+j*24, 24, 9) for k in range(4) for j in (0, 1)]))
@@ -135,7 +135,7 @@ def obergeschoss():
     r('s1', SW1, 'kachel', 'ARK-031', lambda s, g: ([s.labor(x, g.bounds[1]+36, 62, 90) for x in (116, 150, 200, 234)], s.labor(178, g.bounds[1]+12, 90), s.regal(174, g.bounds[3]-8, 140)))
     r('s2', SW2, 'metall', 'ARK-030', lambda s, g: ([s.circ(186, cen(g)[1], k, hx('#4f8f98'), 1.4, .8) for k in (14, 24, 34, 44)], s.kristall(186, cen(g)[1], 11, '#b79af0'), [s.obj(rr(186+44*math.cos(a), cen(g)[1]+44*math.sin(a), 6, 15, math.degrees(a)), hx('#b98a4a')) for a in np.arange(0, 6.2, math.pi/4)], s.regal(120, g.bounds[1]+8, 50)))
     r('hal', HALLE, 'stein', None, empore)
-    r('kue', O0, 'holz', 'ARK-027', lambda s, g: (s.obj(rr(666, g.bounds[1]+7, 34, 5), hx('#5f6f62')), [s.tisch(666, g.bounds[1]+34+k*28, 32, 9) for k in range(6)]))
+    r('kue', O0, 'holz', 'ARK-113', protokoll)
     r('o1', O1, 'stein', 'ARK-012', lambda s, g: ([s.kreis(682+k*43, cen(g)[1]+12, 16, k_, 5) for k, k_ in enumerate(('#8f4a4c', '#3f7a86', '#6b5a96', '#5f7a48'))], [s.tisch(682+k*43, g.bounds[3]-18, 28, 10) for k in range(4)], [s.regal(680+k*44, g.bounds[1]+8, 38) for k in range(4)]))
     r('o2', O2, 'holz', 'ARK-038', lambda s, g: (s.teppich(800, cen(g)[1]+4, 120, 58, '#6b5a96'), s.tisch(812, cen(g)[1], 20, 58, 0, False), s.obj(rr(832, cen(g)[1], 11, 13), hx('#8f4a4c')), [s.obj(rr(782, cen(g)[1]+z*16, 9, 9), hx('#a9774a')) for z in (-1, 1)], [s.regal(690+k*52, g.bounds[1]+8, 46) for k in range(4)], [s.regal(690+k*52, g.bounds[3]-8, 46) for k in (0, 2, 3)], s.runde(700, cen(g)[1]+4, 12, 5), s.kamin(912, cen(g)[1], 90), s.pflanze(880, g.bounds[1]+20), s.kristall(812, cen(g)[1]-20, 4)))
     r('o3', O3, 'holz', 'ARK-103', lambda s, g: ([s.regal(684+k*50, y, 42) for k in (0, 1, 3) for y in (g.bounds[1]+8, g.bounds[3]-8)], [s.truhe(x, cen(g)[1]) for x in (676, 700)], s.tisch(768, cen(g)[1], 60, 13), s.disc(832, cen(g)[1], 8, hx('#8fa9a2')), s.circ(832, cen(g)[1], 8, INK, .8)))
@@ -188,14 +188,51 @@ def inneres_tor(M):
 def schleuse(s, g, M):
     x, y = cen(g); s.glow(x, y, 30, (.4, .65, .95), .3)
     for k in (-1, 0, 1): c = (x+k*15.5, y+4); s.disc(c[0]+1, c[1]+1.2, 5.4, INK, .3); s.disc(*c, 5.4, hx('#b98a4a')); s.circ(*c, 5.4, INK, .9); s.circ(*c, 3.4, INK, .5); [s.seg(*c, c[0]+5.4*math.cos(a), c[1]+5.4*math.sin(a), INK, .5) for a in np.arange(.2, 6.4, math.tau/6)]; s.disc(*c, 1.4, INK)
+def leitungsgang(s, g):
+    """Conduits from the distributor, humming blue; niches, damp and a dropped tool."""
+    x0, y0, x1, y1 = g.bounds; K = hx('#b98a4a'); B = hx('#9fd4e6'); X = (x1-34, x1-26, x1-18)
+    for y in np.arange(y0+22, y1-6, 26): s.glow(X[1], y, 26, (.4, .7, 1), .32)
+    t = box(X[0]-6, y0, X[2]+6, y1-28).union(box(X[0]-6, y1-56, x1, y1-28)); s.fill(t, INK, .3); s.line(t, INK, .9)
+    for x, y in zip(X, (y1-34, y1-42, y1-50)): L = LineString([(x, y0), (x, y), (x1, y)]); s.line(L, INK, 5); s.line(L, K, 3.4); s.line(L, B, 1.2)                # they turn into the wall, clear of the doors
+    for y in np.arange(y0+28, y1-60, 26): s.obj(rr(X[1], y, 30, 5), hx('#8a7a5e'), .8, 1.2); [s.disc(x, y, 1, INK) for x in (X[0]-4, X[1]-4, X[1]+4, X[2]+4)]
+    for y in (y0+30, y0+58): n = box(x1-9, y-8, x1, y+8); s.fill(n, INK, .42); s.line(n, INK, .8); s.disc(x1-4, y, 2, (.75, .92, 1)); s.circ(x1-4, y, 2, INK, .5)                                      # niches
+    for x, y, w, h in ((x1-52, y0+52, 9, 5), (x1-56, y0+88, 7, 4), (x1-49, y0+108, 5, 3)): e = affinity.scale(Point(x, y).buffer(1), w, h); s.fill(e, hx('#8fa9a2'), .55); s.line(e, INK, .4, .5); s.seg(x-w*.4, y-1, x+w*.2, y-1.4, (1, 1, 1), .6, .6)
+    x, y = x1-50, y0+72; s.seg(x-6, y+3, x+5, y-3, INK, 2.6); s.seg(x-6, y+3, x+5, y-3, hx('#a27d52'), 1.4); s.circ(x+7, y-4, 2.6, INK, 1.4); p = rr(x+2, y+11, 8, 6, 12); s.fill(p, hx('#efe5c8')); s.line(p, INK, .5)          # wrench and a routing slip
+def ausgang(s, g):
+    """Where the stores come in: ruts to the grated gate, crates, the lever that stops everything."""
+    x0, y0, x1, y1 = g.bounds; m = (y0+y1)/2+4
+    for z in (-7, 7): L = LineString(smooth([(x0-60, m+z), (x0+40, m+z), (x0+92, m+z+5), (x1-4, m+z+3)], 8)); s.line(L, INK, 2.6, .22); s.line(L, INK, .8, .35)
+    [s.fass(x0+30+k*17, y0+17, 7.4) for k in range(4)]; [s.truhe(x0+34+k*24, y1-13) for k in range(4)]
+    k = rr(x1-46, m+1, 34, 20, 4); s.obj(k, hx('#a27d52'), 1, 2); [s.seg(x1-60+i*7, m-7, x1-60+i*7+1, m+9, INK, .5, .7) for i in range(5)]; [s.disc(x1-46+a, m+1+b, 4, hx('#7a5c3c')) or s.circ(x1-46+a, m+1+b, 4, INK, .8) for a in (-11, 11) for b in (-12, 12)]             # handcart
+    h = (x0+18, y1-22); s.obj(rr(*h, 9, 9), hx('#8d8778'), .8, 1.2); s.seg(h[0], h[1], h[0]+8, h[1]-9, INK, 2.4); s.seg(h[0], h[1], h[0]+8, h[1]-9, hx('#b98a4a'), 1.2); s.disc(h[0]+8, h[1]-9, 2, hx('#a5402f'))
+def gitter(s, x, y, w):
+    s.line(LineString([(x, y-w/2), (x, y+w/2)]), INK, 2.2)
+    for d in np.arange(-w/2+2, w/2, 4.4): s.disc(x, y+d, 1.8, hx('#6b6f70')); s.circ(x, y+d, 1.8, INK, .6)
+def untersuchung(s, g):
+    """Two couches behind screens, clean linen, herbs, warm light."""
+    x0, y0, x1, y1 = g.bounds
+    for y in (y0+34, y0+92):
+        s.glow(x1-26, y, 34, (1, .85, .5), .3); s.obj(rr(x1-26, y, 32, 14), hx('#c9b48c'), .9, 1.6); l = rr(x1-26, y, 28, 11); s.fill(l, hx('#f4eee0')); s.line(l, INK, .5); s.fill(rr(x1-15, y, 6, 8), (1, 1, 1)); s.line(rr(x1-15, y, 6, 8), INK, .4)
+        z = [(x1-46, y-17), (x1-42, y-10), (x1-48, y-3), (x1-43, y+4)]; s.line(LineString([(a+1.4, b+2) for a, b in z]), INK, 3, .3); s.line(LineString(z), INK, 3); s.line(LineString(z), hx('#9db8a6'), 1.6)
+    s.regal(x1-26, y0+8, 40); [s.pflanze(x1-42+k*11, y0+63, 5) for k in range(3)]; s.disc(x1-10, y0+63, 4.6, hx('#d8cdb2')); s.circ(x1-10, y0+63, 4.6, INK, .8); s.disc(x1-10, y0+63, 3, hx('#8fa9a2')); s.lampe(x1-6, y0+114); s.tisch(x1-58, y0+112, 18, 10, 90)
+def protokoll(s, g):
+    """Sealed strips of measurement, spare copies, and two clocks that owe each other nothing."""
+    x0, y0, x1, y1 = g.bounds; x, y = cen(g); q = random.Random(8)
+    for k in (y0+38, y+6, y1-32): f = Polygon([(x1, k-9), (x1, k+9), (x0+14, k+21), (x0+14, k+3)]); s.fill(f, (1, .97, .82), .34); s.seg(x1-1, k-9, x1-1, k+9, hx('#cfe0de'), 3); s.seg(x1-1, k-9, x1-1, k+9, INK, .6)                        # daylight
+    [s.regal(x0+7, (a+b)/2, b-a, 90) for a, b in ((y0+26, 895), (931, y1-14)) if b-a > 12]; t = rr(x+4, y+2, 17, 122); s.obj(t, hx('#b08a5c'), 1, 2.4)
+    for k in range(7):
+        Y = y-52+k*17.6; e = rr(x+4+q.uniform(-1, 1), Y, 13, 6.4, q.uniform(-7, 7)); s.fill(e, hx('#f1e8cd')); s.line(e, INK, .5); P = [(x-1+j*1.4, Y+q.uniform(-1.8, 1.8)) for j in range(8)]; s.line(LineString(P), hx('#3f7a86'), .7); s.disc(x+9.4, Y+1.6, 1.5, hx('#a5402f'))
+    [s.obj(rr(x+19, Y, 8, 8), hx('#a27d52'), .7) for Y in (y-34, y+2, y+38)]
+    for u, v in ((x0+20, y0+13), (x1-14, y0+13)): s.disc(u+1, v+1.6, 6.4, INK, .3); s.disc(u, v, 6.4, hx('#b98a4a')); s.disc(u, v, 4.8, hx('#f4eee0')); s.circ(u, v, 6.4, INK, .8); s.seg(u, v, u, v-3.8, INK, .8); s.seg(u, v, u+2.6, v+1.2, INK, .8)
+    s.truhe(x+6, y1-12)
 def keller():
     h = Haus(12, True); p = h.p; r = h.r; M = cen(HOF); fackel = lambda s, x, y: (s.glow(x, y, 26, (1, .78, .4), .5), s.disc(x, y, 2.4, (1, .85, .5)), s.circ(x, y, 2.4, INK, .5))
     r('rot', ROT, 'metall', 'ARK-034', lambda s, g: (s.glow(*R0, 80, (.45, .85, .95), .4), rohre(s, R0, 32, 106, 8), s.disc(*R0, 32, hx('#b99a68')), s.circ(*R0, 32, INK, 1.4), s.circ(*R0, 25, INK, .7), s.kristall(*R0, 14)))
     r('nw', NW, 'dunkel', 'ARK-017', lambda s, g: ([s.regal(x, y, 50) for x in (166, 226, 286) for y in (g.bounds[1]+8, g.bounds[1]+38, g.bounds[1]+68, g.bounds[1]+98)], [s.truhe(146+k*24, g.bounds[3]-12) for k in range(4)], fackel(s, 348, g.bounds[1]+30)))
-    r('no', NO, 'dunkel', None, lambda s, g: [s.fass(g.bounds[2]-12-j*17, g.bounds[1]+20+k*18, 7) for k in range(7) for j in (0, 1)])
+    r('no', NO, 'dunkel', 'ARK-110', leitungsgang)
     r('gart', bx(724, 262, 916, 412).difference(okt(926, Y(232), 40).buffer(16)), 'stein', 'ARK-002', lambda s, g: (lambda e: (s.boden(e, 'wasser'), s.line(e, INK, 1.6), [s.obj(Point(820+76*math.cos(a), cen(g)[1]+6+60*math.sin(a)).buffer(8, 3), hx('#a59a82')) for a in np.arange(0, 6.2, math.pi/7)], s.obj(Point(820, cen(g)[1]+6).buffer(12, 3), hx('#b7ad99')), s.kristall(820, cen(g)[1]+4, 5)))(affinity.scale(Point(820, cen(g)[1]+6).buffer(1, 32), 72, 56)))
     r('w1', W1, 'metall', 'ARK-071', lambda s, g: (s.fill(rr(*cen(g), 66, 78), hx('#4c4a4c')), s.line(rr(*cen(g), 66, 78), hx('#c9c5b8'), 3), s.circ(*cen(g), 18, hx('#c9c5b8'), 2), s.seg(cen(g)[0]-13, cen(g)[1]-13, cen(g)[0]+13, cen(g)[1]+13, hx('#c9c5b8'), 2), [s.disc(cen(g)[0]+x*44, cen(g)[1]+y*50, 4, hx('#c9c5b8')) or s.circ(cen(g)[0]+x*44, cen(g)[1]+y*50, 4, INK, .7) for x in (-1, 1) for y in (-1, 1)]))
-    r('w2', W2, 'erde', None, lambda s, g: ([s.fass(108+k*18, g.bounds[1]+17, 7.4) for k in range(8)], [s.regal(x, g.bounds[1]+58, 50) for x in (130, 200)], [s.truhe(130+k*24, g.bounds[3]-12) for k in range(3)])); r('w3', W3, 'dunkel', None, lambda s, g: (s.runde(180, cen(g)[1], 12, 5), fackel(s, 136, g.bounds[1]+18), fackel(s, 236, g.bounds[1]+18)))
+    AY = (W2.bounds[1]+W2.bounds[3])/2+4; r('w2', W2, 'erde', None, ausgang); r('weg', LineString([(80, AY), (44, AY), (14, AY+6)]).buffer(17, cap_style=2), 'erde', None, lambda s, g: s.glow(14, AY, 34, INK, .7)); p.D.append((87, AY, 90, 30, True)); p.zone(unary_union([W2, box(74, AY-15, 100, AY+15), h.g['weg']]), 'ARK-111'); p.spaeter.append(lambda s: gitter(s, 87, AY, 30)); r('w3', W3, 'dunkel', None, lambda s, g: (s.runde(180, cen(g)[1], 12, 5), fackel(s, 136, g.bounds[1]+18), fackel(s, 236, g.bounds[1]+18)))
     r('s', unary_union([SW1, SW2, pg([(90, 860), (262, 860), (262, 890), (90, 890)])]), 'dunkel', 'ARK-046', lambda s, g: (s.kreis(180, cen(g)[1]+4, 56, '#5f7f58', 5), [s.sarg(128+k*30, g.bounds[1]+27) for k in range(5)], [s.disc(180+74*math.cos(a), cen(g)[1]+4+74*math.sin(a), 3, (.75, 1, .7)) or s.glow(180+74*math.cos(a), cen(g)[1]+4+74*math.sin(a), 20, (.55, 1, .55), .5) for a in np.arange(.3, 6.4, math.tau/7)]))
     r('hal', HALLE, 'stein', 'ARK-047', lambda s, g: ([s.bett(306+k*27, g.bounds[1]+y, 0, HAUS[(k+j) % 5][3]) for k in range(12) for j, y in enumerate((26, 92, 158, 222)) if not (j == 0 and 4 < k < 7)], [s.saeule(x, y, 7) for x in (346, 453, 560) for y in (g.bounds[1]+59, g.bounds[1]+125, g.bounds[1]+190)]))
     r('kue', O0, 'kachel', None, lambda s, g: (s.tisch(666, cen(g)[1]-30, 80, 14, 90), [s.regal(650, y, 40, 90) for y in (g.bounds[1]+34, g.bounds[3]-34)], [s.truhe(682, g.bounds[3]-20-k*16) for k in range(3)]))

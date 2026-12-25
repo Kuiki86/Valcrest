@@ -2304,7 +2304,7 @@ Selbst festgelegt (bitte prüfen): Hofarchiv als Ort der Kronsiegel-Register; La
 
 HN18-S02 bis S04 spielen ebenfalls auf der Reise und hängen nicht mehr an `HAF-018`, `HAF-019` und `HAF-020` (Autor 17:23: „Ja“). Die drei Orte bleiben auf der Karte.
 
-Offen: Versorgungsgang, Versorgungsausgang, Untersuchungszimmer und Protokollzimmer sind erst vorgeschlagen.
+Versorgungsgang, Versorgungsausgang, Untersuchungszimmer und Protokollzimmer: siehe Entscheidung 167.
 
 Tests: `stadtkarte.cjs`, `akademie-stockwerke.cjs`.
 
@@ -2319,7 +2319,32 @@ Selbst festgelegt (bitte prüfen): Küche, Speisesaal, Rüstwerkstatt, Hauptmann
 
 Tests: `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.
 
-## 167 · Der Vertrag mit der Tiefe (25.12.2026, Freigabe des Autors 17:23 „Ja“ zum Entwurf und 17:40 „Ok“ zum Einbau)
+## 167 · Vier Räume der Akademie für den Novizen-Akt (25.12.2026, Freigabe des Autors 17:23: „Ja“)
+
+Vier gezeichnete Räume ohne eigene Aufgabe haben jetzt Namen, Einrichtung und ihre Szene. Kein Raum ist umgezogen.
+
+- **`ARK-110` Versorgungsgang** (−1, HN02-S02), vorher Fassraum am Verteilerraum: Leitungen mit blauem Licht, Nischen, Pfützen, Laufzettel und Werkzeug.
+- **`ARK-111` Versorgungsausgang** (−1, HN07-S04), vorher Vorratsraum im Westen: Gitter und Gang nach draußen, Karrenspuren, Abschalthebel.
+- **`ARK-112` Untersuchungszimmer** (+1, HN02-S03), vorher Raum im Norden: zwei Liegen mit Sichtschutz, Kräuter, Waschschale.
+- **`ARK-113` Protokollzimmer** (+1, HN05-S05), vorher zweiter Seminarraum: Messstreifen, Regale mit Kopien, zwei Uhren. Der Seminarraum im Westen bleibt `ARK-027`.
+
+Alle vier sind im Nebel, bis die Szene gespielt oder der Raum entdeckt ist.
+
+Selbst festgelegt (bitte prüfen): der Gang hinter dem Gitter und wohin er führt; das Wachkonstrukt aus HN07-S04 steht nicht auf der Karte.
+
+Test: `stadtkarte.cjs`.
+
+## 168 · Die neuen Akademie-Räume gelten auch im Erzählen (25.12.2026, Auftrag des Autors 20:12)
+
+Fünf Szenen des ersten Novizen-Akts nennen dem Spielleiter jetzt ihren eigenen Raum statt einer bloßen Ebene (161, 165, 167). Die Stockwerke ändern sich dadurch nicht.
+
+- HN02-S02 Versorgungsgang `ARK-110`, HN02-S03 Untersuchungszimmer `ARK-112`, HN05-S05 Protokollzimmer `ARK-113`, HN06-S04 Versiegelte Vorhalle `ARK-109`, HN07-S04 Versorgungsausgang `ARK-111`. Der dunkle Unterrichtsflur (HN05-S02) hat keinen Raum und bleibt im ersten Stock.
+- **Einrichtung wie auf der Karte:** Zu diesen fünf Szenen und zur Siegelkammer (HN07-S03) bekommt der Spielleiter in einem Satz, was dort zu sehen ist. Die Szenentexte bleiben unverändert.
+- **Verschwiegen bleibt:** die Bedeutung der dreizehn Zeichen und alles unter der Siegelkammer. Das Wachkonstrukt steht nur im Szenentext.
+
+Test: `akademie-stockwerke.cjs`.
+
+## 169 · Der Vertrag mit der Tiefe (25.12.2026, Freigabe des Autors 17:23 „Ja“ zum Entwurf und 17:40 „Ok“ zum Einbau)
 
 Die Subklasse Eldritch-Paktierer bekommt den Pakt, der ihr den Namen gibt. Anders als beim Dämonenpakt des Knappen (143) schreibt der Held den Vertrag selbst.
 

@@ -1,5 +1,5 @@
 'use strict';
-// The contract with the deep (decision 167) in the real game: Varek, sheet, name, prices, gifts in and out of combat, questions, endings, reload.
+// The contract with the deep (decision 169) in the real game: Varek, sheet, name, prices, gifts in and out of combat, questions, endings, reload.
 const A=require('node:assert/strict'),fs=require('node:fs'),pw=require('playwright');
 const out='test-results/vertrag/',ENG=(process.env.VC_ENGINES||'chromium,webkit').split(',');fs.mkdirSync(out,{recursive:true});
 const VIEWS=[{n:'handy',width:390,height:844},{n:'schmal',width:320,height:640},{n:'ipad',width:1024,height:768}];
