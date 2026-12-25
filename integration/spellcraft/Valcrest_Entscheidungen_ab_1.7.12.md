@@ -2228,3 +2228,16 @@ Geprüft wurden alle 505 Orte, Straßen, Tore, Türen, Treppen und Gänge. Beric
 Ohne festen Punkt bleiben GIL-019 (Verteiltes Informationsarchiv) und HAF-027 (Schiff ohne Morgen).
 
 Tests: `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.
+
+## 161 · Der erste Akt des Novizen folgt dem Lageplan der Akademie (25.12.2026, Autor 13:14: „du entwickelst die Änderungen an der Story/den Texten“)
+
+Die Szenentexte HN01 bis HN08 nennen Stockwerke nach einem alten Bauplan. Zwölf Räume lagen dort auf einer anderen Ebene als auf der Stadtkarte, zum Beispiel die Siegelkammer auf −3 statt im Keller.
+
+- **Es gilt die Karte.** Die Texte des Autors bleiben unverändert. Der Spielleiter bekommt zu 27 Szenen die Ebene aus dem Lageplan dazu, verbindlich vor der alten Zahl. Verschiebt die Karte einen Raum, zieht die Angabe von selbst nach.
+- **Weg im Keller:** Altes Archiv, Siegelschleuse, Versiegelte Vorhalle, inneres Tor, Siegelkammer. Das innere Tor aus HN06-S04 ist die Tür, die in HN07-S03 aufgebrochen ist.
+- **Sternwarte:** eigenes Gebäude auf dem Akademiegelände, kein Stockwerk.
+- Was unter der Siegelkammer liegt, erwähnt der Spielleiter in diesen Szenen nicht.
+
+Selbst festgelegt (bitte prüfen): Ebenen für Stellen ohne eigenen Raum (Versorgungsgang, Vorhalle und Versorgungsausgang im Keller; Untersuchungszimmer, dunkler Unterrichtsflur und Protokollzimmer im ersten Stock); der Archivschalter ist die Öffentliche Archivstelle.
+
+Test: `akademie-stockwerke.cjs`.
