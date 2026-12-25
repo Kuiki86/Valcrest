@@ -93,12 +93,15 @@ function dmWorldChestStore(target,contents){
 }
 function dmWorldChestOpen(action){
  const target=dmWorldChestTarget(action);
+ if(typeof schlossWeltZu==='function'&&schlossWeltZu(target))return null;
  if(target?.kind==='tür')return dmDoorAction(action)?target:null;
  const text=String(action?.say||action?.text||'');
  return /(?:^|\s)(?:öffne|öffnen|untersuche|durchsuche|inspiziere|durchstöbere)\b/iu.test(text)&&
   !/\b(?:nicht|nie|falls|wenn|würde)\b/iu.test(text)?target:null
 }
 function dmChestEffects(action,target,response){
+ // Ein verschlossener Behälter gibt nichts her, was immer die Erzählung sagt.
+ if(!target&&Array.isArray(response?.loot)&&response.loot.length&&typeof schlossWeltZu==='function'&&schlossWeltZu(dmWorldChestTarget(action))){const zu={...response};delete zu.loot;return zu}
  // Nur ein reiner Öffnungszug mit bestätigtem Bestand gehört zur Entnahmeoberfläche.
  if(!target||target.kind==='tür'||!Array.isArray(response.loot))return response;
  if(!dmWorldChestStock(target)&&!dmWorldChestValid(response.truheninhalt))return response;
@@ -108,10 +111,12 @@ function dmChestEffects(action,target,response){
  delete effects.loot;
  return effects
 }
-function dmWorldChestContext(action){
+function dmWorldChestContext(action){return dmWorldChestNote(action)+(typeof schlossWeltDM==='function'?schlossWeltDM():'')}
+function dmWorldChestNote(action){
  const text=String(action?.say||action?.text||'');
  if(/\b(?:nicht|nie|falls|wenn|würde)\b/iu.test(text))return '';
  const target=dmWorldChestTarget(action);
+ if(typeof schlossWeltZu==='function'&&schlossWeltZu(target))return '';
  if(target?.kind==='tür'){
   const status=dmDoorState(target)?.status;
   const instruction=dmDoorAction(action)?' Melde nur einen tatsächlich festgestellten Zustand als "tuerzustand" (offen, geschlossen oder verschlossen).':'';
@@ -640,7 +645,7 @@ function storyView(){try{vcStripCheck()}catch(_){}const ents=S.log.map((e,i)=>{i
  else if(U.busy)ctl=fskWaitBar();
  else{
   ctl+=fskBar();
-  if(!S.talk)ctl+=offersPanel()+dmChestTakePanel();
+  if(!S.talk)ctl+=offersPanel()+dmChestTakePanel()+(typeof schlossWeltPanel==='function'?schlossWeltPanel():'');
   if(S.veil&&!S.talk)ctl+=`<div class="card small" style="border-color:var(--xp);margin-bottom:10px">Verschleierung gespürt (${VEILN[S.veil.type]}): ${esc(S.veil.hint||'etwas liegt verborgen')}</div>`;
   if(S.pending){const p=S.pending;ctl+=`<div class="card"><p style="margin:0 0 8px">Probe nötig${p.reason?': '+esc(p.reason):''}</p><div style="margin-bottom:10px">${probeTag(p.skill,p.stat,p.dc,false,p.context)}</div><button class="pri" data-a="rollPending">W20 würfeln</button></div>`}
   if(!S.pending)ctl+=tugendFrage();

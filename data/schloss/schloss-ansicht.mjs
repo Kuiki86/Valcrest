@@ -1,6 +1,6 @@
 // View of the Lock & Seal Engine (decision 147): a side cut through the lock, and the rune circles of a seal.
 // Everything on the canvas shows the real state of the round in schloss.mjs; nothing here decides anything.
-import {TAU,ROEM,MECH,MAGIE,FEDERN,KREISE,runde,weiter,druecke,loslassen,teil,fortschritt,imSpalt,runeAn,zielAn,winkel,sprung,waechterAn,steinFarbe,FARB_FRIST,schlickAn,SCHLICK,lauererAn,LAUERER,wandAn,streifeAn,zeitlupe,LABYRINTH,TOR_VORHER,WAECHTER} from './schloss.mjs';
+import {TAU,ROEM,MECH,MAGIE,FEDERN,KREISE,runde,weiter,druecke,loslassen,teil,fortschritt,imSpalt,runeAn,zielAn,winkel,sprung,waechterAn,steinFarbe,FARB_FRIST,schlickAn,SCHLICK,lauererAn,LAUERER,wandAn,streifeAn,zeitlupe,abbruch,LABYRINTH,TOR_VORHER,WAECHTER} from './schloss.mjs';
 // the lock always has five chambers; locks with fewer pins have blind inserts in the others
 const KAMMERN=[[],[2],[1,3],[1,2,3],[0,1,3,4],[0,1,2,3,4]];
 // where circle i (and its inner track or lane) is drawn once the rings have settled
@@ -12,7 +12,7 @@ const W=560,H=560,INK='#1a110a',GOLD='#e7c06a',CYAN='#8ff0ff';
 const CSS=`.vsl{display:flex;flex-direction:column;gap:8px}.vsl p{margin:0}.vsl canvas{display:block;margin:0 auto;width:min(100%,52dvh,560px);aspect-ratio:1;border:1px solid #a88b58;border-radius:12px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;outline-offset:2px}.vsl-kopf{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.vsl-info{min-height:2.7em}.vsl .row button{min-height:44px;flex:1 1 130px}`;
 // six angular signs, drawn as strokes in a square from -1 to 1
 const ZEICHEN=[[[0,-1,0,1],[0,-.5,.7,-1],[0,.1,.7,-.4]],[[-.6,-1,-.6,1],[.6,-1,.6,1],[-.6,-.3,.6,.3]],[[0,-1,-.7,0],[-.7,0,0,1],[0,1,.7,0],[.7,0,0,-1]],[[-.6,1,0,-1],[0,-1,.6,1],[-.35,.2,.35,.2]],[[-.7,-1,.7,1],[.7,-1,-.7,1],[0,-1,0,1]],[[-.5,-1,-.5,1],[-.5,-1,.6,-.4],[.6,-.4,-.5,.2],[-.5,.2,.6,1]]];
-export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null,grenze=0,ton=()=>{},aktiv=()=>true,zweiterWeg=null,gespuer=0,lesen=0,zeit=null,onTeil=()=>{},onOffen=()=>'',onNochmal=null,onBack=()=>{}}){
+export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null,grenze=0,ton=()=>{},aktiv=()=>true,zweiterWeg=null,gespuer=0,lesen=0,zeit=null,fehlerName='Fehler',verlorenText='Das Schloss klemmt. Atme durch und fang noch einmal an.',onFehler=null,onTeil=()=>{},onOffen=()=>'',onNochmal=null,onBack=()=>{}}){
  const d=root.ownerDocument,win=d.defaultView,calm=!!win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  const el=(t,c,x)=>{const e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},btn=(t,f,id,cls)=>{const b=el('button',cls,t);b.type='button';b.dataset.vsl=id;b.addEventListener('click',f);return b};
  let g=runde(p,{hilfe,fort,grenze}),t=0,frame=0,letzte=0,pause=false,ende=null,wahl=Math.max(0,g.stifte.findIndex(s=>!s.fest)),zu=null,aus=false,bahn=0,farbe=0,ringA=0,kr=null,rr=null,koppelT=9,zeiger=null,funken=[],blitz=0,ruettel=0,dreh=0,offenT=0,gelesen='';const an=[],glanz=p.stifte.map(()=>0),tasten=new Set();
@@ -21,6 +21,8 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
  if(lesen>0&&p.kreise.length>1)box.append(el('p','small mute vsl-folge','Runenlesen: '+p.kreise.map(q=>KREISE[q.art].name).join(' · ')));
  const kopf=el('div','vsl-kopf small mute'),links=el('span'),rechts=el('span');kopf.append(links,rechts);const cv=el('canvas');cv.tabIndex=0;cv.setAttribute('role','application');const info=el('p','vsl-info');info.setAttribute('role','status');const reihe=el('div','row');box.append(kopf,cv,info,reihe);
  const k=Math.min(2,win.devicePixelRatio||1);cv.width=W*k;cv.height=H*k;const c=cv.getContext('2d');
+ // the host may add a consequence to a mistake (a broken pick) and end the round with it
+ let schluss='';const patzer=(art,text)=>{const f=onFehler?.(art,g);sage(text+(f?.text?' '+f.text:''));if(f?.ende){schluss=f.text;abbruch(g)}};
  let zeitKnopf=null;const dehne=()=>{if(ende||!zeit||g.lupe>0||pause)return;if(zeit.los()){zeitlupe(g,zeit.dauer);ton('zeit')}zeigeZeit()};
  const zeigeZeit=()=>{if(!zeitKnopf)return;const an=g.lupe>0;if(zeitKnopf.disabled!==an){zeitKnopf.disabled=an;zeitKnopf.textContent=an?'Die Zeit dehnt sich …':zeit.name}};
  const knoepfe=()=>{reihe.replaceChildren();zeitKnopf=null;if(!ende&&zeit)reihe.append(zeitKnopf=btn(zeit.name,dehne,'zeit','ghost'));if(ende&&onNochmal&&ende==='verloren')reihe.append(btn('Noch einmal',()=>{dispose();onNochmal()},'nochmal'));if(!ende&&zweiterWeg)reihe.append(btn(zweiterWeg.name,()=>{dispose();zweiterWeg.los()},'wuerfel','ghost'));reihe.append(btn(ende==='offen'?'Weiter':'Aufhören',()=>{dispose();onBack(ende)},'zurueck',ende==='offen'?'':'ghost'))};knoepfe();
@@ -28,7 +30,7 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
  function erklaere(){if(ende)return;if(teil(g)==='kreise'){const q=p.kreise[g.kreis];sage((g.k.je?'':''+(q.art==='waechter'||q.art==='labyrinth'?'':'Ziehe den Kristall auf seiner Bahn. '))+KREISE[q.art].text+(q.farben?' Neue Farbe im Stein? Tippe auf ihn oder mit dem zweiten Finger.':'')+(q.streifen?' Wächter und Strahlen werfen dich eine Bahn zurück.':q.lauerer?' Glüht eine Bucht rot auf, verlass sie: Gleich trifft sie ein Strahl.':'')+(q.schlick?' Violetter Schlick bremst.':''))}else sage(gelesenStift>=0?FEDERN[p.stifte[gelesenStift].art]+' Lass los, wenn die Fuge des Stifts die Scherlinie trifft.':'Halte eine Kammer gedrückt, dann steigt der Stift. Lass los, wenn seine Fuge genau auf der hellen Scherlinie liegt.')}
  let gelesenStift=-1;
  function beschrifte(){const kr=p.kreise.length,st=p.stifte.length;links.textContent=[kr?'Magisch '+ROEM[p.magie]+' · '+MAGIE[p.magie].name:'',st?'Mechanisch '+ROEM[p.mech]+' · '+MECH[p.mech].name:''].filter(Boolean).join(' | ');
-  const a=teil(g)==='kreise'?'Kreis '+(g.kreis+1)+' von '+kr+': '+KREISE[p.kreise[g.kreis].art].name:st?'Stifte '+g.stifte.filter(s=>s.fest).length+' von '+st:'Kreise '+g.kreis+' von '+kr;rechts.textContent=a+(grenze&&st?' · Fehler '+g.fehler+' von '+grenze:'');cv.setAttribute('aria-label',titel+'. '+a+'. '+(teil(g)==='kreise'?'Pfeiltasten links und rechts bewegen den Kristall, hoch und runter wechseln Bahn oder Bucht.'+(p.kreise[g.kreis].farben?' Die Leertaste wechselt die Farbe.':''):'Pfeiltasten wählen die Kammer, die Leertaste halten hebt den Stift.'))}
+  const a=teil(g)==='kreise'?'Kreis '+(g.kreis+1)+' von '+kr+': '+KREISE[p.kreise[g.kreis].art].name:st?'Stifte '+g.stifte.filter(s=>s.fest).length+' von '+st:'Kreise '+g.kreis+' von '+kr;rechts.textContent=a+(grenze?' · '+fehlerName+' '+g.fehler+' von '+grenze:'');cv.setAttribute('aria-label',titel+'. '+a+'. '+(teil(g)==='kreise'?'Pfeiltasten links und rechts bewegen den Kristall, hoch und runter wechseln Bahn oder Bucht.'+(p.kreise[g.kreis].farben?' Die Leertaste wechselt die Farbe.':''):'Pfeiltasten wählen die Kammer, die Leertaste halten hebt den Stift.'))}
 
  // ---- static layers, painted once
  const flaeche=mal=>{const e=d.createElement('canvas');e.width=W*k;e.height=H*k;const x=e.getContext('2d');x.scale(k,k);mal(x);return e};
@@ -246,7 +248,7 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
 
  function ereignisse(){for(const e of g.neu.splice(0)){const v=n=>{try{if(!calm)win.navigator.vibrate?.(n)}catch{}};
    if(e.art==='fest'){glanz[e.i]=1;ton('fest');v(18);spruehe(kx(e.i),SY,24,['#ffe9a0','#fff','#d9a63f']);wahl=g.stifte.findIndex(s=>!s.fest);if(wahl<0)wahl=e.i;onTeil(fortschritt(g))}
-   else if(e.art==='daneben'){ruettel=1;ton('daneben');v([12,40,12]);spruehe(kx(e.i),SY,7,['#b9c0c4','#6d7478'],90);sage(e.wie==='spaet'?'Zu spät: Der Stift stand schon über der Scherlinie.':'Zu früh: Die Fuge war noch unter der Scherlinie.')}
+   else if(e.art==='daneben'){ruettel=1;ton('daneben');v([12,40,12]);spruehe(kx(e.i),SY,7,['#b9c0c4','#6d7478'],90);patzer(e.art,e.wie==='spaet'?'Zu spät: Der Stift stand schon über der Scherlinie.':'Zu früh: Die Fuge war noch unter der Scherlinie.')}
    else if(e.art==='kerbe'){ton('kerbe');v(8);sage('Falsche Kerbe! Der Stift hält kurz an. Weiter halten.')}
    else if(e.art==='gekoppelt'){ton('koppel');sage('Gekoppelt. Halte die Verbindung.')}
    else if(e.art==='verloren_kurz')erklaere();
@@ -256,8 +258,8 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
    else if(e.art==='farbe'){ton('farbe');v(14)}
    else if(e.art==='tor'){ton('sprung');v(16);if(g.k&&p.kreise[g.kreis]?.art==='labyrinth'){spruehe(...auf(RA[Math.min(2,g.k.bahn)],g.k.a),14,['#8ff0ff','#fff'],120);if(e.rein)sage('Durch! Noch '+(3-g.k.bahn)+(g.k.bahn===2?' Ring':' Ringe')+' bis zum Stein.')}}
    else if(e.art==='kreis'){blitz=1;ton('kreis');v(30);spruehe(M,M,46,['#ffe08a',CYAN,'#fff'],260);zu=null;zeiger=null;aus=false;bahn=0;farbe=0;kr=rr=null;onTeil(fortschritt(g));erklaere()}
-   else if(e.art==='zurueck'){ruettel=1;ton('daneben');farbe=0;kr=null;sage('Das Siegel wirft dich zurück. Dieser Kreis beginnt neu, gelöste Kreise bleiben.')}
-   else if(e.art==='verloren'){ende='verloren';box.dataset.vslState=ende;ton('daneben');sage('Das Schloss klemmt. Atme durch und fang noch einmal an.');knoepfe()}
+   else if(e.art==='zurueck'){ruettel=1;ton('daneben');farbe=0;kr=null;patzer(e.art,'Das Siegel wirft dich zurück. Dieser Kreis beginnt neu, gelöste Kreise bleiben.')}
+   else if(e.art==='verloren'){ende='verloren';box.dataset.vslState=ende;ton('daneben');sage((schluss?schluss+' ':'')+verlorenText);knoepfe()}
    else if(e.art==='offen'){ende='offen';box.dataset.vslState=ende;blitz=1;ton('offen');v([20,40,60]);spruehe(M,p.stifte.length?SY:M,70,['#ffe9a0','#fff',GOLD],300);const s=onOffen(g);sage(s||'Das Schloss ist offen.');knoepfe()}
   }beschrifte()}
  function male(dt){c.save();c.setTransform(k,0,0,k,0,0);if(ruettel&&!calm)c.translate(Math.sin(t*60)*5*ruettel,0);const kreise=p.kreise.length&&(teil(g)==='kreise'||!p.stifte.length);cv.dataset.teil=kreise?'kreise':'stifte';(kreise?maleSiegel:maleStifte)(dt);
