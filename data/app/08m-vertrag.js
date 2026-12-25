@@ -1,5 +1,5 @@
 'use strict';
-/* Der Vertrag mit der Tiefe (decision 165): the hero writes the contract of the Eldritch-Paktierer. Rules and wording in data/vertrag/vertrag.js, state in S.vertrag.
+/* Der Vertrag mit der Tiefe (decision 167): the hero writes the contract of the Eldritch-Paktierer. Rules and wording in data/vertrag/vertrag.js, state in S.vertrag.
    Only the player signs, names, answers and ends it; the narrator gets binding rules and changes nothing. */
 const VTR=globalThis.ValcrestVertrag||null;
 const vertragAn=()=>!!VTR&&!!S?.hero&&subName()===VTR.SUB,vertrag=()=>VTR.stand(vertragAn()?S.vertrag:null);

@@ -99,6 +99,7 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    await page.waitForFunction(()=>document.querySelector('.vk-fog').getContext('2d').getImageData(250,200,1,1).data[3]>240);
    assert(await mist(500,400)>240,name+': an undiscovered room lies in fog');assert(await mist(430,850)<10,name+': the courtyard does not');
    await page.locator('[data-vk-lift]').check();assert.equal(await page.locator('.vk-room[data-geo-place="KRH-003"] span').innerText(),'Thronsaal');await page.locator('[data-vk-lift]').uncheck();
+   for(const [m,n,room] of [['KRH-004',['−1','0','+1'],'KRH-010'],['KIR-006',['0','+1'],'KIR-008']]){await page.selectOption('[data-vk-map]',m);assert.deepEqual(await floors(),n);await page.locator('[data-vk-lift]').check();await page.locator('.vk-floors .vk-fl[data-v="0"]').click();await count('.vk-room[data-geo-place="'+room+'"]',1);await page.locator('[data-vk-lift]').uncheck()}
    // The catalogue leads to the place, and the travel button is a plain one.
    await page.locator('[data-a="geoKnown"]').click();await page.locator('.vk-catalog details:not([open]) summary').first().click();const row=page.locator('.vk-catalog details[open] [data-a="geoShow"]').last();await row.click();assert.equal(await page.locator('.vk-catalog').isVisible(),false);await page.waitForSelector('.vk-card');
    await page.selectOption('[data-vk-map]','');

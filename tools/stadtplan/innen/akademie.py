@@ -162,6 +162,32 @@ def dachgeschoss():
     def luft(s, g): innenhof(s, g); s.fill(g, INK, .14); [s.line(g, INK, k, .06) for k in (10, 22, 36, 52)]
     h.galerie(luft); h.ecken(True, False); h.t(('nw', 'w1'), ('w1', 'w2'), ('w2', 'w3'), ('w1', 'gal'), ('w2', 'gal'), ('w3', 'gal'), ('o1', 'gal'), ('o2', 'gal'), ('no', 'o1'), ('s1', 's2'), ('w3', 's1'), w=17)
     p.D += [(R0[0], R0[1]+RR+7, 0, 46, True)]; stiege(h); h.saeulen(); h.dach = [(bx(330, 984, 576, 1052), 'v'), (O4.buffer(17, join_style=2), 'h'), (O3.buffer(17, join_style=2), 'h'), (bx(622, 758, 712, 978), 'v'), (bx(276, 752, 630, 990), 'h')]; return h, 'innen_akademie_2', 2
+KLAPPE = (50, math.radians(-90+4*360/7))                                               # the closed way down: one of the seven points of the seal, seen from the middle of the chamber
+def zeichen(s, x, y, r, q, k=INK):
+    """A weathered sign. Strokes at random: it means nothing here and is explained nowhere."""
+    P = [(x+r*u, y+r*v) for u in (-.55, 0, .55) for v in (-.8, 0, .8)]; L = [(P[4], q.choice(P[:4]+P[5:]))]+[tuple(q.sample(P, 2)) for _ in range(3)]
+    for a, b in L:
+        for t in range(5): u, v = t/5, (t+.86)/5; q.random() < .84 and s.seg(a[0]+(b[0]-a[0])*u, a[1]+(b[1]-a[1])*u, a[0]+(b[0]-a[0])*v, a[1]+(b[1]-a[1])*v, k, q.uniform(1, 1.7), q.uniform(.5, .85))
+def vorhalle(M, u, schl):
+    """Round floor about the seal chamber, open only towards the lock; six niches at the sides."""
+    g = kreis(*M, 103).union(unary_union([rr(M[0]+z*109*math.cos(math.radians(a)), M[1]+109*math.sin(math.radians(a)), 24, 17, z*a) for z in (-1, 1) for a in (-29, 0, 29)])).union(box(M[0]-62, M[1]+82, M[0]+62, u))
+    return g.difference(okt(*M, 72).buffer(12, join_style=2)).difference(schl.buffer(12, join_style=2)).buffer(-1).buffer(1)
+def vorhalle_innen(s, g, M):
+    q = random.Random(4); [s.circ(*M, k, INK, .8, .5) for k in (84, 101)]
+    for k in range(13): a = math.radians(125+k*290/12); d = 94.5+5.5*min(0, math.sin(a)); x, y = M[0]+d*math.cos(a), M[1]+d*math.sin(a); s.disc(x, y, 7, INK, .1); s.circ(x, y, 7, INK, .6, .45); zeichen(s, x, y, 5.8, q)
+    for z in (-1, 1):                                                          # lamps that went out long ago
+        for a in (-29, 0, 29): x, y = M[0]+z*113*math.cos(math.radians(a)), M[1]+113*math.sin(math.radians(a))+4.5; s.disc(x+1, y+1.6, 4, INK, .3); s.disc(x, y, 4, hx('#8d8778')); s.circ(x, y, 4, INK, .9); s.disc(x, y, 1.7, hx('#2a2622'))
+def siegelkammer(s, g, M):
+    s.kreis(*M, 50, '#3f8a96', 7); s.kristall(*M, 11)
+    x, y = M[0]+KLAPPE[0]*math.cos(KLAPPE[1]), M[1]+KLAPPE[0]*math.sin(KLAPPE[1]); T = hx('#3f8a96')                                # a plate in the seal, shut
+    s.disc(x, y, 10.6, INK, .28); s.disc(x, y, 9.6, hx('#c3b89f')); s.circ(x, y, 9.6, T, 1.5); s.circ(x, y, 10.6, INK, .5, .6); s.circ(x, y, 6.6, T, .9); [s.seg(x+3*math.cos(a), y+3*math.sin(a), x+9.6*math.cos(a), y+9.6*math.sin(a), INK, .6, .5) for a in np.arange(.4, 6.2, math.tau/7)]; s.disc(x, y, 2.6, T); s.disc(x, y, 1.1, (1, 1, 1))
+    p = rr(M[0], M[1]+26, 20, 15); s.fill(affinity.translate(p, 1.4, 2.6), INK, .35); s.fill(p, hx('#a89c84')); s.line(p, INK, 1.1); t = rr(M[0], M[1]+25, 15.4, 10.6); s.fill(t, hx('#d8cdb2')); s.line(t, INK, .8); s.line(rr(M[0], M[1]+25, 10.4, 7), INK, .5, .6); s.seg(M[0], M[1]+21.6, M[0], M[1]+28.4, INK, .5, .6)      # stone plinth without its book
+def inneres_tor(M):
+    def f(s): y = M[1]-73; g = rr(M[0], y, 34, 11); s.fill(affinity.translate(g, 0, 2), INK, .35); s.fill(g, hx('#5d5a56')); s.line(g, INK, 1.3); s.seg(M[0], y-5.5, M[0], y+5.5, INK, 1.2); [s.disc(M[0]+z*k, y+v, .9, hx('#b98a4a')) for z in (-1, 1) for k in (5, 10, 15) for v in (-3, 3)]; s.seg(M[0]-15, y, M[0]+15, y, hx('#b98a4a'), 1.8); s.disc(M[0], y, 3.6, hx('#b98a4a')); s.circ(M[0], y, 3.6, INK, .8); s.disc(M[0], y, 1.1, INK)
+    return f
+def schleuse(s, g, M):
+    x, y = cen(g); s.glow(x, y, 30, (.4, .65, .95), .3)
+    for k in (-1, 0, 1): c = (x+k*15.5, y+4); s.disc(c[0]+1, c[1]+1.2, 5.4, INK, .3); s.disc(*c, 5.4, hx('#b98a4a')); s.circ(*c, 5.4, INK, .9); s.circ(*c, 3.4, INK, .5); [s.seg(*c, c[0]+5.4*math.cos(a), c[1]+5.4*math.sin(a), INK, .5) for a in np.arange(.2, 6.4, math.tau/6)]; s.disc(*c, 1.4, INK)
 def keller():
     h = Haus(12, True); p = h.p; r = h.r; M = cen(HOF); fackel = lambda s, x, y: (s.glow(x, y, 26, (1, .78, .4), .5), s.disc(x, y, 2.4, (1, .85, .5)), s.circ(x, y, 2.4, INK, .5))
     r('rot', ROT, 'metall', 'ARK-034', lambda s, g: (s.glow(*R0, 80, (.45, .85, .95), .4), rohre(s, R0, 32, 106, 8), s.disc(*R0, 32, hx('#b99a68')), s.circ(*R0, 32, INK, 1.4), s.circ(*R0, 25, INK, .7), s.kristall(*R0, 14)))
@@ -176,9 +202,11 @@ def keller():
     r('o1', O1, 'erde', 'ARK-052', lambda s, g: ([s.kristall(674+k*25+s.q.uniform(-5, 5), g.bounds[1]+30+j*38+s.q.uniform(-6, 6), s.q.uniform(5, 10), s.q.choice(['#8fd0d6', '#b3a2dc', '#9fd0b0', '#e0b0c8'])) for k in range(7) for j in (0, 1)], s.labor(746, g.bounds[3]-14, 130)))
     r('o2', O2, 'kachel', 'ARK-003', lambda s, g: ([s.labor(690+k*62, g.bounds[1]+16, 50) for k in range(3)], [s.labor(690+k*62, g.bounds[3]-16, 50) for k in (0, 2)], s.kreis(860, cen(g)[1], 28, '#8f4a4c', 5), s.labor(734, cen(g)[1], 80)))
     r('ring', GAL.difference(box(HOF.bounds[0], HOF.bounds[1], HOF.bounds[2], HOF.bounds[3])).difference(TT[0].buffer(14)).difference(TT[1].buffer(14)), 'dunkel', None, lambda s, g: [fackel(s, x, y) for x, y in ((290, Y(500)), (290, Y(690)), (618, Y(500)), (618, Y(690)), (370, Y(722)), (536, Y(722)), (453, Y(464)))])
-    r('sieg', okt(*M, 72), 'metall', 'ARK-036', lambda s, g: (s.kreis(*M, 50, '#3f8a96', 7), s.kristall(*M, 11))); r('schl', box(M[0]-26, M[1]+86, M[0]+26, HOF.bounds[3]-15), 'metall', 'ARK-035', lambda s, g: [s.seg(x, g.bounds[1], x, g.bounds[3], hx('#b98a4a'), 3.4) for x in (M[0]-16, M[0]+16)])
+    schl = box(M[0]-26, M[1]+81, M[0]+26, HOF.bounds[3]-15); r('sieg', okt(*M, 72), 'metall', 'ARK-036', lambda s, g: siegelkammer(s, g, M)); r('schl', schl, 'metall', 'ARK-035', lambda s, g: schleuse(s, g, M))
+    r('vor', vorhalle(M, HOF.bounds[3]-15, schl), 'dunkel', None, lambda s, g: vorhalle_innen(s, g, M)); p.zone(h.g['vor'].union(box(M[0]-19, M[1]-82, M[0]+19, M[1]-66)), 'ARK-109')     # with its gate, so that the fog hides both
+    p.D += [(M[0]-32, M[1]+94, 90, 14, False), (M[0], M[1]-73, 0, 24, True)]; p.spaeter.append(inneres_tor(M))     # lock, hall, inner gate, chamber: no other way
     for k in (0, 1): r(f'tt{k}', TT[k], 'stein', None, lambda s, g: s.wendel(*cen(g), 19))
-    h.t(('nw', 'w1'), ('w1', 'w2'), ('w2', 'w3'), ('w1', 'ring'), ('w2', 'ring'), ('w3', 'ring'), ('o1', 'ring'), ('o2', 'ring'), ('no', 'o1'), ('no', 'gart'), ('gart', 'o1'), ('o1', 'o2'), ('s', 'hal'), ('kue', 'hal'), ('w3', 's'), ('sieg', 'schl'), ('schl', 'ring'))
+    h.t(('nw', 'w1'), ('w1', 'w2'), ('w2', 'w3'), ('w1', 'ring'), ('w2', 'ring'), ('w3', 'ring'), ('o1', 'ring'), ('o2', 'ring'), ('no', 'o1'), ('no', 'gart'), ('gart', 'o1'), ('o1', 'o2'), ('s', 'hal'), ('kue', 'hal'), ('w3', 's'), ('schl', 'ring'))
     p.D += [(R0[0], R0[1]+RR+7, 0, 46, True), (453, Y(747.5), 0, 40, False)]; stiege(h); return h, 'innen_akademie_k1', -1
 def sternkuppel():
     """Third floor: only the rotunda rises this far. The planetarium stands exactly above the Nexus and looks down on it through a pane of glass."""
@@ -207,7 +235,7 @@ def sternkuppel():
         umfeld(s, aus); m = B(GARTEN); s.fill(affinity.translate(m, 0, 20).union(m), hx('#8d816c')); s.fill(m, hx('#b9ad95')); s.line(m, INK, 1.2); s.zinnen(m); s.clip(GARTEN); gartenhof(s, GARTEN); s.off(); s.line(GARTEN, INK, 1.2); s.clip(HOF); innenhof(s, HOF); s.fill(HOF, INK, .16); [s.line(HOF, INK, k, .07) for k in (12, 26, 42)]; s.off()
     h.umfeld = unten; h.p.spaeter.append(lambda s: [(s.seg(x, Y(y), x, Y(y)-24, INK, 1.3), s.fill(Polygon([(x, Y(y)-24), (x+15, Y(y)-19), (x, Y(y)-14)]), hx(k)), s.line(Polygon([(x, Y(y)-24), (x+15, Y(y)-19), (x, Y(y)-14)]), INK, .7)) for _, x, y, k in HAUS]); return h, 'innen_akademie_3', 3
 def siegelgeschoss():
-    """Sealed level below the seal chamber: a vault held by seven chains, seven closed cells, and the root of the Nexus."""
+    """Sealed level below the seal chamber: a vault held by seven chains, six closed cells about it (the seventh is missing on purpose), and the root of the Nexus. The only way in comes down from the plate in the seal of the chamber above."""
     h = Haus(16, True); p = h.p; r = h.r; M = cen(HOF); K = hx('#6f675a'); pol = lambda a, d: (M[0]+d*math.cos(a), M[1]+d*math.sin(a)); W = [-math.pi/2+(k+.5)*math.tau/7 for k in range(7)]
     fackel = lambda s, x, y: (s.glow(x, y, 24, (.55, .8, .95), .45), s.disc(x, y, 2.2, (.8, .95, 1)), s.circ(x, y, 2.2, INK, .5))
     def kern(s, g):
@@ -226,7 +254,17 @@ def siegelgeschoss():
             elif k == 3: s.kristall(*c, 9, '#b79af0')
             else: [s.seg(c[0]+j*9-18, c[1]-20, c[0]+j*9-18, c[1]+20, K, 1.6) for j in range(5)]; s.disc(*c, 5, hx('#1c1822'))
         if k != 3: r(nm, g, 'dunkel', None, zelle); h.t((nm, 'ring'), w=15)
-    r('st', box(M[0]-22, M[1]+194, M[0]+22, M[1]+262), 'dunkel', None, lambda s, g: s.treppe(M[0], M[1]+232, 34, 46)); h.t(('st', 'ring'), w=22)
+    a0, a1 = KLAPPE[1]-math.radians(7), math.radians(200); bo = lambda r0, r1, a, b: Polygon([(M[0]+z*math.cos(t), M[1]+z*math.sin(t)) for z, A in ((r1, np.linspace(a, b, 40)), (r0, np.linspace(b, a, 40))) for t in A])
+    def treppe(s, g):                                                          # winds down inside the wall between vault and walk
+        n = 26
+        for k in range(n): u, v = a0+(a1-math.radians(13)-a0)*k/n, a0+(a1-math.radians(13)-a0)*(k+1)/n; s.fill(bo(114, 132, u, v), INK, .5*(1-k/n)**1.3); s.seg(*pol(v, 114), *pol(v, 132), INK, .8, .85)
+    r('st', bo(116, 130, a0, a1), 'dunkel', None, treppe); p.D.append((*pol(a1-math.radians(6), 133.5), math.degrees(a1)-96, 13, False))
+    def darueber(s):                                                           # overhead: where the flight leaves the chamber above
+        x, y = pol(KLAPPE[1], KLAPPE[0]); hell = hx('#efe3c0'); w = KLAPPE[1]; n = (-math.sin(w), math.cos(w))
+        for z in (-6.4, 6.4):
+            for d in np.arange(60, 112, 7): A, B = pol(w, d), pol(w, d+4); [s.seg(A[0]+n[0]*z, A[1]+n[1]*z, B[0]+n[0]*z, B[1]+n[1]*z, k, b) for k, b in ((INK, 2.6), (hell, 1.3))]
+        for t in np.arange(0, 6.2, math.tau/10): L = LineString([(x+9.6*math.cos(t+u), y+9.6*math.sin(t+u)) for u in np.linspace(0, .38, 5)]); s.line(L, INK, 2.6); s.line(L, hell, 1.3)
+    p.spaeter.append(darueber)
     r('wurzel', kreis(R0[0], R0[1]-22, 74), 'metall', None, lambda s, g: (s.glow(R0[0], R0[1]-22, 70, (.45, .85, .95), .4), rohre(s, (R0[0], R0[1]-22), 18, 72, 7), s.kristall(R0[0], R0[1]-22, 13), s.circ(R0[0], R0[1]-22, 20, G_, 3)))
     a = LineString([(R0[0], R0[1]-22), pol(-math.pi/2, 150)]).buffer(10, cap_style=2).difference(h.g['wurzel'].buffer(12)).difference(kreis(*M, 190)); a = max(getattr(a, 'geoms', [a]), key=lambda k: k.area); r('gang', a, 'dunkel'); h.t(('gang', 'wurzel'), ('gang', 'ring'), w=16)
     p.D.append((M[0], M[1]+122, 0, 30, False))
@@ -236,6 +274,7 @@ def siegelgeschoss():
 G_ = hx('#b98a4a')
 def fertig(h, n, f, OUT):
     d = getattr(h, 'dach', None); t = getattr(h, 'tordach', None); h.p.titel = (450, 360); h.p.basis = erdgeschoss()[0].p.umriss(); h.p.bau(d if d is not None else t, umfeld=None if h.p.tief else getattr(h, 'umfeld', umfeld)); h.p.ende(n+'.webp'); raeume(h.p, 'ARK-010', f, n, OUT)
+    if f == -1: OUT['maps']['ARK-010']['rooms']['ARK-109'][0].update(x=round(cen(HOF)[0]), y=round(cen(HOF)[1]-96), w=[200, 24])          # its name stands above the gate, clear of the chamber
 def raeume(p, m, f, n, OUT):
     R = OUT['maps'].setdefault(m, {'floors': {}, 'rooms': {}}); R['floors'][f] = n+'.webp'
     for g, b, i in p.R+p.Z:

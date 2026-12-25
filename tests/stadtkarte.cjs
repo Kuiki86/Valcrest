@@ -46,11 +46,19 @@ for(const [m,b] of Object.entries(levels.BAU)){
 }
 // The planetarium stands exactly above the Nexus; the sealed level names its door and its key (author 24.12.2026).
 {const A=levels.BAU['ARK-010'],[p]=A.r['ARK-107'],[n]=A.r['ARK-105'];assert.equal(p.f,3);assert.equal(n.f,2);assert(Math.hypot(p.x-n.x,p.y-n.y)<=2);const s=A.f.find(f=>f.n===-2);assert.deepEqual([s.x,s.d],['ARK-108','ARK-036']);assert(A.r['ARK-108'].every(r=>r.f===-2))}
+// Barracks and courthouse have plans; the old passage below the barracks stays off them (author 25.12.2026).
+for(const m of ['KRH-004','KIR-006'])assert(levels.BAU[m],m+' ohne Grundriss');assert.equal(levels.home('KRH-008'),'','der Geheimgang verrät sich nicht im Kellerplan');
 // The altars carry the Twelve of the Liber Duodecim (author 24.12.2026).
 {const book=JSON.parse(file('data/books/liber-duodecim/manifest.json')).chapters.map(c=>file('data/books/liber-duodecim/'+c.path).match(/^# [IVX]+ – ([^:]+):/m)[1]);assert.deepEqual(levels.BAU['KIR-004'].w.map(w=>w.t),book);assert(levels.BAU['KIR-004'].w.every(w=>levels.BAU['KIR-004'].r[w.r]))}
 for(const u of [1,2,3]){const net=levels.UNTER[-u];assert(fs.existsSync(path.join(__dirname,'..',net.img)));assert(Math.max(...net.e)<net.n.length/2);for(const r of db.rows)if(r.u===u)assert(net.o[r.id]!==undefined,r.id+' ohne Gang')}
 // The canal gate and the hidden shafts open into a drain below them (audit 25.12.2026).
 {const net=levels.UNTER[-1];for(const id of ['GOS-028','KRH-008','STE-110','GOS-031']){const r=db.get(id);assert(net.n.some((x,i)=>i%2===0&&Math.hypot(x-r.x,net.n[i+1]-r.y)<4),id+' führt in keinen Kanal')}}
+// The academy's cellar: lock, sealed hall, inner gate, seal chamber; scenes hint at places only after they were played, and nothing but the chamber hints at the sealed level (author 25.12.2026).
+{const A=levels.BAU['ARK-010'].r,[v]=A['ARK-109'],[k]=A['ARK-036'];assert.equal(v.f,-1);assert.equal(k.f,-1);const box=r=>[Math.min(...r.p.map(p=>p[0])),Math.min(...r.p.map(p=>p[1])),Math.max(...r.p.map(p=>p[0]))],V=box(v),K=box(k);assert(V[0]<K[0]&&V[1]<K[1]&&V[2]>K[2],'the hall runs round the chamber');
+ const after=(...completedScenes)=>reveal.sync({},{district:'arkanum',completedScenes}),none=after();
+ for(const [scene,id] of Object.entries({'HN06-S04':'ARK-109','HN02-S04':'ARK-020','HN04-S01':'ARK-026','HN05-S04':'ARK-039','HN08-S04':'ARK-039','HN06-S05':'ARK-017','HN07-S02':'ARK-017','HN08-S01':'ARK-038','HN09-S01':'ARK-011','HN09-S02':'ARK-021','HN07-S03':'ARK-036','HK18-S02':'KRH-019'})){assert.equal(none[id],undefined,id+' early');assert.equal(after(scene)[id],'rumored',scene);assert.deepEqual(Object.keys(after(scene)).filter(x=>!none[x]),[id],scene+' hints at one place only')}
+ const every=registry.locations.flatMap(x=>x.sceneCandidates||[]).filter(x=>x!=='HN07-S03');assert.equal(after(...every)['ARK-036'],undefined,'only its own scene hints at the seal chamber');assert.equal(after(...every,'HN07-S03')['ARK-108'],undefined,'the sealed vault stays secret');
+ assert.deepEqual(Object.keys(after('HN18-S01','HN18-S02','HN18-S03','HN18-S04')).filter(x=>!none[x]),[],'the journey abroad hints at nothing in Valcrest');}
 // Nebel: ohne Entdeckung zu, ein Besuch öffnet mehr als eine Entdeckung, zwei besuchte Nachbarn öffnen den Weg dazwischen.
 {const net=levels.UNTER[-1],n=L=>map.clear(net,L).filter(v=>v>0).length,o=(id,s)=>({r:db.get(id),s});
  assert.equal(n([]),0);assert.equal(n([o('TIE-019','unknown')]),0);assert(n([o('TIE-019','visited')])>n([o('TIE-019','discovered')]));

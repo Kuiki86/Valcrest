@@ -1,4 +1,4 @@
-/* Der Vertrag mit der Tiefe (Eldritch-Paktierer, Entscheidung 165): Regeln und Wortlaut. Der Held schreibt den Vertrag selbst; das Wesen lügt nie und nimmt nur, was dasteht.
+/* Der Vertrag mit der Tiefe (Eldritch-Paktierer, Entscheidung 167): Regeln und Wortlaut. Der Held schreibt den Vertrag selbst; das Wesen lügt nie und nimmt nur, was dasteht.
    Reine Funktionen ohne Würfel und Uhr; data/app/08m-vertrag.js bucht, würfelt und zeigt. Jede Änderung liefert den neuen Stand oder null. */
 (function(root){'use strict';
 const F=Object.freeze,hat=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k),ganz=n=>Number.isInteger(n)&&n>=0;

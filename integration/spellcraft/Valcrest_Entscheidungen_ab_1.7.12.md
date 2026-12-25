@@ -2288,7 +2288,38 @@ Selbst festgelegt (bitte prüfen):
 
 Spielteil `data/app/08l-ausweichrolle.js`. Tests: `rolle.test.mjs`, `ausweichrolle-browser.cjs`.
 
-## 165 · Der Vertrag mit der Tiefe (25.12.2026, Freigabe des Autors 17:23 „Ja“ zum Entwurf und 17:40 „Ok“ zum Einbau)
+## 165 · Die Akademie-Karte folgt den Novizen-Szenen HN01 bis HN09 (25.12.2026, Auftrag des Autors 13:36)
+
+Die Stockwerke der Karte gelten. Kein vorhandener Raum ist umgezogen. Die Story-Seite gehört zu Entscheidung 161 (PR #406).
+
+- **Neuer Raum `ARK-109` Versiegelte Vorhalle** (−1, HN06-S04): Umgang um die Siegelkammer mit 13 verwitterten Zeichen und sechs Nischen mit erloschenen Lampen. Der Weg ist Schleuse, Vorhalle, inneres Tor, Siegelkammer. Einen direkten Weg gibt es nicht mehr. Die Zeichen sind Zufallsstriche und werden nirgends erklärt.
+- **Siegelkammer:** leerer Buchsockel vor dem Kristall (HN07-S03).
+- **Abgang nach −2:** eine geschlossene Platte an einer der sieben Spitzen des Siegels, ohne Beschriftung. Auf −2 zeigt eine gestrichelte Linie dieselbe Stelle. Von dort führt eine Treppe in der Mauer in den Umgang, also vor das rote Siegel. Der alte Treppenraum im Süden, unter dem Notquartier, entfällt.
+- **−2 unverändert:** 7 Lampen, 6 Zellen, 7 Leitungen, 7 Ketten, rotes Siegel. Die siebte Zelle fehlt mit Absicht. Freigabe weiter über `ARK-108`, Hinweis über `ARK-036`.
+- **Szenen berichtigt:** HK18-S02 (Siegel der Krone) gehört zum Hofarchiv `KRH-019` statt zur Siegelkammer der Akademie. HN18-S01 spielt auf der Reise vor der Heimkehr und hängt nicht mehr an der Botenstube der Gosse `GOS-021`.
+- **Szenen ergänzt:** HN02-S04 `ARK-020`, HN04-S01 `ARK-026`, HN05-S04 und HN08-S04 `ARK-039`, HN06-S05 und HN07-S02 `ARK-017`, HN08-S01 `ARK-038`, HN09-S01 `ARK-011`, HN09-S02 `ARK-021`. Ein Ort wird erst zum Gerücht, wenn seine Szene abgeschlossen ist.
+- **Folge für Entscheidung 145:** Auf die Siegelkammer weist nur noch HN07-S03 hin. Den anderen Herkünften zeigt sie die Rektorin im Auftrag der siebten Lampe (162).
+
+Selbst festgelegt (bitte prüfen): Hofarchiv als Ort der Kronsiegel-Register; Lage der Siegelplatte; Treppe in der Mauer; die Schleuse ist ein Stück größer gezeichnet, damit ihre drei Räder zu sehen sind.
+
+HN18-S02 bis S04 spielen ebenfalls auf der Reise und hängen nicht mehr an `HAF-018`, `HAF-019` und `HAF-020` (Autor 17:23: „Ja“). Die drei Orte bleiben auf der Karte.
+
+Offen: Versorgungsgang, Versorgungsausgang, Untersuchungszimmer und Protokollzimmer sind erst vorgeschlagen.
+
+Tests: `stadtkarte.cjs`, `akademie-stockwerke.cjs`.
+
+## 166 · Innenpläne für Kaserne und Gericht (25.12.2026, Freigabe des Autors 08:26: „Ja“)
+
+- **Kaserne der Silbernen Lanze** (KRH-004): Keller, Erdgeschoss, Obergeschoss. Eigene Räume: Kasernenhof, Wachstube, Arrestzellen, Waffenkammer, Zahlkammer, Soldatenquartiere.
+- **Gerichtsgebäude** (KIR-006): Erdgeschoss, Obergeschoss. Eigene Räume: Vorhalle, Gerichtssaal, zwei Beratungsräume über der Straße.
+- Form nach der Stadtkarte, Einrichtung nach den Szenen HK01, HK03, HK14 und HK17 (Waschtröge, Kohlebecken, Diensttafel, Gitter der Vorhalle, Zeugenplatz unter der Richterbank).
+- Der alte Gang unter der Kaserne (KRH-008) ist geheim und steht nicht im Plan. Im Kellerflur ist nur ein zugemauerter Bogen zu sehen.
+
+Selbst festgelegt (bitte prüfen): Küche, Speisesaal, Rüstwerkstatt, Hauptmannszimmer und Kartenraum der Kaserne; Archiv, Schreibstube und Verwahrraum des Gerichts. Sie haben keine eigenen Namen auf der Karte.
+
+Tests: `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.
+
+## 167 · Der Vertrag mit der Tiefe (25.12.2026, Freigabe des Autors 17:23 „Ja“ zum Entwurf und 17:40 „Ok“ zum Einbau)
 
 Die Subklasse Eldritch-Paktierer bekommt den Pakt, der ihr den Namen gibt. Anders als beim Dämonenpakt des Knappen (143) schreibt der Held den Vertrag selbst.
 

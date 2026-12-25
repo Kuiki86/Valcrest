@@ -124,6 +124,7 @@ const rows=[
 {"id":"ARK-064","d":"arkanum","a":"magie","e":2,"n":{"de":"Turm der verlorenen Zeit","en":"Tower of Lost Time"},"x":906,"y":292,"h":100},
 {"id":"ARK-106","d":"arkanum","a":"magie","e":2,"n":{"de":"Werkstätten der Magierakademie","en":"Academy Spell Workshops"},"alt":["Zauberwerkstatt"],"x":864,"y":278,"h":104},
 {"id":"ARK-107","d":"arkanum","a":"magie","e":4,"n":{"de":"Planetarium","en":"Planetarium"},"in":"ARK-010","h":108},
+{"id":"ARK-109","d":"arkanum","a":"magie","e":4,"n":{"de":"Versiegelte Vorhalle","en":"Sealed Antechamber"},"in":"ARK-010","h":107},
 {"id":"ARK-108","d":"arkanum","a":"ruine","e":5,"n":{"de":"Versiegeltes Gewölbe","en":"Sealed Vault"},"in":"ARK-010","h":108},
 {"id":"ARK-069","d":"arkanum","a":"magie","e":3,"n":{"de":"Traumobservatorium","en":"Dream Observatory"},"x":886,"y":254,"h":103},
 {"id":"ARK-009","d":"arkanum","a":"magie","e":4,"n":{"de":"Archive der Erinnerungen","en":"Archives of Memory"},"in":"ARK-010","h":107},
