@@ -151,11 +151,16 @@ WEGE = unary_union([way([(764,458),(760.5,447),(765,436),(769.5,426),(776,419)],
     way([(769,427),(767,413),(768,400),(773,386),(773,369),(767,360),(757,356)], 2.8), way([(768,400),(762,399)], 2.2), way([(773,381),(768,381)], 2.2), way([(773,369),(768,369)], 2.2),   # beds, greenhouses, arena
     way([(719,289.5),(725,293),(724,306),(725,324),(730,341),(742,352)], 3),                                              # river bridge to the arena
     way([(769,428),(785,431),(806,429),(831,431.5),(858,429),(877,424),(887,421)], 2.8), way([(897,444),(894,435),(892,427)], 2.8),   # south shore, menagerie, lane to the town
-    way([(905,417),(917,405),(923,389),(924,372)], 2.4)]).difference(river)
+    way([(905,417),(917,405),(923,389),(924,372)], 2.4),
+    # the three city gates: a street to the next road inside, a country road outside
+    way([(909,650),(904,661),(896,669),(880,673),(860,678),(838,684)], 4.4), way([(909,650),(930,654),(958,648),(982,653),(1006,651)], 4.6),
+    way([(106,640),(114,640),(126,638)], 4.8), way([(106,640),(84,644),(58,639),(28,645),(-6,641)], 4.6),
+    way([(138,244),(149,251),(161,251),(174,240)], 3), way([(138,244),(129,234),(113,238),(98,256),(76,272),(40,280),(-6,276)], 3)]).difference(river)
 fill(unary_union([b.buffer(1.5) for d, b in D['blocks'] if d == 'arkanum']).intersection(box(700, 255, 731, 365)).difference(D['grounds']['academy'][0]), LAWN); WALD = box(738, 100, 900, 158); fill(D['roadpoly'][1].buffer(3.2).intersection(WALD).difference(river.buffer(9)).difference(D['grounds']['academy'][0]), LAWN)
 D['roadpoly'][1] = D['roadpoly'][1].difference(box(742, 100, 900, 166)).difference(box(918, 396, 940, 418)).union(WEGE)
 for r in (1, 2, 3): line(D['roadpoly'][r], INK, .75, .5)
 for r in (1, 2, 3): fill(D['roadpoly'][r], ST)
+_st = random.getstate(); random.seed(104); wood(affinity.scale(Point(82, 306).buffer(1), 33, 25), .03, 3, 5.2); random.setstate(_st)          # training wood outside the grove wall
 for k, (g, kind) in D['grounds'].items():
     if kind == 'plaza':
         g = g.difference(river.buffer(5)); fill(g, hx('#efe2be'))

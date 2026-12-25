@@ -86,12 +86,30 @@ def graph(P, H, R):
             if A[b] in W and d[A[b]] < 330 and not any(A[c] in W[A[b]][1:-1] for c in I): K.append([a, b, W[A[b]]])
     return {'n': [c for p in pts for c in p], 'e': [c for e in sorted(E) for c in e], 'k': K, 'o': A, 'r': R}
 STIL = {1: ('#d5c8a4', 'unterwelt_1'), 2: ('#cdb98f', 'unterwelt_2'), 3: ('#cfcdb8', 'unterwelt_3')}
+NETZ, AUF = {}, {1: [], 2: [], 3: []}
+def stiegen(sd):
+    """Ways up and down. The city's canal gate and the hidden shafts open into the sewers; each stair lies at the same spot on both levels."""
+    for u, s in sd: q = random.Random(s); NETZ[u] = (*(kanal(q) if u == 1 else freie(u, q)), q)
+    nah = lambda u, p: min(NETZ[u][1], key=lambda n: math.dist(n, p)); S = {o['id']: o for o in alt.O}
+    def an(u, p, ab):
+        n = nah(u, p); AUF[u].append((*p, ab))
+        if math.dist(n, p) > 1: NETZ[u][1].add_edge(tuple(p), n, w=1)
+    for p in ((552, 1036), *((S[i]['x'], S[i]['y']) for i in ('KRH-008', 'STE-110', 'GOS-031'))): an(1, tuple(map(float, p)), False)
+    for u, Z in ((1, ((452, 650), (850, 232), (770, 800))), (2, ((470, 690), (806, 690)))):
+        for z in Z:                                                            # where both levels come closest to each other near the wanted spot
+            A = [n for n in NETZ[u][1] if math.dist(n, z) < 60]; B = [n for n in NETZ[u+1][1] if math.dist(n, z) < 90]; weit = lambda n: min(math.dist(n, k) for v in (u, u+1) for k in list(NETZ[v][0].values())) > 34
+            a, _ = min(((a, b) for a in A for b in B if weit(a)), key=lambda t: math.dist(*t)+.3*math.dist(t[0], z)); an(u, a, True); an(u+1, a, False)
+def stiege(b, x, y, ab):
+    """A small landing with steps; the arrow points where they lead."""
+    w = hx('#7a3f2c'); g = rr(x, y, 17, 21); b.fill(affinity.translate(g, 1, 1.6), INK, .35); b.fill(g, hx('#d9cba6')); b.line(g, INK, 1.1)
+    for k in range(6): b.fill(box(x-7, y-9+k*3, x+7, y-6+k*3), INK, .05+.07*(k if ab else 5-k)); b.seg(x-7, y-9+k*3, x+7, y-9+k*3, INK, .6, .8)
+    s = 1 if ab else -1; p = Polygon([(x-4.4, y-1*s), (x+4.4, y-1*s), (x, y+6*s)]); b.fill(p, w); b.line(p, hx('#f3e6c4'), .7); b.fill(rr(x, y-3.6*s, 3, 5.4), w)
 def ebene(u, seed):
-    q = random.Random(seed); P, H = kanal(q) if u == 1 else freie(u, q); b = Stich(1900, True, seed); f = F[u]; j = 1 if u < 3 else 2; art = 1 if u < 3 else 3
+    P, H, q = NETZ[u]; b = Stich(1900, True, seed); f = F[u]; j = 1 if u < 3 else 2; art = 1 if u < 3 else 3
     def strang(w, r): return unary_union([LineString([a, c]).buffer(r, cap_style=art, join_style=j) for a, c, d in H.edges(data=True) if d['w'] == w])
-    KA = {o['id']: alt.kammer(u, o) for o in O if o['u'] == u}; HA = {i: affinity.scale(g, f, f, origin=P[i]) for i, g in KA.items()}
+    KA = {o['id']: alt.kammer(u, o) for o in O if o['u'] == u}; HA = {i: affinity.scale(g, f, f, origin=P[i]) for i, g in KA.items()}; AB = unary_union([rr(x, y, 21, 25) for x, y, _ in AUF[u]])
     if u == 3: HA.update({f'_{k}': rr(*n, 24, 24) for k, n in enumerate(H) if H.degree(n) > 2 and n not in P.values()})
-    gang = unary_union([strang(1, HAUPT[u]/2), strang(0, NEBEN[u]/2)]).buffer(1.4).buffer(-1.4); alles = unary_union([gang]+list(HA.values())); aus = alles.buffer(5.4 if u < 3 else 6.4, join_style=j)
+    gang = unary_union([strang(1, HAUPT[u]/2), strang(0, NEBEN[u]/2)]).buffer(1.4).buffer(-1.4); alles = unary_union([gang, AB]+list(HA.values())); aus = alles.buffer(5.4 if u < 3 else 6.4, join_style=j)
     OUT[u] = graph(P, H, {i: round(math.sqrt(HA[i].area/math.pi)*1.12) for i in P})
     # rock, then the city above as a faint trace
     b.grund(aus); wasser = unary_union([V['river'], V['sea']])
@@ -134,7 +152,9 @@ def ebene(u, seed):
     for o in O:
         if o['u'] != u: continue
         i = o['id']; g = HA[i]; b.fill(g, hx(STIL[u][0])); b.clip(g); c = b.c; c.save(); x, y = P[i]; c.translate(x, y); c.scale(f, f); c.translate(-x, -y); [b.seg(k, y-60, k, y+60, INK, .2, .3) for k in np.arange(x-60, x+60, 3)]; [b.seg(x-60, k, x+60, k, INK, .2, .3) for k in np.arange(y-60, y+60, 3)]; alt.innen(b, u, o, KA[i], random.Random(i)); c.restore(); [b.line(g, INK, k, .07) for k in (4, 8, 13)]; b.off(); b.line(g, INK, 1.1)
+    [stiege(b, *a) for a in AUF[u]]
     b.karte(324, 320, (74, 1206), 1222, False); b.ende(STIL[u][1]+'.webp', 690)
 if __name__ == '__main__':
+    stiegen(((1, 5), (2, 9), (3, 4))); print(AUF)
     for u, sd in ((1, 5), (2, 9), (3, 4)): ebene(u, sd); print({k: (len(v['n'])//2, len(v['e'])//2, len(v['k']), len(json.dumps(v))) for k, v in OUT.items()})
     json.dump(OUT, open('unter.json', 'w')); json.dump(LAGE, open('lage.json', 'w'))
