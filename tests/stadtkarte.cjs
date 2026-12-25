@@ -58,7 +58,7 @@ for(const u of [1,2,3]){const net=levels.UNTER[-u];assert(fs.existsSync(path.joi
  const after=(...completedScenes)=>reveal.sync({},{district:'arkanum',completedScenes}),none=after();
  for(const [scene,id] of Object.entries({'HN06-S04':'ARK-109','HN02-S04':'ARK-020','HN04-S01':'ARK-026','HN05-S04':'ARK-039','HN08-S04':'ARK-039','HN06-S05':'ARK-017','HN07-S02':'ARK-017','HN08-S01':'ARK-038','HN09-S01':'ARK-011','HN09-S02':'ARK-021','HN07-S03':'ARK-036','HK18-S02':'KRH-019'})){assert.equal(none[id],undefined,id+' early');assert.equal(after(scene)[id],'rumored',scene);assert.deepEqual(Object.keys(after(scene)).filter(x=>!none[x]),[id],scene+' hints at one place only')}
  const every=registry.locations.flatMap(x=>x.sceneCandidates||[]).filter(x=>x!=='HN07-S03');assert.equal(after(...every)['ARK-036'],undefined,'only its own scene hints at the seal chamber');assert.equal(after(...every,'HN07-S03')['ARK-108'],undefined,'the sealed vault stays secret');
- assert.equal(after('HN18-S01')['GOS-021'],undefined,'letters abroad are not read in the Gosse');}
+ assert.deepEqual(Object.keys(after('HN18-S01','HN18-S02','HN18-S03','HN18-S04')).filter(x=>!none[x]),[],'the journey abroad hints at nothing in Valcrest');}
 // Nebel: ohne Entdeckung zu, ein Besuch öffnet mehr als eine Entdeckung, zwei besuchte Nachbarn öffnen den Weg dazwischen.
 {const net=levels.UNTER[-1],n=L=>map.clear(net,L).filter(v=>v>0).length,o=(id,s)=>({r:db.get(id),s});
  assert.equal(n([]),0);assert.equal(n([o('TIE-019','unknown')]),0);assert(n([o('TIE-019','visited')])>n([o('TIE-019','discovered')]));

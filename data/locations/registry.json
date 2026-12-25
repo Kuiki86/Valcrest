@@ -4905,12 +4905,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
-      "sceneCandidates": [
-        "HN18-S02"
-      ],
-      "sceneTitleMatches": [
-        "HN18-S02"
-      ],
+      "sceneCandidates": [],
+      "sceneTitleMatches": [],
       "revealMode": "district"
     },
     {
@@ -4923,12 +4919,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "sceneCandidates": [
-        "HN18-S04"
-      ],
-      "sceneTitleMatches": [
-        "HN18-S04"
-      ],
+      "sceneCandidates": [],
+      "sceneTitleMatches": [],
       "revealMode": "story"
     },
     {
@@ -4941,12 +4933,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "sceneCandidates": [
-        "HN18-S03"
-      ],
-      "sceneTitleMatches": [
-        "HN18-S03"
-      ],
+      "sceneCandidates": [],
+      "sceneTitleMatches": [],
       "revealMode": "story"
     },
     {

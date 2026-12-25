@@ -2273,7 +2273,9 @@ Die Stockwerke der Karte gelten. Kein vorhandener Raum ist umgezogen. Die Story-
 
 Selbst festgelegt (bitte prüfen): Hofarchiv als Ort der Kronsiegel-Register; Lage der Siegelplatte; Treppe in der Mauer; die Schleuse ist ein Stück größer gezeichnet, damit ihre drei Räder zu sehen sind.
 
-Offen: HN18-S02 bis S04 hängen an `HAF-018`, `HAF-019` und `HAF-020`, spielen aber wohl ebenfalls auf der Reise. Versorgungsgang, Versorgungsausgang, Untersuchungszimmer und Protokollzimmer sind erst vorgeschlagen.
+HN18-S02 bis S04 spielen ebenfalls auf der Reise und hängen nicht mehr an `HAF-018`, `HAF-019` und `HAF-020` (Autor 17:23: „Ja“). Die drei Orte bleiben auf der Karte.
+
+Offen: Versorgungsgang, Versorgungsausgang, Untersuchungszimmer und Protokollzimmer sind erst vorgeschlagen.
 
 Tests: `stadtkarte.cjs`, `akademie-stockwerke.cjs`.
 
