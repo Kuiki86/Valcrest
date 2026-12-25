@@ -891,11 +891,6 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'schlossUeben':schlossUeben(ds.v);return;
  case 'schlossSiegel':schlossSiegel(ds.v);return;
  case 'schlossTest':schlossTest(ds.v);return; case 'schlossBrecher':schlossBrecher(ds.v);return; case 'schlossWelt':schlossWelt(ds.v);return; case 'schlossWeltBrecher':schlossWeltBrecher(ds.v);return;
- case 'tascheLektion':tascheLektion();return;
- case 'tascheUeben':tascheUeben(ds.v);return;
- case 'tascheWahl':if(tascheOffen())modal(tascheWahlModal());return;
- case 'tascheGriff':tascheGriff(ds.v);return;
- case 'tascheTest':tascheTest(ds.v);return;
  case 'book':closeModal();openBook();return;
  case 'bookPrint':try{window.print()}catch(err){toast('Drucken ist hier nicht möglich.')}return;
  case 'fruitUse':heroAct(()=>fruitUse());return;
@@ -1045,6 +1040,11 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'fskAskDm':fskAskDm();return;
  case 'devBordell':devBordell();return;
  case 'devPruegel':devPruegel(ds.v==='schleich');return;
+ case 'tascheLektion':tascheLektion();return;
+ case 'tascheUeben':tascheUeben(ds.v);return;
+ case 'tascheWahl':if(tascheOffen())modal(tascheWahlModal());return;
+ case 'tascheGriff':tascheGriff(ds.v);return;
+ case 'tascheTest':tascheTest(ds.v);return;
  case 'slWarte':schleichWarte();return;
  case 'slWeg':schleichWeg();return;
  case 'devManuscript':void devOpenManuscript();return;

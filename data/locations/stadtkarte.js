@@ -12,9 +12,9 @@ const G={ // 24×24, eine Linie
  kultur:'M5 6c4 1.500 10 1.500 14 0 .5 7-2 12-7 13C7 18 4.500 13 5 6zM8.500 10.500h2M13.500 10.500h2M9 14.500c2 1.500 4 1.500 6 0',wache:'M12 4l7 2.500c0 6-2 10.500-7 13-5-2.500-7-7-7-13zM12 8v8M9 11h6',gilde:'M7 4v16M7 5h11l-2.500 3.500L18 12H7',tempel:'M12 4c2.500 3 3.500 4.500 3.500 6.500a3.500 3.500 0 0 1-7 0C8.500 8.500 10.500 7.500 12 4zM8 17h8M10 14.500v2.500M14 14.500v2.500M7 20h10',
  wohnen:'M4.500 12L12 5l7.500 7M7 10v9h10v-9M10.500 19v-5h3v5',platz:'M12 4v16M12 6h6l2 2-2 2h-6M12 12H6l-2 2 2 2h6',natur:'M12 20v-7M12 13c-5 0-7-3-6.500-8 5 0 7 3 6.500 8zM12 15c4 0 6-2.500 5.500-6.500-3.500 0-5.500 2-5.500 6.500z',hafen:'M12 8v12M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8.500 11h7M5 14c.5 4 3.500 6 7 6s6.500-2 7-6',
  industrie:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 4v3M12 17v3M4 12h3M17 12h3M6.300 6.300l2.200 2.200M15.500 15.500l2.200 2.200M17.700 6.300l-2.200 2.200M8.500 15.500l-2.200 2.200',kampf:'M5 4.5l11 11M19 4.5l-11 11M13.5 17.5l4-4M10.5 17.5l-4-4M16 16l3.5 3.5M8 16l-3.5 3.5',zelt:'M12 3v3M12 3l3.5 1.2L12 5.5M12 6c-1.5 4-4.5 6.5-8 7.5l1.5 6.5h13l1.5-6.5c-3.5-1-6.5-3.5-8-7.5zM9.5 20c0-4 1-6 2.5-8 1.5 2 2.5 4 2.5 8',magie:'M12 3.500l2 6.500 6.500 2-6.500 2-2 6.500-2-6.500-6.500-2 6.500-2z',hof:'M5 17l-1-9 4.500 3.500L12 6l3.500 5.500L20 8l-1 9zM5 19.500h14',ruine:'M5 20v-9a7 7 0 0 1 14 0v9M9.500 20v-7a2.500 2.500 0 0 1 5 0v7'};
-const st={x:0,y:0,k:1,sel:'',dist:'',map:'',f:0,kind:'',q:'',all:true,fog:true,lines:false,borders:true,facts:null,raw:null,opt:{}};   // nur Ansicht, nie im Spielstand
+const st={x:0,y:0,k:1,sel:'',dist:'',map:'',f:0,kind:'',q:'',all:true,fog:false,lines:false,borders:true,facts:null,raw:null,opt:{}};   // nur Ansicht, nie im Spielstand
 let marks=[],size=0,raf=0;
-/* Verborgenes (unter der Stadt, Räume) zeigt der Admin mit „Nebel lüften“, die übrigen Orte mit „Alle Orte zeigen“. */
+/* Verborgenes (unter der Stadt, Räume) sieht admin_dev von Anfang an; ohne Haken bei „Nebel lüften“ gilt die Sicht der Spielenden, bei den übrigen Orten ohne „Alle Orte zeigen“. */
 const every=r=>!!(st.opt.admin&&(r&&(r.u!==undefined||r.e===4||r.in)?!st.fog:st.all));
 const surface=()=>!st.map&&!st.f;
 const visibleState=()=>{const R=root.ValcrestMapReveal,m=new Map();if(R)for(const r of R.visible(st.raw,st.facts||{}))m.set(r.id,r);return m};

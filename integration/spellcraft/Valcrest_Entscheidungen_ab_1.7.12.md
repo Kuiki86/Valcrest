@@ -2137,35 +2137,6 @@ Selbst festgelegt (bitte prüfen):
 
 Tests: `lichtweg.test.mjs`, `squire-lichtweg-browser.cjs` (echte Züge mit ersetztem Modell, 320 und 390 Pixel, iPad).
 
-## 154 · Jägerhandwerk (25.12.2026, Freigabe des Autors 24.12., 23:52 und 23:59: „die 15 durchgehen … Wie du vorgeschlagen hast“)
-
-Von 15 ungenutzten Regeldateien des Knappenmoduls werden elf genutzt und vier gelöscht. Dieses Paket schließt fünf an; `exorcism.mjs` steckt schon in 153. Alles gilt nur für Knappen auf dem Pfad der Jagd.
-
-- **Beute** (`wild-hunting`): Erlegte Tiere lassen sich am selben Tag einmal zerlegen, für Leder, Wildfleisch, Horn und Sehnen. Untote, Konstrukte, Geister und Menschen nie.
-- **Fährten** (`tracking-planner`): Einmal am Tag suchen. Der Wurf entscheidet, ob man nur die Richtung oder auch das Tier erkennt. Fährten verblassen nach sechs Stunden. Am Ende kann man das Tier beobachten, jagen oder ziehen lassen.
-- **Lager** (`survival-planner`): Im Hain ein Lager bauen und dort sicher schlafen. Abgekochtes Wasser erlaubt eine zweite kurze Rast, geprüftes Wildfleisch wird zur Feldration. Es gibt keinen Hunger- oder Durstbalken.
-- **Kreaturenkunde** (`bestiary-learning`): Wer ein Tier beobachtet hat, trifft solche Tiere 10 % härter. Wesen des Bestiariums kann der Jäger jetzt auch ohne die Rüstung B17 untersuchen (Art 5 %, Schwachstelle 10 %; nicht zusätzlich zur Rüstung).
-- **Spezialpfeile** (`bow-special`): Gift, Säure, Fessel und Bann. Schnitzen am Feuer, im Kampf als freie Aktion auflegen. Der Pfeil ist mit dem Schuss verbraucht und wirkt nur bei einem Treffer.
-- **Gelöscht:** `martial-attacks`, `martial-mastery`, `practical-exams-preview`, `reading-skill`.
-- **Offen:** `bow-volley` bleibt vorerst ungenutzt. Pfeilregen und Doppelschuss auf zwei Ziele gibt es im Spiel schon (103, `WMP`).
-- Spielteil `data/app/08h-jaegerhandwerk.js`, gespeichert unter `S.lanze.jagd`.
-
-Selbst festgelegt (bitte prüfen): alle Zahlen oben, die Schwierigkeitsgrade (9 bis 17), Kosten der Pfeile (je drei Stück, höchstens neun je Sorte), Preise von Wildfleisch und Horn, welche Tiere in welchem Bezirk leben, alle Texte.
-
-Tests: `jaegerhandwerk.test.mjs`, `squire-jaegerhandwerk-browser.cjs`.
-
-## 158 · Treppen, Rampen und Leitern in der Schrägsicht des Felds (25.12.2026, Autor 00:05 und 06:57)
-
-- 20 eigene Bilder (Treppe, Rampe, Leiter), in Blender modelliert und mit genau der Projektion des Kampffelds gerendert. Farbe und Kontrast sind an die Podeste angeglichen.
-- Die flache Treppe (eine Ebene) ist nur eine halbe Kachel lang. Rampen und die Treppe über zwei Ebenen füllen eine Kachel.
-- Leitern stehen nur noch an hohen Kanten, also bei zwei Ebenen Unterschied. Wo bisher eine Leiter eine Ebene überbrückte, steht jetzt eine Treppe.
-- Aufgänge werden in der Tiefenreihenfolge der Kacheln gezeichnet: Was weiter hinten steht, wird von vorderen Podesten und Treppen verdeckt.
-- Die Leiter beendet weiterhin die Bewegung. Podeste bleiben unverändert.
-
-Vom Umsetzer gewählt, bitte prüfen: neue hohe Kanten mit Leiter in Frachtstapel, Wehrgang, Fabrik mit Laufsteg und Baustelle; keine Leiter mehr an Kaimauer, Terrassen und Sackgasse, weil es dort keine freie hohe Kante gibt.
-
-Werkzeug: `tools/aufgaenge-3d`.
-
 ## 156 · Blickrichtung und Anschleichen (24.12.2026, Autor 23:41 und 23:48)
 
 - **Pfeil am Boden:** Jeder Kämpfer zeigt, wohin er schaut (rot Gegner, gelb ahnungslose Gegner, türkis der Held, grün Verbündete).
@@ -2188,3 +2159,49 @@ Vom Umsetzer gewählt, bitte prüfen: alle Zahlen; +1W6 für den unentdeckten St
 Fehler behoben: Gassenschule, Gelegenheitsjob, Dächerrennen, Grube, Würfeln und Tagesangebote wurden beim Schlafen nie zurückgesetzt und gingen nur einmal im ganzen Spiel.
 
 Vom Umsetzer gewählt, bitte prüfen: Beutewerte, Fahndung, ein Versuch am Tag, Beute wird bei Hehler Nix sofort zu Kupfer.
+
+## 158 · Treppen, Rampen und Leitern in der Schrägsicht des Felds (25.12.2026, Autor 00:05 und 06:57)
+
+- 20 eigene Bilder (Treppe, Rampe, Leiter), in Blender modelliert und mit genau der Projektion des Kampffelds gerendert. Farbe und Kontrast sind an die Podeste angeglichen.
+- Die flache Treppe (eine Ebene) ist nur eine halbe Kachel lang. Rampen und die Treppe über zwei Ebenen füllen eine Kachel.
+- Leitern stehen nur noch an hohen Kanten, also bei zwei Ebenen Unterschied. Wo bisher eine Leiter eine Ebene überbrückte, steht jetzt eine Treppe.
+- Aufgänge werden in der Tiefenreihenfolge der Kacheln gezeichnet: Was weiter hinten steht, wird von vorderen Podesten und Treppen verdeckt.
+- Die Leiter beendet weiterhin die Bewegung. Podeste bleiben unverändert.
+
+Vom Umsetzer gewählt, bitte prüfen: neue hohe Kanten mit Leiter in Frachtstapel, Wehrgang, Fabrik mit Laufsteg und Baustelle; keine Leiter mehr an Kaimauer, Terrassen und Sackgasse, weil es dort keine freie hohe Kante gibt.
+
+Werkzeug: `tools/aufgaenge-3d`.
+
+## 154 · Jägerhandwerk (25.12.2026, Freigabe des Autors 24.12., 23:52 und 23:59: „die 15 durchgehen … Wie du vorgeschlagen hast“)
+
+Von 15 ungenutzten Regeldateien des Knappenmoduls werden elf genutzt und vier gelöscht. Dieses Paket schließt fünf an; `exorcism.mjs` steckt schon in 153. Alles gilt nur für Knappen auf dem Pfad der Jagd.
+
+- **Beute** (`wild-hunting`): Erlegte Tiere lassen sich am selben Tag einmal zerlegen, für Leder, Wildfleisch, Horn und Sehnen. Untote, Konstrukte, Geister und Menschen nie.
+- **Fährten** (`tracking-planner`): Einmal am Tag suchen. Der Wurf entscheidet, ob man nur die Richtung oder auch das Tier erkennt. Fährten verblassen nach sechs Stunden. Am Ende kann man das Tier beobachten, jagen oder ziehen lassen.
+- **Lager** (`survival-planner`): Im Hain ein Lager bauen und dort sicher schlafen. Abgekochtes Wasser erlaubt eine zweite kurze Rast, geprüftes Wildfleisch wird zur Feldration. Es gibt keinen Hunger- oder Durstbalken.
+- **Kreaturenkunde** (`bestiary-learning`): Wer ein Tier beobachtet hat, trifft solche Tiere 10 % härter. Wesen des Bestiariums kann der Jäger jetzt auch ohne die Rüstung B17 untersuchen (Art 5 %, Schwachstelle 10 %; nicht zusätzlich zur Rüstung).
+- **Spezialpfeile** (`bow-special`): Gift, Säure, Fessel und Bann. Schnitzen am Feuer, im Kampf als freie Aktion auflegen. Der Pfeil ist mit dem Schuss verbraucht und wirkt nur bei einem Treffer.
+- **Gelöscht:** `martial-attacks`, `martial-mastery`, `practical-exams-preview`, `reading-skill`.
+- **Offen:** `bow-volley` bleibt vorerst ungenutzt. Pfeilregen und Doppelschuss auf zwei Ziele gibt es im Spiel schon (103, `WMP`).
+- Spielteil `data/app/08h-jaegerhandwerk.js`, gespeichert unter `S.lanze.jagd`.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen oben, die Schwierigkeitsgrade (9 bis 17), Kosten der Pfeile (je drei Stück, höchstens neun je Sorte), Preise von Wildfleisch und Horn, welche Tiere in welchem Bezirk leben, alle Texte.
+
+Tests: `jaegerhandwerk.test.mjs`, `squire-jaegerhandwerk-browser.cjs`.
+
+## 160 · Kartenprüfung, admin_dev ohne Nebel (25.12.2026, Autor 07:15: „Karten Auditieren … admin_dev hat kein fog of war“)
+
+Beschlossen: `admin_dev` sieht alle Karten und Ebenen von Anfang an ohne Nebel. Ohne Haken bei „Nebel lüften“ zeigt die Karte die Sicht der Spielenden.
+
+Geprüft wurden alle 505 Orte, Straßen, Tore, Türen, Treppen und Gänge. Berichtigt:
+
+- **Tore:** Osttor, Westtor und Hainpforte haben innen Anschluss an das Straßennetz und außen eine Landstraße.
+- **Kanäle:** Die Kanalzugänge (GOS-028) liegen jetzt am gezeichneten Kanaltor. Vom Tor und von KRH-008, STE-110 und GOS-031 führt je ein Schacht in die Kanalisation.
+- **Ebenen:** Treppen verbinden −1 mit −2 (drei) und −2 mit −3 (zwei), auf beiden Karten an derselben Stelle.
+- **Innenpläne:** Seitenflügel und Reliquienkammer des Tempels haben offene Türen; Krypta, Schlosskeller und Torhaus der Akademie haben ihre Treppe auch im Erdgeschoss.
+- **Gezeichnet statt leer:** Schwimmender Markt, Ankerboje, Versunkene Abtei, Übungswald.
+- **ARK-074** lag auf dem Duellhof und ist verschoben.
+
+Ohne festen Punkt bleiben GIL-019 (Verteiltes Informationsarchiv) und HAF-027 (Schiff ohne Morgen).
+
+Tests: `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.

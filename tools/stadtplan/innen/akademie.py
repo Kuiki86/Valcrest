@@ -38,7 +38,7 @@ class Haus:
             c = (x, Y(y)); f = (lambda c, k: lambda s, g: (s.teppich(c[0], c[1], 40, 40, k), s.runde(c[0], c[1], 9, 5), s.wendel(c[0], c[1]-26, 10), s.kamin(c[0], c[1]+31, 180)))(c, k) if haus else (lambda c, k: lambda s, g: (s.wendel(c[0], c[1]-26, 10), [s.bett(c[0]-19+j*19, c[1]+12, 0, k) for j in range(3)]))(c, k)
             h.r(i, okt(*c, 40), 'stein', i if haus else None, f)
         for k in (0, 1): h.r(f'tt{k}', TT[k], 'stein', None, lambda s, g: s.wendel(*cen(g), 19))
-        h.gang('ARK-006', 'nw', [(372, Y(190)), (340, Y(330))]); h.gang('ARK-005', 'nw', [(104, Y(262)), (165, Y(330))]); h.gang('ARK-004', 'w1', [(58, Y(506)), (160, Y(506))]); h.gang('ARK-008', 'o4', [(902, Y(826)), (820, Y(826))]); h.gang('ARK-007', 'gart' if luft else 'no', [(926, Y(232)), (860, Y(330))] if luft else [(926, Y(232)), (690, Y(320))])
+        h.gang('ARK-006', 'nw', [(372, Y(190)), (340, Y(330))]); h.gang('ARK-005', 'nw', [(104, Y(262)), (165, Y(330))]); h.gang('ARK-004', 'w1', [(58, Y(506)), (160, Y(506))]); h.gang('ARK-008', 'o4', [(902, Y(826)), (820, Y(826))]); (luft and not haus) or h.gang('ARK-007', 'gart' if luft else 'no', [(926, Y(232)), (860, Y(330))] if luft else [(926, Y(232)), (690, Y(320))])
     def gang(h, a, b, L, w=9):
         if a not in h.g or b not in h.g: return
         A, B = h.g[a], h.g[b]; m = LineString(L).buffer(w, cap_style=2).difference(A.buffer(6)).difference(B.buffer(6)); m = [k for k in getattr(m, 'geoms', [m]) if k.distance(A) < 8 and k.distance(B) < 8]
@@ -75,7 +75,7 @@ def banner(s, x, y, k='#7a3f42', w=17, h=40):
 def stern(s, x, y, r, col=hx('#ead9a4')): s.fill(Polygon([(x+(r if k % 2 == 0 else r*.36)*math.sin(k*math.pi/8), y-(r if k % 2 == 0 else r*.36)*math.cos(k*math.pi/8)) for k in range(16)]), col)
 Stich.stern = stern
 def torhaus(h):
-    h.r('tor', TOR, 'stein', None, lambda s, g: [s.saeule(x, y, 5) for x in (426, 480) for y in (g.bounds[1]+12, g.bounds[3]-12)]); [h.r(f'gt{k}', GT[k], 'stein', None, lambda s, g: (s.tisch(*cen(g), 18, 9),)) for k in (0, 1)]; [h.p.D.append((x, Y(1024), 90, 13, False)) for x in (406, 500)]; h.p.aussen(453, TOR.bounds[3]+9, 0, 48)
+    h.r('tor', TOR, 'stein', None, lambda s, g: [s.saeule(x, y, 5) for x in (426, 480) for y in (g.bounds[1]+12, g.bounds[3]-12)]); [h.r(f'gt{k}', GT[k], 'stein', None, lambda s, g: s.wendel(*cen(g), 20)) for k in (0, 1)]; [h.p.D.append((x, Y(1024), 90, 13, False)) for x in (406, 500)]; h.p.aussen(453, TOR.bounds[3]+9, 0, 48)
     def f(s):
         y = TOR.bounds[3]+20+24; [s.fill(rr(453, y+k*7, 62+k*5, 7), shade(hx('#d0c3a2'), 1-.03*k)) or s.line(rr(453, y+k*7, 62+k*5, 7), INK, .8) for k in range(4)]; [banner(s, x, y-22, '#7a3f42', 19, 44) for x in (404, 502)]
     h.p.spaeter.append(f)
