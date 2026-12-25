@@ -2214,3 +2214,18 @@ Tests: `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.
 - **Unverändert:** Gelegenheitsangriffe, feste Bossfähigkeiten (Schattenstich, Sturmfrucht, Kanonensalve), angekündigte Bodenfelder und Explosionen kennen keine Ausweichchance.
 
 Test: `tests/combat-ausweichen-browser.cjs`.
+
+## 163 · Ausweichrolle (25.12.2026, Autor 11:51: „das Talent ausweichrolle das vor ausweichen wirken kann wenn links oder rechts ein freies feld ist“)
+
+- **Wirkung:** Trifft ein Fernangriff oder Magie aus der Ferne, wird zuerst die Rolle geprüft, danach das normale Ausweichen (162). Gelingt sie, geht der Angriff ins Leere und die Figur springt ein Feld quer zur Schusslinie. Ist links und rechts kein Feld frei, gibt es keinen Wurf.
+- **Chance:** 15, 25 und 40 %, jeweils − 2 × RK der getragenen Rüstung. Schild, Schmuck, Geschick, Echos und andere RK-Boni zählen nicht. Der Wert der Rüstung enthält ihren eigenen Seltenheitsbonus.
+- **Lernen:** nur beim Lehrer, mit Zeit und dem Ausweichspiel. Knappe und Novize lernen bei Kira Falkenaug am Kronhügel, das Gossenkind bei Krähe Lin in der Gosse. Grübeln, Stufenaufstieg, Entdeckungen und der Dungeonmaster können das Talent nicht vergeben oder erhöhen.
+- **Ausweichspiel** (`data/rolle`): Puppen zielen mit, bis sie schießen. Erst dann steht die Bahn fest, und man rollt nach links oder rechts. Kisten versperren Seiten wie im Kampf. Stufe II bringt Magie auf zwei Bahnen und Finten, Stufe III Doppelschüsse. Es gibt immer einen Ausweg.
+
+Selbst festgelegt (bitte prüfen):
+- 1, 2 und 3 Lektionen für Rang I, II und III; eine am Tag, je zwei Stunden, 10, 20 und 30 EP. Ein Fehlversuch kostet nichts.
+- Als Fernkampf und Magie zählen: jeder Angriff eines Fernkämpfers (auch mit Element und als Kraftangriff), Sturmfrucht, Kanonensalve, Glutwurf und Zeitstich. Nahkampf mit Element zählt nicht.
+- Brennende oder angekündigte Bodenfelder gelten nicht als frei. Sind beide Seiten frei, rollt der Held vom nächsten Nahkämpfer weg. Die Rolle löst keinen Gelegenheitsangriff aus und verbraucht keine Bewegung. Betäubt oder gefroren geht sie nicht.
+- Eine gelungene Rolle zählt für Wirkungen „nach dem ersten Ausweichen“.
+
+Spielteil `data/app/08j-ausweichrolle.js`, Figuren aus `tools/wimmelbild/rolle.py`. Tests: `rolle.test.mjs`, `ausweichrolle-browser.cjs`.

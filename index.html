@@ -601,7 +601,7 @@ button.ilink:focus-visible{outline:2px solid #7ff3e8;outline-offset:2px;border-r
 @keyframes implode{0%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(.2)}}
 @keyframes flick{50%{filter:brightness(1.6) hue-rotate(-15deg)}}
 @keyframes flashw{0%,100%{filter:none}40%{filter:brightness(1.22) saturate(.85)}}
-@keyframes lunge{0%,100%{transform:none}40%{transform:translate(14px,-12px) scale(1.06)}}
+@keyframes btRolle{0%{transform:none}50%{transform:translateY(-34%) rotate(calc(var(--rolle,360deg)*.55)) scale(.92)}100%{transform:rotate(var(--rolle,360deg))}}.bt-tok.rolle .bt-por{animation:btRolle .5s ease-in-out}@media (prefers-reduced-motion:reduce){.bt-tok.rolle .bt-por{animation:none}}@keyframes lunge{0%,100%{transform:none}40%{transform:translate(14px,-12px) scale(1.06)}}
 @keyframes elunge{0%,100%{transform:none}40%{transform:translate(-10px,14px) scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.bt-el,.bt-stage.flashw,.bt-hero.lunge .bt-por,.bt-foe.elunge .bt-img{animation:none;display:none}}
 .bt-el.spr{border-radius:0;background:var(--m) center/contain no-repeat;mix-blend-mode:screen;filter:drop-shadow(0 0 6px var(--c))}
@@ -1843,6 +1843,7 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/app/08g-lichtweg.js" data-vc-release-source></script>
 <script src="data/app/08h-jaegerhandwerk.js" data-vc-release-source></script>
 <script src="data/app/08i-taschendiebstahl.js" data-vc-release-source></script>
+<script src="data/app/08j-ausweichrolle.js" data-vc-release-source></script>
 <script src="data/app/09-start.js" data-vc-release-source></script>
 </body>
 </html>
