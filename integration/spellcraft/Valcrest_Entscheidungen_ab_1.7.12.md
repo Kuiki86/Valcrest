@@ -2243,7 +2243,11 @@ Test: `tests/combat-ausweichen-browser.cjs`.
 - **Wirkung:** Trifft ein Fernangriff oder Magie aus der Ferne, wird zuerst die Rolle geprüft, danach das normale Ausweichen (162). Gelingt sie, geht der Angriff ins Leere und die Figur springt ein Feld quer zur Schusslinie. Ist links und rechts kein Feld frei, gibt es keinen Wurf.
 - **Chance:** 15, 25 und 40 %, jeweils − 2 × RK der getragenen Rüstung. Schild, Schmuck, Geschick, Echos und andere RK-Boni zählen nicht. Der Wert der Rüstung enthält ihren eigenen Seltenheitsbonus.
 - **Lernen:** nur beim Lehrer, mit Zeit und dem Ausweichspiel. Knappe und Novize lernen bei Kira Falkenaug am Kronhügel, das Gossenkind bei Krähe Lin in der Gosse. Grübeln, Stufenaufstieg, Entdeckungen und der Dungeonmaster können das Talent nicht vergeben oder erhöhen.
-- **Ausweichspiel** (`data/rolle`): Puppen zielen mit, bis sie schießen. Erst dann steht die Bahn fest, und man rollt nach links oder rechts. Kisten versperren Seiten wie im Kampf. Stufe II bringt Magie auf zwei Bahnen und Finten, Stufe III Doppelschüsse. Es gibt immer einen Ausweg.
+- **Ausweichspiel** (`data/rolle`): Zwei Armbrüste und eine Hextech-Linse zielen mit, bis sie schießen. Erst dann steht die Bahn fest, und man rollt nach links oder rechts. Stufe II bringt Magie auf zwei Bahnen, Finten und Zangenangriffe, Stufe III Doppelschüsse. Es gibt immer einen Ausweg.
+- **Zangenangriff** (Autor 13:18: „doppelangriffe … das man eine bestimme wählen muss“): Beide Armbrüste schießen zugleich, eine auf den Helden, eine auf die Nachbarbahn. Nur die andere Seite ist richtig; die Ziellinien zeigen es vorher.
+- **Kisten und Fässer** (Autor 13:18): Kisten zersplittern beim ersten Treffer, Fässer beim zweiten. Danach ist die Bahn frei.
+- **Grafik** (Autor 13:11: „dem design von Valcrest anpassen und beim Ausweichen das charakter modell tatsächlich ausweichen“): Der Hof liegt im gemalten Bezirksbild, Geschütze, Kisten und Fässer sind eigene 3D-Modelle (`tools/rolle-3d`). Gegenüber steht die eigene Figur in der getragenen Rüstung und rollt sich ab (`figur.mjs`). Weil alle Figuren dieselbe Haltung haben, passt ein Skelett für jede Rüstung. Ohne Rüstung trägt der Held im Spiel die Kleidung seiner Herkunft.
+- Auch im Kampf tritt die ganze Figur beim Ausweichen aus ihrem Bildnis: Sie rollt ein Feld weiter oder lehnt sich beim normalen Ausweichen zur Seite. Bei reduzierter Bewegung bleibt es beim Bildnis.
 
 Selbst festgelegt (bitte prüfen):
 - 1, 2 und 3 Lektionen für Rang I, II und III; eine am Tag, je zwei Stunden, 10, 20 und 30 EP. Ein Fehlversuch kostet nichts.
@@ -2251,4 +2255,4 @@ Selbst festgelegt (bitte prüfen):
 - Brennende oder angekündigte Bodenfelder gelten nicht als frei. Sind beide Seiten frei, rollt der Held vom nächsten Nahkämpfer weg. Die Rolle löst keinen Gelegenheitsangriff aus und verbraucht keine Bewegung. Betäubt oder gefroren geht sie nicht.
 - Eine gelungene Rolle zählt für Wirkungen „nach dem ersten Ausweichen“.
 
-Spielteil `data/app/08k-ausweichrolle.js`, Figuren aus `tools/wimmelbild/rolle.py`. Tests: `rolle.test.mjs`, `ausweichrolle-browser.cjs`.
+Spielteil `data/app/08k-ausweichrolle.js`. Tests: `rolle.test.mjs`, `ausweichrolle-browser.cjs`.
