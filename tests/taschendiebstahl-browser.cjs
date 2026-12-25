@@ -36,7 +36,10 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    // a new day brings a new try, a new lesson and new offers; lasting marks stay
    r=await page.evaluate(()=>{closeModal();for(const k of['gaSchule','gaJob','gaRennen','gaGrube','gaWuerfel','gaTasche','off_x','blutbund'])S.flags[k]=1;S.min=1380;S.awake=99;const d=S.day;sleep({free:true});closeModal();return{next:S.day===d+1,left:Object.keys(S.flags).filter(k=>/^ga|^off_|blutbund/.test(k))}});assert.deepEqual(r,{next:true,left:['blutbund']});
    // the learned tricks reach into the round
-   r=await page.evaluate(()=>{const a=tascheKoennen();Object.assign(GA().tricks,{federgriff:1,schatten:1,falsch:1});const b=tascheKoennen();return{more:b.still>a.still,kniff:[a.kniff,b.kniff],ausrede:[a.ausrede,b.ausrede],finger:b.finger>a.finger}});assert.deepEqual(r,{more:true,kniff:[false,true],ausrede:[false,true],finger:true});
+   r=await page.evaluate(()=>{const a=tascheKoennen();Object.assign(GA().tricks,{federgriff:1,schatten:1,falsch:1});const b=tascheKoennen();return{more:b.still>a.still,kniff:[a.kniff,b.kniff],ausrede:[a.ausrede,b.ausrede],finger:b.finger>a.finger}});assert.deepEqual(r,{more:true,kniff:[false,true],ausrede:[0,1],finger:true});
+   // talents and spells as with the locks
+   r=await page.evaluate(()=>{const h=H(),a=tascheKoennen();h.talents={...h.talents,schlossgespuer:3,schattenschritt:1,strassenzunge:1};S.spellcraftStoryVeil={rank:2,until:spellcraftNow()+99};h.cores=[...h.cores,'zeitschleife'];const b=tascheKoennen(),t=tascheKoennenText();delete S.spellcraftStoryVeil;return{g:[a.gespuer,b.gespuer],s:b.still>a.still,z:b.ausrede,v:[a.schleier,b.schleier],t}});
+   assert.deepEqual([r.g,r.s,r.z,r.v],[[0,3],true,2,[false,true]]);assert.match(r.t,/kennst jeden Platz.*zwei Ausreden frei.*unsichtbar.*Zeitschleife bereit/);
    // nothing for other origins, at night or in a fight
    r=await page.evaluate(()=>{closeModal();delete S.flags.gaTasche;S.loc='gosse';S.min=600;const o=H().origin,a=[tascheOffen()];S.min=100;a.push(tascheOffen());S.min=600;H().origin='zz';a.push(tascheOffen());H().origin=o;return a});assert.deepEqual(r,[true,false,false]);
    const breit=await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);assert.equal(breit,true);

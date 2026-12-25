@@ -14,20 +14,23 @@ export function profil(id,rang,{puppe=false}={}){rang=[1,2,3].includes(rang)?ran
  const orte=mische(r,Array.from({length:R.plaetze-1},(_,i)=>i+1)).slice(0,R.beute),waren=puppe?Array(R.beute).fill('glocke'):mische(r,TOPF[rang]).slice(0,R.beute);
  orte.forEach((o,i)=>{const [,,dauer,von,bis]=DINGE[waren[i]];p.plaetze[o]={ding:waren[i],dauer:+(dauer*(.9+r()*.25)).toFixed(2),wert:Math.round(von+r()*(bis-von))}});return p}
 const eins=v=>Math.max(0,Math.min(1,Number(v)||0));
-// koennen: finger (lift faster), still (the victim stays calm longer), blick (see into neighbouring places), ausrede (one excuse), kniff (trick Federgriff)
-export function runde(p,k={}){return{p,k:{finger:eins(k.finger),still:eins(k.still),blick:eins(k.blick),ausrede:!!k.ausrede,kniff:!!k.kniff},teil:'fuehlen',status:'spielt',t:0,argwohn:0,gesamt:0,zeit:0,pos:0,ziel:0,lauf:0,richtung:0,fort:p.plaetze.map(()=>0),geholt:[],gesehen:p.plaetze.map((_,i)=>i===0),rest:0,neu:[]}}
-export const argwohnAn=(p,k,t)=>t<=0?0:Math.max(0,t/(p.arglos*(1+.35*k.still))+p.zucken*Math.min(1,t)*Math.sin(p.puls*t+p.phase));
+// koennen: finger (lift faster), still (the victim stays calm longer), blick (see into neighbouring places), ausrede (number of excuses),
+// kniff (trick Federgriff), gespuer (talent rank: 1 and 2 feel that many places further, 3 knows the whole pocket), schleier (the thief is invisible)
+export function runde(p,k={}){return{p,k:{finger:eins(k.finger),still:eins(k.still),blick:eins(k.blick),ausrede:Math.max(0,Math.min(2,Math.floor(Number(k.ausrede)||0))),kniff:!!k.kniff,gespuer:Math.max(0,Math.min(3,Math.floor(Number(k.gespuer)||0))),schleier:!!k.schleier},lupe:0,teil:'fuehlen',status:'spielt',t:0,argwohn:0,gesamt:0,zeit:0,pos:0,ziel:0,lauf:0,richtung:0,fort:p.plaetze.map(()=>0),geholt:[],gesehen:p.plaetze.map((_,i)=>i===0),rest:0,neu:[]}}
+export const argwohnAn=(p,k,t)=>t<=0?0:Math.max(0,t/(p.arglos*(1+.35*k.still)*(k.schleier?1.35:1))+p.zucken*Math.min(1,t)*Math.sin(p.puls*t+p.phase));
 export const zeitFuer=t=>t<MARKE?0:Math.min(ZEIT_MAX,ZEIT_GRUND+ZEIT_JE*t);
 export const dauerVon=(g,i)=>{const x=g.p.plaetze[i];return x?x.dauer*(1-.3*g.k.finger)*(g.k.kniff?.9:1):0};
-export const sicht=g=>g.k.blick>=.5||g.k.kniff?1:0;
-const sieh=g=>{const n=g.p.plaetze.length;for(let d=-sicht(g);d<=sicht(g);d++)g.gesehen[(g.pos+d+n)%n]=true};
+export const sicht=g=>g.k.gespuer>=3?g.p.plaetze.length:Math.max(g.k.gespuer,g.k.blick>=.5||g.k.kniff?1:0);
+// the time loop: clock and suspicion run at half speed, the thief's own hand does not
+export const LUPE=.5;export function zeitlupe(g,sek){if(g.status==='spielt')g.lupe=Math.max(g.lupe,sek)}
+const sieh=g=>{const n=g.p.plaetze.length;const w=Math.min(n,sicht(g));for(let d=-w;d<=w;d++)g.gesehen[(g.pos+d+2*n)%n]=true};
 export const beute=g=>g.geholt.reduce((s,i)=>s+g.p.plaetze[i].wert,0);
 const ende=(g,s)=>{g.status=s;g.neu.push({art:s})};
 export function oeffne(g){if(g.teil!=='fuehlen'||g.status!=='spielt')return false;if(g.t<MARKE){g.t=0;g.argwohn=0;g.neu.push({art:'zukurz'});return false}g.gesamt=g.zeit=zeitFuer(g.t);g.teil='greifen';sieh(g);g.neu.push({art:'auf'});return true}
 function weg(n,von,zu){const v=(zu-von+n)%n;return v===0?0:v<=n/2?1:-1}
-function schritt(g,e){
- if(g.teil==='fuehlen'){if(!e.halten)return;g.t+=DT;g.argwohn=argwohnAn(g.p,g.k,g.t);if(g.argwohn>=1){if(g.k.ausrede){g.k.ausrede=false;g.t*=.55;g.argwohn=argwohnAn(g.p,g.k,g.t);g.neu.push({art:'ausrede'})}else ende(g,'erwischt')}return}
- g.zeit=Math.max(0,g.zeit-DT);if(g.zeit<=0)return ende(g,'erwischt');
+function schritt(g,e){const w=g.lupe>0?LUPE:1;g.lupe=Math.max(0,g.lupe-DT);
+ if(g.teil==='fuehlen'){if(!e.halten)return;g.t+=DT;g.argwohn=argwohnAn(g.p,g.k,g.t);if(g.argwohn>=1){if(g.k.ausrede){g.k.ausrede--;g.t*=.55;g.argwohn=argwohnAn(g.p,g.k,g.t);g.neu.push({art:'ausrede'})}else ende(g,'erwischt')}return}
+ g.zeit=Math.max(0,g.zeit-DT*w);if(g.zeit<=0)return ende(g,'erwischt');
  const n=g.p.plaetze.length,z=Number.isInteger(e.zu)&&e.zu>=0&&e.zu<n?e.zu:g.pos;
  if(g.lauf>0){g.lauf-=DT;if(g.lauf<=1e-9){g.lauf=0;g.pos=(g.pos+g.richtung+n)%n;sieh(g);g.neu.push({art:'platz',i:g.pos});if(g.pos===0&&z===0&&e.raus)return ende(g,'fertig')}return}
  if(z!==g.pos){g.richtung=weg(n,g.pos,z);g.lauf=SCHRITT*(1-.2*g.k.finger);return}

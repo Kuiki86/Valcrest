@@ -5,11 +5,13 @@ const TASCHE_OPFER=Object.freeze([null,{n:'Eine Marktfrau im Gedränge',kurz:'Di
 const TASCHE_ORTE=Object.freeze({gosse:'am Lumpenmarkt',hafen:'zwischen den Hafenständen',messing:'vor den Werkstätten'});
 const TASCHE_RATTE=['„Fühl erst. Wer zu schnell greift, hört Glöckchen.“','„Atme mit ihr. Wenn sie zuckt, bist du schon weg.“','„Und jetzt so, als hätte sie Augen im Rücken.“'];
 const tascheHilfe=sk=>Math.max(0,Math.min(1,permSk(sk)/12));
-/* Verzahnung: Fingerfertigkeit greift schneller, Heimlichkeit hält das Opfer länger arglos, Wahrnehmung zeigt die Nachbarplätze.
-   Die Tricks der Gassenschule kommen dazu: Federgriff (schneller, sieht weiter), Schattengang (ruhiger), Falsches Spiel (eine Ausrede). */
-function tascheKoennen(){const T=gosseL()?GA().tricks:{},g=v=>Math.min(1,v);return{finger:tascheHilfe('Fingerfertigkeit'),still:g(tascheHilfe('Heimlichkeit')+(T.schatten?.2:0)),blick:tascheHilfe('Wahrnehmung'),kniff:!!T.federgriff,ausrede:!!T.falsch}}
-function tascheKoennenText(){const k=tascheKoennen(),p=v=>Math.round(v*100)+' %';return`Fingerfertigkeit: greift ${p(.3*k.finger)} schneller · Heimlichkeit: bleibt ${p(.35*k.still)} länger unbemerkt${k.blick>=.5||k.kniff?' · du ertastest auch die Nachbarplätze':''}${k.ausrede?' · eine Ausrede frei':''}`}
-const TASCHE_TON={auf:()=>noise(.06,.14,900),tasten:()=>noise(.025,.07,1700),geholt:()=>{tone(880,.1,'triangle',.09);tone(1320,.14,'triangle',.07,.06)},ausrede:()=>tone(300,.2,'triangle',.08,0,.8),fertig:()=>[523,659,784].forEach((f,i)=>tone(f,.25,'triangle',.09,i*.07)),erwischt:()=>{noise(.12,.3,500);tone(180,.35,'square',.06,0,.6)}};
+/* Verzahnung wie bei den Schlössern (Entscheidung 152): Fingerfertigkeit greift schneller, Heimlichkeit hält das Opfer länger arglos, Wahrnehmung zeigt die Nachbarplätze.
+   Die Tricks der Gassenschule kommen dazu: Federgriff (schneller, sieht weiter), Schattengang (ruhiger), Falsches Spiel (eine Ausrede).
+   Talente: Schlossgespür ertastet je Rang mehr Plätze, Schattenschritt hält je Rang ruhiger, Straßenzunge kennt noch eine Ausrede.
+   Zauber: Die Zeitschleife dehnt die Zeit, wer durch den Schleier unsichtbar ist, bleibt viel länger unbemerkt. */
+function tascheKoennen(){const T=gosseL()?GA().tricks:{},g=v=>Math.min(1,v);return{finger:tascheHilfe('Fingerfertigkeit'),still:g(tascheHilfe('Heimlichkeit')+(T.schatten?.2:0)+.1*talRank('schattenschritt')),blick:tascheHilfe('Wahrnehmung'),kniff:!!T.federgriff,ausrede:(T.falsch?1:0)+(talRank('strassenzunge')?1:0),gespuer:talRank('schlossgespuer'),schleier:!!(typeof spellcraftStoryVeil==='function'&&spellcraftStoryVeil())}}
+function tascheKoennenText(){const k=tascheKoennen(),p=v=>Math.round(v*100)+' %';return`Fingerfertigkeit: greift ${p(.3*k.finger)} schneller · Heimlichkeit: bleibt ${p(.35*k.still)} länger unbemerkt${k.gespuer>=3?' · Schlossgespür: du kennst jeden Platz':k.gespuer===2?' · Schlossgespür: du ertastest zwei Plätze weit':k.gespuer||k.blick>=.5||k.kniff?' · du ertastest auch die Nachbarplätze':''}${k.ausrede?k.ausrede>1?' · zwei Ausreden frei':' · eine Ausrede frei':''}${k.schleier?' · unsichtbar: noch einmal 35 % länger unbemerkt':''}${schlossMittel().zeit?' · Zeitschleife bereit':''}`}
+const TASCHE_TON={auf:()=>noise(.06,.14,900),tasten:()=>noise(.025,.07,1700),geholt:()=>{tone(880,.1,'triangle',.09);tone(1320,.14,'triangle',.07,.06)},ausrede:()=>tone(300,.2,'triangle',.08,0,.8),zeit:()=>SCHLOSS_TON.zeit(),fertig:()=>[523,659,784].forEach((f,i)=>tone(f,.25,'triangle',.09,i*.07)),erwischt:()=>{noise(.12,.3,500);tone(180,.35,'square',.06,0,.6)}};
 let tascheSpiel=null;
 async function tascheOeffne(titel,mache){
  if(U.busy||S.combat)return;const owner=S,slot=U.slot||1;tascheSpiel?.dispose();tascheSpiel=null;
@@ -17,7 +19,7 @@ async function tascheOeffne(titel,mache){
  const root=$('#mbox').querySelector('[data-tasche]'),da=()=>owner===S&&slot===(U.slot||1)&&root.isConnected&&$('#modal').classList.contains('on');
  try{const [rules,view]=await Promise.all(['tasche.mjs','tasche-ansicht.mjs'].map(n=>import(new URL('data/tasche/'+n,document.baseURI).href)));if(!da())return;
   $('#mbox').querySelector('.row [data-a="close"]')?.closest('.row').remove();
-  tascheSpiel=view.mountTasche(root,{titel,koennen:tascheKoennen(),bildUrl:n=>imgUrl(n)||'img/'+n+'.webp',ton:n=>{try{TASCHE_TON[n]?.()}catch(e){}},aktiv:da,onBack:()=>closeModal(),...mache(rules,{owner,slot,da})});
+  tascheSpiel=view.mountTasche(root,{titel,koennen:tascheKoennen(),zeit:schlossMittel().zeit,bildUrl:n=>imgUrl(n)||'img/'+n+'.webp',ton:n=>{try{TASCHE_TON[n]?.()}catch(e){}},aktiv:da,onBack:()=>closeModal(),...mache(rules,{owner,slot,da})});
  }catch(e){if(root.isConnected)root.textContent='Der Taschendiebstahl ist derzeit nicht verfügbar.'}
 }
 

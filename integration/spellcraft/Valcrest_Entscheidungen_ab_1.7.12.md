@@ -1915,6 +1915,21 @@ Selbst festgelegt: Preis und Orte der Schmiede; welche Boni unter die Grenze fal
 
 Tests: `katalog-entscheidungen-browser.cjs` (Schmied, Grenze der Boni), `lehren-vollbild-browser.cjs` (Vorlesung nur beim ersten Mal), `scheideweg.test.mjs` und die Browser-Tests der Prüfungsspiele.
 
+## 152 · Fertigkeiten, Talente und Zauber wirken auf Schlösser (25.12.2026, Autor: Fragen zu Fertigkeiten, Runenschreiber, Chronomantie und Siegelbrecher, Freigabe des Vorschlags)
+
+- **Fingerfertigkeit, Arkanes Wissen:** wie bisher, Zeitfenster und Zielbereich bis 30 % größer.
+- **Schlossgespür:** I zeigt die Federart jedes Stifts, II die Stelle, an der eine falsche Kerbe hält, III die Hilfsklammern auch ab Rang III.
+- **Runenlesen:** I zeigt alle Kreise vorab, II kündigt Tor, Lauerer und Farbwechsel früher an, III zeigt die nächste Farbe im Stein.
+- **Runenschreiber:** Ab Stufe 4 zählt ein magisches Siegel einen Rang niedriger, mit der Meisterschaft „Siegelmeister“ zwei, nie unter Rang I.
+- **Zeitschleife:** Wer sie kennt, dehnt für 4 Mana 6 Sekunden lang die Zeit. Alles läuft halb so schnell, nur Dietrich und eigener Kristall nicht. Beliebig oft, solange das Mana reicht.
+- **Siegelbrecher (ändert 86):** Reicht der Rang des Zaubers an das Siegel heran, bricht es sofort. Liegt er darunter, bricht er so viele äußere Kreise, wie er Ränge hat, die übrigen löst der Spieler. Das gilt für die Resonanzverschlüsse und für fremde Zaubersiegel in der Geschichte. Bisher zerbrach alles bis Rang + 1 erzählerisch.
+
+Selbst festgelegt (bitte prüfen):
+- Die Stärke fremder Siegel legt das Spiel je Ort fest: 1 plus ein Rang je vier Stufen des Helden, um höchstens einen Rang gestreut, höchstens V. Sie bleibt, bis das Siegel bricht. Gelöste Kreise bleiben bei einem zweiten Versuch gelöst.
+- Bricht der Spieler ab, ist das Mana verbraucht und das Siegel hält.
+- 4 Mana, 6 Sekunden und halbes Tempo der Zeitschleife.
+- Ändert sich der Rang des Runenschreibers während eines angefangenen Siegels, beginnt dieses neu.
+
 ## 151 · Schlösser Rang IV und V (24.12.2026, Autor: Ideen für höhere Schwierigkeit, Freigabe „Ja“)
 
 - **Allgemein:** Mit dem Rang steigt das Tempo, der Zielbereich wird schmaler (0,30 und 0,27 rad statt 0,34), bleibt auf dem Handy aber breiter als eine Fingerkuppe. Rang IV hat vier, Rang V fünf Kreise. Gelöste Kreise wandern als goldene Bänder an den Rand.
@@ -2101,6 +2116,7 @@ Vom Umsetzer gewählt, bitte prüfen: alle Zahlen; +1W6 für den unentdeckten St
 
 - **Zwei Teile:** Gedrückt halten sammelt Zeit, das Opfer wird dabei misstrauisch. Danach Dinge von der Scheibe holen und vor Ablauf der Zeit durch die Öffnung hinaus.
 - **Verzahnung wie beim Schlösserknacken:** Fingerfertigkeit greift schneller, Heimlichkeit hält das Opfer länger arglos, Wahrnehmung zeigt Nachbarplätze. Federgriff, Schattengang und Falsches Spiel (eine Ausrede) wirken mit.
+- **Talente und Zauber wie bei den Schlössern (152):** Schlossgespür ertastet je Rang mehr Plätze (III kennt alle), Schattenschritt hält je Rang ruhiger, Straßenzunge kennt eine weitere Ausrede. Die Zeitschleife (4 Mana, 6 Sekunden) dehnt die Zeit, der Schleierzauber hält das Opfer 35 % länger arglos.
 - **Mutter Rattes Glöckchenpuppe** zählt als Lektion „Federgriff“; gewürfelt werden darf weiterhin.
 - **Echter Griff:** einmal am Tag in Gosse, Hafen und Messingviertel, drei Schwierigkeiten. Erwischt: Fahndung +5, +8 oder +12, keine Beute.
 
