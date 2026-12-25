@@ -1488,6 +1488,8 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
  @media(prefers-reduced-motion:reduce){.folio-turn-leaf{animation:none}}
 }
 .libshelf{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 4px}
+body:has(.folio-reader[data-folio-layout]) #modal{z-index:28}
+#mbox .folio-fund{margin:6px 0;padding:8px 12px;border-left:2px solid #b59ad6;font-style:italic;line-height:1.45}
 button.libcover{position:relative;width:96px;min-height:0!important;margin:0;padding:0!important;border:0!important;border-image:none!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#e6d4a6!important;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-family:inherit;cursor:pointer;transition:transform .15s ease}
 button.libcover::before,button.libcover::after{content:none!important;display:none!important}
 button.libcover img{width:84px;height:116px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));pointer-events:none}
@@ -1840,6 +1842,7 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/app/08f-schloesser.js" data-vc-release-source></script>
 <script src="data/app/08g-lichtweg.js" data-vc-release-source></script>
 <script src="data/app/08h-jaegerhandwerk.js" data-vc-release-source></script>
+<script src="data/app/08i-folianten.js" data-vc-release-source></script>
 <script src="data/app/09-start.js" data-vc-release-source></script>
 </body>
 </html>
