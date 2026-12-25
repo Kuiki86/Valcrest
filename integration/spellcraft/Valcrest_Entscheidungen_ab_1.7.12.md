@@ -2258,3 +2258,32 @@ Nebengeschichte A06 mit Rektorin Maelis: Sie öffnet mit dem Helden das versiege
 Selbst festgelegt (bitte prüfen): alle Minuten und Schwierigkeiten (12 bis 15), Belohnung 170 bis 190 EP und Ansehen 4 bis 6, „Aurelias Absage“ (+1 Konzentration) ab zwei beruhigten Zellen; vertraut ist, wer mindestens 30 Beziehung hat und erwachsen ist; Fehlversuche kosten fünf Minuten; ältere Helden im dritten Akt haben zehn Tage, bevor Maelis allein handelt; alle Texte.
 
 Tests: `data/lampe/lampe.test.cjs`, `siebte-lampe-browser.cjs`.
+
+## 163 · Ausweichen gegen Kraftangriffe (25.12.2026, Autor 11:45: „Bei Kraft angriffen soll sie wirken“)
+
+- Die Ausweichchance (höchstens 35 %) gilt jetzt auch für den **angekündigten Kraftangriff** der Bosse. Reihenfolge wie beim normalen Angriff: Trugbild, Trefferwurf gegen RK, dann Ausweichen. Gelingt es, gibt es keinen Schaden, die Ladung ist verbraucht, und Wirkungen „nach dem ersten Ausweichen“ lösen aus.
+- Scheitert schon der Trefferwurf, heißt es nun „verfehlt“ statt „du weichst knapp aus“, im Kampfprotokoll und in der Meldung an den Dungeonmaster.
+- Beide Angriffsarten nutzen dieselbe Funktion `heldWeichtAus`.
+- **Unverändert:** Gelegenheitsangriffe, feste Bossfähigkeiten (Schattenstich, Sturmfrucht, Kanonensalve), angekündigte Bodenfelder und Explosionen kennen keine Ausweichchance.
+
+Test: `tests/combat-ausweichen-browser.cjs`.
+
+## 164 · Ausweichrolle (25.12.2026, Autor 11:51: „das Talent ausweichrolle das vor ausweichen wirken kann wenn links oder rechts ein freies feld ist“)
+
+- **Wirkung:** Trifft ein Fernangriff oder Magie aus der Ferne, wird zuerst die Rolle geprüft, danach das normale Ausweichen (163). Gelingt sie, geht der Angriff ins Leere und die Figur springt ein Feld quer zur Schusslinie. Ist links und rechts kein Feld frei, gibt es keinen Wurf.
+- **Chance:** 15, 25 und 40 %, jeweils − 2 × RK der getragenen Rüstung. Schild, Schmuck, Geschick, Echos und andere RK-Boni zählen nicht. Der Wert der Rüstung enthält ihren eigenen Seltenheitsbonus.
+- **Lernen:** nur beim Lehrer, mit Zeit und dem Ausweichspiel. Knappe und Novize lernen bei Kira Falkenaug am Kronhügel, das Gossenkind bei Krähe Lin in der Gosse. Grübeln, Stufenaufstieg, Entdeckungen und der Dungeonmaster können das Talent nicht vergeben oder erhöhen.
+- **Ausweichspiel** (`data/rolle`): Zwei Armbrüste und eine Hextech-Linse zielen mit, bis sie schießen. Erst dann steht die Bahn fest, und man rollt nach links oder rechts. Stufe II bringt Magie auf zwei Bahnen, Finten und Zangenangriffe, Stufe III Doppelschüsse. Es gibt immer einen Ausweg.
+- **Zangenangriff** (Autor 13:18: „doppelangriffe … das man eine bestimme wählen muss“): Beide Armbrüste schießen zugleich, eine auf den Helden, eine auf die Nachbarbahn. Nur die andere Seite ist richtig; die Ziellinien zeigen es vorher.
+- **Kisten und Fässer** (Autor 13:18): Kisten zersplittern beim ersten Treffer, Fässer beim zweiten. Danach ist die Bahn frei.
+- **Hof am Kronhügel:** Eine Fichte und Büsche hinter der Mauer verdecken den halben Ritter aus dem Bezirksbild (Autor 13:33). Die Figur steht mit normalen, nicht gespreizten Beinen (Autor 13:34).
+- **Grafik** (Autor 13:11: „dem design von Valcrest anpassen und beim Ausweichen das charakter modell tatsächlich ausweichen“): Der Hof liegt im gemalten Bezirksbild, Geschütze, Kisten und Fässer sind eigene 3D-Modelle (`tools/rolle-3d`). Gegenüber steht die eigene Figur in der getragenen Rüstung und rollt sich ab (`figur.mjs`). Weil alle Figuren dieselbe Haltung haben, passt ein Skelett für jede Rüstung. Ohne Rüstung trägt der Held im Spiel die Kleidung seiner Herkunft.
+- Im Kampf bleibt es beim Portrait (Autor 13:31: „nicht die figur da soll das portrait bischen hüpfen und sich 360° drehen“): Es hüpft und dreht sich einmal, bei der Ausweichrolle auf dem Weg zum nächsten Feld, beim normalen Ausweichen auf der Stelle.
+
+Selbst festgelegt (bitte prüfen):
+- 1, 2 und 3 Lektionen für Rang I, II und III; eine am Tag, je zwei Stunden, 10, 20 und 30 EP. Ein Fehlversuch kostet nichts.
+- Als Fernkampf und Magie zählen: jeder Angriff eines Fernkämpfers (auch mit Element und als Kraftangriff), Sturmfrucht, Kanonensalve, Glutwurf und Zeitstich. Nahkampf mit Element zählt nicht.
+- Brennende oder angekündigte Bodenfelder gelten nicht als frei. Sind beide Seiten frei, rollt der Held vom nächsten Nahkämpfer weg. Die Rolle löst keinen Gelegenheitsangriff aus und verbraucht keine Bewegung. Betäubt oder gefroren geht sie nicht.
+- Eine gelungene Rolle zählt für Wirkungen „nach dem ersten Ausweichen“.
+
+Spielteil `data/app/08l-ausweichrolle.js`. Tests: `rolle.test.mjs`, `ausweichrolle-browser.cjs`.
