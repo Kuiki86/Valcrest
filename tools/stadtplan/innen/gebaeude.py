@@ -9,6 +9,7 @@ def tempelhain(s, aus): umgebung(s, aus, [([(500, 1040), (500, 1140), (500, 1296
 def schlosshof(s, *a):
     """Castle yard: lawns, trees and the fountain."""
     h = box(278, 652, 584, 936); s.boden(h, 'stein'); w = unary_union([rr(431, 790, 306, 40), rr(431, 790, 40, 284), okt(431, 790, 62)]); b = h.buffer(-16, join_style=2).difference(w); s.boden(b, 'gras'); s.line(b, INK, .9); s.beet(b.buffer(-3), 150); s.brunnen(431, 790, 32); [s.baum(x, y, z) for x, y, z in ((312, 690, 15), (550, 690, 15), (312, 896, 16), (550, 896, 15), (366, 700, 11), (496, 892, 11), (318, 742, 10), (546, 846, 10))]; [s.statue(x, 790) for x in (300, 562)]
+    k = rr(500, 690, 66, 80); s.boden(k, 'stein'); s.line(k, INK, .9); s.treppe(500, 688, 50, 60)          # down to the cellars
 def fertig(p, m, f, datei): p.ende(datei+'.webp'); raeume(p, m, f, datei, OUT)
 def kreis(x, y, r): return Point(x, y).buffer(r, 24)
 cen = lambda g: ((g.bounds[0]+g.bounds[2])/2, (g.bounds[1]+g.bounds[3])/2)
@@ -81,14 +82,14 @@ def tempel():
         for k in range(12):
             a = math.radians(k*30-90); x, y = cx+146*math.cos(a), cy+146*math.sin(a); s.teppich(cx+104*math.cos(a), cy+104*math.sin(a), 13, 46, AL[k], k*30); s.altar(x, y, AL[k], k*30, 40); b = a+math.radians(15); s.saeule(cx+166*math.cos(b), cy+166*math.sin(b), 8)
     halle_ = p.raum(kreis(cx, cy, 190), 'marmor', 'KIR-019', halle); w = lambda a, b, c_, d: box(a, b, c_, d).difference(kreis(cx, cy, 190+p.WALL*2))
-    schiff = p.raum(w(410, 700, 590, 950), 'marmor', None, lambda s, g: (s.teppich(500, 850, 26, 210), s.baenke(500, 772, 150, 11, 15, 34)))
+    schiff = p.raum(w(410, 700, 590, 950), 'marmor', None, lambda s, g: (s.teppich(500, 894, 26, 112), s.baenke(500, 862, 150, 6, 15, 34), s.treppe(500, 796, 52, 70)))
     apsis = p.raum(w(410, 230, 590, 370).union(affinity.scale(Point(500, 232).buffer(1), 90, 46)), 'marmor', None, lambda s, g: (s.altar(500, 240, '#d8b45a', 0, 74), [s.saeule(x, y, 7) for x in (428, 572) for y in (250, 300)], s.teppich(500, 300, 60, 60)))
     quer = [p.raum(w(*q), 'marmor', None, f) for q, f in (((190, 470, 340, 610), lambda s, g: ([s.baenke(238, 492+k*16, 76, 1, 13, 8) for k in range(7)],)), ((660, 470, 810, 610), lambda s, g: ([s.baenke(762, 492+k*16, 76, 1, 13, 8) for k in range(7)],)))]
     arch = p.raum(w(606, 700, 780, 860), 'holz', 'KIR-031', lambda s, g: (s.regal(772, 790, 120, 90), s.regal(700, 852, 130), [s.regal(712, y, 86) for y in (752, 790)], s.tisch(690, 822, 60, 14)))
     sak = p.raum(w(220, 700, 394, 860), 'holz', None, lambda s, g: (s.regal(300, 852, 130), s.truhe(246, 800), s.tisch(316, 800, 60, 20), s.obj(rr(240, 750, 18, 50), hx('#a3303a'))))
     kr = [p.raum(kreis(x, y, 44), 'stein', None, lambda s, g: s.wendel(*cen(g), 30)) for x, y in ((290, 330), (710, 330))]
     vor = p.raum((340, 966, 660, 1040), 'marmor', None, lambda s, g: [s.saeule(x, y, 9) for x in range(362, 650, 46) for y in (984, 1024)])
-    p.D += [(500, 737, 0, 60, True), (500, 343, 0, 60, True), (318, 540, 90, 50, True), (682, 540, 90, 50, True)]
+    p.D += [(500, 737, 0, 60, True), (500, 343, 0, 60, True), (303, 540, 90, 50, True), (697, 540, 90, 50, True)]
     p.D += [(500, 736, 0, 60, True)]; p.tuer(schiff, vor, 50); p.tuer(arch, schiff, 20); p.tuer(sak, schiff, 20); p.aussen(500, 1048, 0, 120); p.D[-1] = (500, 1048, 0, 290, True)
     for k, (x, y) in enumerate(((290, 330), (710, 330))): q = nearest_points(kr[k], apsis); m = LineString(q).centroid; p.D.append((m.x, m.y, 90, 17, False))
     gang = [p.raum(box(348, 322, 396, 340), 'stein'), p.raum(box(604, 322, 652, 340), 'stein')]; p.D = p.D[:-2]; [p.tuer(gang[i], kr[i], 14) for i in (0, 1)]; [p.tuer(gang[i], apsis, 14) for i in (0, 1)]
@@ -103,7 +104,7 @@ def tempel():
     for k, a in enumerate((0, 60, 120, 180, 240, 300)):
         if k == 1 or k == 2: pass
         b = math.radians(a); g = affinity.rotate(box(cx+194, cy-42, cx+300, cy+42), a, origin=(cx, cy)); kam.append(p.raum(g, 'dunkel', None, (lambda a, b: lambda s, g: [s.sarg(cx+r*math.cos(b)-o*math.sin(b), cy+r*math.sin(b)+o*math.cos(b), a+90) for r in (222, 266) for o in (-20, 20)])(a, b)))
-    st = p.raum((458, 736, 542, 840), 'dunkel', None, lambda s, g: s.treppe(500, 796, 52, 70)); [p.tuer(k, um, 22) for k in kam+[st]]; p.tuer(um, reli, 26, None) if 0 else p.D.append((500, cy+114, 0, 24, False)); p.bau(); fertig(p, 'KIR-004', -1, 'innen_tempel_k1')
+    st = p.raum((458, 736, 542, 840), 'dunkel', None, lambda s, g: s.treppe(500, 796, 52, 70)); [p.tuer(k, um, 22) for k in kam+[st]]; p.tuer(um, reli, 26, None) if 0 else p.D.extend([(500, cy+102, 0, 24, True), (500, cy+118, 0, 24, False)]); p.bau(); fertig(p, 'KIR-004', -1, 'innen_tempel_k1')
     # Empore unter der Kuppel
     p = Plan(seed=8); p.ZINNEN = False; p.basis = affinity.scale(Point(cx, cy+40).buffer(1, 32), 400, 490)
     dach = [(box(180, 460, 340, 624), 'h'), (box(660, 460, 820, 624), 'h'), (box(592, 690, 792, 874), 'h'), (box(208, 690, 408, 874), 'h'), (box(396, 700, 604, 960), 'v'), (box(326, 950, 674, 1056), 'h'), (box(396, 180, 604, 380), 'v')]

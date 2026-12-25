@@ -1915,6 +1915,18 @@ Selbst festgelegt: Preis und Orte der Schmiede; welche Boni unter die Grenze fal
 
 Tests: `katalog-entscheidungen-browser.cjs` (Schmied, Grenze der Boni), `lehren-vollbild-browser.cjs` (Vorlesung nur beim ersten Mal), `scheideweg.test.mjs` und die Browser-Tests der Prüfungsspiele.
 
+## 155 · Truhen, Türen und Schränke an festen Orten (25.12.2026, Autor: Dietriche brechen „Ja“, Beute „nein aber 2ep“, Fehler „Lärm“, „Fallen könnten bei magischen Schlössern sein aber dm entscheidun“)
+
+- **Orte:** 27 Schlösser an Orten aus dem Ortsverzeichnis, in allen zehn Bezirken, Rang I bis V. Sie erscheinen in der Geschichte als Karte „Verschlossen“, sobald der Schauplatz stimmt. Nicht im Prolog.
+- **Zustand:** Das Spiel kennt ihn, der Spielleiter erzählt ihn nur. Solange ein Schloss zu ist, zählen weder Inhalt noch Beute noch eine offene Tür aus der Erzählung.
+- **Beute:** Das Schloss selbst gibt keine. Der Inhalt kommt wie bisher über den Truhenvertrag vom Ort.
+- **EP:** 2 EP für jedes echte Schloss, das der Spieler selbst öffnet, auch für Resonanzverschlüsse und fremde Siegel. Nicht für Übungsschlösser und nicht, wenn der Siegelbrecher allein öffnet.
+- **Dietriche:** Für Stifte braucht es einen. Jeder Fehler an einem Stift kann ihn brechen. Ist der letzte weg, endet der Versuch.
+- **Lärm:** Jeder Fehler ist Lärm. Beim dritten kommt verbindlich jemand nachsehen und das Schloss ruht bis zum nächsten Tag, auch wenn das Fenster nur geschlossen wird. Bei weniger Lärm entscheidet der Spielleiter, ob es jemand bemerkt.
+- **Fallen:** Nur an magischen Siegeln. Das Spiel meldet, wie oft das Siegel den Helden zurückgeworfen hat, der Spielleiter entscheidet über Falle und Folgen.
+
+Selbst festgelegt (bitte prüfen): die Liste der Orte mit Rang und Besitz (`SCHLOSS_WELT`); Bruchgefahr je Fehler 12, 16, 20, 25, 30 % (Rang I bis V), bis zur Hälfte weniger durch Fingerfertigkeit und 20 % weniger je Seltenheitsstufe des Dietrichs, der schlechteste wird zuerst benutzt; Josts Trick „Schlossknacker“ erlaubt einen Fehler mehr; ein Versuch mit Folgen dauert 10 Minuten; gelöste Kreise bleiben, Stifte fallen zurück; mit Schlossgespür III bemerkt der Held eine Falle vorher.
+
 ## 152 · Fertigkeiten, Talente und Zauber wirken auf Schlösser (25.12.2026, Autor: Fragen zu Fertigkeiten, Runenschreiber, Chronomantie und Siegelbrecher, Freigabe des Vorschlags)
 
 - **Fingerfertigkeit, Arkanes Wissen:** wie bisher, Zeitfenster und Zielbereich bis 30 % größer.
@@ -2142,7 +2154,7 @@ Selbst festgelegt (bitte prüfen): alle Zahlen oben, die Schwierigkeitsgrade (9 
 
 Tests: `jaegerhandwerk.test.mjs`, `squire-jaegerhandwerk-browser.cjs`.
 
-## 155 · Das Bücherpaket (25.12.2026, Freigabe des Autors 24.12., 23:59: „Wie du vorgeschlagen hast“, 25.12.: „Ok“)
+## 156 · Das Bücherpaket (25.12.2026, Freigabe des Autors 24.12., 23:59: „Wie du vorgeschlagen hast“, 25.12.: „Ok“)
 
 Der zweite Teil der bisher ungenutzten Regeldateien. Gilt für alle Helden, nicht nur für Knappen.
 
@@ -2164,3 +2176,20 @@ Selbst festgelegt (bitte prüfen):
 - Echos der Abschriften: siehe `special-editions.json`. Alle neuen Texte rund um die Bücher, die drei Nachworte und die sechs Einbände.
 
 Tests: `folianten.test.mjs`, `folianten-browser.cjs`, `sonderausgaben-browser.cjs`.
+
+## 160 · Kartenprüfung, admin_dev ohne Nebel (25.12.2026, Autor 07:15: „Karten Auditieren … admin_dev hat kein fog of war“)
+
+Beschlossen: `admin_dev` sieht alle Karten und Ebenen von Anfang an ohne Nebel. Ohne Haken bei „Nebel lüften“ zeigt die Karte die Sicht der Spielenden.
+
+Geprüft wurden alle 505 Orte, Straßen, Tore, Türen, Treppen und Gänge. Berichtigt:
+
+- **Tore:** Osttor, Westtor und Hainpforte haben innen Anschluss an das Straßennetz und außen eine Landstraße.
+- **Kanäle:** Die Kanalzugänge (GOS-028) liegen jetzt am gezeichneten Kanaltor. Vom Tor und von KRH-008, STE-110 und GOS-031 führt je ein Schacht in die Kanalisation.
+- **Ebenen:** Treppen verbinden −1 mit −2 (drei) und −2 mit −3 (zwei), auf beiden Karten an derselben Stelle.
+- **Innenpläne:** Seitenflügel und Reliquienkammer des Tempels haben offene Türen; Krypta, Schlosskeller und Torhaus der Akademie haben ihre Treppe auch im Erdgeschoss.
+- **Gezeichnet statt leer:** Schwimmender Markt, Ankerboje, Versunkene Abtei, Übungswald.
+- **ARK-074** lag auf dem Duellhof und ist verschoben.
+
+Ohne festen Punkt bleiben GIL-019 (Verteiltes Informationsarchiv) und HAF-027 (Schiff ohne Morgen).
+
+Tests: `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.

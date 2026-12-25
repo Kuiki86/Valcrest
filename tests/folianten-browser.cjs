@@ -1,5 +1,5 @@
 'use strict';
-// The six forbidden folios (decision 155): place, lossless text, look, ward, curse, cleansing, formula, echo, reload.
+// The six forbidden folios (decision 156): place, lossless text, look, ward, curse, cleansing, formula, echo, reload.
 const assert=require('node:assert/strict'),fs=require('node:fs'),pw=require('playwright');
 const C=JSON.parse(fs.readFileSync('integration/squire/forbidden-folio-content.json','utf8')),U='folio-draft-umbrae',B='folio-draft-sanguinis',P='folio-draft-poenitentiae';
 const SHOTS=process.env.SHOT_DIR,ENGINES=(process.env.VC_ENGINES||'chromium,webkit').split(',');

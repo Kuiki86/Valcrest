@@ -13,7 +13,7 @@ for(const r of db.rows){
 }
 for(const o of [db.TEXT,...[db.DISTRICTS,db.KINDS].map(g=>Object.fromEntries(Object.entries(g).map(([k,v])=>[k,v.n])))])for(const [k,v] of Object.entries(o))for(const l of db.LANGS)assert(v[l],k+': Text fehlt in '+l);
 // Punkte der Oberfläche liegen nie aufeinander.
-const top=db.rows.filter(r=>r.x!==undefined&&!r.u&&r.e<5);
+const top=db.rows.filter(r=>r.x!==undefined&&!r.u);
 for(let i=0;i<top.length;i++)for(let j=i+1;j<top.length;j++)assert(Math.hypot(top[i].x-top[j].x,top[i].y-top[j].y)>=8,top[i].id+' liegt auf '+top[j].id);
 // Ein Name, überall: Register und die beiden Laufzeitlisten folgen der Datenbank.
 const reg=new Map(registry.locations.map(x=>[x.id,x]));
@@ -49,6 +49,8 @@ for(const [m,b] of Object.entries(levels.BAU)){
 // The altars carry the Twelve of the Liber Duodecim (author 24.12.2026).
 {const book=JSON.parse(file('data/books/liber-duodecim/manifest.json')).chapters.map(c=>file('data/books/liber-duodecim/'+c.path).match(/^# [IVX]+ – ([^:]+):/m)[1]);assert.deepEqual(levels.BAU['KIR-004'].w.map(w=>w.t),book);assert(levels.BAU['KIR-004'].w.every(w=>levels.BAU['KIR-004'].r[w.r]))}
 for(const u of [1,2,3]){const net=levels.UNTER[-u];assert(fs.existsSync(path.join(__dirname,'..',net.img)));assert(Math.max(...net.e)<net.n.length/2);for(const r of db.rows)if(r.u===u)assert(net.o[r.id]!==undefined,r.id+' ohne Gang')}
+// The canal gate and the hidden shafts open into a drain below them (audit 25.12.2026).
+{const net=levels.UNTER[-1];for(const id of ['GOS-028','KRH-008','STE-110','GOS-031']){const r=db.get(id);assert(net.n.some((x,i)=>i%2===0&&Math.hypot(x-r.x,net.n[i+1]-r.y)<4),id+' führt in keinen Kanal')}}
 // Nebel: ohne Entdeckung zu, ein Besuch öffnet mehr als eine Entdeckung, zwei besuchte Nachbarn öffnen den Weg dazwischen.
 {const net=levels.UNTER[-1],n=L=>map.clear(net,L).filter(v=>v>0).length,o=(id,s)=>({r:db.get(id),s});
  assert.equal(n([]),0);assert.equal(n([o('TIE-019','unknown')]),0);assert(n([o('TIE-019','visited')])>n([o('TIE-019','discovered')]));

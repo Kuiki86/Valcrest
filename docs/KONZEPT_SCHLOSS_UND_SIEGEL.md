@@ -10,7 +10,7 @@ Stand 24.12.2026. Grundlage ist der Auftrag „Valcrest – Lock & Seal Engine 1
 | Dietrich, +2 Fingerfertigkeit | `IT.dietrich` | wirkt über die Fertigkeit auf die Zeitfenster |
 | Trick „Schlossknacker“ bei Zinken-Jost | `TRICKS.schloss` | Übungsschloss als zweiter Weg |
 | Siegel des Helden, Siegelbrecher bis Rang +1 | Entscheidung 86 | noch nicht verbunden |
-| Türzustände und Truhen der Welt | `data/app/02-speicher-dm.js` | noch nicht verbunden |
+| Türzustände und Truhen der Welt | `data/app/05-orte-darstellung.js` | verbunden an festen Orten (Entscheidung 155) |
 
 ## Runen
 
@@ -29,7 +29,7 @@ Sie verändern Zauber und werden **nicht** zu Schlossprüfungen, sonst hätte ei
 
 ## Ränge IV und V
 
-Gebaut nach den Ideen des Autors, siehe Entscheidung 151: schmalerer Zielbereich, Farbwechsel, Lauerer, Schlick, Labyrinth. Bisher nur im Testfeld, noch an keinem Ort der Welt.
+Gebaut nach den Ideen des Autors, siehe Entscheidung 151: schmalerer Zielbereich, Farbwechsel, Lauerer, Schlick, Labyrinth. Seit Entscheidung 155 auch an festen Orten der Stadt.
 
 ## Fertigkeiten, Talente und Zauber (gebaut, Entscheidung 152)
 
@@ -42,13 +42,10 @@ Gebaut nach den Ideen des Autors, siehe Entscheidung 151: schmalerer Zielbereich
 | Chronomantie | für Mana läuft einige Sekunden alles langsamer außer Dietrich und eigenem Kristall |
 | Siegelbrecher | reicht der Rang, bricht das Siegel sofort; liegt er darunter, folgen die Runenkreise der Differenz |
 
+## Schlösser an festen Orten (gebaut, Entscheidung 155)
+
+27 Truhen, Türen und Schränke stehen in `SCHLOSS_WELT` (`data/app/08f-schloesser.js`). Dietriche können brechen, Fehler machen Lärm, jedes Schloss bringt 2 EP und keine eigene Beute. Ob ein magisches Siegel eine Falle trägt, entscheidet der Spielleiter.
+
 ## Nächste Schritte, jeweils nach Freigabe
 
-1. Truhen und Türen der Welt, zuerst an festen Orten. Der Spielleiter erfindet keine Schlösser und öffnet keine.
-2. Eigene Siegel anbinden.
-
-## Offene Entscheidungen
-
-- Sollen Dietriche verschleißen oder brechen?
-- Bekommt ein Schloss von sich aus Beute, oder nur, was der Ort schon hat?
-- Was passiert bei Fehlern an echten Schlössern: nichts, Lärm und Wache, oder eine Falle?
+1. Eigene Siegel anbinden.
