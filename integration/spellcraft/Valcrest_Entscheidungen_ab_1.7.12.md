@@ -2112,3 +2112,44 @@ Dreiundvierzig weitere Bilder (14 von 23:06, 16 von 23:14, 13 von 23:21 aus Nigh
 - Neun gelieferte Bilder sind bis zur Klärung der Nutzungsrechte nicht im Repository (drei signiert, ein Verkaufsfoto eines Drucks, fünf wirken wie gemalte Künstlerbilder).
 
 Selbst festgelegt (bitte prüfen): welches Bild zu welcher Rolle gehört.
+
+## 153 · Der Weg des Lichts (24.12.2026, Autor 23:24: „Paladin ist insgesamt ein sehr besonderer Gang mit spezieller Weiterentwicklung“, Freigabe 23:52, Höhepunkt „Göttliche Reinkarnation“)
+
+Bisher war nur der Fall des Paladins ausgebaut (135, 136, 140, 143). Jetzt hat auch der treue Paladin einen eigenen Weg.
+
+- **Die Eidnacht:** Wer auf Stufe 5 Paladin wählt, wacht zuerst drei Stunden in der Kapelle. Die Antworten schlagen nur einen Eid vor; den Eid wählt und spricht der Spieler. Bestehende Paladine behalten alles und können die Nacht nachholen.
+- **Drei Eide:** Schutz (Mut, Standhaftigkeit), Gerechtigkeit (Gerechtigkeit, Weisheit), Gnade (Mitgefühl, Opfer). Jeder hat eine eigene Aura und eine Kraft, die einmal je Kampf wirkt.
+- **Vier Stufen:** Das erste Licht · Die geweihte Waffe · Der Bann · Göttliche Reinkarnation. Ab Stufe II zählen gelebte Tugend und eine bestandene Prüfung in der Geschichte.
+- **Der Exorzismus** ist die Prüfung der dritten Stufe. Er folgt dem bisher ungenutzten Regelkern `exorcism.mjs`: Hinsehen, Vorbereiten (kostet ein Weihwasser), Standhalten, beim Namen rufen und Versiegeln (die beiden vorhandenen Kirchenspiele, mittlere Stufe), Bleiben (an einem anderen Tag).
+- **Göttliche Reinkarnation:** Fällt der Held, steht er einmal je Tag wieder auf. Das Licht trifft Gegner in der Nähe, und drei Runden trägt er die Lichtgestalt.
+- **Nach der Umkehr:** Wer seinen Eid niedergelegt hatte und als Büßer zurückkam, beginnt mit einer neuen Eidnacht. Er wird mit seinen Narben wiedergeboren, der Gezeichneten Gestalt.
+- Ab Phase 3 der Krise ruht der ganze Weg. Wer den Eid niederlegt, verliert ihn. Der Spielleiter vergibt weder Stufen noch Kräfte.
+- **Behoben:** Der Blutritter fand beim Kampf für andere nie Zeugen, weil die Anwesenden unter einem anderen Namen gespeichert sind.
+- Regelkern `integration/squire/lichtweg.mjs`, Spielteil `data/app/08g-lichtweg.js`, gespeichert unter `S.lanze.licht`. `admin_dev` kann die Stufe setzen.
+
+Selbst festgelegt (bitte prüfen):
+- Schwellen: Durchschnitt der beiden Eid-Tugenden 60, 70 und 80; für Stufe IV zusätzlich alle sechs Tugenden im Schnitt 70.
+- Heilige Magie +5 % je Stufe ab II; geweihte Waffe +1W4, +1W6, +1W8 Licht.
+- Auren (4 Mana, Radius Stufe + 1): Schutz −1 je Stufe auf Angriffe der Gegner, Gerechtigkeit 15 % je Stufe Markiert, Gnade 1 LP je Stufe und Runde.
+- Kräfte: „Bis hierher“ 10 + 5 je Stufe Schild und Zurückdrängen; „Das Urteil“ (2 + Stufe)W8 Licht, gegen Untote, Verfluchte und Markierte die Hälfte mehr; „Handauflegen“ 8 + 6 je Stufe LP und ein Zustand endet.
+- Reinkarnation: 50 % LP, 4W8 Licht in drei Feldern, Geblendet; Lichtgestalt +3 Waffenschaden und 40 % gegen Zustände. Gezeichnet: 35 % LP, +5 Waffenschaden, 3 LP je Treffer.
+- Alle Texte.
+
+Tests: `lichtweg.test.mjs`, `squire-lichtweg-browser.cjs` (echte Züge mit ersetztem Modell, 320 und 390 Pixel, iPad).
+
+## 154 · Jägerhandwerk (25.12.2026, Freigabe des Autors 24.12., 23:52 und 23:59: „die 15 durchgehen … Wie du vorgeschlagen hast“)
+
+Von 15 ungenutzten Regeldateien des Knappenmoduls werden elf genutzt und vier gelöscht. Dieses Paket schließt fünf an; `exorcism.mjs` steckt schon in 153. Alles gilt nur für Knappen auf dem Pfad der Jagd.
+
+- **Beute** (`wild-hunting`): Erlegte Tiere lassen sich am selben Tag einmal zerlegen, für Leder, Wildfleisch, Horn und Sehnen. Untote, Konstrukte, Geister und Menschen nie.
+- **Fährten** (`tracking-planner`): Einmal am Tag suchen. Der Wurf entscheidet, ob man nur die Richtung oder auch das Tier erkennt. Fährten verblassen nach sechs Stunden. Am Ende kann man das Tier beobachten, jagen oder ziehen lassen.
+- **Lager** (`survival-planner`): Im Hain ein Lager bauen und dort sicher schlafen. Abgekochtes Wasser erlaubt eine zweite kurze Rast, geprüftes Wildfleisch wird zur Feldration. Es gibt keinen Hunger- oder Durstbalken.
+- **Kreaturenkunde** (`bestiary-learning`): Wer ein Tier beobachtet hat, trifft solche Tiere 10 % härter. Wesen des Bestiariums kann der Jäger jetzt auch ohne die Rüstung B17 untersuchen (Art 5 %, Schwachstelle 10 %; nicht zusätzlich zur Rüstung).
+- **Spezialpfeile** (`bow-special`): Gift, Säure, Fessel und Bann. Schnitzen am Feuer, im Kampf als freie Aktion auflegen. Der Pfeil ist mit dem Schuss verbraucht und wirkt nur bei einem Treffer.
+- **Gelöscht:** `martial-attacks`, `martial-mastery`, `practical-exams-preview`, `reading-skill`.
+- **Offen:** `bow-volley` bleibt vorerst ungenutzt. Pfeilregen und Doppelschuss auf zwei Ziele gibt es im Spiel schon (103, `WMP`).
+- Spielteil `data/app/08h-jaegerhandwerk.js`, gespeichert unter `S.lanze.jagd`.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen oben, die Schwierigkeitsgrade (9 bis 17), Kosten der Pfeile (je drei Stück, höchstens neun je Sorte), Preise von Wildfleisch und Horn, welche Tiere in welchem Bezirk leben, alle Texte.
+
+Tests: `jaegerhandwerk.test.mjs`, `squire-jaegerhandwerk-browser.cjs`.
