@@ -424,7 +424,7 @@ function obscuraModal(){const o=obscura(),it=!o.sold&&o.it&&!rc11Claims().i[o.id
 function offersPanel(){const h=H(),cards=[];
  if((S.rc11Pend||[]).length)cards.push(`<button class="opt" data-a="rc11PickOpen"><span><b>Legendäre Belohnung wählen</b><br><span class="small mute">Ein Questabschluss wartet auf deine Wahl</span></span></button>`);
  if(!S.combat&&S.loc==='gildenring'&&obscuraOpen())cards.push(`<button class="opt" data-a="obscuraOpen"><span><b>Midnight Obscura</b><br><span class="small mute">Nachtmarkt im alten Zollhof · bis zum Morgengrauen</span></span></button>`);
- cards.push(...pzOffers(),...prologOffers(),...sqOffers(),...acadOffers(),...lzOffers(),...gasseOffers());
+ cards.push(...pzOffers(),...prologOffers(),...sqOffers(),...acadOffers(),...lzOffers(),...gasseOffers(),...rolleOffers());
  cards.push(...devOffers());
  if(typeof spellcraftNexusHere==='function'&&spellcraftNexusHere())cards.push('<button class="opt" data-a="spellcraftNexusOpen"><span><b>Arcane Nexus</b><br><span class="small mute">Forschungsauftrag und Runentafeln</span></span></button>');
  if(typeof spellcraftResearchEntryAvailable==='function'&&spellcraftResearchEntryAvailable())cards.push(`<button class="opt" data-a="spellcraftResearchOpen"><span><b>Forschungswerkstatt</b><br><span class="small mute">Unterricht und Versuche beim anwesenden Lehrmeister</span></span></button>`);
@@ -1005,6 +1005,7 @@ function devOffers(){if(!devIsHero()||S.combat)return[];const ok=S.mature;
   `<button class="opt" data-a="devPruegel"><span><b>Testaufgabe: Prügeln</b><br><span class="small mute">admin_dev · Schlägerei in einem zufälligen Ortsteil</span></span></button>`,
   `<button class="opt" data-a="devPruegel" data-v="schleich"><span><b>Testaufgabe: Anschleichen</b><br><span class="small mute">admin_dev · unentdeckt in einen Kampf gehen</span></span></button>`,
   `<button class="opt" data-a="lampeTest"><span><b>Testaufgabe: Die siebte Lampe</b><br><span class="small mute">admin_dev · Nebengeschichte mit der Rektorin von vorn</span></span></button>`,
+  `<button class="opt" data-a="rolleTest"><span><b>Testaufgabe: Ausweichrolle</b><br><span class="small mute">admin_dev · alle drei Stufen</span></span></button>`,
   `<button class="opt" data-a="tascheTest"><span><b>Testaufgabe: Taschendiebstahl</b><br><span class="small mute">admin_dev · alle drei Schwierigkeiten</span></span></button>`,
   `<button class="opt" data-a="schlossTest"><span><b>Testaufgabe: Schlösser</b><br><span class="small mute">admin_dev · Stifte und Runenkreise in jeder Kombination</span></span></button>`,
   ...(typeof devLehreAllowed==='function'&&devLehreAllowed()?[`<button class="opt" data-a="devLehre"><span><b>Lehre</b><br><span class="small mute">admin_dev · Forschungswerkstätten auswählen</span></span></button>`]:[]),

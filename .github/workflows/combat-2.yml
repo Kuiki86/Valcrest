@@ -92,6 +92,7 @@ jobs:
           node tests/figur-rueckansicht-browser.cjs
           node tests/figur-stoff-vollstaendig-browser.cjs
           node tests/hinterhalt-browser.cjs
+          node tests/combat-ausweichen-browser.cjs
           node tests/taschendiebstahl-browser.cjs
           node --test data/tasche/tasche.test.mjs
   ipad-webkit:
