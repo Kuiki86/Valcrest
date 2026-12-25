@@ -1,5 +1,5 @@
 'use strict';
-/* Verbotene Folianten (decision 156): six books at the crossroads. Text and secrets come from integration/squire/forbidden-folio-content.json,
+/* Verbotene Folianten (decision 159): six books at the crossroads. Text and secrets come from integration/squire/forbidden-folio-content.json,
    rules from integration/squire/folianten.mjs, state in S.folio. Reading is free and neutral; touching what does not belong to the text is not. */
 let FOL=null,folLauf=null;
 const FOL_TURM=[['arkanum',/verboten|bücherturm/]],FOL_HAUS=[['tempel',/haus der abschriften/]];

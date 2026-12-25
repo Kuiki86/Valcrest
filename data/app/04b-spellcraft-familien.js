@@ -59,7 +59,7 @@ function spellcraftDoubleCast(discoveryId,e,cost,variant){const c=C(),I=spellcra
 // Own decoys are used before the game's decoys and vanish after their rounds.
 function spellcraftTakeDecoy(c){if(c?.scConstruct?.decoys>0&&spellcraftConstructActive(c)){c.scConstruct.decoys--;return true}const d=c?.scDouble;if(!d||d.n<=0||spellcraftInNullzone('hero'))return false;d.n--;if(d.n<=0)delete c.scDouble;return true}
 const spellcraftDecoys=c=>spellcraftInNullzone('hero')?0:(c?.scDouble?.n||0)+(c?.scConstruct?.decoys||0);
-function spellcraftVeilBreak(){const c=S?.combat;if(c?.scVeil){delete c.scVeil;clog('Dein Schleier zerreißt, als du handelst.')}}
+function spellcraftVeilBreak(){const c=S?.combat;if(c?.schleich)c.schleich.tat=1;if(c?.scVeil){delete c.scVeil;clog('Dein Schleier zerreißt, als du handelst.')}}
 function spellcraftSceneArea(e){const c=C(),t=target(),I=spellcraftCombatEngines().illusion,q=I.rules['007'][e.rank-1],r=(q.side-1)/2;if(!c?.g||!t)return null;
  const [hx,hy]=c.g.h,dx=Math.sign(t.x-hx),dy=Math.sign(t.y-hy),k=Math.min(q.range,Math.max(0,dHero(t)-1-r));let cx=hx+dx*k,cy=hy+dy*k;
  cx=Math.min(Math.max(cx,r),gW()-1-r);cy=Math.min(Math.max(cy,r),gH()-1-r);if(Math.max(Math.abs(cx-hx),Math.abs(cy-hy))>q.range)return null;

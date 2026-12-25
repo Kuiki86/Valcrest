@@ -51,7 +51,7 @@ const {chromium}=require('playwright');
   assert.deepEqual(r.books,[]);
   await page.evaluate(()=>{S.locationKnowledge={...(S.locationKnowledge||{}),discovered:[...(S.locationKnowledge?.discovered||[]),'ARK-054']}});
   r=await search('arkanum','Verbotener Bücherturm','Ich durchsuche die Regale.');
-  assert.equal(r.books.length,3);assert.equal(r.books[0],'folio-draft-umbrae','one forbidden folio per search (decision 156)');assert.equal(r.books.filter(id=>id.startsWith('book-liber-prohibitus.')).length,2);
+  assert.equal(r.books.length,3);assert.equal(r.books[0],'folio-draft-umbrae','one forbidden folio per search (decision 159)');assert.equal(r.books.filter(id=>id.startsWith('book-liber-prohibitus.')).length,2);
 
   // District libraries, schools and workshops hold single volumes; a book at its own
   // placement ranks before the academy's open shelf.

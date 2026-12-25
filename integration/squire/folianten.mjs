@@ -1,4 +1,4 @@
-// The folios at the crossroads (decision 156): forbidden books that may be read freely. Binds the four book planners to the author's
+// The folios at the crossroads (decision 159): forbidden books that may be read freely. Binds the four book planners to the author's
 // drafted content (forbidden-folio-content.json, unchanged). Pure rules; the host rolls, pays and commits.
 import {createBookCatalog} from './book-catalog.mjs';
 import {createBookCurseTriggerPolicy} from './book-curse-triggers.mjs';
