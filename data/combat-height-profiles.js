@@ -10,7 +10,8 @@ const f=Object.freeze;
 /* z: five rows (y=0 top .. y=4 bottom), one digit per column x=0..4. links: [ax,ay,bx,by,kind]. lurk: raised
    fields where ranged enemies and assassins are placed first. */
 /* material: look of raised fields and connectors (height modules H-001–H-010, Gesamtpaket 08.12.2026); ladder: wood|iron. */
-const L=(id,name,z,links,lurk=[],material="stone",ladder="wood")=>f({id,name,z:f(z),links:f(links.map(l=>f(l))),lurk:f(lurk.map(p=>f(p))),material,ladder});
+/* keep: narrow fields where a single crate would cut off a part of the arena; they stay free like stair ends. */
+const L=(id,name,z,links,lurk=[],material="stone",ladder="wood",keep=[])=>f({keep:f(keep.map(p=>f(p))),id,name,z:f(z),links:f(links.map(l=>f(l))),lurk:f(lurk.map(p=>f(p))),material,ladder});
 const LAYOUTS=f({
  hafen:f([
   L("kaimauer","Kaimauer",["11111","11111","00000","00000","00000"],[[0,1,0,2,"treppe"],[4,1,4,2,"treppe"]],[[1,0],[3,0]]),
@@ -22,10 +23,10 @@ const LAYOUTS=f({
   L("buehne","Bühne",["11000","11000","00000","00000","00000"],[[1,1,1,2,"treppe"],[0,1,0,2,"treppe"]],[[0,0]],"wood"),
   L("brunnenrand","Brunnenrand",["00000","00000","00100","00000","00000"],[[2,2,2,3,"rampe"],[2,2,1,2,"rampe"]])]),
  gosse:f([
-  L("terrassen","Terrassen",["22222","11011","00000","00000","00000"],[[3,1,3,0,"treppe"],[1,2,1,1,"treppe"],[4,2,4,1,"treppe"],[2,1,2,0,"treppe"]],[[0,0],[4,0]]),
-  L("sackgasse","Sackgasse mit Hufeisen",["01110","01010","01010","00000","00000"],[[1,2,1,3,"treppe"],[3,2,3,3,"treppe"]],[[1,0],[2,0],[3,0],[1,1],[3,1]])]),
+  L("terrassen","Terrassen",["22222","11011","00000","00000","00000"],[[3,1,3,0,"treppe"],[1,2,1,1,"treppe"],[4,2,4,1,"treppe"],[2,1,2,0,"treppe"]],[[0,0],[4,0]],"stone","wood",[[1,0]]),
+  L("sackgasse","Sackgasse mit Hufeisen",["01110","01010","01010","00000","00000"],[[1,2,1,3,"treppe"],[3,2,3,3,"treppe"]],[[1,0],[2,0],[3,0],[1,1],[3,1]],"stone","wood",[[0,1],[0,2],[2,2],[4,1],[4,2]])]),
  messing:f([
-  L("laufsteg","Fabrik mit Laufsteg",["22111","10000","00000","00000","00000"],[[0,1,0,0,"treppe"],[4,0,4,1,"treppe"],[0,2,0,1,"treppe"],[1,0,1,1,"leiter"]],[[0,0],[2,0]],"wood","iron"),
+  L("laufsteg","Fabrik mit Laufsteg",["22111","10000","00000","00000","00000"],[[0,1,0,0,"treppe"],[4,0,4,1,"treppe"],[0,2,0,1,"treppe"],[1,0,1,1,"leiter"]],[[0,0],[2,0]],"wood","iron",[[3,0]]),
   L("baustelle","Baustelle mit Gerüst",["00022","00021","00000","00000","00000"],[[4,1,4,0,"treppe"],[4,1,4,2,"rampe"],[3,1,3,2,"leiter"]],[[3,0]],"wood")])
 });
 /* Override profiles that are indoors: no heights there. */
@@ -51,7 +52,7 @@ function build(layout,{random=Math.random,width=5,height=5}={}){
  layout.z.forEach((row,y)=>[...row].forEach((d,x)=>{const v=+d;if(v>0)z[X(x)+","+y]=v;}));
  const raw={z,links:layout.links.map(([ax,ay,bx,by,k])=>({a:[X(ax),ay],b:[X(bx),by],k}))};
  const clean=EV?EV.sanitize(raw,{width,height}):raw;
- return {id:layout.id,name:layout.name,z:clean.z,links:clean.links,lurk:layout.lurk.map(([x,y])=>[X(x),y]),mirrored:m,material:layout.material,ladder:layout.ladder};
+ return {id:layout.id,name:layout.name,z:clean.z,links:clean.links,lurk:layout.lurk.map(([x,y])=>[X(x),y]),keep:layout.keep.map(([x,y])=>[X(x),y]),mirrored:m,material:layout.material,ladder:layout.ladder};
 }
 function pick({district=null,placeName="",profile=null,random=Math.random,width=5,height=5}={}){
  const kind=kindFor({district,placeName,profile});if(!kind)return null;
@@ -64,6 +65,6 @@ function reachable(grid,start,{width=5,height=5,blocked=()=>false}={}){
  for(let y=0;y<height;y++)for(let x=0;x<width;x++)if(!blocked(x,y)&&!seen.has(x+","+y))return false;
  return true;
 }
-function endpoints(p){const s=new Set();for(const l of p?.links||[]){s.add(l.a.join(","));s.add(l.b.join(","));}return s;}
+function endpoints(p){const s=new Set();for(const l of p?.links||[]){s.add(l.a.join(","));s.add(l.b.join(","));}for(const k of p?.keep||[])s.add(k.join(","));return s;}
 return f({version:1,LAYOUTS,INDOOR,kindFor,variant,build,pick,reachable,endpoints});
 });
