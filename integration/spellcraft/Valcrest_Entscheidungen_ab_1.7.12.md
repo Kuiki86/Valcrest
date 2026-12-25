@@ -2304,7 +2304,7 @@ Selbst festgelegt (bitte prüfen): Hofarchiv als Ort der Kronsiegel-Register; La
 
 HN18-S02 bis S04 spielen ebenfalls auf der Reise und hängen nicht mehr an `HAF-018`, `HAF-019` und `HAF-020` (Autor 17:23: „Ja“). Die drei Orte bleiben auf der Karte.
 
-Offen: Versorgungsgang, Versorgungsausgang, Untersuchungszimmer und Protokollzimmer sind erst vorgeschlagen.
+Versorgungsgang, Versorgungsausgang, Untersuchungszimmer und Protokollzimmer: siehe Entscheidung 167.
 
 Tests: `stadtkarte.cjs`, `akademie-stockwerke.cjs`.
 
@@ -2318,3 +2318,18 @@ Tests: `stadtkarte.cjs`, `akademie-stockwerke.cjs`.
 Selbst festgelegt (bitte prüfen): Küche, Speisesaal, Rüstwerkstatt, Hauptmannszimmer und Kartenraum der Kaserne; Archiv, Schreibstube und Verwahrraum des Gerichts. Sie haben keine eigenen Namen auf der Karte.
 
 Tests: `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.
+
+## 167 · Vier Räume der Akademie für den Novizen-Akt (25.12.2026, Freigabe des Autors 17:23: „Ja“)
+
+Vier gezeichnete Räume ohne eigene Aufgabe haben jetzt Namen, Einrichtung und ihre Szene. Kein Raum ist umgezogen.
+
+- **`ARK-110` Versorgungsgang** (−1, HN02-S02), vorher Fassraum am Verteilerraum: Leitungen mit blauem Licht, Nischen, Pfützen, Laufzettel und Werkzeug.
+- **`ARK-111` Versorgungsausgang** (−1, HN07-S04), vorher Vorratsraum im Westen: Gitter und Gang nach draußen, Karrenspuren, Abschalthebel.
+- **`ARK-112` Untersuchungszimmer** (+1, HN02-S03), vorher Raum im Norden: zwei Liegen mit Sichtschutz, Kräuter, Waschschale.
+- **`ARK-113` Protokollzimmer** (+1, HN05-S05), vorher zweiter Seminarraum: Messstreifen, Regale mit Kopien, zwei Uhren. Der Seminarraum im Westen bleibt `ARK-027`.
+
+Alle vier sind im Nebel, bis die Szene gespielt oder der Raum entdeckt ist.
+
+Selbst festgelegt (bitte prüfen): der Gang hinter dem Gitter und wohin er führt; das Wachkonstrukt aus HN07-S04 steht nicht auf der Karte.
+
+Test: `stadtkarte.cjs`.
