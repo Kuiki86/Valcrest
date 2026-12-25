@@ -601,7 +601,7 @@ button.ilink:focus-visible{outline:2px solid #7ff3e8;outline-offset:2px;border-r
 @keyframes implode{0%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(.2)}}
 @keyframes flick{50%{filter:brightness(1.6) hue-rotate(-15deg)}}
 @keyframes flashw{0%,100%{filter:none}40%{filter:brightness(1.22) saturate(.85)}}
-@keyframes lunge{0%,100%{transform:none}40%{transform:translate(14px,-12px) scale(1.06)}}
+@keyframes btRolle{0%{transform:none}12%{transform:translateY(5%) scale(1.06,.92)}50%{transform:translateY(-46%) rotate(calc(var(--rolle,360deg)*.5))}88%{transform:translateY(0) rotate(var(--rolle,360deg)) scale(1.05,.93)}100%{transform:rotate(var(--rolle,360deg))}}.bt-tok.rolle .bt-por{animation:btRolle .62s ease-in-out}@media (prefers-reduced-motion:reduce){.bt-tok.rolle .bt-por{animation:none}}@keyframes lunge{0%,100%{transform:none}40%{transform:translate(14px,-12px) scale(1.06)}}
 @keyframes elunge{0%,100%{transform:none}40%{transform:translate(-10px,14px) scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.bt-el,.bt-stage.flashw,.bt-hero.lunge .bt-por,.bt-foe.elunge .bt-img{animation:none;display:none}}
 .bt-el.spr{border-radius:0;background:var(--m) center/contain no-repeat;mix-blend-mode:screen;filter:drop-shadow(0 0 6px var(--c))}
@@ -1852,6 +1852,7 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/app/08i-taschendiebstahl.js" data-vc-release-source></script>
 <script src="data/app/08j-folianten.js" data-vc-release-source></script>
 <script src="data/app/08k-siebte-lampe.js" data-vc-release-source></script>
+<script src="data/app/08l-ausweichrolle.js" data-vc-release-source></script>
 <script src="data/app/08m-vertrag.js" data-vc-release-source></script>
 <script src="data/app/09-start.js" data-vc-release-source></script>
 </body>
