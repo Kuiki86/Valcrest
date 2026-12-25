@@ -2137,6 +2137,41 @@ Selbst festgelegt (bitte prüfen):
 
 Tests: `lichtweg.test.mjs`, `squire-lichtweg-browser.cjs` (echte Züge mit ersetztem Modell, 320 und 390 Pixel, iPad).
 
+## 156 · Blickrichtung und Anschleichen (24.12.2026, Autor 23:41 und 23:48)
+
+- **Pfeil am Boden:** Jeder Kämpfer zeigt, wohin er schaut (rot Gegner, gelb ahnungslose Gegner, türkis der Held, grün Verbündete).
+- **Blickrichtung des Helden:** Er schaut in Laufrichtung. Feld gedrückt halten (auch Rechtsklick oder Umschalt+Eingabe) öffnet eine Richtungsrose; auf dem eigenen Feld dreht er sich nur um.
+- **Von hinten** (gerade oder schräg): Vorteil auf Waffenangriffe. Ein Nahkämpfer im Rücken des Helden trifft mit +2, nicht zusätzlich zum Flankieren.
+- **Wer sieht, dreht sich mit.** Den Rücken zeigen nur ahnungslose, betäubte, gefrorene, geblendete oder mit einem Verbündeten beschäftigte Gegner.
+- **Unentdeckt in den Kampf:** unsichtbar (Schleierzauber) oder getarnt (letzte Probe war eine gelungene Heimlichkeitsprobe). Der Held läuft dann ohne Grenze. Auf jedem Feld neben einem Gegner würfelt dieser auf Wahrnehmung; bemerkt er etwas, beginnt der Kampf mit Initiative. Ein Angriff beginnt ihn ebenfalls, danach sind die Gegner am Zug.
+- **Schwierigkeit der Wahrnehmung:** 10 + Heimlichkeit, getarnt +3, unsichtbar +5 + Rang, Dunkelheit +2. Im Rücken oder geblendet würfelt der Gegner mit Nachteil.
+
+Vom Umsetzer gewählt, bitte prüfen: alle Zahlen; +1W6 für den unentdeckten Stich in den Rücken; Tränke verraten den Helden nicht; „Davonschleichen“ ohne Probe, wenn niemand daneben steht.
+
+## 157 · Taschendiebstahl (24.12.2026, Autor 23:41: „wie bei Kingdom Come: Deliverance 2“)
+
+- **Zwei Teile:** Gedrückt halten sammelt Zeit, das Opfer wird dabei misstrauisch. Danach Dinge von der Scheibe holen und vor Ablauf der Zeit durch die Öffnung hinaus.
+- **Verzahnung wie beim Schlösserknacken:** Fingerfertigkeit greift schneller, Heimlichkeit hält das Opfer länger arglos, Wahrnehmung zeigt Nachbarplätze. Federgriff, Schattengang und Falsches Spiel (eine Ausrede) wirken mit.
+- **Talente und Zauber wie bei den Schlössern (152):** Schlossgespür ertastet je Rang mehr Plätze (III kennt alle), Schattenschritt hält je Rang ruhiger, Straßenzunge kennt eine weitere Ausrede. Die Zeitschleife (4 Mana, 6 Sekunden) dehnt die Zeit, der Schleierzauber hält das Opfer 35 % länger arglos.
+- **Mutter Rattes Glöckchenpuppe** zählt als Lektion „Federgriff“; gewürfelt werden darf weiterhin.
+- **Echter Griff:** einmal am Tag in Gosse, Hafen und Messingviertel, drei Schwierigkeiten. Erwischt: Fahndung +5, +8 oder +12, keine Beute.
+
+Fehler behoben: Gassenschule, Gelegenheitsjob, Dächerrennen, Grube, Würfeln und Tagesangebote wurden beim Schlafen nie zurückgesetzt und gingen nur einmal im ganzen Spiel.
+
+Vom Umsetzer gewählt, bitte prüfen: Beutewerte, Fahndung, ein Versuch am Tag, Beute wird bei Hehler Nix sofort zu Kupfer.
+
+## 158 · Treppen, Rampen und Leitern in der Schrägsicht des Felds (25.12.2026, Autor 00:05 und 06:57)
+
+- 20 eigene Bilder (Treppe, Rampe, Leiter), in Blender modelliert und mit genau der Projektion des Kampffelds gerendert. Farbe und Kontrast sind an die Podeste angeglichen.
+- Die flache Treppe (eine Ebene) ist nur eine halbe Kachel lang. Rampen und die Treppe über zwei Ebenen füllen eine Kachel.
+- Leitern stehen nur noch an hohen Kanten, also bei zwei Ebenen Unterschied. Wo bisher eine Leiter eine Ebene überbrückte, steht jetzt eine Treppe.
+- Aufgänge werden in der Tiefenreihenfolge der Kacheln gezeichnet: Was weiter hinten steht, wird von vorderen Podesten und Treppen verdeckt.
+- Die Leiter beendet weiterhin die Bewegung. Podeste bleiben unverändert.
+
+Vom Umsetzer gewählt, bitte prüfen: neue hohe Kanten mit Leiter in Frachtstapel, Wehrgang, Fabrik mit Laufsteg und Baustelle; keine Leiter mehr an Kaimauer, Terrassen und Sackgasse, weil es dort keine freie hohe Kante gibt.
+
+Werkzeug: `tools/aufgaenge-3d`.
+
 ## 154 · Jägerhandwerk (25.12.2026, Freigabe des Autors 24.12., 23:52 und 23:59: „die 15 durchgehen … Wie du vorgeschlagen hast“)
 
 Von 15 ungenutzten Regeldateien des Knappenmoduls werden elf genutzt und vier gelöscht. Dieses Paket schließt fünf an; `exorcism.mjs` steckt schon in 153. Alles gilt nur für Knappen auf dem Pfad der Jagd.

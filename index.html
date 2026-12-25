@@ -643,6 +643,9 @@ button.ibtn:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;bord
 .gt i{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-78%)}
 .gd{width:42%;height:70%;background:linear-gradient(90deg,#6e4a26,#9a6b3a 50%,#5a3a1c);border:1.5px solid #3a240e;border-radius:3px;box-shadow:0 4px 0 #2a1a0a}
 .gf{width:30%;height:66%;border-radius:40%/18%;background:linear-gradient(90deg,#7a2a12,#c25a24 50%,#6a2410);border:1.5px solid #3a1408;box-shadow:inset 0 -6px 0 #0003,inset 0 6px 0 #0003}
+.bk{position:absolute;z-index:9;pointer-events:none;width:var(--gt-w,20%);height:var(--gt-h,18.5%);transform:translate(-50%,-50%)}.bk.big{width:calc(var(--gt-w,20%)*2);height:calc(var(--gt-h,18.5%)*2)}.bk svg{display:block;width:100%;height:100%;overflow:visible}.bk path{fill:#ff7a68;stroke:#1a0f0a;stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke;paint-order:stroke}.bk-held path{fill:#5ff0de}.bk-freund path{fill:#7be08f}.bk.ahnungslos path{fill:#ffd27a}.bk.oben{z-index:40}
+.gb,.gb *{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.rose{position:fixed;inset:0;z-index:400;background:#0407104d;touch-action:none}.rose-in{position:absolute;width:184px;height:184px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#0d1626f2 0 34%,#0d1626b8 60%,#0d162640 100%);border:1px solid #c9a65a;box-shadow:0 0 24px #000c}.rose-m{position:absolute;inset:32%;display:grid;place-items:center;text-align:center;font-size:.66rem;line-height:1.15;color:#e9d6a0;pointer-events:none}.rose .rose-b{all:unset;box-sizing:border-box;position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;cursor:pointer}.rose-b path{fill:#5ff0de;stroke:#1a0f0a;stroke-width:2.4;stroke-linejoin:round}.rose .rose-b.an,.rose .rose-b:focus-visible,.rose .rose-b:hover{background:#5ff0de40;box-shadow:0 0 0 2px #5ff0de}
+.sl-box{border:1px solid #6b7fae;border-radius:10px;background:#141a2add;padding:8px 10px;margin:0 0 8px}.sl-box p{margin:0 0 6px;font-size:.9rem;line-height:1.4}.sl-box .row{display:flex;gap:8px;margin:0}.sl-box .row button{flex:1;min-height:44px;margin:0}
 .bt-tok{all:unset;box-sizing:border-box;position:absolute;width:calc(12% * var(--gt-k,1));aspect-ratio:1;transform:translate(-50%,-78%);transition:left .45s ease,top .45s ease;cursor:pointer;display:block}
 .bt-tok.big{width:calc(20% * var(--gt-k,1))}
 .bt-tok .bt-img,.bt-tok .bt-por{display:block;width:100%!important;aspect-ratio:1;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 2px #8a6d3b,0 6px 10px #000c}
@@ -859,11 +862,9 @@ button.pri:disabled,.tut-b:disabled{opacity:.5}
 .bt-tok::before{content:"";position:absolute;left:50%;bottom:-6%;width:86%;height:30%;transform:translate(-50%,0);border-radius:50%;background:radial-gradient(closest-side,#000b,#0004 60%,#0000);z-index:-1;pointer-events:none}
 /* Raised blocks and connectors cast a soft shadow onto the lower ground. */
 .gzb.gzm,.gzk{filter:drop-shadow(8px 6px 6px #0006)}
-/* Stairs/ramps (Integrationsaudit 08.12.2026): 624x624 canvas = one field wide, foot = centre of the base diamond
-   (67.1 % small, 64.4 % large); the art uses 156 px per level, the board 140 px, hence scaleY(.9) around the foot. */
-.gzk-step{width:var(--gt-w,20%);aspect-ratio:1/1;transform-origin:50% 67.1%;transform:translate(-50%,-67.1%) scaleY(.9)}
-.gzk-step.gzk-r2{transform-origin:50% 64.4%;transform:translate(-50%,-64.4%) scaleY(.9)}
-.gzk-ladder{width:calc(var(--gt-w,20%)*.25);height:calc(var(--gt-h,18.5%)*1.1);transform:translate(-50%,-86.4%)}
+/* Stairs, ramps and ladders (25.12.2026, tools/aufgaenge-3d): rendered with the board's own 2:1 projection. The picture is 1.25 fields
+   wide, the centre of the field lies at 70 % of its height, one level is .45 field heights - no scaling needed. */
+.gzk-step{width:calc(var(--gt-w,20%)*1.25);aspect-ratio:1/1;transform:translate(-50%,-70%)}
 .gzc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;font-size:clamp(11px,3vw,16px);line-height:1;font-weight:700;color:#ffe4ae;text-shadow:0 0 3px #000,0 1px 2px #000;pointer-events:none}
 .gzc-leiter{letter-spacing:-1px}
 #gzTip{position:fixed;z-index:9999;transform:translate(-50%,calc(-100% - 6px));max-width:70vw;padding:5px 9px;border:1px solid #a48b61;border-radius:6px;background:#171c24f2;color:#efe6d2;font-size:13px;line-height:1.35;text-align:center;pointer-events:none;box-shadow:0 4px 14px #0009;opacity:0}
@@ -1828,6 +1829,7 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/app/04e-spellcraft-rituale.js" data-vc-release-source></script>
 <script src="data/app/04f-spellcraft-auren.js" data-vc-release-source></script>
 <script src="data/app/04g-fusionszauber.js" data-vc-release-source></script>
+<script src="data/app/04h-hinterhalt.js" data-vc-release-source></script>
 <script src="data/app/05-orte-darstellung.js" data-vc-release-source></script>
 <script src="data/app/06-nebengeschichten-raetsel.js" data-vc-release-source></script>
 <script src="data/app/07-systeme-klang.js" data-vc-release-source></script>
@@ -1840,6 +1842,7 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/app/08f-schloesser.js" data-vc-release-source></script>
 <script src="data/app/08g-lichtweg.js" data-vc-release-source></script>
 <script src="data/app/08h-jaegerhandwerk.js" data-vc-release-source></script>
+<script src="data/app/08i-taschendiebstahl.js" data-vc-release-source></script>
 <script src="data/app/09-start.js" data-vc-release-source></script>
 </body>
 </html>
