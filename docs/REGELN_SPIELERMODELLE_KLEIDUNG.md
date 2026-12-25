@@ -1,6 +1,6 @@
 # Regeln: Spielermodelle in neuer Kleidung
 
-Ziel: Das Modell bleibt zu 100 % gleich, nur die Kleidung wechselt. Werkzeug: `tools/figuren/kleide.py`, die einzelnen Kleider stehen in `tools/figuren/stuecke.py`, die Meisterroben in `tools/figuren/roben.py`, Novizen- und Adeptenroben in `tools/figuren/einfach.py`.
+Ziel: Das Modell bleibt zu 100 % gleich, nur die Kleidung wechselt. Werkzeug: `tools/figuren/kleide.py`, die einzelnen Kleider stehen in `tools/figuren/stuecke.py`, die Meisterroben in `tools/figuren/roben.py`, Novizen- und Adeptenroben in `tools/figuren/einfach.py`, die Kleider der zweiten Heldin in `tools/figuren/zweite.py`.
 
 ## 1. Das Modell wird nie gezeichnet
 
@@ -38,6 +38,7 @@ Zuerst A, dann B, dann C. Frei erfundene Schnitte ohne gemalte Vorlage gibt es n
 4. Das Kleid folgt dem Körper, nie umgekehrt. Ist es zu eng, wird das Kleid weiter.
 5. Löcher, die eine entfernte Hand oder ein Zopf der Vorlage hinterlässt, werden als Stoff gemalt: dunkles Futter mit weichen Falten, Saum fortgesetzt oder die andere Hälfte des Kleids gespiegelt.
 6. Ein offener Ausschnitt bekommt ein Hemd oder einen Einsatz.
+7. Von der ersten auf die zweite Heldin: Die fertige Robe wird mit gemeinsamen Passpunkten angepasst (schmalere Taille, kürzere Beine, engerer Stand). Die Schuhe der Vorlage fallen am Saum weg, dahinter kommen ihre eigenen Stiefel. Wo der Zopf lag, wird die andere Hälfte gespiegelt und an die Nähte angeschmiegt.
 
 ## 5. Licht und Stoff
 
@@ -74,9 +75,9 @@ Das Werkzeug bricht ab, wenn eine der ersten drei Prüfungen scheitert.
 
 ## 9. Was fehlt (Stand 25.12.2026)
 
-1. Zweite Heldin: `robe_a`, `kampfmagier`, `erzmagier` (Weg A). `robe_m` ist fertig.
+1. Zweite Heldin: Grundbilder und Schulroben vollständig.
 2. Mann: `rc11_b02` bis `rc11_b24` (Weg A). `rc11_b01` ist fertig.
 3. Festkleidung `gar_01` bis `gar_16` für alle drei Modelle: 48 Bilder, davon fertig `gar_01_m` und `gar_03_w` (Wege B und C).
 4. Schulroben der ersten Heldin: vollständig, 19 Schulen mit je drei Rängen.
-5. Schulroben des Manns und der zweiten Heldin.
-6. Rückansichten.
+5. Schulroben des Manns.
+6. Rückansichten (vorerst zurückgestellt).
