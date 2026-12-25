@@ -1,4 +1,4 @@
-// The painted hero moves (decision 163). Every figure of the game stands in the same pose on a 2:3 sheet, so one skeleton fits every armour:
+// The painted hero moves (decision 164). Every figure of the game stands in the same pose on a 2:3 sheet, so one skeleton fits every armour:
 // the sheet is laid over a fine net, the net follows the bones, and each pose is painted once into a small sheet of frames.
 const TAU=Math.PI*2,mix=(a,b,t)=>a+(b-a)*t,weich=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
 export const BLATT=[256,384];

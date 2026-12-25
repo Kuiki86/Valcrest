@@ -2242,7 +2242,24 @@ Selbst festgelegt (bitte prüfen): Ebenen für Stellen ohne eigenen Raum (Versor
 
 Test: `akademie-stockwerke.cjs`.
 
-## 162 · Ausweichen gegen Kraftangriffe (25.12.2026, Autor 11:45: „Bei Kraft angriffen soll sie wirken“)
+## 162 · Die siebte Lampe (25.12.2026, Freigabe des Autors 12:21 „Ja“ zum Entwurf und 14:32 „Ja“ zum Einbau; Schächte 14:34)
+
+Nebengeschichte A06 mit Rektorin Maelis: Sie öffnet mit dem Helden das versiegelte Geschoss −2 (145). Freiwillig, für alle Herkünfte, ab Stufe 8.
+
+- **Das Spiel führt die Geschichte.** Schlüsselszenen erscheinen im Wortlaut des Entwurfs, die Schritte stehen als Karte unter der Geschichte. Der Spielleiter erzählt nur, was der Held dazwischen frei tut; er kann sie weder starten noch weiterschalten noch beenden.
+- **Ablauf:** Auftrag, zwei Quellen zum Warum (je Herkunft eine sichere), wer oben an der Tür bleibt, das Siegel (Runenkreise oder Probe), der Umgang, vier Zellen, der Kristall, das Klopfen, drei Enden. Reicht der Sand nicht oder ist die Anlage nicht entlastet, folgt der Notschluss; alle kommen heraus.
+- **Last am Kristall:** 84 Teile, höchstens 20 je Leitung, jede beruhigte Zelle nimmt 12 weg. Der Spieler sieht vorher, ob es hält.
+- **Spiegelrätsel:** echte Optik. Ein Spiegel vertauscht vorn und hinten, nicht links und rechts.
+- **Unerklärt bleiben** im Spiel der Schacht, das rote Siegel, zwei Zellen und wer klopft.
+- **Karte:** Der Auftrag macht die Siegelkammer bekannt, das offene Siegel das Geschoss −2. Bei „Neu verschlossen“ und „Notschluss“ ist es danach gesperrt.
+- **Für später (Autor 14:34):** Der Schacht ist eine der neun Anschlussstellen aus H33 und H38, je Bezirk eine. Vom Autor genannt: Lebensbaum im Hain, Palast, Hextech-Kraftwerk. Liste und Vorschläge im Questentwurf.
+- Regeln und Texte `data/lampe/lampe.js`, Spielteil `data/app/08k-siebte-lampe.js`, gespeichert unter `S.sq.q.A06.h`. `admin_dev` kann sie von vorn starten.
+
+Selbst festgelegt (bitte prüfen): alle Minuten und Schwierigkeiten (12 bis 15), Belohnung 170 bis 190 EP und Ansehen 4 bis 6, „Aurelias Absage“ (+1 Konzentration) ab zwei beruhigten Zellen; vertraut ist, wer mindestens 30 Beziehung hat und erwachsen ist; Fehlversuche kosten fünf Minuten; ältere Helden im dritten Akt haben zehn Tage, bevor Maelis allein handelt; alle Texte.
+
+Tests: `data/lampe/lampe.test.cjs`, `siebte-lampe-browser.cjs`.
+
+## 163 · Ausweichen gegen Kraftangriffe (25.12.2026, Autor 11:45: „Bei Kraft angriffen soll sie wirken“)
 
 - Die Ausweichchance (höchstens 35 %) gilt jetzt auch für den **angekündigten Kraftangriff** der Bosse. Reihenfolge wie beim normalen Angriff: Trugbild, Trefferwurf gegen RK, dann Ausweichen. Gelingt es, gibt es keinen Schaden, die Ladung ist verbraucht, und Wirkungen „nach dem ersten Ausweichen“ lösen aus.
 - Scheitert schon der Trefferwurf, heißt es nun „verfehlt“ statt „du weichst knapp aus“, im Kampfprotokoll und in der Meldung an den Dungeonmaster.
@@ -2251,9 +2268,9 @@ Test: `akademie-stockwerke.cjs`.
 
 Test: `tests/combat-ausweichen-browser.cjs`.
 
-## 163 · Ausweichrolle (25.12.2026, Autor 11:51: „das Talent ausweichrolle das vor ausweichen wirken kann wenn links oder rechts ein freies feld ist“)
+## 164 · Ausweichrolle (25.12.2026, Autor 11:51: „das Talent ausweichrolle das vor ausweichen wirken kann wenn links oder rechts ein freies feld ist“)
 
-- **Wirkung:** Trifft ein Fernangriff oder Magie aus der Ferne, wird zuerst die Rolle geprüft, danach das normale Ausweichen (162). Gelingt sie, geht der Angriff ins Leere und die Figur springt ein Feld quer zur Schusslinie. Ist links und rechts kein Feld frei, gibt es keinen Wurf.
+- **Wirkung:** Trifft ein Fernangriff oder Magie aus der Ferne, wird zuerst die Rolle geprüft, danach das normale Ausweichen (163). Gelingt sie, geht der Angriff ins Leere und die Figur springt ein Feld quer zur Schusslinie. Ist links und rechts kein Feld frei, gibt es keinen Wurf.
 - **Chance:** 15, 25 und 40 %, jeweils − 2 × RK der getragenen Rüstung. Schild, Schmuck, Geschick, Echos und andere RK-Boni zählen nicht. Der Wert der Rüstung enthält ihren eigenen Seltenheitsbonus.
 - **Lernen:** nur beim Lehrer, mit Zeit und dem Ausweichspiel. Knappe und Novize lernen bei Kira Falkenaug am Kronhügel, das Gossenkind bei Krähe Lin in der Gosse. Grübeln, Stufenaufstieg, Entdeckungen und der Dungeonmaster können das Talent nicht vergeben oder erhöhen.
 - **Ausweichspiel** (`data/rolle`): Zwei Armbrüste und eine Hextech-Linse zielen mit, bis sie schießen. Erst dann steht die Bahn fest, und man rollt nach links oder rechts. Stufe II bringt Magie auf zwei Bahnen, Finten und Zangenangriffe, Stufe III Doppelschüsse. Es gibt immer einen Ausweg.
@@ -2269,4 +2286,4 @@ Selbst festgelegt (bitte prüfen):
 - Brennende oder angekündigte Bodenfelder gelten nicht als frei. Sind beide Seiten frei, rollt der Held vom nächsten Nahkämpfer weg. Die Rolle löst keinen Gelegenheitsangriff aus und verbraucht keine Bewegung. Betäubt oder gefroren geht sie nicht.
 - Eine gelungene Rolle zählt für Wirkungen „nach dem ersten Ausweichen“.
 
-Spielteil `data/app/08k-ausweichrolle.js`. Tests: `rolle.test.mjs`, `ausweichrolle-browser.cjs`.
+Spielteil `data/app/08l-ausweichrolle.js`. Tests: `rolle.test.mjs`, `ausweichrolle-browser.cjs`.

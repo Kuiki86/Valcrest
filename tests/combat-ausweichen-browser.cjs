@@ -1,5 +1,5 @@
 'use strict';
-// Decision 162: dodging also answers the announced boss power attack. A failed attack roll is a miss, not a dodge.
+// Decision 163: dodging also answers the announced boss power attack. A failed attack roll is a miss, not a dodge.
 const assert=require('node:assert/strict');
 const pw=require('playwright');
 const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html';

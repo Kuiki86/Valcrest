@@ -1,4 +1,4 @@
-// View of the dodge roll lesson (decision 163). It draws the real state of the round in rolle.mjs and decides nothing.
+// View of the dodge roll lesson (decision 164). It draws the real state of the round in rolle.mjs and decides nothing.
 // Seen from the practice engines: the player's own painted hero stands opposite in the yard and rolls aside (figur.mjs).
 import {STEP,BAHNEN,ROLLZEIT,PAUSE,HERZEN,ROEM,STUFEN,runde,rolle,schritt,nebenbahn} from './rolle.mjs';
 import {male,zeige} from './figur.mjs';

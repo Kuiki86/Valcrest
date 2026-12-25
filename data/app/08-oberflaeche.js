@@ -1053,6 +1053,8 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'libOpen':void libOpen(ds.v);return;
  case 'libFinish':libFinish();return;
  case 'folio':folAct(ds.v,ds.id);return;
+ case 'lampe':lampeAct(ds.v);return;
+ case 'lampeTest':lampeTest();return;
  case 'bookChapter':bookChapter(ds.v);return;
  case 'devManuscriptFinish':devManuscriptFinish();return;
  case 'bet':U.bet=+ds.v;modal(casinoModal());return;

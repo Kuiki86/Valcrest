@@ -1,7 +1,7 @@
-/* ============ Ausweichrolle (Entscheidung 163) ============
+/* ============ Ausweichrolle (Entscheidung 164) ============
  * Ein Talent, das nur ein Lehrer beibringt: Gegen Fernkampf und Magie rollt sich der Held auf ein freies Feld links oder rechts von der Schusslinie.
  * Regeln und Zahlen in data/rolle/rolle.mjs, Ansicht der Lektion in data/rolle/rolle-ansicht.mjs. Der Wurf kommt nach dem Trefferwurf
- * und vor dem Ausweichen (heldWeichtAus, Entscheidung 162). */
+ * und vor dem Ausweichen (heldWeichtAus, Entscheidung 163). */
 TALENTS.ausweichrolle={n:'Ausweichrolle',o:'lehrer',lehrer:true,sk:[],v:'Nicht dem Pfeil hinterher. Zur Seite, bevor er ankommt.',d:'Rollt sich im Kampf vor Fernkampf und Magie auf ein freies Feld zur Seite.'};
 const ROLLE_CHANCE=Object.freeze([0,15,25,40]),ROLLE_LEKTIONEN=Object.freeze([0,1,2,3]),ROLLE_ROEM=['I','II','III'];
 // nur die getragene Rüstung selbst zählt, nicht Schild, Schmuck, Geschick oder andere Boni

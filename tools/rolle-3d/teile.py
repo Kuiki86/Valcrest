@@ -1,4 +1,4 @@
-# Props of the dodge roll lesson (decision 163), modelled and rendered with Blender as a Python package (bpy 5).
+# Props of the dodge roll lesson (decision 164), modelled and rendered with Blender as a Python package (bpy 5).
 # python teile.py <out> [name ...]   SPP=64 GR=560
 import bpy,bmesh,math,os,sys
 from mathutils import Vector,Matrix
