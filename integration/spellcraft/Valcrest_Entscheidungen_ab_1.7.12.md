@@ -2361,3 +2361,14 @@ Die Subklasse Eldritch-Paktierer bekommt den Pakt, der ihr den Namen gibt. Ander
 Selbst festgelegt (bitte prüfen): alle Zahlen (2W6 LP, Wahrnehmung −1 je Stufe, 30 Tage, +5 auf eine Probe am Tag, Sprung bis 3 Felder, +5 Korruption); mindestens drei Tage zwischen zwei Fragen; die Gaben von Zähler und Lauschender wirken von selbst beim ersten passenden Wurf; nach einem beendeten Vertrag gibt es keinen zweiten; Götternamen und „Schläfer“ sind als Namen gesperrt; ruht der Vertrag nach der Frist, ruhen Preis und Gabe; die Szene mit dem Handschuh (Stufe 11) und alle Antworten der Wesen.
 
 Tests: `data/vertrag/vertrag.test.cjs`, `vertrag-browser.cjs`.
+
+## 170 · admin_dev wählt seine Stufe (25.12.2026, Autor 21:52: „Ja genau so“)
+
+- „Testaufgabe: Stufe wählen“ hebt den Testhelden um 1, um 5 oder auf eine Wunschstufe. Andere Helden sehen sie nicht, und die Funktion tut bei ihnen nichts.
+- Es ist der echte Stufenaufstieg: Attributpunkte, Kerne, Pfad und Subklasse kommen mit und warten auf der Heldenseite.
+- Nur aufwärts, weil sich vergebene Punkte nicht sauber zurücknehmen lassen. Nicht im Kampf und nicht in einer offenen Szene.
+- Die Testaufgaben „Die siebte Lampe“ und „Der Vertrag mit der Tiefe“ steigen auf demselben Weg auf, statt nur die Zahl zu setzen.
+
+Selbst festgelegt (bitte prüfen): höchstens Stufe 30.
+
+Test: `admin-stufe-browser.cjs`.
