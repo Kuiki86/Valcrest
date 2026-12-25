@@ -42,10 +42,10 @@ function sqFinish(id,key,ch){const q=SQ[id],x=sqQ(id);if(!q||!x||x.ph==='ende')r
  ch.push([q.n+' – '+e.n,1]);S.memory.push(`Tag ${S.day}: Nebengeschichte „${q.n}“ endete: ${e.n}.`);const Z=SQS();if(Z.foc===id){Z.foc=null;Z.heat=0}return true}
 function sqAbort(id,ch){const q=SQ[id],x=sqQ(id);if(!q||!x||x.ph!=='aktiv')return;x.ph='abgebrochen';x.td=S.day;if(q.x&&q.x.f){sqWs(q.x.w);sqNpcSet(q.x.npc)}const Q=(S.quests||[]).find(z=>z.id==='sq_'+id);if(Q){Q.done=true;Q.goal='Abgebrochen. '+(q.x&&q.x.f||'')}ch.push([q.n+': abgebrochen',0]);const Z=SQS();if(Z.foc===id){Z.foc=null;Z.heat=0}}
 /* NPC-Autonomie: Nicht begonnene Geschichten schreiten mit dem Akt eigenständig fort (nie im Prolog) */
-function sqAuto(ch){if(inPrologue())return;const Z=SQS(),a=actNo();Z.ad=Z.ad||{};for(let i=1;i<=a;i++)if(!Z.ad[i])Z.ad[i]=S.day;for(const q of SQD.q){if(Z.q[q.id]||!q.x||!q.x.f||(q.x.a||9)>a||!sqGate(q))continue;if(q.x.tage&&S.day<(Z.ad[q.x.a]||S.day)+q.x.tage)continue;Z.q[q.id]={ph:'autonom',st:0,log:[],t:S.day,td:S.day};sqWs(q.x.w);sqNpcSet(q.x.npc);if(sqMine(q))ch&&ch.push(['Die Welt dreht sich weiter: '+q.n,0])}}
+function sqAuto(ch){if(inPrologue())return;if(typeof lampeRuf==='function')lampeRuf(ch);const Z=SQS(),a=actNo();Z.ad=Z.ad||{};for(let i=1;i<=a;i++)if(!Z.ad[i])Z.ad[i]=S.day;for(const q of SQD.q){if(Z.q[q.id]||!q.x||!q.x.f||(q.x.a||9)>a||!sqGate(q))continue;if(q.host)(Z.hs=Z.hs||{})[q.id]??=S.day;/* a story added later still waits for older heroes */if(q.x.tage&&S.day<Math.max(Z.ad[q.x.a]||S.day,Z.hs?.[q.id]||0)+q.x.tage)continue;Z.q[q.id]={ph:'autonom',st:0,log:[],t:S.day,td:S.day};sqWs(q.x.w);sqNpcSet(q.x.npc);if(sqMine(q))ch&&ch.push(['Die Welt dreht sich weiter: '+q.n,0])}}
 function sqApply(j,ch){const Z=SQS();Z.n=(Z.n||0)+1;if(Z.heat>0)Z.heat--;if(!Z.heat)Z.foc=null;
  let L=j.neben;if(L&&!Array.isArray(L))L=[L];
- for(const o of(L||[]).slice(0,3)){if(!o||typeof o!=='object')continue;const id=String(o.id||'').toUpperCase(),q=SQ[id];if(!q||!sqMine(q))continue;
+ for(const o of(L||[]).slice(0,3)){if(!o||typeof o!=='object')continue;const id=String(o.id||'').toUpperCase(),q=SQ[id];if(!q||!sqMine(q))continue;if(q.host){if(sqQ(id)?.ph==='aktiv'&&o.notiz){const y=sqQ(id);y.log.push(String(o.notiz).slice(0,100));if(y.log.length>6)y.log.shift()}continue}/* led by the game itself: the narrator neither starts nor moves it */
   let x=sqQ(id);if(!x){if((!sqAvail(q)&&!o.start)||!sqGate(q))continue;x=sqStart(id,ch)}if(x.ph!=='aktiv')continue;
   Z.foc=id;Z.heat=5;const cur=sqCurSt(id);if(cur&&U.sqScene===cur.id&&!x.sc.includes(cur.id))x.sc.push(cur.id);
   if(o.stufe){let ni=-1;if(o.stufe==='weiter')ni=sqNx(q,x);else ni=q.st.findIndex(t=>t.id===String(o.stufe));const okF=q.frei&&ni>0&&ni!==x.st&&!(x.dn||[]).includes((q.st[ni]||{}).id);if((okF||ni>x.st)&&ni<q.st.length){if(q.frei){x.dn=x.dn||[];if(!x.dn.includes(q.st[x.st].id))x.dn.push(q.st[x.st].id)}const nst=q.st[ni];if((nst.a||0)<=sqAct()){x.st=ni;ch.push([q.n+': '+nst.n,1]);sqQuestNote(id,nst.n)}else{x.st=ni;ch.push([q.n+': ruht bis Akt '+nst.a,0])}}}
@@ -77,12 +77,12 @@ function sqPrompt(){if(!S||!S.hero)return'';const Z=SQS(),a=sqAct(),out=[];
    let t=`AKTIVE NEBENGESCHICHTE [${foc}] „${q.n}“ – Stufe ${x.st+1}/${q.st.length} „${st.n}“${st.z?': '+st.z:''}${st.w?' (Wege: '+st.w+')':''}.
 Wahrheit (nur DM, nicht vorwegnehmen): ${q.kern}
 Regeln: ${q.regel}${sv?`\n${q.sec.t} (fest, nie ändern): ${sv.n} – ${sv.t} Hinweise: ${sv.h.join(' | ')}${sv.x?'; falsche Fährte: '+sv.x:''}`:''}${x.log.length?'\nBisher: '+x.log.join(' · '):''}
-Mögliche Enden: ${ens}${S.mature?'':' (keine Romanze, Jugendmodus)'}${sqPlus(foc,q,x,st)}${sqNx(q,x)>=q.st.length?'\nLetzte Stufe: Wenn sie erzählt ist, beende die Geschichte mit dem passenden Ende.':''}`;
+Mögliche Enden: ${ens}${S.mature?'':' (keine Romanze, Jugendmodus)'}${q.host?lampeDM():sqPlus(foc,q,x,st)}${!q.host&&sqNx(q,x)>=q.st.length?'\nLetzte Stufe: Wenn sie erzählt ist, beende die Geschichte mit dem passenden Ende.':''}`;
    const sc=(SQD.sc[st.id]||[])[0];if(sc&&!x.sc.includes(st.id)){t+=`\nSCHLÜSSELSZENE „${sc.t}“ (Autorenvorlage; Wortlaut möglichst übernehmen, an Perspektive, Anwesende und bisherige Entscheidungen anpassen, keine Gefühle des Spielers festlegen):\n${sc.x.slice(0,1400)}`;U.sqScene=st.id}
    out.push(t)}
   else out.push(`[${foc}] „${q.n}“ ruht bis ${st.a?'Akt '+st.a:'später'}.`)}
  const oth=Object.entries(Z.q).filter(([id,x])=>x.ph==='aktiv'&&id!==foc&&SQ[id]).slice(0,3).map(([id,x])=>{const st=sqCurSt(id);return`[${id}] ${SQ[id].n}: ${sqStOk(SQ[id],st)?'Stufe '+(x.st+1)+' „'+st.n+'“':'ruht bis Akt '+st.a}`});if(oth.length)out.push('Weitere laufende Nebengeschichten: '+oth.join('; '));
- let hook=null;if(!foc&&Z.n%3===0){const c=SQD.q.filter(sqAvail).sort((p,q)=>((q.loc||[]).includes(S.loc))-((p.loc||[]).includes(S.loc))||(p.akt||0)-(q.akt||0));hook=c[0]||null;if(hook)out.push(`Möglicher Aufhänger (nur wenn es natürlich passt, nie drängen): [${hook.id}] „${hook.n}“ – ${hook.trig}`)}
+ let hook=null;if(!foc&&Z.n%3===0){const c=SQD.q.filter(q=>!q.host&&sqAvail(q)).sort((p,q)=>((q.loc||[]).includes(S.loc))-((p.loc||[]).includes(S.loc))||(p.akt||0)-(q.akt||0));hook=c[0]||null;if(hook)out.push(`Möglicher Aufhänger (nur wenn es natürlich passt, nie drängen): [${hook.id}] „${hook.n}“ – ${hook.trig}`)}
  if(!out.length)return'';
  if(foc||hook)out.push('Melde Nebengeschichten im JSON als "neben":{"id":"K01","start":true,"stufe":"weiter","notiz":"≤80 Zeichen, was geschah","ende":"<Ende-Schlüssel>|abgebrochen","npc":{"<npc-id>":"tot|verschwunden|abwesend|verletzt|lebt"},"weiss":{"<npc-id>":"Fakt, den nur diese Figur kennt"},"geruecht":"…"'+(foc&&SQ[foc].v?',"zust":{"<Zustand>":"<Wert>"}':'')+(foc&&SQ[foc].exp?',"vertrauen":{"kaspar":1},"besitz":{"<Gegenstand>":"held|<npc-id>"}':'')+'} – nur bei tatsächlichem Fortschritt; Stufen nur nacheinander'+(foc&&SQ[foc].frei?' (hier: Quellen-Stufen in beliebiger Reihenfolge per Stufen-ID)':'')+'. NPC-IDs: '+[...new Set([...(foc?SQ[foc].npc:[]),...(hook?hook.npc:[])])].join(', '));
  return'\nNEBENGESCHICHTEN (eigenständig; lösen keine Hauptstory-Geheimnisse auf, keine Andeutung des Drahtziehers)\n'+out.join('\n')}
@@ -96,7 +96,7 @@ function sqPlus(id,q,x,st){const out=[];const o=H().origin;
  const pl=pzStLine(id,st);if(pl)out.push(pl);
  return out.length?'\n'+out.join('\n'):''}
 /* Angebote & Übersicht */
-function sqOffers(){if(S.combat||!S.hero)return[];const c=SQD.q.filter(sqAvail).filter(q=>(q.loc||[]).includes(S.loc)).sort((a,b)=>(b.gate?1:0)-(a.gate?1:0)).slice(0,2);
+function sqOffers(){if(S.combat||!S.hero)return[];const c=SQD.q.filter(sqAvail).filter(q=>!q.host&&(q.loc||[]).includes(S.loc)).sort((a,b)=>(b.gate?1:0)-(a.gate?1:0)).slice(0,2);
  return c.map(q=>`<button class="opt" data-a="sqGo" data-v="${q.id}"><span><b>◆ ${esc(q.n)}</b><br><span class="small mute">${esc(q.trig)}</span></span></button>`)}
 function sqCard(){if(!S.sq&&!SQD.q.some(sqMine))return'';/* inkl. gemeinsamer Abenteuer */const Z=SQS();const mine=Object.entries(Z.q).filter(([id])=>SQ[id]&&sqMine(SQ[id]));
  const ws=Object.entries(Z.ws).filter(([k,v])=>v&&SQD.ws[k]).map(([k,v])=>`<span class="chip ${v>0?'good':'bad'}">${SQD.ws[k][0]}: ${v<0?SQD.ws[k][1]:SQD.ws[k][2]}</span>`).join(' ');
