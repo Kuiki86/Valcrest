@@ -1732,6 +1732,8 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 :is(.wrap,#modal) .opt:disabled{opacity:.8}:is(.wrap,#modal) .opt:disabled .chk{color:#ff9d8f}:is(.wrap,#modal) .opt:disabled :is(svg,img){opacity:.6}
 @media(max-width:899px){.hdr.kompakt{--cityH:62px}.hdr.kompakt:not(.stuck) .v2-hero{min-height:56px;padding:4px 12px 4px 8px}.hdr.kompakt:not(.stuck) .v2-por{width:48px;height:48px;margin:-2px 0}.hdr.kompakt:not(.stuck) .m-date{display:none}.hdr.kompakt:not(.stuck) .m-loc+.m-sep{display:inline}}
 #mbox>h3{margin-top:18px}
+/* Preise und Kosten behalten ihre Breite, der Text daneben bricht um (sonst ragt der Preis über den Kartenrand). */
+:is(.wrap,#modal) .opt:not(.op)>.chk{flex:none;max-width:50%;white-space:normal;text-align:right}
 
 /* Stadtkarte (data/locations/stadtkarte.js) */
 .vk{--pg:#efe3c4;--ik:#33231a}.vk .vk-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.vk .vk-bar input[type=search]{flex:2 1 150px;min-width:0}.vk .vk-bar select{flex:1 1 130px;min-width:0}.vk .vk-bar label{display:inline-flex;gap:6px;align-items:center;margin-right:10px}.vk .vk-bar input[type=checkbox]{width:18px;height:18px}
