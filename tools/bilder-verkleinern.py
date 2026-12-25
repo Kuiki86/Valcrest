@@ -3,11 +3,12 @@
 
 Verlustfreie WebP und PNG aus img/ und assets/ werden als WebP (Qualität 90, Transparenz verlustfrei) gespeichert,
 wenn das mindestens ein Viertel spart und die Abweichung klein bleibt (PSNR ab 32 dB, bei hoher Stufe ab 31, sonst bleibt das Original). Oberflächenbilder werden zusätzlich auf das Dreifache ihrer größten
-Anzeigegröße begrenzt. assets/ui_v2/books bleibt unberührt (Prüfsummen).
+Anzeigegröße begrenzt. assets/ui_v2/books bleibt unberührt (Prüfsummen), ebenso die Figuren aus tools/figuren:
+sie sind verlustfrei, damit das Spielermodell Punkt für Punkt gleich bleibt (docs/REGELN_SPIELERMODELLE_KLEIDUNG.md).
 
 Aufruf: python3 tools/bilder-verkleinern.py [--schreiben]   (ohne Schalter: nur Bericht)
 """
-import glob, io, os, sys
+import glob, io, os, re, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image
@@ -17,6 +18,7 @@ MAX = [('assets/ui_v2/imported/qa3/button_send', 480), ('assets/ui_v2/imported/q
 
 
 MIN_PSNR = 32
+FIGUREN = {f'img/{n}.webp' for d in ('stuecke', 'roben') for n in re.findall(r"'(char_\w+)':(?:dict|robe_w)\(", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figuren', d + '.py'), encoding='utf8').read())}
 
 
 def psnr(a, b):
@@ -54,7 +56,7 @@ def one(f):
 def main():
     write = '--schreiben' in sys.argv
     files = sorted(f for d in ('img', 'assets') for e in ('webp', 'png') for f in glob.glob(f'{d}/**/*.{e}', recursive=True)
-                   if not f.startswith('assets/ui_v2/books/') and 'vorschau' not in f and 'beispiel' not in f)
+                   if not f.startswith('assets/ui_v2/books/') and 'vorschau' not in f and 'beispiel' not in f and f not in FIGUREN)
     n = before = after = 0
     with ProcessPoolExecutor() as ex:
         for f, old, b in ex.map(one, files, chunksize=4):
