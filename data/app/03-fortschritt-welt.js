@@ -1625,6 +1625,7 @@ function gasseOffers(){if(!gosseL()||S.combat)return[];const G=GA(),o=[],m=S.min
  const b=(v,t,d,st)=>`<button class="opt" data-a="ga" data-v="${v}"${st?` style="${st}"`:''}><span><b>${t}</b><br><span class="small mute">${d}</span></span></button>`;
  if(G.meal!==S.day&&G.rank<2)o.push(S.loc==='gosse'?b('essen','Suppenküche','Eine Stunde anstehen, dafür umsonst · gegen Hunger'):b('essenKauf','Brot und Suppe kaufen','8 Kupfer · gegen Hunger'));
  if(S.loc==='hafen'&&!f.gaJob&&m>=360&&m<1080)o.push(b('hafen','Hafenarbeit','Säcke schleppen · 4 Stunden · Athletik · gut bezahlt'));
+ {const t=tascheKnopf();if(t)o.push(t)}
  if(S.loc!=='gosse')return o;
  if(season()===3&&!G.decke)o.push(b('decke','Wolldecke für den Verschlag','1 Silber · schützt vor eisigen Nächten'));
  if(!f.gaJob&&m>=420&&m<1200){o.push(b('bote','Botengang','2 Stunden · Athletik · ein paar Kupfer'));o.push(b('betteln','Betteln am Lumpenmarkt','1 Stunde · Auftreten'));if(G.ruf>=10)o.push(b('hehler','Hehlerware für Hehler Nix ausliefern','2 Stunden · Heimlichkeit · riskant, gut bezahlt'))}
@@ -1635,7 +1636,7 @@ function gasseOffers(){if(!gosseL()||S.combat)return[];const G=GA(),o=[],m=S.min
  if(gTournDay()&&(m>=1080||m<120)&&!(S.gturn&&S.gturn.day===S.day&&S.gturn.done))o.push(b('turnier','Nacht der Ratten',S.gturn&&S.gturn.day===S.day?'Grubenfinale wartet':'Dächerrennen, dann Grubenfinale aller Banden','border-color:var(--gold)'));
  return o}
 function gaJob(n,min,sk,dc,pay,fail,txt){const h=H(),f=S.flags;f.gaJob=1;advMin(min);const r=check(sk,SK[sk],dc);const cu=r.ok?pay:fail;h.cu+=cu;S.log.push({who:'roll',text:`${txt}: ${r.txt}`,ok:r.ok});S.log.push({who:'sys',text:`${n}: ${r.ok?'gut gemacht':'mühsam'} – du verdienst ${fm(cu)}.`});return r}
-function gaSchoolModal(){const G=GA();return`<h2>Gassenschule</h2><p class="small mute">Drei gelungene Lektionen bringen einen Trick. Ein Trick pro Tag.</p><div class="opts">${Object.entries(TRICKS).map(([k,t])=>G.tricks[k]?`<div class="card small"><b>✓ ${t[0]}</b> · ${t[1]}</div>`:`<button class="opt" data-a="ga" data-v="lekt:${k}"><span><b>${t[0]}</b> bei ${t[1]} (${G.prog[k]||0}/3)<br><span class="small mute">${esc(t[3])} · Probe ${t[2]}</span></span></button>`).join('')}</div>${schlossSchule()}<button class="ghost" data-a="close">Schließen</button>`}
+function gaSchoolModal(){const G=GA();return`<h2>Gassenschule</h2><p class="small mute">Drei gelungene Lektionen bringen einen Trick. Ein Trick pro Tag.</p><div class="opts">${Object.entries(TRICKS).map(([k,t])=>G.tricks[k]?`<div class="card small"><b>✓ ${t[0]}</b> · ${t[1]}</div>`:`<button class="opt" data-a="ga" data-v="lekt:${k}"><span><b>${t[0]}</b> bei ${t[1]} (${G.prog[k]||0}/3)<br><span class="small mute">${esc(t[3])} · Probe ${t[2]}</span></span></button>`).join('')}</div>${tascheSchule()}${schlossSchule()}<button class="ghost" data-a="close">Schließen</button>`}
 function gaWuerfelModal(){const h=H(),G=GA();return`<h2>Würfeln im Ersoffenen Kater</h2><p class="small mute">Zwei Würfel gegen den Wirt, Einsatz 20 Kupfer. Gezinkt gewinnst du sicher – wenn dich niemand erwischt.</p><div class="opts"><button class="opt" data-a="ga" data-v="w:ehrlich" ${h.cu>=20?'':'disabled'}><span><b>Ehrlich würfeln</b></span></button><button class="opt" data-a="ga" data-v="w:gezinkt" ${h.cu>=20?'':'disabled'}><span><b>Gezinkte Würfel</b><br><span class="small mute">Probe Fingerfertigkeit${G.tricks.falsch?' (Falsches Spiel: leichter)':''} · erwischt: Ärger</span></span></button></div><button class="ghost" data-a="close">Schließen</button>`}
 function gaAct(v){const G=GA(),h=H(),f=S.flags;if(U.busy||S.combat)return;const ch=[];
  if(v==='essen'||v==='essenKauf'){if(v==='essenKauf'){if(h.cu<8){toast('Zu wenig Geld.');return}h.cu-=8;advMin(30)}else advMin(60);G.meal=S.day;G.hunger=0;S.boni=(S.boni||[]).filter(b=>!(b.d==='tag'&&['STR','GES'].includes(b.k)&&b.v<0));toast('Satt');save();render();return}
@@ -1980,7 +1981,7 @@ function vcFolioMount(q){
    placement shows at most three covers; reading is neutral: no EP, spell, quest or
    research unlock. Placements are matched on the district and the scene place. */
 const LIB_BASE='data/books/bibliotheca-valcrestis/';
-const LIB_SERIES=Object.freeze({'chronica-magorum':{n:'Chronica Magorum',bg:'#1c2b4f',fg:'#e0bd63',sig:'✦'},'liber-prohibitus':{n:'Liber Prohibitus',bg:'#2b0c12',fg:'#c8414a',sig:'✕'},'chronica-obscura':{n:'Chronica Obscura',bg:'#1d2e26',fg:'#b8955c',sig:'☾'},'herbarium-valcrestis':{n:'Herbarium Valcrestis',bg:'#344b35',fg:'#cdb47c',sig:'❦'},'bestiarium-valcrestis':{n:'Bestiarium Valcrestis',bg:'#354332',fg:'#d8c395',sig:'♞'}});
+const LIB_SERIES=Object.freeze({'chronica-magorum':{n:'Chronica Magorum',bg:'#1c2b4f',fg:'#e0bd63',sig:'✦'},'liber-prohibitus':{n:'Liber Prohibitus',bg:'#2b0c12',fg:'#c8414a',sig:'✕'},'chronica-obscura':{n:'Chronica Obscura',bg:'#1d2e26',fg:'#b8955c',sig:'☾'},'herbarium-valcrestis':{n:'Herbarium Valcrestis',bg:'#344b35',fg:'#cdb47c',sig:'❦'},'bestiarium-valcrestis':{n:'Bestiarium Valcrestis',bg:'#354332',fg:'#d8c395',sig:'♞'},'verbotene-folianten':{n:'Verbotene Folianten',bg:'#1b1420',fg:'#b59ad6',sig:'◈'}});
 // Open shelves of the academy library; the forbidden tower and sealed stock are excluded.
 const LIB_ARK_SHELF=['arkanum',/^(?!.*(verboten|bücherturm|versiegelt)).*(bibliothek|lesesaal|archivstelle)/];
 // Alchemy kitchens and sick rooms exist in several districts ('*' = every district).
@@ -2047,7 +2048,7 @@ function libEditionsLoad(){
  })().catch(e=>{console.warn('Sonderausgaben nicht geladen',String(e))}).finally(()=>{libEditionsRun=null});
 }
 setTimeout(libEditionsLoad,0); // ready before the first search; retried there if it failed
-function libGet(id){return LIB_BY[id]||libEditions?.by[id]||null}
+function libGet(id){return LIB_BY[id]||FOL_BY[id]||libEditions?.by[id]||null}
 const libEdKey=b=>'book:hero:'+b.id+':'+b.ed.rewards[0].kind+':'+b.ed.rewards[0].id;
 const libEdDone=b=>rc11Known('mastery',libEdKey(b));
 const libEdOwned=b=>{const h=H(),k=b.ed.rewards[0].id;return h.echoes.includes(k)||(h.echoBook||[]).includes(k)};
@@ -2064,13 +2065,14 @@ function libGateOpen(id){try{return (S.locationKnowledge?.discovered||[]).includ
 function libHere(){const ort=vcPlace();if(!ort)return [];return LIB_BOOKS.map(b=>{if(b.g&&!libGateOpen(b.g))return null;const hit=b.p.filter(([d,rx])=>(d==='*'||d===S.loc)&&rx.test(ort));return hit.length?{b,pr:hit.some(s=>s!==LIB_ARK_SHELF)?0:1}:null}).filter(Boolean)}
 // Unread before read, then least often offered, then catalogue order. Deterministic,
 // so the prompt hint and the shown covers agree for the same turn.
-function libPick(){const eds=libEdHere().map(b=>b.id),read=S.libRead||{},seen=S.libSeen||{};return libHere().map((h,i)=>({...h,i})).sort((x,y)=>(read[x.b.id]?1:0)-(read[y.b.id]?1:0)||x.pr-y.pr||(seen[x.b.id]||0)-(seen[y.b.id]||0)||x.i-y.i).map(x=>x.b.id).reduce((o,id)=>o.length<3?[...o,id]:o,eds)}
+function libPick(){const fol=folHere(),eds=libEdHere().map(b=>b.id),read=S.libRead||{},seen=S.libSeen||{};return libHere().map((h,i)=>({...h,i})).sort((x,y)=>(read[x.b.id]?1:0)-(read[y.b.id]?1:0)||x.pr-y.pr||(seen[x.b.id]||0)-(seen[y.b.id]||0)||x.i-y.i).map(x=>x.b.id).concat(fol.slice(1)).reduce((o,id)=>o.length<3?[...o,id]:o,[...eds,...fol.slice(0,1)])}
 function libFind(a){return libSearchIntent(a)?libPick():[]}
-function libDM(a){try{const ids=libFind(a);if(!ids.length)return'';return '\n\nBÜCHERFUND (vom Spiel festgelegt): Sucht die Figur hier, findet sie genau diese Bücher: '+ids.map(id=>{const b=libGet(id);return (b.ed?'eine seltene alte Abschrift von ':'')+'„'+b.t+'“ ('+LIB_SERIES[b.s].n+')'}).join(', ')+'. Erwähne den Fund kurz. Erfinde keine weiteren Titel, keinen Inhalt und keine Belohnung; das Spiel zeigt die Bücher selbst zum Lesen an.'}catch(_){return''}}
+function libDM(a){return libFundDM(a)+folPrompt()}
+function libFundDM(a){try{const ids=libFind(a);if(!ids.length)return'';return '\n\nBÜCHERFUND (vom Spiel festgelegt): Sucht die Figur hier, findet sie genau diese Bücher: '+ids.map(id=>{const b=libGet(id);return (b.ed?'eine seltene alte Abschrift von ':'')+'„'+b.t+'“ ('+LIB_SERIES[b.s].n+')'}).join(', ')+'. Erwähne den Fund kurz. Erfinde keine weiteren Titel, keinen Inhalt und keine Belohnung; das Spiel zeigt die Bücher selbst zum Lesen an.'}catch(_){return''}}
 function libRecord(e,a,ch){const ids=libFind(a);if(!ids.length||!e)return;e.books=ids;S.libSeen=S.libSeen||{};for(const id of ids)S.libSeen[id]=(S.libSeen[id]||0)+1;ch.push(['Bücher entdeckt: '+ids.length,1])}
 // Pictogram covers by the author (assets/ui_v2/book-covers/<Reihe>_<Band>.svg).
 function libCoverSrc(b){return 'assets/ui_v2/book-covers/'+LIB_SERIES[b.s].n.replace(' ','_')+'_'+b.n+'.svg'}
-function libCoversHtml(ids){if(!libEditions&&ids?.some(id=>!LIB_BY[id]))void libEditionsLoad();const list=(ids||[]).filter(libGet).slice(0,3);if(!list.length)return'';return '<div class="libshelf" role="list" aria-label="Gefundene Bücher">'+list.map(id=>{const b=libGet(id),s=LIB_SERIES[b.s],read=b.ed?libEdDone(b):S.libRead?.[id];return '<button type="button" role="listitem" class="libcover'+(b.ed?' rare':'')+(read?' read':'')+'" data-a="libOpen" data-v="'+esc(id)+'" aria-label="Buch öffnen: '+esc(b.t)+(b.ed?', alte Abschrift':'')+' ('+esc(s.n)+', Band '+esc(b.n)+')"><img src="'+esc(libCoverSrc(b))+'" alt="" width="84" height="116" decoding="async"><span class="lc-t">'+esc(b.t)+'</span>'+(read?'<span class="lc-read">gelesen</span>':b.ed?'<span class="lc-read lc-rare">alte Abschrift</span>':'')+'</button>'}).join('')+'</div>'}
+function libCoversHtml(ids){if(!libEditions&&ids?.some(id=>!LIB_BY[id]&&!FOL_BY[id]))void libEditionsLoad();const list=(ids||[]).filter(libGet).slice(0,3);if(!list.length)return'';return '<div class="libshelf" role="list" aria-label="Gefundene Bücher">'+list.map(id=>{const b=libGet(id),s=LIB_SERIES[b.s],read=b.ed?libEdDone(b):S.libRead?.[id];return '<button type="button" role="listitem" class="libcover'+(b.ed?' rare':'')+(read?' read':'')+'" data-a="libOpen" data-v="'+esc(id)+'" aria-label="Buch öffnen: '+esc(b.t)+(b.ed?', alte Abschrift':'')+' ('+esc(s.n)+', Band '+esc(b.n)+')"><img src="'+esc(libCoverSrc(b))+'" alt="" width="84" height="116" decoding="async"><span class="lc-t">'+esc(b.t)+'</span>'+(read?'<span class="lc-read">gelesen</span>':b.ed?'<span class="lc-read lc-rare">alte Abschrift</span>':'')+'</button>'}).join('')+'</div>'}
 function libAllowed(){return U.screen==='game'&&!!S&&!S.combat&&!S.suspendedCombat&&!U.busy&&!U.play&&!S.rc11Narrative?.vision}
 function vcBookCurrent(q){if(!q)return false;if(q.kind==='admin-manuscript')return devManuscriptCurrent(q);return q.kind==='library'&&U.book===q&&U.view==='book'&&q.owner===S&&libAllowed()}
 // Chapters are "##"; the Obscura volumes have a single "##" volume line and "###" chapters.
@@ -2090,8 +2092,8 @@ async function libOpen(id){
  if(U.view==='story'){U.storyY=scrollY;nfiPush('tab')}
  U.view='book';U.book=q;render();scrollTo(0,0);
  try{
-  const [r]=await Promise.all([fetch(new URL(LIB_BASE+b.f,document.baseURI)),libEditionsLoad()]);if(!r.ok)throw Error('LIB_HTTP');
-  const text=await r.text();if(!/^\uFEFF?# /.test(text))throw Error('LIB_CONTENT');
+  let text;if(b.fol)text=await folText(id);else{const [r]=await Promise.all([fetch(new URL(LIB_BASE+b.f,document.baseURI)),libEditionsLoad()]);if(!r.ok)throw Error('LIB_HTTP');text=await r.text()}
+  if(!/^\uFEFF?# /.test(text))throw Error('LIB_CONTENT');
   const {front,chapters}=libParse(text,b.t);if(!chapters.length)throw Error('LIB_EMPTY');
   if(b.ed?.afterword)chapters.push({id:'nachwort',title:b.ed.afterword.title,text:'# '+b.ed.afterword.title+'\n'+b.ed.afterword.text}); // only in the old copy
   if(!vcBookCurrent(q))return;
@@ -2118,6 +2120,7 @@ function libView(q){
 // Status line under the reader: progress and completion of a special edition, or on the
 // ordinary volume the rumour that one exists.
 function libStatusHtml(q){
+ if(FOL_BY[q.id])return folStatusHtml(q);
  const b=libGet(q.id),row=x=>'<div class="row noprint" data-lib-status>'+x+'</div>';
  if(!b.ed){const e=Object.values(libEditions?.by||{}).find(e=>e.ed.titleId===b.id);return e&&!libEdDone(e)&&!libEdOwned(e)?row('<span class="small mute">'+esc(e.ed.rumor)+'</span>'):''}
  const n=q.manuscript.chapters.length,read=libEdChapters(q).length,done=libEdDone(b),own=!done&&libEdOwned(b);

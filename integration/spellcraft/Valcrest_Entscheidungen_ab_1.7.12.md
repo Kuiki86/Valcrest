@@ -2088,7 +2088,7 @@ Löst das Versprechen der Subklasse und den Auftrag aus 111 und 144 ein.
 
 Selbst festgelegt (bitte prüfen): Bindung 10 zu Beginn, +5 bis +8 durch Pflege, +2 durch einen Sieg; der Bär schlägt mit 2W6 statt 3W6, weil er schützt; der Falke hat 10 LP und 1W4 und markiert jede dritte, ab Bindung 50 jede zweite Runde; die Schwellen der Fähigkeiten.
 
-## 151 · Mehr Gesichter für Leute und Gegner (24.12.2026, Autor 20:32: „Hier noch ein paar poraits für dien encounter oder personen von Valcrest“)
+## 151b · Mehr Gesichter für Leute und Gegner (24.12.2026, Autor 20:32: „Hier noch ein paar poraits für dien encounter oder personen von Valcrest“)
 
 Benannte Figuren haben fast alle ein eigenes Porträt. Die vom Autor gelieferten Bilder sind deshalb weitere Gesichter für Rollen, die sich bisher ein Bild teilten (`img/<bild>_2.webp`, `_3.webp`, 384 × 384, auf den Kopf zugeschnitten).
 
@@ -2100,7 +2100,7 @@ Benannte Figuren haben fast alle ein eigenes Porträt. Die vom Autor gelieferten
 
 Selbst festgelegt (bitte prüfen): welches Bild zu welcher Rolle gehört.
 
-## 152 · Mehr Gesichter, zweite Runde (24.12.2026, Autor 23:06: „Wieder ein paar portraits … für gegner und charaktere von valcrest“)
+## 152b · Mehr Gesichter, zweite Runde (24.12.2026, Autor 23:06: „Wieder ein paar portraits … für gegner und charaktere von valcrest“)
 
 Dreiundvierzig weitere Bilder (14 von 23:06, 16 von 23:14, 13 von 23:21 aus NightCafe) nach dem Muster von 151; laut Autor mit KI erzeugt.
 
@@ -2137,6 +2137,41 @@ Selbst festgelegt (bitte prüfen):
 
 Tests: `lichtweg.test.mjs`, `squire-lichtweg-browser.cjs` (echte Züge mit ersetztem Modell, 320 und 390 Pixel, iPad).
 
+## 156 · Blickrichtung und Anschleichen (24.12.2026, Autor 23:41 und 23:48)
+
+- **Pfeil am Boden:** Jeder Kämpfer zeigt, wohin er schaut (rot Gegner, gelb ahnungslose Gegner, türkis der Held, grün Verbündete).
+- **Blickrichtung des Helden:** Er schaut in Laufrichtung. Feld gedrückt halten (auch Rechtsklick oder Umschalt+Eingabe) öffnet eine Richtungsrose; auf dem eigenen Feld dreht er sich nur um.
+- **Von hinten** (gerade oder schräg): Vorteil auf Waffenangriffe. Ein Nahkämpfer im Rücken des Helden trifft mit +2, nicht zusätzlich zum Flankieren.
+- **Wer sieht, dreht sich mit.** Den Rücken zeigen nur ahnungslose, betäubte, gefrorene, geblendete oder mit einem Verbündeten beschäftigte Gegner.
+- **Unentdeckt in den Kampf:** unsichtbar (Schleierzauber) oder getarnt (letzte Probe war eine gelungene Heimlichkeitsprobe). Der Held läuft dann ohne Grenze. Auf jedem Feld neben einem Gegner würfelt dieser auf Wahrnehmung; bemerkt er etwas, beginnt der Kampf mit Initiative. Ein Angriff beginnt ihn ebenfalls, danach sind die Gegner am Zug.
+- **Schwierigkeit der Wahrnehmung:** 10 + Heimlichkeit, getarnt +3, unsichtbar +5 + Rang, Dunkelheit +2. Im Rücken oder geblendet würfelt der Gegner mit Nachteil.
+
+Vom Umsetzer gewählt, bitte prüfen: alle Zahlen; +1W6 für den unentdeckten Stich in den Rücken; Tränke verraten den Helden nicht; „Davonschleichen“ ohne Probe, wenn niemand daneben steht.
+
+## 157 · Taschendiebstahl (24.12.2026, Autor 23:41: „wie bei Kingdom Come: Deliverance 2“)
+
+- **Zwei Teile:** Gedrückt halten sammelt Zeit, das Opfer wird dabei misstrauisch. Danach Dinge von der Scheibe holen und vor Ablauf der Zeit durch die Öffnung hinaus.
+- **Verzahnung wie beim Schlösserknacken:** Fingerfertigkeit greift schneller, Heimlichkeit hält das Opfer länger arglos, Wahrnehmung zeigt Nachbarplätze. Federgriff, Schattengang und Falsches Spiel (eine Ausrede) wirken mit.
+- **Talente und Zauber wie bei den Schlössern (152):** Schlossgespür ertastet je Rang mehr Plätze (III kennt alle), Schattenschritt hält je Rang ruhiger, Straßenzunge kennt eine weitere Ausrede. Die Zeitschleife (4 Mana, 6 Sekunden) dehnt die Zeit, der Schleierzauber hält das Opfer 35 % länger arglos.
+- **Mutter Rattes Glöckchenpuppe** zählt als Lektion „Federgriff“; gewürfelt werden darf weiterhin.
+- **Echter Griff:** einmal am Tag in Gosse, Hafen und Messingviertel, drei Schwierigkeiten. Erwischt: Fahndung +5, +8 oder +12, keine Beute.
+
+Fehler behoben: Gassenschule, Gelegenheitsjob, Dächerrennen, Grube, Würfeln und Tagesangebote wurden beim Schlafen nie zurückgesetzt und gingen nur einmal im ganzen Spiel.
+
+Vom Umsetzer gewählt, bitte prüfen: Beutewerte, Fahndung, ein Versuch am Tag, Beute wird bei Hehler Nix sofort zu Kupfer.
+
+## 158 · Treppen, Rampen und Leitern in der Schrägsicht des Felds (25.12.2026, Autor 00:05 und 06:57)
+
+- 20 eigene Bilder (Treppe, Rampe, Leiter), in Blender modelliert und mit genau der Projektion des Kampffelds gerendert. Farbe und Kontrast sind an die Podeste angeglichen.
+- Die flache Treppe (eine Ebene) ist nur eine halbe Kachel lang. Rampen und die Treppe über zwei Ebenen füllen eine Kachel.
+- Leitern stehen nur noch an hohen Kanten, also bei zwei Ebenen Unterschied. Wo bisher eine Leiter eine Ebene überbrückte, steht jetzt eine Treppe.
+- Aufgänge werden in der Tiefenreihenfolge der Kacheln gezeichnet: Was weiter hinten steht, wird von vorderen Podesten und Treppen verdeckt.
+- Die Leiter beendet weiterhin die Bewegung. Podeste bleiben unverändert.
+
+Vom Umsetzer gewählt, bitte prüfen: neue hohe Kanten mit Leiter in Frachtstapel, Wehrgang, Fabrik mit Laufsteg und Baustelle; keine Leiter mehr an Kaimauer, Terrassen und Sackgasse, weil es dort keine freie hohe Kante gibt.
+
+Werkzeug: `tools/aufgaenge-3d`.
+
 ## 154 · Jägerhandwerk (25.12.2026, Freigabe des Autors 24.12., 23:52 und 23:59: „die 15 durchgehen … Wie du vorgeschlagen hast“)
 
 Von 15 ungenutzten Regeldateien des Knappenmoduls werden elf genutzt und vier gelöscht. Dieses Paket schließt fünf an; `exorcism.mjs` steckt schon in 153. Alles gilt nur für Knappen auf dem Pfad der Jagd.
@@ -2153,6 +2188,29 @@ Von 15 ungenutzten Regeldateien des Knappenmoduls werden elf genutzt und vier ge
 Selbst festgelegt (bitte prüfen): alle Zahlen oben, die Schwierigkeitsgrade (9 bis 17), Kosten der Pfeile (je drei Stück, höchstens neun je Sorte), Preise von Wildfleisch und Horn, welche Tiere in welchem Bezirk leben, alle Texte.
 
 Tests: `jaegerhandwerk.test.mjs`, `squire-jaegerhandwerk-browser.cjs`.
+
+## 159 · Das Bücherpaket (25.12.2026, Freigabe des Autors 24.12., 23:59: „Wie du vorgeschlagen hast“, 25.12.: „Ok“)
+
+Der zweite Teil der bisher ungenutzten Regeldateien. Gilt für alle Helden, nicht nur für Knappen.
+
+- **Sechs verbotene Folianten** aus dem vorhandenen Entwurf (`forbidden-folio-content.json`), Wort für Wort: Liber Umbrae, Codex Sanguinis und Liber Nihilum im entdeckten Verbotenen Bücherturm, Codex Apostatae, Liber Poenitentiae und Liber Libertatis im Haus der Abschriften.
+- **Verborgene Stellen** (`book-investigation`): Einmal am Tag untersuchen, mit Wahrnehmung, Arkanem Wissen oder Religion. Was gefunden ist, steht danach als Randnotiz im Buch.
+- **Verfluchte Bücher** (`book-curse-triggers`): Die ersten drei tragen einen Fluch, der erst durch eine bestimmte Handlung erwacht (Siegel brechen, Rune berühren, Seite aufschlagen). Wer vorher genau hinsieht, wird gewarnt. Ein Schutzkreis hält ihn auf, Weihwasser reinigt das Buch, sonst vergeht er nach drei Tagen.
+- **Geheimnisse je nach Zustand** (`book-state-secrets`): Eine Stelle zeigt sich nur, solange der Fluch wirkt, eine andere nur im gereinigten Buch. Wer alle drei Stellen kennt, erhält einmalig das Echo des Buches.
+- **Verbotenes Wissen** (`forbidden-study`): Lesen ist immer folgenlos. Die Formel auszusprechen gibt bis Mitternacht einen Vorteil, weckt aber den Fluch wieder und zählt für Knappen als „Wider besseres Wissen Unheil ausgelöst“. Davor steht eine Warnung mit Rückfrage.
+- **Drei alte Abschriften** nach dem Konzept vom 23.12.: „Die Magierin, die niemals siegte“ (Fechthalle), „Bestiae Silvestres“ (Alter Jagdpavillon), „Die Kathedrale ohne Gott“ (Kapelle der Verlorenen).
+- **Gelöscht:** `bow-volley`, weil Pfeilregen und Doppelschuss im Spiel schon vorhanden sind.
+- Der Spielleiter nennt nur Titel und Reihe. Er kennt weder Fluch noch verborgene Stellen; wirkt ein Fluch, darf er ihn höchstens andeuten.
+- Regelkern `integration/squire/folianten.mjs`, Spielteil `data/app/08j-folianten.js`, gespeichert unter `S.folio`.
+- Die Nummern 151 und 152 waren doppelt vergeben; die beiden Einträge zu den Gesichtern heißen jetzt 151b und 152b.
+
+Selbst festgelegt (bitte prüfen):
+- Flüche: „Fremder Blick“ Initiative −2, Heimlichkeit −3; „Roter Durst“ höchste LP −5; „Endlose Seiten“ Konzentration −3, Initiative −1. Dauer drei Tage.
+- Formeln bis Mitternacht: 10 % Ausweichen; 3 LP je Waffentreffer; Zauberschaden +3.
+- Echos: Schattengang (Umbrae), Seelenernte (Sanguinis), Eiserner Fokus (Nihilum). Je verborgene Stelle 30 EP. Schwierigkeit 13, Schutzkreis 4 Mana.
+- Echos der Abschriften: siehe `special-editions.json`. Alle neuen Texte rund um die Bücher, die drei Nachworte und die sechs Einbände.
+
+Tests: `folianten.test.mjs`, `folianten-browser.cjs`, `sonderausgaben-browser.cjs`.
 
 ## 160 · Kartenprüfung, admin_dev ohne Nebel (25.12.2026, Autor 07:15: „Karten Auditieren … admin_dev hat kein fog of war“)
 
@@ -2171,7 +2229,55 @@ Ohne festen Punkt bleiben GIL-019 (Verteiltes Informationsarchiv) und HAF-027 (S
 
 Tests: `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.
 
-## 161 · Innenpläne für Kaserne und Gericht (25.12.2026, Freigabe des Autors 08:26: „Ja“)
+## 161 · Der erste Akt des Novizen folgt dem Lageplan der Akademie (25.12.2026, Autor 13:14: „du entwickelst die Änderungen an der Story/den Texten“)
+
+Die Szenentexte HN01 bis HN08 nennen Stockwerke nach einem alten Bauplan. Zwölf Räume lagen dort auf einer anderen Ebene als auf der Stadtkarte, zum Beispiel die Siegelkammer auf −3 statt im Keller.
+
+- **Es gilt die Karte.** Die Texte des Autors bleiben unverändert. Der Spielleiter bekommt zu 27 Szenen die Ebene aus dem Lageplan dazu, verbindlich vor der alten Zahl. Verschiebt die Karte einen Raum, zieht die Angabe von selbst nach.
+- **Weg im Keller:** Altes Archiv, Siegelschleuse, Versiegelte Vorhalle, inneres Tor, Siegelkammer. Das innere Tor aus HN06-S04 ist die Tür, die in HN07-S03 aufgebrochen ist.
+- **Sternwarte:** eigenes Gebäude auf dem Akademiegelände, kein Stockwerk.
+- Was unter der Siegelkammer liegt, erwähnt der Spielleiter in diesen Szenen nicht.
+
+Selbst festgelegt (bitte prüfen): Ebenen für Stellen ohne eigenen Raum (Versorgungsgang, Vorhalle und Versorgungsausgang im Keller; Untersuchungszimmer, dunkler Unterrichtsflur und Protokollzimmer im ersten Stock); der Archivschalter ist die Öffentliche Archivstelle.
+
+Test: `akademie-stockwerke.cjs`.
+
+## 162 · Die siebte Lampe (25.12.2026, Freigabe des Autors 12:21 „Ja“ zum Entwurf und 14:32 „Ja“ zum Einbau; Schächte 14:34)
+
+Nebengeschichte A06 mit Rektorin Maelis: Sie öffnet mit dem Helden das versiegelte Geschoss −2 (145). Freiwillig, für alle Herkünfte, ab Stufe 8.
+
+- **Das Spiel führt die Geschichte.** Schlüsselszenen erscheinen im Wortlaut des Entwurfs, die Schritte stehen als Karte unter der Geschichte. Der Spielleiter erzählt nur, was der Held dazwischen frei tut; er kann sie weder starten noch weiterschalten noch beenden.
+- **Ablauf:** Auftrag, zwei Quellen zum Warum (je Herkunft eine sichere), wer oben an der Tür bleibt, das Siegel (Runenkreise oder Probe), der Umgang, vier Zellen, der Kristall, das Klopfen, drei Enden. Reicht der Sand nicht oder ist die Anlage nicht entlastet, folgt der Notschluss; alle kommen heraus.
+- **Last am Kristall:** 84 Teile, höchstens 20 je Leitung, jede beruhigte Zelle nimmt 12 weg. Der Spieler sieht vorher, ob es hält.
+- **Spiegelrätsel:** echte Optik. Ein Spiegel vertauscht vorn und hinten, nicht links und rechts.
+- **Unerklärt bleiben** im Spiel der Schacht, das rote Siegel, zwei Zellen und wer klopft.
+- **Karte:** Der Auftrag macht die Siegelkammer bekannt, das offene Siegel das Geschoss −2. Bei „Neu verschlossen“ und „Notschluss“ ist es danach gesperrt.
+- **Für später (Autor 14:34):** Der Schacht ist eine der neun Anschlussstellen aus H33 und H38, je Bezirk eine. Vom Autor genannt: Lebensbaum im Hain, Palast, Hextech-Kraftwerk. Liste und Vorschläge im Questentwurf.
+- Regeln und Texte `data/lampe/lampe.js`, Spielteil `data/app/08k-siebte-lampe.js`, gespeichert unter `S.sq.q.A06.h`. `admin_dev` kann sie von vorn starten.
+
+Selbst festgelegt (bitte prüfen): alle Minuten und Schwierigkeiten (12 bis 15), Belohnung 170 bis 190 EP und Ansehen 4 bis 6, „Aurelias Absage“ (+1 Konzentration) ab zwei beruhigten Zellen; vertraut ist, wer mindestens 30 Beziehung hat und erwachsen ist; Fehlversuche kosten fünf Minuten; ältere Helden im dritten Akt haben zehn Tage, bevor Maelis allein handelt; alle Texte.
+
+Tests: `data/lampe/lampe.test.cjs`, `siebte-lampe-browser.cjs`.
+
+## 165 · Die Akademie-Karte folgt den Novizen-Szenen HN01 bis HN09 (25.12.2026, Auftrag des Autors 13:36)
+
+Die Stockwerke der Karte gelten. Kein vorhandener Raum ist umgezogen. Die Story-Seite gehört zu Entscheidung 161 (PR #406).
+
+- **Neuer Raum `ARK-109` Versiegelte Vorhalle** (−1, HN06-S04): Umgang um die Siegelkammer mit 13 verwitterten Zeichen und sechs Nischen mit erloschenen Lampen. Der Weg ist Schleuse, Vorhalle, inneres Tor, Siegelkammer. Einen direkten Weg gibt es nicht mehr. Die Zeichen sind Zufallsstriche und werden nirgends erklärt.
+- **Siegelkammer:** leerer Buchsockel vor dem Kristall (HN07-S03).
+- **Abgang nach −2:** eine geschlossene Platte an einer der sieben Spitzen des Siegels, ohne Beschriftung. Auf −2 zeigt eine gestrichelte Linie dieselbe Stelle. Von dort führt eine Treppe in der Mauer in den Umgang, also vor das rote Siegel. Der alte Treppenraum im Süden, unter dem Notquartier, entfällt.
+- **−2 unverändert:** 7 Lampen, 6 Zellen, 7 Leitungen, 7 Ketten, rotes Siegel. Die siebte Zelle fehlt mit Absicht. Freigabe weiter über `ARK-108`, Hinweis über `ARK-036`.
+- **Szenen berichtigt:** HK18-S02 (Siegel der Krone) gehört zum Hofarchiv `KRH-019` statt zur Siegelkammer der Akademie. HN18-S01 spielt auf der Reise vor der Heimkehr und hängt nicht mehr an der Botenstube der Gosse `GOS-021`.
+- **Szenen ergänzt:** HN02-S04 `ARK-020`, HN04-S01 `ARK-026`, HN05-S04 und HN08-S04 `ARK-039`, HN06-S05 und HN07-S02 `ARK-017`, HN08-S01 `ARK-038`, HN09-S01 `ARK-011`, HN09-S02 `ARK-021`. Ein Ort wird erst zum Gerücht, wenn seine Szene abgeschlossen ist.
+- **Folge für Entscheidung 145:** Auf die Siegelkammer weist nur noch HN07-S03 hin. Den anderen Herkünften zeigt sie die Rektorin im Auftrag der siebten Lampe (162).
+
+Selbst festgelegt (bitte prüfen): Hofarchiv als Ort der Kronsiegel-Register; Lage der Siegelplatte; Treppe in der Mauer; die Schleuse ist ein Stück größer gezeichnet, damit ihre drei Räder zu sehen sind.
+
+Offen: HN18-S02 bis S04 hängen an `HAF-018`, `HAF-019` und `HAF-020`, spielen aber wohl ebenfalls auf der Reise. Versorgungsgang, Versorgungsausgang, Untersuchungszimmer und Protokollzimmer sind erst vorgeschlagen.
+
+Tests: `stadtkarte.cjs`, `akademie-stockwerke.cjs`.
+
+## 166 · Innenpläne für Kaserne und Gericht (25.12.2026, Freigabe des Autors 08:26: „Ja“)
 
 - **Kaserne der Silbernen Lanze** (KRH-004): Keller, Erdgeschoss, Obergeschoss. Eigene Räume: Kasernenhof, Wachstube, Arrestzellen, Waffenkammer, Zahlkammer, Soldatenquartiere.
 - **Gerichtsgebäude** (KIR-006): Erdgeschoss, Obergeschoss. Eigene Räume: Vorhalle, Gerichtssaal, zwei Beratungsräume über der Straße.

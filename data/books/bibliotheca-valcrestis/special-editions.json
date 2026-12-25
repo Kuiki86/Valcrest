@@ -36,6 +36,36 @@
       "visibility": "restricted",
       "bindingStatus": "canonical-location-bound",
       "scenePattern": "giftigen pflanzen"
+    },
+    {
+      "id": "gil-fechthalle",
+      "displayName": "Fechthalle",
+      "worldLocationId": "gildenring",
+      "sublocationId": "GIL-104",
+      "accessRuleId": "scene-place",
+      "visibility": "public",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "fechthalle"
+    },
+    {
+      "id": "hai-jagdpavillon",
+      "displayName": "Alter Jagdpavillon",
+      "worldLocationId": "hain",
+      "sublocationId": "HAI-021",
+      "accessRuleId": "scene-place",
+      "visibility": "public",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "jagdpavillon"
+    },
+    {
+      "id": "kir-kapelle-verlorene",
+      "displayName": "Kapelle der Verlorenen",
+      "worldLocationId": "tempel",
+      "sublocationId": "KIR-030",
+      "accessRuleId": "scene-place",
+      "visibility": "public",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "kapelle der verlorenen"
     }
   ],
   "editions": [
@@ -91,6 +121,60 @@
       "afterword": {
         "title": "Nachwort von fremder Hand – Der giftige Biss",
         "text": "*Diese Seiten fehlen in der gedruckten Ausgabe. Die Schrift ist eng, die Tinte grünlich, und sie stammt nicht von Magistra Thalwen.*\n\nDie Magistra lehrt, das Gift zu erkennen und ihm auszuweichen. Darin hat sie recht. Doch sie hat nie einem Gegner gegenübergestanden, der doppelt so stark war wie sie.\n\nIch schon. Und ich habe von der Viper gelernt. Sie ist klein, sie ist leicht, und niemand fürchtet ihre Kraft. Man fürchtet ihren Zahn.\n\nBetrachte ihn genau. Er ist nicht nur spitz. Eine feine Rinne läuft in ihm hinab, und in dieser Rinne wartet, was den Kampf entscheidet.\n\nSo ließ ich meine Klinge ändern. Es ist nur eine kleine Rille, kaum breiter als ein Haar und unter dem Glanz des Stahls fast nicht zu sehen. Sie bewahrt den Auszug der Pflanzen, die in diesem Garten wachsen, bis die Schneide ihr Ziel findet.\n\nNicht jeder Hieb gibt etwas davon ab. Manchmal bleibt die Rille stumm. Aber dein Gegner weiß nicht, wann. Von nun an kann jeder Treffer ein giftiger Biss sein.\n\nUnd wer das Gift bereits im Blut trägt, den trifft der nächste Schlag umso tiefer. Die Pflanze erkennt, was ihr gehört.\n\nSchließ nun das Buch, und leg die Hand an deine Waffe. Spürst du es? Sie hat Zähne bekommen."
+      }
+    },
+    {
+      "id": "edition-chronica-magorum.02-alte-abschrift",
+      "titleId": "book-chronica-magorum.02-die-magierin-die-niemals-siegte",
+      "name": "Die Magierin, die niemals siegte – alte Abschrift",
+      "locationId": "gil-fechthalle",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "echo",
+          "id": "innenwall"
+        }
+      ],
+      "rumor": "In der Fechthalle soll eine ältere Abschrift dieses Buches liegen. Such dort weiter.",
+      "afterword": {
+        "title": "Nachtrag von fremder Hand – Was vor dem ersten Schlag steht",
+        "text": "*Die letzten Seiten sind mit Schweißflecken übersät. Jemand hat hier mit schwerer Hand geschrieben, in den Pausen zwischen zwei Übungen.*\n\nIch bin kein Magier. Ich trage ein Schild aus Holz und Eisen, und es hat mehr Kerben als mein Lehrer Haare. Trotzdem habe ich dieses Buch viermal gelesen.\n\nAlle fragen, wie Kaela den Schlag umgelenkt hat. Ich habe mich gefragt, wann sie damit anfing. Nicht, als der Schlag kam. Da war es längst entschieden.\n\nSie hatte ihre Mauer schon gebaut, bevor jemand die Hand hob. Man sah sie nur nicht.\n\nSeitdem stelle ich mich jeden Morgen hin, bevor die anderen kommen. Ich hebe nichts. Ich schlage nichts. Ich stehe, bis ich weiß, wer hinter mir steht, auch wenn die Halle leer ist. Es dauert etwa so lange, wie ein Brot zum Aufschneiden braucht.\n\nWenn dann der erste Schlag kommt, trifft er etwas, das schon da ist.\n\nIch habe gestern verloren. Der Junge hinter mir hat es nicht gemerkt. Er hat gegessen."
+      }
+    },
+    {
+      "id": "edition-bestiarium-valcrestis.01-alte-abschrift",
+      "titleId": "book-bestiarium-valcrestis.01-bestiae-silvestres",
+      "name": "Bestiae Silvestres – alte Abschrift",
+      "locationId": "hai-jagdpavillon",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "echo",
+          "id": "wachsam"
+        }
+      ],
+      "rumor": "Im alten Jagdpavillon soll noch eine Abschrift aus der Zeit der ersten Jäger liegen. Such dort weiter.",
+      "afterword": {
+        "title": "Nachtrag von fremder Hand – Bevor es dich sieht",
+        "text": "*Zwischen den Seiten liegen eine graue Feder und ein getrocknetes Blatt. Die Schrift ist klein, als wollte sie niemanden aufschrecken.*\n\nDer Magister schreibt, man solle Gefahren erkennen, bevor sie einem begegnen. Das stimmt. Er schreibt nur nicht, womit.\n\nNicht mit den Augen. Die kommen zu spät.\n\nSetz dich an einen Baum und tu nichts. Am Anfang ist der Wald still, denn er wartet, was du vorhast. Nach einer Weile vergisst er dich. Dann fängt es an: ein Häher, eine Maus im Laub, Wasser irgendwo. Lern dieses Geräusch. Lern es, bis es dich langweilt.\n\nDenn eines Tages hört es auf.\n\nKein Knurren, kein Ast. Nur eine Lücke, wo eben noch ein Vogel war. Wer die Lücke hört, steht schon, wenn die anderen noch reden.\n\nIch habe so drei Wölfe kommen hören und einen Menschen. Bei den Wölfen bin ich sitzen geblieben."
+      }
+    },
+    {
+      "id": "edition-chronica-obscura.07-alte-abschrift",
+      "titleId": "book-chronica-obscura.chronica-obscura-vii-die-kathedrale-ohne-gott",
+      "name": "Die Kathedrale ohne Gott – alte Abschrift",
+      "locationId": "kir-kapelle-verlorene",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "echo",
+          "id": "heilhand"
+        }
+      ],
+      "rumor": "In der Kapelle der Verlorenen soll eine ältere Abschrift liegen, die jemand dort zurückgelassen hat. Such dort weiter.",
+      "afterword": {
+        "title": "Nachtrag von fremder Hand – Die Mitte",
+        "text": "*Das Papier riecht schwach nach Brot. Am Rand klebt ein Krümel, der sich nicht lösen lässt.*\n\nIch bin hingegangen. Ich wollte wissen, ob es die dreizehnte Stelle wirklich gibt.\n\nSie ist leicht zu finden, wenn man müde ist. Die Steine sind dort tiefer. Ich habe mich hingestellt, wo vor mir so viele standen, und gewartet, dass etwas geschieht. Es geschah nichts. Dann kam eine Frau mit einem kranken Kind und sah mich an, weil ich nun einmal da stand.\n\nIch kann nicht heilen. Ich habe dem Kind die Hand auf die Stirn gelegt, weil mir nichts Besseres einfiel. Ich habe sie dort gelassen, bis sein Atem ruhiger ging. Vielleicht war es Zufall. Meine Hand war noch am nächsten Morgen warm.\n\nSeitdem glaube ich, dass die Baumeister recht hatten. Die Mitte gehört nicht dem, der betet. Sie gehört dem, der gerade Hilfe braucht, und dem, der neben ihm stehen bleibt.\n\nLass die Hand etwas länger liegen, als du für nötig hältst. Darin liegt fast alles."
       }
     }
   ],

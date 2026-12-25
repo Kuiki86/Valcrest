@@ -30,7 +30,7 @@ Workflows: 65 → 28.
 Im Spiel genutzt: `practical-exams`, `learning-access`, `book-catalog`, die vier Lehrpläne (Kirche, Philosophie, Wildnis, Kampf) und `book-special-editions` (nur Release).
 
 Nicht genutzt, je mit Modultest:
-`bestiary-learning`, `book-curse-triggers`, `book-investigation`, `book-state-secrets`, `bow-special`, `bow-volley`, `exorcism`, `fallen-paths`, `fallen-transitions`, `forbidden-folio-content`, `forbidden-study`, `holy-curriculum`, `holy-water`, `paladin-crisis`, `reading-skill`, `survival-planner`, `tracking-planner`, `virtue-projection`, `wild-companions`, `wild-hunting`, `practical-exams-preview`.
+`bestiary-learning`, `bow-special`, `exorcism`, `fallen-paths`, `fallen-transitions`, `holy-curriculum`, `holy-water`, `paladin-crisis`, `reading-skill`, `survival-planner`, `tracking-planner`, `virtue-projection`, `wild-companions`, `wild-hunting`, `practical-exams-preview`.
 
 Empfehlung: Als Ideensammlung behalten, bis das jeweilige Feature nativ gebaut ist, dann den Baustein im selben PR entfernen. Ausnahme `martial-mastery`: Das Spiel hat Waffenmeisterschaft schon nativ (`mastXP`). Der Baustein kann weg.
 

@@ -23,4 +23,5 @@ jobs:
       - run: node tests/zwoelf-goetter.cjs
       - run: node tests/verborgene-orte.cjs
       - run: node tests/schulleitung.cjs
+      - run: node tests/akademie-stockwerke.cjs
       - run: node tests/location-context.cjs

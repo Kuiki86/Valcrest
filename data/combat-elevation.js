@@ -1,6 +1,6 @@
 /* Combat 2: elevation rules (Vertical Warfare, author decisions 08.12.2026).
    Levels 0-2 per field (grid.z["x,y"]), connectors grid.links=[{a:[x,y],b:[x,y],k:"treppe"|"rampe"|"leiter"}].
-   Stairs/ramp: +1 movement per level change; large stairs/ramps bridge two levels (+2). Ladder: one level, ends the
+   Stairs/ramp: +1 movement per level change; large stairs/ramps bridge two levels (+2). Ladder: up to two levels, ends the
    movement, actions stay allowed.
    Level change without connector is not walkable. Ranged weapon attack from at least one level above: +1 to hit.
    Multi-field units only move on even ground (no level change). Falls, pushes over edges, levitation: not specified,
@@ -8,7 +8,7 @@
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory(require("./combat-balance.js"));else root.ValcrestElevation=factory(root.ValcrestCombatBalance);})(typeof globalThis!=="undefined"?globalThis:this,function(B){
 "use strict";
 /* Numbers come from data/combat-balance.js; the fallbacks equal the decided values. */
-const EB=B?.elevation||{},MAX=EB.maxLevel??2,KINDS=EB.connectors||Object.freeze({treppe:{extra:1,ends:false,rise:2},rampe:{extra:1,ends:false,rise:2},leiter:{extra:0,ends:true,rise:1}}),HIT=EB.rangedHitFromAbove??1,CRIT=EB.spellCritFromAbovePct??5,FALL=EB.fallDie??6;
+const EB=B?.elevation||{},MAX=EB.maxLevel??2,KINDS=EB.connectors||Object.freeze({treppe:{extra:1,ends:false,rise:2},rampe:{extra:1,ends:false,rise:2},leiter:{extra:0,ends:true,rise:2}}),HIT=EB.rangedHitFromAbove??1,CRIT=EB.spellCritFromAbovePct??5,FALL=EB.fallDie??6;
 const key=(x,y)=>x+","+y;
 function level(grid,x,y){const v=grid?.z?.[key(x,y)];return Number.isInteger(v)&&v>=0&&v<=MAX?v:0;}
 function footprint(grid,x,y,sz=1){const l=level(grid,x,y);for(let dx=0;dx<sz;dx++)for(let dy=0;dy<sz;dy++)if(level(grid,x+dx,y+dy)!==l)return null;return l;}

@@ -8,7 +8,7 @@ function fight(weg,wc,{n=3,rank=4,tier='normal',fern=false}={}){
  const g=h.load(names),c=h.combat(g,Array.from({length:n},(_,i)=>({name:'Wache '+i,level:1,tier}))),s=g.S();Object.assign(g.H(),{origin:'knappe',path:WEG[weg][0],sub:WEG[weg][1]});g.H().mast={...g.H().mast,[wc]:{lvl:rank,xp:0}};
  const w=g.makeItem(WEAPON[wc]);Object.assign(w,{placed:true,x:0,y:0,rot:0});s.inv.items=[w];const amid={fern:'pfeile',feuer:Object.keys(g.IT).find(k=>g.IT[k].k==='munition'&&(g.IT[k].tags||[]).some(t=>/Kugel|Patron|Muni/i.test(t)))}[wc];
  if(amid){const am=g.makeItem(amid);Object.assign(am,{placed:true,x:1+Math.max(...g.shapeOf(w).cells.map(c=>c[0])),y:0,rot:0});s.inv.items.push(am)}
- for(const e of c.en){e.hp=e.max=e.maxHp=500;e.ac=1;e.cond={}}if(c.g){const [x,y]=c.g.h;c.en.forEach((e,i)=>{e.x=x+(fern?3:1)+i;e.y=y})}g.H().st.STR=g.H().st.GES=30;return {g,c,s,w,t:g.target(),o:()=>g.wmList(w,g.target()).find(o=>o.k==='W')};
+ for(const e of c.en){e.hp=e.max=e.maxHp=500;e.ac=1;e.cond={};/* foes may have closed in during the opening round */delete e.apR}if(c.g){const [x,y]=c.g.h;c.en.forEach((e,i)=>{e.x=x+(fern?3:1)+i;e.y=y})}g.H().st.STR=g.H().st.GES=30;return {g,c,s,w,t:g.target(),o:()=>g.wmList(w,g.target()).find(o=>o.k==='W')};
 }
 test('three ways, eight weapon kinds each, every one with a pause and its own name',()=>{
  const g=h.load(names),all=Object.values(g.WMW).flatMap(w=>Object.values(w));A.deepEqual(Object.keys(g.WMW),['ritter','paladin','jaeger']);for(const w of Object.values(g.WMW))A.deepEqual(Object.keys(w).sort(),Object.keys(g.WMT).sort());
