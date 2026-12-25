@@ -17,21 +17,13 @@ function rolleFelder(c,e){const H0=globalThis.ValcrestCombatHazards,a=c?.g?.comb
 function rolleWeicht(c,e,was){const p=rolleChance();if(!p||!e||H().hp<=0||H().hc?.stunned||H().hc?.frozen)return false;const f=rolleFelder(c,e);if(!f.length||Math.random()*100>=p)return false;
  const nah=([x,y])=>c.en.filter(q=>q.hp>0&&!q.ranged).reduce((n,q)=>Math.min(n,gDistP(x,y,q)),99),von=[...c.g.h],nach=f.length>1&&nah(f[1])>nah(f[0])?f[1]:f[0];
  c.g.h=[...nach];if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',von,nach,1,'hero');if(typeof blickHeld==='function')blickHeld(c,blickMitte(e));
- cev({k:'rolle',seite:rolleSeite(von,nach)});rolleVorbereiten();gCombat2EnemyHighlight(c,e,'dodge',was?'power':'ranged',e.el,was||'Ausweichrolle');
+ cev({k:'rolle',seite:rolleSeite(von,nach)});gCombat2EnemyHighlight(c,e,'dodge',was?'power':'ranged',e.el,was||'Ausweichrolle');
  clog(was?`${was} von ${e.name}: Du rollst dich zur Seite, und der Angriff geht ins Leere.`:`Ausweichrolle! Du rollst dich vor ${e.name} zur Seite auf das nächste Feld.`);
  const m=M();e2('dodge',{e,melee:false,rolle:1});if(m.retal&&!c.retU){c.retU=1;c.retB=m.retal}return true}
 
-/* ---- Im Kampf weicht die ganze Figur aus: Sie tritt für die Dauer der Bewegung aus ihrem Bildnis. Die Bilder entstehen einmal je Rüstung. ---- */
-let rolleBilder={url:null,F:null};
-function rolleVorbereiten(){if(U.sim||typeof document==='undefined'||matchMedia('(prefers-reduced-motion: reduce)').matches)return null;const {bild,ersatz}=rolleFigur(),url=bild||ersatz;if(!url)return null;if(rolleBilder.url===url)return rolleBilder.lauf;
- const q=rolleBilder={url,F:null,m:null};q.lauf=(async()=>{const m=await import(new URL('data/rolle/figur.mjs',document.baseURI).href),b=await new Promise((ok,nein)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=nein;i.src=url});q.m=m;q.F=await m.male(b,{hoehe:Math.round(150*Math.min(2,devicePixelRatio||1)),was:['rolle','seite']});return q})().catch(()=>null);return q.lauf}
-async function btWeicht(was,seite){const held=$('#btHero');if(!held)return;const ersatz=()=>{if(was==='rolle'){held.style.setProperty('--rolle',seite<0?'-360deg':'360deg');btShake(held,'rolle')}};
- const lauf=rolleVorbereiten();if(!lauf){ersatz();return}const q=rolleBilder.F?rolleBilder:await Promise.race([lauf,new Promise(r=>setTimeout(()=>r(null),350))]);if(!q?.F||!held.isConnected){ersatz();return}
- held.querySelector('.bt-figur')?.remove();const g=held.getBoundingClientRect().width||48,h=g*2.9,b=h*q.m.RAHMEN[0]/q.m.RAHMEN[1],k=Math.min(2,devicePixelRatio||1),cv=document.createElement('canvas');cv.className='bt-figur';cv.setAttribute('aria-hidden','true');cv.width=Math.round(b*k);cv.height=Math.round(h*k);cv.style.cssText=`width:${b}px;height:${h}px;left:${(g-b)/2}px;top:${g*1.02-h*q.m.FUSS}px`;held.append(cv);held.classList.add('weicht');
- const c=cv.getContext('2d');c.scale(k,k);const dauer=was==='rolle'?760:680;let t0=0;const zu=()=>{cv.remove();held.classList.remove('weicht')},bild=t=>{if(!cv.isConnected){held.classList.remove('weicht');return}t0||=t;const u=(t-t0)/dauer;if(u>=1){zu();return}c.clearRect(0,0,b,h);c.globalAlpha=Math.min(1,u*9,(1-u)*7);q.m.zeige(c,q.F,was,u,b/2,h*q.m.FUSS,h,{richtung:seite<0?-1:1});requestAnimationFrame(bild)};requestAnimationFrame(bild);setTimeout(zu,dauer+400)}
-// der Schriftzug steht über dem Kopf der ganzen Figur, nicht auf ihr
-function btPopUeber(text){const por=$('#btHero .bt-por');if(!por)return;btPop(por,text,'miss');const p=$('#btFx')?.lastElementChild;if(p)p.style.top=Math.max(26,parseFloat(p.style.top)-por.getBoundingClientRect().height*1.75)+'px'}
-/* auf dem schrägen Feld entscheidet die Richtung auf dem Bildschirm, wohin sich die Figur neigt */
+/* ---- Im Kampf weicht das Portrait aus: Es hüpft und dreht sich einmal um sich selbst, bei der Rolle auf dem Weg zum nächsten Feld. ---- */
+function btWeicht(seite,text){const held=$('#btHero'),por=held?.querySelector('.bt-por');if(!por)return;held.style.setProperty('--rolle',seite<0?'-360deg':'360deg');btShake(held,'rolle');btPop(por,text,'miss');const p=$('#btFx')?.lastElementChild;if(p)p.style.top=Math.max(26,parseFloat(p.style.top)-por.getBoundingClientRect().height*.95)+'px'}
+/* auf dem schrägen Feld entscheidet die Richtung auf dem Bildschirm, wohin sich das Portrait dreht */
 const rolleSeite=(von,nach)=>Math.sign((nach[0]-nach[1])-(von[0]-von[1]))||1;
 
 /* ---- Lernen: nur beim Lehrer, eine Lektion am Tag, zwei Stunden, jede mit dem Ausweichspiel ---- */

@@ -48,13 +48,13 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    r=await zug({kraft:true});assert.equal(r.verlust,0);assert.deepEqual(r.hi[0],['dodge','power','Kraftangriff']);assert.notDeepEqual(r.h,[2,3]);r=await zug({kraft:true,fern:false,feind:[2,2]});assert.deepEqual(r.h,[2,3]);
    for(const [boss,was] of[['pirat','Sturmfrucht'],['mech','Kanonensalve']]){r=await zug({boss,fern:false});assert.equal(r.verlust,0,boss+JSON.stringify(r));assert.match(r.text,new RegExp(was+' von Schütze: Du rollst'));r=await zug({boss,fern:false,p:0});assert.ok(r.verlust>0,boss)}
 
-   // the painted hero himself dodges: his armour, never bare, and the figure leaves the portrait only for the movement
+   // the lesson shows the hero in his own armour, never bare; in a fight the portrait hops and turns once
    assert.deepEqual(await page.evaluate(()=>{const h=H(),alt=S.inv.items,trag=def=>({uid:'t',def,rar:0,placed:true,x:0,y:0,rot:0,bonus:{dmg:0,ac:0},aff:[],gems:[]}),o=[];for(const [org,def] of [['knappe','kettenhemd'],['gosse',null],['novize',null]]){h.origin=org;S.inv.items=def?[trag(def)]:[];o.push(rolleFigur().bild)}h.origin='novize';S.inv.items=alt;return o}),['img/char_kette_w.webp','img/char_leder_w.webp','img/char_robe_n_w.webp']);
    for(const [k,wort] of [['rolle','Ausweichrolle'],['seite','Ausgewichen']]){
     await page.evaluate(k=>{window.__noPlay=0;S.combat=null;U.play=null;U.busy=false;startCombat([{name:'Schütze',tier:'normal',level:2,fernkampf:true}]);const c=C(),e=c.en[0];for(const x of['z','links','hp','hm','hl'])delete c.g[x];c.g.combat2.objects=[];c.g.combat2.zones=[];c.g.combat2.terrain={};c.g.t={};c.g.h=[2,3];[e.x,e.y]=[2,0];e.atk=99;e.role=null;c.log=[];render();
-     window.__M=M;window.__R=rolleChance;M=()=>({...__M(),dodge:k==='seite'?100:0});rolleChance=()=>k==='rolle'?100:0;return rolleVorbereiten().then(()=>1)},k);
-    await page.evaluate(()=>{window.__f=0;new MutationObserver(()=>{if(document.querySelector('#btHero.weicht>canvas.bt-figur'))__f=1}).observe(document.body,{subtree:true,childList:true,attributes:true});freeAct(()=>{enemyTurn();return true})});
-    await page.waitForFunction(()=>window.__f===1,null,{timeout:15000});assert.match(await page.locator('.bt-stage').innerText(),new RegExp(wort));await page.waitForFunction(()=>!document.querySelector('.bt-figur')&&!document.querySelector('#btHero.weicht'),null,{timeout:8000});
+     window.__M=M;window.__R=rolleChance;M=()=>({...__M(),dodge:k==='seite'?100:0});rolleChance=()=>k==='rolle'?100:0},k);
+    await page.evaluate(()=>{window.__f=0;new MutationObserver(()=>{const p=document.querySelector('#btHero.rolle .bt-por');if(p)__f=getComputedStyle(p).animationName}).observe(document.body,{subtree:true,childList:true,attributes:true});freeAct(()=>{enemyTurn();return true})});
+    await page.waitForFunction(()=>!!window.__f,null,{timeout:15000});assert.match(await page.locator('.bt-stage').innerText(),new RegExp(wort));assert.equal(await page.evaluate(()=>window.__f),'btRolle');await page.waitForTimeout(300);
     const h=await page.evaluate(()=>{M=__M;rolleChance=__R;const h=C().g.h.join();window.__noPlay=1;U.play=null;U.busy=false;S.combat=null;return h});assert.equal(h!=='2,3',k==='rolle')}
 
    // the lesson, through the real buttons: time passes, one a day, the third game day brings rank II

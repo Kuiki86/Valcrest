@@ -13,27 +13,23 @@ function abstand(p,k){const dx=k.b[0]-k.a[0],dy=k.b[1]-k.a[1],t=Math.max(0,Math.
 const RUHE=()=>({x:0,hoch:0,dreh:0,b:KNOCHEN.map(()=>[0,1])});
 function setze(p,o){for(const k in o)if(k in NR)p.b[NR[k]]=o[k];else p[k]=o[k];return p}
 const POSEN={
- steht:()=>RUHE(),
- // knees bent, arms away from the body, ready for either side
- bereit:()=>setze(RUHE(),{oberL:[.34,.92],unterL:[-.5,.95],oberR:[-.34,.92],unterR:[.5,.95],rumpf:[0,.97],oarmL:[.36,1],uarmL:[-.62,.9],oarmR:[-.36,1],uarmR:[.62,.9],kopf:[0,.98]}),
+ // a natural stand: legs nearly straight and a hip's width apart, knees soft (shortened, not spread), arms a little away from the body
+ bereit:()=>setze(RUHE(),{oberL:[.06,.94],unterL:[-.05,.96],oberR:[-.06,.94],unterR:[.05,.96],rumpf:[0,.98],oarmL:[.24,1],uarmL:[-.46,.94],oarmR:[-.24,1],uarmR:[.46,.94],kopf:[0,.98]}),
  // the push: weight on the far leg, the near leg and the arm already reach to the side (for a roll to the right of the picture)
- stoss:()=>setze(RUHE(),{x:14,rumpf:[.6,.88],kopf:[.2,.92],oberL:[.66,.96],unterL:[.04,1],oberR:[-1.0,.7],unterR:[.95,.8],oarmL:[.9,1],uarmL:[-.8,.9],oarmR:[-1.1,1],uarmR:[-.25,1]}),
+ stoss:()=>setze(RUHE(),{x:14,rumpf:[.6,.88],kopf:[.2,.92],oberL:[.52,.97],unterL:[.02,1],oberR:[-.62,.74],unterR:[.66,.86],oarmL:[.9,1],uarmL:[-.8,.9],oarmR:[-1.1,1],uarmR:[-.25,1]}),
  // curled up: the knees are drawn to the chest, seen from the front they lie over the body, the arms hold the shins
  kugel:()=>setze(RUHE(),{rumpf:[.06,.8],kopf:[.3,.86],oberL:[2.55,.62],unterL:[-2.5,.6],oberR:[-2.55,.62],unterR:[2.5,.6],oarmL:[.45,.86],uarmL:[-1.55,.8],oarmR:[-.45,.86],uarmR:[1.55,.8]}),
  // back on the feet, deep in the knees, one hand near the ground
- landung:()=>setze(RUHE(),{rumpf:[-.16,.86],kopf:[.1,.95],oberL:[1.25,.72],unterL:[-1.3,.78],oberR:[-1.1,.74],unterR:[1.12,.8],oarmL:[.75,1],uarmL:[-.2,1],oarmR:[-.6,1],uarmR:[1.1,.88]}),
- getroffen:()=>setze(RUHE(),{x:-8,rumpf:[-.24,.95],kopf:[-.3,.95],oberL:[.4,.92],unterL:[-.36,.96],oberR:[-.24,.95],unterR:[.46,.95],oarmL:[1.0,1],uarmL:[-1.0,.9],oarmR:[-.85,1],uarmR:[.8,.9]}),
- // a step aside without leaving the field (ordinary dodge)
- neigt:()=>setze(RUHE(),{x:30,rumpf:[.62,.94],kopf:[-.3,.96],oberL:[.55,.98],unterL:[.0,1],oberR:[-.72,.84],unterR:[.85,.88],oarmL:[.85,1],uarmL:[-.75,.9],oarmR:[-1.0,1],uarmR:[.35,.95]})};
+ landung:()=>setze(RUHE(),{rumpf:[-.16,.86],kopf:[.1,.95],oberL:[.34,.46],unterL:[-.36,.70],oberR:[-.26,.50],unterR:[.24,.74],oarmL:[.75,1],uarmL:[-.2,1],oarmR:[-.6,1],uarmR:[1.1,.88]}),
+ getroffen:()=>setze(RUHE(),{x:-8,rumpf:[-.24,.95],kopf:[-.3,.95],oberL:[.16,.93],unterL:[-.10,.97],oberR:[-.08,.94],unterR:[.14,.95],oarmL:[1.0,1],uarmL:[-1.0,.9],oarmR:[-.85,1],uarmR:[.8,.9]})};
 const zwischen=(a,b,t)=>({x:mix(a.x,b.x,t),hoch:mix(a.hoch,b.hoch,t),dreh:mix(a.dreh,b.dreh,t),b:a.b.map((q,i)=>[mix(q[0],b.b[i][0],t),mix(q[1],b.b[i][1],t)])});
 function folge(schritte,t){let i=0;while(i<schritte.length-2&&t>schritte[i+1][0])i++;const [a,p]=schritte[i],[b,q]=schritte[i+1];return zwischen(p,q,weich((t-a)/(b-a)))}
 const P=n=>POSEN[n](),mitDreh=(p,d,hoch=0)=>({...p,dreh:d,hoch});
 const ROLLE=[[0,P('bereit')],[.16,P('stoss')],[.32,mitDreh(P('kugel'),1.35,16)],[.55,mitDreh(P('kugel'),3.6,4)],[.76,mitDreh(P('kugel'),5.75)],[.88,mitDreh(P('landung'),TAU)],[1,mitDreh(P('bereit'),TAU)]];
-const SEITE=[[0,P('steht')],[.3,P('neigt')],[.6,P('neigt')],[1,P('steht')]];
 const TREFFER=[[0,P('bereit')],[.25,P('getroffen')],[1,P('bereit')]];
-const ATEM=[[0,P('bereit')],[.5,setze(P('bereit'),{rumpf:[0,.985],oberL:[.36,.905],oberR:[-.36,.905]})],[1,P('bereit')]];
+const ATEM=[[0,P('bereit')],[.5,setze(P('bereit'),{rumpf:[0,.985],oberL:[.065,.925],oberR:[-.065,.925]})],[1,P('bereit')]];
 /* number of frames and the way through the poses */
-export const ABLAUF={bereit:{n:6,f:t=>folge(ATEM,t)},rolle:{n:16,f:t=>folge(ROLLE,t)},seite:{n:9,f:t=>folge(SEITE,t)},treffer:{n:5,f:t=>folge(TREFFER,t)}};
+export const ABLAUF={bereit:{n:6,f:t=>folge(ATEM,t)},rolle:{n:16,f:t=>folge(ROLLE,t)},treffer:{n:5,f:t=>folge(TREFFER,t)}};
 /* where every bone is in a pose: [cos*sx, ..] as an affine matrix from the sheet to the picture */
 function stelle(p){
  const c=[125+p.x,K.becken[1]],aus=[];

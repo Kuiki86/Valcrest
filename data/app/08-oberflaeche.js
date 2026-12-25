@@ -127,8 +127,8 @@ function btApply(P,S1,prev,lead){
   else if(v.k==='hit'){const el=document.querySelector(`.bt-foe[data-id="${v.id}"] .bt-img`);if(v.sp&&!v.fxd&&v.el&&v.el!=='phys'){try{vfxCast($('#btHero .bt-por')||$('#btHero'),el,v.el)}catch(_){}}if(!(lead&&v.fxd))btElFx(el,v.el);if(has('crit'))btAnim(el,'hit_crit',1.6,80);if(v.mul>1)ban=['Sehr effektiv!','up'];else if(v.mul<1&&!ban)ban=['Nicht sehr effektiv …','dn'];if(v.ko){const f=C().en.find(e=>e.id===v.id);ban=[(f?f.name:'Gegner')+' fällt!','ko']}}
   else if(v.k==='crit'){btBanner('Kritischer Treffer!','crit')}
   else if(v.k==='miss'){btPop(document.querySelector(`.bt-foe[data-id="${v.id}"] .bt-img`),'Verfehlt','miss')}
-  else if(v.k==='rolle'){btWeicht('rolle',v.seite);btPopUeber('Ausweichrolle')}
-  else if(v.k==='weicht'){btShake(document.querySelector(`.bt-foe[data-id="${v.id}"]`),'elunge');btWeicht('seite',v.seite);btPopUeber('Ausgewichen')}
+  else if(v.k==='rolle'){btWeicht(v.seite,'Ausweichrolle')}
+  else if(v.k==='weicht'){btShake(document.querySelector(`.bt-foe[data-id="${v.id}"]`),'elunge');btWeicht(v.seite,'Ausgewichen')}
   else if(v.k==='emiss'){btShake(document.querySelector(`.bt-foe[data-id="${v.id}"]`),'elunge');btPop($('#btHero .bt-por'),'Verfehlt','miss')}
   else if(v.k==='hurt'){if(v.src)btShake(document.querySelector(`.bt-foe[data-id="${v.src}"]`),'elunge');btElFx($('#btHero .bt-por'),v.el==='phys'?'hurt':v.el)}}
  try{btCondFx(prev,S1.s,ev)}catch(e){}

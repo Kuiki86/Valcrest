@@ -168,7 +168,7 @@ function rc11DuelCounter(e,landed=false){const c=C(),h=H(),rc=globalThis.VC_RC11
 /* Ausweichen (decision 162): the last check after an enemy attack roll has already hit. One place for normal
    attacks and the announced boss power attack, so chance, log and dodge effects cannot drift apart. */
 function heldWeichtAus(c,e,m,kraft){if(!m.dodge||Math.random()*100>=m.dodge)return false;
- cev({k:'weicht',id:e.id,seite:e.x!=null&&(e.x-e.y)-(c.g?.h?c.g.h[0]-c.g.h[1]:0)>0?-1:1});rolleVorbereiten();
+ cev({k:'weicht',id:e.id,seite:e.x!=null&&(e.x-e.y)-(c.g?.h?c.g.h[0]-c.g.h[1]:0)>0?-1:1});
  if(kraft){gCombat2EnemyHighlight(c,e,'dodge','power',e.el,kraft);clog(`${e.name} entfesselt den ${kraft} – du weichst im letzten Moment aus!`)}
  else{gCombat2EnemyHighlight(c,e,'dodge');clog(`Du weichst ${e.name} geschickt aus.`)}
  e2('dodge',{e,melee:!e.ranged});if(m.retal&&!c.retU){c.retU=1;c.retB=m.retal}return true}

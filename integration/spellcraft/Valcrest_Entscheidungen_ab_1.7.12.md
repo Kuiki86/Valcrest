@@ -2246,8 +2246,9 @@ Test: `tests/combat-ausweichen-browser.cjs`.
 - **Ausweichspiel** (`data/rolle`): Zwei Armbrüste und eine Hextech-Linse zielen mit, bis sie schießen. Erst dann steht die Bahn fest, und man rollt nach links oder rechts. Stufe II bringt Magie auf zwei Bahnen, Finten und Zangenangriffe, Stufe III Doppelschüsse. Es gibt immer einen Ausweg.
 - **Zangenangriff** (Autor 13:18: „doppelangriffe … das man eine bestimme wählen muss“): Beide Armbrüste schießen zugleich, eine auf den Helden, eine auf die Nachbarbahn. Nur die andere Seite ist richtig; die Ziellinien zeigen es vorher.
 - **Kisten und Fässer** (Autor 13:18): Kisten zersplittern beim ersten Treffer, Fässer beim zweiten. Danach ist die Bahn frei.
+- **Hof am Kronhügel:** Eine Fichte und Büsche hinter der Mauer verdecken den halben Ritter aus dem Bezirksbild (Autor 13:33). Die Figur steht mit normalen, nicht gespreizten Beinen (Autor 13:34).
 - **Grafik** (Autor 13:11: „dem design von Valcrest anpassen und beim Ausweichen das charakter modell tatsächlich ausweichen“): Der Hof liegt im gemalten Bezirksbild, Geschütze, Kisten und Fässer sind eigene 3D-Modelle (`tools/rolle-3d`). Gegenüber steht die eigene Figur in der getragenen Rüstung und rollt sich ab (`figur.mjs`). Weil alle Figuren dieselbe Haltung haben, passt ein Skelett für jede Rüstung. Ohne Rüstung trägt der Held im Spiel die Kleidung seiner Herkunft.
-- Auch im Kampf tritt die ganze Figur beim Ausweichen aus ihrem Bildnis: Sie rollt ein Feld weiter oder lehnt sich beim normalen Ausweichen zur Seite. Bei reduzierter Bewegung bleibt es beim Bildnis.
+- Im Kampf bleibt es beim Portrait (Autor 13:31: „nicht die figur da soll das portrait bischen hüpfen und sich 360° drehen“): Es hüpft und dreht sich einmal, bei der Ausweichrolle auf dem Weg zum nächsten Feld, beim normalen Ausweichen auf der Stelle.
 
 Selbst festgelegt (bitte prüfen):
 - 1, 2 und 3 Lektionen für Rang I, II und III; eine am Tag, je zwei Stunden, 10, 20 und 30 EP. Ein Fehlversuch kostet nichts.
