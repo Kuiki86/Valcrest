@@ -2333,3 +2333,13 @@ Alle vier sind im Nebel, bis die Szene gespielt oder der Raum entdeckt ist.
 Selbst festgelegt (bitte prüfen): der Gang hinter dem Gitter und wohin er führt; das Wachkonstrukt aus HN07-S04 steht nicht auf der Karte.
 
 Test: `stadtkarte.cjs`.
+
+## 168 · Die neuen Akademie-Räume gelten auch im Erzählen (25.12.2026, Auftrag des Autors 20:12)
+
+Fünf Szenen des ersten Novizen-Akts nennen dem Spielleiter jetzt ihren eigenen Raum statt einer bloßen Ebene (161, 165, 167). Die Stockwerke ändern sich dadurch nicht.
+
+- HN02-S02 Versorgungsgang `ARK-110`, HN02-S03 Untersuchungszimmer `ARK-112`, HN05-S05 Protokollzimmer `ARK-113`, HN06-S04 Versiegelte Vorhalle `ARK-109`, HN07-S04 Versorgungsausgang `ARK-111`. Der dunkle Unterrichtsflur (HN05-S02) hat keinen Raum und bleibt im ersten Stock.
+- **Einrichtung wie auf der Karte:** Zu diesen fünf Szenen und zur Siegelkammer (HN07-S03) bekommt der Spielleiter in einem Satz, was dort zu sehen ist. Die Szenentexte bleiben unverändert.
+- **Verschwiegen bleibt:** die Bedeutung der dreizehn Zeichen und alles unter der Siegelkammer. Das Wachkonstrukt steht nur im Szenentext.
+
+Test: `akademie-stockwerke.cjs`.
