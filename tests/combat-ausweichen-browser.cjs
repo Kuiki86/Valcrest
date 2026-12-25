@@ -17,8 +17,10 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
     newGame({name:'R',gender:'w',origin:'gosse',mature:false,look:1,st:{STR:10,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[]});closeModal();S.loc='tempel';
     // One enemy turn next to the hero. seq: the first random numbers (attack roll, dodge roll, ...), then always .5
     const M0=M,e20=e2;
+    // A foe with the better initiative strikes at once and can fell a hero of level 1 before the fight begins; it waits here.
+    const ruhig=f=>{const e=enemyTurn;enemyTurn=()=>{};try{return f()}finally{enemyTurn=e}};
     window.zug=({kraft=true,atk=99,dodge=0,retal=0,seq=[]})=>{S.combat=null;S.log=[];S.comp=null;U.play=null;U.busy=false;H().hp=maxHp();
-     startCombat([{name:'Wächter',tier:'boss',level:3}]);const c=C(),e=c.en[0];for(const k of['z','links','hp','hm','hl'])delete c.g[k];c.g.combat2.objects=[];c.g.combat2.zones=[];c.g.combat2.terrain={};c.g.t={};c.g.h=[2,3];[e.x,e.y]=[2,2];
+     ruhig(()=>startCombat([{name:'Wächter',tier:'boss',level:3}]));const c=C(),e=c.en[0];for(const k of['z','links','hp','hm','hl'])delete c.g[k];c.g.combat2.objects=[];c.g.combat2.zones=[];c.g.combat2.terrain={};c.g.t={};c.g.h=[2,3];[e.x,e.y]=[2,2];
      e.ranged=false;e.atk=atk;e.boss=null;e.mon=null;e.sig=null;e.phase=1;e.tc=0;e.charging=kraft?1:0;c.shield=0;c.decoy=0;
      const ev=[];M=()=>({...M0(),dodge,retal});e2=(k,x)=>{if(['dodge','acMiss'].includes(k))ev.push(k);return e20(k,x)};
      const r=Math.random,hp=H().hp;Math.random=()=>seq.length?seq.shift():.5;c.combat2ActionHighlights=[];

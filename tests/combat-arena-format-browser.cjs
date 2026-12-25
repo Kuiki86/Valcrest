@@ -13,10 +13,12 @@ window.vcCheck=async function(...args){
  window.__arenaVersionCheck=pending;
  return pending;
 };
+// A foe with the better initiative strikes at once and can fell a hero of level 1 before the fight begins; it waits here.
+const ruhig=f=>{const e=enemyTurn;enemyTurn=()=>{};try{return f()}finally{enemyTurn=e}};
 window.__arenaTest={
 start(fmt,ort,nEn){globalThis.VC_C2_FORCE_ARENA=fmt||null;dm=()=>{};tutOpen=()=>{};
  newGame({name:'ArenaTest',gender:'m',origin:'gosse',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
- S.loc='gildenring';if(ort)S.scene={...(S.scene||{}),ort};U.view='story';startCombat([{name:'Wache',level:1,tier:'normal'},{name:'Schütze',level:1,tier:'normal',ranged:true},{name:'Hauptmann',level:2,tier:'boss'}].slice(0,nEn||3));
+ S.loc='gildenring';if(ort)S.scene={...(S.scene||{}),ort};U.view='story';ruhig(()=>startCombat([{name:'Wache',level:1,tier:'normal'},{name:'Schütze',level:1,tier:'normal',ranged:true},{name:'Hauptmann',level:2,tier:'boss'}].slice(0,nEn||3)));
  globalThis.VC_C2_FORCE_ARENA=null;render();const c=S.combat;
  return {legacyOnly:!c.g.combat2,proj:JSON.stringify(c.g.t)===JSON.stringify(globalThis.ValcrestEnvironment.terrain(c.g.combat2?.objects||[])),aw:c.g.aw??null,ah:c.g.ah??null,hero:c.g.h,cp:c.g.cp||null,en:c.en.map(e=>[e.x,e.y,e.sz||1]),terrain:Object.keys(c.g.t),objects:(c.g.combat2?.objects||[]).map(o=>[o.x,o.y]),tiles:c.g.combat2?.tiles?.length??null};
 },
