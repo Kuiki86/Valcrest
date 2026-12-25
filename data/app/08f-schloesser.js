@@ -9,6 +9,7 @@ const schlossTon=n=>{try{SCHLOSS_TON[n]?.()}catch(e){}};
 const schlossTeil=id=>{const t=S?.schloss?.teil;return t&&Object.hasOwn(t,id)?t[id]:null};
 const SCHLOSS_ROEM=['–','I','II','III','IV','V'];
 let schlossSpiel=null;
+const SCHLOSS_EP=2;// for every real lock the player opens by hand; the lock itself never holds loot
 
 /* Was der Held mitbringt (Entscheidung 152). Fingerfertigkeit und Arkanes Wissen weiten die Zeitfenster (schlossHilfe), Talente
  * zeigen mehr, der Runenschreiber senkt den Rang eines Siegels, die Zeitschleife dehnt die Zeit. Regeln eines Schlosses ändern sich nie. */
@@ -67,8 +68,8 @@ function schlossSiegel(id){
   // solved circles stay solved, also after loading
   onTeil:f=>{if(schlossGesperrt(q)||f.kreise>=raenge.magie&&!raenge.mech)return;const r=tx('schloss-teil:'+id+':'+raenge.magie+':'+f.kreise+':'+f.stifte.join('-'),{id},()=>{schlossTeilSetze(id,raenge,f);return{id}},{rev:S.persist.revision});if(r.status==='ok')save()},
   onOffen:g=>{const nein=schlossGesperrt(q);if(nein)return nein;const lock=rc11ResonanceOptions().find(o=>o.id===id);if(!lock||!schlossEcht(rules,g,id,raenge))return'Dieses Schloss ist nicht mehr erreichbar.';
-   const r=tx('schloss-offen:'+id,{id},()=>{schlossSiegelBuche(id,lock);return{id}},{rev:S.persist.revision});
-   if(r.status!=='ok')return'Das Ergebnis konnte nicht gespeichert werden.';save();fertig=true;return'Das Siegel bricht auf. '+option.name+' ist offen.'},
+   const ch=[],r=tx('schloss-offen:'+id,{id},()=>{schlossSiegelBuche(id,lock);gainXP(SCHLOSS_EP,ch);return{id}},{rev:S.persist.revision});
+   if(r.status!=='ok')return'Das Ergebnis konnte nicht gespeichert werden.';save();fertig=true;return'Das Siegel bricht auf. '+option.name+' ist offen. '+ch.map(c=>c[0]).join(' · ')},
   onBack:()=>{closeModal();render();if(fertig&&q.owner===S)schlossSiegelDM(option.name,'der Held hat die Runenkreise selbst gelöst.')}}));
 }
 
@@ -96,8 +97,67 @@ function schlossFremdesSiegel(r){const x=S.schloss?.fremd?.[r.ort];if(!x?.st)ret
  schlossOeffne('Fremdes Siegel',(rules,q)=>({p:rules.profil(id,raenge),hilfe:schlossHilfe('Arkanes Wissen'),fort:{kreise:start,stifte:[]},
   spruch:`Stärke ${SCHLOSS_ROEM[r.st]}, dein Siegelbrecher hat Rang ${SCHLOSS_ROEM[r.rang]}. ${start===1?'Der äußerste Kreis ist':'Die äußeren '+start+' Kreise sind'} gebrochen, den Rest löst du selbst.`,
   onTeil:f=>{if(schlossGesperrt(q)||f.kreise>=raenge.magie)return;const y=S.schloss?.fremd?.[r.ort];if(y&&y.n===x.n){y.kreise=f.kreise;y.m=r.magie;save()}},
-  onOffen:g=>{const nein=schlossGesperrt(q);if(nein)return nein;const y=S.schloss?.fremd?.[r.ort];if(!y||y.n!==x.n||!schlossEcht(rules,g,id,raenge))return'Dieses Siegel ist nicht mehr da.';S.schloss.fremd[r.ort]={n:x.n+1};save();fertig=true;return'Das Siegel zerspringt.'},
+  onOffen:g=>{const nein=schlossGesperrt(q);if(nein)return nein;const y=S.schloss?.fremd?.[r.ort];if(!y||y.n!==x.n||!schlossEcht(rules,g,id,raenge))return'Dieses Siegel ist nicht mehr da.';const ch=[],b=tx('schloss-fremd:'+id,{id},()=>{S.schloss.fremd[r.ort]={n:x.n+1};gainXP(SCHLOSS_EP,ch);return{id}},{rev:S.persist.revision});if(b.status!=='ok')return'Das Ergebnis konnte nicht gespeichert werden.';save();fertig=true;return'Das Siegel zerspringt. '+ch.map(c=>c[0]).join(' · ')},
   onBack:()=>{closeModal();render();if(q.owner!==S||S.combat)return;dm({kind:'free',_sbr:r._sbr,say:r.say,text:schlossFremdText(r.how,r.name,r.rang,r.st,r.cost,fertig?'Der Zauber brach die äußeren Kreise, die inneren hat der Held selbst gelöst: Es zerbricht.':'Der Zauber war zu schwach und der Held hat die inneren Kreise nicht gelöst: Das Siegel hält.')})}}))}
+
+/* Schlösser an festen Orten der Stadt (Entscheidung 153). Orte stehen im Ortsverzeichnis (data/locations). Das Spiel kennt Rang und
+ * Zustand, der Spielleiter erzählt nur. Was hinter dem Schloss liegt, regelt weiter der Vertrag für Truhen und Türen.
+ * [Kennung, Bezirk, Ort, Eigenschaft ohne Endung, Art, mechanischer Rang, magischer Rang, gehört jemandem] */
+const SCHLOSS_WELT=Object.freeze([
+ ['gosse-1','gosse','Verlassene Färberei','eisern','truhe',1,0,0],['gosse-2','gosse','Haus der verlorenen Dinge','wurmstichig','schrank',1,0,1],['gosse-3','gosse','Haus der ausgestoßenen Magier','versiegelt','truhe',0,2,1],
+ ['hafen-1','hafen','Leuchtturmwärterhaus','verriegelt','tür',1,0,1],['hafen-2','hafen','Frachtlager','eisenbeschlagen','truhe',2,0,1],['hafen-3','hafen','Schiffsfriedhof','verkrustet','truhe',3,0,0],
+ ['stein-1','steinbezirk','Alter Wintergarten','verwachsen','truhe',0,1,0],['stein-2','steinbezirk','Großer Kornspeicher','schwer','tür',2,0,1],
+ ['gilde-1','gildenring','Halle der verlorenen Waren','herrenlos','truhe',2,0,0],['gilde-2','gildenring','Alter Zollhof','plombiert','schrank',2,0,1],['gilde-3','gildenring','Bank der drei Schlüssel','gepanzert','tür',4,3,1],
+ ['messing-1','messing','Schrottkathedrale','verrostet','truhe',1,0,0],['messing-2','messing','Verlassene Waffenfabrik','stählern','tür',3,0,0],['messing-3','messing','Halle der gescheiterten Erfindungen','tickend','truhe',4,0,1],
+ ['kron-1','kronhuegel','Königlicher Weinkeller','eichen','tür',3,0,1],['kron-2','kronhuegel','Haus der Genealogie','wappenverziert','schrank',3,1,1],['kron-3','kronhuegel','Königliche Münzprägerei','gepanzert','truhe',5,0,1],
+ ['ark-1','arkanum','Magisches Kuriositätenkabinett','gläsern','schrank',2,2,1],['ark-2','arkanum','Halle der kleinen Welten','schimmernd','truhe',0,3,1],['ark-3','arkanum','Kammer der Antimagie','stumm','tür',0,4,1],['ark-4','arkanum','Turm der verlorenen Zeit','stillstehend','tür',0,5,0],
+ ['tempel-1','tempel','Beinhaus','knöchern','tür',0,2,1],['tempel-2','tempel','Reliquienkammer','silbern','truhe',3,3,1],
+ ['hain-1','hain','Alter Jagdpavillon','moosig','truhe',1,0,0],['hain-2','hain','Versteinerter Wald','steinern','truhe',0,3,0],
+ ['tiefe-1','tiefe','Alte Straßen unter der Stadt','vermauert','tür',3,0,0],['tiefe-2','tiefe','Halle der schlafenden Maschinen','kupfern','truhe',4,2,0]
+].map(([id,loc,ort,adj,art,mech,magie,besitz])=>Object.freeze({id,loc,ort,art,mech,magie,besitz,name:adj+(art==='schrank'?'er':'e')+' '+art,
+ titel:adj[0].toUpperCase()+adj.slice(1)+(art==='schrank'?'er Schrank':'e '+(art==='truhe'?'Truhe':'Tür')),wen:art==='schrank'?'den '+adj+'en Schrank':'die '+adj+'e '+(art==='truhe'?'Truhe':'Tür')})));
+const SCHLOSS_LAERM=3,SCHLOSS_BRUCH=[0,.12,.16,.2,.25,.3];
+const schlossWeltStand=id=>{const w=S?.schloss?.welt;return w&&Object.hasOwn(w,id)?w[id]:null};
+const schlossWeltMerke=(id,x)=>{((S.schloss??={v:1}).welt??={})[id]={...(schlossWeltStand(id)||{}),...x}};
+function schlossWeltHier(){if(!S||S.combat||inPrologue())return[];const ort=vcPlace().normalize('NFC');return ort?SCHLOSS_WELT.filter(l=>l.loc===S.loc&&ort.includes(l.ort.toLowerCase().normalize('NFC'))):[]}
+const schlossWeltZu=ziel=>!!ziel&&schlossWeltHier().some(l=>l.name===ziel.name&&!schlossWeltStand(l.id)?.o);
+const schlossWeltRang=(mech,magie)=>[mech&&'mechanisch '+SCHLOSS_ROEM[mech],magie&&'magisch '+SCHLOSS_ROEM[magie]].filter(Boolean).join(', ');
+const schlossDietriche=()=>S.inv.items.filter(i=>i.def==='dietrich').sort((a,b)=>(a.rar||0)-(b.rar||0));
+const schlossGrenze=()=>SCHLOSS_LAERM+(GA().tricks?.schloss?1:0);
+// a better pick and a surer hand break less often
+const schlossBruch=(mech,d)=>(SCHLOSS_BRUCH[mech]||0)*(1-.5*schlossHilfe('Fingerfertigkeit'))*(1-.2*Math.min(4,d?.rar||0));
+const schlossWeltFort=(l,raenge)=>{const x=schlossWeltStand(l.id);return x?.k&&x.r===raenge.magie?Math.min(x.k,raenge.magie):0};
+function schlossWeltDM(){const l=schlossWeltHier();return l.length?'\nVERBINDLICHE SCHLÖSSER (Host): '+l.map(x=>x.titel+': '+(schlossWeltStand(x.id)?.o?'aufgeschlossen':'verschlossen ('+schlossWeltRang(x.mech,x.magie)+')')).join('; ')+'. Nur diese Zustände erzählen. Verschlossenes bleibt zu, bis das Spiel die Öffnung meldet: keine Probe zum Öffnen anbieten, keinen Schlüssel erfinden, Inhalt nicht zeigen.':''}
+function schlossWeltPanel(){if(U.busy||S.talk||S.pending)return'';const zu=schlossWeltHier().filter(l=>!schlossWeltStand(l.id)?.o);if(!zu.length)return'';const n=schlossDietriche().length;
+ return`<div class="card" data-schloss-welt><h3>Verschlossen</h3><div class="opts">${zu.map(l=>{const r=schlossLeichter(l),laut=schlossWeltStand(l.id)?.t===S.day,kein=l.mech&&!n,da=schlossWeltFort(l,r),b=l.magie?schlossBrecherZauber():null;
+  return`<button class="opt" data-a="schlossWelt" data-v="${l.id}"${laut||kein?' disabled':''}><span><b>${esc(l.titel)} öffnen</b> · ${schlossWeltRang(r.mech,r.magie)}<br><span class="small mute">${laut?'Heute hört hier jemand zu genau hin. Morgen wieder.':kein?'Dafür brauchst du einen Dietrich.':[l.mech?(n===1?'1 Dietrich':n+' Dietriche')+' dabei':'',da?da+' von '+r.magie+' Kreisen schon gelöst':'','Fehler machen Lärm'].filter(Boolean).join(' · ')}</span></span></button>`+
+  (b&&!laut&&b.rang>da?`<button class="opt" data-a="schlossWeltBrecher" data-v="${l.id}"${H().mana<b.kosten?' disabled':''}><span><b>Siegelbrecher auf ${esc(l.wen)}</b> · ${b.kosten} Mana<br><span class="small mute">Rang ${SCHLOSS_ROEM[b.rang]}: ${b.rang>=r.magie?'bricht das Siegel sofort'+(l.mech?', das Schloss bleibt':''):'bricht '+(b.rang===1?'den äußersten Kreis':'die äußeren '+b.rang+' Kreise')}</span></span></button>`:'')}).join('')}</div></div>`}
+function schlossWeltBuche(l){schlossWeltMerke(l.id,{o:1});const x=S.schloss.welt[l.id];delete x.k;delete x.r;delete x.t;
+ if(l.art==='tür'){const id=JSON.stringify([S.loc,S.scene.ort.trim().normalize('NFC').toLocaleLowerCase('de'),l.name]);if(!Array.isArray(S.worldDoors))S.worldDoors=[];const d=S.worldDoors.find(x=>x?.id===id);if(d)d.status='offen';else S.worldDoors.push({id,status:'offen'})}}
+/* Bericht an den Spielleiter: Öffnung, Lärm und Bruch stehen fest. Ob ein magisches Siegel eine Falle trug, entscheidet er. */
+function schlossWeltMeldung(l,offen,z,wie=''){const grenze=z.grenze,laut=z.fehler>=grenze;
+ const t=[offen?`Das Schloss ist offen: Der Held hat ${l.wen} ${wie||'mit eigener Hand geöffnet'}, keine Probe nötig.`:`${l.titel} bleibt verschlossen.`,
+  laut?`Es war zu laut (Lärm ${z.fehler} von ${grenze}): Jemand in der Nähe hat es gehört und kommt nachsehen. Das steht fest; wer es ist, folgt aus der Szene.`:z.fehler?`Lärm ${z.fehler} von ${grenze}: Entscheide nach der Szene, ob jemand aufmerksam wird.`:'Es blieb leise, niemand hat etwas gehört.',
+  z.bruch?`Dabei ${z.bruch===1?'ist ein Dietrich':'sind '+z.bruch+' Dietriche'} gebrochen (bereits abgezogen).`:'',
+  l.magie?(z.siegel?`Das Siegel hat den Helden ${z.siegel===1?'einmal':z.siegel+'-mal'} zurückgeworfen. Du entscheidest, ob es eine Falle trug und ob sie dabei ausgelöst hat; Folgen maßvoll und nur über die üblichen Felder.${talRank('schlossgespuer')>2?' Schlossgespür III: Der Held bemerkt eine Falle, bevor sie auslöst.':''}`:'Trägt das Siegel eine Falle, hat der Held sie nicht ausgelöst.'):'',
+  offen?'Das Schloss selbst bringt keine Beute.':'',l.besitz?'Es gehört jemandem: Der Zugriff ist ein Einbruch, "verbrechen" nur bei Zeugen mit gesehen:true.':'Es ist herrenlos, kein Verbrechen.'].filter(Boolean).join(' ');
+ dm({kind:'free',say:offen?`Ich öffne ${l.wen}.`:`Ich lasse von ${l.art==='schrank'?'dem Schrank':'der '+(l.art==='truhe'?'Truhe':'Tür')} ab.`,text:`${offen?`Ich öffne ${l.wen}.`:'Ich lasse das Schloss sein.'} [Vom Spiel bestätigt: ${t}]`})}
+function schlossWelt(id){const l=schlossWeltHier().find(x=>x.id===id),stand=schlossWeltStand(id);if(!l||stand?.o||stand?.t===S.day||S.talk||S.pending)return;if(l.mech&&!schlossDietriche().length){toast('Dafür brauchst du einen Dietrich.');return}
+ const raenge={mech:l.mech,magie:schlossLeichter(l).magie},pid='welt:'+(S.persist?.run_id||'')+':'+id,z={fehler:0,siegel:0,bruch:0,grenze:schlossGrenze()},da=schlossWeltFort(l,raenge);let fertig=false;
+ const hilfe=l.mech&&l.magie?(schlossHilfe('Fingerfertigkeit')+schlossHilfe('Arkanes Wissen'))/2:schlossHilfe(l.mech?'Fingerfertigkeit':'Arkanes Wissen');
+ schlossOeffne(l.titel,(rules,q)=>({p:rules.profil(pid,raenge),hilfe,fort:da?{kreise:da,stifte:[]}:null,grenze:z.grenze,fehlerName:'Lärm',verlorenText:'Hier ist für heute Schluss.',
+  spruch:l.mech?'Jeder Fehler macht Lärm, und ein Dietrich kann dabei brechen.':'Jeder Fehler macht Lärm. Manche Siegel tragen eine Falle.',
+  onFehler:(art,g)=>{if(schlossGesperrt(q))return{text:'Der Spielstand hat sich geändert.',ende:true};z.fehler=g.fehler;if(z.fehler>=z.grenze){schlossWeltMerke(id,{t:S.day});save()}if(art!=='daneben'){z.siegel++;return null}
+   const d=schlossDietriche()[0];if(!d)return{text:'Du hast keinen Dietrich mehr.',ende:true};if(Math.random()>=schlossBruch(l.mech,d))return null;
+   S.inv.items=S.inv.items.filter(i=>i.uid!==d.uid);U.mc=null;z.bruch++;save();const n=schlossDietriche().length;return n?{text:'Der Dietrich ist gebrochen. '+(n===1?'Einen hast':n+' hast')+' du noch.'}:{text:'Dein letzter Dietrich ist gebrochen.',ende:true}},
+  onTeil:f=>{if(schlossGesperrt(q)||!f.kreise)return;schlossWeltMerke(id,{k:f.kreise,r:raenge.magie});save()},
+  onOffen:g=>{const nein=schlossGesperrt(q);if(nein)return nein;if(!schlossWeltHier().includes(l)||schlossWeltStand(id)?.o||!schlossEcht(rules,g,pid,raenge))return'Dieses Schloss ist nicht mehr erreichbar.';
+   const ch=[],r=tx('schloss-welt:'+id,{id},()=>{schlossWeltBuche(l);gainXP(SCHLOSS_EP,ch);return{id}},{rev:S.persist.revision});if(r.status!=='ok')return'Das Ergebnis konnte nicht gespeichert werden.';save();z.fehler=g.fehler;fertig=true;return'Offen. '+ch.map(c=>c[0]).join(' · ')},
+  onBack:()=>{closeModal();if(q.owner!==S||S.combat){render();return}if(fertig||z.fehler){advMin(10);save()}render();if(fertig||z.fehler)schlossWeltMeldung(l,fertig,z)}}))}
+function schlossWeltBrecher(id){const l=schlossWeltHier().find(x=>x.id===id),b=schlossBrecherZauber(),stand=schlossWeltStand(id);if(!l?.magie||!b||stand?.o||stand?.t===S.day||U.busy||S.talk||S.pending)return;if(H().mana<b.kosten){toast('Nicht genug Mana für den Siegelbrecher.');return}
+ const raenge=schlossLeichter(l),kreise=Math.min(b.rang,raenge.magie),ganz=kreise>=raenge.magie&&!l.mech;if(schlossWeltFort(l,raenge)>=kreise)return;
+ const r=tx('schloss-welt-brecher:'+id+':'+S.persist.revision,{id},()=>{H().mana-=b.kosten;if(ganz)schlossWeltBuche(l);else schlossWeltMerke(id,{k:kreise,r:raenge.magie});return{id}},{rev:S.persist.revision});
+ if(r.status!=='ok'){toast('Das Ergebnis konnte nicht gespeichert werden.');return}save();render();if(ganz)schlossWeltMeldung(l,true,{fehler:0,siegel:0,bruch:0,grenze:schlossGrenze()},'mit dem Siegelbrecher geöffnet ('+b.kosten+' Mana bereits bezahlt)');else if(!l.mech||schlossDietriche().length)schlossWelt(id)}
 
 /* Testfeld, nur für admin_dev: jede Kombination, dazu jeder Kreis der hohen Ränge einzeln. Nichts wird gespeichert. */
 const SCHLOSS_KREISPROBE=[['50','Sphärensprung mit Farbwechsel'],['51','Wächterbahn mit Lauerern'],['52','Spiegel oder Gegenpol, drei Farben'],['53','Gleichlauf, drei Farben'],['54','Labyrinth']];

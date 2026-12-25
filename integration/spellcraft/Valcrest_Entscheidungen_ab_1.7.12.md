@@ -1915,6 +1915,18 @@ Selbst festgelegt: Preis und Orte der Schmiede; welche Boni unter die Grenze fal
 
 Tests: `katalog-entscheidungen-browser.cjs` (Schmied, Grenze der Boni), `lehren-vollbild-browser.cjs` (Vorlesung nur beim ersten Mal), `scheideweg.test.mjs` und die Browser-Tests der Prüfungsspiele.
 
+## 153 · Truhen, Türen und Schränke an festen Orten (25.12.2026, Autor: Dietriche brechen „Ja“, Beute „nein aber 2ep“, Fehler „Lärm“, „Fallen könnten bei magischen Schlössern sein aber dm entscheidun“)
+
+- **Orte:** 27 Schlösser an Orten aus dem Ortsverzeichnis, in allen zehn Bezirken, Rang I bis V. Sie erscheinen in der Geschichte als Karte „Verschlossen“, sobald der Schauplatz stimmt. Nicht im Prolog.
+- **Zustand:** Das Spiel kennt ihn, der Spielleiter erzählt ihn nur. Solange ein Schloss zu ist, zählen weder Inhalt noch Beute noch eine offene Tür aus der Erzählung.
+- **Beute:** Das Schloss selbst gibt keine. Der Inhalt kommt wie bisher über den Truhenvertrag vom Ort.
+- **EP:** 2 EP für jedes echte Schloss, das der Spieler selbst öffnet, auch für Resonanzverschlüsse und fremde Siegel. Nicht für Übungsschlösser und nicht, wenn der Siegelbrecher allein öffnet.
+- **Dietriche:** Für Stifte braucht es einen. Jeder Fehler an einem Stift kann ihn brechen. Ist der letzte weg, endet der Versuch.
+- **Lärm:** Jeder Fehler ist Lärm. Beim dritten kommt verbindlich jemand nachsehen und das Schloss ruht bis zum nächsten Tag, auch wenn das Fenster nur geschlossen wird. Bei weniger Lärm entscheidet der Spielleiter, ob es jemand bemerkt.
+- **Fallen:** Nur an magischen Siegeln. Das Spiel meldet, wie oft das Siegel den Helden zurückgeworfen hat, der Spielleiter entscheidet über Falle und Folgen.
+
+Selbst festgelegt (bitte prüfen): die Liste der Orte mit Rang und Besitz (`SCHLOSS_WELT`); Bruchgefahr je Fehler 12, 16, 20, 25, 30 % (Rang I bis V), bis zur Hälfte weniger durch Fingerfertigkeit und 20 % weniger je Seltenheitsstufe des Dietrichs, der schlechteste wird zuerst benutzt; Josts Trick „Schlossknacker“ erlaubt einen Fehler mehr; ein Versuch mit Folgen dauert 10 Minuten; gelöste Kreise bleiben, Stifte fallen zurück; mit Schlossgespür III bemerkt der Held eine Falle vorher.
+
 ## 152 · Fertigkeiten, Talente und Zauber wirken auf Schlösser (25.12.2026, Autor: Fragen zu Fertigkeiten, Runenschreiber, Chronomantie und Siegelbrecher, Freigabe des Vorschlags)
 
 - **Fingerfertigkeit, Arkanes Wissen:** wie bisher, Zeitfenster und Zielbereich bis 30 % größer.
