@@ -2229,6 +2229,19 @@ Ohne festen Punkt bleiben GIL-019 (Verteiltes Informationsarchiv) und HAF-027 (S
 
 Tests: `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.
 
+## 161 · Der erste Akt des Novizen folgt dem Lageplan der Akademie (25.12.2026, Autor 13:14: „du entwickelst die Änderungen an der Story/den Texten“)
+
+Die Szenentexte HN01 bis HN08 nennen Stockwerke nach einem alten Bauplan. Zwölf Räume lagen dort auf einer anderen Ebene als auf der Stadtkarte, zum Beispiel die Siegelkammer auf −3 statt im Keller.
+
+- **Es gilt die Karte.** Die Texte des Autors bleiben unverändert. Der Spielleiter bekommt zu 27 Szenen die Ebene aus dem Lageplan dazu, verbindlich vor der alten Zahl. Verschiebt die Karte einen Raum, zieht die Angabe von selbst nach.
+- **Weg im Keller:** Altes Archiv, Siegelschleuse, Versiegelte Vorhalle, inneres Tor, Siegelkammer. Das innere Tor aus HN06-S04 ist die Tür, die in HN07-S03 aufgebrochen ist.
+- **Sternwarte:** eigenes Gebäude auf dem Akademiegelände, kein Stockwerk.
+- Was unter der Siegelkammer liegt, erwähnt der Spielleiter in diesen Szenen nicht.
+
+Selbst festgelegt (bitte prüfen): Ebenen für Stellen ohne eigenen Raum (Versorgungsgang, Vorhalle und Versorgungsausgang im Keller; Untersuchungszimmer, dunkler Unterrichtsflur und Protokollzimmer im ersten Stock); der Archivschalter ist die Öffentliche Archivstelle.
+
+Test: `akademie-stockwerke.cjs`.
+
 ## 162 · Ausweichen gegen Kraftangriffe (25.12.2026, Autor 11:45: „Bei Kraft angriffen soll sie wirken“)
 
 - Die Ausweichchance (höchstens 35 %) gilt jetzt auch für den **angekündigten Kraftangriff** der Bosse. Reihenfolge wie beim normalen Angriff: Trugbild, Trefferwurf gegen RK, dann Ausweichen. Gelingt es, gibt es keinen Schaden, die Ladung ist verbraucht, und Wirkungen „nach dem ersten Ausweichen“ lösen aus.
