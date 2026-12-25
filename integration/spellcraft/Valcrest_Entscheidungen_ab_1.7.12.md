@@ -2170,3 +2170,14 @@ Geprüft wurden alle 505 Orte, Straßen, Tore, Türen, Treppen und Gänge. Beric
 Ohne festen Punkt bleiben GIL-019 (Verteiltes Informationsarchiv) und HAF-027 (Schiff ohne Morgen).
 
 Tests: `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.
+
+## 161 · Innenpläne für Kaserne und Gericht (25.12.2026, Freigabe des Autors 08:26: „Ja“)
+
+- **Kaserne der Silbernen Lanze** (KRH-004): Keller, Erdgeschoss, Obergeschoss. Eigene Räume: Kasernenhof, Wachstube, Arrestzellen, Waffenkammer, Zahlkammer, Soldatenquartiere.
+- **Gerichtsgebäude** (KIR-006): Erdgeschoss, Obergeschoss. Eigene Räume: Vorhalle, Gerichtssaal, zwei Beratungsräume über der Straße.
+- Form nach der Stadtkarte, Einrichtung nach den Szenen HK01, HK03, HK14 und HK17 (Waschtröge, Kohlebecken, Diensttafel, Gitter der Vorhalle, Zeugenplatz unter der Richterbank).
+- Der alte Gang unter der Kaserne (KRH-008) ist geheim und steht nicht im Plan. Im Kellerflur ist nur ein zugemauerter Bogen zu sehen.
+
+Selbst festgelegt (bitte prüfen): Küche, Speisesaal, Rüstwerkstatt, Hauptmannszimmer und Kartenraum der Kaserne; Archiv, Schreibstube und Verwahrraum des Gerichts. Sie haben keine eigenen Namen auf der Karte.
+
+Tests: `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.

@@ -15,7 +15,7 @@ Orte, Namen und Übersetzungen stehen **nicht** im Bild, sondern in `data/locati
 ## Innenkarten und Ebenen unter der Stadt (`innen/`)
 
 - `stil.py` ist die Zeichenhand: gealtertes Pergament, Tusche, Zinnenmauern mit Tiefe, Fels, Bäume, Dächer. Es baut auf `kit.py` und `plan.py` auf.
-- `akademie.py` zeichnet die sechs Geschosse der Magierakademie vom versiegelten Geschoss (−2) bis zum Planetarium (+3, genau über dem Nexus), `gebaeude.py` Schloss Valcrest und den Tempel der Zwölf Götter und danach alles zusammen. Räume stehen als Daten da: Umriss, Boden, Kennung aus `orte.js`, Einrichtung. Wände und Türen entstehen daraus.
+- `akademie.py` zeichnet die sechs Geschosse der Magierakademie vom versiegelten Geschoss (−2) bis zum Planetarium (+3, genau über dem Nexus), `wache.py` die Kaserne der Silbernen Lanze und das Gerichtsgebäude, `gebaeude.py` Schloss Valcrest und den Tempel der Zwölf Götter und danach alles zusammen. Räume stehen als Daten da: Umriss, Boden, Kennung aus `orte.js`, Einrichtung. Wände und Türen entstehen daraus.
 - `unter.py ../../..` zeichnet Kanalisation, Katakomben und Ruinen. Die Kanäle folgen den Haupt- und Nebenstraßen aus `stadt.pkl`. `LAGE` hält fest, unter welchem Viertel ein Ort liegt. Die Einrichtung der Kammern steht in `kammern.py`.
 - `ebenen.py [Ordner]` schreibt aus `gebaeude.json` und `unter.json` die Datei `data/locations/ebenen.js`. Die WebP-Bilder kommen nach `img/`. Die Schriftrolle bleibt im Bild leer, das Spiel setzt den Namen in der gewählten Sprache ein.
 
