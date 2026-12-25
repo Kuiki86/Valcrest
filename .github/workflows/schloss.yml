@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'data/schloss/**'
+      - 'data/lampe/**'
+      - 'tests/siebte-lampe-browser.cjs'
       - 'data/rc11-rules.js'
       - 'data/app/**'
       - 'index.html'
@@ -22,7 +24,7 @@ jobs:
   locks:
     name: Locks and seals in the real game
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,7 +32,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test data/schloss/schloss.test.mjs
+      - run: node --test data/schloss/schloss.test.mjs data/lampe/lampe.test.cjs
       - run: node --test tests/schloss-welt.cjs
       - run: node tests/app-files.cjs
       - run: npm install --no-save --no-package-lock playwright@1.58.2
@@ -41,8 +43,11 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/schloss-http.log 2>&1 &
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
           node tests/schloss-browser.cjs
+          node tests/siebte-lampe-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: schloss
-          path: test-results/schloss
+          path: |
+            test-results/schloss
+            test-results/siebte-lampe
