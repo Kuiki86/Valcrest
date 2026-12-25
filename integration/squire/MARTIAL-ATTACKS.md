@@ -1,2 +1,0 @@
-# MARTIAL-02 – Besondere Waffenangriffe
-All 24 existing WMT class techniques remain intact. Bind intent to native combat, actor, round, equipped weapon, current target, authorized technique/rank/cooldown and available action. Before invoking wmRun, host must verify current target still equals the receipt target, and re-check native wmList/legality and revision in the same transaction. WSIG signatures untouched; no second action or damage formula. No new technique is automatically unlocked. Actual adapter, replay ledger and browser tests remain open. No live integration.

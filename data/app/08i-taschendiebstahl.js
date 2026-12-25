@@ -1,4 +1,4 @@
-/* ============ Taschendiebstahl (Entscheidung 154) ============
+/* ============ Taschendiebstahl (Entscheidung 157) ============
  * Regeln in data/tasche/tasche.mjs, Ansicht in data/tasche/tasche-ansicht.mjs. Wie beim Schlösserknacken zählt die Hand des
  * Spielers, und die Fähigkeiten des Helden machen es leichter. Der Spielleiter entscheidet nie über das Ergebnis. */
 const TASCHE_OPFER=Object.freeze([null,{n:'Eine Marktfrau im Gedränge',kurz:'Die Marktfrau',f:5},{n:'Ein wohlhabender Händler',kurz:'Der Händler',f:8},{n:'Ein Edelmann mit Leibdiener',kurz:'Der Edelmann',f:12}]);

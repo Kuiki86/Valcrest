@@ -1,4 +1,4 @@
-// Picking pockets (decision 154). Rules only: no DOM, no clock, no Math.random.
+// Picking pockets (decision 157). Rules only: no DOM, no clock, no Math.random.
 // Two parts, after the author's model Kingdom Come: Deliverance 2. First the thief feels for the pocket: every moment buys
 // time for the second part, but the victim grows suspicious. Then the pocket lies open as a dial; the thief fetches things
 // and must be back out through the opening before the time is up. A pocket grows out of its id, so loading never rolls anew.

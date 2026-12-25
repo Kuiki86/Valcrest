@@ -1,4 +1,4 @@
-/* ============ Blickrichtung und Schleichphase (Entscheidung 153) ============
+/* ============ Blickrichtung und Schleichphase (Entscheidung 156) ============
  * Jeder Kämpfer hat eine Blickrichtung: c.g.hf (Held) und e.f (Gegner), je [dx,dy] im Raster. Ein Pfeil am Boden zeigt sie.
  * Wer im Kampf den Helden sieht, dreht sich mit ihm mit. Im Rücken steht man bei Gegnern, die nichts gemerkt haben, nicht
  * handeln oder nichts sehen können oder gerade mit einem Verbündeten beschäftigt sind.
