@@ -1729,27 +1729,47 @@ function manuscriptChapterHtml(c){
 }
 /* Native folio presentation. No gameplay or save state is owned by this view.
    Coordinates are fractions of the uncropped spread; new skins can supply their own
-   aspect ratio and equal-sized safe text rectangles. */
+   aspect ratio and equal-sized safe text rectangles. `page` outlines the uppermost left
+   page (x y pairs in percent of the spread, the right page mirrors it): the turning
+   leaf is cut from the open book itself along this line. */
 const VC_FOLIO_SKINS=Object.freeze({
- "parchment":Object.freeze({image:"assets/ui_v2/books/folio-parchment.webp",aspect:2,left:0.1475,right:0.5625,top:0.14,width:0.315,height:0.635,fade:.94}),
- "folio-01":Object.freeze({image:"assets/ui_v2/books/folio-01.webp",aspect:1.5,left:0.15,right:0.57,top:0.185,width:0.28,height:0.61,fade:.94}),
- "folio-02":Object.freeze({image:"assets/ui_v2/books/folio-02.webp",aspect:1.5,left:0.14,right:0.565,top:0.185,width:0.295,height:0.61,fade:.94}),
- "folio-03":Object.freeze({image:"assets/ui_v2/books/folio-03.webp",aspect:1.5,left:0.165,right:0.57,top:0.22,width:0.265,height:0.54,fade:.94}),
- "folio-04":Object.freeze({image:"assets/ui_v2/books/folio-04.webp",aspect:1.5,left:0.15,right:0.57,top:0.185,width:0.28,height:0.61,fade:.94}),
- "folio-05":Object.freeze({image:"assets/ui_v2/books/folio-05.webp",aspect:1.5,left:0.17,right:0.575,top:0.205,width:0.255,height:0.56,fade:.94}),
- "folio-06":Object.freeze({image:"assets/ui_v2/books/folio-06.webp",aspect:1.5,left:0.155,right:0.565,top:0.195,width:0.275,height:0.58,fade:.94}),
- "folio-07":Object.freeze({image:"assets/ui_v2/books/folio-07.webp",aspect:1.5,left:0.165,right:0.58,top:0.205,width:0.255,height:0.56,fade:.94}),
- "folio-08":Object.freeze({image:"assets/ui_v2/books/folio-08.webp",aspect:1.5,left:0.165,right:0.575,top:0.195,width:0.26,height:0.59,fade:.94}),
- "folio-09":Object.freeze({image:"assets/ui_v2/books/folio-09.webp",aspect:1.5,left:0.16,right:0.57,top:0.225,width:0.27,height:0.52,fade:.94}),
- "folio-10":Object.freeze({image:"assets/ui_v2/books/folio-10.webp",aspect:1.5,left:0.175,right:0.575,top:0.205,width:0.25,height:0.56,fade:.94}),
- "folio-11":Object.freeze({image:"assets/ui_v2/books/folio-11.webp",aspect:1.5,left:0.175,right:0.575,top:0.205,width:0.25,height:0.58,fade:.94}),
- "folio-12":Object.freeze({image:"assets/ui_v2/books/folio-12.webp",aspect:1.5,left:0.195,right:0.57,top:0.24,width:0.24,height:0.49,fade:.94}),
- "folio-13":Object.freeze({image:"assets/ui_v2/books/folio-13.webp",aspect:1.5,left:0.185,right:0.585,top:0.225,width:0.235,height:0.53,fade:.94}),
- "folio-14":Object.freeze({image:"assets/ui_v2/books/folio-14.webp",aspect:1.5,left:0.185,right:0.575,top:0.225,width:0.24,height:0.54,fade:.94}),
- "folio-15":Object.freeze({image:"assets/ui_v2/books/folio-15.webp",aspect:1.5,left:0.185,right:0.575,top:0.235,width:0.24,height:0.51,fade:.94}),
- "folio-16":Object.freeze({image:"assets/ui_v2/books/folio-16.webp",aspect:1.5,left:0.175,right:0.585,top:0.225,width:0.245,height:0.54,fade:.94})
+ "parchment":Object.freeze({image:"assets/ui_v2/books/folio-parchment.webp",aspect:2,left:0.1475,right:0.5625,top:0.14,width:0.315,height:0.635,fade:.94,page:"11 5.3 24 5.1 36 3.9 45 4.4 48 6.3 50 9.5 50 90.5 46 87 38 85 28 86.2 18 87 9 86.5 7.6 84.5 8.2 60 9.5 28 10.2 12"}),
+ "folio-01":Object.freeze({image:"assets/ui_v2/books/folio-01.webp",aspect:1.5,left:0.15,right:0.57,top:0.185,width:0.28,height:0.61,fade:.94,page:"10 10 28 9.6 44 9.6 47.3 11.3 48.2 14 48.2 88 46 87 38 86.6 28 86.8 18 86.6 8.5 86.6 6.9 84 6.7 50 6.7 16 7.4 12"}),
+ "folio-02":Object.freeze({image:"assets/ui_v2/books/folio-02.webp",aspect:1.5,left:0.14,right:0.565,top:0.185,width:0.295,height:0.61,fade:.94,page:"8 8 28 7.6 44 8 47.5 9 50 12 50 91.5 47 90 28 89.6 7.8 90 6.8 88.5 6.6 50 6.8 10"}),
+ "folio-03":Object.freeze({image:"assets/ui_v2/books/folio-03.webp",aspect:1.5,left:0.165,right:0.57,top:0.22,width:0.265,height:0.54,fade:.94,page:"7 6.6 24 6.2 40 6 46 6.5 50 9.5 50 92 46 89.6 28 89.4 10 89.5 6.5 88.5 5.9 60 6 8"}),
+ "folio-04":Object.freeze({image:"assets/ui_v2/books/folio-04.webp",aspect:1.5,left:0.15,right:0.57,top:0.185,width:0.28,height:0.61,fade:.94,page:"8.5 9 24 8.7 42 8.3 47 9 50 11 50 91.5 47 90 28 89.8 8 90 6.9 87.5 6.8 50 7 11.5"}),
+ "folio-05":Object.freeze({image:"assets/ui_v2/books/folio-05.webp",aspect:1.5,left:0.17,right:0.575,top:0.205,width:0.255,height:0.56,fade:.94,page:"9.5 9.6 24 9 40 8.6 47 9.4 50 12 50 91.5 46 89.3 28 88.3 9 88.3 7.3 85.5 7.2 50 7.3 14"}),
+ "folio-06":Object.freeze({image:"assets/ui_v2/books/folio-06.webp",aspect:1.5,left:0.155,right:0.565,top:0.195,width:0.275,height:0.58,fade:.94,page:"8 9 28 8.9 42 8.8 47.5 10 50 13 50 91.5 46 89 28 88.4 9 88.9 7.2 87 7 50 7 12"}),
+ "folio-07":Object.freeze({image:"assets/ui_v2/books/folio-07.webp",aspect:1.5,left:0.165,right:0.58,top:0.205,width:0.255,height:0.56,fade:.94,page:"8 7 28 6.6 43 6.4 46.3 7.8 47.5 10 47.6 92 45 90.6 28 90.2 10 90.6 7.5 88.5 7.4 50 7.2 10"}),
+ "folio-08":Object.freeze({image:"assets/ui_v2/books/folio-08.webp",aspect:1.5,left:0.165,right:0.575,top:0.195,width:0.26,height:0.59,fade:.94,page:"9 6.5 28 6.2 44 6.2 47.3 7 48 9 48 91.5 45 90 28 89.6 10 90 8 88 7.7 50 7.8 9"}),
+ "folio-09":Object.freeze({image:"assets/ui_v2/books/folio-09.webp",aspect:1.5,left:0.18,right:0.57,top:0.225,width:0.25,height:0.52,fade:.94,page:"12.5 9.3 24 9.2 36 7.8 43 8 47 9.5 50 12 50 86 45 83.8 36 83.5 28 84 20 84.8 12.5 84.5 12.2 50"}),
+ "folio-10":Object.freeze({image:"assets/ui_v2/books/folio-10.webp",aspect:1.5,left:0.175,right:0.575,top:0.205,width:0.25,height:0.56,fade:.94,page:"10 10.4 28 10 42 9.5 46 10.5 49 13 49.2 88.5 46 86.3 36 85.3 24 85.8 11 85.5 9.5 83.5 9.2 50 9 13"}),
+ "folio-11":Object.freeze({image:"assets/ui_v2/books/folio-11.webp",aspect:1.5,left:0.175,right:0.575,top:0.235,width:0.25,height:0.55,fade:.94,page:"12 8.5 20 7 32 7.5 44 7.2 48 9 50 11 50 91 46 89.8 28 89.5 19 89.8 14 84.5 10.6 78 11 70 11.6 58 10 52 9.9 14"}),
+ "folio-12":Object.freeze({image:"assets/ui_v2/books/folio-12.webp",aspect:1.5,left:0.195,right:0.57,top:0.24,width:0.24,height:0.49,fade:.94,page:"9 9.6 24 9 38 8.6 45 9.5 49 12 50 14 50 90 46 88.5 38 86.6 28 87 18 87.8 8.5 86.5 6.8 83 7 60 7 35 7.4 13"}),
+ "folio-13":Object.freeze({image:"assets/ui_v2/books/folio-13.webp",aspect:1.5,left:0.185,right:0.585,top:0.225,width:0.235,height:0.5,fade:.94,page:"10 9 22 9 32 8 42 8.6 47.5 10.5 50 13 50 86 46 83.5 36 82.6 24 82.4 11 82.3 9.8 80.5 9.5 50 9.6 12"}),
+ "folio-14":Object.freeze({image:"assets/ui_v2/books/folio-14.webp",aspect:1.5,left:0.185,right:0.575,top:0.225,width:0.24,height:0.54,fade:.94,page:"12.5 10.7 24 10.4 36 9 43 9.3 47 11.5 48.7 14 49.3 87 47 85.3 40 84 28 85.3 13 86.5 10.5 83.5 10.2 50 10 16 10.8 12.5"}),
+ "folio-15":Object.freeze({image:"assets/ui_v2/books/folio-15.webp",aspect:1.5,left:0.185,right:0.575,top:0.235,width:0.24,height:0.485,fade:.94,page:"10 10.2 24 10.3 36 9.6 43 9.8 47 11.8 49 14.5 49 85.5 46 83.3 36 82.4 24 82.7 11 82.9 9.8 81 9.9 52"}),
+ "folio-16":Object.freeze({image:"assets/ui_v2/books/folio-16.webp",aspect:1.5,left:0.175,right:0.585,top:0.225,width:0.245,height:0.54,fade:.94,page:"10.5 9.2 20 8.4 32 7.9 44 8.6 47.3 9.7 48.4 12 48.5 90.5 45 88.6 28 88.3 11 87.6 9.5 86 9.6 50 9.8 14"})
 });
 const VC_FOLIO_BOOK_SKIN=Object.freeze({'draft-liber-duodecim':'parchment'});
+// One binding per volume, in the order of the series and chosen by its subject.
+const VC_FOLIO_SERIES_SKIN=Object.freeze(Object.fromEntries(Object.entries({
+ 'chronica-magorum':'03 01 15 07 02 05 08 13 04 06',
+ 'liber-prohibitus':'10 08 14 13 16 11 04 09 12 15',
+ 'chronica-obscura':'12 15 11 03 06 16 14 13 07 01',
+ 'herbarium-valcrestis':'05 16 12 07 11 13 04 10 14 03',
+ 'bestiarium-valcrestis':'16 12 07 14 05',
+ 'verbotene-folianten':'10 14 13 15 11 09'
+}).map(([k,v])=>[k,Object.freeze(v.split(' ').map(n=>'folio-'+n))])));
+function vcFolioSkinId(id){
+ if(VC_FOLIO_BOOK_SKIN[id])return VC_FOLIO_BOOK_SKIN[id];
+ const b=libGet(id);if(!b)return 'parchment';
+ const list=VC_FOLIO_SERIES_SKIN[b.s]||[],i=['I','II','III','IV','V','VI','VII','VIII','IX','X'].indexOf(b.n),skin=list.length?list[Math.max(0,i)%list.length]:'parchment';
+ // An old copy is a different, worn book than the ordinary volume.
+ return b.ed?(skin==='folio-11'?'folio-12':'folio-11'):skin;
+}
+/** Clip path of one page inside its half of the spread. */
+function vcFolioPagePath(skin,side){const n=skin.page.split(' ').map(Number),out=[];for(let i=0;i<n.length;i+=2){const x=n[i]*2;out.push(+(side==='left'?x:100-x).toFixed(2)+'% '+n[i+1]+'%')}return 'polygon('+out.join(',')+')'}
 let vcFolioCleanup=null;
 function vcFolioTextNodes(node){const w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT),out=[];let n;while(n=w.nextNode())out.push(n);return out}
 function vcFolioSlice(node,start,end){
@@ -1853,7 +1873,7 @@ function vcFolioMount(q){
  const root=document.querySelector('[data-folio-reader]');if(!root||root.dataset.folioLayout||!vcBookCurrent(q))return;
  vcFolioCleanup?.();
  const source=root.querySelector('#book[data-manuscript]'),holder=root.querySelector('.folio-holder'),stage=root.querySelector('.folio-stage'),fields=Array.from(stage.querySelectorAll('.folio-field:not(.folio-measure)')),probe=stage.querySelector('.folio-measure .folio-flow'),count=root.querySelector('[data-folio-count]'),prev=root.querySelector('[data-folio-nav="prev"]'),next=root.querySelector('[data-folio-nav="next"]');
- const skin=VC_FOLIO_SKINS[VC_FOLIO_BOOK_SKIN[q.manuscript.id]||'parchment'];
+ let skin=VC_FOLIO_SKINS[vcFolioSkinId(q.manuscript.id)];
  let layout=null,index=0,step=1,signature='',frame=0,turnTimer=0,leaf=null,pendingTurn=null,down=null,observer=null,dead=false,observed='';
  const active=()=>!dead&&root.isConnected&&vcBookCurrent(q);
  const clearTurn=()=>{clearTimeout(turnTimer);turnTimer=0;leaf?.remove();leaf=null;pendingTurn=null;delete stage.dataset.turning;delete stage.dataset.turnDirection};
@@ -1944,13 +1964,11 @@ function vcFolioMount(q){
   stage.style.setProperty('--folio-height',String(skin.height*100)+'%');
   stage.style.setProperty('--folio-fade',String(skin.fade*100)+'%');
   stage.style.setProperty('--folio-font',Math.max(14,Math.min(20,width*skin.width*(landscape?1:2)/17))+'px');
-  // The moving sheet uses the supplied portrait parchment at its native 3:4
-  // aspect; shrink only the animated leaf, not the book or the measured text.
-  const half=width/(landscape?2:1),leafWidth=half*.85,leafHeight=leafWidth/.75,leafTop=(height-leafHeight)/2;
-  const turnPx=(name,value)=>stage.style.setProperty('--folio-turn-'+name,value+'px');
-  turnPx('width',leafWidth);turnPx('height',leafHeight);turnPx('top',leafTop);
-  turnPx('left-text',skin.left*2*half-(half-leafWidth));turnPx('right-text',(skin.right-.5)*2*half);
-  turnPx('text-width',skin.width*2*half);turnPx('text-top',skin.top*height-leafTop);turnPx('text-height',skin.height*height);
+  // The moving sheet is the page of this very book: half of the spread, cut along its page edge.
+  stage.style.setProperty('--folio-page-left',vcFolioPagePath(skin,'left'));
+  stage.style.setProperty('--folio-page-right',vcFolioPagePath(skin,'right'));
+  const turnPc=(name,value)=>stage.style.setProperty('--folio-turn-'+name,String(value*100)+'%');
+  turnPc('left-text',skin.left*2);turnPc('right-text',(skin.right-.5)*2);turnPc('text-width',skin.width*2);
   try{
    layout=vcFolioPaginate(source,q.manuscript,probe);signature=sig;
    // Only the transient view owns these measured nodes, never S or its save.
@@ -1974,6 +1992,8 @@ function vcFolioMount(q){
  stage.addEventListener('pointerup',e=>{if(!down||down.id!==e.pointerId)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;down=null;if(Math.abs(dx)>=35&&Math.abs(dx)>Math.abs(dy)*1.25)turn(index+(dx<0?step:-step))});
  window.addEventListener('resize',schedule,{passive:true});window.addEventListener('orientationchange',schedule,{passive:true});window.visualViewport?.addEventListener('resize',schedule,{passive:true});
  observer=typeof ResizeObserver==='function'?new ResizeObserver(()=>{if(!active()){cleanup();return}if(!root.dataset.folioLayout)return;const now=root.clientWidth+'x'+root.clientHeight;if(now!==observed){observed=now;if(now!==root.dataset.folioSize)schedule()}}):null;observer?.observe(root);
+ // Offline a binding may not be stored yet; parchment always is.
+ if(skin!==VC_FOLIO_SKINS.parchment){const art=new Image();art.onerror=()=>{if(active()){skin=VC_FOLIO_SKINS.parchment;signature='';schedule()}};art.src=skin.image}
  reflow();
 }
 

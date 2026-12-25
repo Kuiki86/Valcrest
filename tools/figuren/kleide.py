@@ -72,6 +72,7 @@ def mache(job,aus):
 if __name__=='__main__':
     from stuecke import JOBS
     from roben import ROBEN
-    JOBS={**JOBS,**ROBEN}
+    from einfach import EINFACH
+    JOBS={**JOBS,**ROBEN,**EINFACH}
     aus=os.environ.get('AUS','/tmp/kl')
     for n in [a for a in sys.argv[1:] if a[0]!='-'] or JOBS:mache(dict(JOBS[n],name=n),aus)

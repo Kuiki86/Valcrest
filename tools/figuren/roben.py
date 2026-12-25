@@ -11,10 +11,10 @@ def fuelle(q,m,tabu,weich=1.2):
     for s in(5,12,28,70):
         a=cv2.GaussianBlur(q[...,:3]*gut[...,None],(0,0),s);b=cv2.GaussianBlur(gut,(0,0),s);w=stufe(b*6)*rest;f+=a/np.maximum(b,1e-4)[...,None]*w[...,None];rest-=w
     f/=np.maximum(1-rest,1e-3)[...,None];korn=cv2.GaussianBlur(np.random.default_rng(4).normal(0,1,gut.shape).astype(np.float32),(0,0),1.1)*.16;f*=(1+korn)[...,None];w=np.maximum(m,cv2.GaussianBlur(m.astype(np.float32),(0,0),weich))[...,None];q=q.copy();q[...,:3]=q[...,:3]*(1-w)+np.clip(f,0,255)*w;return q
-def spiegelachse(q,frei,um):
+def spiegelachse(q,frei,um,weite=3):
     # where the robe mirrors best onto itself
     g=q[...,:3].sum(-1);best=None
-    for c in range(um-3,um+4):
+    for c in range(um-weite,um+weite+1):
         s=np.roll(g[:,::-1],c-1023,1);sf=np.roll(frei[:,::-1],c-1023,1);m=(frei&sf)[200:470,340:470];e=np.abs(g-s)[200:470,340:470][m].mean()
         if best is None or e<best[0]:best=(e,c)
     return best[1]
@@ -35,7 +35,7 @@ def robe_w(c):
         linie=np.interp(np.arange(B),*zip(*c['kapuze']));q[...,3]*=np.where(yy<262,stufe(yy-cv2.GaussianBlur(np.float32(linie)[None],(0,0),4)+.5),1);haar=k.maske([KOPF_W,ZOPF_W],0)>.5
         tabu=c['metall'](q)>.3;hals=k.maske([[(470,196),(549,196),(551,234),(575,252),(560,262),(524,306),(500,306),(470,285),(461,262),(470,240)]],0)>.5;offen=k.maske([c['oeffnung']],0)>.5
         haare=weiter(haar&(ba>40)&~hals&~((xx>440)&(xx<556)&(yy<200)),4);r,g,b=rgb(q);strae=(k.maske([[(372,190),(470,190),(470,470),(372,470)],[(548,180),(612,180),(612,226),(566,226)]],0)>.5)&(r>95)&(r>g*1.7)&(g>b*1.15)&weiter(haar&(ba>40),26);haare|=weiter(strae,3);unter=yy>=linie[None]
-        q[...,3]=np.where(unter&haare&(xx>c['kapuze'][0][0])&(xx<c['kapuze'][-1][0])&(yy<262),255,q[...,3]);kante=np.interp(xx[0],*zip(*c['kapuze']))[None];q[...,3]*=np.where((yy<262)&(xx>c['kapuze'][0][0])&(xx<c['kapuze'][-1][0]),stufe((yy-kante)*.6+.2),1);achse=spiegelachse(q,~haare&(q[...,3]>200),c['achse']);sp=np.roll(q[:,::-1],achse-(B-1),1);sk=np.roll(haare[:,::-1],achse-(B-1),1)
+        q[...,3]=np.where(unter&haare&(xx>c['kapuze'][0][0])&(xx<c['kapuze'][-1][0])&(yy<262),255,q[...,3]);kante=np.interp(xx[0],*zip(*c['kapuze']))[None];q[...,3]*=np.where((yy<262)&(xx>c['kapuze'][0][0])&(xx<c['kapuze'][-1][0]),stufe((yy-kante)*.6+.2),1);achse=spiegelachse(q,~haare&(q[...,3]>200),c['achse'],c.get('weite',3));sp=np.roll(q[:,::-1],achse-(B-1),1);sk=np.roll(haare[:,::-1],achse-(B-1),1)
         zopf=haare&unter&~sk&(xx<462)&(yy>262);w=np.maximum(zopf,cv2.GaussianBlur(zopf.astype(np.float32),(0,0),2.2))[...,None];q=q*(1-w)+sp*w;q=fuelle(q,(haare&unter&~zopf)|(weiter(hals,3)&offen&unter),tabu)
         hand=np.zeros((H,B),bool)
         for l in(c['armL'],c['armR']):
@@ -46,6 +46,7 @@ def robe_w(c):
         a=np.zeros((H,B),np.float32);rest=np.ones((H,B),np.float32);gut=(~loch).astype(np.float32)
         for s in(3,8,20,45):v=cv2.GaussianBlur(q[...,3]*gut,(0,0),s);n=cv2.GaussianBlur(gut,(0,0),s);w=stufe(n*5)*rest;a+=v/np.maximum(n,1e-4)*w;rest-=w
         a=cv2.GaussianBlur(a/np.maximum(1-rest,1e-3),(0,0),2);q[...,3]=np.where(loch,stufe((a-112)/30)*255,q[...,3]);nah=cv2.GaussianBlur((weiter(hand,12)&~weiter(tabu,1)).astype(np.float32),(0,0),2);glatt=stufe((cv2.GaussianBlur(q[...,3],(0,0),3)-100)/55)*255;q[...,3]=q[...,3]*(1-nah)+glatt*nah;q=fuelle(q,loch,tabu)
+        for p in c.get('linien',[]):m=k.maske([p],0)>.5;q=fuelle(q,weiter(m&(c['metall'](q)>.10),4)&m,c['metall'](q)>.10) # only the drawn lines go, folds and light stay
         for p in c.get('weg',[]):
             m=k.maske([p],0)>.5;q=fuelle(q,weiter(m&c['zeichen'](q),4)&m,c['metall'](q)>.12)
         # --- new cloth, metal, stones
@@ -70,7 +71,7 @@ def robe_w(c):
         s=np.zeros(l.shape,np.uint8);cv2.polylines(s,[np.int32(np.float32([(452,251),(480,265),(497,273),(513,276),(530,273),(552,262),(580,248)])*16)],False,255,3,cv2.LINE_AA,4);la=k.misch(la,k.rampe(eins*.55,c['metallfarbe']),s/np.float32(255));la[...,:3]*=(1-.5*cv2.GaussianBlur(np.roll(vorn[...,3],3,0),(0,0),4)/255)[...,None]
         return hinten,k.ueber(la,vorn)
     koerper=[[(300,262),(396,250),(452,249),(480,263),(513,274),(552,260),(568,246),(600,250),(720,262),(790,tief-46),(774,tief),(704,tief),(720,1536),(300,1536),(316,tief),(232,tief),(215,tief-46)]]
-    return dict(modell='char_basis_w',davor=[KOPF_W,ZOPF_W],verdeckt=koerper,bau=bau)
+    return dict(modell='char_basis_w',davor=[KOPF_W,ZOPF_W],verdeckt=koerper,bau=bau,c=c)
 GOLD=[(0,(38,20,6)),(.16,(112,68,20)),(.38,(196,134,46)),(.62,(244,200,106)),(1,(255,246,210))]
 MESSING=[(0,(26,18,10)),(.18,(98,68,34)),(.42,(178,134,74)),(.68,(232,200,142)),(1,(255,246,220))]
 EISEN=[(0,(8,8,11)),(.18,(48,48,56)),(.42,(116,117,128)),(.68,(186,190,200)),(1,(246,248,252))]

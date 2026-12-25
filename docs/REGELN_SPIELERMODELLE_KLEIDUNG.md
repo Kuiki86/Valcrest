@@ -1,6 +1,6 @@
 # Regeln: Spielermodelle in neuer Kleidung
 
-Ziel: Das Modell bleibt zu 100 % gleich, nur die Kleidung wechselt. Werkzeug: `tools/figuren/kleide.py`, die einzelnen Kleider stehen in `tools/figuren/stuecke.py`, die Schulroben in `tools/figuren/roben.py`.
+Ziel: Das Modell bleibt zu 100 % gleich, nur die Kleidung wechselt. Werkzeug: `tools/figuren/kleide.py`, die einzelnen Kleider stehen in `tools/figuren/stuecke.py`, die Meisterroben in `tools/figuren/roben.py`, Novizen- und Adeptenroben in `tools/figuren/einfach.py`.
 
 ## 1. Das Modell wird nie gezeichnet
 
@@ -26,7 +26,7 @@ Von hinten nach vorn:
 | **B Umfärben** | Gleicher Schnitt, anderer Stoff. Falten und Licht bleiben, Farbe und Fäden werden neu gesetzt. | `char_gar_03_w` |
 | **C Neu gestalten** | Es gibt nur eine Beschreibung. Ein vorhandener Schnitt wird zum neuen Stoff, dazu Borten, Stickerei, Hemd und Schmuck. | `char_gar_01_m` |
 
-**Schulroben** sind Weg C mit festem Ablauf: Eine gemalte Meisterrobe einer anderen Schule gibt den Schnitt. Stoff, Metall und Steine bekommen je eine eigene Farbrampe, die alten Zeichen auf Brust oder Vorderbahn weichen einem neuen Zeichen der Schule. Zwei Schulen mit gleichem Schnitt müssen sich in Farbe und Zeichen klar unterscheiden.
+**Schulroben** sind Weg C mit festem Ablauf: Eine gemalte Meisterrobe einer anderen Schule gibt den Schnitt. Stoff, Metall und Steine bekommen je eine eigene Farbrampe, die alten Zeichen auf Brust oder Vorderbahn weichen einem neuen Zeichen der Schule. Zwei Schulen mit gleichem Schnitt müssen sich in Farbe und Zeichen klar unterscheiden. Alle drei Ränge einer Schule teilen Farben und Zeichen: die Novizenrobe schlicht mit einem Zeichen, die Adeptenrobe mit Schulterumhang und Steinen, die Meisterrobe am reichsten.
 
 Zuerst A, dann B, dann C. Frei erfundene Schnitte ohne gemalte Vorlage gibt es nicht: Sie fallen im Stil ab.
 
@@ -77,6 +77,6 @@ Das Werkzeug bricht ab, wenn eine der ersten drei Prüfungen scheitert.
 1. Zweite Heldin: `robe_a`, `kampfmagier`, `erzmagier` (Weg A). `robe_m` ist fertig.
 2. Mann: `rc11_b02` bis `rc11_b24` (Weg A). `rc11_b01` ist fertig.
 3. Festkleidung `gar_01` bis `gar_16` für alle drei Modelle: 48 Bilder, davon fertig `gar_01_m` und `gar_03_w` (Wege B und C).
-4. Schulroben der ersten Heldin: Alle Schulen haben eine Meisterrobe. Es fehlen 25 einfachere: `hervor_n`, `hervor_a`, `verw_a` und je `n` und `a` für `licht`, `runen`, `hex`, `blut`, `dunkel`, `voodoo`, `scham`, `druide`, `eldritch`, `chrono`, `kraft`.
+4. Schulroben der ersten Heldin: vollständig, 19 Schulen mit je drei Rängen.
 5. Schulroben des Manns und der zweiten Heldin.
 6. Rückansichten.
