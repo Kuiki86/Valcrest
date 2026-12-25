@@ -1915,7 +1915,7 @@ Selbst festgelegt: Preis und Orte der Schmiede; welche Boni unter die Grenze fal
 
 Tests: `katalog-entscheidungen-browser.cjs` (Schmied, Grenze der Boni), `lehren-vollbild-browser.cjs` (Vorlesung nur beim ersten Mal), `scheideweg.test.mjs` und die Browser-Tests der Prüfungsspiele.
 
-## 153 · Truhen, Türen und Schränke an festen Orten (25.12.2026, Autor: Dietriche brechen „Ja“, Beute „nein aber 2ep“, Fehler „Lärm“, „Fallen könnten bei magischen Schlössern sein aber dm entscheidun“)
+## 155 · Truhen, Türen und Schränke an festen Orten (25.12.2026, Autor: Dietriche brechen „Ja“, Beute „nein aber 2ep“, Fehler „Lärm“, „Fallen könnten bei magischen Schlössern sein aber dm entscheidun“)
 
 - **Orte:** 27 Schlösser an Orten aus dem Ortsverzeichnis, in allen zehn Bezirken, Rang I bis V. Sie erscheinen in der Geschichte als Karte „Verschlossen“, sobald der Schauplatz stimmt. Nicht im Prolog.
 - **Zustand:** Das Spiel kennt ihn, der Spielleiter erzählt ihn nur. Solange ein Schloss zu ist, zählen weder Inhalt noch Beute noch eine offene Tür aus der Erzählung.

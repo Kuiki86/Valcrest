@@ -100,7 +100,7 @@ function schlossFremdesSiegel(r){const x=S.schloss?.fremd?.[r.ort];if(!x?.st)ret
   onOffen:g=>{const nein=schlossGesperrt(q);if(nein)return nein;const y=S.schloss?.fremd?.[r.ort];if(!y||y.n!==x.n||!schlossEcht(rules,g,id,raenge))return'Dieses Siegel ist nicht mehr da.';const ch=[],b=tx('schloss-fremd:'+id,{id},()=>{S.schloss.fremd[r.ort]={n:x.n+1};gainXP(SCHLOSS_EP,ch);return{id}},{rev:S.persist.revision});if(b.status!=='ok')return'Das Ergebnis konnte nicht gespeichert werden.';save();fertig=true;return'Das Siegel zerspringt. '+ch.map(c=>c[0]).join(' · ')},
   onBack:()=>{closeModal();render();if(q.owner!==S||S.combat)return;dm({kind:'free',_sbr:r._sbr,say:r.say,text:schlossFremdText(r.how,r.name,r.rang,r.st,r.cost,fertig?'Der Zauber brach die äußeren Kreise, die inneren hat der Held selbst gelöst: Es zerbricht.':'Der Zauber war zu schwach und der Held hat die inneren Kreise nicht gelöst: Das Siegel hält.')})}}))}
 
-/* Schlösser an festen Orten der Stadt (Entscheidung 153). Orte stehen im Ortsverzeichnis (data/locations). Das Spiel kennt Rang und
+/* Schlösser an festen Orten der Stadt (Entscheidung 155). Orte stehen im Ortsverzeichnis (data/locations). Das Spiel kennt Rang und
  * Zustand, der Spielleiter erzählt nur. Was hinter dem Schloss liegt, regelt weiter der Vertrag für Truhen und Türen.
  * [Kennung, Bezirk, Ort, Eigenschaft ohne Endung, Art, mechanischer Rang, magischer Rang, gehört jemandem] */
 const SCHLOSS_WELT=Object.freeze([
