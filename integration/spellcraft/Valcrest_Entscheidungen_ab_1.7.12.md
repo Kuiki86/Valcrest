@@ -2205,3 +2205,12 @@ Geprüft wurden alle 505 Orte, Straßen, Tore, Türen, Treppen und Gänge. Beric
 Ohne festen Punkt bleiben GIL-019 (Verteiltes Informationsarchiv) und HAF-027 (Schiff ohne Morgen).
 
 Tests: `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.
+
+## 162 · Ausweichen gegen Kraftangriffe (25.12.2026, Autor 11:45: „Bei Kraft angriffen soll sie wirken“)
+
+- Die Ausweichchance (höchstens 35 %) gilt jetzt auch für den **angekündigten Kraftangriff** der Bosse. Reihenfolge wie beim normalen Angriff: Trugbild, Trefferwurf gegen RK, dann Ausweichen. Gelingt es, gibt es keinen Schaden, die Ladung ist verbraucht, und Wirkungen „nach dem ersten Ausweichen“ lösen aus.
+- Scheitert schon der Trefferwurf, heißt es nun „verfehlt“ statt „du weichst knapp aus“, im Kampfprotokoll und in der Meldung an den Dungeonmaster.
+- Beide Angriffsarten nutzen dieselbe Funktion `heldWeichtAus`.
+- **Unverändert:** Gelegenheitsangriffe, feste Bossfähigkeiten (Schattenstich, Sturmfrucht, Kanonensalve), angekündigte Bodenfelder und Explosionen kennen keine Ausweichchance.
+
+Test: `tests/combat-ausweichen-browser.cjs`.
