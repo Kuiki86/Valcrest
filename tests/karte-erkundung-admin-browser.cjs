@@ -80,7 +80,7 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    // admin_dev starts without fog and may switch on what players see.
    assert.deepEqual(await floors(),['−3','−2','−1','0'],name+': admin_dev has no fog of war');
    await page.locator('.vk-fl[data-v="-1"]').click();
-   assert.equal(await page.locator('[data-vk-lift]').isChecked(),true);assert.equal(await page.locator('.vk-fog').isVisible(),false);await count('[data-geo-place="TIE-019"]',1);
+   await count('[data-geo-place="TIE-019"]',1);assert.equal(await page.locator('[data-vk-lift]').isChecked(),true);await page.waitForSelector('.vk-fog',{state:'hidden'});
    await page.locator('[data-vk-lift]').uncheck();assert.deepEqual(await floors(),['−1','0']);
    // The fog is painted after the panel is built: wait for it instead of reading an empty canvas.
    const drawn=()=>page.waitForFunction(()=>document.querySelector('.vk-fog')?.getContext('2d').getImageData(4,4,1,1).data[3]>240);
@@ -88,7 +88,7 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    assert.equal(await page.locator('.vk-fname').innerText(),'Kanalisation');assert.equal(await page.locator('.vk-title').textContent(),'Kanalisation');
    await drawn();assert(await mist(250,1012)<40,name+': the entrance lies open');assert(await mist(500,300)>240,name+': the rest lies in fog');
    await count('[data-geo-place="TIE-019"]',0,'nothing under the fog is named');
-   await page.locator('[data-vk-lift]').check();await count('[data-geo-place="TIE-019"]',1);assert.equal(await page.locator('.vk-fog').isVisible(),false);assert.deepEqual(await floors(),['−3','−2','−1','0'],'admin sees every level once the fog is lifted');
+   await page.locator('[data-vk-lift]').check();await count('[data-geo-place="TIE-019"]',1);await page.waitForSelector('.vk-fog',{state:'hidden'});assert.deepEqual(await floors(),['−3','−2','−1','0'],'admin sees every level once the fog is lifted');
    await page.selectOption('[data-vk-map]','ARK-010');await page.locator('.vk-floors .vk-fl[data-v="-2"]:not([data-sealed])').click();await count('.vk-room[data-geo-place="ARK-108"]',1);await page.locator('.vk-floors .vk-fl[data-v="3"]').click();await count('.vk-room[data-geo-place="ARK-107"]',1);await page.locator('[data-vk-lift]').uncheck();await page.selectOption('[data-vk-map]','');
    await page.selectOption('[data-vk-map]','ARK-010');
    assert.deepEqual(await floors(),['−1','0','+1','+2','+3']);
