@@ -541,7 +541,7 @@ function rc11AnalysisNarrative(c){
  const facts=rows.filter(q=>q&&typeof q.success==='boolean'&&Object.prototype.hasOwnProperty.call(MON,q.type)&&c.en.some(e=>e.id===q.target&&e.mon===q.type)).map(q=>MON[q.type].n+': '+(q.success?'Schwachstelle erkannt':'keine verlässliche Schwachstelle erkannt'));
  return facts.length?' Bestätigte Kreaturenanalyse: '+facts.join('; ')+'. Nur diese Entdeckungen erzählen, keine zusätzlichen Schwachstellen oder Boni erfinden.':'';
 }
-function victory(){if(U.sim){U.simRes='win';S.combat=null;return}const c=C(),h=H(),m=M();if(c&&c.bestId)bestResolve(c.bestId,'kampf');let xp=0,gold=0;const loot=[],ch=[];sfx('win');wegSieg(c,ch);tierSieg(c,ch);if(typeof jagdSieg==='function')jagdSieg(c);
+function victory(){if(U.sim){U.simRes='win';S.combat=null;return}const c=C(),h=H(),m=M();if(c&&c.bestId)bestResolve(c.bestId,'kampf');let xp=0,gold=0;const loot=[],ch=[];sfx('win');wegSieg(c,ch);tierSieg(c,ch);if(typeof jagdSieg==='function')jagdSieg(c);if(typeof lampeSieg==='function')lampeSieg(c);
  for(const e of c.en.filter(x=>!x.fled&&!x.summon)){codexNote('gegner',e.name,{el:e.el,tier:e.tier,inc:1});if(e.tier==='boss'&&!HOME().troph.includes(e.name))HOME().troph.push(e.name);xp+=Math.round((15+e.L*5)*({normal:1,elite:4,boss:12}[e.tier]));gold+=(dice(1,6)*e.L*({normal:1,elite:3,boss:8}[e.tier]))*50+rnd(50);
   const drops=e.tier==='boss'?2:e.tier==='elite'?1:(Math.random()<.35?1:0);for(let i=0;i<drops;i++)loot.push(rollLoot('beliebig',e.tier));
   if(e.sig&&!h.echoes.includes(e.sig)){const p=(e.tier==='boss'?.12:.03+.01*Math.max(0,md(h.st.WEI)))*m.echo;if(Math.random()<p)offerEcho(e.sig,e.name)}

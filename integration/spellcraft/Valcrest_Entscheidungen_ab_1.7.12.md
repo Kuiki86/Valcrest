@@ -2241,3 +2241,20 @@ Die Szenentexte HN01 bis HN08 nennen Stockwerke nach einem alten Bauplan. Zwölf
 Selbst festgelegt (bitte prüfen): Ebenen für Stellen ohne eigenen Raum (Versorgungsgang, Vorhalle und Versorgungsausgang im Keller; Untersuchungszimmer, dunkler Unterrichtsflur und Protokollzimmer im ersten Stock); der Archivschalter ist die Öffentliche Archivstelle.
 
 Test: `akademie-stockwerke.cjs`.
+
+## 162 · Die siebte Lampe (25.12.2026, Freigabe des Autors 12:21 „Ja“ zum Entwurf und 14:32 „Ja“ zum Einbau; Schächte 14:34)
+
+Nebengeschichte A06 mit Rektorin Maelis: Sie öffnet mit dem Helden das versiegelte Geschoss −2 (145). Freiwillig, für alle Herkünfte, ab Stufe 8.
+
+- **Das Spiel führt die Geschichte.** Schlüsselszenen erscheinen im Wortlaut des Entwurfs, die Schritte stehen als Karte unter der Geschichte. Der Spielleiter erzählt nur, was der Held dazwischen frei tut; er kann sie weder starten noch weiterschalten noch beenden.
+- **Ablauf:** Auftrag, zwei Quellen zum Warum (je Herkunft eine sichere), wer oben an der Tür bleibt, das Siegel (Runenkreise oder Probe), der Umgang, vier Zellen, der Kristall, das Klopfen, drei Enden. Reicht der Sand nicht oder ist die Anlage nicht entlastet, folgt der Notschluss; alle kommen heraus.
+- **Last am Kristall:** 84 Teile, höchstens 20 je Leitung, jede beruhigte Zelle nimmt 12 weg. Der Spieler sieht vorher, ob es hält.
+- **Spiegelrätsel:** echte Optik. Ein Spiegel vertauscht vorn und hinten, nicht links und rechts.
+- **Unerklärt bleiben** im Spiel der Schacht, das rote Siegel, zwei Zellen und wer klopft.
+- **Karte:** Der Auftrag macht die Siegelkammer bekannt, das offene Siegel das Geschoss −2. Bei „Neu verschlossen“ und „Notschluss“ ist es danach gesperrt.
+- **Für später (Autor 14:34):** Der Schacht ist eine der neun Anschlussstellen aus H33 und H38, je Bezirk eine. Vom Autor genannt: Lebensbaum im Hain, Palast, Hextech-Kraftwerk. Liste und Vorschläge im Questentwurf.
+- Regeln und Texte `data/lampe/lampe.js`, Spielteil `data/app/08k-siebte-lampe.js`, gespeichert unter `S.sq.q.A06.h`. `admin_dev` kann sie von vorn starten.
+
+Selbst festgelegt (bitte prüfen): alle Minuten und Schwierigkeiten (12 bis 15), Belohnung 170 bis 190 EP und Ansehen 4 bis 6, „Aurelias Absage“ (+1 Konzentration) ab zwei beruhigten Zellen; vertraut ist, wer mindestens 30 Beziehung hat und erwachsen ist; Fehlversuche kosten fünf Minuten; ältere Helden im dritten Akt haben zehn Tage, bevor Maelis allein handelt; alle Texte.
+
+Tests: `data/lampe/lampe.test.cjs`, `siebte-lampe-browser.cjs`.
