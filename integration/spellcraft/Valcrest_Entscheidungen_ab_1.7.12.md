@@ -2088,7 +2088,7 @@ Löst das Versprechen der Subklasse und den Auftrag aus 111 und 144 ein.
 
 Selbst festgelegt (bitte prüfen): Bindung 10 zu Beginn, +5 bis +8 durch Pflege, +2 durch einen Sieg; der Bär schlägt mit 2W6 statt 3W6, weil er schützt; der Falke hat 10 LP und 1W4 und markiert jede dritte, ab Bindung 50 jede zweite Runde; die Schwellen der Fähigkeiten.
 
-## 151 · Mehr Gesichter für Leute und Gegner (24.12.2026, Autor 20:32: „Hier noch ein paar poraits für dien encounter oder personen von Valcrest“)
+## 151b · Mehr Gesichter für Leute und Gegner (24.12.2026, Autor 20:32: „Hier noch ein paar poraits für dien encounter oder personen von Valcrest“)
 
 Benannte Figuren haben fast alle ein eigenes Porträt. Die vom Autor gelieferten Bilder sind deshalb weitere Gesichter für Rollen, die sich bisher ein Bild teilten (`img/<bild>_2.webp`, `_3.webp`, 384 × 384, auf den Kopf zugeschnitten).
 
@@ -2100,7 +2100,7 @@ Benannte Figuren haben fast alle ein eigenes Porträt. Die vom Autor gelieferten
 
 Selbst festgelegt (bitte prüfen): welches Bild zu welcher Rolle gehört.
 
-## 152 · Mehr Gesichter, zweite Runde (24.12.2026, Autor 23:06: „Wieder ein paar portraits … für gegner und charaktere von valcrest“)
+## 152b · Mehr Gesichter, zweite Runde (24.12.2026, Autor 23:06: „Wieder ein paar portraits … für gegner und charaktere von valcrest“)
 
 Dreiundvierzig weitere Bilder (14 von 23:06, 16 von 23:14, 13 von 23:21 aus NightCafe) nach dem Muster von 151; laut Autor mit KI erzeugt.
 
@@ -2189,6 +2189,29 @@ Selbst festgelegt (bitte prüfen): alle Zahlen oben, die Schwierigkeitsgrade (9 
 
 Tests: `jaegerhandwerk.test.mjs`, `squire-jaegerhandwerk-browser.cjs`.
 
+## 159 · Das Bücherpaket (25.12.2026, Freigabe des Autors 24.12., 23:59: „Wie du vorgeschlagen hast“, 25.12.: „Ok“)
+
+Der zweite Teil der bisher ungenutzten Regeldateien. Gilt für alle Helden, nicht nur für Knappen.
+
+- **Sechs verbotene Folianten** aus dem vorhandenen Entwurf (`forbidden-folio-content.json`), Wort für Wort: Liber Umbrae, Codex Sanguinis und Liber Nihilum im entdeckten Verbotenen Bücherturm, Codex Apostatae, Liber Poenitentiae und Liber Libertatis im Haus der Abschriften.
+- **Verborgene Stellen** (`book-investigation`): Einmal am Tag untersuchen, mit Wahrnehmung, Arkanem Wissen oder Religion. Was gefunden ist, steht danach als Randnotiz im Buch.
+- **Verfluchte Bücher** (`book-curse-triggers`): Die ersten drei tragen einen Fluch, der erst durch eine bestimmte Handlung erwacht (Siegel brechen, Rune berühren, Seite aufschlagen). Wer vorher genau hinsieht, wird gewarnt. Ein Schutzkreis hält ihn auf, Weihwasser reinigt das Buch, sonst vergeht er nach drei Tagen.
+- **Geheimnisse je nach Zustand** (`book-state-secrets`): Eine Stelle zeigt sich nur, solange der Fluch wirkt, eine andere nur im gereinigten Buch. Wer alle drei Stellen kennt, erhält einmalig das Echo des Buches.
+- **Verbotenes Wissen** (`forbidden-study`): Lesen ist immer folgenlos. Die Formel auszusprechen gibt bis Mitternacht einen Vorteil, weckt aber den Fluch wieder und zählt für Knappen als „Wider besseres Wissen Unheil ausgelöst“. Davor steht eine Warnung mit Rückfrage.
+- **Drei alte Abschriften** nach dem Konzept vom 23.12.: „Die Magierin, die niemals siegte“ (Fechthalle), „Bestiae Silvestres“ (Alter Jagdpavillon), „Die Kathedrale ohne Gott“ (Kapelle der Verlorenen).
+- **Gelöscht:** `bow-volley`, weil Pfeilregen und Doppelschuss im Spiel schon vorhanden sind.
+- Der Spielleiter nennt nur Titel und Reihe. Er kennt weder Fluch noch verborgene Stellen; wirkt ein Fluch, darf er ihn höchstens andeuten.
+- Regelkern `integration/squire/folianten.mjs`, Spielteil `data/app/08j-folianten.js`, gespeichert unter `S.folio`.
+- Die Nummern 151 und 152 waren doppelt vergeben; die beiden Einträge zu den Gesichtern heißen jetzt 151b und 152b.
+
+Selbst festgelegt (bitte prüfen):
+- Flüche: „Fremder Blick“ Initiative −2, Heimlichkeit −3; „Roter Durst“ höchste LP −5; „Endlose Seiten“ Konzentration −3, Initiative −1. Dauer drei Tage.
+- Formeln bis Mitternacht: 10 % Ausweichen; 3 LP je Waffentreffer; Zauberschaden +3.
+- Echos: Schattengang (Umbrae), Seelenernte (Sanguinis), Eiserner Fokus (Nihilum). Je verborgene Stelle 30 EP. Schwierigkeit 13, Schutzkreis 4 Mana.
+- Echos der Abschriften: siehe `special-editions.json`. Alle neuen Texte rund um die Bücher, die drei Nachworte und die sechs Einbände.
+
+Tests: `folianten.test.mjs`, `folianten-browser.cjs`, `sonderausgaben-browser.cjs`.
+
 ## 160 · Kartenprüfung, admin_dev ohne Nebel (25.12.2026, Autor 07:15: „Karten Auditieren … admin_dev hat kein fog of war“)
 
 Beschlossen: `admin_dev` sieht alle Karten und Ebenen von Anfang an ohne Nebel. Ohne Haken bei „Nebel lüften“ zeigt die Karte die Sicht der Spielenden.
@@ -2228,4 +2251,4 @@ Selbst festgelegt (bitte prüfen):
 - Brennende oder angekündigte Bodenfelder gelten nicht als frei. Sind beide Seiten frei, rollt der Held vom nächsten Nahkämpfer weg. Die Rolle löst keinen Gelegenheitsangriff aus und verbraucht keine Bewegung. Betäubt oder gefroren geht sie nicht.
 - Eine gelungene Rolle zählt für Wirkungen „nach dem ersten Ausweichen“.
 
-Spielteil `data/app/08j-ausweichrolle.js`, Figuren aus `tools/wimmelbild/rolle.py`. Tests: `rolle.test.mjs`, `ausweichrolle-browser.cjs`.
+Spielteil `data/app/08k-ausweichrolle.js`, Figuren aus `tools/wimmelbild/rolle.py`. Tests: `rolle.test.mjs`, `ausweichrolle-browser.cjs`.

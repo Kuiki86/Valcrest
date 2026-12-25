@@ -4,10 +4,10 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {chromium}=require('playwright');
 const M=JSON.parse(fs.readFileSync('data/books/bibliotheca-valcrestis/special-editions.json','utf8')),REG=fs.readFileSync('data/locations/registry.json','utf8');
-const PLACE={'ark-forbidden-library':['arkanum','Verbotener Bücherturm'],'krh-treasury':['kronhuegel','Königliche Schatzkammer'],'hai-poison-garden':['hain','Garten der giftigen Pflanzen']};
+const PLACE={'ark-forbidden-library':['arkanum','Verbotener Bücherturm'],'krh-treasury':['kronhuegel','Königliche Schatzkammer'],'hai-poison-garden':['hain','Garten der giftigen Pflanzen'],'gil-fechthalle':['gildenring','Fechthalle'],'hai-jagdpavillon':['hain','Alter Jagdpavillon'],'kir-kapelle-verlorene':['tempel','Kapelle der Verlorenen']};
 (async()=>{
  for(const l of M.locations)assert(REG.includes('"'+l.sublocationId+'"'),'registered place '+l.sublocationId);
- assert.equal(M.editions.length,3);
+ assert.equal(M.editions.length,6);
  const browser=await chromium.launch({headless:true});
  try{
   const page=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'}),errors=[];
@@ -21,7 +21,7 @@ const PLACE={'ark-forbidden-library':['arkanum','Verbotener Bücherturm'],'krh-t
   const finish=page.locator('[data-a="libFinish"]');
   await fresh();await page.waitForFunction(()=>!!libEditions);
 
-  // Rumour, place and precondition for all three.
+  // Rumour, place and precondition for all six.
   for(const e of M.editions){
    const [loc,ort]=PLACE[e.locationId];
    if(loc==='arkanum'){

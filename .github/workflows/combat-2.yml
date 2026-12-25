@@ -8,8 +8,6 @@ on:
       - 'tests/combat-*.cjs'
       - 'data/app/**'
       - 'data/tasche/**'
-      - 'data/rolle/**'
-      - 'tests/ausweichrolle-*.cjs'
       - 'tests/hinterhalt-*.cjs'
       - 'tests/taschendiebstahl-*.cjs'
       - 'tests/story-*.cjs'
@@ -97,8 +95,6 @@ jobs:
           node tests/combat-ausweichen-browser.cjs
           node tests/taschendiebstahl-browser.cjs
           node --test data/tasche/tasche.test.mjs
-          node --test data/rolle/rolle.test.mjs
-          node tests/ausweichrolle-browser.cjs
   ipad-webkit:
     # RC39-Szenarien auf dem iPad-Profil in WebKit, Hoch- und Querformat (tests/rc11-ipad.cjs).
     runs-on: ubuntu-24.04

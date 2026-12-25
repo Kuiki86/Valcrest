@@ -201,7 +201,7 @@ function applyScene(j,ch){
  if(Array.isArray(j.kanon)){S.kanon=S.kanon||[];for(const k of j.kanon.slice(0,3)){const t=String(k||'').trim().slice(0,140);if(t&&!S.kanon.includes(t))S.kanon.push(t)}if(S.kanon.length>18)S.kanon=S.kanon.slice(-18)}}
 
 /* ============ Vertiefung: Gemeinsames ============ */
-function deepFx(m){const h=H();senchFx(m);lanzeFx(m);hextechFx(m);alchemyFx(m);gasseFx(m);if(S.flags.implantat){m.ac+=1;m.init+=2;m.elPct.blitz=(m.elPct.blitz||0)+10}if(h.fruit&&FRUITS[h.fruit])addFx(m,FRUITS[h.fruit][2],FRUITS[h.fruit][0]);if(S.flags.goettersplitter){m.elPct.leere=(m.elPct.leere||0)+20;m.hp=(m.hp||0)+10}if(meta().tafel&&inPortal()){for(const e of EL11)m.elPct[e]=(m.elPct[e]||0)+10;m.checks['Arkanes Wissen']=(m.checks['Arkanes Wissen']||0)+2}
+function deepFx(m){const h=H();senchFx(m);lanzeFx(m);folFx(m);hextechFx(m);alchemyFx(m);gasseFx(m);if(S.flags.implantat){m.ac+=1;m.init+=2;m.elPct.blitz=(m.elPct.blitz||0)+10}if(h.fruit&&FRUITS[h.fruit])addFx(m,FRUITS[h.fruit][2],FRUITS[h.fruit][0]);if(S.flags.goettersplitter){m.elPct.leere=(m.elPct.leere||0)+20;m.hp=(m.hp||0)+10}if(meta().tafel&&inPortal()){for(const e of EL11)m.elPct[e]=(m.elPct[e]||0)+10;m.checks['Arkanes Wissen']=(m.checks['Arkanes Wissen']||0)+2}
  for(const x of(h.inj||[]))if(INJ[x.k])addFx(m,INJ[x.k][1]);
  if((h.scars||[]).length)m.checks['Einschüchtern']=(m.checks['Einschüchtern']||0)+Math.min(3,h.scars.length);
  for(const f of FACTIONS){const r=rankOf(f);for(let i=0;i<r;i++)addFx(m,RPERK[f][i][0])}

@@ -1,5 +1,5 @@
 // Dodge roll (decision 163). Pure rules: the lesson with the shooting dummies, and the numbers of the talent in a fight.
-// rolle-ansicht.mjs draws the lesson, data/app/08j-ausweichrolle.js connects both to the game.
+// rolle-ansicht.mjs draws the lesson, data/app/08k-ausweichrolle.js connects both to the game.
 const F=Object.freeze;
 export const STEP=1/60,BAHNEN=5,ROLLZEIT=.36,PAUSE=.1,HERZEN=3,ROEM=F(['I','II','III']);
 /* ---- the talent: 15, 25, 40 percent, less twice the armour class of the worn armour */
