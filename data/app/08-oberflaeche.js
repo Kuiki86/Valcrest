@@ -127,6 +127,8 @@ function btApply(P,S1,prev,lead){
   else if(v.k==='hit'){const el=document.querySelector(`.bt-foe[data-id="${v.id}"] .bt-img`);if(v.sp&&!v.fxd&&v.el&&v.el!=='phys'){try{vfxCast($('#btHero .bt-por')||$('#btHero'),el,v.el)}catch(_){}}if(!(lead&&v.fxd))btElFx(el,v.el);if(has('crit'))btAnim(el,'hit_crit',1.6,80);if(v.mul>1)ban=['Sehr effektiv!','up'];else if(v.mul<1&&!ban)ban=['Nicht sehr effektiv …','dn'];if(v.ko){const f=C().en.find(e=>e.id===v.id);ban=[(f?f.name:'Gegner')+' fällt!','ko']}}
   else if(v.k==='crit'){btBanner('Kritischer Treffer!','crit')}
   else if(v.k==='miss'){btPop(document.querySelector(`.bt-foe[data-id="${v.id}"] .bt-img`),'Verfehlt','miss')}
+  else if(v.k==='rolle'){btWeicht(v.seite,'Ausweichrolle')}
+  else if(v.k==='weicht'){btShake(document.querySelector(`.bt-foe[data-id="${v.id}"]`),'elunge');btWeicht(v.seite,'Ausgewichen')}
   else if(v.k==='emiss'){btShake(document.querySelector(`.bt-foe[data-id="${v.id}"]`),'elunge');btPop($('#btHero .bt-por'),'Verfehlt','miss')}
   else if(v.k==='hurt'){if(v.src)btShake(document.querySelector(`.bt-foe[data-id="${v.src}"]`),'elunge');btElFx($('#btHero .bt-por'),v.el==='phys'?'hurt':v.el)}}
  try{btCondFx(prev,S1.s,ev)}catch(e){}
@@ -449,7 +451,7 @@ function spellView(){const h=H(),slots=runeSlots();
 function heroView(){const h=H(),o=O(),m=M(),p=h.pend;
  const stats=ST.map(k=>`<div class="stat"><span class="small mute">${STL[k]}</span><b>${rc11EffectiveStat(h,k)}</b><span class="small">${sg(md(rc11EffectiveStat(h,k)))}</span>${p.attr?`<button class="sm" data-a="attr" data-k="${k}" style="margin-top:6px">+1</button>`:''}</div>`).join('');
  let pend='';
- if(p.attr)pend+=`<p><b>${p.attr} Attributspunkt(e)</b> zu verteilen. Statt +1 Attribut kannst du auch ein Talent nehmen:</p><div class="pick">${[...new Set(['praek',...(h.tDisc||[]),...Object.keys(h.talents||{})])].filter(k=>TALENTS[k]&&talRank(k)<3&&(k!=='praek'||h.origin==='novize'||talRank(k)>0)).map(k=>`<button class="sm" data-a="talent" data-v="${k}">${TALENTS[k].n} Rang ${talRank(k)+1}</button>`).join(' ')}</div>`;
+ if(p.attr)pend+=`<p><b>${p.attr} Attributspunkt(e)</b> zu verteilen. Statt +1 Attribut kannst du auch ein Talent nehmen:</p><div class="pick">${[...new Set(['praek',...(h.tDisc||[]),...Object.keys(h.talents||{})])].filter(k=>TALENTS[k]&&!TALENTS[k].lehrer&&talRank(k)<3&&(k!=='praek'||h.origin==='novize'||talRank(k)>0)).map(k=>`<button class="sm" data-a="talent" data-v="${k}">${TALENTS[k].n} Rang ${talRank(k)+1}</button>`).join(' ')}</div>`;
  if(p.path&&h.path==null)pend+=`<p><b>Wähle deinen Pfad:</b></p><div class="opts">${PATHS[h.origin].map((x,i)=>`<button class="opt" data-a="path" data-i="${i}"><span>${x[0]}<br><span class="small mute">${x[1].map(s=>s[0]).join(' oder ')} · Kern: ${CORES[x[2]].n}</span></span></button>`).join('')}</div>`;
  if(p.sub&&h.path!=null&&h.sub==null)pend+=`<p><b>Wähle deine Subklasse:</b></p><div class="opts">${PATHS[h.origin][h.path][1].map((s,i)=>`<button class="opt" data-a="sub" data-i="${i}"><span>${s[0]}<br><span class="small mute">${s[1]}</span><br><span class="small">Passiv: ${SUBAB[s[0]][1]} · Fähigkeit „${SUBAB[s[0]][3]}“: ${SUBAB[s[0]][4]}</span></span></button>`).join('')}</div>`;
  if(p.core){const av=Object.keys(CORES).filter(c=>!h.cores.includes(c)&&plainCore(c));pend+=`<p><b>Neuer Zauberkern:</b></p><div class="pick">${av.map(c=>`<button data-a="learnCore" data-v="${c}">${CORES[c].n} <span class="small mute">${CORES[c].sc}</span></button>`).join('')}</div>`}
@@ -1042,7 +1044,7 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'devPruegel':devPruegel(ds.v==='schleich');return;
  case 'tascheLektion':tascheLektion();return;
  case 'tascheUeben':tascheUeben(ds.v);return;
- case 'tascheWahl':if(tascheOffen())modal(tascheWahlModal());return;
+ case 'rolleLehre':if(rolleDa())modal(rolleModal());return; case 'rolleLektion':rolleLektion();return; case 'rolleUeben':rolleUeben(ds.v);return; case 'rolleTest':rolleTest(ds.v);return; case 'tascheWahl':if(tascheOffen())modal(tascheWahlModal());return;
  case 'tascheGriff':tascheGriff(ds.v);return;
  case 'tascheTest':tascheTest(ds.v);return;
  case 'slWarte':schleichWarte();return;
@@ -1089,7 +1091,7 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'bAmp':U.b.amp=+ds.v;break;
  case 'bSave':{const b2=U.b;if(!canCraft(b2.core)){toast('Hier gibt es keine passende Werkstatt.');break}const old=b2.id?S.spells.find(s=>s.id===b2.id):null;const cost=craftCost(b2,old);if(!hasMats(cost)){toast('Dir fehlen Materialien.');break}for(const[k,n]of Object.entries(cost))H().mats[k]-=n;toast(old?'Zauber umgebaut':'Zauber gewebt');b2.name=(b2.name||'Zauber').slice(0,40);if(b2.id){const i=S.spells.findIndex(s=>s.id===b2.id);S.spells[i]=b2}else{b2.id=uid();S.spells.push(b2)}U.b=null;break}
  case 'bCancel':U.b=null;break;
- case 'talent':{const h=H();if(!h.pend.attr||!TALENTS[ds.v])break;h.talents=h.talents||{};if((h.talents[ds.v]||0)>=3)break;h.talents[ds.v]=(h.talents[ds.v]||0)+1;h.tDisc=(h.tDisc||[]).filter(x=>x!==ds.v);h.tRes=(h.tRes||[]).filter(x=>x.id!==ds.v);h.pend.attr--;toast(TALENTS[ds.v].n+' Rang '+h.talents[ds.v]);break}
+ case 'talent':{const h=H();if(!h.pend.attr||!TALENTS[ds.v]||TALENTS[ds.v].lehrer)break;h.talents=h.talents||{};if((h.talents[ds.v]||0)>=3)break;h.talents[ds.v]=(h.talents[ds.v]||0)+1;h.tDisc=(h.tDisc||[]).filter(x=>x!==ds.v);h.tRes=(h.tRes||[]).filter(x=>x.id!==ds.v);h.pend.attr--;toast(TALENTS[ds.v].n+' Rang '+h.talents[ds.v]);break}
  case 'hdrTog':{const hd=$('header.hdr'),h0=hd?hd.offsetHeight:0;U.hdrOpen=!U.hdrOpen;render();const h1=($('header.hdr')||{}).offsetHeight||0;if(h1!==h0)scrollBy(0,h1-h0);setTimeout(()=>{const b=$('.hdr-tog');b&&b.focus()},0);return}
  case 'dmxOpen':U.dmxProv=null;U.dmxPaid=null;U.dmxMsg='';modal(dmxModal());return;
  case 'dmxPriceSave':{if(!dmUsage||!globalThis.ValcrestUsageCost)return;const i=Number(ds.v),g={provider:ds.provider,model:ds.model};if(!Number.isInteger(i)||i<0||!g.provider||!g.model)return;const rates={};for(const k of ['input','output','cacheRead','cacheWrite'])rates[k]=($('#dmxprice-'+i+'-'+k)||{}).value;let st=null;try{st=localStorage}catch(_){}if(globalThis.ValcrestUsageCost.createPrices(st).set(g.provider,g.model,rates)){modal(dmxModal());toast('Modellpreise gespeichert.')}else toast('Ungültige Preise oder lokale Speicherung nicht verfügbar.');return}
