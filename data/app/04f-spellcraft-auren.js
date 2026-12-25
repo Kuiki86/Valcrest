@@ -20,13 +20,19 @@ const SPELLCRAFT_AURAS=Object.freeze({
 const WEG_AUREN=Object.freeze({
  shadow:{effect:'grab',name:'Aura des Grabes',school:'Nekromantie',el:'schatten',text:r=>`Gegner in der Nähe: jede Runde ${15*r} % Verflucht`},
  blood:{effect:'blut',name:'Aura des Blutdursts',school:'Blutmagie',el:'blut',text:r=>`Gegner in der Nähe verlieren jede Runde ${r} LP, du erhältst die Hälfte, höchstens ${2*r}`},
- void:{effect:'leere',name:'Aura der Leere',school:'Eldritch',el:'leere',text:r=>`Gegner in der Nähe: jede Runde ${10*r} % Wahnsinn`}});
+ void:{effect:'leere',name:'Aura der Leere',school:'Eldritch',el:'leere',text:r=>`Gegner in der Nähe: jede Runde ${10*r} % Wahnsinn`},
+ // The three oaths of the way of light (decision 153).
+ schutz:{effect:'schild',fx:'retaliation',name:'Aura des Schildes',school:'Lichtmagie',el:'licht',text:r=>`Gegner treffen dich und Verbündete in der Nähe schlechter (−${r})`},
+ gerechtigkeit:{effect:'wahrheit',fx:'presence',name:'Aura der Wahrheit',school:'Lichtmagie',el:'licht',text:r=>`Gegner in der Nähe: jede Runde ${15*r} % Markiert`},
+ gnade:{effect:'gnade',fx:'healing',name:'Aura der Gnade',school:'Lichtmagie',el:'licht',text:r=>`Du und Verbündete in der Nähe erhalten jede Runde ${r} LP`}});
 const WEG_AURA_MANA=4,spellcraftAuraName=a=>(SPELLCRAFT_AURAS[a.effectId]||WEG_AUREN[String(a.effectId).slice(4)])?.name??'Aura';
 function wegAuraCast(route,rank){const c=C(),q=WEG_AUREN[route];if(!c?.g||c.spellcraftForm||spellcraftInNullzone('hero')){clog(q.name+': Hier gelingt der Zauber nicht.');return false}
  const blut=wegBlutpreis(q.el);if(!payCost(blut?{mana:0,hpCost:2*WEG_AURA_MANA}:{mana:WEG_AURA_MANA,hpCost:0},null)){clog(`Nicht genug ${blut?'Lebenskraft':'Mana'}.`);return false}if(c.scAura)clog(`${spellcraftAuraName(c.scAura)} weicht der neuen Aura.`);
- c.scAura={discoveryId:null,effectId:'weg:'+route,effect:q.effect,rank,remaining:2+rank};fxOpen('a:'+q.effect,{self:1,r:rank+1,ids:[]});clog(`${q.name}: Die Aura umgibt dich (Radius ${rank+1}, ${2+rank} Runden).`);wegAuraWirkt(c);return true}
+ c.scAura={discoveryId:null,effectId:'weg:'+route,effect:q.effect,rank,remaining:2+rank};fxOpen('a:'+(q.fx||q.effect),{self:1,r:rank+1,ids:[]});clog(`${q.name}: Die Aura umgibt dich (Radius ${rank+1}, ${2+rank} Runden).`);wegAuraWirkt(c);return true}
 function wegAuraWirkt(c){const a=c.scAura,q=Object.values(WEG_AUREN).find(x=>x.effect===a?.effect);if(!q||!spellcraftAuraOn(q.effect))return;const r=a.rank,l=alive().filter(e=>eCells(e).some(([x,y])=>spellcraftAuraOn(q.effect,x,y)));
  if(q.effect==='grab')for(const e of l)if(Math.random()*100<15*r){spellcraftEnemyWrite(e,'cursed','max',2);clog(`${q.name}: ${e.name} ist verflucht.`)}
+ if(q.effect==='wahrheit')for(const e of l)if(Math.random()*100<15*r){spellcraftEnemyWrite(e,'marked','max',2);clog(`${q.name}: Du siehst, wo ${e.name} verwundbar ist.`)}
+ if(q.effect==='gnade'){const k=heiligHeilung(r),v=H().hp;if(v<maxHp())healHero(k);if(H().hp>v)clog(`${q.name}: +${H().hp-v} LP.`);for(const u of allyAll(c))if(u.kind!=='barrier'&&u.hp!=null&&u.hp<u.max&&spellcraftAuraOn('gnade',u.x,u.y))u.hp=Math.min(u.max,u.hp+k)}
  if(q.effect==='leere')for(const e of l)if(Math.random()*100<10*r&&enemyApplyControlAware(e,'madness',1))clog(`${q.name}: ${e.name} sieht etwas, das nicht da ist.`);
  if(q.effect==='blut'&&l.length){const old=U.e2in;let n=0;U.e2in=1;try{for(const e of l){const b=e.hp;hitEnemy(e,r,'blut',{src:q.name});n+=Math.max(0,b-Math.max(0,e.hp))}}finally{U.e2in=old}const v=H().hp;if(n)healHero(Math.min(2*r,Math.ceil(n/2)));if(H().hp>v)clog(`${q.name}: +${H().hp-v} LP.`)}}
 const spellcraftAuraOn=(effect,x,y)=>{const c=S?.combat,a=c?.scAura;return !!a&&a.effect===effect&&!!c.g&&H().hp>0&&!spellcraftInNullzone('hero')&&(x===undefined||cheb(...c.g.h,x,y)<=a.rank+1&&!spellcraftInNullzone({x,y}))?a.rank:0};
@@ -37,11 +43,11 @@ function spellcraftAuraRetaliate(e,a=null){const n=e.ranged||e.hp<=0?0:spellcraf
 function spellcraftAuraCast(discoveryId,e,cost){const c=C(),q=SPELLCRAFT_AURAS[e.effectId];if(!c?.g||c.spellcraftForm||spellcraftInNullzone('hero')){clog(e.name+': Hier gelingt der Zauber nicht.');return false}
  if(!payCost({mana:cost,hpCost:0},null)){clog('Nicht genug Mana.');return false}if(c.scAura)clog(`${spellcraftAuraName(c.scAura)} weicht der neuen Aura.`);
  c.scAura={discoveryId,effectId:e.effectId,effect:q.effect,rank:e.rank,remaining:2+e.rank};clog(`${e.name}: Die Aura umgibt dich (Radius ${e.rank+1}, ${2+e.rank} Runden).`);return true}
-function spellcraftAuraTick(c){const a=c?.scAura;if(!a)return;if(a.remaining>1&&spellcraftAuraOn(a.effect))fxOpen('a:puls',{self:1,aura:a.effect,r:a.rank+1,ids:[]});wegAuraWirkt(c);const n=heiligHeilung(spellcraftAuraOn('healing'));
+function spellcraftAuraTick(c){const a=c?.scAura;if(!a)return;if(a.remaining>1&&spellcraftAuraOn(a.effect))fxOpen('a:puls',{self:1,aura:Object.values(WEG_AUREN).find(q=>q.effect===a.effect)?.fx||a.effect,r:a.rank+1,ids:[]});wegAuraWirkt(c);const n=heiligHeilung(spellcraftAuraOn('healing'));
  if(n){if(H().hp<maxHp()){healHero(n);clog(`Segen der Erneuerung: Du erhältst ${n} LP.`)}for(const u of allyAll(c))if(u.kind!=='barrier'&&u.hp!=null&&u.hp<u.max&&spellcraftAuraOn('healing',u.x,u.y))u.hp=Math.min(u.max,u.hp+n)}
  if(--a.remaining<=0){delete c.scAura;clog(`${spellcraftAuraName(a)} verblasst.`)}}
 combatOn('roundStart',spellcraftAuraTick);
-combatOn('roundStart',c=>{if(c.wegGestalt&&--c.wegGestalt.r<=0){clog(PAK?.GESTALT[c.wegGestalt.route].name+' verblasst.');delete c.wegGestalt;U.mc=null}});
+combatOn('roundStart',c=>{if(c.wegGestalt&&--c.wegGestalt.r<=0){clog((wegGestaltDaten(c.wegGestalt.route)?.name??'Die Gestalt')+' verblasst.');delete c.wegGestalt;U.mc=null}});
 /* Tracking: told by the DM with the engine's limits. */
 const SPELLCRAFT_LOCATE=Object.freeze({
  'pair:ERK-02:jaegermal':{type:'trail',label:'Spurensuche: magische Spuren der Szene',quotes:[4,4,4,4],text:'Er nimmt magische Spuren in der Szene wahr: ungefähres Alter und Richtung, nicht wessen Spur es ist, wenn er sie nicht kennt.'},
