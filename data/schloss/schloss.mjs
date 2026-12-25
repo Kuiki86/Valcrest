@@ -99,8 +99,10 @@ export const teil=g=>g.status!=='spielt'?'offen':g.kreis<g.p.kreise.length?'krei
 export const fortschritt=g=>({kreise:g.kreis,stifte:g.stifte.flatMap((s,i)=>s.fest?[i]:[])});
 function pruefe(g){if(g.status==='spielt'&&g.kreis>=g.p.kreise.length&&g.stifte.every(s=>s.fest)){g.status='offen';g.neu.push({art:'offen'})}}
 export function druecke(g,i){if(teil(g)!=='stifte'||g.halte>=0||!g.stifte[i]||g.stifte[i].fest)return false;const s=g.stifte[i];g.halte=i;s.t=0;s.kerbe=s.x>g.p.stifte[i].halt?1:0;s.warten=0;return true}
+// the host ends a round: too many mistakes, or no pick left
+export function abbruch(g){if(g.status!=='spielt')return;g.status='verloren';g.halte=-1;g.neu.push({art:'verloren'})}
 export function loslassen(g){const i=g.halte;if(i<0)return null;g.halte=-1;const s=g.stifte[i],q=g.p.stifte[i];if(imSpalt(q,s.x,g.tol)){s.fest=true;s.x=q.mitte;g.neu.push({art:'fest',i});pruefe(g);return'fest'}
- if(s.x>.14){g.fehler++;g.neu.push({art:'daneben',i,wie:s.x>q.mitte?'spaet':'frueh'});if(g.grenze&&g.fehler>=g.grenze){g.status='verloren';g.neu.push({art:'verloren'})}return'daneben'}return'leer'}
+ if(s.x>.14){g.fehler++;g.neu.push({art:'daneben',i,wie:s.x>q.mitte?'spaet':'frueh'});if(g.grenze&&g.fehler>=g.grenze)abbruch(g);return'daneben'}return'leer'}
 // one way around, past the guards. Being caught costs a third of the seal and leads back to the last bay.
 function wache(g,q,k,e){if(Number.isFinite(e.zu))k.je=true;if(!k.je)return;k.t+=DT*g.w;k.schutz=Math.max(0,k.schutz-DT);
  if(k.bucht>=0){k.weg+=Math.max(-2*DT,Math.min(2*DT,q.buchten[k.bucht]-k.weg));if(Number.isFinite(e.zu)&&!e.aus)k.bucht=-1}
@@ -163,4 +165,4 @@ function schritt(g,e){g.zeit+=DT;g.w=g.lupe>0?LUPE:1;g.lupe=Math.max(0,g.lupe-DT
   else if(k.siegel<=0){const a=k.a;g.fehler++;g.neu.push({art:'zurueck',i:g.kreis});neuerKreis(g);g.k.a=a}return}
  for(let i=0;i<g.stifte.length;i++){const s=g.stifte[i],q=g.p.stifte[i];if(s.fest)continue;if(g.halte===i){const vorher=s.kerbe;hebe(q,s,DT*g.w);if(!vorher&&s.kerbe)g.neu.push({art:'kerbe',i})}else if(s.x>0)s.x=Math.max(0,s.x-(1.2+q.kraft*2.2+s.x*3)*DT)}}
 // e.zu: angle the finger points at, e.farbe: colour of the crystal, e.bahn: track 0 (outer) or 1 for a sphere jump, lane 0 to 3 (the stone) in a labyrinth, e.aus: finger outside the track (into a bay). A long gap (sleeping tab) is cut off, never replayed.
-export function weiter(g,dt,e={}){if(g.status!=='spielt')return g;g.rest+=Math.max(0,Math.min(.1,dt));const kreis=g.kreis;while(g.rest>=DT&&g.status==='spielt'){g.rest-=DT;schritt(g,e);if(g.kreis!==kreis){g.rest=0;break}}return g}// a finger that has just solved a circle must not already steer in the next one
+export function weiter(g,dt,e={}){if(g.status!=='spielt')return g;g.rest+=Math.max(0,Math.min(.1,dt));const kreis=g.kreis;while(g.rest>=DT&&g.status==='spielt'){g.rest-=DT;schritt(g,e);if(g.grenze&&g.fehler>=g.grenze&&g.status==='spielt')abbruch(g);if(g.kreis!==kreis){g.rest=0;break}}return g}// a finger that has just solved a circle must not already steer in the next one

@@ -8,6 +8,8 @@ on:
       - 'index.html'
       - 'sw.js'
       - 'tests/schloss-browser.cjs'
+      - 'tests/schloss-welt.cjs'
+      - 'data/locations/map-reveal.js'
       - '.github/workflows/schloss.yml'
 permissions:
   contents: read
@@ -29,6 +31,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test data/schloss/schloss.test.mjs
+      - run: node --test tests/schloss-welt.cjs
       - run: node tests/app-files.cjs
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: |

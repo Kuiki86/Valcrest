@@ -890,7 +890,7 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'schlossLektion':schlossLektion();return;
  case 'schlossUeben':schlossUeben(ds.v);return;
  case 'schlossSiegel':schlossSiegel(ds.v);return;
- case 'schlossTest':schlossTest(ds.v);return; case 'schlossBrecher':schlossBrecher(ds.v);return;
+ case 'schlossTest':schlossTest(ds.v);return; case 'schlossBrecher':schlossBrecher(ds.v);return; case 'schlossWelt':schlossWelt(ds.v);return; case 'schlossWeltBrecher':schlossWeltBrecher(ds.v);return;
  case 'tascheLektion':tascheLektion();return;
  case 'tascheUeben':tascheUeben(ds.v);return;
  case 'tascheWahl':if(tascheOffen())modal(tascheWahlModal());return;

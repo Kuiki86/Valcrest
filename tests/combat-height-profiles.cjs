@@ -18,7 +18,7 @@ test('height module art exists for every layout material, level and connector ki
  assert.equal(P.build(P.LAYOUTS.messing[0],{random:()=>0}).ladder,'iron');
 });
 test('stairs and ramps use the projection of the board',()=>{
- // Decision 155: rendered for a picture 1.25 fields wide with the field centre at 70 % of its height; no squeezing in CSS.
+ // Decision 158: rendered for a picture 1.25 fields wide with the field centre at 70 % of its height; no squeezing in CSS.
  const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
  const rule=/\.gzk-step\{([^}]*)\}/.exec(html)[1];assert.match(rule,/width:calc\(var\(--gt-w,20%\)\*1\.25\)/);assert.match(rule,/translate\(-50%,-70%\)/);assert.doesNotMatch(html,/gzk-step[^}]*scaleY/);
  const src=fs.readFileSync(path.join(root,'tools/aufgaenge-3d/aufgaenge.py'),'utf8');assert.match(src,/BREIT, FUSS, PX = 1\.25, \.70/);assert.match(src,/EBENE = \.45 \*/);
