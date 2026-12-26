@@ -61,6 +61,18 @@ const jobs=()=>net.filter(x=>x.u.endsWith('chat/async')),dels=()=>net.filter(x=>
  // Feste Grenze auch beim Ergebnis; harmlose Wörter lösen sie nicht aus.
  for(const t of ['Sie ist sechzehn Jahre alt.','Ein 15-jähriges Wesen.','Fips sieht zu.']){reset();script=[done(t)];await fail(/feste Grenze/)}
  for(const t of ['Mira ist 32 Jahre alt.','Vor zehn Jahren kam sie her.','Ein kleiner Kuss am Hafen.'])assert.equal(api.fskOutBad(t),false,t);
+ // Der Körper der Hauptfigur steht fest: in der Anweisung, bei den Figuren und am Ende, auch wenn eine Frau eine Frau trifft.
+ const altG=ctx.bodyG,letzte=()=>JSON.parse(jobs().at(-1).o.body).messages;ctx.bodyG=()=>'w';reset();script=[done('Ein Kuss.')];await api.fskStart('Mira','');
+ {const m=letzte();assert.match(m[0].content,/aus Sicht der Heldin/);assert.match(m[0].content,/eine Frau mit weiblichem Körper/);assert.match(m[0].content,/Zwei Frauen, zwei Männer/);assert.match(m[1].content,/^Heldin \(„du“\): .*Frau, weiblicher Körper/);assert.ok(m[1].content.lastIndexOf('weiblichem Körper')>m[1].content.indexOf('Schreibe jetzt die Szene'));assert.doesNotMatch(m[0].content+m[1].content,/„Du“ bist in dieser Szene ein Mann/)}
+ script=[done('Weiter.')];await api.fskStart('Mira','');assert.match(letzte().at(-1).content,/weiblichem Körper/,'auch beim Fortsetzen');
+ // Falscher Körper: genau ein neuer Versuch mit Hinweis, danach eine ehrliche Meldung.
+ reset();script=[done('Sie berührt dein hartes Glied.'),done('Sie küsst dich.')];await api.fskStart('Mira','');assert.equal(jobs().length,2);assert.match(letzte().at(-1).content,/falschen Körper/);assert.equal(ctx.S.log.at(-1).text,'Sie küsst dich.');
+ reset();script=[done('Sie berührt deinen Penis.')];await api.fskStart('Mira','');assert.equal(jobs().length,2);assert.match(ctx.U.fskFail.msg,/falschen Körper/);assert.equal(ctx.S.log.length,0);
+ reset();script=[done('Deine Glieder werden schwer, seine Männlichkeit bleibt seine Sache.')];await api.fskStart('Mira','');assert.equal(jobs().length,1,'Arme und Beine sind kein Fehler');
+ ctx.bodyG=()=>'m';reset();script=[done('Er streicht über deine Brüste.'),done('Er küsst dich.')];await api.fskStart('Mira','');assert.equal(jobs().length,2);assert.match(letzte()[1].content,/^Held \(„du“\): .*Mann, männlicher Körper/);
+ // Fremde Schriftzeichen: einzelne fallen weg, viele führen zu einem neuen Versuch.
+ reset();script=[done('Ihre Haut ist 温暖 warm。 Schön, süß, „nah“ – ja …')];await api.fskStart('Mira','');assert.equal(jobs().length,1);assert.equal(ctx.S.log.at(-1).text,'Ihre Haut ist warm Schön, süß, „nah“ – ja …');
+ reset();script=[done('她轻轻地吻了你的嘴唇然后微笑着看着你'),done('Sie lächelt.')];await api.fskStart('Mira','');assert.equal(jobs().length,2);assert.equal(ctx.S.log.at(-1).text,'Sie lächelt.');ctx.bodyG=altG;
  // Abbrechen und Zeitlimit löschen den Auftrag bei der Horde.
  reset();script=['hang'];p=api.fskStart('Mira','');await new Promise(r=>setTimeout(r,20));api.fskCancel();await p;assert.match(ctx.U.fskFail.msg,/Abgebrochen/);assert.equal(dels().length,1);assert.equal(ctx.U.busy,false);assert.equal(ctx.S.log.length,0);
  reset();script=['hang'];p=api.fskStart('Mira','');await new Promise(r=>setTimeout(r,20));ctx.U.fskRun.ctl.abort();await p;assert.match(ctx.U.fskFail.msg,/innerhalb von 5 Minuten/);assert.equal(dels().length,1);
