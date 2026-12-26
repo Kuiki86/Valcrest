@@ -1,10 +1,10 @@
 # Regeln: Spielermodelle in neuer Kleidung
 
-Ziel: Das Modell bleibt zu 100 % gleich, nur die Kleidung wechselt. Werkzeug: `tools/figuren/kleide.py`, die einzelnen Kleider stehen in `tools/figuren/stuecke.py`, die Meisterroben in `tools/figuren/roben.py`, Novizen- und Adeptenroben in `tools/figuren/einfach.py`, die Kleider der zweiten Heldin in `tools/figuren/zweite.py`, die Festkleidung in `tools/figuren/fest.py`.
+Ziel: Das Modell bleibt zu 100 % gleich, nur die Kleidung wechselt. Werkzeug: `tools/figuren/kleide.py`, die einzelnen Kleider stehen in `tools/figuren/stuecke.py`, die Meisterroben in `tools/figuren/roben.py`, Novizen- und Adeptenroben in `tools/figuren/einfach.py`, die Kleider der zweiten Heldin in `tools/figuren/zweite.py`, die Festkleidung in `tools/figuren/fest.py`, alles für die dritte Heldin in `tools/figuren/dritte.py`.
 
 ## 1. Das Modell wird nie gezeichnet
 
-1. Es gibt genau drei Modelle, jedes mit einem festen Grundbild: `char_basis_m`, `char_basis_w` (rotes Haar, Zopf), `char_basis_w2` (dunkles langes Haar).
+1. Es gibt genau vier Modelle, jedes mit einem festen Grundbild: `char_basis_m`, `char_basis_w` (rotes Haar, Zopf), `char_basis_w2` (dunkles langes Haar), `char_basis_w3` (blondes langes Haar, Blüte).
 2. Gesicht, Haar, Hals, Hände, Füße, Haltung und Körpermaß kommen immer aus dem Grundbild. Sie werden nicht nachgezeichnet, nicht von einem Bildgenerator neu erzeugt, nicht verschoben und nicht umgefärbt.
 3. Die Tunika und Hose des Manns sowie die Unterwäsche der Heldinnen sind Grundkleidung und gehören nicht zum Modell. Sie dürfen verschwinden, unter neuer Kleidung aber nirgends hervorschauen.
 4. Ältere Kleiderbilder zeigen nur ähnliche Gesichter. Sie dienen als Vorlage für Stoff und Schnitt, nie für Kopf oder Hände.
@@ -28,6 +28,8 @@ Von hinten nach vorn:
 | **C Neu gestalten** | Es gibt nur eine Beschreibung. Ein vorhandener Schnitt wird zum neuen Stoff, dazu Borten, Stickerei, Hemd und Schmuck. | `char_gar_01_m` |
 
 **Schulroben** sind Weg C mit festem Ablauf: Eine gemalte Meisterrobe einer anderen Schule gibt den Schnitt. Stoff, Metall und Steine bekommen je eine eigene Farbrampe, die alten Zeichen auf Brust oder Vorderbahn weichen einem neuen Zeichen der Schule. Zwei Schulen mit gleichem Schnitt müssen sich in Farbe und Zeichen klar unterscheiden. Alle drei Ränge einer Schule teilen Farben und Zeichen: die Novizenrobe schlicht mit einem Zeichen, die Adeptenrobe mit Schulterumhang und Steinen, die Meisterrobe am reichsten.
+
+**Dritte Heldin:** Alles ist Weg A von der zweiten Heldin. Eigene Stücke des Werkzeugs laufen Lage für Lage über gemeinsame Passpunkte. Bei gemalten Rüstungen und Roben sind Kopf, Hände und bloße Haut vorab abgegrenzt (`tools/figuren/masken/`), an ihre Stelle tritt das Grundbild. Ihre lange Strähne liegt immer vor dem Kleid (`LOCKE`). Dunkles Haar der Vorlage zwischen Arm und Taille wird blond. Bei Kronen und Kapuze steht die Figur etwas tiefer im Bild (`MASSSTAB`), damit der Kopfschmuck Platz hat.
 
 **Festkleidung** ist Weg A mit dem Gegenstandsbild als Vorlage: Das Bild aus dem Inventar (`item_gar_<Nummer>`) wird selbst angezogen, damit Inventar und Figur dasselbe Kleid zeigen. Der Rumpf läuft über Passpunkte, jeder Ärmel über Querschnitte entlang des Arms, Schulternähte teilen sich ihre Punkte. Kurze Stücke bekommen Hose und Stiefel des eigenen Modells, offene ein Hemd. Kein Kragen und keine Naht liegt vor dem Gesicht (`GESICHT`).
 
@@ -78,7 +80,7 @@ Das Werkzeug bricht ab, wenn eine der ersten drei Prüfungen scheitert.
 
 ## 9. Was fehlt (Stand 26.12.2026)
 
-1. Zweite Heldin: Grundbilder und Schulroben vollständig.
+1. Zweite Heldin: Grundbilder und Schulroben vollständig. Dritte Heldin: Rüstungen, Roben und Festkleidung vollständig, Unterwäsche 12 von 25 Sets, keine Rückansichten. Fehlende Sets bietet das Spiel ihr nicht an.
 2. Mann: `rc11_b02` bis `rc11_b24` (Weg A). `rc11_b01` ist fertig.
 3. Festkleidung `gar_01` bis `gar_16` beide Heldinnen vollständig. Dem Mann fehlen 15 Bilder; `gar_01_m` ist noch der alte blaue Entwurf und wird nach dem Gegenstandsbild neu gemacht.
 4. Schulroben der ersten Heldin: vollständig, 19 Schulen mit je drei Rängen.

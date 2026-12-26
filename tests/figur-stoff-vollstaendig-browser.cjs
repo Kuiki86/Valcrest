@@ -22,13 +22,19 @@ const STOFF={saphir_schwarz_silber_w:[[515,960],[515,1080]],saphir_schwarz_silbe
     tutOpen=()=>{};dm=()=>{};
     newGame({name:'R',gender:'w',origin:'gosse',mature:false,look:1,st:{STR:10,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[]});closeModal();
     const load=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
-    const sets=Object.keys(IT).filter(k=>IT[k].k==='unter'&&IT[k].uw&&(!IT[k].g||IT[k].g==='w')),missing=[],look=S.settings.look,used=new Set();
+    const sets=Object.keys(IT).filter(k=>IT[k].k==='unter'&&IT[k].uw&&(!IT[k].g||IT[k].g==='w')&&!IT[k].lk),missing=[],look=S.settings.look,used=new Set();
     for(const l of [1,2]){S.settings.look=l;H().look=l;if(lookOf()!==l){missing.push('look '+l);continue}
      for(const k of sets){const p=uwFigurePair(IT[k],'w');for(const side of ['front','back']){if(!p[side]){missing.push(k+' '+l+' '+side);continue}if(used.has(p[side]))missing.push('twice '+p[side]);used.add(p[side]);if(!await load(p[side]))missing.push('file '+p[side])}}}
-    S.settings.look=look;
+    // The third heroine has fewer sets so far, front only: what exists loads, what is missing is never offered.
+    S.settings.look=3;H().look=3;const dritte=[];
+    for(const k of Object.keys(IT).filter(k=>k.startsWith('uw_')&&(!IT[k].g||IT[k].g==='w'))){const f=uwFigurePair(IT[k],'w').front;if(f&&!await load(f))missing.push('file '+f);if(uwShopable(k)!==(!!f&&k!=='uw_standard'))missing.push('offer '+k);if(f)dritte.push(k)}
+    for(const k of ['char_basis_w','char_unterwaesche_w']){const f=imgExact(k);if(!f||!await load(f))missing.push('third '+k)}
+    for(const k of Object.keys(IT).filter(k=>IT[k].k==='ruestung')){const a=armorImageKey({def:k},'w',2),b=armorImageKey({def:k},'w',3);if(a&&b!==a.replace(/_w2$/,'_w3'))missing.push('armour '+k+' '+b)}
+    for(let i=1;i<17;i++){const k='char_gar_'+String(i).padStart(2,'0')+'_w3';if(!IMGS.has(k))missing.push(k)}
+    S.settings.look=look;H().look=look;if(uwShopable('uw_silberornat'))missing.push('offered to the wrong figure');
     const alpha={};for(const [k,pts] of Object.entries(stoff)){const i=await load(imgPath('char_uw_'+k));const c=document.createElement('canvas');c.width=1024;c.height=1536;const x=c.getContext('2d');x.drawImage(i,0,0,1024,1536);alpha[k]=[...pts.map(p=>x.getImageData(p[0],p[1],1,1).data[3]),x.getImageData(20,20,1,1).data[3]]}
-    return {n:sets.length,missing,alpha}},STOFF);
-   assert.deepEqual(r.missing,[]);assert.equal(r.n,24);
+    return {n:sets.length,missing,alpha,dritte:dritte.length}},STOFF);
+   assert.deepEqual(r.missing,[]);assert.equal(r.n,24);assert.equal(r.dritte,12);
    for(const [k,a] of Object.entries(r.alpha)){assert.equal(a.pop(),0,k+': outside stays transparent');assert(a.every(v=>v>240),name+': '+k+' cloth is closed '+a)}
    assert.deepEqual(errors,[]);
    console.log(name+': '+r.n+' Sets für beide Figuren vorn und hinten, Stoff geschlossen');
