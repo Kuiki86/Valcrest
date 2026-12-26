@@ -1,5 +1,5 @@
 'use strict';
-// The lessons of the street (decision 175) in the real game: ask, mark, count, judge, turn a fact, write the own sentence, reload.
+// The lessons of the street (decision 178) in the real game: ask, mark, count, judge, turn a fact, write the own sentence, reload.
 const A=require('node:assert/strict'),fs=require('node:fs'),pw=require('playwright');
 const out='test-results/strasse/',ENG=(process.env.VC_ENGINES||'chromium,webkit').split(',');fs.mkdirSync(out,{recursive:true});
 const VIEWS=[{n:'handy',width:390,height:844},{n:'schmal',width:320,height:640},{n:'ipad',width:1024,height:768}];

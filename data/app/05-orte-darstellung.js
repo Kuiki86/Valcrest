@@ -437,6 +437,7 @@ function offersPanel(){const h=H(),cards=[];
  if(!S.combat){
   if(S.mature&&S.loc==='hafen'&&nightOpen())cards.push(`<button class="opt" data-a="venue" data-v="laterne" ${h.cu<LATERNE?'disabled':''}><span><b>Die Rote Laterne</b><br><span class="small mute">Freudenhaus der Seeleute · Rum, Lieder, Gerüchte · ${fm(LATERNE)}</span></span></button>`);
   if(S.mature&&S.loc==='tempel'&&nightOpen())cards.push(PERM().schleier?`<button class="opt" data-a="venue" data-v="schleier" ${h.cu<SCHLEIER?'disabled':''}><span><b>Der Samtene Schleier</b><br><span class="small mute">Maskenhaus der Mächtigen · Geheimnisse und Intrigen · ${fm(SCHLEIER)}</span></span></button>`:h.cu>=SCHLEIER?`<button class="opt" data-a="venue" data-v="schleierAsk"><span><b>Eine unscheinbare Pforte</b><br><span class="small mute">Hinter dem Kreuzgang verschwinden maskierte Gäste … Einlass erbitten (Etikette SG 15)</span></span></button>`:'');
+  if(typeof schnittOffers==='function')cards.push(...schnittOffers());
   if(casinoOpen())cards.push(PERM().casino?`<button class="opt" data-a="venue" data-v="casino"><span><b>Die Goldene Ratte</b><br><span class="small mute">Verbotenes Spielhaus im Keller · Würfel, Münze, Kelche</span></span></button>`:`<button class="opt" data-a="venue" data-v="casinoAsk"><span><b>Gerücht: ein Spielhaus unter dem Gildenring</b><br><span class="small mute">Losungswort finden (Gassenwissen SG 13)</span></span></button>`);
  }
  const nexusKraft=spellcraftNexusOrder()?.stage==='development'?spellcraftNexusOrder()?.target?.id:null;
@@ -1015,6 +1016,7 @@ async function fskStart(who,wish){if(U.busy||S.combat||!fskReady()||!fskPartners
 /* ============ admin_dev: Testaufgaben ============ */
 function devOffers(){if(!devIsHero()||S.combat)return[];const ok=S.mature;
  return[`<button class="opt" data-a="devBordell" ${ok?'':'disabled'}><span><b>Testaufgabe: Bordell besuchen</b><br><span class="small mute">${ok?'admin_dev · Rote Laterne am Hafen, danach FSK-18-Szene testen':'admin_dev · erst den reifen Modus (18+) einschalten'}</span></span></button>`,
+  ...(typeof devSchnitt==='function'?[`<button class="opt" data-a="devSchnitt" ${ok?'':'disabled'}><span><b>Testaufgabe: Die Schneiderin im Schleier</b><br><span class="small mute">${ok?'admin_dev · Robe umnähen lassen, zwischen beiden Aussehen wechseln':'admin_dev · erst den reifen Modus (18+) einschalten'}</span></span></button>`]:[]),
    `<button class="opt" data-a="devPruegel"><span><b>Testaufgabe: Prügeln</b><br><span class="small mute">admin_dev · Schlägerei in einem zufälligen Ortsteil</span></span></button>`,
   `<button class="opt" data-a="devPruegel" data-v="schleich"><span><b>Testaufgabe: Anschleichen</b><br><span class="small mute">admin_dev · unentdeckt in einen Kampf gehen</span></span></button>`,
   `<button class="opt" data-a="lampeTest"><span><b>Testaufgabe: Die siebte Lampe</b><br><span class="small mute">admin_dev · Nebengeschichte mit der Rektorin von vorn</span></span></button>`,

@@ -647,7 +647,7 @@ for(const[id,g]of Object.entries(GAR)){IT['gar_'+id.slice(-2)]={n:g.n,ab:'Fst',k
 const garWorn=()=>{const u=(H().gard||{}).outer;const it=u&&S.inv.items.find(i=>i.uid===u);return it&&IT[it.def].gar?it:null};
 const garVisible=()=>!S.inv.items.some(i=>i.placed&&IT[i.def].k==='ruestung'&&!IT[i.def].tags.includes('Stoff'));
 function garMod(ctx){const it=garWorn();if(!it||!ctx||!GARCTX.includes(ctx.a)||!garVisible())return 0;const b=(GAR[IT[it.def].gar].mod[ctx.a]||0)+Math.max(-1,Math.min(1,ctx.p|0));return Math.max(GARLIM[0],Math.min(GARLIM[1],b))}
-function garDM(){const it=garWorn();if(!it)return'';const g=GAR[IT[it.def].gar];return`\n\nGARDEROBE: Der Held trägt ${g.n}${garVisible()?'':' (unter Rüstung verdeckt, keine Wirkung)'}. Bei Etikette-Proben eines konkreten Anlasses gib im check-Objekt "anlass" (${GARCTX.join('/')}) und optional "pref" (-1/0/1, nur etablierte NPC-Vorliebe) an; das Outfit gibt keinen Zutritt, Rang oder Einladung.`}
+function garDM(){const s=typeof schnittDM==='function'?schnittDM():'',it=garWorn();if(!it)return s;const g=GAR[IT[it.def].gar];return s+`\n\nGARDEROBE: Der Held trägt ${g.n}${garVisible()?'':' (unter Rüstung verdeckt, keine Wirkung)'}. Bei Etikette-Proben eines konkreten Anlasses gib im check-Objekt "anlass" (${GARCTX.join('/')}) und optional "pref" (-1/0/1, nur etablierte NPC-Vorliebe) an; das Outfit gibt keinen Zutritt, Rang oder Einladung.`}
 /* ============ P2f Magic 2.0 RC2 – Kernlevel, Ladeprobe/Rückkopplung, Blutrisiko, Korruptionsinstabilität, Fusion, Hast, Runenexklusivität ============ */
 /* Quelle: Masterkompendium Kap. 05 (MA01–MA24, A01–A07, B01–B05). Bestehende Kernwerte/Schulen/Kosten bleiben (MA24). */
 const MGCURVE=[[0,1],[10,5],[30,10],[75,15],[150,20],[255,25]];

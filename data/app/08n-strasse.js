@@ -1,5 +1,5 @@
 'use strict';
-/* Die Lehren der Straße (decision 175): the conscience of the gutter child. Rules and wording in data/strasse/strasse.js, state in S.gasse.lehren.
+/* Die Lehren der Straße (decision 178): the conscience of the gutter child. Rules and wording in data/strasse/strasse.js, state in S.gasse.lehren.
    The game checks facts only. What the hero makes of them is his own; it gives no points and the narrator never judges it. */
 const STR=globalThis.ValcrestStrasse||null;
 const strasseAn=()=>!!STR&&!!S?.hero&&gosseL(),strasse=()=>STR.stand(strasseAn()?S.gasse?.lehren:null);

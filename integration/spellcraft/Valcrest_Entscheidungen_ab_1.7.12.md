@@ -2384,7 +2384,7 @@ Selbst festgelegt (bitte prüfen): alle Zahlen (2W6 LP, Wahrnehmung −1 je Stuf
 
 Tests: `data/vertrag/vertrag.test.cjs`, `vertrag-browser.cjs`.
 
-## 175 · Die Lehren der Straße, Schritt 1: Das Brot der Witwe (26.12.2026, Autor 13:02: „Geb jeder Richtung nochmal nen coolen namen und dann sollten wir an den Lehren der Straße arbeiten … Altruismus und Zusammenhalt/Freundschaft mit moralischen Dilemmern“, 13:22: „1 ja 2 ja vll den einen oder anderen passenden echo? 3 ja 4 gute idee“)
+## 178 · Die Lehren der Straße, Schritt 1: Das Brot der Witwe (26.12.2026, Autor 13:02: „Geb jeder Richtung nochmal nen coolen namen und dann sollten wir an den Lehren der Straße arbeiten … Altruismus und Zusammenhalt/Freundschaft mit moralischen Dilemmern“, 13:22: „1 ja 2 ja vll den einen oder anderen passenden echo? 3 ja 4 gute idee“)
 
 - **Namen:** Die fünf Pfade des Gossenkinds heißen jetzt Messers Schneide, Rauch und Blei, Samt und Dietrich, Mitternachtsblut und Knochengeflüster. Die zehn Subklassen behalten ihren Namen und bekommen einen Beinamen (`BEINAME`). Gespeichert wird weiter die Nummer, alte Spielstände laden unverändert.
 - **Lehre:** Drei Fälle bei Mutter Ratte, einer am Tag, je eine Stunde. Vier Finger: Not, Weg, Gewicht, Rechnung. Zu jedem Finger gibt es jemanden, der dabei war, und jemanden, der nur davon gehört hat. Die Fragen sind begrenzt.
@@ -2455,3 +2455,15 @@ Test: `stadtkarte.cjs`.
 Selbst festgelegt (bitte prüfen): Die Karte sperrt durch den Krieg keine weiteren Orte und ändert keine Wege; bisher sind es GOS-043 und TIE-027. Welche Häuser brennen, ist für alle Helden gleich.
 
 Tests: `kriegskarte.cjs`, `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.
+
+## 177 · Die Schneiderin im Samtenen Schleier (26.12.2026, Auftrag des Autors 15:33, Platzhalterbilder freigegeben 15:38)
+
+- Wer den Samtenen Schleier im Tempelviertel gefunden hat, trifft dort nachts eine Schneiderin. Sie gibt einer Magierrobe ein zweites Aussehen, den Schleier-Schnitt. Das gilt für Novizengewand, Magierrobe, alle Schulroben und die Ornate der Erzmagier.
+- Alle Eigenschaften bleiben: Werte, Sockel, Zauber, Rang, Name und Verkaufspreis. Gespeichert wird nur das Merkmal `schnitt` am Gegenstand (1 sichtbar, 0 verborgen). Alte Spielstände haben es nicht und bleiben unverändert.
+- Im Inventar wechselt man jederzeit kostenlos zwischen beiden Aussehen.
+- Das Haus, die Schneiderin und der Schnitt erscheinen nur im reifen Modus (18+). Ohne ihn sieht jeder das Original, auch im Spielstandbild. Die Altersfilter sind unberührt.
+- Bilder: `img/char_schleier_<Robe>_<Figur>.webp`, Robe `robe_n`, `robe_a`, `robe_m`, `erzmagier`, Figur `w`, `w2`, `w3`, `m`. Die 16 vorhandenen sind Platzhalter; der Autor ersetzt sie unter demselben Namen. Ein Bild für eine einzelne Schule, etwa `char_schleier_robe_blut_m_w`, geht dem allgemeinen vor.
+
+Selbst festgelegt (bitte prüfen): der Name Odile Nachtsaum, der Preis von 1 Gold, die Dauer von einer Stunde und dass bei ihr kein Eintritt anfällt. Die Kampfmagier-Harnische näht sie nicht um, weil sie aus Metall sind.
+
+Test: `schneiderin-browser.cjs`.
