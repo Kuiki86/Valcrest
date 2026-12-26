@@ -2384,12 +2384,13 @@ Selbst festgelegt (bitte prüfen): höchstens Stufe 30.
 
 Test: `admin-stufe-browser.cjs`.
 
-## 173 · Der große Wald hinter der Hainmauer (26.12.2026, Autor 10:20: „oben beim Hain hinter der Mauer sollte ein großer Wald sein nicht nur der kleine und felder“)
+## 173 · Großer Wald im Nordwesten, Gebirge im Nordosten (26.12.2026, Autor 10:20: „oben beim Hain hinter der Mauer sollte ein großer Wald sein nicht nur der kleine und felder“, 10:28: „rechts oben sollte es gebirgig weiter gehen“)
 
-- Vor der Hainmauer liegt jetzt ein dichter Wald bis zum Kartenrand im Westen und Norden. Er ersetzt dort die Felder und schließt das Übungswäldchen (HAI-104) ein. Das passt zur Feldübung der Knappen, drei Tage „im Wald vor der Hainmauer“.
-- Die Landstraße an der Hainpforte bleibt frei. Kein Ort ist umgezogen, der Rest des Plans ist unverändert.
+- **Wald:** Vor der Hainmauer liegt jetzt ein dichter Wald bis zum Kartenrand im Westen und Norden. Er ersetzt dort die Felder und schließt das Übungswäldchen (HAI-104) ein. Das passt zur Feldübung der Knappen, drei Tage „im Wald vor der Hainmauer“. Die Landstraße an der Hainpforte bleibt frei.
+- **Gebirge:** Hinter dem Akademiefelsen beginnen hohe Berge mit Schnee. Entlang der Ostmauer werden sie niedriger und laufen vor der östlichen Landstraße in Hügel mit Tannen aus.
+- Kein Ort ist umgezogen, die Stadt selbst ist unverändert.
 
-Selbst festgelegt (bitte prüfen): Der Wald endet im Osten kurz vor dem Kronhügel und im Süden an der Grenze zum Steinbezirk; zwei kleine Lichtungen. Der Wald hat keinen eigenen Namen und ist kein neuer Ort.
+Selbst festgelegt (bitte prüfen): Der Wald endet im Osten kurz vor dem Kronhügel und im Süden an der Grenze zum Steinbezirk; zwei kleine Lichtungen. Das Gebirge reicht vom Fluss bis zur östlichen Landstraße. Beide haben keinen Namen und sind keine neuen Orte. Die Höhenlinien zeigen das Gebirge nicht.
 
 Test: `stadtkarte.cjs`.
 

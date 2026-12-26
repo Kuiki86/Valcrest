@@ -323,6 +323,53 @@ def verladehof():
 verladehof()
 draw_harbour()
 wood(outside, .0016, 3, 5.4)
+# mountains north-east of the city, behind the academy rock (author, 26.12.2026): high peaks in the corner, lower ones along the east wall, hills towards the east road
+def gebirge():
+    st = random.getstate(); random.seed(1028); G = random.uniform
+    E = Polygon([(766, -12), (1012, -12), (1012, 590), (985, 602), (950, 580), (930, 545), (930, 300), (880, 170), (766, 40)])
+    e = E.exterior; rand = [e.interpolate(d) for d in np.arange(0, e.length, 8)]
+    g = unary_union([E]+[p.buffer(G(4, 12)) for p in rand if random.random() < .7]).intersection(outside.buffer(2))
+    for k, al in ((8, .3), (4, .4), (0, 1)): fill(g.buffer(k).intersection(outside.buffer(2)), hx('#c2ba8f'), al)
+    fill(g.intersection(box(700, -12, 1012, 330)).buffer(-7), hx('#b3a98a'), .6)
+    HELL, DUNKEL, SCHNEE, SCHATTEN = hx('#cbbfa2'), hx('#92867a'), hx('#f4f0e4'), hx('#c3c6cc')
+    def kante(p, q, n, z):   # jagged line from p to q
+        o = [p]
+        for i in range(1, n): f = i/n; o.append((p[0]+(q[0]-p[0])*f+G(-z, z), p[1]+(q[1]-p[1])*f+G(-z, z)*.7))
+        return o+[q]
+    def berg(x, y, w, h):
+        s = (x+G(-.1, .1)*w, y-h); l, r, m = (x-w/2, y), (x+w/2, y+G(-1, 1)), (x+G(-.02, .14)*w, y+h*.07)
+        n = max(4, int(h/7)); L, R, M = kante(s, l, n, w*.035), kante(s, r, n, w*.035), kante(s, m, n+1, w*.05)
+        fill(Polygon([l, r, (r[0]+w*.16, y+h*.1), (x+w*.1, y+h*.17)]).buffer(1), INK, .16)
+        A, B = Polygon(L+M[::-1]).buffer(0), Polygon(R+M[::-1]).buffer(0); ton = G(-.06, .06)
+        fill(A, shade(HELL, 1+ton)); fill(B, shade(DUNKEL, 1+ton)); ganz = unary_union([A, B]).buffer(.05)
+        for k in range(1, int(h/3.2)):   # strokes down the shaded side, a few on the light one
+            f = k/(h/3.2); px, py = s[0]+(m[0]-s[0])*f, s[1]+(m[1]-s[1])*f
+            q = LineString([(px+w*.02, py), (px+w*.02+w*.42*f*G(.5, 1), py+h*.16*G(.6, 1.3))]).intersection(B)
+            if not q.is_empty: line(q, INK, .3, .42)
+            if random.random() < .45:
+                q = LineString([(px-w*.36*f*G(.3, 1), py+G(-1, 2)), (px-w*.42*f, py+h*.1)]).intersection(A)
+                if not q.is_empty: line(q, INK, .24, .3)
+        if h > 40:   # snow with a ragged lower edge
+            d = h*G(.3, .4); z = [(x-w, s[1]-9), (x+w, s[1]-9)]+[(x+w-i*w*.09, s[1]+d+(h*.09 if i % 2 else -h*.05)*G(.6, 1.3)) for i in range(23)]; S = Polygon(z).buffer(0)
+            fill(A.intersection(S), SCHNEE); fill(B.intersection(S), SCHATTEN); line(ganz.intersection(S), INK, .22, .35)
+        line(LineString(M), INK, .4, .7); line(LineString(L[::-1]+R[1:]), INK, .75, .9)
+    innen = outside.buffer(1); P, B = [], []
+    for y0, y1, w0, w1, hw, n, ab in ((-12, 175, 54, 92, .95, 44, .25), (20, 330, 32, 54, .86, 60, .31), (230, 480, 22, 38, .72, 46, .38), (430, 575, 16, 28, .46, 22, .55)):
+        for _ in range(4000):
+            if n <= 0: break
+            x, y, w = G(770, 1012), G(y0, y1), G(w0, w1)
+            if not g.contains(Point(x, y)) or any(math.hypot(x-q[0], (y-q[1])*1.5) < (w+q[2])*ab for q in P): continue
+            h = w*hw*G(.85, 1.15); f = Polygon([(x-w*.55, y+2), (x+w*.55, y+2), (x+w*.66, y+h*.12), (x, y-h*1.04)])
+            if not innen.union(box(1000, -200, 1200, 700)).union(box(-10, -200, 1010, -8)).contains(f): continue
+            P.append((x, y, w, h)); n -= 1
+    for _ in range(3000):   # firs at the feet of the mountains, thicker to the south
+        x, y = G(760, 1008), G(20, 592)
+        if len(B) < 190 and g.buffer(-3).contains(Point(x, y)) and random.random() < .25+y/700 and not any(abs(x-q[0]) < q[2]*.42 and q[1]-q[3]*.75 < y < q[1]-1 for q in P) and all((x-q[0])**2+(y-q[1])**2 > 22 for q in B): B.append((x, y))
+    for y, k, q in sorted([(q[1], 0, q) for q in P]+[(q[1], 1, q) for q in B]):
+        if not k: berg(*q); continue
+        x, r = q[0], G(1.9, 3); disc(x+1, y+.6, r*.7, INK, .22); ring([(x-r, y), (x, y-r*2.9), (x+r, y)]); rgb(hx(random.choice(['#5f7d47', '#56734a', '#6a864c']))); c.fill_preserve(); rgb(INK, .75); c.set_line_width(.26); c.stroke()
+    random.setstate(st)
+gebirge()
 def compass(x, y, r):
     circ(x, y, r, INK, .8, .75); circ(x, y, r*.93, INK, .3, .7); circ(x, y, r*.5, INK, .3, .5)
     for k in range(32): a = k*math.pi/16; seg(x+r*.93*math.cos(a), y+r*.93*math.sin(a), x+r*(.86 if k % 4 else .8)*math.cos(a), y+r*(.86 if k % 4 else .8)*math.sin(a), INK, .4, .7)
