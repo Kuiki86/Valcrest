@@ -25,7 +25,7 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    // no other way to the talent: not found, not brooded over, not bought with a level, not named to the DM
    assert.deepEqual(await page.evaluate(()=>{const h=H();const a=discoverTalent('ausweichrolle','x');talResearch('ausweichrolle');h.talents.ausweichrolle=1;talResearch('ausweichrolle');const b=(h.tRes||[]).length,k=talentCard(),p=talPool().includes('ausweichrolle');h.pend={...(h.pend||{}),attr:1};delete h.talents.ausweichrolle;h.pend.attr=0;return{a,b,p,vertiefen:k.includes('data-v="ausweichrolle"'),lehrt:/lehrt nur Kira Falkenaug/.test(k),disc:(h.tDisc||[]).includes('ausweichrolle')}}),{a:false,b:0,p:false,vertiefen:false,lehrt:true,disc:false});
 
-   // decision 173: armour protects, shield and skill make you hard to hit; both stand on the item, and the total says what it is made of
+   // decision 176: armour protects, shield and skill make you hard to hit; both stand on the item, and the total says what it is made of
    const rk=await page.evaluate(()=>{const alt=S.inv.items,h=H(),l0=h.level,ges=h.st.GES,ohne=[],falsch=[],stueck=(def,ac=0,dur)=>({...makeItem(def,0),aff:[],prop:null,placed:true,x:0,y:0,bonus:{dmg:0,ac},...(dur===undefined?{}:{dur})});
     const trag=(...l)=>{S.inv.items=l;U.mc=null;return M()};
     for(const [id,d] of Object.entries(IT)){if(d.k!=='ruestung'&&d.k!=='schild')continue;const it=stueck(id),m=trag(it),soll=d.k==='schild'?'Rüstungsklasse +'+d.ac:`Schutz ${d.ac}: ${d.ac*7} % weniger körperlicher Schaden`;if(!itemLines(it,m).includes(soll))ohne.push(id);if(rkTeile(m).reduce((a,x)=>a+x[1],0)!==AC(m)||d.k==='ruestung'&&schutzPunkte(m)!==d.ac)falsch.push(id)}
