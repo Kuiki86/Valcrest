@@ -2160,6 +2160,17 @@ Fehler behoben: Gassenschule, Gelegenheitsjob, Dächerrennen, Grube, Würfeln un
 
 Vom Umsetzer gewählt, bitte prüfen: Beutewerte, Fahndung, ein Versuch am Tag, Beute wird bei Hehler Nix sofort zu Kupfer.
 
+## 171 · Erst die Stifte, dann das Siegel; Beutel und Siegel in 3D (25.12.2026, Autor 22:20: „immer erst das mechanische schloss … das stehlen muss grafisch aufgewertet werden“)
+
+- **Reihenfolge:** Hat ein Schloss beides, kommt jetzt zuerst der mechanische Teil. Der Zylinder dreht, dann erwacht das Siegel. Das kehrt die Reihenfolge aus 147 um. Rein magische Siegel bleiben ohne Stifte.
+- **Zwischenstand:** Ein gedrehter Zylinder bleibt an festen Orten gedreht (`S.schloss.welt[id].m`), wie bisher schon gelöste Kreise. Der Siegelbrecher nimmt weiterhin nur dem Siegel Kreise.
+- **Stehlen, Schritt 1:** Statt eines Rings sieht man den Beutel am Gürtel. Beim Halten hebt sich die Klappe, und die Hand schiebt sich hinein. Links zeigt ein Auge, was das Opfer merkt; rechts zeigt eine Sanduhr die gewonnene Zeit in Sekunden.
+- **Stehlen, Schritt 2:** Blick in den Beutel mit gerenderten Fächern, Beute und Hand. Regeln, Zeiten und Chancen aus 157 sind unverändert.
+- **Siegel:** Platte, Steinfassung, Kristall, Wächter, Linse, Buchten, Riegel und die acht Lampen (Kraft des Siegels, jetzt im Fuß des Rahmens) sind gerendert. Bahnen und gelöste Kreise leuchten weich statt als flache Bänder. Der blaue Stein bleibt. Lädt ein Bild nicht, wird das Siegel wie bisher gezeichnet (Autor 23:15: „sauber überarbeiten das es auch stimmiger wird“).
+- Quellen: `tools/tasche-3d/`, `tools/siegel-3d/`.
+
+Tests: `data/schloss/schloss.test.mjs`, `schloss-browser.cjs`, `schloss-welt.cjs`, `taschendiebstahl-browser.cjs`.
+
 ## 158 · Treppen, Rampen und Leitern in der Schrägsicht des Felds (25.12.2026, Autor 00:05 und 06:57)
 
 - 20 eigene Bilder (Treppe, Rampe, Leiter), in Blender modelliert und mit genau der Projektion des Kampffelds gerendert. Farbe und Kontrast sind an die Podeste angeglichen.

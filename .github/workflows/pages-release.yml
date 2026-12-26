@@ -86,13 +86,13 @@ jobs:
               done
               mkdir -p "$tmp/folios"
               curl --retry 3 --max-time 60 -fsS -H 'Cache-Control: no-cache' "${SITE%/}/assets/ui_v2/books/SHA256SUMS.txt$suffix" -o "$tmp/folios/SHA256SUMS.txt"
-              test "$(wc -l < "$tmp/folios/SHA256SUMS.txt")" -eq 18
+              test "$(wc -l < "$tmp/folios/SHA256SUMS.txt")" -eq 17
               while read -r hash file; do
-                [[ "$hash" =~ ^[0-9a-f]{64}$ && "$file" =~ ^folio-(parchment|turn|0[1-9]|1[0-6])\.webp$ ]]
+                [[ "$hash" =~ ^[0-9a-f]{64}$ && "$file" =~ ^folio-(parchment|0[1-9]|1[0-6])\.webp$ ]]
                 curl --retry 3 --max-time 60 -fsS -H 'Cache-Control: no-cache' "${SITE%/}/assets/ui_v2/books/$file$suffix" -o "$tmp/folios/$file"
               done < "$tmp/folios/SHA256SUMS.txt"
               (cd "$tmp/folios" && sha256sum -c SHA256SUMS.txt)
-              echo "All 18 published folio images verified"
+              echo "All 17 published folio images verified"
               echo "All three published release files match $GITHUB_SHA"
               exit 0
             fi

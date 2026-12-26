@@ -19,7 +19,7 @@ async function tascheOeffne(titel,mache){
  const root=$('#mbox').querySelector('[data-tasche]'),da=()=>owner===S&&slot===(U.slot||1)&&root.isConnected&&$('#modal').classList.contains('on');
  try{const [rules,view]=await Promise.all(['tasche.mjs','tasche-ansicht.mjs'].map(n=>import(new URL('data/tasche/'+n,document.baseURI).href)));if(!da())return;
   $('#mbox').querySelector('.row [data-a="close"]')?.closest('.row').remove();
-  tascheSpiel=view.mountTasche(root,{titel,koennen:tascheKoennen(),zeit:schlossMittel().zeit,bildUrl:n=>imgUrl(n)||'img/'+n+'.webp',ton:n=>{try{TASCHE_TON[n]?.()}catch(e){}},aktiv:da,onBack:()=>closeModal(),...mache(rules,{owner,slot,da})});
+  tascheSpiel=view.mountTasche(root,{titel,koennen:tascheKoennen(),zeit:schlossMittel().zeit,ton:n=>{try{TASCHE_TON[n]?.()}catch(e){}},aktiv:da,onBack:()=>closeModal(),...mache(rules,{owner,slot,da})});
  }catch(e){if(root.isConnected)root.textContent='Der Taschendiebstahl ist derzeit nicht verfügbar.'}
 }
 

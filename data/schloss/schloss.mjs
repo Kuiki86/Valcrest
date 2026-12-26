@@ -95,7 +95,8 @@ export function runde(p,{hilfe=0,fort=null,grenze=0}={}){
  const h=Math.max(0,Math.min(1,Number(hilfe)||0)),n=zahl(fort?.kreise,p.kreise.length),fest=p.stifte.map((_,i)=>Array.isArray(fort?.stifte)&&fort.stifte.includes(i)),g={p,tol:1+.3*h,grenze,status:'spielt',fehler:0,rest:0,zeit:0,lupe:0,w:1,neu:[],kreis:n,
   k:null,stifte:p.stifte.map((s,i)=>({x:fest[i]?s.mitte:0,t:0,fest:fest[i],kerbe:0,warten:0})),halte:-1};if(n<p.kreise.length)neuerKreis(g);pruefe(g);g.neu.length=0;return g}
 function neuerKreis(g){const k=g.p.kreise[g.kreis];if(k.art==='waechter'){g.k={t:0,sync:0,siegel:1,drin:false,je:false,a:k.start,weg:0,bucht:0,letzte:0,schutz:0,bahn:0};return}if(k.art==='labyrinth'){g.k={t:0,sync:0,siegel:1,drin:false,je:false,a:winkel(k.start),bahn:0,ruhe:0,schutz:0,strafe:0};if(Math.abs(winkel(g.k.a-k.riegel[0][0]))<.4)g.k.a=winkel(k.riegel[0][0]+.8);return}g.k={bahn:0,t:0,sync:0,siegel:1,drin:false,je:false,farbe:0,a:winkel(zielAn(k,0)+Math.PI*.6)}}
-export const teil=g=>g.status!=='spielt'?'offen':g.kreis<g.p.kreise.length?'kreise':'stifte';
+// the pins come first, the seal wakes once they all hold (decision 171)
+export const teil=g=>g.status!=='spielt'?'offen':g.stifte.some(s=>!s.fest)?'stifte':'kreise';
 export const fortschritt=g=>({kreise:g.kreis,stifte:g.stifte.flatMap((s,i)=>s.fest?[i]:[])});
 function pruefe(g){if(g.status==='spielt'&&g.kreis>=g.p.kreise.length&&g.stifte.every(s=>s.fest)){g.status='offen';g.neu.push({art:'offen'})}}
 export function druecke(g,i){if(teil(g)!=='stifte'||g.halte>=0||!g.stifte[i]||g.stifte[i].fest)return false;const s=g.stifte[i];g.halte=i;s.t=0;s.kerbe=s.x>g.p.stifte[i].halt?1:0;s.warten=0;return true}
