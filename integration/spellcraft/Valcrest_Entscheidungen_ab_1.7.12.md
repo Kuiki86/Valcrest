@@ -2417,3 +2417,14 @@ Tests: `stadtkarte.cjs`, `verborgene-orte.cjs`.
 Selbst festgelegt (bitte prüfen): Ratssaal und Anhörungssaal der Krone liegen im zweiten Obergeschoss des Schlosses; die Grabungsstelle steht auf dem Rasen vor der Halle Tiefenquell.
 
 Test: `stadtkarte.cjs`.
+
+## 175 · Die Stadtkarte zeigt den Bürgerkrieg (26.12.2026, Entwurf gezeigt 11:20, Freigabe des Autors 13:22: „Ja“)
+
+- Vier durchsichtige Schichten liegen über der Stadtkarte: Bürgerkrieg, „Die Stadt brennt“, Spuren des Krieges, Spuren des großen Brandes. Das Stadtbild selbst bleibt gleich.
+- Der Krieg erscheint mit dem Aufbruch in den dritten Akt oder wenn der große Handlungsbogen dort ankommt. „Die Stadt brennt“ folgt der Entscheidung der Geschichte (`flags.stadtbrand`). Ab Akt IV bleiben Spuren: Ruinen, Neubauten mit Gerüst, geräumte Plätze.
+- Im Krieg: Barrikaden an Brücken, Toren und in der Gosse, Brände, Wachposten, vernagelte Läden, Zelte am Kai. In der Übersicht sind die Zeichen größer, beim Heranzoomen in wahrer Größe.
+- Ein Häkchen blendet die Schicht aus. admin_dev kann jede Kriegslage ansehen. Im Spielstand steht davon nichts.
+
+Selbst festgelegt (bitte prüfen): Die Karte sperrt durch den Krieg keine weiteren Orte und ändert keine Wege; bisher sind es GOS-043 und TIE-027. Welche Häuser brennen, ist für alle Helden gleich.
+
+Tests: `kriegskarte.cjs`, `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.

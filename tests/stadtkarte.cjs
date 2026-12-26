@@ -95,5 +95,11 @@ for(const f of ['orte.js','ebenen.js','stadtkarte.js'])assert(core.includes('dat
 for(const f of ['orte.js','ebenen.js','map-reveal.js','stadtkarte.js']){assert(html.includes('src="data/locations/'+f+'"'),f);assert(sw.includes('data/locations/'+f),f)}
 assert(html.indexOf('locations/orte.js')<html.indexOf('locations/map-reveal.js'));
 for(const n of ['uebersicht',1,2,3,4])assert(fs.existsSync(path.join(__dirname,'../img/stadtplan_'+n+'.webp')));assert(/^<svg/.test(file('data/locations/hoehenlinien.svg')));
+// State of war: four transparent layers; players see the one the game reports, only admin_dev can choose (author 26.12.2026).
+{const f={district:'hafen'},show=o=>map.render({},f,o),kinds=['krieg','brand','spuren','asche'];
+ for(const w of kinds){for(const n of ['uebersicht',1,2,3,4])assert(fs.existsSync(path.join(__dirname,'../img/krieg_'+w+'_'+n+'.webp')),w+' '+n);for(const l of db.LANGS)assert(db.TEXT['war_'+w][l]);
+  const h=show({war:w});assert(h.includes('img/krieg_'+w+'_uebersicht.webp')&&h.includes('data-vk-war'),w);assert.equal(kinds.filter(k=>h.includes('img/krieg_'+k+'_')).join(),w);assert(!h.includes('data-vk-look'),'players cannot choose')}
+ for(const w of ['','anders',undefined])assert(!show({war:w}).includes('krieg_'),'peace leaves the map alone');
+ map.state.look='brand';assert(show({war:'krieg'}).includes('krieg_krieg_')&&!show({war:'krieg'}).includes('krieg_brand_'),'the choice counts for admin_dev only');assert(show({war:'',admin:true}).includes('krieg_brand_'));map.state.look='aus';assert(!show({war:'krieg',admin:true}).includes('img/krieg_'));map.state.look=''}
 for(const f of ['map-ui.js','map-projection.js','campus-map.js','depth-sea-map.js','master-map.js'])assert(!html.includes(f)&&!core.some(p=>p.endsWith('/'+f)),f+' ist abgelöst');
 console.log('Stadtkarte: '+db.rows.length+' Orte in '+db.LANGS.length+' Sprachen, Register und Anzeige stimmen überein');
