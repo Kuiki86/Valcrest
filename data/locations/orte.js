@@ -14,7 +14,7 @@ const rows=[
 {"id":"KRH-020","d":"kronhuegel","a":"werk","e":4,"n":{"de":"Siegelwerkstatt","en":"Sealmaker's Workshop"},"in":"KRH-002","h":150},
 {"id":"KRH-103","d":"kronhuegel","a":"heil","e":2,"n":{"de":"Hofapotheke","en":"Court Apothecary"},"x":424.2,"y":302.6,"h":96},
 {"id":"KRH-046","d":"kronhuegel","a":"bad","e":2,"n":{"de":"Silberbad","en":"Silver Baths"},"x":665.4,"y":265.1,"h":112},
-{"id":"KRH-031","d":"kronhuegel","a":"schule","e":2,"n":{"de":"Freie Kampfschule Viktors","en":"Viktor's Free School of Arms"},"x":384.0,"y":316.1,"h":90},
+{"id":"KRH-031","d":"kronhuegel","a":"schule","e":3,"n":{"de":"Freie Kampfschule Viktors","en":"Viktor's Free School of Arms"},"x":384.0,"y":316.1,"h":90},
 {"id":"KRH-043","d":"kronhuegel","a":"kultur","e":1,"n":{"de":"Theater der Krone","en":"Crown Theatre"},"x":612.1,"y":262.1,"h":102},
 {"id":"KRH-016","d":"kronhuegel","a":"kultur","e":1,"n":{"de":"Turnierplatz","en":"Tourney Ground"},"x":440,"y":240,"h":115},
 {"id":"KRH-050","d":"kronhuegel","a":"kultur","e":2,"n":{"de":"Königliches Museum","en":"Royal Museum"},"alt":["Kaiserliches Museum"],"x":480.1,"y":299.9,"h":101},

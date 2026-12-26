@@ -386,8 +386,7 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HK04-S02",
-        "HK18-S02",
-        "HK26-S02"
+        "HK18-S02"
       ],
       "sceneTitleMatches": [
         "HK04-S02"
@@ -599,8 +598,8 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "revealMode": "story",
-      "questCandidates": [
-        "K04"
+      "questStepCandidates": [
+        "K04.4"
       ]
     },
     {
@@ -2246,8 +2245,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "revealMode": "story",
-      "questCandidates": [
-        "M04"
+      "questStepCandidates": [
+        "M04.5"
       ]
     },
     {
@@ -3209,8 +3208,8 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "revealMode": "story",
-      "questCandidates": [
-        "G10"
+      "questStepCandidates": [
+        "G10.4"
       ]
     },
     {
@@ -4572,7 +4571,8 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "revealMode": "story",
       "sceneCandidates": [
-        "HG16-S01"
+        "HG16-S01",
+        "HG24-S01"
       ]
     },
     {
