@@ -1,6 +1,6 @@
 # Regeln: Spielermodelle in neuer Kleidung
 
-Ziel: Das Modell bleibt zu 100 % gleich, nur die Kleidung wechselt. Werkzeug: `tools/figuren/kleide.py`, die einzelnen Kleider stehen in `tools/figuren/stuecke.py`, die Meisterroben in `tools/figuren/roben.py`, Novizen- und Adeptenroben in `tools/figuren/einfach.py`, die Kleider der zweiten Heldin in `tools/figuren/zweite.py`, die Festkleidung in `tools/figuren/fest.py`, alles für die dritte Heldin in `tools/figuren/dritte.py`.
+Ziel: Das Modell bleibt zu 100 % gleich, nur die Kleidung wechselt. Werkzeug: `tools/figuren/kleide.py`, die einzelnen Kleider stehen in `tools/figuren/stuecke.py`, die Meisterroben in `tools/figuren/roben.py`, Novizen- und Adeptenroben in `tools/figuren/einfach.py`, die Kleider der zweiten Heldin in `tools/figuren/zweite.py`, die Festkleidung in `tools/figuren/fest.py`, alles für die dritte Heldin in `tools/figuren/dritte.py`, das Silberornat in `tools/figuren/ornat.py`.
 
 ## 1. Das Modell wird nie gezeichnet
 
@@ -32,6 +32,8 @@ Von hinten nach vorn:
 **Dritte Heldin:** Alles ist Weg A von der zweiten Heldin. Eigene Stücke des Werkzeugs laufen Lage für Lage über gemeinsame Passpunkte. Bei gemalten Rüstungen und Roben sind Kopf, Hände und bloße Haut vorab abgegrenzt (`tools/figuren/masken/`), an ihre Stelle tritt das Grundbild. Ihre lange Strähne liegt immer vor dem Kleid (`LOCKE`). Dunkles Haar der Vorlage zwischen Arm und Taille wird blond. Bei Kronen und Kapuze steht die Figur etwas tiefer im Bild (`MASSSTAB`), damit der Kopfschmuck Platz hat.
 
 **Festkleidung** ist Weg A mit dem Gegenstandsbild als Vorlage: Das Bild aus dem Inventar (`item_gar_<Nummer>`) wird selbst angezogen, damit Inventar und Figur dasselbe Kleid zeigen. Der Rumpf läuft über Passpunkte, jeder Ärmel über Querschnitte entlang des Arms, Schulternähte teilen sich ihre Punkte. Kurze Stücke bekommen Hose und Stiefel des eigenen Modells, offene ein Hemd. Kein Kragen und keine Naht liegt vor dem Gesicht (`GESICHT`).
+
+**Silberornat** ist für die dritte Heldin gemalt und wird von den anderen getragen (Weg A). Der Mann bekommt eine geschlossene Fassung: den Schnitt seiner Adeptenrobe in Schwarz, darüber Gürtel, Ketten und Rockbahn des Ornats. Sein Bild baut auf `char_robe_a_m` auf und wird mit dem neuen Grundbild neu gemacht.
 
 Zuerst A, dann B, dann C. Frei erfundene Schnitte ohne gemalte Vorlage gibt es nicht: Sie fallen im Stil ab.
 
@@ -80,7 +82,7 @@ Das Werkzeug bricht ab, wenn eine der ersten drei Prüfungen scheitert.
 
 ## 9. Was fehlt (Stand 26.12.2026)
 
-1. Zweite Heldin: Grundbilder und Schulroben vollständig. Dritte Heldin: Rüstungen, Roben und Festkleidung vollständig, Unterwäsche 12 von 25 Sets, keine Rückansichten. Fehlende Sets bietet das Spiel ihr nicht an.
+1. Zweite Heldin: Grundbilder und Schulroben vollständig. Dritte Heldin: Rüstungen, Roben und Festkleidung vollständig, Unterwäsche 11 von 24 Sets, keine Rückansichten. Fehlende Sets bietet das Spiel ihr nicht an.
 2. Mann: `rc11_b02` bis `rc11_b24` (Weg A). `rc11_b01` ist fertig.
 3. Festkleidung `gar_01` bis `gar_16` beide Heldinnen vollständig. Dem Mann fehlen 15 Bilder; `gar_01_m` ist noch der alte blaue Entwurf und wird nach dem Gegenstandsbild neu gemacht.
 4. Schulroben der ersten Heldin: vollständig, 19 Schulen mit je drei Rängen.
