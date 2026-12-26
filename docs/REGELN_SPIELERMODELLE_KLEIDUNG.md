@@ -8,6 +8,7 @@ Ziel: Das Modell bleibt zu 100 % gleich, nur die Kleidung wechselt. Werkzeug: `t
 2. Gesicht, Haar, Hals, Hände, Füße, Haltung und Körpermaß kommen immer aus dem Grundbild. Sie werden nicht nachgezeichnet, nicht von einem Bildgenerator neu erzeugt, nicht verschoben und nicht umgefärbt.
 3. Die Tunika und Hose des Manns sowie die Unterwäsche der Heldinnen sind Grundkleidung und gehören nicht zum Modell. Sie dürfen verschwinden, unter neuer Kleidung aber nirgends hervorschauen.
 4. Ältere Kleiderbilder zeigen nur ähnliche Gesichter. Sie dienen als Vorlage für Stoff und Schnitt, nie für Kopf oder Hände.
+5. Das Haar endet nie an einer Schnittkante. Fällt das offene Haar der zweiten Heldin hinter ein Kleid, laufen die Strähnen weiter, bis der Stoff sie verdeckt (`haar_weiter` in `kleide.py`). Schwarze Reste des alten Hintergrunds am Haarrand nimmt `haarsaum.py` weg; dabei ändert sich nur der Umriss, keine Farbe.
 
 ## 2. Aufbau in Lagen
 
