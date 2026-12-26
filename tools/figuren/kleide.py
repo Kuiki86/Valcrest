@@ -4,6 +4,13 @@ import sys,os,numpy as np,cv2
 from PIL import Image
 from scipy.interpolate import RBFInterpolator
 HIER=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(HIER));B,H=1024,1536
+def haarsaum(im,tief=16,hellste=None):
+    # the dark ground the figure was cut from still hangs on her hair as a black fringe; only the outline changes, never a colour
+    f=im.size[0]/1024;q=np.asarray(im.convert('RGBA')).copy();a=q[...,3].astype(np.float32);h=cv2.GaussianBlur(q[...,:3].max(-1).astype(np.float32),(0,0),.6*f);y,x=np.mgrid[0:a.shape[0],0:a.shape[1]]/np.float32(f)
+    aussen=a<128;z=(y<300)&(x>330)&(x<680);d=cv2.distanceTransform((~aussen).astype(np.uint8),cv2.DIST_L2,5)/f
+    _,l=cv2.connectedComponents((((h<(hellste or np.where(x<510,74,60)))&(d<tief)&z)|aussen).astype(np.uint8),connectivity=4);w=cv2.GaussianBlur((l==l[0,0]).astype(np.float32),(0,0),.8*f)
+    b=cv2.GaussianBlur(np.where(z,a*np.clip(1-(w-.25)/.5,0,1),a)/255,(0,0),2.2*f);na=np.where(z,np.minimum(a,255*np.clip((b-.40)/.32,0,1)),a)
+    _,l,s,_=cv2.connectedComponentsWithStats((na>40).astype(np.uint8),connectivity=8);q[...,3]=np.where(z&(l!=s[1:,4].argmax()+1),0,na);return Image.fromarray(q,'RGBA')
 def lade(name,gross=True):
     im=Image.open(f'{R}/img/{name}.webp').convert('RGBA')
     return im.resize((B,H),Image.LANCZOS) if gross and im.size!=(B,H) else im
@@ -46,6 +53,12 @@ def speichere(bild,basis,pfad):
         c=bild.astype(int);c[...,:3]=np.where(stoff[...,None],np.clip((c[...,:3]+st//2)//st*st,0,255),c[...,:3]);c[...,3]=np.where(stoff&(c[...,3]>247),255,c[...,3]);Image.fromarray(c.astype(np.uint8),'RGBA').save(pfad,lossless=True,quality=100,method=6);kb=os.path.getsize(pfad)/1024
         if kb<=690:break
     d=np.asarray(Image.open(pfad).convert('RGBA'));s=~stoff&(basis[...,3]>0);assert (d[s]==basis[s]).all();assert kb<=700;print(f'  gespeichert: {kb:.0f} KB, Stufe {st}, Modell nach dem Laden unverändert')
+def haar_weiter(q):
+    # every strand goes on in its own direction from the line where it was cut
+    y,x=np.mgrid[0:H,0:B].astype(np.float32);aus=np.zeros_like(q);v=q.copy();v[...,:3]*=v[...,3:]/255
+    for xs,ys,nx,neig in(((352,400,440,464,476),(250,250,238,216,208),(352,400,464),(.40,.40,.10)),((556,582,612,634),(216,238,248,248),(556,600,634),(-.10,-.36,-.36))):
+        Y=np.interp(x[0],xs,ys).astype(np.float32)[None];d=y-Y;f=cv2.remap(v,x+np.interp(x[0],nx,neig).astype(np.float32)[None]*d,np.broadcast_to(Y,x.shape).astype(np.float32)-1,cv2.INTER_LINEAR);g=((d>=0)&(x>=xs[0])&(x<=xs[-1]))*np.clip((46-d)/12,0,1);f*=g[...,None].astype(np.float32);aus+=f
+    al=aus[...,3:];aus[...,:3]=np.where(al>1,aus[...,:3]/np.maximum(al,1)*255,0);return aus
 def mache(job,aus):
     basis=np.asarray(lade(job['modell'],False));gr=(basis.shape[1],basis.shape[0]);lagen=job['bau'](sys.modules[__name__]) # -> hinten, vorn on the big sheet
     hinten,vorn=[None if l is None else klein(np.float32(l),gr) for l in lagen];grund=np.float32(basis).copy();weg=np.zeros(basis.shape[:2],np.float32)
@@ -54,7 +67,9 @@ def mache(job,aus):
     if job.get('verdeckt'): # limbs inside boots, sleeves or a skirt cannot be seen; what looks out must be a sliver, otherwise the cloth is too tight
         v=cv2.resize(maske(job['verdeckt'],.8),gr,interpolation=cv2.INTER_AREA);blitzt=(v>.5)&(basis[...,3]>128)&(np.maximum(vorn[...,3],0 if hinten is None else hinten[...,3])<128)&(weg<.5)&(basis[...,0]>basis[...,2]*1.25)&(basis[...,0]>105)
         if job.get('davor'):blitzt&=cv2.resize(maske(job['davor'],.6),gr)<.05
-        dick=cv2.distanceTransform(blitzt.astype(np.uint8),cv2.DIST_L2,5).max()*2*B/gr[0];print(f"  {job['name']}: unter der Kleidung schauen {int(blitzt.sum())} Hautpunkte hervor, höchstens {dick:.0f} breit"+(f', dickste Stelle bei {[int(v*B/gr[0]) for v in np.unravel_index(cv2.distanceTransform(blitzt.astype(np.uint8),cv2.DIST_L2,5).argmax(),blitzt.shape)][::-1]}' if dick>4 else ''));assert dick<=10 or '--probe' in sys.argv,'the cloth is too tight';weg=np.maximum(weg,v)
+        dick=cv2.distanceTransform(blitzt.astype(np.uint8),cv2.DIST_L2,5).max()*2*B/gr[0];print(f"  {job['name']}: unter der Kleidung schauen {int(blitzt.sum())} Hautpunkte hervor, höchstens {dick:.0f} breit"+(f', dickste Stelle bei {[int(v*B/gr[0]) for v in np.unravel_index(cv2.distanceTransform(blitzt.astype(np.uint8),cv2.DIST_L2,5).argmax(),blitzt.shape)][::-1]}' if dick>4 else ''));assert dick<=job.get('spiel',10) or '--probe' in sys.argv,'the cloth is too tight';weg=np.maximum(weg,v)
+    if job['modell']=='char_basis_w2': # her long hair ends on the bare shoulders; it runs on until the cloth covers it
+        h=klein(haar_weiter(np.float32(lade('char_basis_w2'))),gr);hinten=h if hinten is None else ueber(h,hinten)
     grund[...,3]*=1-weg
     bild=grund if hinten is None else ueber(hinten,grund);bild=np.rint(ueber(bild,vorn)).clip(0,255).astype(np.uint8)
     vm=np.zeros(basis.shape[:2],np.float32)
@@ -74,6 +89,7 @@ if __name__=='__main__':
     from roben import ROBEN
     from einfach import EINFACH
     from zweite import ZWEITE
-    JOBS={**JOBS,**ROBEN,**EINFACH,**ZWEITE}
+    from fest import FEST
+    JOBS={**JOBS,**ROBEN,**EINFACH,**ZWEITE,**FEST}
     aus=os.environ.get('AUS','/tmp/kl')
     for n in [a for a in sys.argv[1:] if a[0]!='-'] or JOBS:mache(dict(JOBS[n],name=n),aus)
