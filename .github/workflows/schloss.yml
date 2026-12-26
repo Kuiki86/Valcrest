@@ -5,8 +5,10 @@ on:
       - 'data/schloss/**'
       - 'data/lampe/**'
       - 'data/vertrag/**'
+      - 'data/strasse/**'
       - 'tests/siebte-lampe-browser.cjs'
       - 'tests/vertrag-browser.cjs'
+      - 'tests/strasse-browser.cjs'
       - 'tests/admin-stufe-browser.cjs'
       - 'data/rc11-rules.js'
       - 'data/app/**'
@@ -35,7 +37,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test data/schloss/schloss.test.mjs data/lampe/lampe.test.cjs data/vertrag/vertrag.test.cjs
+      - run: node --test data/schloss/schloss.test.mjs data/lampe/lampe.test.cjs data/vertrag/vertrag.test.cjs data/strasse/strasse.test.cjs
       - run: node --test tests/schloss-welt.cjs
       - run: node tests/app-files.cjs
       - run: npm install --no-save --no-package-lock playwright@1.58.2
@@ -48,6 +50,7 @@ jobs:
           node tests/schloss-browser.cjs
           node tests/siebte-lampe-browser.cjs
           node tests/vertrag-browser.cjs
+          node tests/strasse-browser.cjs
           node tests/admin-stufe-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
@@ -57,4 +60,5 @@ jobs:
             test-results/schloss
             test-results/siebte-lampe
             test-results/vertrag
+            test-results/strasse
             test-results/admin-stufe
