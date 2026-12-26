@@ -2,8 +2,8 @@
  * Aussehen in data/ui-fein.css, nur mit html[data-kleid=fein]. Gesten gehören dazu. Die Vibration gilt immer, wo das Gerät sie kann:
  * Android ja, iPhone und iPad nein (Safari kennt sie nicht). Wahl je Gerät in localStorage, nicht im Spielstand. */
 const kleidLies=(k,d)=>{try{return localStorage.getItem('vc-'+k)??d}catch(e){return d}},kleidMerk=(k,v)=>{try{localStorage.setItem('vc-'+k,v)}catch(e){}};
-const kleidFein=()=>document.documentElement.dataset.kleid==='fein',ruhigeSicht=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
-function kleidSetze(an){const d=document.documentElement;if(an){if(!document.getElementById('vcFein')){const l=document.createElement('link');l.id='vcFein';l.rel='stylesheet';l.href='data/ui-fein.css';document.head.append(l)}d.dataset.kleid='fein'}else delete d.dataset.kleid;kleidMerk('kleid',an?'fein':'')}
+const kleidFein=()=>document.documentElement?.dataset?.kleid==='fein',ruhigeSicht=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
+function kleidSetze(an){const d=document.documentElement;if(!d?.dataset)return;if(an){if(!document.getElementById('vcFein')){const l=document.createElement('link');l.id='vcFein';l.rel='stylesheet';l.href='data/ui-fein.css';document.head.append(l)}d.dataset.kleid='fein'}else delete d.dataset.kleid;kleidMerk('kleid',an?'fein':'')}
 /* Vibration: kurze, unterscheidbare Muster in Millisekunden. */
 const FUEHL={tipp:8,wahl:12,rast:5,fest:18,kreis:30,miss:[12,40,12],hit:22,crit:[18,30,55],hurt:[45,30,25],win:[20,60,20,60,70],level:[15,50,15,50,15,50,60],spell:[8,20,14,20,22],coin:[6,30,6],offen:[20,40,60],los:[10,20,30]};
 const fuehlKann=()=>typeof navigator!=='undefined'&&typeof navigator.vibrate==='function'&&matchMedia('(pointer:coarse)').matches,fuehlAn=()=>kleidLies('fuehl','1')==='1';
