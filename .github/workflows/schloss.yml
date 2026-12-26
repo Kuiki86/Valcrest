@@ -6,11 +6,13 @@ on:
       - 'data/lampe/**'
       - 'data/vertrag/**'
       - 'data/strasse/**'
+      - 'data/schatten/**'
       - 'tests/siebte-lampe-browser.cjs'
       - 'tests/vertrag-browser.cjs'
       - 'tests/strasse-browser.cjs'
       - 'tests/nest-browser.cjs'
       - 'tests/luege-browser.cjs'
+      - 'tests/schatten-browser.cjs'
       - 'tests/admin-stufe-browser.cjs'
       - 'tests/schneiderin-browser.cjs'
       - 'tests/ui-fein-browser.cjs'
@@ -42,7 +44,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test data/schloss/schloss.test.mjs data/lampe/lampe.test.cjs data/vertrag/vertrag.test.cjs data/strasse/strasse.test.cjs data/strasse/nest.test.cjs data/strasse/luege.test.cjs
+      - run: node --test data/schloss/schloss.test.mjs data/schatten/schatten.test.mjs data/lampe/lampe.test.cjs data/vertrag/vertrag.test.cjs data/strasse/strasse.test.cjs data/strasse/nest.test.cjs data/strasse/luege.test.cjs
       - run: node --test tests/schloss-welt.cjs
       - run: node tests/app-files.cjs
       - run: npm install --no-save --no-package-lock playwright@1.58.2
@@ -58,6 +60,7 @@ jobs:
           node tests/strasse-browser.cjs
           node tests/nest-browser.cjs
           node tests/luege-browser.cjs
+          node tests/schatten-browser.cjs
           node tests/admin-stufe-browser.cjs
           node tests/schneiderin-browser.cjs
           node tests/ui-fein-browser.cjs
@@ -72,5 +75,6 @@ jobs:
             test-results/strasse
             test-results/nest
             test-results/luege
+            test-results/schatten
             test-results/admin-stufe
             test-results/schneiderin
