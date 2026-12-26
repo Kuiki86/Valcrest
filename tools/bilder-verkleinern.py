@@ -23,6 +23,7 @@ FIGUREN |= {f'img/char_robe_{s}_{t}_w.webp' for s in 'licht blut druide chrono r
 FIGUREN |= {f[:-5] + '2.webp' for f in FIGUREN if f.startswith('img/char_robe_') and f.endswith('_w.webp')} | {f'img/char_{n}_w2.webp' for n in ('robe_a', 'erzmagier', 'kampfmagier')}  # tools/figuren/zweite.py
 FIGUREN |= {f'img/char_gar_{n:02d}_{m}.webp' for n in range(1, 17) for m in ('w', 'w2')}  # tools/figuren/fest.py
 FIGUREN |= {f'img/{os.path.basename(f)}' for f in glob.glob('img/char_*_w3.webp')}  # third heroine, tools/figuren/dritte.py
+FIGUREN |= {f'img/char_silberornat_{m}.webp' for m in ('m', 'w', 'w2')}  # tools/figuren/ornat.py
 
 
 def psnr(a, b):

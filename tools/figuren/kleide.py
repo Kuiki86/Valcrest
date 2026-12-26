@@ -93,6 +93,7 @@ if __name__=='__main__':
     from zweite import ZWEITE
     from fest import FEST
     from dritte import DRITTE
-    JOBS={**JOBS,**ROBEN,**EINFACH,**ZWEITE,**FEST,**DRITTE}
+    from ornat import ORNAT
+    JOBS={**JOBS,**ROBEN,**EINFACH,**ZWEITE,**FEST,**DRITTE,**ORNAT}
     aus=os.environ.get('AUS','/tmp/kl')
     for n in [a for a in sys.argv[1:] if a[0]!='-'] or JOBS:mache(dict(JOBS[n],name=n),aus)
