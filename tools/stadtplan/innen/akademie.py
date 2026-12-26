@@ -80,6 +80,11 @@ def torhaus(h):
         y = TOR.bounds[3]+20+24; [s.fill(rr(453, y+k*7, 62+k*5, 7), shade(hx('#d0c3a2'), 1-.03*k)) or s.line(rr(453, y+k*7, 62+k*5, 7), INK, .8) for k in range(4)]; [banner(s, x, y-22, '#7a3f42', 19, 44) for x in (404, 502)]
     h.p.spaeter.append(f)
 def kelterraum(s, g): [s.fass(x, y, 7) for x, y in ()]
+def anhoerung(s, g):
+    """Hearing hall: lectern under the windows to the demonstration court, half-round benches facing it."""
+    x, y = 661, g.bounds[1]+30; s.obj(rr(x, y-6, 62, 26), hx('#b9a98a'), .9, 1.6); s.obj(rr(x, y-4, 20, 10), hx('#7a4a24'), .9); s.fill(rr(x, y-4, 8, 6, 6), hx('#f3ead0'))
+    for k in range(5):
+        r_ = 24+k*13; s.c.arc(x, y+6, r_, math.radians(34), math.radians(146)); s.rgb(INK, .3); s.c.set_line_width(8); s.c.stroke(); s.c.arc(x, y+6, r_, math.radians(34), math.radians(146)); s.rgb(hx('#a9774a')); s.c.set_line_width(6); s.c.stroke()
 def erdgeschoss():
     h = Haus(11); p = h.p; r = h.r
     def portal(s, g): s.portal(*R0, 46); [s.saeule(R0[0]+92*math.cos(a), R0[1]+92*math.sin(a), 6) for a in np.arange(math.pi/12, 6.3, math.pi/6)]; [s.kristall(R0[0]+72*math.cos(a), R0[1]+72*math.sin(a), 5) for a in np.arange(math.pi/4, 6.3, math.pi/2)]
@@ -87,7 +92,8 @@ def erdgeschoss():
     def lesen(s, g):
         x0, y0, x1, y1 = g.bounds; [s.regal(x, y0+8, 52) for x in (172, 232, 292)]; [s.regal(x, y1-8, 50) for x in (154, 210, 266, 320)]; s.regal(x0+8, y0+60, 60, 90)
         [s.tisch(x, y, 58, 15) for x in (206, 280) for y in (y0+42, y0+72, y0+108)]; s.tisch(148, y0+76, 60, 13, 90); [s.pflanze(x, y, 8) for x, y in ((340, y0+18), (352, y0+44), (140, y1-24))]; s.kamin(350, y1-9, 180)
-    r('nw', NW, 'stein', 'ARK-016', lesen); r('no', NO, 'stein', None, lambda s, g: ([s.regal(g.bounds[2]-8, y, 30, 90) for y in (g.bounds[1]+30, g.bounds[1]+74, g.bounds[1]+112)], [s.tisch(662, y, 28, 12) for y in (g.bounds[1]+34, g.bounds[1]+82)]))
+    r('nw', NW, 'stein', 'ARK-016', lesen); r('no', NO, 'holz', 'ARK-114', anhoerung)
+    p.spaeter.append(lambda s: [(s.fill(rr(x, NO.bounds[1]-9, 20, 8), hx('#cfe0dc')), s.line(rr(x, NO.bounds[1]-9, 20, 8), INK, 1), s.seg(x, NO.bounds[1]-13, x, NO.bounds[1]-5, INK, .8)) for x in (642, 679)])
     r('gart', GARTEN, 'gras', None, gartenhof)
     r('w1', W1, 'holz', 'ARK-018', lambda s, g: (s.regal(197, g.bounds[1]+8, 90), [s.regal(x, y, 40) for x in (172, 224) for y in (g.bounds[1]+36, g.bounds[1]+58)], [s.tisch(x, g.bounds[3]-32, 32, 12) for x in (172, 222)]))
     r('w2', W2, 'holz', 'ARK-019', lambda s, g: ([s.tisch(118+k*32, g.bounds[1]+38+j*32, 20, 11) for k in range(4) for j in (0, 1)], [s.regal(130+k*46, g.bounds[1]+8, 38) for k in range(3)]))
