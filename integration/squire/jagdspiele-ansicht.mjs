@@ -153,7 +153,7 @@ export function mountHunts(root,{base,passed,onPassed,onBack,seed,mentor='Deine 
     if(!calm){parts=parts.filter(p=>(p.t-=dt)>0);for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;c.globalAlpha=p.t*.8;c.fillStyle=p.c;c.beginPath();c.arc(p.x*W,p.y*H,p.r*W*(1.6-p.t*.6),0,7);c.fill()}c.globalAlpha=1}else parts.length=0}
    const i=tools.info();if(right.textContent!==i)right.textContent=i;if(say.textContent!==g.message)say.textContent=g.message;if(g.status!=='active'&&!told)finish();frame=win.requestAnimationFrame(loop);
   };
-  cv.focus({preventScroll:true});frame=win.requestAnimationFrame(loop);if(win.__huntTest)win.__huntTest.game=g;
+  cv.focus({preventScroll:true});frame=win.requestAnimationFrame(loop);win.vcSpuere?.(g);if(win.__huntTest)win.__huntTest.game=g;
  }
  if(einzel)void start(einzel.k,einzel.g.stage,'practice');else menu();return Object.freeze({dispose});
 }

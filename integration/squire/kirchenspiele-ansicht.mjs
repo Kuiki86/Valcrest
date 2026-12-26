@@ -29,7 +29,7 @@ export function mountChurch(root,{base,passed,onPassed,onBack,seed,mentor='Dein 
  // ---- shared frame of a round
  function frameOf(k,n,mode,g){
   const w=fresh(),bar=el('div','kir-bar'),right=el('span'),say=el('p',null,g.message),end=el('div','kir-row'),cancel=btn('Abbrechen',()=>menu(),{cls:'ghost',id:'cancel'});let told=false;w.dataset.kirState='active';w.dataset.kirGame=k;say.setAttribute('role','status');bar.append(el('b',null,(mode==='exam'?'Prüfung ':'Übung ')+['I','II','III'][n-1]+': '+GAMES[k].stages[n-1].name),right);w.append(bar);
-  if(win.__churchTest)win.__churchTest.game=g;
+  win.vcSpuere?.(g);if(win.__churchTest)win.__churchTest.game=g;
   return {w,right,say,end,cancel,mine:run,finish(){if(told)return;told=true;w.dataset.kirState=g.status;cancel.remove();const ok=g.status==='passed';if(ok&&mode==='exam'){const t=onPassed(k,n,g);if(t)end.append(el('p',null,t))}else if(ok)end.append(el('p',null,'Geschafft. In der Prüfung zählt es.'));end.append(btn('Noch einmal',()=>void start(k,n,mode),{cls:'pri',id:'again'}),btn('Zur Übersicht',()=>menu(),{id:'menu'}))}};
  }
  const canvas=label=>{const cv=el('canvas');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',label);return cv};

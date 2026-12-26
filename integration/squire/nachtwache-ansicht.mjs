@@ -87,7 +87,7 @@ export function mountVigil(root,{base,passed,onPassed,onBack,seed,mentor='Dein M
    if(g.phase==='frage'&&g.status==='active'){if(asked!==g.wave){asked=g.wave;question()}}else if(say.textContent!==g.message)say.textContent=g.message;
    if(g.status!=='active'&&!told)finish();frame=win.requestAnimationFrame(loop);
   };
-  cv.focus({preventScroll:true});frame=win.requestAnimationFrame(loop);if(win.__vigilTest)win.__vigilTest.game=g;
+  cv.focus({preventScroll:true});frame=win.requestAnimationFrame(loop);win.vcSpuere?.(g);if(win.__vigilTest)win.__vigilTest.game=g;
  }
  menu();return Object.freeze({dispose});
 }

@@ -24,7 +24,7 @@ export function mountWild(root,{base,passed,onPassed,onBack,seed,mentor='Deine M
  }
  function frameOf(k,n,mode,g,label){
   const w=fresh(),bar=el('div','wil-bar'),right=el('span'),say=el('p',null,g.message),end=el('div','wil-row'),cancel=btn('Abbrechen',()=>menu(),{cls:'ghost',id:'cancel'}),cv=el('canvas');let told=false;w.dataset.wilState='active';w.dataset.wilGame=k;say.setAttribute('role','status');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',label);bar.append(el('b',null,(mode==='exam'?'Prüfung ':'Übung ')+['I','II','III'][n-1]+': '+GAMES[k].stages[n-1].name),right);w.append(bar,cv,say);
-  if(win.__wildTest)win.__wildTest.game=g;
+  win.vcSpuere?.(g);if(win.__wildTest)win.__wildTest.game=g;
   return {w,right,say,end,cancel,cv,mine:run,finish(){if(told)return;told=true;w.dataset.wilState=g.status;cancel.remove();const ok=g.status==='passed';if(ok&&mode==='exam'){const t=onPassed(k,n,g);if(t)end.append(el('p',null,t))}else if(ok)end.append(el('p',null,'Geschafft. In der Prüfung zählt es.'));end.append(btn('Noch einmal',()=>void start(k,n,mode),{cls:'pri',id:'again'}),btn('Zur Übersicht',()=>menu(),{id:'menu'}))}};
  }
  function animate(q,g,step,draw,info){

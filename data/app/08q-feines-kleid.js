@@ -1,0 +1,45 @@
+/* ============ Das feine Kleid: Aussehen, Gesten und fühlbare Rückmeldung ============
+ * Aussehen in data/ui-fein.css, nur mit html[data-kleid=fein]. Gesten gehören dazu. Die Vibration gilt immer, wo das Gerät sie kann:
+ * Android ja, iPhone und iPad nein (Safari kennt sie nicht). Wahl je Gerät in localStorage, nicht im Spielstand. */
+const kleidLies=(k,d)=>{try{return localStorage.getItem('vc-'+k)??d}catch(e){return d}},kleidMerk=(k,v)=>{try{localStorage.setItem('vc-'+k,v)}catch(e){}};
+const kleidFein=()=>document.documentElement.dataset.kleid==='fein',ruhigeSicht=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
+function kleidSetze(an){const d=document.documentElement;if(an){if(!document.getElementById('vcFein')){const l=document.createElement('link');l.id='vcFein';l.rel='stylesheet';l.href='data/ui-fein.css';document.head.append(l)}d.dataset.kleid='fein'}else delete d.dataset.kleid;kleidMerk('kleid',an?'fein':'')}
+/* Vibration: kurze, unterscheidbare Muster in Millisekunden. */
+const FUEHL={tipp:8,wahl:12,rast:5,fest:18,kreis:30,miss:[12,40,12],hit:22,crit:[18,30,55],hurt:[45,30,25],win:[20,60,20,60,70],level:[15,50,15,50,15,50,60],spell:[8,20,14,20,22],coin:[6,30,6],offen:[20,40,60],los:[10,20,30]};
+const fuehlKann=()=>typeof navigator!=='undefined'&&typeof navigator.vibrate==='function'&&matchMedia('(pointer:coarse)').matches,fuehlAn=()=>kleidLies('fuehl','1')==='1';
+function fuehl(art){if(!fuehlAn()||!fuehlKann())return false;try{return navigator.vibrate(typeof art==='string'?FUEHL[art]||0:art)}catch(e){return false}}
+globalThis.vcFuehl=fuehl;
+/* Minispiele ohne eigene Töne: ein Blick auf ihren Stand genügt. Leben weg, Treffer dazu, Runde vorbei. Nur ein Spiel zur Zeit. */
+let spuerUhr=0;
+globalThis.vcSpuere=g=>{clearInterval(spuerUhr);if(!fuehlKann())return;const L=['lives','leben'],F=['fehler'],T=['gut','hits','treffer','punkte'],zahl=K=>K.reduce((a,k)=>a+(typeof g[k]==='number'?g[k]:0),0),bis=Date.now()+9e5;let l=zahl(L),f=zahl(F),t=zahl(T);
+ spuerUhr=setInterval(()=>{const l1=zahl(L),f1=zahl(F),t1=zahl(T),aus=g.status&&g.status!=='active';if(aus)fuehl(g.status==='passed'?'win':'hurt');else if(l1<l||f1>f)fuehl('hurt');else if(t1>t)fuehl('fest');l=l1;f=f1;t=t1;if(aus||Date.now()>bis)clearInterval(spuerUhr)},50)};
+/* Jedes Geräusch bekommt sein Muster, so fühlen sich Kampf und Minispiele an, wie sie klingen. */
+{const um=(T,M)=>{for(const [k,a] of Object.entries(M))if(typeof T[k]==='function'){const f=T[k];T[k]=(...x)=>{fuehl(a);return f(...x)}}};
+ um(SFX,{hit:'hit',crit:'crit',miss:'miss',coin:'coin',level:'level',spell:'spell',hurt:'hurt',win:'win'});
+ um(TASCHE_TON,{auf:'fest',tasten:'rast',geholt:'fest',ausrede:'miss',fertig:'win',erwischt:'hurt'});
+ um(ROLLE_TON,{rolle:'wahl',stoss:'miss',schuss:'rast',magie:'rast',treffer:'hurt',splitter:'hit',fertig:'win',verloren:'hurt'})}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest?.('button,[data-a],summary');if(b&&!b.disabled&&e.pointerType!=='mouse')fuehl('tipp')},{capture:true,passive:true});
+/* Gerät ohne Vibration: Treffer rucken sichtbar. */
+{const f=SFX.hurt;SFX.hurt=(...x)=>{if(!fuehlKann()&&kleidFein()&&!ruhigeSicht()){const b=document.querySelector('.bt-wrap,.bt,main.wrap');if(b){b.classList.remove('vc-ruck');void b.offsetWidth;b.classList.add('vc-ruck');setTimeout(()=>b.classList.remove('vc-ruck'),300)}}return f(...x)}}
+/* Lange Erklärungen warten hinter einem kleinen i, sobald darunter etwas zu wählen ist. */
+function kleidOrdne(b){if(!kleidFein()||!b||b.querySelector('.vsl,.vta,.vro,canvas'))return;const p=[...b.children].filter(e=>e.tagName==='P'&&!e.querySelector('button,a,input,b')&&!e.hasAttribute('aria-live')&&!e.hasAttribute('role')&&(e.textContent.match(/\S+/g)||[]).length>12),wahl=b.querySelector('.opts,.pick,.vc-cat-tabs,.card');
+ for(const e of p){if(!wahl||!(e.compareDocumentPosition(wahl)&4))continue;let d=e.previousElementSibling;if(!d?.classList.contains('vc-mehr')){d=document.createElement('details');d.className='vc-mehr';d.innerHTML='<summary aria-label="Erklärung"><span aria-hidden="true">i</span></summary>';e.before(d)}d.append(e)}}
+{const m0=modal;modal=html=>{const r=m0(html);kleidOrdne($('#mbox'));return r}}
+/* Gesten: wischen wechselt den Reiter, ein Zug nach unten schließt ein Fenster, langes Halten zeigt mehr. */
+{let g=null,halt=0,lang=false;const X='canvas,input,textarea,select,.bag,.htabs,.vc-cat-tabs,[data-vc-map],.sk-buehne,.gb-map,svg,.combat2,.bt-wrap',
+ rollt=e=>{for(;e&&e!==document.body;e=e.parentElement)if(e.scrollWidth>e.clientWidth+4&&/auto|scroll/.test(getComputedStyle(e).overflowX))return true;return false};
+ const reiter=r=>{const T=Object.keys(TABN),i=T.indexOf(U.view)+r;if(i<0||i>=T.length||S.combat)return;fuehl('wahl');document.querySelector(`nav.tabs [data-v="${T[i]}"]`)?.click();const w=document.querySelector('main.wrap');if(w)w.classList.add(r>0?'von-rechts':'von-links')};
+ addEventListener('touchstart',e=>{lang=false;clearTimeout(halt);if(!kleidFein()||e.touches.length>1){g=null;return}const t=e.touches[0],z=e.target;g={x:t.clientX,y:t.clientY,t:Date.now(),z,box:z.closest('#mbox')};
+  const c=z.closest('button.opt,.cell.oc');if(c)halt=setTimeout(()=>{lang=true;if(c.matches('.cell')){const o=S.inv.items.find(i=>i.placed&&shapeOf(i).cells.some(([x,y])=>i.x+x==c.dataset.x&&i.y+y==c.dataset.y));if(!o)return;fuehl('fest');U.sel=o.uid;render();panOpen(vcOwnedItemModal(o),'tutD')}else{fuehl('fest');c.classList.toggle('lang')}},480)},{passive:true,capture:true});
+ addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0];if(Math.hypot(t.clientX-g.x,t.clientY-g.y)>10)clearTimeout(halt)},{passive:true,capture:true});
+ addEventListener('touchend',e=>{clearTimeout(halt);if(!g||lang){g=null;return}const t=e.changedTouches[0],dx=t.clientX-g.x,dy=t.clientY-g.y,q=g,dt=Date.now()-g.t;g=null;if(dt>650)return;
+  if(q.box){if(dy>90&&dy>2*Math.abs(dx)&&q.box.scrollTop<=0&&!q.z.closest('canvas,input,textarea,select')){const x=q.box.querySelector('.vc-mx,.tut-x');if(x){fuehl('wahl');x.click()}}return}
+  if(U.screen!=='game'||document.querySelector('#modal.on')||Math.abs(dx)<70||Math.abs(dx)<2*Math.abs(dy)||q.x<26||q.x>innerWidth-26||q.z.closest(X)||rollt(q.z))return;reiter(dx<0?1:-1)},{passive:true,capture:true});
+ addEventListener('touchcancel',()=>{clearTimeout(halt);g=null},{passive:true,capture:true});
+ // the click that follows a long hold is not a choice
+ addEventListener('click',e=>{if(lang){lang=false;e.preventDefault();e.stopPropagation()}},true);addEventListener('contextmenu',e=>{if(kleidFein()&&e.target.closest?.('button.opt,.cell'))e.preventDefault()})}
+/* Das Gold antwortet auf die Neigung des Geräts, sonst auf das Blättern. Fünf Stufen genügen. */
+{let l=-1;const licht=v=>{if(!kleidFein()||ruhigeSicht())return;const n=Math.max(0,Math.min(4,Math.round(v*4)));if(n!==l){l=n;document.documentElement.dataset.l=n}};let kippt=false;
+ addEventListener('deviceorientation',e=>{if(e.gamma==null)return;kippt=true;licht(.5+e.gamma/50)},{passive:true});addEventListener('scroll',()=>{if(!kippt)licht(.5-.5*Math.cos(scrollY/170))},{passive:true})}
+function kleidOptionen(){const f=kleidFein();return`<p class="small" style="margin:12px 0 4px">Oberfläche</p><div class="pick"><button data-a="kleidWahl" class="${f?'on':''}" aria-pressed="${f}">Feines Kleid (Vorschau)</button>${fuehlKann()?`<button data-a="fuehlWahl" class="${fuehlAn()?'on':''}" aria-pressed="${fuehlAn()}">Vibration ${fuehlAn()?'an':'aus'}</button>`:''}</div>`}
+kleidSetze(kleidLies('kleid','')==='fein');

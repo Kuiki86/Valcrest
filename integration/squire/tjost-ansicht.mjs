@@ -70,7 +70,7 @@ export function mountTilt(root,{base,passed,onPassed,onBack,seed,mentor='Dame Ys
    const r=Math.min(2,win.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(W&&H){if(cv.width!==Math.round(W*r)||cv.height!==Math.round(H*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r)}c.setTransform(r,0,0,r,0,0);draw(dt)}
    const i='Anritt '+Math.min(RUNS,g.run+1)+' / '+RUNS+' · Punkte '+g.points+' / '+s.need;if(right.textContent!==i)right.textContent=i;if(say.textContent!==g.message)say.textContent=g.message;if(g.status!=='active'&&!told)finish();
   };
-  cv.focus({preventScroll:true});frame=win.requestAnimationFrame(loop);if(win.__tiltTest)win.__tiltTest.game=g;
+  cv.focus({preventScroll:true});frame=win.requestAnimationFrame(loop);win.vcSpuere?.(g);if(win.__tiltTest)win.__tiltTest.game=g;
  }
  menu();return Object.freeze({dispose});
 }
