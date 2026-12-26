@@ -2373,6 +2373,22 @@ Selbst festgelegt (bitte prüfen): alle Zahlen (2W6 LP, Wahrnehmung −1 je Stuf
 
 Tests: `data/vertrag/vertrag.test.cjs`, `vertrag-browser.cjs`.
 
+## 178 · Die Lehren der Straße, Schritt 1: Das Brot der Witwe (26.12.2026, Autor 13:02: „Geb jeder Richtung nochmal nen coolen namen und dann sollten wir an den Lehren der Straße arbeiten … Altruismus und Zusammenhalt/Freundschaft mit moralischen Dilemmern“, 13:22: „1 ja 2 ja vll den einen oder anderen passenden echo? 3 ja 4 gute idee“)
+
+- **Namen:** Die fünf Pfade des Gossenkinds heißen jetzt Messers Schneide, Rauch und Blei, Samt und Dietrich, Mitternachtsblut und Knochengeflüster. Die zehn Subklassen behalten ihren Namen und bekommen einen Beinamen (`BEINAME`). Gespeichert wird weiter die Nummer, alte Spielstände laden unverändert.
+- **Lehre:** Drei Fälle bei Mutter Ratte, einer am Tag, je eine Stunde. Vier Finger: Not, Weg, Gewicht, Rechnung. Zu jedem Finger gibt es jemanden, der dabei war, und jemanden, der nur davon gehört hat. Die Fragen sind begrenzt.
+- **Das Spiel prüft nur Tatsachen.** Drei Finger müssen stimmen, keiner darf falsch sein, „weiß ich nicht“ ist erlaubt. Ein Fehlversuch kostet nichts.
+- **Gassenfrage:** Danach urteilt der Spieler frei und nennt seinen Grund. Dann wird eine Tatsache umgedreht: „Bleibst du dabei?“ Es gibt dafür weder Punkte noch eine Musterlösung.
+- **Kodex:** Je Fall ein eigener Satz, später änderbar (Gassenschule und Seite „Held“). Der Spielleiter bekommt die letzten drei als Zitat. Er bewertet die Moral nicht und ändert die Sätze nie.
+- **Belohnung:** einmalig Einblick +1 nach dem dritten Fall, dazu je Fall ein echter Eintrag unter „Wissen“. Kein Aufruf der KI in der ganzen Lehre.
+- Gespeichert unter `S.gasse.lehren`; ohne diesen Eintrag beginnt die Lehre neu.
+
+Selbst festgelegt (bitte prüfen): alle Texte, Fälle und Namen (Witwe Harms, Näherin Alma, Händler Harke, Nachbarin Gerda); 6, 6 und 5 Fragen; Einblick als Fertigkeit.
+
+Freigegeben, aber noch nicht gebaut: der Höhepunkt „Wer für dich kommt“ im dritten Akt; Freunde streiten, ein endgültiger Bruch kommt nur bei schwerem Verrat.
+
+Test: `strasse.test.cjs`, `strasse-browser.cjs`.
+
 ## 170 · admin_dev wählt seine Stufe (25.12.2026, Autor 21:52: „Ja genau so“)
 
 - „Testaufgabe: Stufe wählen“ hebt den Testhelden um 1, um 5 oder auf eine Wunschstufe. Andere Helden sehen sie nicht, und die Funktion tut bei ihnen nichts.

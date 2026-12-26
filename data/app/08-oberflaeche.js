@@ -453,11 +453,11 @@ function heroView(){const h=H(),o=O(),m=M(),p=h.pend;
  let pend='';
  if(p.attr)pend+=`<p><b>${p.attr} Attributspunkt(e)</b> zu verteilen. Statt +1 Attribut kannst du auch ein Talent nehmen:</p><div class="pick">${[...new Set(['praek',...(h.tDisc||[]),...Object.keys(h.talents||{})])].filter(k=>TALENTS[k]&&!TALENTS[k].lehrer&&talRank(k)<3&&(k!=='praek'||h.origin==='novize'||talRank(k)>0)).map(k=>`<button class="sm" data-a="talent" data-v="${k}">${TALENTS[k].n} Rang ${talRank(k)+1}</button>`).join(' ')}</div>`;
  if(p.path&&h.path==null)pend+=`<p><b>Wähle deinen Pfad:</b></p><div class="opts">${PATHS[h.origin].map((x,i)=>`<button class="opt" data-a="path" data-i="${i}"><span>${x[0]}<br><span class="small mute">${x[1].map(s=>s[0]).join(' oder ')} · Kern: ${CORES[x[2]].n}</span></span></button>`).join('')}</div>`;
- if(p.sub&&h.path!=null&&h.sub==null)pend+=`<p><b>Wähle deine Subklasse:</b></p><div class="opts">${PATHS[h.origin][h.path][1].map((s,i)=>`<button class="opt" data-a="sub" data-i="${i}"><span>${s[0]}<br><span class="small mute">${s[1]}</span><br><span class="small">Passiv: ${SUBAB[s[0]][1]} · Fähigkeit „${SUBAB[s[0]][3]}“: ${SUBAB[s[0]][4]}</span></span></button>`).join('')}</div>`;
+ if(p.sub&&h.path!=null&&h.sub==null)pend+=`<p><b>Wähle deine Subklasse:</b></p><div class="opts">${PATHS[h.origin][h.path][1].map((s,i)=>`<button class="opt" data-a="sub" data-i="${i}"><span>${s[0]}${beiname(s[0])?` · „${beiname(s[0])}“`:''}<br><span class="small mute">${s[1]}</span><br><span class="small">Passiv: ${SUBAB[s[0]][1]} · Fähigkeit „${SUBAB[s[0]][3]}“: ${SUBAB[s[0]][4]}</span></span></button>`).join('')}</div>`;
  if(p.core){const av=Object.keys(CORES).filter(c=>!h.cores.includes(c)&&plainCore(c));pend+=`<p><b>Neuer Zauberkern:</b></p><div class="pick">${av.map(c=>`<button data-a="learnCore" data-v="${c}">${CORES[c].n} <span class="small mute">${CORES[c].sc}</span></button>`).join('')}</div>`}
  const path=h.path!=null?PATHS[h.origin][h.path][0]+(h.sub!=null?' · '+PATHS[h.origin][h.path][1][h.sub][0]:''):'ab Stufe 2';
  // Name, Klasse, Stufe und EP stehen schon in der Kopfzeile; hier nur, was dort fehlt.
- return`<p class="mute hero-lead" style="margin:0 0 10px">${esc(o.n)} · Pfad: ${esc(path)}${typeof wegName==='function'&&wegName()?' · '+esc(wegName()):''}</p>
+ return`<p class="mute hero-lead" style="margin:0 0 10px">${esc(o.n)} · Pfad: ${esc(path)}${beiname(subName())?' · „'+esc(beiname(subName()))+'“':''}${typeof wegName==='function'&&wegName()?' · '+esc(wegName()):''}</p>
  ${pend?`<div class="card" style="border-color:var(--hex);margin-bottom:12px"><h3>Stufenaufstieg</h3>${pend}</div>`:''}
  <div class="htabs">${[['werte','Werte'],['figur','Inventar'],['talente','Talente'],['welt','Welt'],['opt','Optionen']].filter(([k])=>k!=='talente'||unl('talente')).map(([k,n])=>`<button class="${(U.htab||'werte')===k?'on':''}" data-a="htab" data-v="${k}">${n}${k==='talente'&&((h.tDisc||[]).length||p.attr)?' •':''}</button>`).join('')}</div>
  <div class="hsec" ${U.htab==='figur'?'':'hidden'}>${U.htab==='figur'?`<div class="card vc-inventory-layout vc-adaptive-inventory"><span class="vc-panel-ornaments" aria-hidden="true"><i></i><i></i><i></i><i></i></span><section>${figurView()}</section><section>${invView()}</section>${vcActiveBonuses()}</div>${vcWardrobeBag()}`:''}</div>
@@ -1059,6 +1059,8 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'lampeTest':lampeTest();return;
  case 'vertrag':vertragAct(ds.v);return;
  case 'vertragTest':vertragTest();return;
+ case 'strasse':strasseAct(ds.v);return;
+ case 'strasseTest':strasseTest();return;
  case 'bookChapter':bookChapter(ds.v);return;
  case 'devManuscriptFinish':devManuscriptFinish();return;
  case 'bet':U.bet=+ds.v;modal(casinoModal());return;
