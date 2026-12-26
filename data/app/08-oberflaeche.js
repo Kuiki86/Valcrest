@@ -1067,6 +1067,7 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'luege':luegeAct(ds.v);return;
  case 'luegeTest':luegeTest();return;
  case 'schattenLektion':schattenLektion();return;case 'schattenUeben':schattenUeben(ds.v);return;case 'schattenTest':schattenTest(ds.v);return;
+ case 'dachLektion':dachLektion();return;case 'dachUeben':dachUeben(ds.v);return;case 'dachTest':dachTest(ds.v);return;
  case 'bookChapter':bookChapter(ds.v);return;
  case 'devManuscriptFinish':devManuscriptFinish();return;
  case 'bet':U.bet=+ds.v;modal(casinoModal());return;
