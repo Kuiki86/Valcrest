@@ -18,6 +18,15 @@ def spiegelachse(q,frei,um,weite=3):
         s=np.roll(g[:,::-1],c-1023,1);sf=np.roll(frei[:,::-1],c-1023,1);m=(frei&sf)[200:470,340:470];e=np.abs(g-s)[200:470,340:470][m].mean()
         if best is None or e<best[0]:best=(e,c)
     return best[1]
+def schmiege(q,sp,frei,weite=26):
+    # the mirrored half is never quite the same: its seams are pulled to where they run on beside the gap
+    g=lambda a:cv2.GaussianBlur(np.uint8(np.clip((a[...,:3]*(a[...,3:]/255)).mean(-1)*1.6,0,255)),(0,0),1);s=g(sp);z=np.where(frei,g(q),s).astype(np.uint8);d=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM);d.setFinestScale(1);f=d.calc(z,s,None);gut=(frei&(np.hypot(f[...,0],f[...,1])<weite)).astype(np.float32);f=cv2.medianBlur(f,5)
+    n=np.zeros_like(f);rest=np.ones(gut.shape,np.float32)
+    for w in(6,14,32,80):
+        b=cv2.GaussianBlur(gut,(0,0),w);a=cv2.GaussianBlur(f*gut[...,None],(0,0),w);u=stufe(b*4)*rest;n+=a/np.maximum(b,1e-4)[...,None]*u[...,None];rest-=u
+    y,x=np.mgrid[0:gut.shape[0],0:gut.shape[1]].astype(np.float32);return x+n[...,0],y+n[...,1]
+def zieh(sp,m):v=np.dstack([sp[...,:3]*sp[...,3:]/255,sp[...,3:]]).astype(np.float32);v=np.clip(cv2.remap(v,*m,cv2.INTER_CUBIC),0,255);v[...,:3]=np.where(v[...,3:]>1,np.clip(v[...,:3]/np.maximum(v[...,3:],1)*255,0,255),0);return v
+def hautton(q):r,g,b=rgb(q);return (r>88)&(r>g*1.22)&(g>b*1.02)&~((b<r*.40)&(g>r*.60))&(q[...,3]>60)
 def zeichne(f):
     s=cairo.ImageSurface(cairo.FORMAT_A8,2048,3072);c=cairo.Context(s);c.scale(2,2);c.set_line_cap(cairo.LINE_CAP_ROUND);c.set_line_join(cairo.LINE_JOIN_ROUND);f(c);a=np.frombuffer(s.get_data(),np.uint8).reshape(3072,s.get_stride())[:,:2048];return cv2.resize(a,(1024,1536),interpolation=cv2.INTER_AREA).astype(np.float32)/255
 def praege(k,q,f,rampe,glut=None):
@@ -27,38 +36,45 @@ def praege(k,q,f,rampe,glut=None):
         g=stufe(cv2.GaussianBlur(m,(0,0),9)*1.3)[...,None]*.55;q=q.copy();q[...,:3]=255-(255-q[...,:3])*(1-g*np.float32(glut)/255)
     h=cv2.GaussianBlur(m,(0,0),1.6);gy,gx=np.gradient(h);l=stufe(.50-(-gx-gy)*-1.5);sch=stufe(cv2.GaussianBlur(np.roll(m,(3,2),(0,1)),(0,0),2)-m);q=q.copy();q[...,:3]*=(1-.6*sch)[...,None];rausch=cv2.GaussianBlur(np.random.default_rng(5).normal(0,1,m.shape).astype(np.float32),(0,0),1)*.10
     return k.misch(q,k.rampe(stufe(l+rausch),rampe),m)
+def malen(k,c,licht=True):
+    """The robe on the first heroine's body as one closed sheet: head, braid and hands of the pattern are gone, colours and emblem are new."""
+    q=np.float32(k.lade(c['schnitt']));H,B=q.shape[:2];yy,xx=np.mgrid[0:H,0:B].astype(np.float32);base=np.float32(k.lade('char_basis_w'));ba=base[...,3]
+    # --- cut: head, braid and hands of the pattern go, cloth is painted where they were
+    linie=np.interp(np.arange(B),*zip(*c['kapuze']));q[...,3]*=np.where(yy<262,stufe(yy-cv2.GaussianBlur(np.float32(linie)[None],(0,0),4)+.5),1);haar=k.maske([KOPF_W,ZOPF_W],0)>.5
+    tabu=c['metall'](q)>.3;hals=k.maske([[(470,196),(549,196),(551,234),(575,252),(560,262),(524,306),(500,306),(470,285),(461,262),(470,240)]],0)>.5;offen=k.maske([c['oeffnung']],0)>.5
+    haare=weiter(haar&(ba>40)&~hals&~((xx>440)&(xx<556)&(yy<200)),4);r,g,b=rgb(q);strae=(k.maske([[(372,190),(470,190),(470,470),(372,470)],[(548,180),(612,180),(612,226),(566,226)]],0)>.5)&(r>95)&(r>g*1.7)&(g>b*1.15)&weiter(haar&(ba>40),26);haare|=weiter(strae,3);unter=yy>=linie[None]
+    q[...,3]=np.where(unter&haare&(xx>c['kapuze'][0][0])&(xx<c['kapuze'][-1][0])&(yy<262),255,q[...,3]);kante=np.interp(xx[0],*zip(*c['kapuze']))[None];q[...,3]*=np.where((yy<262)&(xx>c['kapuze'][0][0])&(xx<c['kapuze'][-1][0]),stufe((yy-kante)*.6+.2),1);achse=c.get('achse2') if c.get('spiegel') and c.get('achse2') else spiegelachse(q,~haare&(q[...,3]>200),c['achse'],c.get('weite',3));sp=np.roll(q[:,::-1],achse-(B-1),1);sk=np.roll(haare[:,::-1],achse-(B-1),1)
+    if c.get('spiegel'):zug_=schmiege(q,sp,(~weiter(haare,7))&(xx<achse/2)&(yy>240)&(yy<620)&~offen);sp=zieh(sp,zug_)
+    zopf=haare&unter&~sk&(xx<462)&(yy>262);w=np.maximum(zopf,cv2.GaussianBlur(zopf.astype(np.float32),(0,0),2.2))[...,None];q=q*(1-w)+sp*w;q=fuelle(q,(haare&unter&~zopf)|(weiter(hals,3)&offen&unter),tabu)
+    if c.get('spiegel'): # without a braid the left half must be whole: it is the mirrored right one, as far as the hood goes; the clasp in the middle stays
+        ms=cv2.GaussianBlur(k.maske([c.get('spiegelfeld',[(348,0),(achse/2-38,0),(achse/2-38,300),(440,322),(400,300),(384,268),(348,258)])],0),(0,0),2.5);ms=ms[...,None];sp=zieh(np.roll(q[:,::-1],achse-(B-1),1),zug_);q=np.dstack([q[...,:3]*q[...,3:]/255,q[...,3:]]);sp=np.dstack([sp[...,:3]*sp[...,3:]/255,sp[...,3:]]);q=q*(1-ms)+sp*ms;q[...,:3]=np.where(q[...,3:]>1,q[...,:3]/np.maximum(q[...,3:],1)*255,0);c['achse_ist']=achse
+    hand=np.zeros((H,B),bool)
+    for l in(c['armL'],c['armR']):
+        x,y=zip(*l);hand|=(yy>np.interp(np.arange(B),x,y)[None])&(yy<870)&(xx>x[0]-25)&(xx<x[-1]+20)
+    # only what was skin of the old hand is painted anew; whether cloth or air lies there is told by the surroundings
+    hand&=ba>20;r,g,b=rgb(q);haut=(r>88)&(r>g*1.22)&(g>b*1.02)&~((b<r*.40)&(g>r*.60));kern=cv2.morphologyEx(weiter(haut&weiter(hand,9),1).astype(np.uint8),cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5)))>0;loch=weiter(hand,2)|weiter(kern,2)
+    for l in(c['armL'],c['armR']):x,y=zip(*l);loch&=~((yy<np.interp(np.arange(B),x,y)[None]+1)&(xx>x[0]-25)&(xx<x[-1]+20))
+    a=np.zeros((H,B),np.float32);rest=np.ones((H,B),np.float32);gut=(~loch).astype(np.float32)
+    for s in(3,8,20,45):v=cv2.GaussianBlur(q[...,3]*gut,(0,0),s);n=cv2.GaussianBlur(gut,(0,0),s);w=stufe(n*5)*rest;a+=v/np.maximum(n,1e-4)*w;rest-=w
+    a=cv2.GaussianBlur(a/np.maximum(1-rest,1e-3),(0,0),2);q[...,3]=np.where(loch,stufe((a-112)/30)*255,q[...,3]);nah=cv2.GaussianBlur((weiter(hand,12)&~weiter(tabu,1)).astype(np.float32),(0,0),2);glatt=stufe((cv2.GaussianBlur(q[...,3],(0,0),3)-100)/55)*255;q[...,3]=q[...,3]*(1-nah)+glatt*nah;q=fuelle(q,loch,tabu)
+    for p in c.get('linien',[]):m=k.maske([p],0)>.5;q=fuelle(q,weiter(m&(c['metall'](q)>.10),4)&m,c['metall'](q)>.10) # only the drawn lines go, folds and light stay
+    for p in c.get('weg',[]):
+        m=k.maske([p],0)>.5;q=fuelle(q,weiter(m&c['zeichen'](q),4)&m,c['metall'](q)>.12)
+    if c.get('natur'):return q,base,hand # the painting keeps its own colours
+    # --- new cloth, metal, stones
+    l=k.hell(q);metall=cv2.GaussianBlur(c['metall'](q),(0,0),.5);stein=c['stein'](q)
+    for p in c.get('steine',[]):stein=np.maximum(stein,k.maske([p],.8))
+    stein=cv2.GaussianBlur(stein,(0,0),.6);eins=np.ones(l.shape,np.float32);o=k.misch(q,k.rampe(stufe(l*c.get('hell',1)),c['stoff']),eins)
+    if c.get('zweit'):o=k.misch(o,k.rampe(l,c['zweit'][1]),cv2.GaussianBlur(c['zweit'][0](q),(0,0),1))
+    for p,ra in c.get('bahnen',[]):o=k.misch(o,k.rampe(l,ra),k.maske([p],1.2))
+    o=k.misch(o,k.rampe(l,c['metallfarbe']),metall);o=k.misch(o,k.rampe(l,c['steinfarbe']),stein)
+    if c.get('schuhe'):o=k.misch(o,q[...,:3]*np.float32(c.get('schuhton',(1,1,1))),k.maske(c['schuhe'],1)*(1-metall if c.get('schuhton') is None else 1))
+    for f,ra,gl in c.get('zeichnung',[]):o=praege(k,o,f,ra,gl)
+    return k.randlicht(o,.55,koerper=base) if licht else o,base,hand
 def robe_w(c):
     tief=c.get('armtief',686)
     def bau(k):
-        q=np.float32(k.lade(c['schnitt']));H,B=q.shape[:2];yy,xx=np.mgrid[0:H,0:B].astype(np.float32);base=np.float32(k.lade('char_basis_w'));ba=base[...,3]
-        # --- cut: head, braid and hands of the pattern go, cloth is painted where they were
-        linie=np.interp(np.arange(B),*zip(*c['kapuze']));q[...,3]*=np.where(yy<262,stufe(yy-cv2.GaussianBlur(np.float32(linie)[None],(0,0),4)+.5),1);haar=k.maske([KOPF_W,ZOPF_W],0)>.5
-        tabu=c['metall'](q)>.3;hals=k.maske([[(470,196),(549,196),(551,234),(575,252),(560,262),(524,306),(500,306),(470,285),(461,262),(470,240)]],0)>.5;offen=k.maske([c['oeffnung']],0)>.5
-        haare=weiter(haar&(ba>40)&~hals&~((xx>440)&(xx<556)&(yy<200)),4);r,g,b=rgb(q);strae=(k.maske([[(372,190),(470,190),(470,470),(372,470)],[(548,180),(612,180),(612,226),(566,226)]],0)>.5)&(r>95)&(r>g*1.7)&(g>b*1.15)&weiter(haar&(ba>40),26);haare|=weiter(strae,3);unter=yy>=linie[None]
-        q[...,3]=np.where(unter&haare&(xx>c['kapuze'][0][0])&(xx<c['kapuze'][-1][0])&(yy<262),255,q[...,3]);kante=np.interp(xx[0],*zip(*c['kapuze']))[None];q[...,3]*=np.where((yy<262)&(xx>c['kapuze'][0][0])&(xx<c['kapuze'][-1][0]),stufe((yy-kante)*.6+.2),1);achse=spiegelachse(q,~haare&(q[...,3]>200),c['achse'],c.get('weite',3));sp=np.roll(q[:,::-1],achse-(B-1),1);sk=np.roll(haare[:,::-1],achse-(B-1),1)
-        zopf=haare&unter&~sk&(xx<462)&(yy>262);w=np.maximum(zopf,cv2.GaussianBlur(zopf.astype(np.float32),(0,0),2.2))[...,None];q=q*(1-w)+sp*w;q=fuelle(q,(haare&unter&~zopf)|(weiter(hals,3)&offen&unter),tabu)
-        hand=np.zeros((H,B),bool)
-        for l in(c['armL'],c['armR']):
-            x,y=zip(*l);hand|=(yy>np.interp(np.arange(B),x,y)[None])&(yy<870)&(xx>x[0]-25)&(xx<x[-1]+20)
-        # only what was skin of the old hand is painted anew; whether cloth or air lies there is told by the surroundings
-        hand&=ba>20;r,g,b=rgb(q);haut=(r>88)&(r>g*1.22)&(g>b*1.02)&~((b<r*.40)&(g>r*.60));kern=cv2.morphologyEx(weiter(haut&weiter(hand,9),1).astype(np.uint8),cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5)))>0;loch=weiter(hand,2)|weiter(kern,2)
-        for l in(c['armL'],c['armR']):x,y=zip(*l);loch&=~((yy<np.interp(np.arange(B),x,y)[None]+1)&(xx>x[0]-25)&(xx<x[-1]+20))
-        a=np.zeros((H,B),np.float32);rest=np.ones((H,B),np.float32);gut=(~loch).astype(np.float32)
-        for s in(3,8,20,45):v=cv2.GaussianBlur(q[...,3]*gut,(0,0),s);n=cv2.GaussianBlur(gut,(0,0),s);w=stufe(n*5)*rest;a+=v/np.maximum(n,1e-4)*w;rest-=w
-        a=cv2.GaussianBlur(a/np.maximum(1-rest,1e-3),(0,0),2);q[...,3]=np.where(loch,stufe((a-112)/30)*255,q[...,3]);nah=cv2.GaussianBlur((weiter(hand,12)&~weiter(tabu,1)).astype(np.float32),(0,0),2);glatt=stufe((cv2.GaussianBlur(q[...,3],(0,0),3)-100)/55)*255;q[...,3]=q[...,3]*(1-nah)+glatt*nah;q=fuelle(q,loch,tabu)
-        for p in c.get('linien',[]):m=k.maske([p],0)>.5;q=fuelle(q,weiter(m&(c['metall'](q)>.10),4)&m,c['metall'](q)>.10) # only the drawn lines go, folds and light stay
-        for p in c.get('weg',[]):
-            m=k.maske([p],0)>.5;q=fuelle(q,weiter(m&c['zeichen'](q),4)&m,c['metall'](q)>.12)
-        # --- new cloth, metal, stones
-        l=k.hell(q);metall=cv2.GaussianBlur(c['metall'](q),(0,0),.5);stein=c['stein'](q)
-        for p in c.get('steine',[]):stein=np.maximum(stein,k.maske([p],.8))
-        stein=cv2.GaussianBlur(stein,(0,0),.6);eins=np.ones(l.shape,np.float32);o=k.misch(q,k.rampe(stufe(l*c.get('hell',1)),c['stoff']),eins)
-        if c.get('zweit'):o=k.misch(o,k.rampe(l,c['zweit'][1]),cv2.GaussianBlur(c['zweit'][0](q),(0,0),1))
-        for p,ra in c.get('bahnen',[]):o=k.misch(o,k.rampe(l,ra),k.maske([p],1.2))
-        o=k.misch(o,k.rampe(l,c['metallfarbe']),metall);o=k.misch(o,k.rampe(l,c['steinfarbe']),stein)
-        if c.get('schuhe'):o=k.misch(o,q[...,:3]*np.float32(c.get('schuhton',(1,1,1))),k.maske(c['schuhe'],1)*(1-metall if c.get('schuhton') is None else 1))
-        for f,ra,gl in c.get('zeichnung',[]):o=praege(k,o,f,ra,gl)
-        o=k.randlicht(o,.55,koerper=base)
+        o,base,hand=malen(k,c);ba=base[...,3];l=k.hell(o);eins=np.ones(l.shape,np.float32);H,B=l.shape;yy,xx=np.mgrid[0:H,0:B].astype(np.float32)
         # --- shoes are a little wider than the feet in them
         yf,xf=np.arange(1400,H),np.arange(B);mx,my=np.meshgrid(xf.astype(np.float32),yf.astype(np.float32))
         for x0,x1 in((280,470),(540,730)):

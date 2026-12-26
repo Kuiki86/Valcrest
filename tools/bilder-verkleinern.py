@@ -20,6 +20,7 @@ MAX = [('assets/ui_v2/imported/qa3/button_send', 480), ('assets/ui_v2/imported/q
 MIN_PSNR = 32
 FIGUREN = {f'img/{n}.webp' for d in ('stuecke', 'roben') for n in re.findall(r"'(char_\w+)':(?:dict|robe_w)\(", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figuren', d + '.py'), encoding='utf8').read())}
 FIGUREN |= {f'img/char_robe_{s}_{t}_w.webp' for s in 'licht blut druide chrono runen hex dunkel voodoo scham eldritch kraft hervor verw'.split() for t in 'na' if (s, t) != ('verw', 'n')}  # tools/figuren/einfach.py
+FIGUREN |= {f[:-5] + '2.webp' for f in FIGUREN if f.startswith('img/char_robe_') and f.endswith('_w.webp')} | {f'img/char_{n}_w2.webp' for n in ('robe_a', 'erzmagier', 'kampfmagier')}  # tools/figuren/zweite.py
 
 
 def psnr(a, b):
