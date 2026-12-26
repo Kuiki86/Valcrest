@@ -2496,11 +2496,11 @@ Test: `schneiderin-browser.cjs`.
 - **Immer lösbar:** Jede Runde wird durchgerechnet, genau ein Paar aus Ratte und Irrendem passt. Ein zweiter, unabhängiger Löser prüft das im Test an 250 Runden. Nach zwei Nächten bleiben noch mindestens zwei Verdächtige.
 - Verlangt werden beide Namen. Ein Fehlversuch kostet nichts, danach sitzen andere am Feuer. Nach der Lösung steht für jeden Unschuldigen da, warum er es nicht sein kann.
 - **Gassenfrage:** Die Ratte nennt ihren Grund. Verraten, zweite Chance oder schweigen? Danach wird eine Tatsache gewendet, und der Spieler schreibt seinen Satz in den Kodex. Kein Urteil des Spiels.
-- **Belohnung:** einmalig Nachforschung +1 und „Beweis durch Widerspruch“ unter „Wissen“. Danach neue Runden ohne Belohnung. Kein Aufruf der KI.
+- **Belohnung:** einmalig Gassenwissen +1 (Freigabe des Autors 20:49; Nachforschung +1 gibt es schon beim Knappen für „Was weiß ich wirklich?“) und „Beweis durch Widerspruch“ unter „Wissen“. Danach neue Runden ohne Belohnung. Kein Aufruf der KI.
 - **Bilder:** nur vorhandene aus dem Spiel, nämlich zwölf Porträts im Laternenlicht, die Kupferbrücke aus HG01-S01, das Feuer aus den Kampfzuständen und die Rahmen der Oberfläche.
 - Rika, Ole, Fips, Brann und die Lehrer sind nie verdächtig.
 - Gespeichert als `S.gasse.lehren.nest` und ein Satz im Kodex. Alte Spielstände laden unverändert. Eine Lehre am Tag, zusammen mit dem Brot der Witwe.
 
-Selbst festgelegt (bitte prüfen): die zwölf Namen der Mitesser, alle Texte, die drei Gründe der Ratte, Nachforschung als Fertigkeit, die Zeit am Abend zwischen 17 und 23 Uhr (in der Gassenschule jederzeit).
+Selbst festgelegt (bitte prüfen): die zwölf Namen der Mitesser, alle Texte, die drei Gründe der Ratte, die Zeit am Abend zwischen 17 und 23 Uhr (in der Gassenschule jederzeit).
 
 Test: `nest.test.cjs`, `nest-browser.cjs`.
