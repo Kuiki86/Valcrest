@@ -169,6 +169,20 @@ fill(unary_union([b.buffer(1.5) for d, b in D['blocks'] if d == 'arkanum']).inte
 D['roadpoly'][1] = D['roadpoly'][1].difference(box(742, 100, 900, 166)).difference(box(918, 396, 940, 418)).union(WEGE)
 for r in (1, 2, 3): line(D['roadpoly'][r], INK, .75, .5)
 for r in (1, 2, 3): fill(D['roadpoly'][r], ST)
+# great forest north-west of the city, right behind the grove wall (author, 26.12.2026): dense by the wall, ragged edge towards the fields, two clearings, the country road stays free
+def grosser_wald():
+    st = random.getstate(); random.seed(2612)
+    E = [(-12, 512), (30, 500), (52, 474), (110, 480), (150, 300), (300, 220), (392, 116), (404, 82), (372, 52), (388, 22), (362, -12), (-12, -12)]
+    e = Polygon(E).exterior; q = [e.interpolate(d) for d in np.arange(0, e.length, 9)]
+    g = unary_union([Polygon(E)]+[p.buffer(random.uniform(5, 15)) for p in q if random.random() < .8]).difference(unary_union([p.buffer(random.uniform(5, 13)) for p in q if random.random() < .35]))
+    lichtung = unary_union([affinity.rotate(affinity.scale(Point(x, y).buffer(1), rx, ry), r) for x, y, rx, ry, r in ((152, 116, 17, 11, -20), (164, 122, 11, 9, 0), (44, 196, 12, 9, 15))])
+    g = g.intersection(outside.buffer(5)).difference(lichtung).difference(WEGE.buffer(3.4))
+    for k, al in ((7, .25), (4, .4), (0, 1)): fill(g.buffer(k).intersection(outside.buffer(5)).difference(WEGE.buffer(1.5)), hx('#93a868'), al)
+    fill(lichtung, LAWN)
+    fill(g.buffer(-16), hx('#7f9659'), .55)
+    wood(g, .03, 3.2, 5.8, [hx(h) for h in ('#7f9a58', '#75914f', '#6f8c50', '#6a864c', '#86a05c', '#7b9462', '#5f7d47')])
+    random.setstate(st)
+grosser_wald()
 _st = random.getstate(); random.seed(104); wood(affinity.scale(Point(82, 306).buffer(1), 33, 25), .03, 3, 5.2); random.setstate(_st)          # training wood outside the grove wall
 for k, (g, kind) in D['grounds'].items():
     if kind == 'plaza':

@@ -2384,6 +2384,15 @@ Selbst festgelegt (bitte prüfen): höchstens Stufe 30.
 
 Test: `admin-stufe-browser.cjs`.
 
+## 173 · Der große Wald hinter der Hainmauer (26.12.2026, Autor 10:20: „oben beim Hain hinter der Mauer sollte ein großer Wald sein nicht nur der kleine und felder“)
+
+- Vor der Hainmauer liegt jetzt ein dichter Wald bis zum Kartenrand im Westen und Norden. Er ersetzt dort die Felder und schließt das Übungswäldchen (HAI-104) ein. Das passt zur Feldübung der Knappen, drei Tage „im Wald vor der Hainmauer“.
+- Die Landstraße an der Hainpforte bleibt frei. Kein Ort ist umgezogen, der Rest des Plans ist unverändert.
+
+Selbst festgelegt (bitte prüfen): Der Wald endet im Osten kurz vor dem Kronhügel und im Süden an der Grenze zum Steinbezirk; zwei kleine Lichtungen. Der Wald hat keinen eigenen Namen und ist kein neuer Ort.
+
+Test: `stadtkarte.cjs`.
+
 ## 171 · Die Karte folgt den Quests (26.12.2026, Auftrag des Autors 07:38, Freigabe 07:52: „Setze die md um“)
 
 - Der Verladehof (HAF-011) liegt am Gildenring am Fluss, mit Waage unter dem Vordach und zwei Kränen. Er gehört jetzt zum Stadtteil Gildenring; die Kennung bleibt. Das Rattennest (GOS-001) liegt unter der Kupferbrücke.
