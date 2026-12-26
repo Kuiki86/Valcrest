@@ -38,7 +38,7 @@ const jobs=()=>net.filter(x=>x.u.endsWith('chat/async')),dels=()=>net.filter(x=>
  assert.equal(api.fskhPlan(l,3200,3000).tokens,3200);cfg({hlen:1024});assert.equal(api.fskhPlan(l,3200,3000).tokens,1024);cfg({hmodel:'k/Magnum-12B'});assert.equal(api.fskhPlan(l,3200,3000).tokens,2048);
  assert.equal(api.fskhModelsOf(workers,[{name:'k/RPBizkit-Gemma4-v2-26B',eta:400}])[0].name,'k/Magnum-12B');
  cfg({});assert.deepEqual([...api.fskhPlan(l,2400,3000,'k/Magnum-12B').pick.map(x=>x.name)],['k/Magnum-12B'],'laufende Szene bleibt bei ihrem Modell');
- assert.throws(()=>api.fskhPlan([],2400,3000),e=>/kein passendes Modell/.test(e.message));cfg({hmodel:'weg'});assert.throws(()=>api.fskhPlan(l,2400,3000),e=>/nicht angeboten/.test(e.message));
+ assert.throws(()=>api.fskhPlan([],2400,3000),e=>/kein passendes Modell/.test(e.message));cfg({hmodel:'weg'});{const n=ctx.S.hero.name;ctx.S.hero.name='admin_dev';assert.throws(()=>api.fskhPlan(l,2400,3000),e=>/nicht angeboten/.test(e.message));ctx.S.hero.name='Aldo';assert.ok(api.fskhPlan(l,2400,3000).pick.length,'ohne sichtbare Auswahl springt die Automatik ein');ctx.S.hero.name=n}
  // Ganzer Ablauf: anonym, Warteschlange, Szene, saubere Zusammenfassung; nichts geht an OpenRouter.
  cfg({});reset();script=[{done:false,queue_position:3,wait_time:12},{done:false,processing:1},done('Szene.\n'+api.FSK_SPLIT+'\nEin schöner Abend.')];
  let p=api.fskStart('Mira','am Kamin');assert.equal(ctx.U.busy,true);assert.match(api.fskWaitBar(),/data-a="fskCancel"/);await p;
@@ -85,10 +85,10 @@ const jobs=()=>net.filter(x=>x.u.endsWith('chat/async')),dels=()=>net.filter(x=>
  reset();await api.fskStart('Mira','mit einem Kind');await api.fskStart('Fips','');ctx.S.scene={anw:[{wer:'Mira'},{wer:'Fips'}]};await api.fskStart('Mira','');assert.equal(net.length,0);ctx.S.scene={anw:[{wer:'Mira'}]};
  // Einstellungen: Anbieterwechsel behält die Angaben des anderen, Datenschutz steht da, Vergleich nur für admin_dev, Namen aus dem Netz sind maskiert.
  workers.push(W('k/<img src=x>-24B-heretic'));reset();Object.assign(form,{fskOn:{checked:true},fskAge:{checked:true},fskIntIn:{value:'3'},fskProbeIn:{value:''},fskTabuIn:{value:'keine Fesseln'}});
- store['valcrest-fsk18']='{}';form.fskHorde=1;await api.fskhLoad();let c=get();assert.equal(c.prov,undefined,'erst Speichern schaltet die Horde ein');assert.match(html,/fremden, freiwilligen Person/);assert.doesNotMatch(html,/<img|fskhBench|fskKeyDel/);assert.match(html,/passende Modelle/);
+ store['valcrest-fsk18']='{}';form.fskHorde=1;await api.fskhLoad();let c=get();assert.equal(c.prov,undefined,'erst Speichern schaltet die Horde ein');assert.match(html,/fremden, freiwilligen Person/);assert.doesNotMatch(html,/<img|fskhBench|fskKeyDel/);assert.match(html,/Der Erzähler ist bereit/);assert.doesNotMatch(html,/fskhModelIn|Magnum|Token/,'Spieler sehen kein Modell');
  Object.assign(form,{fskhModelIn:{value:'k/Magnum-12B'},fskhKeyIn:{value:''},fskhLenIn:{value:'1800'},fskhWaitIn:{value:'120'}});c=api.fskReadForm();assert.equal(c.hmodel,'k/Magnum-12B');assert.equal(c.prov,'horde');assert.equal(c.hlen,1800);assert.equal(api.fskhWait(),120);assert.match(api.fskLabel(),/AI Horde, Magnum-12B/);
  assert.match(api.fskMessages('Mira','')[0].content,/kommt in keiner Szene vor.*keine Fesseln/);form.fskhKeyIn.value='sk-or-falsch-hier';assert.equal(api.fskReadForm(),null,'OpenRouter-Key geht nie an die Horde');form.fskhKeyIn.value='';
- await api.fskhBenchRun();assert.equal(jobs().length,0);ctx.S.hero.name='admin_dev';assert.match(api.fskModal(),/fskhBench/);
+ await api.fskhBenchRun();assert.equal(jobs().length,0);ctx.S.hero.name='admin_dev';assert.match(api.fskModal(),/fskhBench/);assert.match(api.fskModal(),/passende Modelle/);assert.match(api.fskModal(),/fskhModelIn/);assert.doesNotMatch(api.fskModal(),/<img/);
  script=[done('Das Feuer knistert, und Mira lacht.')];await api.fskhBenchRun();assert.ok(ctx.U.fskhBench.length>=2);assert.ok(jobs().every(x=>!/erotisch|explizit/i.test(x.o.body)),'Vergleich nutzt eine harmlose Probe');assert.match(ctx.U.fskhBench[0].r,/Wörter/);
  // Eingeschlossen: unterbrochene Szene verschwindet beim Laden.
  assert.match(app('02-speicher-dm.js'),/if\(e\.who==='fsk'&&e\.live\)\{log\.splice\(i,1\)/);

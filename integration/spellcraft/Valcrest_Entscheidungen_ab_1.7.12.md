@@ -2171,6 +2171,15 @@ Vom Umsetzer gewählt, bitte prüfen: Beutewerte, Fahndung, ein Versuch am Tag, 
 
 Tests: `data/schloss/schloss.test.mjs`, `schloss-browser.cjs`, `schloss-welt.cjs`, `taschendiebstahl-browser.cjs`.
 
+## 179 · Anbieter und Modell des 18+-Erzählers sieht nur admin_dev (26.12.2026, Autor 18:00: „das nur beim admin anzeigen für normalle spieler nicht“)
+
+- **Geschichte:** Die Zeilen „18+ · AI Horde“ über und Anbieter, Modell und Erzählweise unter der Szene erscheinen nur bei admin_dev, auch in alten Spielständen. Das bordeauxrote Feld bleibt.
+- **Einstellungen und Meldungen:** Modellauswahl, Tokenlänge und Modellvergleich nur bei admin_dev. Alle anderen sehen, ob der Erzähler bereit ist, und lesen „Erzähldienst“.
+- **Fehlt ein früher gewähltes Modell**, wählt das Spiel bei Spielern selbst eines, weil sie die Auswahl nicht sehen.
+- **Datenschutzhinweis:** Er nennt weiterhin allen, dass fremde Rechner der AI Horde den Text verarbeiten.
+
+Tests: `fsk-ai-horde.cjs`, `fsk-ai-horde-browser.cjs`.
+
 ## 176 · Rüstung schützt, statt unverwundbar zu machen (26.12.2026, Autor 12:56 und 13:05: „wir sollten niedrieger sein und dafür physical dmg reduction … damit stärkere rüstung schaden verhindert aber ein treffer nicht unmögich macht“)
 
 - **Schutz:** Der Wert einer Rüstung zählt nicht mehr zur Rüstungsklasse. Er ist jetzt Schutz: je Punkt 7 % weniger körperlicher Schaden durch Gegner, höchstens 60 %. Bruchteile entscheidet der Zufall, ein Treffer macht mindestens 1 Schaden. Elementschaden, Stürze und Kosten in Lebenspunkten bleiben ungemindert. Vorhandene Widerstände wirken davor und getrennt.
