@@ -222,7 +222,7 @@ def gate(x, y, rot, name):
 # landmarks need free ground: collect their footprints first
 LM = {}; ZF = []
 GR1 = GR; GR = {k: v[0] for k, v in D['grounds0'].items()}   # landmarks are drawn in draft coordinates, zone by zone
-exec(open('landmarken.py', encoding='utf8').read()); FOOT.extend([WEGE, box(700, 262, 731, 362), affinity.scale(Point(*lage.W(318, 390)).buffer(1), 12, 9), box(lage.W(318, 390)[0]-7, lage.W(318, 390)[1], lage.W(318, 390)[0]+7, lage.W(318, 390)[1]+13)])
+exec(open('landmarken.py', encoding='utf8').read()); HOF = rrect(570.5, 861, 17, 28, 17); FOOT.extend([HOF.buffer(.6), WEGE, box(700, 262, 731, 362), affinity.scale(Point(*lage.W(318, 390)).buffer(1), 12, 9), box(lage.W(318, 390)[0]-7, lage.W(318, 390)[1], lage.W(318, 390)[0]+7, lage.W(318, 390)[1]+13)])
 taken = unary_union([f.buffer(1.0) for f in FOOT]); pt = prep(taken)
 kept = []
 for d, p in D['houses']:
@@ -296,6 +296,17 @@ def quelle():
     x, y = lage.W(318, 390); f = box(x-5.4, y+6.4, x+5.4, y+11.6); cast(f, 2); fill(f, hx('#b9ad95')); line(f, INK, .6); o = box(x-3, y+6.4, x+3, y+9.8); fill(o, INK, .85); [seg(x+k, y+6.4, x+k, y+9.8, hx('#8d8778'), .6) for k in (-1.7, 0, 1.7)]
     random.setstate(st)
 quelle()
+# loading yard on the guild side: scale under a canopy, sealed crates, trough, two cranes at the quay (HK02-S01, HG03-S01)
+def verladehof():
+    st = random.getstate(); random.seed(11); X, Y = 570.5, 861; a = math.radians(17); T = lambda u, v: (X+u*math.cos(a)-v*math.sin(a), Y+u*math.sin(a)+v*math.cos(a)); R = lambda u, v, w, h, r=0: rrect(*T(u, v), w, h, 17+r)
+    fill(HOF, hx('#cdbb95')); line(HOF, INK, .8)
+    for v in range(-12, 14, 3): seg(*T(-8.2, v), *T(8.2, v), INK, .2, .35)
+    for u, v, r in [(-2, -10, 0), (1, -10.4, 6), (-1.6, -7, -4), (1.6, -7, 3), (3.6, 1, 0), (3.8, 4, 8), (1, 2.4, -6), (4, 11, 4), (1.2, 11, 0)]: f = R(u, v, 2.4, 2.4, r); cast(f, 1.6); fill(f, hx(random.choice(['#a9793f', '#94673a', '#b98a4e']))); line(f, INK, .4); seg(*T(u-.9, v), *T(u+.9, v), INK, .25, .6)
+    house(R(-5.4, -7, 5.4, 11), hx('#8a5a3c'), 3); house(R(-5.6, 7.4, 5, 8), hx('#6f8a7a'), 2.4, False)
+    f = R(-.6, 6.6, 1.7, 5); fill(f, hx('#6fa3a8')); line(f, INK, .6)
+    for v in (-6.5, 7): crane(*T(7, v), 10+v)
+    random.setstate(st)
+verladehof()
 draw_harbour()
 wood(outside, .0016, 3, 5.4)
 def compass(x, y, r):
