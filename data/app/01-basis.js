@@ -231,7 +231,7 @@ const IT={
  feldration:{n:'Feldration',ab:'Rat',k:'trank',sh:[[0,0]],tags:['Mahlzeit'],use:{meal:{hp:5}},v:4},
  feuersuppe:{n:'Feuersuppe',ab:'Sup',k:'trank',sh:[[0,0]],tags:['Mahlzeit'],use:{meal:{resist:'feuer'}},v:10},
  gelehrtentee:{n:'Gelehrtentee',ab:'Tee',k:'trank',sh:[[0,0]],tags:['Mahlzeit'],use:{meal:{mana:2}},v:8},
- juwel:{n:'Juwel',ab:'Jw',k:'juwel',sh:[[0,0]],tags:['Juwel'],v:15},
+ juwel:{n:'Juwel',ab:'Jw',k:'juwel',sh:[[0,0]],tags:['Juwel'],v:15,img:'juwel_diamant'},
  f_flammen:{n:'Foliant der Flammen',ab:'FoF',k:'foliant',sh:[[0,0],[0,1]],tags:['Foliant'],el:'feuer',fx:{elDice:{feuer:1}},v:60},
  f_frost:{n:'Eisige Schriften',ab:'FoE',k:'foliant',sh:[[0,0],[0,1]],tags:['Foliant'],el:'frost',fx:{elDice:{frost:1}},v:60},
  f_donner:{n:'Donnerkodex',ab:'FoD',k:'foliant',sh:[[0,0],[0,1]],tags:['Foliant'],el:'blitz',fx:{elDice:{blitz:1}},v:60},

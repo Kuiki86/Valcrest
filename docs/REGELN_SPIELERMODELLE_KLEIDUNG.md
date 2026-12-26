@@ -23,15 +23,19 @@ Von hinten nach vorn:
 
 | Weg | Wann | Beispiel |
 |---|---|---|
-| **A Übertragen** | Das Stück gibt es an einem anderen Modell. Ausschneiden, an Passpunkten auf den neuen Körper ziehen. | `char_rc11_b01_m`, `char_robe_m_w2` |
+| **A Übertragen** | Das Stück gibt es an einem anderen Modell. Ausschneiden, an Passpunkten auf den neuen Körper ziehen. | `char_robe_blut_m_m`, `char_robe_m_w2` |
 | **B Umfärben** | Gleicher Schnitt, anderer Stoff. Falten und Licht bleiben, Farbe und Fäden werden neu gesetzt. | zurzeit keines |
-| **C Neu gestalten** | Es gibt nur eine Beschreibung. Ein vorhandener Schnitt wird zum neuen Stoff, dazu Borten, Stickerei, Hemd und Schmuck. | `char_gar_01_m` |
+| **C Neu gestalten** | Es gibt nur eine Beschreibung. Ein vorhandener Schnitt wird zum neuen Stoff, dazu Borten, Stickerei, Hemd und Schmuck. | `char_robe_blut_m_w` |
 
 **Schulroben** sind Weg C mit festem Ablauf: Eine gemalte Meisterrobe einer anderen Schule gibt den Schnitt. Stoff, Metall und Steine bekommen je eine eigene Farbrampe, die alten Zeichen auf Brust oder Vorderbahn weichen einem neuen Zeichen der Schule. Zwei Schulen mit gleichem Schnitt müssen sich in Farbe und Zeichen klar unterscheiden. Alle drei Ränge einer Schule teilen Farben und Zeichen: die Novizenrobe schlicht mit einem Zeichen, die Adeptenrobe mit Schulterumhang und Steinen, die Meisterrobe am reichsten.
 
 **Dritte Heldin:** Alles ist Weg A von der zweiten Heldin. Eigene Stücke des Werkzeugs laufen Lage für Lage über gemeinsame Passpunkte. Bei gemalten Rüstungen und Roben sind Kopf, Hände und bloße Haut vorab abgegrenzt (`tools/figuren/masken/`), an ihre Stelle tritt das Grundbild. Ihre lange Strähne liegt immer vor dem Kleid (`LOCKE`). Dunkles Haar der Vorlage zwischen Arm und Taille wird blond. Bei Kronen und Kapuze steht die Figur etwas tiefer im Bild (`MASSSTAB`), damit der Kopfschmuck Platz hat.
 
 **Festkleidung** ist Weg A mit dem Gegenstandsbild als Vorlage: Das Bild aus dem Inventar (`item_gar_<Nummer>`) wird selbst angezogen, damit Inventar und Figur dasselbe Kleid zeigen. Der Rumpf läuft über Passpunkte, jeder Ärmel über Querschnitte entlang des Arms, Schulternähte teilen sich ihre Punkte. Kurze Stücke bekommen Hose und Stiefel des eigenen Modells, offene ein Hemd. Kein Kragen und keine Naht liegt vor dem Gesicht (`GESICHT`).
+
+**Der Mann** wurde mit zu langem Hals gemalt. Seit dem 26.12.2026 steht sein Kopf in jedem Bild 17 Zeilen tiefer (bei 512 × 768), Gesicht und Körper sind unverändert. Neu gelieferte Bilder mit langem Hals bringt `python3 tools/figuren/hals.py <Name>` einmal auf dieselbe Höhe. Die Vorlagen `vorlagen/lang_*` zeigen ihn noch vorher und dienen nur als Schnittmuster.
+- *Große Rüstungen* (`mann.py`): Er trägt die gemalte Rüstung des Ladenbilds selbst. `vorlagen/ix-bNN.webp` ist das Ladenbild, mit Real-ESRGAN vierfach vergrößert und verkleinert abgelegt. Von ihm sind nur Kopf und Hals zu sehen. Was der Bildrand oben abgeschnitten hatte, wird gespiegelt ergänzt und rund abgeschlossen (`KAPPEN`).
+- *Schulroben und Festkleidung* (`mannroben.py`): die Schnitte der zweiten Heldin, an Schultern, Taille und Hände des Manns gezogen (Weg A).
 
 **Silberornat** ist für die dritte Heldin gemalt und wird von den anderen getragen (Weg A). Der Mann bekommt eine geschlossene Fassung: den Schnitt seiner Adeptenrobe in Schwarz, darüber Gürtel, Ketten und Rockbahn des Ornats. Sein Bild baut auf `char_robe_a_m` auf und wird mit dem neuen Grundbild neu gemacht.
 
@@ -83,8 +87,15 @@ Das Werkzeug bricht ab, wenn eine der ersten drei Prüfungen scheitert.
 ## 9. Was fehlt (Stand 26.12.2026)
 
 1. Zweite Heldin: Grundbilder und Schulroben vollständig. Dritte Heldin: Rüstungen, Roben und Festkleidung vollständig, Unterwäsche 11 von 24 Sets, keine Rückansichten. Fehlende Sets bietet das Spiel ihr nicht an.
-2. Mann: `rc11_b02` bis `rc11_b24` (Weg A). `rc11_b01` ist fertig.
-3. Festkleidung `gar_01` bis `gar_16` beide Heldinnen vollständig. Dem Mann fehlen 15 Bilder; `gar_01_m` ist noch der alte blaue Entwurf und wird nach dem Gegenstandsbild neu gemacht.
+2. Mann: Rüstungen, Schulroben und Festkleidung vollständig.
+3. Festkleidung `gar_01` bis `gar_16` für alle vier Figuren vollständig.
 4. Schulroben der ersten Heldin: vollständig, 19 Schulen mit je drei Rängen.
-5. Schulroben des Manns.
-6. Rückansichten (vorerst zurückgestellt).
+5. Rückansichten (vorerst zurückgestellt).
+
+## 10. Gegenstandsbilder für die Läden
+
+Jeder Gegenstand hat ein eigenes Bild `img/item_<Schlüssel>.webp`. Werkzeuge in `tools/gegenstaende/`:
+
+- `kleidung.py`: Schulroben, aus der gezeichneten Figur gelöst, vor dunklem Grund.
+- `umfaerben.py`: Kampfmagier-Harnische, Erzmagier-Ornate, Flickenwams, Novizengewand, kleiner Rucksack.
+- `rendern.py`: Juwelen (`item_juwel_<Art>`), Runenwetzstein, Giftstein, Duellantenband, Bebensiegel, Audikinese-Stein und Wolldecke, in Blender gebaut.

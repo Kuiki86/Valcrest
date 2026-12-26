@@ -62,12 +62,13 @@ ZM=[(383,530),(630,542),(376,574),(641,596),(508,582),(510,548),(341,695),(668,7
 def mann():
     # his gown is closed: the cut of his adept's robe in black, with belt, chains and draped skirt of the gown
     def bau(k):
-        r=np.float32(k.lade('char_robe_a_m'));h=cv2.GaussianBlur(r,(0,0),1.2);haut=(h[...,0]>h[...,2]*1.45)&(h[...,0]>58);frei=k.maske([[(330,0),(700,0),(700,205),(560,222),(520,258),(518,345),(504,345),(500,258),(455,222),(330,205)]],0)>.5
+        r=np.float32(k.lade('lang_robe_a_m'));h=cv2.GaussianBlur(r,(0,0),1.2);haut=(h[...,0]>h[...,2]*1.45)&(h[...,0]>58);frei=k.maske([[(330,0),(700,0),(700,205),(560,222),(520,258),(518,345),(504,345),(500,258),(455,222),(330,205)]],0)>.5
         ecke=k.maske([[(205,705),(300,705),(300,870),(205,870)],[(695,705),(790,705),(790,870),(695,870)],[(270,1455),(400,1455),(400,1536),(270,1536)],[(600,1455),(730,1455),(730,1536),(600,1536)]],0)>.5
         haut=cv2.morphologyEx((haut&ecke).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((5,5),np.uint8));aus=cv2.GaussianBlur(((haut>0)|frei).astype(np.float32),(0,0),.8);l=k.hell(r);stoff=np.dstack([k.rampe(np.clip(l*1.12,0,1),SCHWARZ),r[...,3]*(1-aus)]).astype(np.float32)
         q=kleid(k);a=k.maske([AERMEL],.7);u=k.maske([[(420,540),(470,573),(500,572),(533,560),(566,580),(632,556),(720,650),(990,1536),(0,1536),(300,700),(390,620)]],.8);s=q.copy();s[...,3]*=u*(1-a);s=k.verzerre(s,QM,ZM)
         s[...,3]*=1-cv2.GaussianBlur(((haut>0)&(yy<900)).astype(np.float32),(0,0),.8);b=q.copy();b[...,3]*=k.maske([[(506,262),(522,252),(533,246),(545,252),(561,262),(548,276),(533,290),(519,276)]],.8)
         M=np.float32([[1.5,0,510-1.5*533],[0,1.5,405-1.5*267]]);v=b.copy();v[...,:3]*=v[...,3:]/255;v=np.clip(cv2.warpAffine(v,M,(B,H),flags=cv2.INTER_CUBIC),0,255);v[...,:3]=np.where(v[...,3:]>1,np.clip(v[...,:3]/np.maximum(v[...,3:],1)*255,0,255),0)
         sch=np.dstack([s[...,:3]*0,cv2.GaussianBlur(np.roll(s[...,3],6,0),(0,0),6)*.45*(stoff[...,3]/255)]).astype(np.float32);return None,k.ueber(k.ueber(k.ueber(stoff,sch),s),v)
-    return dict(modell='char_robe_a_m',bau=bau)
+    from hals import kuerzer
+    return dict(modell='lang_robe_a_m',bau=bau,nachher=lambda k,b,g:(kuerzer(b),kuerzer(g))) # painted on him with the long neck, then brought to the new place
 ORNAT={'char_silberornat_w':frau('w'),'char_silberornat_w2':frau('w2'),'char_silberornat_m':mann()}

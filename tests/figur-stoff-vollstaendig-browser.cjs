@@ -32,6 +32,14 @@ const STOFF={saphir_schwarz_silber_w:[[515,960],[515,1080]],saphir_schwarz_silbe
     for(const k of Object.keys(IT).filter(k=>IT[k].k==='ruestung')){const a=armorImageKey({def:k},'w',2),b=armorImageKey({def:k},'w',3);if(a&&b!==a.replace(/_w2$/,'_w3'))missing.push('armour '+k+' '+b)}
     for(let i=1;i<17;i++){const k='char_gar_'+String(i).padStart(2,'0')+'_w3';if(!IMGS.has(k))missing.push(k)}
     S.settings.look=look;H().look=look;
+    // The man wears every armour, school robe and festive garment in a picture of his own, and his head is at the same height in all of them.
+    for(const k of Object.keys(IT).filter(k=>IT[k].k==='ruestung')){const a=armorImageKey({def:k},'w',2),b=armorImageKey({def:k},'m',1);if(a&&(b!==a.replace(/_w2$/,'_m')||!await load(imgPath(b))))missing.push('man '+k+' '+b)}
+    for(let i=1;i<17;i++){const k='char_gar_'+String(i).padStart(2,'0')+'_m';if(!IMGS.has(k)||!await load(imgPath(k)))missing.push(k)}
+    for(const k of [...IMGS].filter(k=>/^char_(?!stadt).*_m$/.test(k))){const i=await load(imgPath(k)),c=document.createElement('canvas');c.width=512;c.height=768;const x=c.getContext('2d');x.drawImage(i,0,0,512,768);const d=x.getImageData(200,0,112,80).data;let y=0;while(y<80){let n=0;for(let q=0;q<112;q++)if(d[(y*112+q)*4+3]>128)n++;if(n>12)break;y++}if(Math.abs(y-24)>4)missing.push('head '+k+' '+y)}
+    // Nothing on sale shows the placeholder, no two things of a shop share a robe picture, and every jewel has its own.
+    for(const k of Object.keys(IT).filter(k=>IT[k].k!=='unter')){const p=itemPic(k);if(!p||p.includes('placeholder')||!await load(p))missing.push('item '+k+' '+p)}
+    {const seen={};for(const k of Object.keys(IT).filter(k=>/^(robe_|kampfmagier_|erzmagier_|novizengewand|flickenwams|lederwams|rucksack)/.test(k))){const p=itemPic(k);if(seen[p])missing.push('shared '+k+' '+seen[p]);seen[p]=k}
+     const g=new Set(Object.keys(GEMS).map(k=>vcGemPic({def:'juwel',gem:{g:k}})));if(g.size!==Object.keys(GEMS).length)missing.push('jewels '+g.size);for(const p of g)if(!await load(p))missing.push('jewel '+p);if(!vcShopPic({def:'juwel',gem:{g:'smaragd'}}).includes('item_juwel_smaragd'))missing.push('jewel in the shop')}
     // The black silver gown is a mage's robe from the slums: own picture for all four figures, one or two of its own boons, old underwear pieces become robes.
     if(IT.uw_silberornat)missing.push('gown is still underwear');
     for(const[g,l,k]of[['m',1,'m'],['w',1,'w'],['w',2,'w2'],['w',3,'w3']]){const f=armorImageKey({def:'silberornat'},g,l);if(f!=='char_silberornat_'+k||!await load(imgPath(f)))missing.push('gown '+k+' '+f)}
