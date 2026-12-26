@@ -34,7 +34,10 @@ const spots=r=>st.map?sealed()?[]:LV().inside(st.map,r.id).filter(p=>p.f===st.f)
 /* Katakomben und Ruinen erscheinen erst, wenn dort ein Ort gefunden ist oder ein Buch davon erzählt; ein versiegeltes Geschoss, sobald sein Zugang bekannt ist (Autor 24.12.2026). */
 const knows=id=>{const r=P().get(id);return!!r&&!!status(r,visibleState())};
 const sealed=(m=st.map,n=st.f)=>{const f=m&&LV().floor(m,n);return!!f?.x&&!knows(f.x)};
-function levels(){const all=LV().floors(st.map);if(st.map)return all.filter(n=>{const f=LV().floor(st.map,n);return!f.x||knows(f.x)||knows(f.d)});const L=list();return all.filter(n=>n>=-1||L.some(o=>o.r.u===-n))}
+const rises=m=>LV().floors(m).filter(n=>{const f=LV().floor(m,n);return!f.x||knows(f.x)||knows(f.d)});
+/* Ein Plan, von dem noch kein Geschoss bekannt ist, taucht nirgends auf: nicht in der Auswahl, nicht als Knopf, nicht als Hinweis auf Räume. */
+const hasPlan=m=>!!LV().BAU[m]&&rises(m).length>0;
+function levels(){const all=LV().floors(st.map);if(st.map)return rises(st.map);const L=list();return all.filter(n=>n>=-1||L.some(o=>o.r.u===-n))}
 const floorName=(m,n)=>m?P().pick(LV().floor(m,n)?.t):n?P().text('u'+-n):P().text('city');
 const T=(k,v)=>P().text(k,v);
 const icon=(a,c='')=>'<svg viewBox="0 0 24 24" class="'+c+'" aria-hidden="true"><path d="'+(G[a]||G.platz)+'"/></svg>';
@@ -42,10 +45,10 @@ const BOOK='M12 6.5C10 5 7 4.6 3.5 4.8v13.4c3.5-.2 6.5.2 8.5 1.8 2-1.6 5-2 8.5-1
 /* Schlichter Knopf: als div, damit die Schmuckrahmen der Spielknöpfe nicht greifen. */
 const knob=(attr,label,c='')=>'<div role="button" tabindex="0" class="vk-b '+c+'" '+attr+'>'+label+'</div>';
 function render(raw,facts,opt={}){if(!P())return'';st.raw=raw;st.facts=facts;st.opt=opt;const db=P();
- if(st.map&&!LV().BAU[st.map]){st.map='';st.f=0}
- const open_=levels();if(!open_.includes(st.f)){st.f=0;st.k=0;st.x=st.y=0}
+ if(st.map&&!hasPlan(st.map)){st.map='';st.f=0}
+ const open_=levels();if(!open_.includes(st.f)){st.f=open_.includes(0)?0:open_[open_.length-1];st.k=0;st.x=st.y=0}
  const L=open_.map(n=>'<div role="button" tabindex="0" class="vk-fl" data-vk="floor" data-v="'+n+'" aria-pressed="'+(st.f===n)+'" aria-label="'+esc(floorName(st.map,n)+(sealed(st.map,n)?' · '+T('sealed'):''))+'"'+(sealed(st.map,n)?' data-sealed':'')+'>'+(n>0?'+':n<0?'−':'')+Math.abs(n)+'</div>').join('');
- const M='<option value="">'+esc(T('city'))+'</option>'+Object.keys(LV().BAU).map(m=>'<option value="'+m+'"'+(st.map===m?' selected':'')+'>'+esc(db.name(m))+'</option>').join('');
+ const M='<option value="">'+esc(T('city'))+'</option>'+Object.keys(LV().BAU).filter(hasPlan).map(m=>'<option value="'+m+'"'+(st.map===m?' selected':'')+'>'+esc(db.name(m))+'</option>').join('');
  const K='<option value="">'+esc(T('kinds'))+'</option>'+Object.entries(db.KINDS).map(([k,v])=>'<option value="'+k+'"'+(st.kind===k?' selected':'')+'>'+esc(db.pick(v.n))+'</option>').join('');
  setTimeout(mount,0);
  return '<section class="card vk" data-geo-panel lang="'+db.lang()+'"><div class="vk-head"><h3>'+esc(T('title'))+'</h3><select data-vk-map aria-label="'+esc(T('maps'))+'">'+M+'</select>'+(opt.known===undefined?'':'<div role="button" tabindex="0" class="vk-fl vk-cat" data-a="geoKnown" title="'+esc(T('known',{n:opt.known}))+'" aria-label="'+esc(T('known',{n:opt.known}))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+BOOK+'"/></svg></div>')+'</div>'+
@@ -133,11 +136,11 @@ function area(){const k=st.dist||(st.f<0&&!st.map?'tiefe':''),D=k&&P().DISTRICTS
  act(facts,!here&&st.opt.canGo&&Number.isFinite(m)?knob('data-a="go" data-d="'+k+'"',esc(T('go',{m}))):'')+'</div>'}
 function district(k){const d=P().DISTRICTS[k];if(!d)return;if(!surface()){st.map='';st.f=0;st.k=0;st.x=st.y=0;st.sel='';st.dist=k;refresh()}st.sel='';st.dist=k;flyTo(d.x,d.y,2.8);card()}
 function card(){const c=$('[data-vk-card]');if(!c)return;const db=P(),r=db.get(st.sel);if(!r){c.innerHTML=area();return}
- const known=visibleState(),s=status(r,known);if(!s){c.innerHTML='';return}const l=db.lang(),par=r.in&&db.get(r.in),D=db.DISTRICTS[r.d],rooms=db.rows.filter(q=>q.in===r.id),seen=rooms.map(q=>({q,s:status(q,known)})).filter(o=>o.s&&o.s!=='rumored'),here=st.facts?.district===r.d,m=st.opt.travel?.(r.d);
+ const known=visibleState(),s=status(r,known);if(!s){c.innerHTML='';return}const l=db.lang(),par=r.in&&db.get(r.in),D=db.DISTRICTS[r.d],rooms=LV().BAU[r.id]&&!hasPlan(r.id)?[]:db.rows.filter(q=>q.in===r.id),seen=rooms.map(q=>({q,s:status(q,known)})).filter(o=>o.s&&o.s!=='rumored'),here=st.facts?.district===r.d,m=st.opt.travel?.(r.d);
  const facts=[T(s)+(par?' · '+T('inside',{p:db.pick(par.n)}):''),rooms.length&&!seen.length?T('hidden'):'',here?T('here'):''].filter(Boolean).join(' · ');
  c.innerHTML='<div class="vk-card" style="--c:'+(db.KINDS[r.a]?.c||'#6f6242')+'">'+knob('data-vk="deselect" aria-label="'+esc(T('close'))+'"','×','vk-x')+'<div class="vk-ct">'+icon(r.a,'vk-ci')+'<div><strong>'+esc(db.pick(r.n))+'</strong><p class="small mute">'+esc([db.pick(db.KINDS[r.a]?.n),db.pick(D?.n),r.h!==undefined&&!r.u?T('height',{h:r.h}):'',l!=='de'&&r.n.de!==db.pick(r.n)?T('de',{n:r.n.de}):''].filter(Boolean).join(' · '))+'</p></div></div>'+now(events('id',r.id))+
  (seen.length?'<div class="vk-rooms"><b class="small">'+esc(T('rooms'))+'</b>'+seen.map(({q})=>knob('data-geo-place="'+q.id+'"',esc(db.pick(q.n)),'vk-s')).join('')+(rooms.length>seen.length?'<span class="small mute">'+esc(T('hidden'))+'</span>':'')+'</div>':'')+
- act(facts,(LV().BAU[r.id]&&st.map!==r.id?knob('data-vk="open" data-v="'+r.id+'"',esc(T('plan'))):'')+(!here&&st.opt.canGo&&Number.isFinite(m)?knob('data-a="go" data-d="'+r.d+'"',esc(T('go',{m}))):''))+'</div>'}
+ act(facts,(hasPlan(r.id)&&st.map!==r.id?knob('data-vk="open" data-v="'+r.id+'"',esc(T('plan'))):'')+(!here&&st.opt.canGo&&Number.isFinite(m)?knob('data-a="go" data-d="'+r.d+'"',esc(T('go',{m}))):''))+'</div>'}
 function hits(){const h=$('[data-vk-hits]');if(!h)return;const db=P(),q=db.norm(st.q);if(q.length<2){h.innerHTML='';return}
  const L=list().map(o=>o.r).filter(r=>db.names(r.id).some(n=>n.includes(q))).sort((a,b)=>db.norm(db.pick(b.n)).startsWith(q)-db.norm(db.pick(a.n)).startsWith(q)||a.e-b.e).slice(0,6);
  h.innerHTML=L.length?L.map(r=>knob('data-geo-place="'+r.id+'" data-vk-go',esc(db.pick(r.n)),'vk-s')).join(''):'<span class="small mute">'+esc(T('none'))+'</span>'}

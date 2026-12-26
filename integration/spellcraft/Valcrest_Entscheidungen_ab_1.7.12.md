@@ -2395,6 +2395,16 @@ Selbst festgelegt (bitte prüfen): höchstens Stufe 30.
 
 Test: `admin-stufe-browser.cjs`.
 
+## 173 · Großer Wald im Nordwesten, Gebirge im Nordosten (26.12.2026, Autor 10:20: „oben beim Hain hinter der Mauer sollte ein großer Wald sein nicht nur der kleine und felder“, 10:28: „rechts oben sollte es gebirgig weiter gehen“)
+
+- **Wald:** Vor der Hainmauer liegt jetzt ein dichter Wald bis zum Kartenrand im Westen und Norden. Er ersetzt dort die Felder und schließt das Übungswäldchen (HAI-104) ein. Das passt zur Feldübung der Knappen, drei Tage „im Wald vor der Hainmauer“. Die Landstraße an der Hainpforte bleibt frei.
+- **Gebirge:** Hinter dem Akademiefelsen beginnen hohe Berge mit Schnee. Entlang der Ostmauer werden sie niedriger und laufen vor der östlichen Landstraße in Hügel mit Tannen aus.
+- Kein Ort ist umgezogen, die Stadt selbst ist unverändert.
+
+Selbst festgelegt (bitte prüfen): Der Wald endet im Osten kurz vor dem Kronhügel und im Süden an der Grenze zum Steinbezirk; zwei kleine Lichtungen. Das Gebirge reicht vom Fluss bis zur östlichen Landstraße. Beide haben keinen Namen und sind keine neuen Orte. Die Höhenlinien zeigen das Gebirge nicht.
+
+Test: `stadtkarte.cjs`.
+
 ## 172 · Die Karte folgt den Quests (26.12.2026, Auftrag des Autors 07:38, Freigabe 07:52: „Setze die md um“; Antworten der Quest-Seite eingearbeitet, Autor 10:17)
 
 - Der Verladehof (HAF-011) liegt am Gildenring am Fluss, mit Waage unter dem Vordach und zwei Kränen. Er gehört jetzt zum Stadtteil Gildenring; die Kennung bleibt. Das Rattennest (GOS-001) liegt unter der Kupferbrücke.
@@ -2407,3 +2417,14 @@ Test: `admin-stufe-browser.cjs`.
 Selbst festgelegt (bitte prüfen): Schäden an Questorten bleiben nach einem Kampf bestehen, wie bisher schon bei anderen Questorten; das gilt jetzt auch für die neu verknüpften Orte.
 
 Tests: `stadtkarte.cjs`, `verborgene-orte.cjs`.
+
+## 174 · Zwölf fehlende Orte der Geschichte sind eingezeichnet (26.12.2026, Freigabe des Autors 10:56: „1 ja“)
+
+- Schloss Valcrest: Ratssaal, Anhörungssaal der Krone und Siegelkammer der Krone neben dem Hofarchiv (Kronturm), Königlicher Nebenraum neben dem Festsaal und Arkadengang über dem Hof (Obergeschoss), Dienstbotengang mit Küche und Waschküche (Keller). KRH-106 bis KRH-111.
+- Akademie: Anhörungssaal am Demonstrationshof im Erdgeschoss, mit Fenstern nach Norden (ARK-114). Die Grabungsstelle mit Bauzaun und Seilwinde liegt auf dem Gelände (ARK-115).
+- Unter den Kanalzugängen (GOS-028) gibt es einen eigenen Plan: Vorhalle, Netzkammer, Halle des Rattenkönigs, Urteilshof (GOS-110 bis GOS-113). Jeder Raum erscheint nach seiner eigenen Szene HG24-S02 bis S05. Vorher taucht der Plan nirgends auf, auch nicht in der Auswahl oder als Hinweis auf unentdeckte Räume.
+- Die Szene HK26-S02 hat damit ihren Ort. HK18-S02 zeigt Siegelkammer und Hofarchiv, HN11-S01 Grabungsstelle und Grabungszugang.
+
+Selbst festgelegt (bitte prüfen): Ratssaal und Anhörungssaal der Krone liegen im zweiten Obergeschoss des Schlosses; die Grabungsstelle steht auf dem Rasen vor der Halle Tiefenquell.
+
+Test: `stadtkarte.cjs`.

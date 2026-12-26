@@ -6399,6 +6399,99 @@
       "revealMode": "story"
     },
     {
+      "id": "KRH-106",
+      "name": "Anhörungssaal der Krone",
+      "district": "kronhuegel",
+      "visibility": "restricted",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-26",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HK07-S02"
+      ],
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
+    },
+    {
+      "id": "KRH-107",
+      "name": "Ratssaal",
+      "district": "kronhuegel",
+      "visibility": "restricted",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-26",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HK20-S02"
+      ],
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
+    },
+    {
+      "id": "KRH-108",
+      "name": "Königlicher Nebenraum",
+      "district": "kronhuegel",
+      "visibility": "restricted",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-26",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HK13-S03",
+        "HK15-S01"
+      ],
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
+    },
+    {
+      "id": "KRH-109",
+      "name": "Arkadengang",
+      "district": "kronhuegel",
+      "visibility": "restricted",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-26",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HK01-S04",
+        "HK09-S05"
+      ],
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
+    },
+    {
+      "id": "KRH-110",
+      "name": "Dienstbotengang",
+      "district": "kronhuegel",
+      "visibility": "restricted",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-26",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HK09-S04"
+      ],
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
+    },
+    {
+      "id": "KRH-111",
+      "name": "Siegelkammer der Krone",
+      "district": "kronhuegel",
+      "visibility": "restricted",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-26",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HK18-S02",
+        "HK26-S02"
+      ],
+      "parentCandidate": "KRH-002",
+      "revealMode": "story"
+    },
+    {
       "id": "ARK-101",
       "name": "Schenke Zum Tintenfass",
       "district": "arkanum",
@@ -6574,6 +6667,35 @@
         "HN05-S05"
       ],
       "parentCandidate": "ARK-010",
+      "revealMode": "story"
+    },
+    {
+      "id": "ARK-114",
+      "name": "Anhörungssaal am Demonstrationshof",
+      "district": "arkanum",
+      "visibility": "restricted",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-26",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HK10-S01"
+      ],
+      "parentCandidate": "ARK-010",
+      "revealMode": "story"
+    },
+    {
+      "id": "ARK-115",
+      "name": "Grabungsstelle",
+      "district": "arkanum",
+      "visibility": "restricted",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-26",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HN11-S01"
+      ],
       "revealMode": "story"
     },
     {
@@ -6982,6 +7104,66 @@
       "source": "author_approved_2026-12-24",
       "placement": "pending",
       "revealMode": "story"
+    },
+    {
+      "id": "GOS-110",
+      "name": "Vorhalle des Rattenkönigs",
+      "district": "gosse",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-26",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HG24-S02"
+      ],
+      "parentCandidate": "GOS-028",
+      "revealMode": "secret"
+    },
+    {
+      "id": "GOS-111",
+      "name": "Netzkammer",
+      "district": "gosse",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-26",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HG24-S03"
+      ],
+      "parentCandidate": "GOS-028",
+      "revealMode": "secret"
+    },
+    {
+      "id": "GOS-112",
+      "name": "Halle des Rattenkönigs",
+      "district": "gosse",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-26",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HG24-S04"
+      ],
+      "parentCandidate": "GOS-028",
+      "revealMode": "secret"
+    },
+    {
+      "id": "GOS-113",
+      "name": "Urteilshof",
+      "district": "gosse",
+      "visibility": "secret",
+      "coordinates": null,
+      "level": null,
+      "source": "author_approved_2026-12-26",
+      "placement": "pending",
+      "sceneCandidates": [
+        "HG24-S05"
+      ],
+      "parentCandidate": "GOS-028",
+      "revealMode": "secret"
     },
     {
       "id": "HAF-101",

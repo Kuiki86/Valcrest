@@ -50,7 +50,7 @@ def speichere(bild,basis,pfad):
     # stored without loss, so the model stays exact; only the cloth is rounded to steps of 6 tones or a little more, which halves the file
     stoff=~(bild==basis).all(-1)
     for st in(6,8,10,12):
-        c=bild.astype(int);c[...,:3]=np.where(stoff[...,None],np.clip((c[...,:3]+st//2)//st*st,0,255),c[...,:3]);c[...,3]=np.where(stoff&(c[...,3]>247),255,c[...,3]);Image.fromarray(c.astype(np.uint8),'RGBA').save(pfad,lossless=True,quality=100,method=6);kb=os.path.getsize(pfad)/1024
+        c=bild.astype(int);c[...,:3]=np.where(stoff[...,None],np.clip((c[...,:3]+st//2)//st*st,0,255),c[...,:3]);c[...,3]=np.where(stoff&(c[...,3]>247),255,c[...,3]);Image.fromarray(c.astype(np.uint8),'RGBA').save(pfad,lossless=True,quality=75,method=6);kb=os.path.getsize(pfad)/1024
         if kb<=690:break
     d=np.asarray(Image.open(pfad).convert('RGBA'));s=~stoff&(basis[...,3]>0);assert (d[s]==basis[s]).all();assert kb<=700;print(f'  gespeichert: {kb:.0f} KB, Stufe {st}, Modell nach dem Laden unverändert')
 def haar_weiter(q):
@@ -64,6 +64,7 @@ def mache(job,aus):
     hinten,vorn=[None if l is None else klein(np.float32(l),gr) for l in lagen];grund=np.float32(basis).copy();weg=np.zeros(basis.shape[:2],np.float32)
     if job.get('grundkleid'): # the basic garment is not the model: it is taken off, skin and hair stay
         weg=cv2.resize(maske(job['grundkleid'],.8),gr,interpolation=cv2.INTER_AREA)
+    if job.get('unsichtbar'):weg=np.maximum(weg,cv2.resize(job['unsichtbar']['m'],gr,interpolation=cv2.INTER_AREA)) # body under painted armour, as a mask
     if job.get('verdeckt'): # limbs inside boots, sleeves or a skirt cannot be seen; what looks out must be a sliver, otherwise the cloth is too tight
         v=cv2.resize(maske(job['verdeckt'],.8),gr,interpolation=cv2.INTER_AREA);blitzt=(v>.5)&(basis[...,3]>128)&(np.maximum(vorn[...,3],0 if hinten is None else hinten[...,3])<128)&(weg<.5)&(basis[...,0]>basis[...,2]*1.25)&(basis[...,0]>105)
         if job.get('davor'):blitzt&=cv2.resize(maske(job['davor'],.6),gr)<.05
@@ -81,6 +82,7 @@ def mache(job,aus):
     if hinten is not None:vor[...,3]=np.maximum(vor[...,3],np.where(basis[...,3]<255,hinten[...,3],0))
     fest=(vm>.995)&(basis[...,3]>250);vor[...,3][fest]=0;weg=np.where(fest,0,weg)
     n,falsch=pruefe(basis,bild,vor,weg);print(f"{job['name']}: {n} sichtbare Punkte des Modells, {falsch} verändert");assert falsch==0
+    if job.get('nachher'):bild,basis=job['nachher'](sys.modules[__name__],bild,basis) # head-dress; the finished figure stands a little lower
     if "--webp" in sys.argv:speichere(bild,basis,f"{aus}/{job['name']}.webp")
     else:Image.fromarray(bild,'RGBA').save(f"{aus}/{job['name']}.png")
     return bild
@@ -90,6 +92,7 @@ if __name__=='__main__':
     from einfach import EINFACH
     from zweite import ZWEITE
     from fest import FEST
-    JOBS={**JOBS,**ROBEN,**EINFACH,**ZWEITE,**FEST}
+    from dritte import DRITTE
+    JOBS={**JOBS,**ROBEN,**EINFACH,**ZWEITE,**FEST,**DRITTE}
     aus=os.environ.get('AUS','/tmp/kl')
     for n in [a for a in sys.argv[1:] if a[0]!='-'] or JOBS:mache(dict(JOBS[n],name=n),aus)
