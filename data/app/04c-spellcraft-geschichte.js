@@ -29,7 +29,7 @@ function spellcraftStoryText(e,how){const E=spellcraftCombatEngines(),effect=e.f
 function spellcraftAnalysisLines(it,rank){const d=IT[it.def],out=[];
  out.push(`Material und Grundwirkung: ${d.n} (${d.k}${d.tags?.length?', '+d.tags.join(', '):''}), Qualität ${it.q??'–'}${d.desc?' – '+d.desc:''}`);
  if(rank>=2){const el=it.el||d.el;out.push(`Elemente und Affinitäten: ${el&&EL[el]?EL[el][0]:'keine Elementbindung'}${(it.aff||[]).length?' · '+it.aff.map(a=>a.k+(a.v!=null?' '+a.v:'')).join(', '):''}`)}
- if(rank>=3)out.push(`Struktur: ${d.sockN?(it.gems||[]).length+' von '+d.sockN+' Fassungen besetzt':'keine Fassungen'}${it.bonus&&(it.bonus.dmg||it.bonus.ac)?` · Verstärkung ${it.bonus.dmg?'Schaden +'+it.bonus.dmg:''}${it.bonus.dmg&&it.bonus.ac?', ':''}${it.bonus.ac?'RK +'+it.bonus.ac:''}`:''}`);
+ if(rank>=3)out.push(`Struktur: ${d.sockN?(it.gems||[]).length+' von '+d.sockN+' Fassungen besetzt':'keine Fassungen'}${it.bonus&&(it.bonus.dmg||it.bonus.ac)?` · Verstärkung ${it.bonus.dmg?'Schaden +'+it.bonus.dmg:''}${it.bonus.dmg&&it.bonus.ac?', ':''}${it.bonus.ac?(d.k==='ruestung'?'Schutz +':'RK +')+it.bonus.ac:''}`:''}`);
  if(rank>=4)out.push(`Verzauberungen: ${it.ench!=null&&ENCH[it.ench]?ENCH[it.ench][0]+' – '+ENCH[it.ench][2]:it.prop&&PROPS[it.prop]?PROPS[it.prop][0]:'keine'}`);
  if(rank>=5){if(it.curse)it.curse.known=1;const c=it.curse||d.curse&&!it.pure;out.push(`Flüche: ${c?'Auf dem Gegenstand liegt ein Fluch.':'keine'}`)}// decision 93, engine layer „curse“: rank V also finds a hidden curse
  return out}

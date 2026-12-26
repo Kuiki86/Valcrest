@@ -2171,13 +2171,14 @@ Vom Umsetzer gewählt, bitte prüfen: Beutewerte, Fahndung, ein Versuch am Tag, 
 
 Tests: `data/schloss/schloss.test.mjs`, `schloss-browser.cjs`, `schloss-welt.cjs`, `taschendiebstahl-browser.cjs`.
 
-## 173 · Die Rüstungsklasse steht an jedem Stück (26.12.2026, Autor 12:56: „Die rk jeder rüstung und die der Schilde sollten bei den infos des items stehgn“)
+## 173 · Rüstung schützt, statt unverwundbar zu machen (26.12.2026, Autor 12:56 und 13:05: „wir sollten niedrieger sein und dafür physical dmg reduction … damit stärkere rüstung schaden verhindert aber ein treffer nicht unmögich macht“)
 
-- **Rechnung (unverändert):** 10 + Geschick + beste Rüstung + bester Schild + Stufe + weitere Boni. Mehrere Rüstungen addieren sich nicht.
-- **Gegenstandsinfo:** Jede Rüstung und jeder Schild nennt seine RK, auch +0. Eine Verstärkung (Seltenheit, „der Wacht“) wird getrennt ausgewiesen, ein zerstörtes Stück als unwirksam. Bisher fehlte die Zeile bei allen Stücken mit Grundwert 0, sogar wenn eine Verstärkung wirkte.
-- **Held und Rucksack:** Die Gesamt-RK zeigt ihre Teile, zum Beispiel „12 = 10 Grundwert + 2 Geschick + 0 Novizengewand“.
-- **Rundung:** Der Schildbonus von 10 % konnte Nachkommastellen ergeben. Die Anzeige rundet auf; am Trefferwurf ändert das nichts.
-- **Offen:** 23 seltene Rüstungen (IX-B02 bis B24) haben Grundwert 0, auch die schweren Panzer.
+- **Schutz:** Der Wert einer Rüstung zählt nicht mehr zur Rüstungsklasse. Er ist jetzt Schutz: je Punkt 7 % weniger körperlicher Schaden durch Gegner, höchstens 60 %. Bruchteile entscheidet der Zufall, ein Treffer macht mindestens 1 Schaden. Elementschaden, Stürze und Kosten in Lebenspunkten bleiben ungemindert. Vorhandene Widerstände wirken davor und getrennt.
+- **Rüstungsklasse:** 10 + Geschick + bester Schild + Stufe + weitere Boni, höchstens 16 + ein Punkt je 3 Stufen. Damit trifft ein normaler Gegner gleicher Stufe zu mindestens 35 %. Jeder Punkt über der Grenze wird zu einem Punkt Schutz. Kurzzeitige Boni im Kampf (Deckung, Haltungen) dürfen über die Grenze.
+- **Seltene Rüstungen:** 23 Stücke (IX-B02 bis B24) hatten keinen Wert. Neu: schwere Panzer 4 (Bergwächter 3, Eiserne Unsterblichkeit 5), Kristallsymbiont 3, Leder 2, Stoff 1.
+- **Anzeige:** Rüstungen nennen ihren Schutz, Schilde ihre RK, auch bei 0; Verstärkungen stehen getrennt. Held und Rucksack zeigen, woraus sich RK und Schutz zusammensetzen.
+- **Ausweichrolle:** unverändert −2 % je Punkt der getragenen Rüstung, jetzt „Schutz“ genannt.
+- Zahlen: `hero` in `data/combat-balance.js`. Gegner und ihre RK bleiben, wie sie sind.
 
 Test: `ausweichrolle-browser.cjs`.
 

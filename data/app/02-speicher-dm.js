@@ -360,7 +360,7 @@ function heroSheet(){const h=H(),o=O(),m=M();const w=S.inv.items.filter(i=>i.pla
  return `Name: ${h.name}, ${GENDER[h.gender||'d'][0]}${h.gender==='d'||!h.gender?' (keine Pronomen festgelegt: sprich den Helden mit Namen oder neutral an)':' (Pronomen '+GENDER[h.gender][1]+')'}, junger Erwachsener (18+), Herkunft: ${o.n}, Klasse: ${o.cls}, Pfad: ${path}, Stufe ${h.level}
 Attribute: ${ST.map(k=>STN[k]+' '+rc11EffectiveStat(h,k)+' ('+sg(md(rc11EffectiveStat(h,k)))+')').join(', ')}
 Geübte Fertigkeiten: ${h.skills.join(', ')}${Object.keys(h.profs).length?'; Berufsfertigkeiten: '+Object.keys(h.profs).map(p=>PNS[p][0]).join(', '):''}
-LP ${h.hp}/${maxHp()}, Mana ${h.mana}/${maxMana()}, RK ${AC(m)}, Geld ${fm(h.cu)}, Erschöpfung ${h.exh}
+LP ${h.hp}/${maxHp()}, Mana ${h.mana}/${maxMana()}, RK ${AC(m)}, Schutz ${schutzPunkte(m)}, Geld ${fm(h.cu)}, Erschöpfung ${h.exh}
 Waffen: ${w.join(', ')||'keine'}; Zauber: ${S.spells.map(s=>s.name+' ('+spellStats(s).mana+' Mana, '+FORMS[s.form].n+(s.traits&&s.traits.length?', '+s.traits.map(t=>TRAITS[t].n).join(', '):'')+')').join('; ')||'keine'}
 Enthüllungszauber: ${Object.entries(h.util||{}).map(([k,r])=>UTIL[k][0]+' Rang '+r).join(', ')||'keine'}
 Waffenmeisterschaft: ${Object.entries(h.mast||{}).filter(([,v])=>v.lvl).map(([k,v])=>WCL[k]+' '+v.lvl).join(', ')||'keine'}
