@@ -5,7 +5,8 @@
 TALENTS.ausweichrolle={n:'Ausweichrolle',o:'lehrer',lehrer:true,sk:[],v:'Nicht dem Pfeil hinterher. Zur Seite, bevor er ankommt.',d:'Rollt sich im Kampf vor Fernkampf und Magie auf ein freies Feld zur Seite.'};
 const ROLLE_CHANCE=Object.freeze([0,15,25,40]),ROLLE_LEKTIONEN=Object.freeze([0,1,2,3]),ROLLE_ROEM=['I','II','III'];
 // nur die getragene Rüstung selbst zählt, nicht Schild, Schmuck, Geschick oder andere Boni
-const rolleRK=()=>S.inv.items.filter(i=>i.placed&&i.dur!==0&&IT[i.def]?.k==='ruestung').reduce((a,i)=>Math.max(a,(IT[i.def].ac||0)+(i.bonus?.ac||0)),0);
+// Stoff ist leicht: Er zählt einen Punkt weniger als sein Schutz.
+const rolleRK=()=>S.inv.items.filter(i=>i.placed&&i.dur!==0&&IT[i.def]?.k==='ruestung').reduce((a,i)=>Math.max(a,rkVon(i)-((IT[i.def].tags||[]).includes('Stoff')?1:0)),0);
 const rolleRang=()=>Math.max(0,Math.min(3,talRank('ausweichrolle')));
 function rolleChance(){const r=rolleRang();return r?Math.max(0,ROLLE_CHANCE[r]-2*rolleRK()):0}
 /* Die beiden Felder quer zur Schusslinie. Frei heißt: betretbar, unbesetzt und nicht gerade am Brennen. */
@@ -37,7 +38,7 @@ const rolleOffen=()=>!!rolleDa()&&rolleRang()<3&&rolleStand().tag!==S.day;
 /* Die eigene Figur in der getragenen Rüstung. Wer keine trägt oder wessen Rüstung noch kein Bild hat, übt in der Kleidung seiner Herkunft, nie in Unterwäsche. */
 function rolleFigur(){const g=bodyG(),a=wornArmor(),kleid=H().origin==='novize'?'novizengewand':'lederwams',erste=k=>IMGS.has('char_'+k+'_'+g)?imgPath('char_'+k+'_'+g):null,ersatz=armorImage({def:kleid},g)||erste(H().origin==='novize'?'robe_n':'leder');return{bild:a&&armorImage(a,g)||ersatz,ersatz}}
 const rolleId=(r,n)=>'rolle:'+(S.persist?.run_id||'')+':'+r+':'+n;
-function rolleChanceText(){const r=rolleRang(),k=rolleRK();return r?`Chance ${rolleChance()} % (${ROLLE_CHANCE[r]} %${k?` − 2 × Schutz ${k} deiner Rüstung`:', ohne schwere Rüstung'})`:`15, 25 und 40 %, jeweils − 2 × Schutz der getragenen Rüstung (deine: ${k})`}
+function rolleChanceText(){const r=rolleRang(),k=rolleRK();return r?`Chance ${rolleChance()} % (${ROLLE_CHANCE[r]} %${k?` − ${2*k} % durch deine Rüstung`:', ohne schwere Rüstung'})`:`15, 25 und 40 %, jeweils − 2 % je Punkt Schutz der getragenen Rüstung, bei Stoff einer weniger (deine: − ${2*k} %)`}
 function rolleOffers(){const l=rolleDa();if(!l)return[];const r=rolleRang(),q=rolleStand();return[`<button class="opt" data-a="rolleLehre"><span><b>${esc(l.n)}: Ausweichrolle</b><br><span class="small mute">${r>=3?'Gemeistert · üben ohne Belohnung':q.tag===S.day?`Rang ${r?ROLLE_ROEM[r-1]:'0'} · heute schon geübt`:`${r?'Rang '+ROLLE_ROEM[r-1]+', nächste':'Erste'} Lektion · 2 Stunden · rolle selbst zur Seite`}</span></span></button>`]}
 function rolleModal(){const l=rolleDa();if(!l)return'<h2>Ausweichrolle</h2><p>Hier ist gerade niemand, der dich unterrichtet.</p><button data-a="close">Schließen</button>';const r=rolleRang(),q=rolleStand(),soll=ROLLE_LEKTIONEN[r+1],bild=l.bild&&imgUrl(l.bild);
  return`<h2>Ausweichrolle</h2><div class="row" style="align-items:center;flex-wrap:nowrap">${bild?`<img src="${bild}" alt="" style="width:76px;height:76px;object-fit:cover;object-position:50% 15%;border-radius:50%;border:2px solid var(--gold);flex:none">`:''}<p style="margin:0"><b>${esc(l.n)}</b> unterrichtet dich ${l.wo}. ${r>=3?'„Mehr kann ich dir nicht zeigen.“':l.spruch[r]}</p></div>

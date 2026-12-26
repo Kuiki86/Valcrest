@@ -2180,6 +2180,18 @@ Tests: `data/schloss/schloss.test.mjs`, `schloss-browser.cjs`, `schloss-welt.cjs
 
 Tests: `fsk-ai-horde.cjs`, `fsk-ai-horde-browser.cjs`.
 
+## 180 · Keine geschenkte Rüstungsklasse mehr (26.12.2026, Autor 18:36: „die grundd rüstungsklasse von 10? entfernen, mann muss schon besseres finden und jede Rüstung hat je nach Art redduktion von schaden“)
+
+Ändert die Zahlen aus 176, der Aufbau bleibt.
+
+- **Rüstungsklasse:** Der Grundwert 10 entfällt. RK = Geschick + bester Schild + Stufe + weitere Boni, höchstens 13 + ein Punkt je 3 Stufen.
+- **Gegner:** Ihr Angriff zählt gegen den Helden 3 weniger, damit schon der zweite Punkt RK etwas nützt. Ohne RK trifft ein Gegner zu 95 %, jeder weitere Punkt senkt das um 5 Prozentpunkte. Gegen Begleiter bleibt alles gleich.
+- **Schutz:** 10 % je Punkt, höchstens 70 %. Jede Rüstung hat mindestens 1: einfache Kleidung und Roben 1, Meisterroben, Ornate, Gambeson, Jäger- und Schattenleder 2, seltenes Leder 3, Kette und Brigantine 3, Schuppen und schwere Panzer 4, Platte 5.
+- **Ausweichrolle:** Stoff zählt einen Punkt weniger als sein Schutz, damit Roben die Rolle nicht stärker behindern als bisher.
+- **Folge:** Kämpfe werden spürbar härter. Auf Stufe 1 nimmt ein Novize je Angriff etwa 2,0 statt 1,4 Schaden.
+
+Zahlen: `hero` in `data/combat-balance.js`. Test: `ausweichrolle-browser.cjs`.
+
 ## 176 · Rüstung schützt, statt unverwundbar zu machen (26.12.2026, Autor 12:56 und 13:05: „wir sollten niedrieger sein und dafür physical dmg reduction … damit stärkere rüstung schaden verhindert aber ein treffer nicht unmögich macht“)
 
 - **Schutz:** Der Wert einer Rüstung zählt nicht mehr zur Rüstungsklasse. Er ist jetzt Schutz: je Punkt 7 % weniger körperlicher Schaden durch Gegner, höchstens 60 %. Bruchteile entscheidet der Zufall, ein Treffer macht mindestens 1 Schaden. Elementschaden, Stürze und Kosten in Lebenspunkten bleiben ungemindert. Vorhandene Widerstände wirken davor und getrennt.
