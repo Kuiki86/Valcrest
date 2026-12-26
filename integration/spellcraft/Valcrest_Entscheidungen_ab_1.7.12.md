@@ -2180,6 +2180,17 @@ Tests: `data/schloss/schloss.test.mjs`, `schloss-browser.cjs`, `schloss-welt.cjs
 
 Tests: `fsk-ai-horde.cjs`, `fsk-ai-horde-browser.cjs`.
 
+## 176 · Rüstung schützt, statt unverwundbar zu machen (26.12.2026, Autor 12:56 und 13:05: „wir sollten niedrieger sein und dafür physical dmg reduction … damit stärkere rüstung schaden verhindert aber ein treffer nicht unmögich macht“)
+
+- **Schutz:** Der Wert einer Rüstung zählt nicht mehr zur Rüstungsklasse. Er ist jetzt Schutz: je Punkt 7 % weniger körperlicher Schaden durch Gegner, höchstens 60 %. Bruchteile entscheidet der Zufall, ein Treffer macht mindestens 1 Schaden. Elementschaden, Stürze und Kosten in Lebenspunkten bleiben ungemindert. Vorhandene Widerstände wirken davor und getrennt.
+- **Rüstungsklasse:** 10 + Geschick + bester Schild + Stufe + weitere Boni, höchstens 16 + ein Punkt je 3 Stufen. Damit trifft ein normaler Gegner gleicher Stufe zu mindestens 35 %. Jeder Punkt über der Grenze wird zu einem Punkt Schutz. Kurzzeitige Boni im Kampf (Deckung, Haltungen) dürfen über die Grenze.
+- **Seltene Rüstungen:** 23 Stücke (IX-B02 bis B24) hatten keinen Wert. Neu: schwere Panzer 4 (Bergwächter 3, Eiserne Unsterblichkeit 5), Kristallsymbiont 3, Leder 2, Stoff 1.
+- **Anzeige:** Rüstungen nennen ihren Schutz, Schilde ihre RK, auch bei 0; Verstärkungen stehen getrennt. Held und Rucksack zeigen, woraus sich RK und Schutz zusammensetzen.
+- **Ausweichrolle:** unverändert −2 % je Punkt der getragenen Rüstung, jetzt „Schutz“ genannt.
+- Zahlen: `hero` in `data/combat-balance.js`. Gegner und ihre RK bleiben, wie sie sind.
+
+Test: `ausweichrolle-browser.cjs`.
+
 ## 158 · Treppen, Rampen und Leitern in der Schrägsicht des Felds (25.12.2026, Autor 00:05 und 06:57)
 
 - 20 eigene Bilder (Treppe, Rampe, Leiter), in Blender modelliert und mit genau der Projektion des Kampffelds gerendert. Farbe und Kontrast sind an die Podeste angeglichen.
