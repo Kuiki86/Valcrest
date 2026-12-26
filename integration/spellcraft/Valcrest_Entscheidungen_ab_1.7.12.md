@@ -2383,3 +2383,15 @@ Tests: `data/vertrag/vertrag.test.cjs`, `vertrag-browser.cjs`.
 Selbst festgelegt (bitte prüfen): höchstens Stufe 30.
 
 Test: `admin-stufe-browser.cjs`.
+
+## 171 · Die Karte folgt den Quests (26.12.2026, Auftrag des Autors 07:38, Freigabe 07:52: „Setze die md um“)
+
+- Der Verladehof (HAF-011) liegt am Gildenring am Fluss, mit Waage unter dem Vordach und zwei Kränen. Er gehört jetzt zum Stadtteil Gildenring; die Kennung bleibt. Das Rattennest (GOS-001) liegt unter der Kupferbrücke.
+- Vier geheime Orte stehen nach ihrer eigenen gespielten Szene auf der Karte, vorher nicht: GOS-012, TIE-007, GOS-023, TIE-004. Das gilt auch für alte Spielstände.
+- 28 Quest-Auslöser und 68 Szenen sind mit ihren Orten verknüpft, gleich in `registry.json` und `map-reveal.js`.
+- Neu ist ein Auslöser je Questabschnitt (`questStepCandidates`, `qs`): MES-010 ab M06.11, TIE-012 ab A01.3, TIE-014 ab A01.8, ARK-044 ab M07.5, ARK-042 ab M01.4, KRH-008 ab K01.2. Ein Abschnitt, der noch auf seinen Akt wartet, verrät nichts.
+- Weitere Namen: Steinbrücke, Speisesaal, Hextech-Zentrale, Bestiarium.
+
+Selbst festgelegt (bitte prüfen): Schäden an Questorten bleiben nach einem Kampf bestehen, wie bisher schon bei anderen Questorten; das gilt jetzt auch für die neu verknüpften Orte.
+
+Tests: `stadtkarte.cjs`, `verborgene-orte.cjs`.
