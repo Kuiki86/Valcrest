@@ -2394,12 +2394,13 @@ Selbst festgelegt (bitte prüfen): Der Wald endet im Osten kurz vor dem Kronhüg
 
 Test: `stadtkarte.cjs`.
 
-## 171 · Die Karte folgt den Quests (26.12.2026, Auftrag des Autors 07:38, Freigabe 07:52: „Setze die md um“)
+## 172 · Die Karte folgt den Quests (26.12.2026, Auftrag des Autors 07:38, Freigabe 07:52: „Setze die md um“; Antworten der Quest-Seite eingearbeitet, Autor 10:17)
 
 - Der Verladehof (HAF-011) liegt am Gildenring am Fluss, mit Waage unter dem Vordach und zwei Kränen. Er gehört jetzt zum Stadtteil Gildenring; die Kennung bleibt. Das Rattennest (GOS-001) liegt unter der Kupferbrücke.
 - Vier geheime Orte stehen nach ihrer eigenen gespielten Szene auf der Karte, vorher nicht: GOS-012, TIE-007, GOS-023, TIE-004. Das gilt auch für alte Spielstände.
-- 28 Quest-Auslöser und 68 Szenen sind mit ihren Orten verknüpft, gleich in `registry.json` und `map-reveal.js`.
-- Neu ist ein Auslöser je Questabschnitt (`questStepCandidates`, `qs`): MES-010 ab M06.11, TIE-012 ab A01.3, TIE-014 ab A01.8, ARK-044 ab M07.5, ARK-042 ab M01.4, KRH-008 ab K01.2. Ein Abschnitt, der noch auf seinen Akt wartet, verrät nichts.
+- 25 Quest-Auslöser und 68 Szenen sind mit ihren Orten verknüpft, gleich in `registry.json` und `map-reveal.js`.
+- Neu ist ein Auslöser je Questabschnitt (`questStepCandidates`, `qs`): MES-010 ab M06.11, TIE-012 ab A01.3, TIE-014 ab A01.8, ARK-044 ab M07.5, ARK-042 ab M01.4, KRH-008 ab K01.2, MES-012 ab M04.5, STE-010 ab G10.4, KRH-031 ab K04.4. Die Freie Kampfschule (KRH-031) steht deshalb nicht mehr von Anfang an auf der Karte. Ein Abschnitt, der noch auf seinen Akt wartet, verrät nichts.
+- Die Szene HK26-S02 (Siegelkammer) ist mit keinem Ort verknüpft, bis der Autor über den Raum entscheidet. HG24-S01 beginnt an den Kanalzugängen (GOS-028).
 - Weitere Namen: Steinbrücke, Speisesaal, Hextech-Zentrale, Bestiarium.
 
 Selbst festgelegt (bitte prüfen): Schäden an Questorten bleiben nach einem Kampf bestehen, wie bisher schon bei anderen Questorten; das gilt jetzt auch für die neu verknüpften Orte.

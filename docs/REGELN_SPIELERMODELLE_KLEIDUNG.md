@@ -1,6 +1,6 @@
 # Regeln: Spielermodelle in neuer Kleidung
 
-Ziel: Das Modell bleibt zu 100 % gleich, nur die Kleidung wechselt. Werkzeug: `tools/figuren/kleide.py`, die einzelnen Kleider stehen in `tools/figuren/stuecke.py`, die Meisterroben in `tools/figuren/roben.py`, Novizen- und Adeptenroben in `tools/figuren/einfach.py`, die Kleider der zweiten Heldin in `tools/figuren/zweite.py`.
+Ziel: Das Modell bleibt zu 100 % gleich, nur die Kleidung wechselt. Werkzeug: `tools/figuren/kleide.py`, die einzelnen Kleider stehen in `tools/figuren/stuecke.py`, die Meisterroben in `tools/figuren/roben.py`, Novizen- und Adeptenroben in `tools/figuren/einfach.py`, die Kleider der zweiten Heldin in `tools/figuren/zweite.py`, die Festkleidung in `tools/figuren/fest.py`.
 
 ## 1. Das Modell wird nie gezeichnet
 
@@ -8,6 +8,7 @@ Ziel: Das Modell bleibt zu 100 % gleich, nur die Kleidung wechselt. Werkzeug: `t
 2. Gesicht, Haar, Hals, Hände, Füße, Haltung und Körpermaß kommen immer aus dem Grundbild. Sie werden nicht nachgezeichnet, nicht von einem Bildgenerator neu erzeugt, nicht verschoben und nicht umgefärbt.
 3. Die Tunika und Hose des Manns sowie die Unterwäsche der Heldinnen sind Grundkleidung und gehören nicht zum Modell. Sie dürfen verschwinden, unter neuer Kleidung aber nirgends hervorschauen.
 4. Ältere Kleiderbilder zeigen nur ähnliche Gesichter. Sie dienen als Vorlage für Stoff und Schnitt, nie für Kopf oder Hände.
+5. Das Haar endet nie an einer Schnittkante. Fällt das offene Haar der zweiten Heldin hinter ein Kleid, laufen die Strähnen weiter, bis der Stoff sie verdeckt (`haar_weiter` in `kleide.py`). Schwarze Reste des alten Hintergrunds am Haarrand nimmt `haarsaum.py` weg; dabei ändert sich nur der Umriss, keine Farbe.
 
 ## 2. Aufbau in Lagen
 
@@ -23,10 +24,12 @@ Von hinten nach vorn:
 | Weg | Wann | Beispiel |
 |---|---|---|
 | **A Übertragen** | Das Stück gibt es an einem anderen Modell. Ausschneiden, an Passpunkten auf den neuen Körper ziehen. | `char_rc11_b01_m`, `char_robe_m_w2` |
-| **B Umfärben** | Gleicher Schnitt, anderer Stoff. Falten und Licht bleiben, Farbe und Fäden werden neu gesetzt. | `char_gar_03_w` |
+| **B Umfärben** | Gleicher Schnitt, anderer Stoff. Falten und Licht bleiben, Farbe und Fäden werden neu gesetzt. | zurzeit keines |
 | **C Neu gestalten** | Es gibt nur eine Beschreibung. Ein vorhandener Schnitt wird zum neuen Stoff, dazu Borten, Stickerei, Hemd und Schmuck. | `char_gar_01_m` |
 
 **Schulroben** sind Weg C mit festem Ablauf: Eine gemalte Meisterrobe einer anderen Schule gibt den Schnitt. Stoff, Metall und Steine bekommen je eine eigene Farbrampe, die alten Zeichen auf Brust oder Vorderbahn weichen einem neuen Zeichen der Schule. Zwei Schulen mit gleichem Schnitt müssen sich in Farbe und Zeichen klar unterscheiden. Alle drei Ränge einer Schule teilen Farben und Zeichen: die Novizenrobe schlicht mit einem Zeichen, die Adeptenrobe mit Schulterumhang und Steinen, die Meisterrobe am reichsten.
+
+**Festkleidung** ist Weg A mit dem Gegenstandsbild als Vorlage: Das Bild aus dem Inventar (`item_gar_<Nummer>`) wird selbst angezogen, damit Inventar und Figur dasselbe Kleid zeigen. Der Rumpf läuft über Passpunkte, jeder Ärmel über Querschnitte entlang des Arms, Schulternähte teilen sich ihre Punkte. Kurze Stücke bekommen Hose und Stiefel des eigenen Modells, offene ein Hemd. Kein Kragen und keine Naht liegt vor dem Gesicht (`GESICHT`).
 
 Zuerst A, dann B, dann C. Frei erfundene Schnitte ohne gemalte Vorlage gibt es nicht: Sie fallen im Stil ab.
 
@@ -53,9 +56,9 @@ Zuerst A, dann B, dann C. Frei erfundene Schnitte ohne gemalte Vorlage gibt es n
 Das Werkzeug bricht ab, wenn eine der ersten drei Prüfungen scheitert.
 
 1. **Modell gleich:** Jeder sichtbare Punkt des Modells stimmt mit dem Grundbild überein, Abweichung 0.
-2. **Kleid weit genug:** Ausgeblendete Haut steht höchstens 10 Punkte breit über das Kleid hinaus.
+2. **Kleid weit genug:** Ausgeblendete Haut steht höchstens 10 Punkte breit über das Kleid hinaus. Bei Festkleidung mit Stiefeln sind es 26 (`spiel`), weil die Stiefel schmaler sind als die nackten Füße.
 3. **Speichern:** Verlustfreies WebP, nach dem Laden erneut verglichen. Nur der Stoff wird auf Stufen von 6 Tönen gerundet, bei großen Bildern auf höchstens 12. Höchstens 700 KB.
-4. **Ansehen, vergrößert:** Hals, beide Hände, Achseln, Taille, Saum und Füße. Gesucht werden Reste der Vorlage, Lücken, harte Nähte und Grundkleidung.
+4. **Ansehen, vergrößert:** Gesicht und Kragen, Hals, beide Hände, Achseln, Taille, Saum und Füße. Gesucht werden Reste der Vorlage, Lücken, harte Nähte und Grundkleidung.
 5. **Ansehen, in Spielgröße:** neben zwei vorhandenen Figuren. Fällt das Bild auf, ist es nicht fertig.
 
 `tools/bilder-verkleinern.py` lässt diese Figuren unberührt.
@@ -73,11 +76,11 @@ Das Werkzeug bricht ab, wenn eine der ersten drei Prüfungen scheitert.
 - Unterwäsche wird mit diesem Werkzeug nicht erzeugt.
 - Was unter dem Kleid liegt, etwa der Hinterkopf im Kragen, ist gemalt und kann nicht verglichen werden.
 
-## 9. Was fehlt (Stand 25.12.2026)
+## 9. Was fehlt (Stand 26.12.2026)
 
 1. Zweite Heldin: Grundbilder und Schulroben vollständig.
 2. Mann: `rc11_b02` bis `rc11_b24` (Weg A). `rc11_b01` ist fertig.
-3. Festkleidung `gar_01` bis `gar_16` für alle drei Modelle: 48 Bilder, davon fertig `gar_01_m` und `gar_03_w` (Wege B und C).
+3. Festkleidung `gar_01` bis `gar_16` beide Heldinnen vollständig. Dem Mann fehlen 15 Bilder; `gar_01_m` ist noch der alte blaue Entwurf und wird nach dem Gegenstandsbild neu gemacht.
 4. Schulroben der ersten Heldin: vollständig, 19 Schulen mit je drei Rängen.
 5. Schulroben des Manns.
 6. Rückansichten (vorerst zurückgestellt).
