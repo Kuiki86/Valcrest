@@ -54,7 +54,7 @@ def mache(job,aus):
     if job.get('verdeckt'): # limbs inside boots, sleeves or a skirt cannot be seen; what looks out must be a sliver, otherwise the cloth is too tight
         v=cv2.resize(maske(job['verdeckt'],.8),gr,interpolation=cv2.INTER_AREA);blitzt=(v>.5)&(basis[...,3]>128)&(np.maximum(vorn[...,3],0 if hinten is None else hinten[...,3])<128)&(weg<.5)&(basis[...,0]>basis[...,2]*1.25)&(basis[...,0]>105)
         if job.get('davor'):blitzt&=cv2.resize(maske(job['davor'],.6),gr)<.05
-        dick=cv2.distanceTransform(blitzt.astype(np.uint8),cv2.DIST_L2,5).max()*2*B/gr[0];print(f"  {job['name']}: unter der Kleidung schauen {int(blitzt.sum())} Hautpunkte hervor, höchstens {dick:.0f} breit"+(f', dickste Stelle bei {[int(v*B/gr[0]) for v in np.unravel_index(cv2.distanceTransform(blitzt.astype(np.uint8),cv2.DIST_L2,5).argmax(),blitzt.shape)][::-1]}' if dick>4 else ''));assert dick<=10 or '--probe' in sys.argv,'the cloth is too tight';weg=np.maximum(weg,v)
+        dick=cv2.distanceTransform(blitzt.astype(np.uint8),cv2.DIST_L2,5).max()*2*B/gr[0];print(f"  {job['name']}: unter der Kleidung schauen {int(blitzt.sum())} Hautpunkte hervor, höchstens {dick:.0f} breit"+(f', dickste Stelle bei {[int(v*B/gr[0]) for v in np.unravel_index(cv2.distanceTransform(blitzt.astype(np.uint8),cv2.DIST_L2,5).argmax(),blitzt.shape)][::-1]}' if dick>4 else ''));assert dick<=job.get('spiel',10) or '--probe' in sys.argv,'the cloth is too tight';weg=np.maximum(weg,v)
     grund[...,3]*=1-weg
     bild=grund if hinten is None else ueber(hinten,grund);bild=np.rint(ueber(bild,vorn)).clip(0,255).astype(np.uint8)
     vm=np.zeros(basis.shape[:2],np.float32)
@@ -74,6 +74,7 @@ if __name__=='__main__':
     from roben import ROBEN
     from einfach import EINFACH
     from zweite import ZWEITE
-    JOBS={**JOBS,**ROBEN,**EINFACH,**ZWEITE}
+    from fest import FEST
+    JOBS={**JOBS,**ROBEN,**EINFACH,**ZWEITE,**FEST}
     aus=os.environ.get('AUS','/tmp/kl')
     for n in [a for a in sys.argv[1:] if a[0]!='-'] or JOBS:mache(dict(JOBS[n],name=n),aus)
