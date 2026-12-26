@@ -23,7 +23,7 @@ async function loadSlots(){U.slots=[];for(const n of[1,2,3]){let t=null;try{t=lo
  if(ix){IDX={};for(const n of[1,2,3]){const m=ix['s'+n];IDX['s'+n]=m||null;const loc=U.slots[n];if(m&&(!loc||(m.at||0)>(loc.m&&loc.m.at||0)))U.slots[n]={t:null,m};else if(!m&&loc)idxPut(n,loc.m)}return}
  const all=await Promise.all([1,2,3].map(n=>loadSave(n)));IDX={};all.forEach((t,k)=>{const n=k+1;if(t){U.slots[n]={t,m:slotMeta(t)};IDX['s'+n]=U.slots[n].m}});try{await iref().set({...IDX,at:Date.now()})}catch(e){}}
 async function loadSave(n){let t=null;if(DB){try{const s=await Promise.race([sref(n).get(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);if(s&&s.exists)t=s.data().json}catch(e){}}if(!t){try{t=localStorage.getItem(lkey(n))}catch(e){}}return t}
-function slotFig(o){try{const pk=o.settings&&o.settings.por;if(pk&&pk!=='fig'&&imgUrl('por_'+pk))return'por_'+pk;const g=(o.settings&&o.settings.body)||(o.hero.gender==='w'?'w':'m');const a=visualArmor(o.inv?.items);return armorImageKey(a,g,o.settings?.look||1)||''}catch(e){return''}}
+function slotFig(o){try{const pk=o.settings&&o.settings.por;if(pk&&pk!=='fig'&&imgUrl('por_'+pk))return'por_'+pk;const g=(o.settings&&o.settings.body)||(o.hero.gender==='w'?'w':'m');const a=visualArmor(o.inv?.items);return armorImageKey(a,g,o.settings?.look||1,false,o.mature===true)||''}catch(e){return''}}
 function slotMeta(t){try{const o=JSON.parse(t);const c=ORIG[o.hero.origin].cls;return{name:o.hero.name,cls:o.hero.gender==='w'?({Krieger:'Kriegerin',Magier:'Magierin',Streuner:'Streunerin'}[c]||c):c,lv:o.hero.level,day:o.day,loc:DIST[o.loc]?DIST[o.loc].n:'',at:o.savedAt||0,fig:slotFig(o)}}catch(e){return null}}
 // Knowledge is save-scoped; no DM response may directly populate this registry.
 function rc11KnowledgeSync(){const rc=globalThis.VC_RC11;if(!S||!rc?.knowledgeState)return null;const state=rc.knowledgeState(S.rc11Knowledge);const valid=new Set(rc.runeFormulas.map(f=>f.id));for(const id of Array.isArray(S.rc11RuneKnowledge)?S.rc11RuneKnowledge:[])if(valid.has(id)&&!state.magic.includes('rune:'+id))state.magic.push('rune:'+id);S.rc11Knowledge=state;return state;}
@@ -360,7 +360,7 @@ function heroSheet(){const h=H(),o=O(),m=M();const w=S.inv.items.filter(i=>i.pla
  return `Name: ${h.name}, ${GENDER[h.gender||'d'][0]}${h.gender==='d'||!h.gender?' (keine Pronomen festgelegt: sprich den Helden mit Namen oder neutral an)':' (Pronomen '+GENDER[h.gender][1]+')'}, junger Erwachsener (18+), Herkunft: ${o.n}, Klasse: ${o.cls}, Pfad: ${path}, Stufe ${h.level}
 Attribute: ${ST.map(k=>STN[k]+' '+rc11EffectiveStat(h,k)+' ('+sg(md(rc11EffectiveStat(h,k)))+')').join(', ')}
 Geübte Fertigkeiten: ${h.skills.join(', ')}${Object.keys(h.profs).length?'; Berufsfertigkeiten: '+Object.keys(h.profs).map(p=>PNS[p][0]).join(', '):''}
-LP ${h.hp}/${maxHp()}, Mana ${h.mana}/${maxMana()}, RK ${AC(m)}, Geld ${fm(h.cu)}, Erschöpfung ${h.exh}
+LP ${h.hp}/${maxHp()}, Mana ${h.mana}/${maxMana()}, RK ${AC(m)}, Schutz ${schutzPunkte(m)}, Geld ${fm(h.cu)}, Erschöpfung ${h.exh}
 Waffen: ${w.join(', ')||'keine'}; Zauber: ${S.spells.map(s=>s.name+' ('+spellStats(s).mana+' Mana, '+FORMS[s.form].n+(s.traits&&s.traits.length?', '+s.traits.map(t=>TRAITS[t].n).join(', '):'')+')').join('; ')||'keine'}
 Enthüllungszauber: ${Object.entries(h.util||{}).map(([k,r])=>UTIL[k][0]+' Rang '+r).join(', ')||'keine'}
 Waffenmeisterschaft: ${Object.entries(h.mast||{}).filter(([,v])=>v.lvl).map(([k,v])=>WCL[k]+' '+v.lvl).join(', ')||'keine'}

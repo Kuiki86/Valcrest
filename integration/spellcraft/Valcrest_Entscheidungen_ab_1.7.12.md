@@ -2171,6 +2171,17 @@ Vom Umsetzer gewählt, bitte prüfen: Beutewerte, Fahndung, ein Versuch am Tag, 
 
 Tests: `data/schloss/schloss.test.mjs`, `schloss-browser.cjs`, `schloss-welt.cjs`, `taschendiebstahl-browser.cjs`.
 
+## 176 · Rüstung schützt, statt unverwundbar zu machen (26.12.2026, Autor 12:56 und 13:05: „wir sollten niedrieger sein und dafür physical dmg reduction … damit stärkere rüstung schaden verhindert aber ein treffer nicht unmögich macht“)
+
+- **Schutz:** Der Wert einer Rüstung zählt nicht mehr zur Rüstungsklasse. Er ist jetzt Schutz: je Punkt 7 % weniger körperlicher Schaden durch Gegner, höchstens 60 %. Bruchteile entscheidet der Zufall, ein Treffer macht mindestens 1 Schaden. Elementschaden, Stürze und Kosten in Lebenspunkten bleiben ungemindert. Vorhandene Widerstände wirken davor und getrennt.
+- **Rüstungsklasse:** 10 + Geschick + bester Schild + Stufe + weitere Boni, höchstens 16 + ein Punkt je 3 Stufen. Damit trifft ein normaler Gegner gleicher Stufe zu mindestens 35 %. Jeder Punkt über der Grenze wird zu einem Punkt Schutz. Kurzzeitige Boni im Kampf (Deckung, Haltungen) dürfen über die Grenze.
+- **Seltene Rüstungen:** 23 Stücke (IX-B02 bis B24) hatten keinen Wert. Neu: schwere Panzer 4 (Bergwächter 3, Eiserne Unsterblichkeit 5), Kristallsymbiont 3, Leder 2, Stoff 1.
+- **Anzeige:** Rüstungen nennen ihren Schutz, Schilde ihre RK, auch bei 0; Verstärkungen stehen getrennt. Held und Rucksack zeigen, woraus sich RK und Schutz zusammensetzen.
+- **Ausweichrolle:** unverändert −2 % je Punkt der getragenen Rüstung, jetzt „Schutz“ genannt.
+- Zahlen: `hero` in `data/combat-balance.js`. Gegner und ihre RK bleiben, wie sie sind.
+
+Test: `ausweichrolle-browser.cjs`.
+
 ## 158 · Treppen, Rampen und Leitern in der Schrägsicht des Felds (25.12.2026, Autor 00:05 und 06:57)
 
 - 20 eigene Bilder (Treppe, Rampe, Leiter), in Blender modelliert und mit genau der Projektion des Kampffelds gerendert. Farbe und Kontrast sind an die Podeste angeglichen.
@@ -2373,7 +2384,7 @@ Selbst festgelegt (bitte prüfen): alle Zahlen (2W6 LP, Wahrnehmung −1 je Stuf
 
 Tests: `data/vertrag/vertrag.test.cjs`, `vertrag-browser.cjs`.
 
-## 175 · Die Lehren der Straße, Schritt 1: Das Brot der Witwe (26.12.2026, Autor 13:02: „Geb jeder Richtung nochmal nen coolen namen und dann sollten wir an den Lehren der Straße arbeiten … Altruismus und Zusammenhalt/Freundschaft mit moralischen Dilemmern“, 13:22: „1 ja 2 ja vll den einen oder anderen passenden echo? 3 ja 4 gute idee“)
+## 178 · Die Lehren der Straße, Schritt 1: Das Brot der Witwe (26.12.2026, Autor 13:02: „Geb jeder Richtung nochmal nen coolen namen und dann sollten wir an den Lehren der Straße arbeiten … Altruismus und Zusammenhalt/Freundschaft mit moralischen Dilemmern“, 13:22: „1 ja 2 ja vll den einen oder anderen passenden echo? 3 ja 4 gute idee“)
 
 - **Namen:** Die fünf Pfade des Gossenkinds heißen jetzt Messers Schneide, Rauch und Blei, Samt und Dietrich, Mitternachtsblut und Knochengeflüster. Die zehn Subklassen behalten ihren Namen und bekommen einen Beinamen (`BEINAME`). Gespeichert wird weiter die Nummer, alte Spielstände laden unverändert.
 - **Lehre:** Drei Fälle bei Mutter Ratte, einer am Tag, je eine Stunde. Vier Finger: Not, Weg, Gewicht, Rechnung. Zu jedem Finger gibt es jemanden, der dabei war, und jemanden, der nur davon gehört hat. Die Fragen sind begrenzt.
@@ -2444,3 +2455,15 @@ Test: `stadtkarte.cjs`.
 Selbst festgelegt (bitte prüfen): Die Karte sperrt durch den Krieg keine weiteren Orte und ändert keine Wege; bisher sind es GOS-043 und TIE-027. Welche Häuser brennen, ist für alle Helden gleich.
 
 Tests: `kriegskarte.cjs`, `stadtkarte.cjs`, `karte-erkundung-admin-browser.cjs`.
+
+## 177 · Die Schneiderin im Samtenen Schleier (26.12.2026, Auftrag des Autors 15:33, Platzhalterbilder freigegeben 15:38)
+
+- Wer den Samtenen Schleier im Tempelviertel gefunden hat, trifft dort nachts eine Schneiderin. Sie gibt einer Magierrobe ein zweites Aussehen, den Schleier-Schnitt. Das gilt für Novizengewand, Magierrobe, alle Schulroben und die Ornate der Erzmagier.
+- Alle Eigenschaften bleiben: Werte, Sockel, Zauber, Rang, Name und Verkaufspreis. Gespeichert wird nur das Merkmal `schnitt` am Gegenstand (1 sichtbar, 0 verborgen). Alte Spielstände haben es nicht und bleiben unverändert.
+- Im Inventar wechselt man jederzeit kostenlos zwischen beiden Aussehen.
+- Das Haus, die Schneiderin und der Schnitt erscheinen nur im reifen Modus (18+). Ohne ihn sieht jeder das Original, auch im Spielstandbild. Die Altersfilter sind unberührt.
+- Bilder: `img/char_schleier_<Robe>_<Figur>.webp`, Robe `robe_n`, `robe_a`, `robe_m`, `erzmagier`, Figur `w`, `w2`, `w3`, `m`. Die 16 vorhandenen sind Platzhalter; der Autor ersetzt sie unter demselben Namen. Ein Bild für eine einzelne Schule, etwa `char_schleier_robe_blut_m_w`, geht dem allgemeinen vor.
+
+Selbst festgelegt (bitte prüfen): der Name Odile Nachtsaum, der Preis von 1 Gold, die Dauer von einer Stunde und dass bei ihr kein Eintritt anfällt. Die Kampfmagier-Harnische näht sie nicht um, weil sie aus Metall sind.
+
+Test: `schneiderin-browser.cjs`.

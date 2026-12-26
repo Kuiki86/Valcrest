@@ -1,4 +1,4 @@
-/* Die Lehren der Straße (Entscheidung 175): Regeln und Wortlaut. Erste Lehre „Das Brot der Witwe“: Wer hat etwas gesehen, wer nur davon gehört?
+/* Die Lehren der Straße (Entscheidung 178): Regeln und Wortlaut. Erste Lehre „Das Brot der Witwe“: Wer hat etwas gesehen, wer nur davon gehört?
    Das Spiel prüft nur die Tatsachen. Ob die Tat richtig war, entscheidet der Spieler; dazu gibt es weder Punkte noch eine Musterlösung.
    Reine Funktionen ohne Würfel und Uhr; data/app/08n-strasse.js zeigt und bucht. Jede Änderung liefert den neuen Stand oder null. */
 (function(root){'use strict';

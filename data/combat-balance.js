@@ -19,6 +19,9 @@ return f({
  }),
  // Legacy 5x5 terrain without a Combat 2 arena: cover field next to the hero gives +2 AC against ranged attacks.
  legacy:f({coverAC:2,waterMoveCost:2}),
+ /* 26.12.2026 (Autor): armour stops damage instead of making the hero unhittable. The armour class is capped at base + one per so many levels,
+    a point above the cap becomes a point of protection, a point of protection takes away so many percent of physical damage. */
+ hero:f({acCap:16,acCapLevels:3,guardPct:7,guardMax:60}),
  elevation:f({
   // 08.12.2026: levels 0-2, stairs/ramp +1 movement, ladder ends the move (action allowed).
   maxLevel:2,
