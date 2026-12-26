@@ -2504,3 +2504,19 @@ Test: `schneiderin-browser.cjs`.
 Selbst festgelegt (bitte prüfen): die zwölf Namen der Mitesser, alle Texte, die drei Gründe der Ratte, die Zeit am Abend zwischen 17 und 23 Uhr (in der Gassenschule jederzeit).
 
 Test: `nest.test.cjs`, `nest-browser.cjs`.
+
+## 180 · Die Lehren der Straße, Schritt 3: Die gute Lüge (26.12.2026, Vorschlag 19:55, Autor 20:49: „Ja und weiter“)
+
+- **Spiel:** Diesmal bluffst du. Rika schickt den Helden mit falschem Namen zu den Hafenkrähen. Er soll herausfinden, wann, wo und wie sie einen Schuppen ausräumen, in dem Leute schlafen.
+- Neun Fragen: vier offene, vier auf Umwegen und ein Ruf mit dem echten Namen. Jede Antwort wird Teil der Geschichte. Zwischen Behauptung und Nachfrage liegen mindestens zwei andere Fragen.
+- Jeder am Feuer kennt sich mit etwas aus, das steht vorher da. Eine Behauptung dazu weckt bei dieser Person starkes Misstrauen. Ein Widerspruch fällt allen auf. Bei drei Punkten Misstrauen fliegt der Held auf.
+- Hilfen: zweimal ausweichen, einmal still die eigene Geschichte durchgehen, ab zwei erfahrenen Stücken jederzeit gehen.
+- **Immer schaffbar:** Der Test spielt 300 Abende ohne ein einziges Misstrauen. Wer vorsichtig wählt, übersteht einen Fehler. Blindes Raten gelingt in weniger als 4 von 100 Fällen.
+- **Gassenfrage:** Wer dem Helden am meisten geglaubt hat, gerät unter Verdacht. Zugeben, weiterlügen oder gehen? Danach die Wendung und der eigene Satz im Kodex, ohne Urteil des Spiels.
+- **Belohnung:** einmalig Täuschung +1 und „Wie man Lügen erkennt“ unter „Wissen“ (Bond und DePaulo 2006: 54 Prozent Trefferquote). Kein Aufruf der KI.
+- **Bilder:** nur vorhandene: acht andere Porträts als in „Die Ratte im Nest“, der Kai aus HG03-S05, dasselbe Feuer.
+- Auffliegen kostet nichts und hat keine Folgen für das Verhältnis zu den Hafenkrähen. Gespeichert als `S.gasse.lehren.luege`. In der Geschichte wird die Lehre nach der Ratte im Nest angeboten, in der Gassenschule jederzeit.
+
+Selbst festgelegt (bitte prüfen): alle Texte und die acht Namen (Tjark, Enno, Merle, Knut, Utz, Silka, Adda, Levin), die Zahlen für das Misstrauen, Täuschung als Fertigkeit.
+
+Test: `luege.test.cjs`, `luege-browser.cjs`.
