@@ -787,7 +787,7 @@ function dmNarrativeOnlyTurn(a){
  return ['combatEnd','fled','duel','parley','surrender','survived'].includes(a?.kind)
   ||(a?.kind==='wake'&&!!a.combatFinale)
 }
-function buildPrompt(a){const narrativeOnly=dmNarrativeOnlyTurn(a);return slimPrompt(buildPrompt0(a)+e2DM()+garDM()+(typeof schnittDM==='function'?schnittDM():'')+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+(narrativeOnly?'':ordDM()),a)+srtDM()+locDM(a)+dmHomeChestContext(a)+dmWorldChestContext(a)+(typeof spellcraftStoryFormDM==='function'?spellcraftStoryFormDM():'')+(typeof spellcraftSealDM==='function'?spellcraftSealDM():'')+inputDM(a)+sleepDM(a)+(typeof libDM==='function'?libDM(a):'')+vioDM(a)+geoLocationDM(a)+gCombat2NarrativeDM(a)+(narrativeOnly?'':rc11SceneArtifactDM(a)+rc11ContextDM()+rc11ResonanceDM())}
+function buildPrompt(a){const narrativeOnly=dmNarrativeOnlyTurn(a);return slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+(narrativeOnly?'':ordDM()),a)+srtDM()+locDM(a)+dmHomeChestContext(a)+dmWorldChestContext(a)+(typeof spellcraftStoryFormDM==='function'?spellcraftStoryFormDM():'')+(typeof spellcraftSealDM==='function'?spellcraftSealDM():'')+inputDM(a)+sleepDM(a)+(typeof libDM==='function'?libDM(a):'')+vioDM(a)+geoLocationDM(a)+gCombat2NarrativeDM(a)+(narrativeOnly?'':rc11SceneArtifactDM(a)+rc11ContextDM()+rc11ResonanceDM())}
 // Kurze Erinnerung ganz am Ende des Prompts, nach allen Regelblöcken (Community-Erfahrung: wirkt dort am stärksten gegen Handeln für den Spieler).
 // Gerüche: KI-Erzähler greifen immer wieder zu denselben Düften und schreiben ihre letzten Szenen fort. Kam in den letzten
 // Szenen einer vor, ist diesmal ein anderer Sinn dran; sonst nur, wenn der Geruch für die Handlung zählt.

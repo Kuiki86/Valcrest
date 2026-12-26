@@ -20,7 +20,7 @@ const out='test-results/schneiderin/',ENG=(process.env.VC_ENGINES||'chromium,web
  await p.locator('[data-a="schnittNaehen"]').click();
  const nach=()=>p.evaluate(()=>{const a=S.inv.items.find(i=>i.uid===__r),{schnitt,...rest}=a;return{it:JSON.stringify(rest),name:itemName(a),lines:itemLines(a,M()),wert:sellOf(a),mana:maxMana(),bild:armorImage(a,'w'),schnitt,cu:H().cu,min:S.min,rk:schnittRoben().length}});
  const n=await nach();for(const k of['it','name','lines','wert','mana'])A.deepEqual(n[k],vor[k],k);A.deepEqual([n.schnitt,n.cu,n.min,n.rk],[1,1500,22*60,1]);A.match(n.bild,/char_schleier_robe_m_w\.webp/);
- A.match(await p.evaluate(()=>figurView()+schnittDM()),/schleier_robe_m_w[\s\S]*Schleier-Schnitt[\s\S]*Minderjährige kommentieren es nie/);
+ A.match(await p.evaluate(()=>figurView()+garDM()),/schleier_robe_m_w[\s\S]*Schleier-Schnitt[\s\S]*Minderjährige kommentieren es nie/);
  // the same robe is never charged twice
  A.equal(await p.evaluate(()=>{schnittNaehen(__r);return H().cu}),1500);
  // free switching from the inventory
