@@ -416,7 +416,10 @@ function geoRevealFacts(){return {district:S.loc,origin:S.hero?.origin,mature:S.
 function geoRevealSync(){const api=globalThis.ValcrestMapReveal;if(api&&S)S.mapDiscovery=api.sync(S.mapDiscovery,geoRevealFacts());}
 function geoRecordVisit(id){const api=globalThis.ValcrestMapReveal;if(api&&S)S.mapDiscovery=api.recordVisit(S.mapDiscovery,id,geoRevealFacts());}
 /* Stadtkarte (Neuzeichnung 23.12.2026), seit dem 24.12.2026 für alle. Namen kommen aus data/locations/orte.js. */
-function geoExplorationPanel(){const api=globalThis.ValcrestCityMap;return api&&S?api.render(S.mapDiscovery,geoRevealFacts(),{admin:devIsHero(),info:geoDistrictInfo,events:obscuraOpen()?['GIL-042']:[],travel:d=>travelMin(S.loc,d),canGo:!S.combat,known:geoKnownRows().length,marks:geoMapEvents()}):'';}
+/* Was die Stadtkarte vom Bürgerkrieg zeigt (Autor 26.12.2026): 'krieg', 'brand' (die Stadt brennt), danach 'spuren' oder 'asche', sonst ''. Derselbe Stand, den auch der DM erzählt; nichts davon wird gespeichert. */
+function geoWar(){if(!S?.hero||inPrologue())return'';const r=S.srt||{},bogen=S.story?.arc,portal=!!bogen&&arcNow().a.id==='portal',danach=portal||/^H\d/.test(r.cur||'')||r.end===1,feuer=!!S.flags?.stadtbrand;
+ if(r.war!==1&&!(bogen?.act>=2)&&!danach&&!feuer)return'';return danach?(feuer?'asche':'spuren'):feuer?'brand':'krieg'}
+function geoExplorationPanel(){const api=globalThis.ValcrestCityMap;return api&&S?api.render(S.mapDiscovery,geoRevealFacts(),{admin:devIsHero(),info:geoDistrictInfo,events:obscuraOpen()?['GIL-042']:[],travel:d=>travelMin(S.loc,d),canGo:!S.combat,known:geoKnownRows().length,war:geoWar(),marks:geoMapEvents()}):'';}
 /* Was heute los ist, für die Stadtkarte: d Stadtteil, id Ort, a Symbol, n Name. Auslöser in distEvents, dazu Festtage und das Midnight Obscura. */
 function geoMapEvents(){const L=distEvents();if(feast())L.push({d:'tempel',id:'KIR-004',a:'tempel',n:{de:feastName(feast()),en:'Feast of '+GODS[feast()][0]}});if(obscuraOpen())L.push({d:'gildenring',id:'GIL-042',a:'kultur',n:{de:'Heute Nacht geöffnet',en:'Open tonight'}});return L;}
 /* Ortsliste (24.12.2026): nur noch auf Knopfdruck als Fenster. Auf der Stadtkarte sitzt der Knopf in ihrer Kopfzeile. */
