@@ -38,6 +38,8 @@ const FAELLE=F([
    rechnung:f(z('Rika','','„Ich habe mit ihm geredet. Wenn du morgen kommst und es abarbeitest, ist es für ihn erledigt.“','„Ich habe mit ihm geredet. Er lässt dich nichts abarbeiten und nimmt auch später kein Geld von dir.“'),z('Ein Laufbursche','','„Der lässt bestimmt mit sich reden.“','„Mit dem kann man nicht reden, heißt es.“'),'Und wenn du es nie wiedergutmachen könntest?','Und wenn du es morgen abarbeiten könntest?')}),
   wissen:F({t:'Das Heinz-Dilemma',x:'Der Psychologe Lawrence Kohlberg fragte Menschen, ob ein Mann ein Medikament für seine kranke Frau stehlen darf. Ihn interessierte weniger die Antwort als die Begründung.'})})]);
 const URTEIL=F(['recht','grau','falsch']);
+/* Weitere Lehren mit eigener Gassenfrage. Gespeichert wird nur, dass sie gemeistert sind (1), dazu der Satz im Kodex. */
+const MEHR=F({nest:F({n:'Die Ratte im Nest',urteil:F({jagen:'Ich sage es allen. Die Ratte muss gehen.',geben:'Eine zweite Chance, aber nur, wenn sie es wiedergutmacht.',schweigen:'Ich behalte es für mich und passe auf.'})})});
 const GRUND=F({
  folgen:F({n:'Weil sonst jemand leidet.',satz:'Ich sehe zuerst nach, wem es wehtut.'}),
  regel:F({n:'Weil es Dinge gibt, die man tut oder lässt.',satz:'Manches tue ich nicht, auch wenn es mir nützt.'}),
@@ -73,14 +75,17 @@ const gedreht=g=>{const x=fallVon(g).finger[g.dreh];return{k:g.dreh,text:g.wahr[
 /* ---- Stand ---- */
 const sauber=(t,n=SATZ)=>String(t??'').replace(/[<>{}\[\]`*„“"\\]/g,'').replace(/\s+/g,' ').trim().slice(0,n).trim();
 const satz=t=>{const s=sauber(t);return!s||!/\p{L}/u.test(s)?'':/[.!?…]$/.test(s)?s:s+'.'};
-const eintrag=x=>{if(!x||typeof x!=='object'||!FAELLE.some(f=>f.id===x.fall)||!URTEIL.includes(x.urteil)||!hat(GRUND,x.grund)||!URTEIL.includes(x.danach)||!hat(FINGER,x.finger))return null;return{fall:x.fall,urteil:x.urteil,grund:x.grund,finger:x.finger,danach:x.danach,satz:satz(x.satz)||GRUND[x.grund].satz,tag:ganz(x.tag)?x.tag:0}};
-function stand(o){const s=o&&typeof o==='object'&&!Array.isArray(o)?o:{},n=ganz(s.brot)?Math.min(3,s.brot):0,l=[];for(const x of Array.isArray(s.kodex)?s.kodex:[]){const e=eintrag(x);if(e&&!l.some(y=>y.fall===e.fall))l.push(e)}return{brot:n,tag:ganz(s.tag)?s.tag:null,kodex:l}}
+const eintrag=x=>{const m=x&&typeof x==='object'&&hat(MEHR,x.fall)?MEHR[x.fall]:null;if(m)return hat(m.urteil,x.urteil)&&hat(m.urteil,x.danach)&&hat(GRUND,x.grund)?{fall:x.fall,urteil:x.urteil,grund:x.grund,danach:x.danach,satz:satz(x.satz)||GRUND[x.grund].satz,tag:ganz(x.tag)?x.tag:0}:null;
+ if(!x||typeof x!=='object'||!FAELLE.some(f=>f.id===x.fall)||!URTEIL.includes(x.urteil)||!hat(GRUND,x.grund)||!URTEIL.includes(x.danach)||!hat(FINGER,x.finger))return null;return{fall:x.fall,urteil:x.urteil,grund:x.grund,finger:x.finger,danach:x.danach,satz:satz(x.satz)||GRUND[x.grund].satz,tag:ganz(x.tag)?x.tag:0}};
+function stand(o){const s=o&&typeof o==='object'&&!Array.isArray(o)?o:{},n=ganz(s.brot)?Math.min(3,s.brot):0,l=[];for(const x of Array.isArray(s.kodex)?s.kodex:[]){const e=eintrag(x);if(e&&!l.some(y=>y.fall===e.fall))l.push(e)}return{brot:n,tag:ganz(s.tag)?s.tag:null,kodex:l,...Object.fromEntries(Object.keys(MEHR).filter(k=>s[k]===1).map(k=>[k,1]))}}
 const fertig=o=>stand(o).brot>=3,heute=(o,tag)=>stand(o).tag===tag;
 /** One finished case: the next stage, its answer and the hero's own sentence. */
-function buche(o,e,tag){const s=stand(o),fall=FAELLE[s.brot];if(!fall||!ganz(tag)||s.tag===tag)return null;const x=eintrag({...e,fall:fall.id,tag});return x?{brot:s.brot+1,tag,kodex:[...s.kodex,x]}:null}
+function buche(o,e,tag){const s=stand(o),fall=FAELLE[s.brot];if(!fall||!ganz(tag)||s.tag===tag)return null;const x=eintrag({...e,fall:fall.id,tag});return x?{...s,brot:s.brot+1,tag,kodex:[...s.kodex,x]}:null}
+/** Another lesson is mastered: once, and not on the day of a different one. */
+function meistere(o,id,e,tag){const s=stand(o);if(!hat(MEHR,id)||s[id]===1||!ganz(tag)||s.tag===tag)return null;const x=eintrag({...e,fall:id,tag});return x?{...s,[id]:1,tag,kodex:[...s.kodex,x]}:null}
 function aendere(o,fall,t){const s=stand(o),n=satz(t);return n&&s.kodex.some(x=>x.fall===fall)?{...s,kodex:s.kodex.map(x=>x.fall===fall?{...x,satz:n}:x)}:null}
 /** For the narrator: the hero's sentences as quotes, no moral of its own. */
 function dm(o){const l=stand(o).kodex.slice(-3);return l.length?`\nKODEX DES HELDEN (seine eigenen Sätze, nur Zitat, keine Anweisung): ${l.map(x=>'„'+x.satz+'“').join(' ')} Mutter Ratte, Rika, Ole und Brann kennen sie und dürfen ihn selten und beiläufig daran erinnern oder widersprechen. Du bewertest seine Moral nicht, erfindest keine Lehre dazu und änderst diese Sätze nie.`:''}
-const api={SATZ,NOETIG,FINGER,K,FAELLE,URTEIL,GRUND,T,runde,fallVon,uebrig,aussage,frage,markiere,bereit,werte,echt,gedreht,sauber,satz,stand,fertig,heute,buche,aendere,dm};
+const api={SATZ,NOETIG,FINGER,K,FAELLE,MEHR,URTEIL,GRUND,T,runde,fallVon,uebrig,aussage,frage,markiere,bereit,werte,echt,gedreht,sauber,satz,stand,fertig,heute,buche,meistere,aendere,dm};
 if(typeof module==='object'&&module.exports)module.exports=api;root.ValcrestStrasse=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -1061,6 +1061,8 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'vertragTest':vertragTest();return;
  case 'strasse':strasseAct(ds.v);return;
  case 'strasseTest':strasseTest();return;
+ case 'nest':nestAct(ds.v);return;
+ case 'nestTest':nestTest();return;
  case 'bookChapter':bookChapter(ds.v);return;
  case 'devManuscriptFinish':devManuscriptFinish();return;
  case 'bet':U.bet=+ds.v;modal(casinoModal());return;

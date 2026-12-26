@@ -1025,6 +1025,7 @@ function devOffers(){if(!devIsHero()||S.combat)return[];const ok=S.mature;
   `<button class="opt" data-a="devPruegel" data-v="schleich"><span><b>Testaufgabe: Anschleichen</b><br><span class="small mute">admin_dev · unentdeckt in einen Kampf gehen</span></span></button>`,
   `<button class="opt" data-a="lampeTest"><span><b>Testaufgabe: Die siebte Lampe</b><br><span class="small mute">admin_dev · Nebengeschichte mit der Rektorin von vorn</span></span></button>`,
    `<button class="opt" data-a="vertragTest"><span><b>Testaufgabe: Der Vertrag mit der Tiefe</b><br><span class="small mute">admin_dev · nur als Novize; setzt Eldritch-Paktierer und Stufe 14</span></span></button>`,
+   `<button class="opt" data-a="nestTest"><span><b>Testaufgabe: Die Ratte im Nest</b><br><span class="small mute">admin_dev · nur als Gossenkind; setzt diese Lehre zurück</span></span></button>`,
    `<button class="opt" data-a="strasseTest"><span><b>Testaufgabe: Das Brot der Witwe</b><br><span class="small mute">admin_dev · nur als Gossenkind; beginnt die Lehren der Straße neu</span></span></button>`,
   `<button class="opt" data-a="devStufe"><span><b>Testaufgabe: Stufe wählen</b><br><span class="small mute">admin_dev · jetzt Stufe ${H().level}, mit allem, was ein Aufstieg bringt</span></span></button>`,
   `<button class="opt" data-a="rolleTest"><span><b>Testaufgabe: Ausweichrolle</b><br><span class="small mute">admin_dev · alle drei Stufen</span></span></button>`,
