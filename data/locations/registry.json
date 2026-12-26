@@ -76,7 +76,12 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
-      "revealMode": "initial"
+      "revealMode": "initial",
+      "sceneCandidates": [
+        "HK23-S07",
+        "HG23-S07",
+        "HN23-S07"
+      ]
     },
     {
       "id": "KRH-003",
@@ -104,7 +109,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
-      "revealMode": "story"
+      "revealMode": "story",
+      "sceneCandidates": [
+        "HK14-S01"
+      ]
     },
     {
       "id": "KRH-005",
@@ -117,7 +125,10 @@
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
-        "HK01-S01"
+        "HK01-S01",
+        "HK05-S05",
+        "HK07-S05",
+        "HK26-S01"
       ],
       "sceneTitleMatches": [
         "HK01-S01"
@@ -136,7 +147,14 @@
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
       "parentCandidate": "KRH-004",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "K04"
+      ],
+      "sceneCandidates": [
+        "HK08-S01",
+        "HK24-S01"
+      ]
     },
     {
       "id": "KRH-007",
@@ -164,7 +182,10 @@
         "K01"
       ],
       "parentCandidate": "KRH-004",
-      "revealMode": "secret"
+      "revealMode": "secret",
+      "questStepCandidates": [
+        "K01.2"
+      ]
     },
     {
       "id": "KRH-009",
@@ -177,7 +198,10 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "parentCandidate": "KRH-004",
-      "revealMode": "story"
+      "revealMode": "story",
+      "sceneCandidates": [
+        "HK03-S02"
+      ]
     },
     {
       "id": "KRH-010",
@@ -209,7 +233,10 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "parentCandidate": "KRH-004",
-      "revealMode": "story"
+      "revealMode": "story",
+      "sceneCandidates": [
+        "HK03-S04"
+      ]
     },
     {
       "id": "KRH-012",
@@ -241,7 +268,13 @@
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
-        "HK05-S01"
+        "HK05-S01",
+        "HK19-S01",
+        "HK19-S02",
+        "HK19-S03",
+        "HK23-S02",
+        "HG23-S02",
+        "HN23-S02"
       ],
       "sceneTitleMatches": [
         "HK05-S01"
@@ -408,7 +441,9 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
-        "HK08-S03"
+        "HK08-S03",
+        "HK12-S04",
+        "HK24-S02"
       ],
       "sceneTitleMatches": [
         "HK08-S03"
@@ -462,7 +497,10 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "parentCandidate": "KRH-002",
-      "revealMode": "story"
+      "revealMode": "story",
+      "sceneCandidates": [
+        "HK12-S01"
+      ]
     },
     {
       "id": "KRH-026",
@@ -528,7 +566,10 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "parentCandidate": "KRH-028",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "K06"
+      ]
     },
     {
       "id": "KRH-030",
@@ -541,7 +582,10 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "parentCandidate": "KRH-028",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "K06"
+      ]
     },
     {
       "id": "KRH-031",
@@ -553,7 +597,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questStepCandidates": [
+        "K04.4"
+      ]
     },
     {
       "id": "KRH-032",
@@ -565,7 +612,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "K10"
+      ]
     },
     {
       "id": "KRH-033",
@@ -757,7 +807,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "sceneCandidates": [
+        "HK08-S04"
+      ]
     },
     {
       "id": "KRH-049",
@@ -988,7 +1041,13 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
-      "revealMode": "initial"
+      "revealMode": "initial",
+      "sceneCandidates": [
+        "HK23-S04",
+        "HG23-S04",
+        "HN23-S03",
+        "HN03-S04"
+      ]
     },
     {
       "id": "ARK-011",
@@ -1002,7 +1061,8 @@
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
         "HN01-S01",
-        "HN09-S01"
+        "HN09-S01",
+        "HN25-S01"
       ],
       "sceneTitleMatches": [
         "HN01-S01"
@@ -1084,7 +1144,8 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
-        "HN03-S01"
+        "HN03-S01",
+        "HN19-S03"
       ],
       "sceneTitleMatches": [
         "HN03-S01"
@@ -1181,7 +1242,8 @@
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
         "HN01-S02",
-        "HN09-S02"
+        "HN09-S02",
+        "HN20-S02"
       ],
       "sceneTitleMatches": [
         "HN01-S02"
@@ -1201,7 +1263,10 @@
       "questCandidates": [
         "M02"
       ],
-      "revealMode": "story"
+      "revealMode": "story",
+      "sceneCandidates": [
+        "HN04-S03"
+      ]
     },
     {
       "id": "ARK-023",
@@ -1249,7 +1314,10 @@
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
         "HK10-S02",
-        "HN10-S01"
+        "HN10-S01",
+        "HK10-S03",
+        "HN10-S02",
+        "HN10-S03"
       ],
       "sceneTitleMatches": [
         "HK10-S02",
@@ -1285,7 +1353,11 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "parentCandidate": "ARK-010",
-      "revealMode": "story"
+      "revealMode": "story",
+      "sceneCandidates": [
+        "HN09-S04",
+        "HN20-S04"
+      ]
     },
     {
       "id": "ARK-028",
@@ -1388,7 +1460,8 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
-        "HN10-S05"
+        "HN10-S05",
+        "HN22-S02"
       ],
       "sceneTitleMatches": [
         "HN10-S05"
@@ -1406,7 +1479,8 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
-        "HN05-S03"
+        "HN05-S03",
+        "HN20-S03"
       ],
       "sceneTitleMatches": [
         "HN05-S03"
@@ -1499,7 +1573,8 @@
       "sceneCandidates": [
         "HN12-S03",
         "HN05-S04",
-        "HN08-S04"
+        "HN08-S04",
+        "HN25-S04"
       ],
       "sceneTitleMatches": [
         "HN12-S03"
@@ -1518,7 +1593,10 @@
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
       "parentCandidate": "ARK-010",
-      "revealMode": "district"
+      "revealMode": "district",
+      "sceneCandidates": [
+        "HK07-S04"
+      ]
     },
     {
       "id": "ARK-041",
@@ -1531,7 +1609,10 @@
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
       "parentCandidate": "ARK-010",
-      "revealMode": "district"
+      "revealMode": "district",
+      "sceneCandidates": [
+        "HN19-S02"
+      ]
     },
     {
       "id": "ARK-042",
@@ -1545,7 +1626,10 @@
       "questCandidates": [
         "M01"
       ],
-      "revealMode": "secret"
+      "revealMode": "secret",
+      "questStepCandidates": [
+        "M01.4"
+      ]
     },
     {
       "id": "ARK-043",
@@ -1570,7 +1654,10 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "revealMode": "secret"
+      "revealMode": "secret",
+      "questStepCandidates": [
+        "M07.5"
+      ]
     },
     {
       "id": "ARK-045",
@@ -1597,7 +1684,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "M09"
+      ]
     },
     {
       "id": "ARK-047",
@@ -1651,7 +1741,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "M02"
+      ]
     },
     {
       "id": "ARK-051",
@@ -1979,7 +2072,8 @@
         "HG01-S05",
         "HG05-S03",
         "HG08-S03",
-        "HG12-S01"
+        "HG12-S01",
+        "HG20-S01"
       ],
       "sceneTitleMatches": [
         "HG01-S05",
@@ -1988,7 +2082,10 @@
         "HG12-S01"
       ],
       "visibility_basis": "Story title or quest confirms place; no general access granted. District placement remains provisional.",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "G04"
+      ]
     },
     {
       "id": "MES-002",
@@ -2001,7 +2098,8 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
-        "HG12-S02"
+        "HG12-S02",
+        "HG26-S02"
       ],
       "sceneTitleMatches": [
         "HG12-S02"
@@ -2078,7 +2176,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "M06"
+      ]
     },
     {
       "id": "MES-008",
@@ -2090,7 +2191,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "M06"
+      ]
     },
     {
       "id": "MES-009",
@@ -2114,7 +2218,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questStepCandidates": [
+        "M06.11"
+      ]
     },
     {
       "id": "MES-011",
@@ -2137,7 +2244,10 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questStepCandidates": [
+        "M04.5"
+      ]
     },
     {
       "id": "MES-013",
@@ -2341,7 +2451,12 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "sceneCandidates": [
+        "HK23-S03",
+        "HG23-S03",
+        "HN23-S04"
+      ]
     },
     {
       "id": "MES-030",
@@ -2594,7 +2709,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "sceneCandidates": [
+        "HG14-S01"
+      ]
     },
     {
       "id": "GIL-015",
@@ -2625,7 +2743,8 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
-        "HG13-S01"
+        "HG13-S01",
+        "HG21-S01"
       ],
       "sceneTitleMatches": [
         "HG13-S01"
@@ -2642,7 +2761,11 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "G02",
+        "A01"
+      ]
     },
     {
       "id": "GIL-018",
@@ -3054,7 +3177,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "K03"
+      ]
     },
     {
       "id": "STE-009",
@@ -3066,7 +3192,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "K03"
+      ]
     },
     {
       "id": "STE-010",
@@ -3078,7 +3207,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questStepCandidates": [
+        "G10.4"
+      ]
     },
     {
       "id": "STE-011",
@@ -3089,7 +3221,10 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "A04"
+      ]
     },
     {
       "id": "STE-012",
@@ -3100,7 +3235,10 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "A01"
+      ]
     },
     {
       "id": "STE-013",
@@ -3111,7 +3249,10 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "A01"
+      ]
     },
     {
       "id": "STE-014",
@@ -3315,7 +3456,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "G10"
+      ]
     },
     {
       "id": "STE-031",
@@ -3434,7 +3578,12 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
-      "revealMode": "initial"
+      "revealMode": "initial",
+      "sceneCandidates": [
+        "HK23-S06",
+        "HG23-S06",
+        "HN23-S06"
+      ]
     },
     {
       "id": "KIR-005",
@@ -3458,7 +3607,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
-      "revealMode": "story"
+      "revealMode": "story",
+      "sceneCandidates": [
+        "HK17-S04"
+      ]
     },
     {
       "id": "KIR-007",
@@ -3509,7 +3661,10 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "parentCandidate": "KIR-006",
-      "revealMode": "story"
+      "revealMode": "story",
+      "sceneCandidates": [
+        "HK17-S03"
+      ]
     },
     {
       "id": "KIR-010",
@@ -3617,7 +3772,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "M09"
+      ]
     },
     {
       "id": "KIR-017",
@@ -3629,7 +3787,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "A05"
+      ]
     },
     {
       "id": "KIR-018",
@@ -3900,7 +4061,9 @@
         "HG06-S05",
         "HG08-S01",
         "HG09-S02",
-        "HG18-S03"
+        "HG18-S03",
+        "HG19-S03",
+        "HG26-S01"
       ],
       "questCandidates": [
         "G01"
@@ -3927,7 +4090,12 @@
       "visibility_basis": "existing district or story reference; placement pending",
       "sceneCandidates": [
         "HG01-S01",
-        "HG05-S01"
+        "HG05-S01",
+        "HG18-S04",
+        "HG26-S03",
+        "HK23-S05",
+        "HG23-S05",
+        "HN23-S05"
       ],
       "sceneTitleMatches": [
         "HG01-S01",
@@ -4021,7 +4189,11 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "sceneCandidates": [
+        "HG02-S01",
+        "HG06-S01"
+      ]
     },
     {
       "id": "GOS-008",
@@ -4075,7 +4247,10 @@
       "sceneTitleMatches": [
         "HG09-S03"
       ],
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "G08"
+      ]
     },
     {
       "id": "GOS-011",
@@ -4231,7 +4406,8 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
-        "HG10-S05"
+        "HG10-S05",
+        "HG20-S04"
       ],
       "sceneTitleMatches": [
         "HG10-S05"
@@ -4337,7 +4513,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "sceneCandidates": [
-        "HG17-S04"
+        "HG17-S04",
+        "HG25-S01"
       ],
       "sceneTitleMatches": [
         "HG17-S04"
@@ -4374,7 +4551,8 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
-        "HG18-S02"
+        "HG18-S02",
+        "HG19-S01"
       ],
       "sceneTitleMatches": [
         "HG18-S02"
@@ -4391,7 +4569,11 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "sceneCandidates": [
+        "HG16-S01",
+        "HG24-S01"
+      ]
     },
     {
       "id": "GOS-029",
@@ -4451,7 +4633,13 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "G05"
+      ],
+      "sceneCandidates": [
+        "HG20-S03"
+      ]
     },
     {
       "id": "GOS-035",
@@ -4749,7 +4937,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "R02"
+      ]
     },
     {
       "id": "HAF-010",
@@ -4766,7 +4957,7 @@
     {
       "id": "HAF-011",
       "name": "Verladehof",
-      "district": "hafen",
+      "district": "gildenring",
       "visibility": "public",
       "coordinates": null,
       "level": null,
@@ -4813,7 +5004,8 @@
       "source": "approved_conversation",
       "placement": "pending",
       "sceneCandidates": [
-        "HG03-S03"
+        "HG03-S03",
+        "HK02-S03"
       ],
       "sceneTitleMatches": [
         "HG03-S03"
@@ -4986,7 +5178,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "A02"
+      ]
     },
     {
       "id": "HAF-025",
@@ -5286,7 +5481,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "existing district or story reference; placement pending",
-      "revealMode": "district"
+      "revealMode": "district",
+      "questCandidates": [
+        "K09"
+      ]
     },
     {
       "id": "HAI-002",
@@ -5321,7 +5519,10 @@
       "level": null,
       "source": "approved_conversation",
       "placement": "pending",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questCandidates": [
+        "K09"
+      ]
     },
     {
       "id": "HAI-005",
@@ -5688,7 +5889,8 @@
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
       "sceneCandidates": [
-        "HG07-S01"
+        "HG07-S01",
+        "HG07-S05"
       ],
       "sceneTitleMatches": [
         "HG07-S01"
@@ -5795,7 +5997,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questStepCandidates": [
+        "A01.3"
+      ]
     },
     {
       "id": "TIE-013",
@@ -5818,7 +6023,10 @@
       "source": "approved_conversation",
       "placement": "pending",
       "visibility_basis": "V1.8 conservative design classification; not a grant of physical access",
-      "revealMode": "story"
+      "revealMode": "story",
+      "questStepCandidates": [
+        "A01.8"
+      ]
     },
     {
       "id": "TIE-015",

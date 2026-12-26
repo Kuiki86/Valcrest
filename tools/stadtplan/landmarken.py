@@ -551,7 +551,7 @@ def slums():
     stalls(GR['bruecke'], 11, [hx('#9a5a48'), hx('#b9a988'), hx('#6f7f83'), hx('#a08050')]); stalls(GR['lumpen'], 9, [hx('#8c7a68'), hx('#a0624a'), hx('#77808a')])
     circ(206, 760, 8.5, INK, .8); circ(206, 760, 5, INK, .4);
 LM.update({'GOS-004':(300,716),'GOS-037':(206,760),'GOS-050':(330,671),'GOS-002':(420,684)})
-big('GOS-030', 256, 742, 13, 10, 12, hx('#6f4f3a'), 2); big('GOS-033', 352, 752, 14, 9, -16, hx('#8c6a4c'), 2); big('GOS-001', 452, 742, 14, 11, 30, hx('#6b5a4c'), 2); big('GOS-041', 150, 820, 8, 8, 14, STONE, 5, extra=lambda x, y: spire(x, y, 3.8, hx('#6d6156'), 5)); big('GOS-043', 512, 826, 11, 11, 0, hx('#7d7468'), 3, extra=lambda x, y: dome(x, y, 5, hx('#6f8486')))
+big('GOS-030', 256, 742, 13, 10, 12, hx('#6f4f3a'), 2); big('GOS-033', 352, 752, 14, 9, -16, hx('#8c6a4c'), 2); big('GOS-001', 442.8, 679.5, 14, 11, 8, hx('#6b5a4c'), 2); big('GOS-041', 150, 820, 8, 8, 14, STONE, 5, extra=lambda x, y: spire(x, y, 3.8, hx('#6d6156'), 5)); big('GOS-043', 512, 826, 11, 11, 0, hx('#7d7468'), 3, extra=lambda x, y: dome(x, y, 5, hx('#6f8486')))
 TG = rrect(548, 764, 24, 22, 78); need(TG)
 @later
 def deepgate():
@@ -754,7 +754,7 @@ def _(x, y, w, d, rot, col):
     def rose(): disc(x, y+9-10.5, 3, hx('#55b4b8')); [seg(x, y-1.5, x+3*math.cos(a), y-1.5+3*math.sin(a), INK, .3) for a in np.arange(0, 6.2, .785)]; circ(x, y-1.5, 3, hx('#6f4a32'), .8); q = random.Random(5); [(fill(rrect(x+q.uniform(-14, 14), y-q.uniform(-2, 14), 2.4, 1.8, q.uniform(0, 90)), hx(q.choice(['#b87a45', '#77808a', '#6f4a32'])), .75)) for _ in range(12)]
     put(y+9.4, rose)
 BAU['MES-019'] = lambda x, y, w, d, rot, col: [wing(x-8+k*8, y, 12, 7.6, 94, 8, 4, hx('#6f747a'), wall=BE) for k in (0, 1, 2)]
-for i_ in ('GOS-030', 'GOS-033', 'GOS-001'): BAU[i_] = bh(6, 6, 1, HO, True)
+for i_ in ('GOS-030', 'GOS-033', 'GOS-001'): BAU[i_] = bh(6, 6, 1, HO, i_ != 'GOS-001')      # no chimney through the bridge
 BAU['GOS-041'] = lambda x, y, w, d, rot, col: eckturm(x, y, 7, 15, 9, hx('#5f5348'), wall=HO, rot=8)
 BAU['GOS-043'] = lambda x, y, w, d, rot, col: turm(x, y, 6.4, 9, 0, col, top='flat', wall=hx('#9c9486'))
 FH = hx('#d2bfa0')
