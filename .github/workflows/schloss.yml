@@ -8,6 +8,7 @@ on:
       - 'tests/siebte-lampe-browser.cjs'
       - 'tests/vertrag-browser.cjs'
       - 'tests/admin-stufe-browser.cjs'
+      - 'tests/schneiderin-browser.cjs'
       - 'data/rc11-rules.js'
       - 'data/app/**'
       - 'index.html'
@@ -49,6 +50,7 @@ jobs:
           node tests/siebte-lampe-browser.cjs
           node tests/vertrag-browser.cjs
           node tests/admin-stufe-browser.cjs
+          node tests/schneiderin-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -58,3 +60,4 @@ jobs:
             test-results/siebte-lampe
             test-results/vertrag
             test-results/admin-stufe
+            test-results/schneiderin
