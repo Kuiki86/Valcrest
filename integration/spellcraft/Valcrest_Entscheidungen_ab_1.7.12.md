@@ -2171,6 +2171,16 @@ Vom Umsetzer gewählt, bitte prüfen: Beutewerte, Fahndung, ein Versuch am Tag, 
 
 Tests: `data/schloss/schloss.test.mjs`, `schloss-browser.cjs`, `schloss-welt.cjs`, `taschendiebstahl-browser.cjs`.
 
+## 173 · Die Rüstungsklasse steht an jedem Stück (26.12.2026, Autor 12:56: „Die rk jeder rüstung und die der Schilde sollten bei den infos des items stehgn“)
+
+- **Rechnung (unverändert):** 10 + Geschick + beste Rüstung + bester Schild + Stufe + weitere Boni. Mehrere Rüstungen addieren sich nicht.
+- **Gegenstandsinfo:** Jede Rüstung und jeder Schild nennt seine RK, auch +0. Eine Verstärkung (Seltenheit, „der Wacht“) wird getrennt ausgewiesen, ein zerstörtes Stück als unwirksam. Bisher fehlte die Zeile bei allen Stücken mit Grundwert 0, sogar wenn eine Verstärkung wirkte.
+- **Held und Rucksack:** Die Gesamt-RK zeigt ihre Teile, zum Beispiel „12 = 10 Grundwert + 2 Geschick + 0 Novizengewand“.
+- **Rundung:** Der Schildbonus von 10 % konnte Nachkommastellen ergeben. Die Anzeige rundet auf; am Trefferwurf ändert das nichts.
+- **Offen:** 23 seltene Rüstungen (IX-B02 bis B24) haben Grundwert 0, auch die schweren Panzer.
+
+Test: `ausweichrolle-browser.cjs`.
+
 ## 158 · Treppen, Rampen und Leitern in der Schrägsicht des Felds (25.12.2026, Autor 00:05 und 06:57)
 
 - 20 eigene Bilder (Treppe, Rampe, Leiter), in Blender modelliert und mit genau der Projektion des Kampffelds gerendert. Farbe und Kontrast sind an die Podeste angeglichen.

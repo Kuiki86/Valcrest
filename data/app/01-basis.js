@@ -535,7 +535,7 @@ function M(){if(U.inR&&U.mc)return U.mc;const m={praek:0,wEl:[],procs:[],elRes:{
  const p=placed.map(vcRC11InventoryItem);
  const sy=VC_RC11.inventorySynergies(p,COLS,S.inv.rows);addFx(m,sy.fx,'RC11 inventory');m.rc11Flags=sy.flags;m.rc11Network=VC_RC11.hexNetwork(p);m.rc11HexItems=p;if(m.rc11Network.distinct)m.init+=2;for(const [u,n] of Object.entries(sy.weaponFlat))if(m.wpn[u])m.wpn[u].dmg+=n;
  }
- m.ac+=bestA+bestS;for(const u in m.wpn)m.wpn[u].g0=m.wpn[u].dmg;m.sd0=m.spellDice;
+ m.rkRuestung=bestA;m.rkSchild=bestS;m.ac+=bestA+bestS;for(const u in m.wpn)m.wpn[u].g0=m.wpn[u].dmg;m.sd0=m.spellDice;
  for(const it of placed){const sh=shapeOf(it);for(const s of sh.stars){const X=it.x+s.c[0],Y=it.y+s.c[1],key=X+','+Y,o=g[key];const on=!!(o&&o.uid!==it.uid&&IT[o.def].tags.includes(s.tag));if(X>=0&&Y>=0&&X<COLS&&Y<S.inv.rows)m.stars[key]=m.stars[key]||on;if(on){if(s.b.spell)m.spellDice+=s.b.spell;if(m.wpn[o.uid]){if(s.b.dmg)m.wpn[o.uid].dmg+=s.b.dmg;if(s.b.el)m.wpn[o.uid].el=s.b.el}}}}
  const adj=(a,b)=>{const A=shapeOf(a).cells.map(([x,y])=>[a.x+x,a.y+y]);const B=new Set(shapeOf(b).cells.map(([x,y])=>(b.x+x)+','+(b.y+y)));return A.some(([x,y])=>B.has((x+1)+','+y)||B.has((x-1)+','+y)||B.has(x+','+(y+1))||B.has(x+','+(y-1)))};
  m.synOk={};for(const it of placed){if(!it.syn)continue;const ok=placed.some(o=>o!==it&&IT[o.def].tags.includes(it.syn.tag)&&adj(it,o));m.synOk[it.uid]=ok;if(ok){if(it.syn.fx==='dmg'){if(m.wpn[it.uid])m.wpn[it.uid].dmg+=1}else addFx(m,SYNFX[it.syn.fx][1],IT[it.def].n)}}
@@ -569,7 +569,12 @@ function M(){if(U.inR&&U.mc)return U.mc;const m={praek:0,wEl:[],procs:[],elRes:{
  deepFx(m);
  /*G3a*/if(S&&S.inv)m.elPct.feuer=(m.elPct.feuer||0)+coalPct();for(const e in m.elPct)m.elPct[e]=Math.min(999,m.elPct[e]);m.dodge=Math.min(35,m.dodge);m.condRes=Math.min(75,m.condRes);for(const w in m.wcDouble)m.wcDouble[w]=Math.min(.4,m.wcDouble[w]);m.regen=Math.min(m.regen,3+Math.floor(H().level/4));m.thorns=Math.min(m.thorns,4+Math.floor(H().level/2));
  if(U.inR)U.mc=m;return m}
-const AC=m=>{const c=S.combat,ctx=c?{previousTurnMoved:c.round>1&&c.moved0!=null?Boolean(c.moved0):undefined,adjacentEnemies:c.g?c.en.filter(e=>e.hp>0&&dHero(e)<=1).length:undefined}:{};return 10+md(H().st.GES)+(m||M()).ac+Math.floor(H().level/5)+(H().origin==='novize'?Math.floor(H().level/6):0)+(globalThis.VC_RC11?.armorContext(S.inv.items,ctx).ac||0)};
+const AC=m=>{const c=S.combat,ctx=c?{previousTurnMoved:c.round>1&&c.moved0!=null?Boolean(c.moved0):undefined,adjacentEnemies:c.g?c.en.filter(e=>e.hp>0&&dHero(e)<=1).length:undefined}:{};return Math.ceil(10+md(H().st.GES)+(m||M()).ac+Math.floor(H().level/5)+(H().origin==='novize'?Math.floor(H().level/6):0)+(globalThis.VC_RC11?.armorContext(S.inv.items,ctx).ac||0)-1e-9)};
+/** Where the armour class comes from, as [label, value]; the values add up to AC(m). Only the best armour and the best shield count. */
+function rkTeile(m=M()){const traegt=k=>S.inv.items.filter(i=>i.placed&&i.dur!==0&&IT[i.def]?.k===k).sort((a,b)=>rkVon(b)-rkVon(a))[0],r=traegt('ruestung'),s=traegt('schild'),stufe=Math.floor(H().level/5)+(H().origin==='novize'?Math.floor(H().level/6):0);
+ const t=[['Grundwert',10],['Geschick',md(H().st.GES)],[r?itemName(r):'keine Rüstung',m.rkRuestung||0]];if(s)t.push([itemName(s),Math.ceil((m.rkSchild||0)-1e-9)]);if(stufe)t.push(['Stufe',stufe]);const rest=AC(m)-t.reduce((a,x)=>a+x[1],0);if(rest)t.push(['weitere Boni',rest]);return t}
+const rkVon=it=>(IT[it.def].ac||0)+(it.bonus?.ac||0);
+const rkZeile=m=>`${AC(m)} = `+rkTeile(m).map(([n,v],i)=>`${i?(v<0?' − ':' + '):''}${Math.abs(v)} ${n}`).join('');
 const mast=k=>{const x=(H().mast||{})[k];return x?x.lvl:0};
 function mastXP(k,n,ch){const h=H();h.mast=h.mast||{};const x=h.mast[k]||(h.mast[k]={lvl:0,xp:0});x.xp+=n;while(x.xp>=(x.lvl+1)*20){x.xp-=(x.lvl+1)*20;x.lvl++;const t=`Meisterschaft ${WCL[k]} Stufe ${x.lvl}`;toast(t);ch&&ch.push([t,1])}}
 /*B5*/const echoBase=()=>3+Math.floor((H().level-1)/10)+(H().echoBonus||0);
