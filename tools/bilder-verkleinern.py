@@ -24,6 +24,7 @@ FIGUREN |= {f[:-5] + '2.webp' for f in FIGUREN if f.startswith('img/char_robe_')
 FIGUREN |= {f'img/char_gar_{n:02d}_{m}.webp' for n in range(1, 17) for m in ('w', 'w2')}  # tools/figuren/fest.py
 FIGUREN |= {f'img/{os.path.basename(f)}' for f in glob.glob('img/char_*_w3.webp')}  # third heroine, tools/figuren/dritte.py
 FIGUREN |= {f'img/char_silberornat_{m}.webp' for m in ('m', 'w', 'w2')}  # tools/figuren/ornat.py
+FIGUREN |= {f'img/{os.path.basename(f)}' for m in ('rc11_b*', 'robe_*_[nam]', 'gar_*') for f in glob.glob(f'img/char_{m}_m.webp')}  # the man, tools/figuren/mann.py and mannroben.py
 
 
 def psnr(a, b):

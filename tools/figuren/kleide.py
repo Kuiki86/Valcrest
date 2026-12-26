@@ -12,7 +12,7 @@ def haarsaum(im,tief=16,hellste=None):
     b=cv2.GaussianBlur(np.where(z,a*np.clip(1-(w-.25)/.5,0,1),a)/255,(0,0),2.2*f);na=np.where(z,np.minimum(a,255*np.clip((b-.40)/.32,0,1)),a)
     _,l,s,_=cv2.connectedComponentsWithStats((na>40).astype(np.uint8),connectivity=8);q[...,3]=np.where(z&(l!=s[1:,4].argmax()+1),0,na);return Image.fromarray(q,'RGBA')
 def lade(name,gross=True):
-    im=Image.open(f'{R}/img/{name}.webp').convert('RGBA')
+    im=Image.open(f'{HIER}/vorlagen/{name}.webp' if name[:5]=='lang_' else f'{R}/img/{name}.webp').convert('RGBA') # lang_: the man before his neck was shortened, still the cut of older garments
     return im.resize((B,H),Image.LANCZOS) if gross and im.size!=(B,H) else im
 def maske(polys,weich=1.0):
     m=np.zeros((H*2,B*2),np.uint8)
@@ -96,6 +96,8 @@ if __name__=='__main__':
     from fest import FEST
     from dritte import DRITTE
     from ornat import ORNAT
-    JOBS={**JOBS,**ROBEN,**EINFACH,**ZWEITE,**FEST,**DRITTE,**ORNAT}
+    from mann import MANN
+    from mannroben import SCHULROBEN,FESTMANN
+    JOBS={**JOBS,**ROBEN,**EINFACH,**ZWEITE,**FEST,**DRITTE,**ORNAT,**MANN,**SCHULROBEN,**FESTMANN}
     aus=os.environ.get('AUS','/tmp/kl')
     for n in [a for a in sys.argv[1:] if a[0]!='-'] or JOBS:mache(dict(JOBS[n],name=n),aus)
