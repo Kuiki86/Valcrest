@@ -2520,3 +2520,17 @@ Test: `nest.test.cjs`, `nest-browser.cjs`.
 Selbst festgelegt (bitte prüfen): alle Texte und die acht Namen (Tjark, Enno, Merle, Knut, Utz, Silka, Adda, Levin), die Zahlen für das Misstrauen, Täuschung als Fertigkeit.
 
 Test: `luege.test.cjs`, `luege-browser.cjs`.
+
+## 181 · Schattengang: das Schleichspiel bei Krähe Lin (26.12.2026, Autor 15:16: „geschicklichkeit und schleichen(thief oder splinter cell oder metal gear recherchieren)“, 22:27: „ja“)
+
+- **Spiel:** Drei Räume in der schrägen Sicht der Kampfkarte. Der Finger zieht die Figur: kurz heißt schleichen, weit heißt gehen. Am Rechner schleichen die Pfeiltasten, mit der Umschalttaste geht die Figur.
+- **Raum I, Laternenhof:** nur Licht. Kisten werfen echte Schatten; der kräftige Teil des Sichtkegels zeigt, wo die Wache den Helden sehen würde. **Raum II, dunkler Kai:** nur Geräusche. Stroh ist leise, Bohlen knarren, Schutt ist laut; ein Kreis zeigt vorher, wie weit der Schritt zu hören ist, und der Schmiedehammer deckt ihn. **Raum III, Lagerhaus:** beides. Der Held bringt einer Frau mit Fieber Medizin.
+- **Entdeckt heißt nicht verloren:** Die Wache stutzt, sucht dort, wo sie zuletzt etwas bemerkt hat, und geht wieder auf ihre Runde. Erst wenn sie den Helden erreicht, beginnt der Raum neu. Niemand wird niedergeschlagen.
+- **Hilfen:** Überblick mit angehaltener Zeit und den Wegen der Wachen, zwei Steine zum Ablenken, nach dem zweiten Fehlversuch zeichnet Lin einen Weg vor. Wer nicht spielen will, würfelt wie bisher.
+- **Immer schaffbar:** Ein Löser findet in jedem Raum, auch gespiegelt, einen Weg ganz ohne Verdacht; der Test geht ihn mit denselben Regeln ab. Kein Zufall im Raum.
+- **Belohnung** wie bei der gewürfelten Lektion: eine am Tag, 90 Minuten, drei Lektionen bringen den Trick (Heimlichkeit +2) und 40 EP. Dazu je Raum ein Eintrag unter „Wissen“: Nachtsehen, Lärm überdeckt Lärm, Schall und Abstand. Danach Üben ohne Belohnung.
+- **Bilder:** nur vorhandene: Böden und Gegenstände der Kampfkarte, Fass und Kiste der Ausweichrolle, die Porträts der Wache und die eigene Figur. Stroh, Licht und Schatten zeichnet das Spiel.
+
+Selbst festgelegt (bitte prüfen): die drei Räume und ihre Texte, Geschwindigkeiten und Hörweiten, zwei Steine, der Weg nach dem zweiten Fehlversuch.
+
+Test: `schatten.test.mjs`, `schatten-browser.cjs`.
