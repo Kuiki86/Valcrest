@@ -39,7 +39,8 @@ const FAELLE=F([
   wissen:F({t:'Das Heinz-Dilemma',x:'Der Psychologe Lawrence Kohlberg fragte Menschen, ob ein Mann ein Medikament für seine kranke Frau stehlen darf. Ihn interessierte weniger die Antwort als die Begründung.'})})]);
 const URTEIL=F(['recht','grau','falsch']);
 /* Weitere Lehren mit eigener Gassenfrage. Gespeichert wird nur, dass sie gemeistert sind (1), dazu der Satz im Kodex. */
-const MEHR=F({nest:F({n:'Die Ratte im Nest',urteil:F({jagen:'Ich sage es allen. Die Ratte muss gehen.',geben:'Eine zweite Chance, aber nur, wenn sie es wiedergutmacht.',schweigen:'Ich behalte es für mich und passe auf.'})})});
+const MEHR=F({nest:F({n:'Die Ratte im Nest',urteil:F({jagen:'Ich sage es allen. Die Ratte muss gehen.',geben:'Eine zweite Chance, aber nur, wenn sie es wiedergutmacht.',schweigen:'Ich behalte es für mich und passe auf.'})}),
+ luege:F({n:'Die gute Lüge',urteil:F({wahrheit:'Ich gebe es zu, auch wenn es mich trifft.',decken:'Ich erfinde noch etwas, damit niemand dafür büßt.',gehen:'Ich gehe. Es war für eine gute Sache.'})})});
 const GRUND=F({
  folgen:F({n:'Weil sonst jemand leidet.',satz:'Ich sehe zuerst nach, wem es wehtut.'}),
  regel:F({n:'Weil es Dinge gibt, die man tut oder lässt.',satz:'Manches tue ich nicht, auch wenn es mir nützt.'}),

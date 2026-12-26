@@ -10,6 +10,7 @@ on:
       - 'tests/vertrag-browser.cjs'
       - 'tests/strasse-browser.cjs'
       - 'tests/nest-browser.cjs'
+      - 'tests/luege-browser.cjs'
       - 'tests/admin-stufe-browser.cjs'
       - 'tests/schneiderin-browser.cjs'
       - 'data/rc11-rules.js'
@@ -39,7 +40,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test data/schloss/schloss.test.mjs data/lampe/lampe.test.cjs data/vertrag/vertrag.test.cjs data/strasse/strasse.test.cjs data/strasse/nest.test.cjs
+      - run: node --test data/schloss/schloss.test.mjs data/lampe/lampe.test.cjs data/vertrag/vertrag.test.cjs data/strasse/strasse.test.cjs data/strasse/nest.test.cjs data/strasse/luege.test.cjs
       - run: node --test tests/schloss-welt.cjs
       - run: node tests/app-files.cjs
       - run: npm install --no-save --no-package-lock playwright@1.58.2
@@ -54,6 +55,7 @@ jobs:
           node tests/vertrag-browser.cjs
           node tests/strasse-browser.cjs
           node tests/nest-browser.cjs
+          node tests/luege-browser.cjs
           node tests/admin-stufe-browser.cjs
           node tests/schneiderin-browser.cjs
       - uses: actions/upload-artifact@v4
@@ -66,5 +68,6 @@ jobs:
             test-results/vertrag
             test-results/strasse
             test-results/nest
+            test-results/luege
             test-results/admin-stufe
             test-results/schneiderin

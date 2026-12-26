@@ -1497,6 +1497,8 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
 .libshelf{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 4px}
 body:has(.folio-reader[data-folio-layout]) #modal{z-index:28}
 .lampe-uhr{position:relative;margin:0 0 10px;padding:7px 12px;border:1px solid #a98a4a;border-radius:8px;overflow:hidden}.lampe-uhr i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#6d5423,#a8823a);opacity:.55}.lampe-uhr span{position:relative}
+.luege .nest-ort{object-position:30% 70%;filter:brightness(.7)}.luege .nest-kopf img{filter:sepia(.18) saturate(.92)}.luege .nest-kopf.fragt img{border-color:#fff0bd;box-shadow:0 0 0 2px #1a1208,0 0 18px #ffd98a}.luege .nest-kopf.v1 img{border-color:#e8a33d}.luege .nest-kopf.v2 img,.luege .nest-kopf.v3 img{border-color:#e0372f;box-shadow:0 0 0 2px #1a1208,0 0 14px #ff4a3c}.luege .nest-kopf em{letter-spacing:1px;font-size:11px}.luege-frage{margin:0 0 8px;padding:9px 12px;border-left:3px solid var(--gold);background:#0002;line-height:1.4;font-size:16px}.luege-frage b{color:var(--gold)}.luege-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px;padding:0;list-style:none}.luege-plan li{padding:6px 4px;text-align:center;border:1px dashed #7a5522;border-radius:9px;font-size:12px;line-height:1.3;color:var(--mute);overflow-wrap:anywhere}.luege-plan .da{border-style:solid;border-color:var(--gold);color:var(--ink)}.luege-plan b{display:block;color:var(--gold)}.luege-leute{display:grid;gap:6px;margin:0 0 10px;padding:0;list-style:none}.luege-leute li{display:flex;gap:10px;align-items:center;line-height:1.3}.luege-leute img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid #c99a48}.luege-leer{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}.luege-leer button{min-height:46px;margin:0;font-size:13px;padding:6px}
+@media(min-width:760px){.luege-leute{grid-template-columns:1fr 1fr}}
 .nest-buehne{position:relative;aspect-ratio:16/11;border-radius:14px;overflow:hidden;border:1px solid var(--gold);box-shadow:inset 0 0 0 1px #000a,0 6px 22px #000a;margin:0 0 10px;isolation:isolate;background:#0b0d14}.nest-ort{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:brightness(.62) saturate(1.05)}.nest-buehne::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 70%,#0000 45%,#05070dcc 100%)}.nest-glut{position:absolute;left:50%;top:78%;width:64%;aspect-ratio:1.7;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#ffb45c88,#e8702a44 45%,#0000);mix-blend-mode:screen;animation:nestGlut 2.8s ease-in-out infinite}@keyframes nestGlut{0%,100%{opacity:.75}35%{opacity:1}60%{opacity:.68}80%{opacity:.92}}
 .nest-buehne svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.nest-buehne path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}.nest-buehne .schatten{stroke:#0009;stroke-width:5}.nest-buehne .faden{stroke:#b3202c;stroke-width:3}.nest-buehne .licht{stroke:#ff8f7e;stroke-width:1;stroke-dasharray:2 4}.nest-buehne .alt{opacity:.38}.nest-nagel{position:absolute;z-index:3;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#fff2c4,#d9a441 45%,#6b4312);box-shadow:0 1px 4px #000}
 .nest-feuer{position:absolute;z-index:2;left:50%;top:70%;width:15%;max-width:96px;aspect-ratio:.75;transform:translate(-50%,-50%);background:url(img/fxa_st_burning.webp) 0 0/1500% 100% no-repeat;animation:nestFeuer 1.2s steps(14) infinite;filter:drop-shadow(0 0 10px #ff9a3c)}@keyframes nestFeuer{to{background-position:100% 0}}
@@ -1842,6 +1844,7 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/vertrag/vertrag.js" data-vc-release-source></script>
 <script src="data/strasse/strasse.js" data-vc-release-source></script>
 <script src="data/strasse/nest.js" data-vc-release-source></script>
+<script src="data/strasse/luege.js" data-vc-release-source></script>
 <script src="data/pz.js" data-vc-release-source></script>
 <script src="data/dm-v2-shadow.js" data-vc-release-source></script>
 <script src="data/dm-v2-sip.js" data-vc-release-source></script>
@@ -1891,6 +1894,7 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/app/08n-strasse.js" data-vc-release-source></script>
 <script src="data/app/08o-schneiderin.js" data-vc-release-source></script>
 <script src="data/app/08p-nest.js" data-vc-release-source></script>
+<script src="data/app/08q-luege.js" data-vc-release-source></script>
 <script src="data/app/09-start.js" data-vc-release-source></script>
 </body>
 </html>
