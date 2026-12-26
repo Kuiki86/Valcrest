@@ -18,8 +18,12 @@ const {chromium}=require('playwright');
   await page.evaluate(()=>{window.__dm=[];tutOpen=()=>{};dm=a=>{__dm.push(a)};newGame({name:'Aria',gender:'w',origin:'knappe',mature:true,look:1,st:{STR:14,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[]});closeModal();S.npcs.Mira={rel:60,role:'Schankwirtin',note:'spöttisch'};S.scene={loc:S.loc,ort:'Schankraum',anw:[{wer:'Mira'}]};S.talk=null;S.pending=null;U.view='story';U.busy=false;render()});
   assert.equal(await page.evaluate(()=>fskReady()),false,'Vorgabe: aus');
   const fits=async n=>assert.deepEqual(await page.evaluate(()=>{const w=innerWidth;return[...document.querySelectorAll('#modal.on .box *,#app button,#app .card')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>w+1||r.left<-1)&&!e.closest('option,select')}).map(e=>e.outerHTML.slice(0,90))}),[],width+' '+n);
-  await page.evaluate(()=>{modal(fskModal());fskhLoad()});await page.getByText('2 passende Modelle gerade verfügbar.').waitFor();await fits('AI Horde');
-  assert.match(await page.locator('#fskhModelIn').innerText(),/MeroMero.*NSFW, Heretic, Uncensored/);assert.equal(await page.locator('[data-a="fskhBench"]').count(),0);
+  await page.evaluate(()=>{modal(fskModal());fskhLoad()});await page.getByText('Der Erzähler ist bereit.').waitFor();await fits('Spieler');
+  // Spieler sehen weder Anbieter noch Modell; nur der Datenschutzhinweis nennt, wohin der Text geht
+  assert.equal(await page.locator('#fskhModelIn,#fskhLenIn,[data-a="fskhBench"]').count(),0);assert.doesNotMatch(await page.locator('#mbox').innerText(),/RPBizkit|MeroMero|NSFW|Token/);assert.match(await page.locator('#mbox').innerText(),/Datenschutz:[^]*laut AI Horde/);
+  assert.deepEqual(await page.evaluate(()=>[...Object.values(FSKH_RC),'Keine Verbindung zur AI Horde.','Der Auftrag ist bei der AI Horde abgelaufen.','Der Rechner der AI Horde hat den Text verworfen.','Das Modell hat leer geantwortet. Wähle ein anderes Modell.'].map(fskText).filter(x=>/Horde|Modell/.test(x))),[]);
+  await page.evaluate(()=>{S.hero.name=DEV_NAME;modal(fskModal())});await page.getByText('2 passende Modelle gerade verfügbar.').waitFor();await fits('AI Horde');
+  assert.match(await page.locator('#fskhModelIn').innerText(),/MeroMero.*NSFW, Heretic, Uncensored/);assert.equal(await page.locator('[data-a="fskhBench"]').count(),1);await page.evaluate(()=>{S.hero.name='Aria';modal(fskModal())});
   if(process.env.SHOT)await page.locator('#mbox').screenshot({path:process.env.SHOT+width+'.png'});
   await page.locator('#fskOn').check();await page.locator('[data-a="fskSave"]').click();assert.match(await page.locator('#mbox').innerText(),/volljährig bist/);
   await page.locator('#fskOn').check();await page.locator('#fskAge').check();await page.locator('[data-a="fskSave"]').click();assert.equal(await page.evaluate(()=>fskReady()),true);
@@ -30,7 +34,7 @@ const {chromium}=require('playwright');
   // Ein Antwortknopf mit gelungener Verführung öffnet die Szene; danach gehört auch Alltägliches dem 18+-Erzähler.
   hang=false;await page.evaluate(()=>{__dm.length=0;U.fskFail=null;S.opts=[{t:'Ich verführe Mira',c:null}];render()});await page.locator('[data-a="opt"]').first().click();
   await page.locator('.story').getByText('Mira lacht leise am Kamin.').waitFor();await fits('Szene');assert.equal(await page.locator('[data-a="opt"]').count(),0);
-  const rot=await page.evaluate(()=>{const e=document.querySelector('.story .ent.fsk');return{bg:getComputedStyle(e).backgroundImage,tag:e.querySelector('.fsk-tag').textContent,n:document.querySelectorAll('.story .ent.fsk').length}});assert.match(rot.bg,/94, 16, 39/);assert.equal(rot.tag,'18+ · AI Horde');assert.equal(rot.n,1);
+  const rot=await page.evaluate(()=>{const e=document.querySelector('.story .ent.fsk');return{bg:getComputedStyle(e).backgroundImage,tag:e.querySelector('.fsk-tag'),text:e.innerText,n:document.querySelectorAll('.story .ent.fsk').length}});assert.match(rot.bg,/94, 16, 39/);assert.equal(rot.tag,null);assert.doesNotMatch(rot.text,/Horde|RPBizkit|18\+/);assert.match(await page.evaluate(()=>{S.hero.name=DEV_NAME;render();const x=document.querySelector('.story .ent.fsk').innerText;S.hero.name='Aria';render();return x}),/18\+ · AI Horde[^]*RPBizkit/);assert.equal(rot.n,1);
   if(process.env.SHOT){await page.locator('.story .ent.fsk').scrollIntoViewIfNeeded();await page.screenshot({path:process.env.SHOT+width+'-szene.png'})}
   await page.locator('#free').fill('Ich lächle sie an');await page.locator('[data-a="free"]').click();await page.waitForFunction(()=>!U.busy&&S.log.filter(e=>e.who==='fsk').length===2);
   assert.equal(await page.evaluate(()=>__dm.length),0);

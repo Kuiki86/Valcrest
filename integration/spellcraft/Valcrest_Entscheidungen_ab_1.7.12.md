@@ -2171,6 +2171,15 @@ Vom Umsetzer gewählt, bitte prüfen: Beutewerte, Fahndung, ein Versuch am Tag, 
 
 Tests: `data/schloss/schloss.test.mjs`, `schloss-browser.cjs`, `schloss-welt.cjs`, `taschendiebstahl-browser.cjs`.
 
+## 179 · Anbieter und Modell des 18+-Erzählers sieht nur admin_dev (26.12.2026, Autor 18:00: „das nur beim admin anzeigen für normalle spieler nicht“)
+
+- **Geschichte:** Die Zeilen „18+ · AI Horde“ über und Anbieter, Modell und Erzählweise unter der Szene erscheinen nur bei admin_dev, auch in alten Spielständen. Das bordeauxrote Feld bleibt.
+- **Einstellungen und Meldungen:** Modellauswahl, Tokenlänge und Modellvergleich nur bei admin_dev. Alle anderen sehen, ob der Erzähler bereit ist, und lesen „Erzähldienst“.
+- **Fehlt ein früher gewähltes Modell**, wählt das Spiel bei Spielern selbst eines, weil sie die Auswahl nicht sehen.
+- **Datenschutzhinweis:** Er nennt weiterhin allen, dass fremde Rechner der AI Horde den Text verarbeiten.
+
+Tests: `fsk-ai-horde.cjs`, `fsk-ai-horde-browser.cjs`.
+
 ## 158 · Treppen, Rampen und Leitern in der Schrägsicht des Felds (25.12.2026, Autor 00:05 und 06:57)
 
 - 20 eigene Bilder (Treppe, Rampe, Leiter), in Blender modelliert und mit genau der Projektion des Kampffelds gerendert. Farbe und Kontrast sind an die Podeste angeglichen.

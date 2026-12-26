@@ -38,7 +38,7 @@ const jobs=()=>net.filter(x=>x.u.endsWith('chat/async')),dels=()=>net.filter(x=>
  assert.equal(api.fskhPlan(l,3200,3000).tokens,3200);cfg({hlen:1024});assert.equal(api.fskhPlan(l,3200,3000).tokens,1024);cfg({hmodel:'k/Magnum-12B'});assert.equal(api.fskhPlan(l,3200,3000).tokens,2048);
  assert.equal(api.fskhModelsOf(workers,[{name:'k/RPBizkit-Gemma4-v2-26B',eta:400}])[0].name,'k/Magnum-12B');
  cfg({});assert.deepEqual([...api.fskhPlan(l,2400,3000,'k/Magnum-12B').pick.map(x=>x.name)],['k/Magnum-12B'],'laufende Szene bleibt bei ihrem Modell');
- assert.throws(()=>api.fskhPlan([],2400,3000),e=>/kein passendes Modell/.test(e.message));cfg({hmodel:'weg'});assert.throws(()=>api.fskhPlan(l,2400,3000),e=>/nicht angeboten/.test(e.message));
+ assert.throws(()=>api.fskhPlan([],2400,3000),e=>/kein passendes Modell/.test(e.message));cfg({hmodel:'weg'});{const n=ctx.S.hero.name;ctx.S.hero.name='admin_dev';assert.throws(()=>api.fskhPlan(l,2400,3000),e=>/nicht angeboten/.test(e.message));ctx.S.hero.name='Aldo';assert.ok(api.fskhPlan(l,2400,3000).pick.length,'ohne sichtbare Auswahl springt die Automatik ein');ctx.S.hero.name=n}
  // Ganzer Ablauf: anonym, Warteschlange, Szene, saubere Zusammenfassung; nichts geht an OpenRouter.
  cfg({});reset();script=[{done:false,queue_position:3,wait_time:12},{done:false,processing:1},done('Szene.\n'+api.FSK_SPLIT+'\nEin schöner Abend.')];
  let p=api.fskStart('Mira','am Kamin');assert.equal(ctx.U.busy,true);assert.match(api.fskWaitBar(),/data-a="fskCancel"/);await p;
