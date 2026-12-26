@@ -321,6 +321,24 @@ def verladehof():
     for v in (-6.5, 7): crane(*T(7, v), 10+v)
     random.setstate(st)
 verladehof()
+# dig site in the academy grounds: wet clay, a shaft under boards, windlass, rubble, all behind a site fence (HN11-S01)
+def grabung(X=787.4, Y=209.5):
+    st = random.getstate(); random.seed(17); c.save(); c.translate(X, Y); c.scale(.84, .84); c.translate(-X, -Y); g = affinity.scale(Point(X, Y).buffer(1, 24), 11.5, 7.6); fill(g.buffer(.8), hx('#8f7a55'), .55); fill(g, hx('#a98a5e'))
+    for _ in range(46): a, r = random.uniform(0, 6.28), random.random()**.5*.9; x, y = X+11.5*r*math.cos(a), Y+7.6*r*math.sin(a); disc(x, y, random.uniform(.2, .6), INK, .22)
+    fill(affinity.scale(Point(X+5.4, Y+3.4).buffer(1), 2.6, 1), hx('#8fa9a6'), .7)
+    s = rrect(X-.4, Y+.4, 7.4, 5.6, -6); fill(s.buffer(.7), hx('#7a5c38')); line(s.buffer(.7), INK, .45); fill(s, INK, .92)
+    for k in (-2.7, -.9, 2.7): b = rrect(X-.4+k, Y+.4, 1.5, 6.8, -6+k); fill(b, hx('#b98f5a')); line(b, INK, .35)      # boards, one pulled aside
+    for z in (-1, 1): seg(X-.4+z*4.6, Y+3.6, X-.4+z*4, Y-4.6, INK, 1.3); seg(X-.4+z*4.6, Y+3.6, X-.4+z*4, Y-4.6, hx('#9a6f42'), .8)
+    seg(X-5, Y-4.6, X+4.2, Y-4.6, INK, 1.9); seg(X-5, Y-4.6, X+4.2, Y-4.6, hx('#b98f5a'), 1.3); [seg(X-1.4+k*.7, Y-5.4, X-1.4+k*.7, Y-3.8, hx('#e6d7b0'), .5) for k in range(5)]; seg(X, Y-4, X, Y+1, hx('#e6d7b0'), .45); seg(X+4.2, Y-4.6, X+5.2, Y-6.2, INK, .7)
+    for x, y, n in ((X+7, Y-1.4, 9), (X-7.6, Y+2.4, 7)):
+        for _ in range(n): u, v = x+random.uniform(-2, 2), y+random.uniform(-1.2, 1.2); disc(u, v, random.uniform(.6, 1.1), hx(random.choice(['#b3a88e', '#a59a82', '#c4b99f']))); circ(u, v, .8, INK, .25)
+    P = [(X+12.6*math.cos(k*math.tau/22), Y+8.6*math.sin(k*math.tau/22)) for k in range(22)]
+    for k, (x, y) in enumerate(P):
+        u, v = P[(k+1) % 22]
+        if k not in (4, 5): [seg(x, y-h, u, v-h, INK, .75) or seg(x, y-h, u, v-h, hx('#c69a62'), .45) for h in (1.1, 2.3)]
+    for x, y in P[:5]+P[6:]: seg(x, y+.3, x, y-3.1, INK, .95); seg(x, y+.2, x, y-3, hx('#9a6f42'), .55)
+    c.restore(); random.setstate(st)
+grabung()
 draw_harbour()
 wood(outside, .0016, 3, 5.4)
 # mountains north-east of the city, behind the academy rock (author, 26.12.2026): high peaks in the corner, lower ones along the east wall, hills towards the east road

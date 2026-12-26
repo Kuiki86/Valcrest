@@ -2406,3 +2406,14 @@ Test: `stadtkarte.cjs`.
 Selbst festgelegt (bitte prüfen): Schäden an Questorten bleiben nach einem Kampf bestehen, wie bisher schon bei anderen Questorten; das gilt jetzt auch für die neu verknüpften Orte.
 
 Tests: `stadtkarte.cjs`, `verborgene-orte.cjs`.
+
+## 174 · Zwölf fehlende Orte der Geschichte sind eingezeichnet (26.12.2026, Freigabe des Autors 10:56: „1 ja“)
+
+- Schloss Valcrest: Ratssaal, Anhörungssaal der Krone und Siegelkammer der Krone neben dem Hofarchiv (Kronturm), Königlicher Nebenraum neben dem Festsaal und Arkadengang über dem Hof (Obergeschoss), Dienstbotengang mit Küche und Waschküche (Keller). KRH-106 bis KRH-111.
+- Akademie: Anhörungssaal am Demonstrationshof im Erdgeschoss, mit Fenstern nach Norden (ARK-114). Die Grabungsstelle mit Bauzaun und Seilwinde liegt auf dem Gelände (ARK-115).
+- Unter den Kanalzugängen (GOS-028) gibt es einen eigenen Plan: Vorhalle, Netzkammer, Halle des Rattenkönigs, Urteilshof (GOS-110 bis GOS-113). Jeder Raum erscheint nach seiner eigenen Szene HG24-S02 bis S05. Vorher taucht der Plan nirgends auf, auch nicht in der Auswahl oder als Hinweis auf unentdeckte Räume.
+- Die Szene HK26-S02 hat damit ihren Ort. HK18-S02 zeigt Siegelkammer und Hofarchiv, HN11-S01 Grabungsstelle und Grabungszugang.
+
+Selbst festgelegt (bitte prüfen): Ratssaal und Anhörungssaal der Krone liegen im zweiten Obergeschoss des Schlosses; die Grabungsstelle steht auf dem Rasen vor der Halle Tiefenquell.
+
+Test: `stadtkarte.cjs`.
