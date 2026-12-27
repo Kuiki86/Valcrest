@@ -19,17 +19,19 @@ const out='test-results/schneiderin/',ENG=(process.env.VC_ENGINES||'chromium,web
  A.deepEqual(await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth<=1,[...document.querySelectorAll('#mbox button')].filter(b=>b.offsetParent&&b.getBoundingClientRect().height<40).length]),[true,0]);await p.screenshot({path:out+label+'-1-wahl.png'});
  await p.locator('[data-a="schnittNaehen"]').click();
  const nach=()=>p.evaluate(()=>{const a=S.inv.items.find(i=>i.uid===__r),{schnitt,...rest}=a;return{it:JSON.stringify(rest),name:itemName(a),lines:itemLines(a,M()),wert:sellOf(a),mana:maxMana(),bild:armorImage(a,'w'),schnitt,cu:H().cu,min:S.min,rk:schnittRoben().length}});
- const n=await nach();for(const k of['it','name','lines','wert','mana'])A.deepEqual(n[k],vor[k],k);A.deepEqual([n.schnitt,n.cu,n.min,n.rk],[1,1500,22*60,1]);A.match(n.bild,/char_schleier_robe_m_w\.webp/);
- A.match(await p.evaluate(()=>figurView()+garDM()),/schleier_robe_m_w[\s\S]*Schleier-Schnitt[\s\S]*Minderjährige kommentieren es nie/);
+ const n=await nach();for(const k of['it','name','lines','wert','mana'])A.deepEqual(n[k],vor[k],k);A.deepEqual([n.schnitt,n.cu,n.min,n.rk],[1,1500,22*60,1]);A.match(n.bild,/char_schleier_robe_blut_w\.webp/);
+ A.match(await p.evaluate(()=>figurView()+garDM()),/schleier_robe_blut_w[\s\S]*Schleier-Schnitt[\s\S]*blutrotes Mieder[\s\S]*Minderjährige kommentieren es nie/);
  // the same robe is never charged twice
  A.equal(await p.evaluate(()=>{schnittNaehen(__r);return H().cu}),1500);
  // free switching from the inventory
  await p.evaluate(()=>modal(vcOwnedItemModal(S.inv.items.find(i=>i.uid===__r))));await p.locator('[data-a="schnittWechsel"]:visible').first().click();A.equal((await nach()).bild,vor.bild);A.equal(await p.evaluate(()=>schnittDM()),'');await p.screenshot({path:out+label+'-2-inventar.png'});
  await p.locator('[data-a="schnittWechsel"]:visible').first().click();A.match((await nach()).bild,/schleier/);A.equal((await nach()).cu,1500);
  // without the mature mode everybody sees the original, also on the save slot; the cut is kept
- A.deepEqual(await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(S)),r=[slotFig(o)];o.mature=false;r.push(slotFig(o));S.mature=false;r.push(/schleier/.test(figurView()+schnittDM()+schnittPanel(S.inv.items.find(i=>i.uid===__r))));S.mature=true;r.push(schnittAn(S.inv.items.find(i=>i.uid===__r)));return r}),['char_schleier_robe_m_w',vor.bild.match(/char_\w+/)[0],false,true]);
+ A.deepEqual(await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(S)),r=[slotFig(o)];o.mature=false;r.push(slotFig(o));S.mature=false;r.push(/schleier/.test(figurView()+schnittDM()+schnittPanel(S.inv.items.find(i=>i.uid===__r))));S.mature=true;r.push(schnittAn(S.inv.items.find(i=>i.uid===__r)));return r}),['char_schleier_robe_blut_w',vor.bild.match(/char_\w+/)[0],false,true]);
  // a picture for one school goes first; a figure without a picture falls back to the original
- A.deepEqual(await p.evaluate(()=>{IMGS.add('char_schleier_robe_blut_m_w');const r=[armorImageKey(S.inv.items.find(i=>i.uid===__r),'w')];IMGS.delete('char_schleier_robe_blut_m_w');IMGS.delete('char_schleier_robe_m_w');r.push(/schleier/.test(armorImage(S.inv.items.find(i=>i.uid===__r),'w')));IMGS.add('char_schleier_robe_m_w');return r}),['char_schleier_robe_blut_m_w',false]);
+ A.deepEqual(await p.evaluate(()=>{IMGS.add('char_schleier_robe_blut_m_w');const bild=()=>armorImageKey(S.inv.items.find(i=>i.uid===__r),'w'),r=[bild()];IMGS.delete('char_schleier_robe_blut_m_w');r.push(bild());IMGS.delete('char_schleier_robe_blut_w');r.push(bild(),/blutrotes Mieder/.test(schnittDM()));IMGS.delete('char_schleier_robe_m_w');r.push(/schleier/.test(armorImage(S.inv.items.find(i=>i.uid===__r),'w')));IMGS.add('char_schleier_robe_m_w');IMGS.add('char_schleier_robe_blut_w');return r}),['char_schleier_robe_blut_m_w','char_schleier_robe_blut_w','char_schleier_robe_m_w',false,false]);
+ // the first heroine has an own cut for all 19 schools, one picture for the three ranks; the others keep the general one for now
+ A.deepEqual(await p.evaluate(()=>{const r=Object.keys(IT).filter(k=>/^robe_[a-z]+_[nam]$/.test(k)),schule=k=>k.split('_')[1];return[r.length,r.filter(k=>schnittBild(k,'w')!=='schleier_robe_'+schule(k)||!SCHNITT_ART[schule(k)]).length,new Set(r.map(k=>schnittBild(k,'w'))).size,[...new Set(r.map(k=>schnittBild(k,'w2')))].sort()]}),[57,0,19,['schleier_robe_a','schleier_robe_m','schleier_robe_n']]);
  // it survives saving and loading
  A.equal(await p.evaluate(()=>(save(),S=JSON.parse(JSON.stringify(S)),migrate(),S).inv.items.find(i=>i.uid===__r).schnitt),1);
  // too poor: nothing happens
