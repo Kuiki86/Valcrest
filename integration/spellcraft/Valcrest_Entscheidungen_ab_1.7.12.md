@@ -2546,3 +2546,17 @@ Test: `luege.test.cjs`, `luege-browser.cjs`.
 Selbst festgelegt (bitte prüfen): die drei Räume und ihre Texte, Geschwindigkeiten und Hörweiten, zwei Steine, der Weg nach dem zweiten Fehlversuch.
 
 Test: `schatten.test.mjs`, `schatten-browser.cjs`.
+
+## 182 · Über die Dächer: das Geschicklichkeitsspiel bei Krähe Lin (27.12.2026, Autor 26.12. 15:16: „geschicklichkeit“, 27.12. 00:39: „ja“)
+
+- **Spiel:** Drei Strecken über die gemalten Häuser der Kampfkarte. Links und rechts halten das Gleichgewicht und bringen den Helden voran, Loslassen heißt stehen bleiben, Ducken macht ihn ruhiger und langsamer.
+- **Strecke I, Balken und Risse:** Von mehreren Balken hält genau einer. Ein Riss quer zur Faser bricht, einer längs der Faser ist harmlos. **Strecke II, Wäscheleinen im Wind:** Leinen schwanken stärker, Böen kündigen sich fast eine Sekunde vorher an. **Strecke III, bis zum Hafen:** alles zusammen, dazu zwei Sprünge, bei denen der Held sich im richtigen Augenblick abrollt.
+- **Drei Halt:** Ein Sturz oder ein harter Aufprall kostet einen. Eine Wäscheleine fängt den Helden auf, niemand wird verletzt. Sind alle weg, beginnt die Strecke neu.
+- **Hilfen:** Auf einem Balken steht sicher, wer loslässt. Nach dem zweiten Fehlversuch gibt Lin eine Balancierstange, damit kippt der Held langsamer. Wer nicht spielen will, würfelt wie bisher.
+- **Immer schaffbar:** Der Test läuft jede Strecke 120-mal ohne einen Fehltritt, auch mit träger Reaktion auf der ersten. Wer sich im Wind nicht duckt, kommt fast nie an.
+- **Belohnung** wie bei der gewürfelten Lektion: eine am Tag, 90 Minuten, drei Lektionen bringen den Trick „Dachläufer“ und 40 EP. Dazu je Strecke ein Eintrag unter „Wissen“: Holz lesen, Tiefer Schwerpunkt, Abrollen.
+- **Bilder:** sechs Häuser der Kampfkarte und die eigene Figur. Sie bekommt drei neue Bewegungen (Gehen, Balancieren, Ducken) aus demselben Bild; die Ausweichrolle bleibt unverändert. Auf Wunsch des Autors (27.12. 01:38: „bitte passe die materialien der Hindernisse em stil von valcrest an, generiere notfalls einen eigenen Hintergrund der perspektivisch passt“) sind Balken, Pfosten, Wäsche und der Hintergrund in `assets/daecher` aus gemalten Gegenständen der Kampfkarte zusammengesetzt, der Hintergrund in derselben Sicht von schräg oben.
+
+Selbst festgelegt (bitte prüfen): die drei Strecken und ihre Texte, Kippgeschwindigkeit und Wind, drei Halt, die Balancierstange nach dem zweiten Fehlversuch. Das Dächerrennen gegen die Hafenkrähen wird weiter gewürfelt.
+
+Test: `daecher.test.mjs`, `daecher-browser.cjs`.
