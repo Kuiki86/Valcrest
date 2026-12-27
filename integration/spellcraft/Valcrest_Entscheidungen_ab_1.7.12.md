@@ -2068,8 +2068,8 @@ Selbst festgelegt (bitte prüfen): alle Zahlen oben; Dämonen brennen ebenfalls,
 
 Aus den gemalten Bildern des Autors. Bisher fehlten ihr 13 von 24 Sets und alle Rückansichten.
 
-- **Alle 24 Sets** von vorn, damit bieten ihr die Läden dieselben an wie den beiden anderen Heldinnen. 21 Sets auch von hinten, dazu die Rückansicht des Grundbilds.
-- **Noch ohne Rückansicht:** Nachtblau, Weinrot und das Pfotenset. Vorder- und Rückseite der Lieferung zeigten verschiedene Kleidung. Bis passende Bilder da sind, zeigt das Spiel nur die Vorderseite.
+- **Alle 24 Sets** von vorn und hinten, dazu die Rückansicht des Grundbilds. Die Läden bieten ihr damit dieselben an wie den beiden anderen Heldinnen.
+- **Drei Bilder korrigiert** (Autor 09:32: „Kannst du die falschen korrigieren?“): Nachtblau hinten, Weinrot hinten und das Pfotenset vorn zeigten andere Kleidung als die Gegenseite. Neu zusammengesetzt aus Bildern des Autors: Haut und Stoff aus ihren anderen Sets, Schnitt vom selben Set der Brünetten (`tools/figuren/waesche_korrektur/`).
 - **Format:** 1024×1536 WebP mit Transparenz, je höchstens 260 KB. Rückansichten sind auf die Größe der Vorderansichten gebracht. Bei Elfenbein-Gold blieb die vorhandene Vorderansicht, weil die gelieferte einen schwarzen Rand hatte.
 - **Unverändert:** Kennungen, Namen, Preise, Freischaltung und die Bilder der beiden anderen Heldinnen.
 
