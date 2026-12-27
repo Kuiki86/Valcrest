@@ -186,3 +186,6 @@ html[data-kleid=fein]:not(#x#y#z#w) :is(h2,h3):has(+.vc-mehr){padding-right:46px
 html[data-kleid=fein]:not(#x#y#z#w) header.hdr{top:0!important;background:#081a1e!important}
 html[data-kleid=fein]:not(#x#y#z#w) .hdr-tog .hdr-n{top:-2px!important;right:2px!important}
 html[data-kleid=fein]:not(#x#y#z#w) .htabs{z-index:2!important}
+/* the title stays on top while a window scrolls: solid below the crown, then a soft edge */
+html[data-kleid=fein]:not(#x#y#z#w) #mbox .vc-mhead{background:var(--krone) center 1px/98px auto no-repeat,linear-gradient(#0e2930 82%,#0e293000)!important;top:calc(var(--mp)*-1 - 8px)!important;margin:-12px -8px 6px!important;padding:26px 8px 12px!important;z-index:7!important}
+html[data-kleid=fein]:not(#x#y#z#w) #modal #mbox:has(.vc-mhead):not(:has(.tut-x)){background:linear-gradient(170deg,#0f2b31f7,#081a1efa) border-box!important}

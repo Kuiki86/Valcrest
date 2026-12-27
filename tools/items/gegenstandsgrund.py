@@ -28,7 +28,7 @@ def fleckig(a,b):
     # rusty or red clouds behind an item are part of the old ground, not a glow of its own: follow them closely instead of a smooth surface
     h,w=a.shape[:2];r=np.r_[a[:w//6].reshape(-1,3),a[:,:w//6].reshape(-1,3),a[:,-w//6:].reshape(-1,3)];c=np.percentile(r,75,0)
     if not(c[0]>c[2]+9 and c.max()<80):return b
-    v=a.max(2);g=cv2.GaussianBlur(v,(0,0),w/220);rau=np.sqrt(np.maximum(cv2.GaussianBlur(v*v,(0,0),w/220)-g*g,0));s=((rau<3.6)&(v<95)&(a[...,0]+4>=a[...,1])).astype(np.uint8)
+    v=a.max(2);g=cv2.GaussianBlur(v,(0,0),w/220);rau=np.sqrt(np.maximum(cv2.GaussianBlur(v*v,(0,0),w/220)-g*g,0));s=((rau<4.2)&(v<175)&(a[...,0]+4>=a[...,1])&(v<95+80*(np.arange(h)[:,None]>h*.62))).astype(np.uint8)
     s=cv2.morphologyEx(s,cv2.MORPH_OPEN,np.ones((5,5),np.uint8));n,l=cv2.connectedComponents(s,connectivity=4);m=np.isin(l,list(set(np.unique(np.r_[l[0],l[-1],l[:,0],l[:,-1]]))-{0})).astype(np.float32);q=cv2.GaussianBlur(m,(0,0),w/45)[...,None]
     return np.where(q>.02,cv2.GaussianBlur(a*m[...,None],(0,0),w/45)/np.maximum(q,.02),b).astype(np.float32)
 def setze(pfad):
