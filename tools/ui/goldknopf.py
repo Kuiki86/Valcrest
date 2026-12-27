@@ -79,11 +79,14 @@ def mulde(w,h,licht):
     # the place to write in: the plate lies deeper and stays dark
     stueck(w,h,licht,(9,27,32),.0185,.20,.62,False,.7,.14,False,.23)
 def antwort(w,h,licht,farbe=DUNKEL,glanz=.85):stueck(w,h,licht,farbe,.0165,.20,.62,False,glanz,.06,False,.23)
+def schlicht(w,h,licht):
+    # what is not chosen: one thin gold thread around a flat dark plate, no tracery, no light
+    buehne(w,h,licht);m=metall();X,Y=w/200-.13,h/200-.14;fang(w,h);P=umriss(X,Y,.17);platte(P,-.05,email(DUNKEL,Y,.55,.23));linie(P,.0125,m,True,0,eckig=True)
 G=(480,216)
 # the frame, the crown, the cross and the ring of goldrahmen.py, now in the same metal, the same light and with a shadow on what lies below
 def szene(w,h,licht):buehne(w,h,licht);fang(w,h)
 def gold(rau=.2,farbe=None):return metall()
-DINGE={'knopf':(lambda w,h,l:stueck(w,h,l,DUNKEL),*G),'knopf_haupt':(lambda w,h,l:stueck(w,h,l,TEAL,mk=True,glanz=1.25),*G),'knopf_rot':(lambda w,h,l:stueck(w,h,l,ROT),*G),'antwort':(antwort,*G),'mulde':(mulde,*G),'rahmen':(rahmen,512,512),'krone':(krone,220,72),'kreuz':(kreuz,64,64),'ring':(ring,128,128)}
+DINGE={'knopf':(lambda w,h,l:stueck(w,h,l,DUNKEL),*G),'knopf_haupt':(lambda w,h,l:stueck(w,h,l,TEAL,mk=True,glanz=1.25),*G),'knopf_rot':(lambda w,h,l:stueck(w,h,l,ROT),*G),'antwort':(antwort,*G),'mulde':(mulde,*G),'schlicht':(schlicht,*G),'rahmen':(rahmen,512,512),'krone':(krone,220,72),'kreuz':(kreuz,64,64),'ring':(ring,128,128)}
 if __name__=='__main__':
     for n in sys.argv[2:] or DINGE:
         f,w,h=DINGE[n]
