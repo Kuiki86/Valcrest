@@ -2064,6 +2064,18 @@ Schließt HOLY-02a an das Spiel an. Grundlage ist die Vorgabe des Autors vom 15.
 
 Selbst festgelegt (bitte prüfen): alle Zahlen oben; Dämonen brennen ebenfalls, aber ohne Säure; der Preis entspricht der Giftphiole.
 
+## 184 · Unterwäsche der blonden Heldin vollständig (27.12.2026, Autor 08:17: „Für blonede die unterwäsche“)
+
+Aus den gemalten Bildern des Autors. Bisher fehlten ihr 13 von 24 Sets und alle Rückansichten.
+
+- **Alle 24 Sets** von vorn und hinten, dazu die Rückansicht des Grundbilds. Die Läden bieten ihr damit dieselben an wie den beiden anderen Heldinnen.
+- **Drei Bilder korrigiert** (Autor 09:32: „Kannst du die falschen korrigieren?“): Nachtblau hinten, Weinrot hinten und das Pfotenset vorn zeigten andere Kleidung als die Gegenseite. Neu zusammengesetzt aus Bildern des Autors: Haut und Stoff aus ihren anderen Sets, Schnitt vom selben Set der Brünetten (`tools/figuren/waesche_korrektur/`).
+- **Format:** 1024×1536 WebP mit Transparenz, je höchstens 260 KB. Rückansichten sind auf die Größe der Vorderansichten gebracht. Bei Elfenbein-Gold ist hinten der schwarze Rand am Haar entfernt, vorn blieb das saubere Bild aus dem Spiel.
+- **Eine Hautfarbe** (Autor 09:54: „Hautfarbe noch angleichen“): Alle Wäschebilder haben vorn und hinten den Ton des Grundbilds, den auch ihre Rüstungen, Roben und Festkleider haben. Stoff und Schmuck bleiben, wie sie gemalt sind.
+- **Unverändert:** Kennungen, Namen, Preise, Freischaltung und die Bilder der beiden anderen Heldinnen.
+
+Werkzeug: `tools/figuren/waesche.py`. Prüfung: `tests/waesche-dritte-heldin-browser.cjs`.
+
 ## 150 · Beschädigte Unterwäschebilder (24.12.2026, Autor: „Nochmal zur korrektur der beschädigten unterwäsche“)
 
 Beim Freistellen vor schwarzem Hintergrund gingen Teile dunkler Kleidung verloren. Aus den unbeschädigten Originalen des Autors:
