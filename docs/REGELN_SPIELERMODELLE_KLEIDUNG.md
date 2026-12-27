@@ -39,6 +39,8 @@ Von hinten nach vorn:
 
 **Silberornat** ist für die dritte Heldin gemalt und wird von den anderen getragen (Weg A). Der Mann bekommt eine geschlossene Fassung: den Schnitt seiner Adeptenrobe in Schwarz, darüber Gürtel, Ketten und Rockbahn des Ornats. Sein Bild baut auf `char_robe_a_m` auf und wird mit dem neuen Grundbild neu gemacht.
 
+**Schleier-Schnitt** (`schleier.py`): vom Autor gelieferte, fertig gemalte Figuren in der Haltung des Grundbilds. Gesicht und Haar kommen aus dem Grundbild, der Körper bleibt gemalt, weil die Gewänder Haut zeigen, wo das Grundbild Unterwäsche trägt. Prüfen: Das Gesicht liegt höchstens 2 Punkte daneben, kein Kragen und kein Hut wird vom Haar des Grundbilds abgeschnitten.
+
 Zuerst A, dann B, dann C. Frei erfundene Schnitte ohne gemalte Vorlage gibt es nicht: Sie fallen im Stil ab.
 
 ## 4. Schneiden und Anpassen
