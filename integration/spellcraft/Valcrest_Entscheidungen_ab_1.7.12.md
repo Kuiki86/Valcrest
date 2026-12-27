@@ -2489,6 +2489,17 @@ Selbst festgelegt (bitte prüfen): der Name Odile Nachtsaum, der Preis von 1 Gol
 
 Test: `schneiderin-browser.cjs`.
 
+## 183 · Schleier-Schnitt: 19 Gewänder für die rothaarige Heldin (27.12.2026, Bilder des Autors, Verteilung von ihm bestätigt 01:42)
+
+- Jede der 19 Zauberschulen hat im Schleier-Schnitt ihr eigenes Gewand. Novizen-, Adepten- und Meisterrobe einer Schule teilen sich das Bild.
+- Verteilt wurde nach Farbe und Zeichen der Schule, nicht nach dem Dateinamen der Lieferung. Welche Datei wohin gehört, steht in `SCHNITTE` in `tools/figuren/schleier.py`. Eldritch zeigt die neue Fassung von 01:44.
+- Gesicht und Haar kommen aus dem Grundbild `char_basis_w`; bei Hextech (Barett) und Nekromantie (Kapuze) nur das Gesicht. Körper und Haut bleiben gemalt, weil das Grundbild dort Unterwäsche trägt. Dazu das Kantenlicht der übrigen Figuren.
+- Bilder: `img/char_schleier_robe_<Schule>_w.webp`. Vorrang: Schule und Rang, dann Schule, dann allgemein.
+- Der Spielleiter bekommt je Schule eine knappe Beschreibung des Gewands. Alles nur im reifen Modus, wie in 177.
+- Offen: Mann, zweite und dritte Heldin sowie Novizengewand, Magierrobe und Erzmagier-Ornate zeigen weiter die Platzhalter.
+
+Test: `schneiderin-browser.cjs`.
+
 ## 179 · Die Lehren der Straße, Schritt 2: Die Ratte im Nest (26.12.2026, Autor 15:16: „Minigames sollten social deduction games beinhalten“, 19:13: „perfekt diese bauen, dabei gleich darauf achten, ddas ddie grafiken im valcrest stil sind“)
 
 - **Spiel:** Zinken-Jost hat fünf Leute am Feuer gefragt, wo sie in drei Nächten waren. Eine Person ist die Ratte und lügt jede Nacht. Eine irrt sich ehrlich in genau einer Nacht. Die anderen sagen die Wahrheit.
