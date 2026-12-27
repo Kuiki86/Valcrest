@@ -187,11 +187,18 @@ function gemModal(){const host=S.inv.items.find(i=>i.uid===U.sel);if(!host)retur
 /* ============ Gegenstände im Erzähltext: unterstrichen, antippbar ============ */
 const KINDN={waffe:'Waffe',ruestung:'Rüstung',schild:'Schild',fokus:'Fokus',trank:'Verbrauchsgut',werkzeug:'Werkzeug',munition:'Munition',juwel:'Juwel',foliant:'Foliant',unter:'Untergewand'};
 let ILX=null,ILM=null;
+/* Der Erzähler beugt die Namen: „einen rostigen Dolch", „zwei Heiltränke", „die Klingen der ungelebten Zukunft". Erkannt werden Beugung des Eigenschaftsworts, Umlaut und Endung des Hauptworts. */
+function ilMuster(name){const e=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),w=name.toLowerCase().split(' '),W=name.split(' ');let i=0;const r=[];
+ if(/^(der|die|das)$/.test(w[0])&&W[1]){r.push('(?:der|die|das|den|dem|des)');i=1}
+ while(i<W.length-1&&/^\p{Lu}/u.test(W[i+1])&&/..(er|es|en|e)$/.test(w[i])){r.push(e(w[i].replace(/(er|es|en|e)$/,''))+'(?:er|es|en|em|e)');i++}
+ const kopf=w[i].replace(/([aou])(u?[^aeiouäöüy]*)$/,(m,v,rest)=>'\u0001'+v+'\u0002'+rest);
+ r.push(e(kopf).replace(/\u0001(.)\u0002/,(m,v)=>`[${v}${{a:'ä',o:'ö',u:'ü'}[v]}]`)+'(?:es|en|er|em|e|s|n)?');for(i++;i<W.length;i++)r.push(e(w[i])+(i===W.length-1?'(?:es|en|e|s|n)?':''));return r.join(' ')}
 function ilIndex(){const key=S.mature?1:0;if(ILX&&ILX.k===key)return ILX;const map={};for(const[k,d]of Object.entries(IT)){if(!d||!d.n||d.n.length<4||d.rc11&&!globalThis.VC_RC11?.canAcquire(k))continue;if(d.k==='unter'&&k.startsWith('uw_')&&!S.mature&&!d.jf)continue;const n=d.n.toLowerCase();if(!map[n])map[n]=k}
- const names=Object.keys(map).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
- ILX={k:key,map,re:names.length?new RegExp('(?<![\\p{L}\\p{N}])('+names.join('|')+')(e|es|s|n|en|er|em)?(?![\\p{L}])','giu'):null};return ILX}
+ const names=Object.keys(map).sort((a,b)=>b.length-a.length),muster=names.map(n=>ilMuster(IT[map[n]].n)),einzeln=[],merk=new Map();
+ const finde=t=>{const m=t.toLowerCase();if(map[m])return map[m];if(!merk.has(m)){const j=muster.findIndex((q,i)=>(einzeln[i]??=new RegExp('^(?:'+q+')$','iu')).test(m));merk.set(m,j<0?null:map[names[j]])}return merk.get(m)};
+ ILX={k:key,map,finde,re:names.length?new RegExp('(?<![\\p{L}\\p{N}])(?:'+muster.join('|')+')(?![\\p{L}])','giu'):null};return ILX}
 function linkItems(html){const ix=ilIndex();if(!ix.re)return html;const seen=new Set();
- return html.split(/(<[^>]+>)/).map(part=>part.startsWith('<')?part:part.replace(ix.re,(m,n,suf)=>{const k=ix.map[n.toLowerCase()];if(!k||seen.has(k))return m;seen.add(k);return`<button type="button" class="ilink" data-a="itemInfo" data-v="${k}" aria-label="${esc(IT[k].n)}: Infos anzeigen">${m}</button>`})).join('')}
+ return html.split(/(<[^>]+>)/).map(part=>part.startsWith('<')?part:part.replace(ix.re,m=>{const k=ix.finde(m);if(!k||seen.has(k))return m;seen.add(k);return`<button type="button" class="ilink" data-a="itemInfo" data-v="${k}" aria-label="${esc(IT[k].n)}: Infos anzeigen">${m}</button>`})).join('')}
 /*A5*/
 /* Links the first mention of each known figure (S.npcs) in already escaped story HTML.
    Text inside existing <button> elements (e.g. item links) is left alone.
