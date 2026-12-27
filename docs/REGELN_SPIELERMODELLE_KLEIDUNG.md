@@ -88,7 +88,7 @@ Das Werkzeug bricht ab, wenn eine der ersten drei Prüfungen scheitert.
 
 ## 9. Was fehlt (Stand 26.12.2026)
 
-1. Zweite Heldin: Grundbilder und Schulroben vollständig. Dritte Heldin: Rüstungen, Roben und Festkleidung vollständig, Unterwäsche 11 von 24 Sets, keine Rückansichten. Fehlende Sets bietet das Spiel ihr nicht an.
+1. Zweite Heldin: Grundbilder und Schulroben vollständig. Dritte Heldin: Rüstungen, Roben und Festkleidung vollständig, Unterwäsche alle 24 Sets, dazu 21 Rückansichten und die Rückansicht des Grundbilds (`tools/figuren/waesche.py`). Es fehlen passende Bilder für Nachtblau hinten, Weinrot hinten und das Pfotenset vorn: Vorder- und Rückseite zeigten verschiedene Kleidung.
 2. Mann: Rüstungen, Schulroben und Festkleidung vollständig.
 3. Festkleidung `gar_01` bis `gar_16` für alle vier Figuren vollständig.
 4. Schulroben der ersten Heldin: vollständig, 19 Schulen mit je drei Rängen.
