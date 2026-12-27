@@ -2543,7 +2543,7 @@ Test: `schatten.test.mjs`, `schatten-browser.cjs`.
 - **Hilfen:** Auf einem Balken steht sicher, wer loslässt. Nach dem zweiten Fehlversuch gibt Lin eine Balancierstange, damit kippt der Held langsamer. Wer nicht spielen will, würfelt wie bisher.
 - **Immer schaffbar:** Der Test läuft jede Strecke 120-mal ohne einen Fehltritt, auch mit träger Reaktion auf der ersten. Wer sich im Wind nicht duckt, kommt fast nie an.
 - **Belohnung** wie bei der gewürfelten Lektion: eine am Tag, 90 Minuten, drei Lektionen bringen den Trick „Dachläufer“ und 40 EP. Dazu je Strecke ein Eintrag unter „Wissen“: Holz lesen, Tiefer Schwerpunkt, Abrollen.
-- **Bilder:** nur vorhandene: sechs Häuser der Kampfkarte, das Brett aus der Bogenprüfung, die Gosse als Himmel und die eigene Figur. Sie bekommt drei neue Bewegungen (Gehen, Balancieren, Ducken) aus demselben Bild; die Ausweichrolle bleibt unverändert. Seile, Wäsche und die Zeichen im Holz zeichnet das Spiel.
+- **Bilder:** sechs Häuser der Kampfkarte und die eigene Figur. Sie bekommt drei neue Bewegungen (Gehen, Balancieren, Ducken) aus demselben Bild; die Ausweichrolle bleibt unverändert. Auf Wunsch des Autors (27.12. 01:38: „bitte passe die materialien der Hindernisse em stil von valcrest an, generiere notfalls einen eigenen Hintergrund der perspektivisch passt“) sind Balken, Pfosten, Wäsche und der Hintergrund in `assets/daecher` aus gemalten Gegenständen der Kampfkarte zusammengesetzt, der Hintergrund in derselben Sicht von schräg oben.
 
 Selbst festgelegt (bitte prüfen): die drei Strecken und ihre Texte, Kippgeschwindigkeit und Wind, drei Halt, die Balancierstange nach dem zweiten Fehlversuch. Das Dächerrennen gegen die Hafenkrähen wird weiter gewürfelt.
 

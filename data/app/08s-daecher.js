@@ -14,7 +14,7 @@ async function dachOeffne(stufe,id,mache){
  modal('<h2>Über die Dächer</h2><div data-daecher><p>Wird geladen …</p></div>');
  const root=$('#mbox').querySelector('[data-daecher]'),da=()=>owner===S&&slot===(U.slot||1)&&root.isConnected&&$('#modal').classList.contains('on');
  try{const [rules,view]=await Promise.all(['daecher.mjs','daecher-ansicht.mjs'].map(n=>import(new URL('data/daecher/'+n,document.baseURI).href)));if(!da())return;
-  dachSpiel=view.mountDaecher(root,{id,stufe,held:rolleFigur(),himmel:imgUrl('bezirk_gosse'),spruch:'Krähe Lin: '+DACH_LIN[stufe-1],base:new URL('assets/',document.baseURI).href,ton:n=>{try{DACH_TON[n]?.()}catch(e){}},aktiv:da,...mache(rules,{owner,slot,da})});
+  dachSpiel=view.mountDaecher(root,{id,stufe,held:rolleFigur(),spruch:'Krähe Lin: '+DACH_LIN[stufe-1],base:new URL('assets/',document.baseURI).href,ton:n=>{try{DACH_TON[n]?.()}catch(e){}},aktiv:da,...mache(rules,{owner,slot,da})});
  }catch(e){if(root.isConnected)root.innerHTML='<p>Die Strecke ist derzeit nicht verfügbar.</p><button data-a="close">Schließen</button>'}
 }
 /* Echtes Wissen, je Strecke eines. */
