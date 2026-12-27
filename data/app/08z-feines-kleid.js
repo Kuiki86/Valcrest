@@ -22,9 +22,16 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest?.('button,[
 /* Gerät ohne Vibration: Treffer rucken sichtbar. */
 {const f=SFX.hurt;SFX.hurt=(...x)=>{if(!fuehlKann()&&kleidFein()&&!ruhigeSicht()){const b=document.querySelector('.bt-wrap,.bt,main.wrap');if(b){b.classList.remove('vc-ruck');void b.offsetWidth;b.classList.add('vc-ruck');setTimeout(()=>b.classList.remove('vc-ruck'),300)}}return f(...x)}}
 /* Lange Erklärungen warten hinter einem kleinen i, sobald darunter etwas zu wählen ist. */
-function kleidOrdne(b){if(!kleidFein()||!b||b.querySelector('.vsl,.vta,.vro,canvas'))return;const p=[...b.children].filter(e=>e.tagName==='P'&&!e.querySelector('button,a,input,b')&&!e.hasAttribute('aria-live')&&!e.hasAttribute('role')&&(e.textContent.match(/\S+/g)||[]).length>12),wahl=b.querySelector('.opts,.pick,.vc-cat-tabs,.card');
+function kleidOrdne(b){if(!kleidFein()||!b||b.querySelector('.vsl,.vta,.vro,canvas'))return;const p=[...b.children].filter(e=>e.tagName==='P'&&!e.querySelector('button,a,input,b')&&!e.hasAttribute('aria-live')&&!e.hasAttribute('role')&&(e.textContent.match(/\S+/g)||[]).length>12),wahl=b.querySelector('.opts,.pick,.vc-cat-tabs,.card,.tal');
  for(const e of p){if(!wahl||!(e.compareDocumentPosition(wahl)&4))continue;let d=e.previousElementSibling;if(!d?.classList.contains('vc-mehr')){d=document.createElement('details');d.className='vc-mehr';d.innerHTML='<summary aria-label="Erklärung"><span aria-hidden="true">i</span></summary>';e.before(d)}d.append(e)}}
-{const m0=modal;modal=html=>{const r=m0(html);kleidOrdne($('#mbox'));return r}}
+/* Ränge als Steine in ihrer Fassung, leere Fassung für das, was noch fehlt. Der neue Hinweispunkt am Reiter gehört nicht in die Beschriftung. */
+function kleidSteine(b){if(!b||!/[◆◇]/.test(b.textContent))return;const w=document.createTreeWalker(b,4),T=[];while(w.nextNode()){const t=w.currentNode;if(/[◆◇]{2,}/.test(t.data)||/[◆◇]/.test(t.data)&&t.parentElement.closest('.tal'))T.push(t)}
+ for(const t of T){const f=document.createDocumentFragment();for(const q of t.data.split(/([◆◇]+)/)){if(!/^[◆◇]+$/.test(q)){if(q)f.append(q);continue}const s=document.createElement('span'),v=(q.match(/◆/g)||[]).length;s.className='vc-steine';if(q.length>1){s.setAttribute('role','img');s.setAttribute('aria-label',v+' von '+q.length)}else s.setAttribute('aria-hidden','true');s.innerHTML=[...q].map(c=>`<i class="${c==='◆'?'voll':''}"></i>`).join('');f.append(s)}t.replaceWith(f)}}
+function kleidSeite(){if(!kleidFein())return;for(const c of document.querySelectorAll('main.wrap .card'))kleidOrdne(c);kleidSteine(document.querySelector('main.wrap'));
+ for(const k of document.querySelectorAll('.htabs button'))if(/\s•$/.test(k.textContent)){k.textContent=k.textContent.replace(/\s•$/,'');k.classList.add('neu')}
+ const an=document.querySelector('.htabs button.on'),r=an?.parentElement;if(r&&r.scrollWidth>r.clientWidth)r.scrollLeft=an.offsetLeft-r.offsetLeft-(r.clientWidth-an.offsetWidth)/2}
+{const r0=render;render=(...a)=>{const r=r0(...a);try{kleidSeite()}catch(e){console.error(e)}return r}}
+{const m0=modal;modal=html=>{const r=m0(html);kleidOrdne($('#mbox'));if(kleidFein())kleidSteine($('#mbox'));return r}}
 /* Gesten: wischen wechselt den Reiter, ein Zug nach unten schließt ein Fenster, langes Halten zeigt mehr. */
 {let g=null,halt=0,lang=false;const X='canvas,input,textarea,select,.bag,.htabs,.vc-cat-tabs,[data-vc-map],.sk-buehne,.gb-map,svg,.combat2,.bt-wrap',
  rollt=e=>{for(;e&&e!==document.body;e=e.parentElement)if(e.scrollWidth>e.clientWidth+4&&/auto|scroll/.test(getComputedStyle(e).overflowX))return true;return false};
