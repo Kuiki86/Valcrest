@@ -1,130 +1,152 @@
 /* The fine dress: one hairline of real gold per window, no frame inside a frame, one crystal at a time.
    Only active with html[data-kleid=fein]; the gold is rendered metal (tools/ui/goldrahmen.py) in two lights, --l mixes them. */
 html[data-kleid=fein]{--gold:#e4cc98;--linie:#d9bd8538;--linie2:#d9bd8570;--grund:#0a1d21;--panel:#0d262b;--panel2:#12343a;--line:#d9bd8538;--mute:#a9bcb7;
- --rahmen:url(../assets/ui_v3/rahmen_a.webp);--knopf:url(../assets/ui_v3/knopf_a.webp)}
+ --rahmen:url(../assets/ui_v3/rahmen_a.webp);--knopf:url(../assets/ui_v3/knopf_a.webp);--haupt:url(../assets/ui_v3/knopf_haupt_a.webp);--rotk:url(../assets/ui_v3/knopf_rot_a.webp);--antwort:url(../assets/ui_v3/antwort_a.webp);--mulde:url(../assets/ui_v3/mulde_a.webp);--krone:url(../assets/ui_v3/krone_a.webp);--ring:url(../assets/ui_v3/ring_a.webp);--kreuz:url(../assets/ui_v3/kreuz_a.webp)}
 @supports (background-image:-webkit-cross-fade(url(a.png),url(b.png),50%)){
- html[data-kleid=fein][data-l="1"]{--rahmen:-webkit-cross-fade(url(../assets/ui_v3/rahmen_a.webp),url(../assets/ui_v3/rahmen_b.webp),25%)}
- html[data-kleid=fein][data-l="2"]{--rahmen:-webkit-cross-fade(url(../assets/ui_v3/rahmen_a.webp),url(../assets/ui_v3/rahmen_b.webp),50%)}
- html[data-kleid=fein][data-l="3"]{--rahmen:-webkit-cross-fade(url(../assets/ui_v3/rahmen_a.webp),url(../assets/ui_v3/rahmen_b.webp),75%)}
- html[data-kleid=fein][data-l="4"]{--rahmen:url(../assets/ui_v3/rahmen_b.webp)}
+ html[data-kleid=fein][data-l="1"]{--rahmen:-webkit-cross-fade(url(../assets/ui_v3/rahmen_a.webp),url(../assets/ui_v3/rahmen_b.webp),25%);--knopf:-webkit-cross-fade(url(../assets/ui_v3/knopf_a.webp),url(../assets/ui_v3/knopf_b.webp),25%);--haupt:-webkit-cross-fade(url(../assets/ui_v3/knopf_haupt_a.webp),url(../assets/ui_v3/knopf_haupt_b.webp),25%);--rotk:-webkit-cross-fade(url(../assets/ui_v3/knopf_rot_a.webp),url(../assets/ui_v3/knopf_rot_b.webp),25%);--antwort:-webkit-cross-fade(url(../assets/ui_v3/antwort_a.webp),url(../assets/ui_v3/antwort_b.webp),25%);--mulde:-webkit-cross-fade(url(../assets/ui_v3/mulde_a.webp),url(../assets/ui_v3/mulde_b.webp),25%);--krone:-webkit-cross-fade(url(../assets/ui_v3/krone_a.webp),url(../assets/ui_v3/krone_b.webp),25%);--ring:-webkit-cross-fade(url(../assets/ui_v3/ring_a.webp),url(../assets/ui_v3/ring_b.webp),25%);--kreuz:-webkit-cross-fade(url(../assets/ui_v3/kreuz_a.webp),url(../assets/ui_v3/kreuz_b.webp),25%)}
+ html[data-kleid=fein][data-l="2"]{--rahmen:-webkit-cross-fade(url(../assets/ui_v3/rahmen_a.webp),url(../assets/ui_v3/rahmen_b.webp),50%);--knopf:-webkit-cross-fade(url(../assets/ui_v3/knopf_a.webp),url(../assets/ui_v3/knopf_b.webp),50%);--haupt:-webkit-cross-fade(url(../assets/ui_v3/knopf_haupt_a.webp),url(../assets/ui_v3/knopf_haupt_b.webp),50%);--rotk:-webkit-cross-fade(url(../assets/ui_v3/knopf_rot_a.webp),url(../assets/ui_v3/knopf_rot_b.webp),50%);--antwort:-webkit-cross-fade(url(../assets/ui_v3/antwort_a.webp),url(../assets/ui_v3/antwort_b.webp),50%);--mulde:-webkit-cross-fade(url(../assets/ui_v3/mulde_a.webp),url(../assets/ui_v3/mulde_b.webp),50%);--krone:-webkit-cross-fade(url(../assets/ui_v3/krone_a.webp),url(../assets/ui_v3/krone_b.webp),50%);--ring:-webkit-cross-fade(url(../assets/ui_v3/ring_a.webp),url(../assets/ui_v3/ring_b.webp),50%);--kreuz:-webkit-cross-fade(url(../assets/ui_v3/kreuz_a.webp),url(../assets/ui_v3/kreuz_b.webp),50%)}
+ html[data-kleid=fein][data-l="3"]{--rahmen:-webkit-cross-fade(url(../assets/ui_v3/rahmen_a.webp),url(../assets/ui_v3/rahmen_b.webp),75%);--knopf:-webkit-cross-fade(url(../assets/ui_v3/knopf_a.webp),url(../assets/ui_v3/knopf_b.webp),75%);--haupt:-webkit-cross-fade(url(../assets/ui_v3/knopf_haupt_a.webp),url(../assets/ui_v3/knopf_haupt_b.webp),75%);--rotk:-webkit-cross-fade(url(../assets/ui_v3/knopf_rot_a.webp),url(../assets/ui_v3/knopf_rot_b.webp),75%);--antwort:-webkit-cross-fade(url(../assets/ui_v3/antwort_a.webp),url(../assets/ui_v3/antwort_b.webp),75%);--mulde:-webkit-cross-fade(url(../assets/ui_v3/mulde_a.webp),url(../assets/ui_v3/mulde_b.webp),75%);--krone:-webkit-cross-fade(url(../assets/ui_v3/krone_a.webp),url(../assets/ui_v3/krone_b.webp),75%);--ring:-webkit-cross-fade(url(../assets/ui_v3/ring_a.webp),url(../assets/ui_v3/ring_b.webp),75%);--kreuz:-webkit-cross-fade(url(../assets/ui_v3/kreuz_a.webp),url(../assets/ui_v3/kreuz_b.webp),75%)}
+ html[data-kleid=fein][data-l="4"]{--rahmen:url(../assets/ui_v3/rahmen_b.webp);--knopf:url(../assets/ui_v3/knopf_b.webp);--haupt:url(../assets/ui_v3/knopf_haupt_b.webp);--rotk:url(../assets/ui_v3/knopf_rot_b.webp);--antwort:url(../assets/ui_v3/antwort_b.webp);--mulde:url(../assets/ui_v3/mulde_b.webp);--krone:url(../assets/ui_v3/krone_b.webp);--ring:url(../assets/ui_v3/ring_b.webp);--kreuz:url(../assets/ui_v3/kreuz_b.webp)}
 }
-html[data-kleid=fein]:not(#x):not(#y) :is(h1:not(.vc-logo),h2,h3,.nm,.tut-h){font-family:Cinzel,Georgia,serif!important;font-weight:500!important;letter-spacing:.02em;color:var(--gold)!important;text-shadow:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) :is(h1:not(.vc-logo),h2,h3,.nm,.tut-h){font-family:Cinzel,Georgia,serif!important;font-weight:500!important;letter-spacing:.02em;color:var(--gold)!important;text-shadow:none!important}
 /* windows */
-/* :not(#x):not(#y) only lends weight, the older layers use ids and !important */
-html[data-kleid=fein]:not(#x):not(#y) #modal{background:#040d10b8!important;backdrop-filter:blur(5px)}
-html[data-kleid=fein]:not(#x):not(#y) #modal #mbox{border:9px solid transparent!important;border-image:var(--rahmen) 75/25px stretch!important;border-radius:0!important;outline:0!important;box-shadow:0 18px 50px #000a!important;padding:22px 16px 16px!important;
- background:url(../assets/ui_v3/krone_a.webp) center 3px/98px auto no-repeat border-box,linear-gradient(170deg,#0f2b31f7,#081a1efa) border-box!important;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
-html[data-kleid=fein]:not(#x):not(#y) #modal #mbox::before,html[data-kleid=fein]:not(#x):not(#y) #modal #mbox::after{display:none!important}
-html[data-kleid=fein]:not(#x):not(#y) #mbox .vc-mhead{background:none!important;border:0!important;box-shadow:none!important;display:flex;flex-direction:row-reverse;align-items:center;gap:10px;margin:0 0 10px!important;padding:12px 0 4px!important;position:sticky;top:-22px;z-index:3}
-html[data-kleid=fein]:not(#x):not(#y) #mbox .vc-mhead::before,html[data-kleid=fein]:not(#x):not(#y) #mbox .vc-mhead::after{display:none!important}
-html[data-kleid=fein]:not(#x):not(#y) #mbox .vc-mhead h2{flex:1;margin:0!important;font-size:20px!important;text-align:left}
-html[data-kleid=fein]:not(#x):not(#y) :is(.vc-mx,.tut-x){width:44px!important;height:44px!important;min-width:44px;padding:0!important;border:0!important;border-image:none!important;box-shadow:none!important;background:url(../assets/ui_v3/kreuz_a.webp) center/22px no-repeat!important;font-size:0!important;color:transparent!important;margin:0!important}
-html[data-kleid=fein]:not(#x):not(#y) :is(.vc-mx,.tut-x)>*{display:none!important}
-html[data-kleid=fein]:not(#x):not(#y) :is(.vc-mx,.tut-x)::before,html[data-kleid=fein]:not(#x):not(#y) :is(.vc-mx,.tut-x)::after{display:none!important}
-html[data-kleid=fein]:not(#x):not(#y) #mbox:has(.tut-x) .vc-mhead{display:none!important}
-html[data-kleid=fein]:not(#x):not(#y) #mbox .tut-top{background:none!important;border:0!important}
+/* :not(#x#y#z#w) only lends weight, the older layers use ids and !important */
+html[data-kleid=fein]:not(#x#y#z#w) #modal{background:#040d10b8!important;backdrop-filter:blur(5px)}
+html[data-kleid=fein]:not(#x#y#z#w) #modal #mbox{border:9px solid transparent!important;border-image:var(--rahmen) 75/25px stretch!important;border-radius:0!important;outline:0!important;box-shadow:0 18px 50px #000a!important;padding:22px 16px 16px!important;
+ background:var(--krone) center 3px/98px auto no-repeat border-box,linear-gradient(170deg,#0f2b31f7,#081a1efa) border-box!important;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+html[data-kleid=fein]:not(#x#y#z#w) #modal #mbox::before,html[data-kleid=fein]:not(#x#y#z#w) #modal #mbox::after{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) #mbox .vc-mhead{background:none!important;border:0!important;box-shadow:none!important;display:flex;flex-direction:row-reverse;align-items:center;gap:10px;margin:0 0 10px!important;padding:12px 0 4px!important;position:sticky;top:-22px;z-index:3}
+html[data-kleid=fein]:not(#x#y#z#w) #mbox .vc-mhead::before,html[data-kleid=fein]:not(#x#y#z#w) #mbox .vc-mhead::after{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) #mbox .vc-mhead h2{flex:1;margin:0!important;font-size:20px!important;text-align:left}
+html[data-kleid=fein]:not(#x#y#z#w) :is(.vc-mx,.tut-x){width:44px!important;height:44px!important;min-width:44px;padding:0!important;border:0!important;border-image:none!important;box-shadow:none!important;background:var(--kreuz) center/22px no-repeat!important;font-size:0!important;color:transparent!important;margin:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) :is(.vc-mx,.tut-x)>*{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) :is(.vc-mx,.tut-x)::before,html[data-kleid=fein]:not(#x#y#z#w) :is(.vc-mx,.tut-x)::after{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) #mbox:has(.tut-x) .vc-mhead{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) #mbox .tut-top{background:none!important;border:0!important}
 /* what used to be a box inside a box is now a row on a hairline */
-html[data-kleid=fein]:not(#x):not(#y) :is(.card,.opt,.tal,.vc-ki,.stat){border-radius:0!important;box-shadow:none!important;border-image:none!important}
-html[data-kleid=fein]:not(#x):not(#y) .wrap .card,html[data-kleid=fein]:not(#x):not(#y) #mbox .card,html[data-kleid=fein]:not(#x):not(#y) .vc-ki{background:linear-gradient(170deg,#0f2b3199,#0a1f2399)!important;border:0!important;border-top:1px solid var(--linie2)!important;padding:14px 4px!important}
-html[data-kleid=fein]:not(#x):not(#y) #mbox .card{background:none!important;border-top:0!important;padding:0!important}
-html[data-kleid=fein]:not(#x):not(#y) .card .card{background:none!important}
-html[data-kleid=fein]:not(#x):not(#y) :is(.card,.opt)::before,html[data-kleid=fein]:not(#x):not(#y) :is(.card,.opt)::after{display:none!important}
-html[data-kleid=fein]:not(#x):not(#y) .opts{gap:0!important}
-html[data-kleid=fein]:not(#x):not(#y) button.opt{background:none!important;border:0!important;border-bottom:1px solid var(--linie)!important;padding:13px 4px!important;min-height:52px;transition:background .15s}
-html[data-kleid=fein]:not(#x):not(#y) .opts>button.opt:last-child{border-bottom-color:transparent!important}
-html[data-kleid=fein]:not(#x):not(#y) button.opt:active{background:linear-gradient(90deg,#4fe3d31f,transparent)!important}
-html[data-kleid=fein]:not(#x):not(#y) button.opt b{font-weight:500;color:#f0eadb}
-html[data-kleid=fein]:not(#x):not(#y) button.opt .small.mute{display:-webkit-inline-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-html[data-kleid=fein]:not(#x):not(#y) button.opt.lang .small.mute{-webkit-line-clamp:unset}
+html[data-kleid=fein]:not(#x#y#z#w) :is(.card,.opt,.tal,.vc-ki,.stat){border-radius:0!important;box-shadow:none!important;border-image:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) .wrap .card,html[data-kleid=fein]:not(#x#y#z#w) #mbox .card,html[data-kleid=fein]:not(#x#y#z#w) .vc-ki{background:linear-gradient(170deg,#0f2b3199,#0a1f2399)!important;border:0!important;border-top:1px solid var(--linie2)!important;padding:14px 4px!important}
+html[data-kleid=fein]:not(#x#y#z#w) #mbox .card{background:none!important;border-top:0!important;padding:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) .card .card{background:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) :is(.card,.opt)::before,html[data-kleid=fein]:not(#x#y#z#w) :is(.card,.opt)::after{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) .opts{gap:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) button.opt{background:none!important;border:0!important;border-bottom:1px solid var(--linie)!important;padding:13px 4px!important;min-height:52px;transition:background .15s}
+html[data-kleid=fein]:not(#x#y#z#w) .opts>button.opt:last-child{border-bottom-color:transparent!important}
+html[data-kleid=fein]:not(#x#y#z#w) button.opt:active{background:linear-gradient(90deg,#4fe3d31f,transparent)!important}
+html[data-kleid=fein]:not(#x#y#z#w) button.opt b{font-weight:500;color:#f0eadb}
+html[data-kleid=fein]:not(#x#y#z#w) button.opt .small.mute{display:-webkit-inline-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+html[data-kleid=fein]:not(#x#y#z#w) button.opt.lang .small.mute{-webkit-line-clamp:unset}
 /* buttons: one shape */
-html[data-kleid=fein]:not(#x):not(#y) :is(button.pri,a.pri,button.ghost,button.sm,button.btn,.btn,.tut-b,.tb,.pick button,.htabs button,.bt-cmd,.bt-flee,:where(main.wrap button:not([class]),#mbox button:not([class])),button.vc-gold):not(.opt):not(.vc-mx):not(.tut-x){border:7px solid transparent!important;border-image:var(--knopf) 36/12px stretch!important;border-radius:0!important;box-shadow:none!important;outline-offset:2px;
- background:linear-gradient(#12343a80,#0b232780) border-box!important;color:#e9e2cf!important;text-shadow:none!important;font-family:Inter,system-ui,sans-serif!important;font-weight:500!important;letter-spacing:.01em;padding:4px 9px!important;min-height:44px;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
-html[data-kleid=fein]:not(#x):not(#y) :is(button,.bt-cmd)::before,html[data-kleid=fein]:not(#x):not(#y) :is(button,.bt-cmd)::after{content:none!important}
-html[data-kleid=fein]:not(#x):not(#y) :is(button.pri,a.pri,.btn.pri,.tut-b.gold,.htabs button.on,.pick button.on,button.sm.on,button.vc-gold):not(.opt):not(.vc-mx):not(.tut-x){background:linear-gradient(#1b6a6c,#0f4448) border-box!important;color:#fbf5e4!important}
-html[data-kleid=fein]:not(#x):not(#y) :is(.htabs button,.pick button):not(.on):not(.opt):not(.vc-mx):not(.tut-x):not(.pri){border-image:none!important;border:1px solid transparent!important;border-bottom:1px solid var(--linie)!important;background:none!important;color:var(--mute)!important}
-html[data-kleid=fein]:not(#x):not(#y) button:active{filter:brightness(1.18)}
+html[data-kleid=fein]:not(#x#y#z#w) :is(button.pri,a.pri,button.ghost,button.sm,button.btn,.btn,.tut-b,.tb,.pick button,.htabs button,.bt-cmd,.bt-flee,:where(main.wrap button:not([class]),#mbox button:not([class])),button.vc-gold):not(.opt):not(.vc-mx):not(.tut-x){--k:var(--knopf);border:1px solid transparent!important;border-image:var(--k) 82 fill/22px/4px stretch!important;border-radius:9px!important;box-shadow:none!important;outline-offset:3px;
+ background:none!important;color:#e9e2cf!important;text-shadow:none!important;font-family:Inter,system-ui,sans-serif!important;font-weight:500!important;letter-spacing:.01em;padding:7px 15px!important;min-height:44px;margin-block:4px}
+html[data-kleid=fein]:not(#x#y#z#w) :is(button,.bt-cmd)::before,html[data-kleid=fein]:not(#x#y#z#w) :is(button,.bt-cmd)::after{content:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) :is(button.pri,a.pri,.btn.pri,.tut-b.gold,.htabs button.on,.pick button.on,button.sm.on,button.vc-gold,button[aria-pressed="true"]):not(.opt):not(.vc-mx):not(.tut-x):not(.cell){--k:var(--haupt)!important;color:#fffaf0!important}
+html[data-kleid=fein]:not(#x#y#z#w) :is(.htabs button,.pick button):not(.on):not(.opt):not(.vc-mx):not(.tut-x):not(.pri){border-image:none!important;border:1px solid transparent!important;border-bottom:1px solid var(--linie)!important;background:none!important;color:var(--mute)!important}
+html[data-kleid=fein]:not(#x#y#z#w) button:active{filter:brightness(1.18)}
 /* head: one slim line instead of a third of the screen */
-html[data-kleid=fein]:not(#x):not(#y) header.hdr{background:linear-gradient(#081a1ef2,#081a1ed9)!important;border:0!important;border-bottom:1px solid var(--linie)!important;padding-bottom:0!important}
-html[data-kleid=fein]:not(#x):not(#y) header.hdr .v2-city,html[data-kleid=fein]:not(#x):not(#y) header.hdr .v2-sep{display:none!important}
-html[data-kleid=fein]:not(#x):not(#y) header.hdr .in{display:grid!important;grid-template-columns:1fr;gap:4px!important;padding:calc(8px + env(safe-area-inset-top)) 14px 6px!important;margin:0 auto!important}
-html[data-kleid=fein]:not(#x):not(#y) .v2-hero{background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;padding:0!important;gap:10px!important;min-height:0!important;margin:0!important}
-html[data-kleid=fein]:not(#x):not(#y) .v2-hero::before,html[data-kleid=fein]:not(#x):not(#y) .v2-hero::after{display:none!important}
-html[data-kleid=fein]:not(#x):not(#y) .v2-por{width:44px!important;height:44px!important;border:0!important;border-image:none!important;border-radius:50%!important;box-shadow:none!important;position:relative;margin:0!important}
-html[data-kleid=fein]:not(#x):not(#y) .v2-por::after{content:""!important;display:block!important;position:absolute;inset:-3px;background:url(../assets/ui_v3/ring_a.webp) center/100% no-repeat;border:0!important;box-shadow:none!important}
-html[data-kleid=fein]:not(#x):not(#y) .v2-id .nm{font-size:16px!important;line-height:1.2}
-html[data-kleid=fein]:not(#x):not(#y) .v2-id .v2-cls{font-size:12px!important}
-html[data-kleid=fein]:not(#x):not(#y) .hdr-home{border:0!important;background:none!important;box-shadow:none!important;color:var(--gold)!important}
-html[data-kleid=fein]:not(#x):not(#y) header .bars{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:12px!important;margin:2px 0 0!important}
-html[data-kleid=fein]:not(#x):not(#y) header .res{display:block!important}
-html[data-kleid=fein]:not(#x):not(#y) header .res label{font-size:11px!important;margin:0 0 2px!important;color:var(--mute)!important}
-html[data-kleid=fein]:not(#x):not(#y) header .res :is(img,.vc-core-icon){display:none!important}
-html[data-kleid=fein]:not(#x):not(#y) header .bar{height:3px!important;min-height:0!important;border:0!important;border-image:none!important;background:#ffffff14!important;border-radius:2px!important;padding:0!important;overflow:hidden;box-shadow:none!important}
-html[data-kleid=fein]:not(#x):not(#y) header .bar::before,html[data-kleid=fein]:not(#x):not(#y) header .bar::after{display:none!important}
-html[data-kleid=fein]:not(#x):not(#y) header .bar i{height:3px!important;margin:0!important;inset:0 auto 0 0!important;top:0!important;left:0!important;border-radius:2px!important;box-shadow:none!important}
-html[data-kleid=fein]:not(#x):not(#y) header .meta{font-size:12px!important;margin:2px 0 0!important;gap:2px 6px!important;row-gap:0!important}
-html[data-kleid=fein]:not(#x):not(#y) header .meta .m-date{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) header.hdr{background:linear-gradient(#081a1ef2,#081a1ed9)!important;border:0!important;border-bottom:1px solid var(--linie)!important;padding-bottom:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) header.hdr .v2-city,html[data-kleid=fein]:not(#x#y#z#w) header.hdr .v2-sep{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) header.hdr .in{display:grid!important;grid-template-columns:1fr;gap:4px!important;padding:calc(8px + env(safe-area-inset-top)) 14px 6px!important;margin:0 auto!important}
+html[data-kleid=fein]:not(#x#y#z#w) .v2-hero{background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;padding:0!important;gap:10px!important;min-height:0!important;margin:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) .v2-hero::before,html[data-kleid=fein]:not(#x#y#z#w) .v2-hero::after{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) .v2-por{width:44px!important;height:44px!important;border:0!important;border-image:none!important;border-radius:50%!important;box-shadow:none!important;position:relative;margin:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) .v2-por::after{content:""!important;display:block!important;position:absolute;inset:-3px;background:var(--ring) center/100% no-repeat;border:0!important;box-shadow:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) .v2-id .nm{font-size:16px!important;line-height:1.2}
+html[data-kleid=fein]:not(#x#y#z#w) .v2-id .v2-cls{font-size:12px!important}
+html[data-kleid=fein]:not(#x#y#z#w) .hdr-home{border:0!important;background:none!important;box-shadow:none!important;color:var(--gold)!important}
+html[data-kleid=fein]:not(#x#y#z#w) header .bars{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:12px!important;margin:2px 0 0!important}
+html[data-kleid=fein]:not(#x#y#z#w) header .res{display:block!important}
+html[data-kleid=fein]:not(#x#y#z#w) header .res label{font-size:11px!important;margin:0 0 2px!important;color:var(--mute)!important}
+html[data-kleid=fein]:not(#x#y#z#w) header .res :is(img,.vc-core-icon){display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) header .bar{height:3px!important;min-height:0!important;border:0!important;border-image:none!important;background:#ffffff14!important;border-radius:2px!important;padding:0!important;overflow:hidden;box-shadow:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) header .bar::before,html[data-kleid=fein]:not(#x#y#z#w) header .bar::after{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) header .bar i{height:3px!important;margin:0!important;inset:0 auto 0 0!important;top:0!important;left:0!important;border-radius:2px!important;box-shadow:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) header .meta{font-size:12px!important;margin:2px 0 0!important;gap:2px 6px!important;row-gap:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) header .meta .m-date{display:none!important}
 /* navigation */
-html[data-kleid=fein]:not(#x):not(#y) nav.tabs{background:#081a1e!important;border:0!important;border-image:none!important;border-top:1px solid var(--linie)!important;border-radius:0!important;box-shadow:0 -10px 24px #081a1e!important;padding:4px 6px calc(4px + env(safe-area-inset-bottom))!important;margin:0!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;max-width:none!important;transform:none!important}
-html[data-kleid=fein]:not(#x):not(#y) nav.tabs::before,html[data-kleid=fein]:not(#x):not(#y) nav.tabs::after{display:none!important}
-html[data-kleid=fein]:not(#x):not(#y) nav.tabs button{background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;min-height:52px;position:relative;opacity:.72}
-html[data-kleid=fein]:not(#x):not(#y) nav.tabs button :is(img,svg){width:27px!important;height:27px!important}
-html[data-kleid=fein]:not(#x):not(#y) nav.tabs button .nl{font-size:10.5px!important;color:var(--mute)!important}
-html[data-kleid=fein]:not(#x):not(#y) nav.tabs button.on{opacity:1}
-html[data-kleid=fein]:not(#x):not(#y) nav.tabs button.on .nl{color:var(--gold)!important}
-html[data-kleid=fein]:not(#x):not(#y) nav.tabs button.on::before{content:""!important;display:block!important;position:absolute;top:-11px;left:50%;width:12px;height:22px;margin-left:-6px;background:url(../assets/ui_v3/krone_a.webp) center/66px auto no-repeat;box-shadow:none!important;border:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) nav.tabs{background:#081a1e!important;border:0!important;border-image:none!important;border-top:1px solid var(--linie)!important;border-radius:0!important;box-shadow:0 -10px 24px #081a1e!important;padding:4px 6px calc(4px + env(safe-area-inset-bottom))!important;margin:0!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;max-width:none!important;transform:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) nav.tabs::before,html[data-kleid=fein]:not(#x#y#z#w) nav.tabs::after{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) nav.tabs button{background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;min-height:52px;position:relative;opacity:.72}
+html[data-kleid=fein]:not(#x#y#z#w) nav.tabs button :is(img,svg){width:27px!important;height:27px!important}
+html[data-kleid=fein]:not(#x#y#z#w) nav.tabs button .nl{font-size:10.5px!important;color:var(--mute)!important}
+html[data-kleid=fein]:not(#x#y#z#w) nav.tabs button.on{opacity:1}
+html[data-kleid=fein]:not(#x#y#z#w) nav.tabs button.on .nl{color:var(--gold)!important}
+html[data-kleid=fein]:not(#x#y#z#w) nav.tabs button.on::before{content:""!important;display:block!important;position:absolute;top:-11px;left:50%;width:12px;height:22px;margin-left:-6px;background:var(--krone) center/66px auto no-repeat;box-shadow:none!important;border:0!important}
 /* story: the page of a book */
-html[data-kleid=fein]:not(#x):not(#y) .story{background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;padding:6px 4px!important}
-html[data-kleid=fein]:not(#x):not(#y) .story::before,html[data-kleid=fein]:not(#x):not(#y) .story::after{display:none!important}
-html[data-kleid=fein]:not(#x):not(#y) .banner{border:0!important;border-image:none!important;border-radius:0!important;box-shadow:none!important;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);margin:0 -12px 4px!important}
-html[data-kleid=fein]:not(#x):not(#y) .compose textarea,html[data-kleid=fein]:not(#x):not(#y) :is(input,select,textarea){border:0!important;border-bottom:1px solid var(--linie2)!important;border-radius:0!important;background:#0b2328b0!important;box-shadow:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) .story{background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;padding:6px 4px!important}
+html[data-kleid=fein]:not(#x#y#z#w) .story::before,html[data-kleid=fein]:not(#x#y#z#w) .story::after{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) .banner{border:0!important;border-image:none!important;border-radius:0!important;box-shadow:none!important;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);margin:0 -12px 4px!important}
+html[data-kleid=fein]:not(#x#y#z#w) .compose textarea,html[data-kleid=fein]:not(#x#y#z#w) :is(input,select,textarea){border:0!important;border-bottom:1px solid var(--linie2)!important;border-radius:0!important;background:#0b2328b0!important;box-shadow:none!important}
 /* explanations wait behind a small i */
-html[data-kleid=fein]:not(#x):not(#y) .vc-mehr{margin:0 0 6px}
-html[data-kleid=fein]:not(#x):not(#y) .vc-mehr>summary{list-style:none;cursor:pointer;width:44px;height:32px;display:grid;place-items:center start;color:var(--gold);font:italic 500 15px Spectral,Georgia,serif}
-html[data-kleid=fein]:not(#x):not(#y) .vc-mehr>summary::-webkit-details-marker{display:none}
-html[data-kleid=fein]:not(#x):not(#y) .vc-mehr>summary span{width:22px;height:22px;border:1px solid var(--linie2);border-radius:50%;display:grid;place-items:center}
-html[data-kleid=fein]:not(#x):not(#y) .vc-mehr[open]>summary span{background:#1b6a6c}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-mehr{margin:0 0 6px}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-mehr>summary{list-style:none;cursor:pointer;width:44px;height:32px;display:grid;place-items:center start;color:var(--gold);font:italic 500 15px Spectral,Georgia,serif}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-mehr>summary::-webkit-details-marker{display:none}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-mehr>summary span{width:22px;height:22px;border:1px solid var(--linie2);border-radius:50%;display:grid;place-items:center}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-mehr[open]>summary span{background:#1b6a6c}
 /* an item: picture, name, qualities as tokens */
-html[data-kleid=fein]:not(#x):not(#y) .vc-owned-item .itemimg{border:0!important;box-shadow:none!important;border-radius:0!important;height:200px!important;background-color:transparent!important;background-size:contain!important;-webkit-mask:radial-gradient(closest-side,#000 72%,transparent);mask:radial-gradient(closest-side,#000 72%,transparent)}
-html[data-kleid=fein]:not(#x):not(#y) .vc-owned-item .itemimg+.row>span:first-child{display:none!important}
-html[data-kleid=fein]:not(#x):not(#y) .vc-owned-item ul{list-style:none;padding:0!important;margin:10px 0!important;display:flex;flex-wrap:wrap;gap:6px}
-html[data-kleid=fein]:not(#x):not(#y) .vc-owned-item li{border:1px solid var(--linie);padding:4px 9px;font-size:13px;line-height:1.35;margin:0!important}
-html[data-kleid=fein]:not(#x):not(#y) .vc-owned-item li::marker{content:""}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-owned-item .itemimg{border:0!important;box-shadow:none!important;border-radius:0!important;height:200px!important;background-color:transparent!important;background-size:contain!important;-webkit-mask:radial-gradient(closest-side,#000 72%,transparent);mask:radial-gradient(closest-side,#000 72%,transparent)}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-owned-item .itemimg+.row>span:first-child{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-owned-item ul{list-style:none;padding:0!important;margin:10px 0!important;display:flex;flex-wrap:wrap;gap:6px}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-owned-item li{border:1px solid var(--linie);padding:4px 9px;font-size:13px;line-height:1.35;margin:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-owned-item li::marker{content:""}
 /* fight */
-html[data-kleid=fein]:not(#x):not(#y) .bt-cmd .ico,html[data-kleid=fein]:not(#x):not(#y) .bt-cmd>span:first-child{border-color:var(--linie2)!important}
-html[data-kleid=fein]:not(#x):not(#y) #toast div{border:0!important;border-image:none!important;border-top:1px solid var(--linie2)!important;border-radius:0!important;background:#0b2328f2!important;box-shadow:0 6px 20px #0008!important}
+html[data-kleid=fein]:not(#x#y#z#w) .bt-cmd .ico,html[data-kleid=fein]:not(#x#y#z#w) .bt-cmd>span:first-child{border-color:var(--linie2)!important}
+html[data-kleid=fein]:not(#x#y#z#w) #toast div{border:0!important;border-image:none!important;border-top:1px solid var(--linie2)!important;border-radius:0!important;background:#0b2328f2!important;box-shadow:0 6px 20px #0008!important}
 @media (prefers-reduced-motion:no-preference){
- html[data-kleid=fein]:not(#x):not(#y) #modal.on #mbox{animation:vc-auf .22s cubic-bezier(.2,.8,.3,1)}
+ html[data-kleid=fein]:not(#x#y#z#w) #modal.on #mbox{animation:vc-auf .22s cubic-bezier(.2,.8,.3,1)}
  @keyframes vc-auf{from{opacity:0;transform:translateY(14px)}}
- html[data-kleid=fein]:not(#x):not(#y) main.wrap.von-links{animation:vc-links .2s ease-out}html[data-kleid=fein]:not(#x):not(#y) main.wrap.von-rechts{animation:vc-rechts .2s ease-out}
+ html[data-kleid=fein]:not(#x#y#z#w) main.wrap.von-links{animation:vc-links .2s ease-out}html[data-kleid=fein]:not(#x#y#z#w) main.wrap.von-rechts{animation:vc-rechts .2s ease-out}
  @keyframes vc-links{from{opacity:.2;transform:translateX(-26px)}}@keyframes vc-rechts{from{opacity:.2;transform:translateX(26px)}}
  .vc-ruck{animation:vc-ruck .26s}@keyframes vc-ruck{20%{transform:translate(-5px,2px)}45%{transform:translate(4px,-2px)}70%{transform:translate(-2px,1px)}}
 }
 /* the bag lies open on the page, not in a second window */
-html[data-kleid=fein]:not(#x):not(#y) :is(.vc-inventory-layout,.vc-inventory-layout>section,.vc-inventory-layout>section>.card,.wrap>details,.wrap .spc,.vc-inventory-layout details){border:0!important;border-image:none!important;outline:0!important;box-shadow:none!important;border-radius:0!important}
-html[data-kleid=fein]:not(#x):not(#y) .vc-inventory-layout .bag{border:0!important;background:none!important;box-shadow:none!important}
-html[data-kleid=fein]:not(#x):not(#y) .cell{border-radius:3px!important}
-html[data-kleid=fein]:not(#x):not(#y) .cell:not(.oc){background:#0d272cb0!important;border:1px solid #d9bd8522!important;box-shadow:none!important}
-html[data-kleid=fein]:not(#x):not(#y) #mbox:not(:has(.vc-mhead))>h2:first-child{margin-top:18px!important}
-html[data-kleid=fein]:not(#x):not(#y) .chip{border:1px solid var(--linie)!important;border-radius:3px!important;background:#0f2b3180!important;box-shadow:none!important}
-html[data-kleid=fein]:not(#x):not(#y) :is(.vc-shop-pic,.vc-wardrobe-icon){border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-mask:radial-gradient(closest-side,#000 74%,transparent);mask:radial-gradient(closest-side,#000 74%,transparent)}
-html[data-kleid=fein]:not(#x):not(#y) .bt-cmd{white-space:nowrap}
-html[data-kleid=fein]:not(#x):not(#y) .bt-cmd{font-size:15px!important}
-html[data-kleid=fein]:not(#x):not(#y) .bt-cmd *{font-size:inherit}
-html[data-kleid=fein]:not(#x):not(#y) :is(button.sm,.tb){white-space:nowrap}
-html[data-kleid=fein]:not(#x):not(#y) :is(main.wrap>.vc-inventory-layout,.vc-inventory-layout>section){background:none!important;padding-inline:0!important}
-html[data-kleid=fein]:not(#x):not(#y) .vc-inventory-layout::before,html[data-kleid=fein]:not(#x):not(#y) .vc-inventory-layout::after,html[data-kleid=fein]:not(#x):not(#y) .vc-inventory-layout>section::before,html[data-kleid=fein]:not(#x):not(#y) .vc-inventory-layout>section::after{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) :is(.vc-inventory-layout,.vc-inventory-layout>section,.vc-inventory-layout>section>.card,.wrap>details,.wrap .spc,.vc-inventory-layout details){border:0!important;border-image:none!important;outline:0!important;box-shadow:none!important;border-radius:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout .bag{border:0!important;background:none!important;box-shadow:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) .cell{border-radius:3px!important}
+html[data-kleid=fein]:not(#x#y#z#w) .cell:not(.oc){background:#0d272cb0!important;border:1px solid #d9bd8522!important;box-shadow:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) #mbox:not(:has(.vc-mhead))>h2:first-child{margin-top:18px!important}
+html[data-kleid=fein]:not(#x#y#z#w) .chip{border:1px solid var(--linie)!important;border-radius:3px!important;background:#0f2b3180!important;box-shadow:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) :is(.vc-shop-pic,.vc-wardrobe-icon){border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-mask:radial-gradient(closest-side,#000 74%,transparent);mask:radial-gradient(closest-side,#000 74%,transparent)}
+html[data-kleid=fein]:not(#x#y#z#w) .bt-cmd{white-space:nowrap}
+html[data-kleid=fein]:not(#x#y#z#w) .bt-cmd{font-size:15px!important}
+html[data-kleid=fein]:not(#x#y#z#w) .bt-cmd *{font-size:inherit}
+html[data-kleid=fein]:not(#x#y#z#w) :is(button.sm,.tb){white-space:nowrap}
+html[data-kleid=fein]:not(#x#y#z#w) :is(main.wrap>.vc-inventory-layout,.vc-inventory-layout>section){background:none!important;padding-inline:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout::before,html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout::after,html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout>section::before,html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout>section::after{display:none!important}
 /* leftovers of the older layers */
-html[data-kleid=fein]:not(#x):not(#y) .vc-panel-ornaments{display:none!important}
-html[data-kleid=fein]:not(#x):not(#y) .vc-active-bonuses{background:none!important;border:0!important;border-image:none!important;border-top:1px solid var(--linie)!important}
-html[data-kleid=fein]:not(#x):not(#y) .vc-material-item{border:0!important;border-bottom:1px solid var(--linie)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
-html[data-kleid=fein]:not(#x):not(#y) main.wrap button.row{border:7px solid transparent!important;border-image:var(--knopf) 36/12px stretch!important;background:linear-gradient(#12343a80,#0b232780) border-box!important;border-radius:0!important;box-shadow:none!important;min-height:44px;color:#e9e2cf!important;padding:4px 9px!important}
-html[data-kleid=fein]:not(#x):not(#y) .stat{background:none!important;border:0!important;border-bottom:1px solid var(--linie)!important}
-html[data-kleid=fein]:not(#x):not(#y) .tut-top{justify-content:flex-end}
-html[data-kleid=fein]:not(#x):not(#y) .tut-top:has(+.vc-owned-item) .tut-prog{display:none!important}
-html[data-kleid=fein]:not(#x):not(#y) .vc-owned-item .itemimg{width:200px!important;max-width:100%;margin-inline:auto!important;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}
-html[data-kleid=fein]:not(#x):not(#y) .bt-cmd{overflow:visible!important;clip-path:none!important;position:relative}
-html[data-kleid=fein]:not(#x):not(#y) .bt-cmd small{position:absolute;top:-9px;right:-3px;margin:0!important;min-width:18px;text-align:center;font:700 11px/18px Inter,sans-serif!important;padding:0 5px!important}
-html[data-kleid=fein]:not(#x):not(#y) .tut-b{white-space:nowrap;font-size:14px!important;flex:1 1 auto!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-panel-ornaments{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-active-bonuses{background:none!important;border:0!important;border-image:none!important;border-top:1px solid var(--linie)!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-material-item{border:0!important;border-bottom:1px solid var(--linie)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) main.wrap button.row{border:1px solid transparent!important;border-image:var(--knopf) 82 fill/22px/4px stretch!important;background:none!important;border-radius:9px!important;box-shadow:none!important;min-height:44px;color:#e9e2cf!important;padding:7px 15px!important}
+html[data-kleid=fein]:not(#x#y#z#w) .stat{background:none!important;border:0!important;border-bottom:1px solid var(--linie)!important}
+html[data-kleid=fein]:not(#x#y#z#w) .tut-top{justify-content:flex-end}
+html[data-kleid=fein]:not(#x#y#z#w) .tut-top:has(+.vc-owned-item) .tut-prog{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-owned-item .itemimg{width:200px!important;max-width:100%;margin-inline:auto!important;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}
+html[data-kleid=fein]:not(#x#y#z#w) .bt-cmd{overflow:visible!important;position:relative}
+html[data-kleid=fein]:not(#x#y#z#w) .bt-cmd small{position:absolute;top:-9px;right:-3px;margin:0!important;min-width:18px;text-align:center;font:700 11px/18px Inter,sans-serif!important;padding:0 5px!important}
+html[data-kleid=fein]:not(#x#y#z#w) .tut-b{white-space:nowrap;font-size:14px!important;flex:1 1 auto!important}
 /* chosen: a crystal, not another frame */
-html[data-kleid=fein]:not(#x):not(#y) button.card[style*="var(--hex)"]{position:relative;border-top-color:#6fe6d8!important;background:linear-gradient(170deg,#1b6a6c80,#0a1f2399)!important}
-html[data-kleid=fein]:not(#x):not(#y) button.card[style*="var(--hex)"]::before{content:""!important;display:block!important;position:absolute;inset:-12px auto auto 50%;width:98px;height:32px;margin-left:-49px;background:url(../assets/ui_v3/krone_a.webp) center/98px auto no-repeat;border:0!important;box-shadow:none!important;z-index:1}
+html[data-kleid=fein]:not(#x#y#z#w) button.card[style*="var(--hex)"]{position:relative;border-top-color:#6fe6d8!important;background:linear-gradient(170deg,#1b6a6c80,#0a1f2399)!important}
+html[data-kleid=fein]:not(#x#y#z#w) button.card[style*="var(--hex)"]::before{content:""!important;display:block!important;position:absolute;inset:-12px auto auto 50%;width:98px;height:32px;margin-left:-49px;background:var(--krone) center/98px auto no-repeat;border:0!important;box-shadow:none!important;z-index:1}
+/* a word that answers: the choices of the story and the place to write in are framed, everything else stays open */
+html[data-kleid=fein]:not(#x#y#z#w) .opts:has(>.opt.op){gap:12px!important;padding:34px 4px 6px!important;background:url(../assets/ui_v2/imported/filigran-qa2/divider_crystal.webp) center 4px/150px auto no-repeat}
+html[data-kleid=fein]:not(#x#y#z#w) button.opt.op{--k:var(--antwort);border:1px solid transparent!important;border-image:var(--k) 58 fill/16px/4px stretch!important;border-radius:7px!important;padding:12px 16px!important;min-height:52px;text-wrap:pretty}
+html[data-kleid=fein]:not(#x#y#z#w) button.opt.op.rotopt{--k:var(--rotk)}
+html[data-kleid=fein]:not(#x#y#z#w) button.opt.op:active{--k:var(--haupt)}
+html[data-kleid=fein]:not(#x#y#z#w) :is(textarea,.compose textarea){border:1px solid transparent!important;border-image:var(--mulde) 58 fill/16px/4px stretch!important;border-radius:7px!important;background:none!important;padding:13px 16px!important;color:#f0eadb!important;resize:none}
+html[data-kleid=fein]:not(#x#y#z#w) .compose{margin:14px 4px!important;gap:14px!important}
+html[data-kleid=fein]:not(#x#y#z#w) :is(button,a.pri):is(:disabled,.locked){filter:saturate(.35) brightness(.72)}
+html[data-kleid=fein]:not(#x#y#z#w) button:not(:disabled):not(.opt):active{transform:translateY(1px)}
+/* things that can be taken or looked up: a thin gold line below the word */
+html[data-kleid=fein]:not(#x#y#z#w) button.ilink{color:#f3dca6!important;text-decoration:underline!important;text-decoration-color:#d9a94e!important;text-decoration-thickness:1px!important;text-underline-offset:4px;margin:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) button.ilink.npcl{color:inherit!important;text-decoration-style:dotted!important;text-decoration-color:#d9bd8590!important}
+html[data-kleid=fein]:not(#x#y#z#w) .tbar2{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px!important;padding:0 4px}
+html[data-kleid=fein]:not(#x#y#z#w) .tbar2 .tb{width:auto!important;margin:0!important;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+html[data-kleid=fein]:not(#x#y#z#w) :is(.htabs button,.pick button):not(.on):not(.opt):not(.vc-mx):not(.tut-x):not(.pri){border-radius:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) .tbar2 .tb{align-self:stretch!important;height:auto!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-bev{clip-path:none!important;padding:2px!important;border:1px solid transparent!important;border-image:var(--antwort) 58 fill/18px/4px stretch!important;background:none!important;box-shadow:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-bev>.vc-in{clip-path:none!important;background:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) input:is(:not([type]),[type=text],[type=search],[type=password],[type=number]){border:1px solid transparent!important;border-image:var(--mulde) 58 fill/14px/3px stretch!important;background:none!important;padding:8px 14px!important;min-height:44px}
+/* the same colour below the plate, so no seam shows where the nine parts of the picture meet on odd screens */
+html[data-kleid=fein]:not(#x#y#z#w) :is(button.pri,a.pri,button.ghost,button.sm,button.btn,.btn,.tut-b,.tb,.bt-cmd,.bt-flee,button.vc-gold):not(.opt):not(.vc-mx):not(.tut-x){background:#04191c!important}
+html[data-kleid=fein]:not(#x#y#z#w) :is(button.pri,a.pri,.btn.pri,.tut-b.gold,.htabs button.on,.pick button.on,button.sm.on,button.vc-gold,button[aria-pressed="true"]):not(.opt):not(.vc-mx):not(.tut-x):not(.cell){background:#06514f!important}
