@@ -2496,7 +2496,8 @@ Test: `schneiderin-browser.cjs`.
 - Gesicht und Haar kommen aus dem Grundbild `char_basis_w`; bei Hextech (Barett) und Nekromantie (Kapuze) nur das Gesicht. Körper und Haut bleiben gemalt, weil das Grundbild dort Unterwäsche trägt. Dazu das Kantenlicht der übrigen Figuren.
 - Bilder: `img/char_schleier_robe_<Schule>_w.webp`. Vorrang: Schule und Rang, dann Schule, dann allgemein.
 - Der Spielleiter bekommt je Schule eine knappe Beschreibung des Gewands. Alles nur im reifen Modus, wie in 177.
-- Offen: Mann, zweite und dritte Heldin sowie Novizengewand, Magierrobe und Erzmagier-Ornate zeigen weiter die Platzhalter.
+- **Zweite Heldin (brünett, 27.12.2026, 06:54):** 18 eigene Gewänder in derselben Verteilung. Perlenschmuck an Stirn und Ohren bleibt, die Gesichtszüge zwischen Brauen und Kinn kommen aus `char_basis_w2`, die Figur ist auf deren Größe gebracht. Ihr violettes Kleid für Illusion wurde nicht geliefert; dort steht der Platzhalter.
+- Offen: Mann und dritte Heldin sowie Novizengewand, Magierrobe und Erzmagier-Ornate zeigen weiter die Platzhalter.
 
 Test: `schneiderin-browser.cjs`.
 
