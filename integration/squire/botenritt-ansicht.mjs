@@ -150,7 +150,7 @@ export function mountBoten(root,{base,passed,times=()=>({}),wind=null,onPassed,o
    const r=Math.min(2,win.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(W&&H){const z=Math.max(36,Math.min(74,Math.min(W/8.4,H/8.6)));if(cv.width!==Math.round(W*r)||cv.height!==Math.round(H*r)||z!==s||!boden){cv.width=Math.round(W*r);cv.height=Math.round(H*r);s=z;dpr=r;sprites=new Map();boden=pflaster()}c.setTransform(r,0,0,r,0,0);draw(dt)}
    const nah=Math.hypot(g.x-g.ross.x,g.y-g.ross.y)<=1.15,b=g.oben?(g.absitzen?'Bremst …':'Absteigen'):nah?'Aufsteigen':g.pfiff?'Es kommt …':'Pferd rufen';if(reit.textContent!==b)reit.textContent=b;const eng=g.oben&&ziele(g).some(z=>z.s.foot&&Math.hypot(z.s.x-g.x,z.s.y-g.y)<3.2);reit.classList.toggle('an',eng||!g.oben&&nah);const hb=g.horn>0;if(horn.disabled!==hb)horn.disabled=hb;if(say.textContent!==g.message)say.textContent=g.message;if(g.status!=='active'&&!told)finish();
   };
-  cv.focus({preventScroll:true});frame=win.requestAnimationFrame(loop);if(win.__botenTest)win.__botenTest.game=g;
+  cv.focus({preventScroll:true});frame=win.requestAnimationFrame(loop);win.vcSpuere?.(g);if(win.__botenTest)win.__botenTest.game=g;
  }
  menu();return Object.freeze({dispose});
 }

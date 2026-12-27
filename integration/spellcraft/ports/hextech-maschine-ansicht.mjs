@@ -112,7 +112,7 @@ export function mountMachine(root,{base,passed,onPassed,onBack,mentor='Mutter Wi
    if(over||mine!==run||!cv.isConnected)return;frame=win.requestAnimationFrame(loop);if(last===null)last=t;const dt=Math.min(.1,(t-last)/1000);last=t;if(d.hidden)return;clock+=dt;
    if(sim&&sim.status==='active'){acc+=dt;while(acc>=STEP&&sim.status==='active'){acc-=STEP;tick(sim);for(const e of sim.events){if(e.type==='wand'&&e.v<140)continue;if(e.type==='blitz')bolts.push({id:e.id,from:e.from,t:1,n:bolts.length*3+Math.floor(sim.t*60)});hot.push({x:e.x,y:e.y,t:1});const n=calm?0:['platte','tor','ring','laser'].includes(e.type)?16:e.type==='blitz'?2:7,q={wand:'#ffd9a0',kristall:CYAN,stoss:'#fff0b0',tor:'#c08bff',platte:'#8df0a2',ring:'#ffd27a',feder:'#ff9a7a',wippe:'#e8bd7d',rad:GOLD,laser:'#ff8ada',blitz:'#a8c4ff'}[e.type];for(let i=0;i<n;i++)sparks.push({x:e.x,y:e.y,vx:(Math.random()-.5)*190,vy:(Math.random()-.7)*170,t:.5+Math.random()*.5,c:q})}
       if(!(Math.round(sim.t/STEP)%4))for(const b of sim.balls)if(!b.lost&&sim.t>=b.wait&&!b.held){const k=trails[b.id]??=({c:{silber:'#cfe3ff',blei:'#9aa3c4',kork:'#f3b46a',glas:'#9df0ff'}[b.kind],p:[]}),l=k.p.at(-1);k.p.push([b.x,b.y,!!l&&Math.hypot(l[0]-b.x,l[1]-b.y)>60])}}
-    trails=Array.from(trails,x=>x??{c:'#0000',p:[]});if(sim.status!=='active')settle()}
+    trails=Array.from(trails,x=>x??{c:'#0000',p:[]});if(sim.status!=='active'){win.vcFuehl?.(sim.status==='passed'?'win':'miss');settle()}}
    const r=Math.min(2,win.devicePixelRatio||1),q=cv.clientWidth;if(!q)return;if(cv.width!==Math.round(q*r)){cv.width=Math.round(q*r);cv.height=Math.round(q*r*H/W)}draw(dt);
   };
   refresh();cv.focus({preventScroll:true});frame=win.requestAnimationFrame(loop);if(win.__hxmTest)win.__hxmTest.view={L,parts,sim:()=>sim};

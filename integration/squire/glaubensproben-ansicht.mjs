@@ -23,7 +23,7 @@ export function mountTrials(root,{base,only,passed,onPassed,onBack,seed,mentor='
  }
  function frameOf(k,n,mode,g,label){
   const w=fresh(),bar=el('div','gpr-bar'),right=el('span'),say=el('p',null,g.message),end=el('div','gpr-row'),cancel=btn('Abbrechen',()=>menu(),{cls:'ghost',id:'cancel'}),cv=el('canvas');let told=false;w.dataset.gprState='active';w.dataset.gprGame=k;say.setAttribute('role','status');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',label);bar.append(el('b',null,(mode==='exam'?'Prüfung ':'Übung ')+['I','II','III'][n-1]+': '+GAMES[k].stages[n-1].name),right);w.append(bar,cv,say);
-  if(win.__trialTest)win.__trialTest.game=g;
+  win.vcSpuere?.(g);if(win.__trialTest)win.__trialTest.game=g;
   return {w,right,say,end,cancel,cv,mine:run,finish(){if(told)return;told=true;w.dataset.gprState=g.status;cancel.remove();for(const n of w.querySelectorAll('[data-steuer]'))n.remove();const ok=g.status==='passed';if(ok&&mode==='exam'){const t=onPassed(k,n,g);if(t)end.append(el('p',null,t))}else if(ok)end.append(el('p',null,'Geschafft. In der Prüfung zählt es.'));end.append(btn('Noch einmal',()=>void start(k,n,mode),{cls:'pri',id:'again'}),btn('Zur Übersicht',()=>menu(),{id:'menu'}))}};
  }
  const clockText=g=>Math.floor(g.left/60)+':'+String(Math.floor(g.left%60)).padStart(2,'0');
