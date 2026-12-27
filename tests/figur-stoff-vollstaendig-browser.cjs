@@ -49,7 +49,7 @@ const STOFF={saphir_schwarz_silber_w:[[515,960],[515,1080]],saphir_schwarz_silbe
     let da=0;for(let i=0;i<80;i++){delete S.shops.gosse;if(shopStock('gosse').some(i=>i.def==='silberornat'))da++;delete S.shops.hafen;if(shopStock('hafen').some(i=>i.def==='silberornat'))missing.push('sold elsewhere')}if(da<8||da>45)missing.push('slum shop '+da);
     const alpha={};for(const [k,pts] of Object.entries(stoff)){const i=await load(imgPath('char_uw_'+k));const c=document.createElement('canvas');c.width=1024;c.height=1536;const x=c.getContext('2d');x.drawImage(i,0,0,1024,1536);alpha[k]=[...pts.map(p=>x.getImageData(p[0],p[1],1,1).data[3]),x.getImageData(20,20,1,1).data[3]]}
     return {n:sets.length,missing,alpha,dritte:dritte.length}},STOFF);
-   assert.deepEqual(r.missing,[]);assert.equal(r.n,24);assert.equal(r.dritte,11);
+   assert.deepEqual(r.missing,[]);assert.equal(r.n,24);assert.equal(r.dritte,24);
    for(const [k,a] of Object.entries(r.alpha)){assert.equal(a.pop(),0,k+': outside stays transparent');assert(a.every(v=>v>240),name+': '+k+' cloth is closed '+a)}
    assert.deepEqual(errors,[]);
    console.log(name+': '+r.n+' Sets für beide Figuren vorn und hinten, Stoff geschlossen');
