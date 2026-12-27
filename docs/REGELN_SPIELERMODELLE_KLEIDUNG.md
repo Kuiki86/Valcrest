@@ -92,6 +92,7 @@ Das Werkzeug bricht ab, wenn eine der ersten drei Prüfungen scheitert.
 2. Mann: Rüstungen, Schulroben und Festkleidung vollständig.
 3. Festkleidung `gar_01` bis `gar_16` für alle vier Figuren vollständig.
 4. Schulroben der ersten Heldin: vollständig, 19 Schulen mit je drei Rängen.
+6. Schleier-Schnitt: W1, W2 und W3 besitzen je 19 schulbezogene Vorderansichten (57 Robenränge pro Figur). Die blonde W3 nutzt `img/char_schleier_robe_<Schule>_w3.webp` und die bestehende Schneiderin; allgemeine Roben und männliche Figuren bleiben unverändert. Die W3-Vorlagen sind in der W3-Schleier-Lieferung archiviert, einschließlich der ergänzten violetten Illusionsrobe.
 5. Rückansichten (vorerst zurückgestellt).
 
 ## 10. Gegenstandsbilder für die Läden
