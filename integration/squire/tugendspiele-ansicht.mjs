@@ -28,7 +28,7 @@ export function mountStage(root,{base,only,passed,onPassed,onBack,seed,mentor,sp
  }
  function frameOf(k,n,mode,g,label){
   const w=fresh(),bar=el('div','tug-bar'),right=el('span'),say=el('p',null,g.message),end=el('div','tug-row'),cancel=btn('Abbrechen',()=>menu(),{cls:'ghost',id:'cancel'}),feld=el('div','tug-feld');let told=false,cv=null;w.dataset.tugState='active';w.dataset.tugGame=k;say.setAttribute('role','status');bar.append(el('b',null,(mode==='exam'?'Prüfung ':'Übung ')+['I','II','III'][n-1]+': '+S.GAMES[k].stages[n-1].name),right);w.append(bar);
-  if(label){cv=el('canvas');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',label);feld.append(cv);w.append(feld)}w.append(say);if(win.__virtueTest)win.__virtueTest.game=g;
+  if(label){cv=el('canvas');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',label);feld.append(cv);w.append(feld)}w.append(say);win.vcSpuere?.(g);if(win.__virtueTest)win.__virtueTest.game=g;
   return {w,feld,right,say,end,cancel,cv,mine:run,done(...more){w.append(...more,cancel,end)},finish(){if(told)return;told=true;w.dataset.tugState=g.status;cancel.remove();for(const n of w.querySelectorAll('[data-steuer]'))n.remove();const ok=g.status==='passed';if(ok&&mode==='exam'){const t=onPassed(k,n,g);if(t)end.append(el('p',null,t))}else if(ok)end.append(el('p',null,'Geschafft. In der Prüfung zählt es.'));end.append(btn('Noch einmal',()=>void start(k,n,mode),{cls:'pri',id:'again'}),btn('Zur Übersicht',()=>menu(),{id:'menu'}))}};
  }
  function animate(q,g,step,draw,info){

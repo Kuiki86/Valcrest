@@ -272,7 +272,11 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
  // eight lamps in the foot of the ring
  function maleSterne(z){for(let i=0;i<8;i++){const an=i<Math.ceil(z.siegel*8),[x,y]=auf(257.3,Math.PI/2+(3.5-i)*.085);if(sb.fertig){c.save();c.translate(x,y);zelle(an?8:9,23);c.restore();if(an)glut(x,y,17,'#ffb84a',.75);continue}c.fillStyle=an?'#ffd56a':'#2a2236';c.strokeStyle=an?'#fff2c0':'#6a5a7a';c.lineWidth=1.6;c.beginPath();c.moveTo(x,y-9);c.lineTo(x+7,y);c.lineTo(x,y+9);c.lineTo(x-7,y);c.closePath();c.fill();c.stroke()}}
 
- function ereignisse(){for(const e of g.neu.splice(0)){const v=n=>{try{if(!calm)win.navigator.vibrate?.(n)}catch{}};
+ // what the hand feels: the game's own switch decides, alone the view asks the device
+ function fuehl(n){try{if(win.vcFuehl)win.vcFuehl(n);else if(!calm)win.navigator.vibrate?.(n)}catch{}}
+ // a pin rattles past the fine teeth of its chamber while it is pressed
+ let zahn=-1;function rattere(){const i=g.halte;if(i<0||teil(g)!=='stifte'){zahn=-1;return}const z=Math.floor(g.stifte[i].x*14);if(z!==zahn){if(zahn>=0&&!g.stifte[i].fest)fuehl(z>zahn?5:3);zahn=z}}
+ function ereignisse(){for(const e of g.neu.splice(0)){const v=fuehl;
    if(e.art==='fest'){glanz[e.i]=1;ton('fest');v(18);spruehe(kx(e.i),SY,24,['#ffe9a0','#fff','#d9a63f']);wahl=g.stifte.findIndex(s=>!s.fest);if(wahl<0)wahl=e.i;onTeil(fortschritt(g),g.stifte.every(s=>s.fest));if(teil(g)==='kreise'){blitz=1;ton('kreis');v(30);zu=null;zeiger=null;spruehe(480,370,40,[CYAN,'#fff','#5ab8ff'],240);erklaere();sage('Die Stifte sitzen, der Zylinder dreht. Jetzt erwacht das Siegel. '+gelesen)}}
    else if(e.art==='daneben'){ruettel=1;ton('daneben');v([12,40,12]);spruehe(kx(e.i),SY,7,['#b9c0c4','#6d7478'],90);patzer(e.art,e.wie==='spaet'?'Zu spät: Der Stift stand schon über der Scherlinie.':'Zu früh: Die Fuge war noch unter der Scherlinie.')}
    else if(e.art==='kerbe'){ton('kerbe');v(8);sage('Falsche Kerbe! Der Stift hält kurz an. Weiter halten.')}
@@ -295,7 +299,7 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
   if(pause){c.save();c.setTransform(k,0,0,k,0,0);c.fillStyle='#0a0705c8';c.fillRect(0,0,W,H);c.fillStyle='#f6e7c4';c.textAlign='center';c.font='700 34px Georgia,serif';c.fillText('Pause',M,M-6);c.font='18px system-ui,sans-serif';c.fillText('Tippen zum Weiterspielen',M,M+28);c.restore()}}
  function tick(ts){if(!root.isConnected||!aktiv()){dispose();return}const dt=letzte?Math.min(.1,(ts-letzte)/1000):0;letzte=ts;if(!pause){zeigeZeit();t+=dt;if(ende)offenT+=dt;blitz=Math.max(0,blitz-dt*2.2);ruettel=Math.max(0,ruettel-dt*3);
    if(!ende&&teil(g)==='kreise'&&tasten.size){const q=p.kreise[g.kreis],hoch=tasten.has('ArrowUp'),tief=tasten.has('ArrowDown'),frei=q.art!=='sphaere'&&q.art!=='waechter'&&q.art!=='labyrinth',s=(tasten.has('ArrowRight')||frei&&tief?1:0)-(tasten.has('ArrowLeft')||frei&&hoch?1:0);if(q.art==='sphaere'&&(hoch||tief))bahn=tief?1:0;if(q.art==='waechter'){aus=hoch;zu=s||hoch||tief?g.k.a+q.dreh*(s?.3:0):null}else if(q.art==='labyrinth'){bahn=g.k.bahn+(tief?1:hoch?-1:0);zu=s||hoch||tief?g.k.a+s*.3:null}else zu=s?g.k.a+s*.045*dt*60:null}
-   weiter(g,dt,{zu,aus,bahn,farbe});if(g.neu.length)ereignisse()}male(dt);frame=win.requestAnimationFrame(tick)}
+   weiter(g,dt,{zu,aus,bahn,farbe});rattere();if(g.neu.length)ereignisse()}male(dt);frame=win.requestAnimationFrame(tick)}
  const ort=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]},lass=()=>{if(g.halte>=0){loslassen(g);ereignisse()}},hebeAn=i=>{if(druecke(g,i)){wahl=i;gelesenStift=i;erklaere();ton('klick')}};
  // the finger's angle moves the crystal, its distance from the middle picks the track or a bay
  const farbeWeiter=()=>{const q=p.kreise[g.kreis];if(ende||teil(g)!=='kreise'||!q?.farben)return false;farbe=(farbe+1)%q.farben.zahl;ton('klick');return true};

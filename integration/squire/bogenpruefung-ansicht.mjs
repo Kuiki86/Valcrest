@@ -94,7 +94,7 @@ export function mountBow(root,{base,passed,onPassed,onBack,mentor='Deine Meister
    if(g.status!=='active'){g.flying.length=0;finish()}frame=win.requestAnimationFrame(loop);
   };
   update();frame=win.requestAnimationFrame(loop);
-  if(win.__bowTest){win.__bowTest.game=g;win.__bowTest.atBow=()=>cam!==null&&Math.abs(cam-off())<4&&look<=0;win.__bowTest.pull=()=>({...bowAt(),full:full()})}
+  win.vcSpuere?.(g);if(win.__bowTest){win.__bowTest.game=g;win.__bowTest.atBow=()=>cam!==null&&Math.abs(cam-off())<4&&look<=0;win.__bowTest.pull=()=>({...bowAt(),full:full()})}
  }
  menu();return Object.freeze({dispose});
 }

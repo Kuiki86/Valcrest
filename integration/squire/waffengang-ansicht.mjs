@@ -72,7 +72,7 @@ export function mountDuel(root,{base,masters,passed,onPassed,onBack,seed}){
    W=cv.clientWidth;H=cv.clientHeight;if(W&&H){const r=Math.min(2,win.devicePixelRatio||1);if(cv.width!==Math.round(W*r)||cv.height!==Math.round(H*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r)}c.setTransform(r,0,0,r,0,0);draw(dt)}
    const i='Treffer '+(m.foe-g.foe)+' / '+m.foe;if(count.textContent!==i)count.textContent=i;if(say.textContent!==g.message)say.textContent=g.message;if(g.status!=='active'&&!told)finish();frame=win.requestAnimationFrame(loop);
   };
-  cv.focus({preventScroll:true});frame=win.requestAnimationFrame(loop);if(win.__duelTest)win.__duelTest.game=g;
+  cv.focus({preventScroll:true});frame=win.requestAnimationFrame(loop);win.vcSpuere?.(g);if(win.__duelTest)win.__duelTest.game=g;
  }
  menu();return Object.freeze({dispose});
 }
