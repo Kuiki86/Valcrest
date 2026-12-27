@@ -13,7 +13,7 @@ KOPF_JE={'blut':[[(330,-20),(700,-20),(700,160),(606,176),(588,176),(556,190),(5
 # the dark haired heroine wears pearls on forehead and ears in her paintings: they stay, only her features between brows and chin come from the model;
 # her figure is painted a little larger than the model
 W2_GESICHT=[[(460,112),(492,106),(512,113),(532,106),(560,112),(562,140),(551,172),(532,197),(512,206),(494,197),(474,172),(462,140)]]
-FIGUR={'w':dict(datei='w1_f_robe_',gesicht=GESICHT,nur=NUR_GESICHT,mass=1,rand=.38),'w2':dict(datei='w_bruenette_f_robe_',gesicht=W2_GESICHT,nur=set(SCHNITTE),mass=.978,rand=.25,schleier={'bann','nekro'},name={'eldritch':'eldritch'},fehlt={'illu'})} # her violet dress for illusion was not delivered
+FIGUR={'w':dict(datei='w1_f_robe_',gesicht=GESICHT,nur=NUR_GESICHT,mass=1,rand=.38),'w2':dict(datei='w_bruenette_f_robe_',gesicht=W2_GESICHT,nur=set(SCHNITTE),mass=.978,rand=.25,schleier={'bann','nekro'},name={'eldritch':'eldritch','illu':'eldritch_violett'})} # her violet dress for illusion came on its own
 def groesse(q,b,s,feld):
     # scale the painting to the model and put face on face
     for _ in range(2):
@@ -51,7 +51,7 @@ def speichere(bild,pfad):
     assert kb<=700;print(f'  gespeichert: {kb:.0f} KB, Güte {g}')
 if __name__=='__main__':
     aus=os.environ.get('AUS','/tmp/kl');os.makedirs(aus,exist_ok=True);w=[a for a in sys.argv[1:] if a[0]!='-']
-    for s in w[2:] or [s for s in SCHNITTE if s not in FIGUR[w[0]].get('fehlt',())]:
+    for s in w[2:] or SCHNITTE:
         x=baue(w[0],w[1],s);n=f'{aus}/char_schleier_robe_{s}_{w[0]}'
         if '--webp' in sys.argv:speichere(x,n+'.webp')
         else:Image.fromarray(x,'RGBA').save(n+'.png')
