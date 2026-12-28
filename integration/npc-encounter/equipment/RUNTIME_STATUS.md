@@ -22,3 +22,6 @@ NPC-Fernkampf mit typisiertem Munitionsverbrauch, Nachladezustand, Runenelement,
 
 ## Welle 5
 NPC-001-Flaschenreaktion mit tatsächlicher erster regulärer Heldenbewegung und einmaligem Besitzverbrauch; nativer enemyTurn-Verbrauch für Blendpulver und Rum mit befristetem RK-/Waffenschaden. 102 gezielte lokale Checks, alte Wellen grün. Rauchzone/STR-Trank, Spawn- und Spieler-/Lootpfad offen. 21 Items weiterhin gesperrt. Siehe RUNTIME_WAVE5.md (inkl. Präzisierung zur nativen Säure-Korrosion).
+
+## Welle 6
+NPC-015/017 Kontaktfallen: native Jägerhandwerk/Wild-Hunting-Receiptprüfung, Besitztransfer, regulärer Gegnerzug und regulärer Heldenbewegungspfad für Gift/Blend. 88 gezielte Checks; 600 insgesamt in Wellen 1–6. Vier andere Fallentypen sowie Spawn, alternative Bewegungen, Renderer, Entschärfung, Spieler-/Lootpfad offen. 21 Gegenstände weiter nicht registriert. Siehe RUNTIME_WAVE6.md.

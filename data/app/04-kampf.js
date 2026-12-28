@@ -174,7 +174,7 @@ function heldWeichtAus(c,e,m,kraft){if(!m.dodge||Math.random()*100>=m.dodge)retu
  e2('dodge',{e,melee:!e.ranged});if(m.retal&&!c.retU){c.retU=1;c.retB=m.retal}return true}
 function gOpp(e){if(npcGearThrowEquipped(e)||npcGearRangedWeapon(e)||e.npcThrowAwaitingWeapon)return;const h=H(),m=M(),c=C();const r=1+rnd(20),tot=r+heldAtk(e),ac=AC(m)+(c.buff&&c.buff.r>0?c.buff.ac:0);if(r!==20&&(r===1||tot<ac)){cev({k:'emiss',id:e.id});e2('acMiss',{e});if(S.inv.items.some(i=>i.placed&&IT[i.def].k==='schild'))wmShieldXP();clog(`Gelegenheitsangriff von ${e.name} – verfehlt (${tot} gegen RK ${ac}).`);rc11DuelCounter(e);return}const got=hurtHero(dice(e.dmg[0],e.dmg[1])+e.db+npcGearRumDamage(e),e.el,e,true);clog(`Gelegenheitsangriff! ${e.name} trifft dich beim Rückzug: ${got} Schaden.`)}
 function rc11MoveBudget(){if(C()?.schleich)return 99;const c=C(),rc=globalThis.VC_RC11,b=(c?.rc11MoveBonus||0)+(typeof spellcraftMoveBonus==='function'?spellcraftMoveBonus():0)+(typeof echoMove==='function'?echoMove():0);return rc?.c04MovePlan({active:rc.activeArmor(S.inv.items,'C04'),moved:!!c?.moved,used:!!c?.rc11C04Used,start:!!c?.rc11C04Start,bonus:b,wind:rc.activeArmor(S.inv.items,'B11')&&!c?.rc11B11Move,slowed:!!H().hc?.slowed}).budget??(c?.moved?0:Math.max(1,2+b-(H().hc?.slowed?1:0)));}
-function gHeroMove(x,y,quiet){if(C()?.schleich)return schleichGeh(x,y);const c=C(),[ox,oy]=c.g.h,rc=globalThis.VC_RC11;const paths={},cost=gReach(ox,oy,rc11MoveBudget(),'hero',paths)[gk(x,y)];if(cost==null||cost<=0)return false;const extra=!!c.moved;if(extra){c.rc11C04Used=true;clog('Sanduhr: zusätzliches Bewegungsfeld.');}const p=rc?.windMovePlan({active:!extra&&rc.activeArmor(S.inv.items,'B11'),used:!!c.rc11B11Move,bonus:(c.rc11MoveBonus||0)+(c.rc11C04Start?1:0)+(typeof spellcraftMoveBonus==='function'?spellcraftMoveBonus():0)+(typeof echoMove==='function'?echoMove():0),base:2-(H().hc?.slowed?1:0),distance:cost,legal:true});if(p?.consume){c.rc11B11Move=true;clog('Schleier der vier Winde: zusätzliches Bewegungsfeld.');}if(!extra){c.rc11MoveBonus=0;c.rc11C04Start=false;}c.moved=1;if(cost!=null&&cheb(ox,oy,x,y)>=2){c.rc11MovedTwo=true;if(rc?.activeArmor(S.inv.items,'A07'))c.rc11A07Ready=true;}const adj0=alive().filter(e=>!e.ranged&&dHero(e)<=1&&!e.cond.stunned&&!e.cond.frozen);c.g.h=[x,y];if(typeof spellcraftWardMove==='function'){let from=[ox,oy];for(const dest of paths[gk(x,y)]??[[x,y]]){spellcraftWardMove(c,'friendly',from,dest,1,'hero');from=dest}}if(typeof blickFolge==='function'){const w=[[ox,oy],...(paths[gk(x,y)]||[[x,y]])],v=w.at(-2),z=w.at(-1);blickHeld(c,[2*z[0]-v[0],2*z[1]-v[1]])}npcGearBottleOpening(c);for(const e of adj0)if(dHero(e)>1&&H().hp>0)gOpp(e);if(typeof blickFolge==='function')blickFolge(c);
+function gHeroMove(x,y,quiet){if(C()?.schleich)return schleichGeh(x,y);const c=C(),[ox,oy]=c.g.h,rc=globalThis.VC_RC11;const paths={},cost=gReach(ox,oy,rc11MoveBudget(),'hero',paths)[gk(x,y)];if(cost==null||cost<=0)return false;const extra=!!c.moved;if(extra){c.rc11C04Used=true;clog('Sanduhr: zusätzliches Bewegungsfeld.');}const p=rc?.windMovePlan({active:!extra&&rc.activeArmor(S.inv.items,'B11'),used:!!c.rc11B11Move,bonus:(c.rc11MoveBonus||0)+(c.rc11C04Start?1:0)+(typeof spellcraftMoveBonus==='function'?spellcraftMoveBonus():0)+(typeof echoMove==='function'?echoMove():0),base:2-(H().hc?.slowed?1:0),distance:cost,legal:true});if(p?.consume){c.rc11B11Move=true;clog('Schleier der vier Winde: zusätzliches Bewegungsfeld.');}if(!extra){c.rc11MoveBonus=0;c.rc11C04Start=false;}c.moved=1;if(cost!=null&&cheb(ox,oy,x,y)>=2){c.rc11MovedTwo=true;if(rc?.activeArmor(S.inv.items,'A07'))c.rc11A07Ready=true;}const adj0=alive().filter(e=>!e.ranged&&dHero(e)<=1&&!e.cond.stunned&&!e.cond.frozen);c.g.h=[x,y];if(typeof spellcraftWardMove==='function'){let from=[ox,oy];for(const dest of paths[gk(x,y)]??[[x,y]]){spellcraftWardMove(c,'friendly',from,dest,1,'hero');from=dest}}if(typeof blickFolge==='function'){const w=[[ox,oy],...(paths[gk(x,y)]||[[x,y]])],v=w.at(-2),z=w.at(-1);blickHeld(c,[2*z[0]-v[0],2*z[1]-v[1]])}npcGearBottleOpening(c);npcGearTrapOnHeroPath(c,paths[gk(x,y)]??[[x,y]]);for(const e of adj0)if(dHero(e)>1&&H().hp>0)gOpp(e);if(typeof blickFolge==='function')blickFolge(c);
  if(c.g.cp){const n=gNb(x,y).filter(([a,b])=>gFree(a,b,'cp')).sort((p,q)=>cheb(p[0],p[1],c.g.cp[0],c.g.cp[1])-cheb(q[0],q[1],c.g.cp[0],c.g.cp[1]))[0];if(n){const from=c.g.cp;c.g.cp=n;if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',from,n)}}
  if(!quiet)clog(gTer(x,y)==='wasser'?'Du watest ins Wasser – du bist nass.':`Du bewegst dich auf ein neues Feld.${adj0.length?'':''}`)}
 function gBlast(x,y,src){const c=C(),L=H().level;if(c.g.combat2&&globalThis.ValcrestEnvironment?.terrain){for(const o of c.g.combat2.objects)if(o.x===x&&o.y===y&&o.objectId==='barrel'){o.state='destroyed';o.hp=0;}c.g.combat2.terrain=globalThis.ValcrestEnvironment.terrain(c.g.combat2.objects);c.g.t=c.g.combat2.terrain;if(typeof spellcraftWardReconcile==='function')spellcraftWardReconcile(c)}else delete c.g.t[gk(x,y)];const n=dice(2,6)+Math.floor(L/2);clog(`${src}: Das Fass explodiert in einem Feuerball!`);for(const e of [...c.en])if(e.hp>0&&gDistP(x,y,e)<=1)hitEnemy(e,n,'feuer',{src:'Explosion',cond:'burning'});if(cheb(c.g.h[0],c.g.h[1],x,y)<=1){const got=hurtHero(Math.ceil(n/2),'feuer');clog(`Die Druckwelle erwischt auch dich: ${got} Schaden.`)}}
@@ -276,7 +276,7 @@ function npcGearValid(state){
 function npcGearInit(actor,items,slots={main:null,off:null,armor:null}){
  if(!actor||typeof actor.id!=='string'||!actor.id||actor.npcGear!==undefined||!Array.isArray(items))return false;
  let state;try{state={schema:1,owner:actor.id,revision:0,claimed:false,items:npcGearClone(items),slots:npcGearClone(slots),loaded:[]};}catch{return false;}
- if(!npcGearValid(state))return false;actor.npcGear=state;if(state.items.some(x=>x.npcArrow)&&typeof jagdLaden==='function')void jagdLaden();return true;
+ if(!npcGearValid(state))return false;actor.npcGear=state;if(state.items.some(x=>x.npcArrow||Object.hasOwn(NPC_TRAP_PROFILES,x.def))&&typeof jagdLaden==='function')void jagdLaden();return true;
 }
 function npcGearApply(actor,intent){
  const old=actor?.npcGear;
@@ -490,6 +490,56 @@ function npcGearConsumableTurn(c,e){
  if(!(c.scVeil&&!spellcraftInNullzone('hero'))&&heroCond('blinded',Math.max(1,H().hc?.blinded||0),e))clog(e.name+' blendet dich mit Pulver.');
  else clog(e.name+' verbraucht sein Blendpulver.');
  return true;
+}
+
+// NPC-EQUIPMENT v6: ground-only contact traps. Other profiles fail closed
+// until their movement / area / chance contracts have a native implementation.
+const NPC_TRAP_PROFILES=Object.freeze({
+ giftfalle:Object.freeze({damage:4,cond:'poisoned',rounds:3}),
+ blendfalle:Object.freeze({damage:0,cond:'blinded',rounds:1})
+});
+function npcGearTrapPlanner(){
+ return typeof JAG!=='undefined'&&typeof JAG?.kampfFallenTrigger==='function'?JAG.kampfFallenTrigger:null;
+}
+function npcGearTrapStateValid(c){
+ if(c?.npcTraps===undefined)return true;
+ if(!Array.isArray(c.npcTraps)||!Array.isArray(c.en))return false;
+ const seen=new Set(),cells=new Set();
+ for(const t of c.npcTraps){
+  if(!t||typeof t.uid!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(t.uid)||seen.has(t.uid)||!Object.hasOwn(NPC_TRAP_PROFILES,t.def)||IT[t.def]?.k!=='werkzeug'||!c.en.some(e=>e.id===t.owner)||!Number.isInteger(t.x)||!Number.isInteger(t.y)||!inG(t.x,t.y)||!['armed','spent'].includes(t.state))return false;
+  seen.add(t.uid);const cell=gk(t.x,t.y);if(t.state==='armed'){if(cells.has(cell))return false;cells.add(cell)}
+  if(c.en.some(e=>e.npcGear?.items?.some(i=>i.uid===t.uid))||c.npcGround?.some(g=>g.item?.uid===t.uid))return false;
+ }
+ return true;
+}
+function npcGearTrapTurn(c,e){
+ const q=e.npcTrapIntent;if(q===undefined)return false;delete e.npcTrapIntent;
+ if(!npcGearConsumableActor(c,e)||e.heldBy||!['NPC-015','NPC-017'].includes(e.familyId)||!q||!Number.isInteger(q.x)||!Number.isInteger(q.y)||gDistP(q.x,q.y,e)!==1||!gFree(q.x,q.y)||!npcGearTrapStateValid(c))return false;
+ if(!npcGearTrapPlanner()){if(typeof jagdLaden==='function')void jagdLaden();return false}
+ const old=e.npcGear;if(!npcGearValid(old)||old.owner!==e.id||old.claimed||old.revision!==q.revision||old.revision===Number.MAX_SAFE_INTEGER)return false;
+ const item=old.items.find(i=>i.uid===q.uid);
+ if(!item||!Object.hasOwn(NPC_TRAP_PROFILES,item.def)||IT[item.def]?.k!=='werkzeug'||item.dur===0||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(item.uid)||c.en.some(a=>a!==e&&a.npcGear?.items?.some(i=>i.uid===item.uid))||c.npcGround?.some(g=>g.item?.uid===item.uid)||c.npcTraps?.some(t=>t.uid===item.uid||(t.state==='armed'&&t.x===q.x&&t.y===q.y)))return false;
+ const next=npcGearClone(old);next.items=next.items.filter(i=>i.uid!==item.uid);next.revision++;
+ if(!npcGearValid(next))return false;
+ const ground=[...(c.npcTraps||[]),{uid:item.uid,def:item.def,owner:e.id,x:q.x,y:q.y,state:'armed'}];
+ e.npcGear=next;c.npcTraps=ground;clog(e.name+' stellt eine Falle auf.');return true;
+}
+function npcGearTrapOnHeroPath(c,path){
+ if(c!==C()||!c.npcTraps?.length||!npcGearTrapStateValid(c)||!Array.isArray(path)||(typeof spellcraftFormFlying==='function'&&spellcraftFormFlying()))return 0;
+ const plan=npcGearTrapPlanner();if(!plan)return 0;
+ let count=0;
+ for(const [x,y] of path){
+  if(H().hp<=0)break;
+  const t=c.npcTraps.find(t=>t.state==='armed'&&t.x===x&&t.y===y);if(!t)continue;
+  const owner=c.en.find(e=>e.id===t.owner),siteId='arena:'+owner.id;
+  const r=plan({verified:true,consumed:false,eventId:t.uid,siteId,actorId:owner.id,contextConfirmed:true,kind:'trap',trapId:t.uid,targetId:'held',trapProfileId:t.def,triggerConfirmed:true,targetEligible:true,armed:true,nativeTrapConfirmed:true,siteMatchConfirmed:true});
+  if(r?.kind!=='native-trap-trigger'||r.trapId!==t.uid||r.targetId!=='held'||r.profile!==t.def||r.receipt?.eventId!==t.uid||r.receipt?.siteId!==siteId||r.receipt?.actorId!==owner.id)continue;
+  t.state='spent';count++;
+  const p=NPC_TRAP_PROFILES[t.def];clog(IT[t.def].n+' löst aus!');
+  if(p.damage)hurtHero(dice(1,p.damage),'phys',owner);
+  if(H().hp>0)heroCond(p.cond,Math.max(p.rounds,H().hc?.[p.cond]||0),owner);
+ }
+ return count;
 }
 
 function mkEnemy(e){const L=clamp(Math.round(num(e.level,H().level)),1,H().level+(e.tier==='boss'?2:1));const tier=['normal','elite','boss'].includes(e.tier)?e.tier:'normal';const mult={normal:1,elite:1.6,boss:2.6}[tier];const hp=Math.round((6+L*3)*mult);
@@ -784,9 +834,10 @@ function enemyTurn(){const c=C(),h=H();spellcraftTurnPreflight(c);combatRun('ene
   if(e.cond.madness&&!prot&&Math.random()<.35){const n=dice(1,6);e.hp=Math.max(0,e.hp-n);clog(`${e.name} verletzt sich im Wahn selbst (${n}).`);e2('madSelf',{e});e.cprot=1;continue}
   if(e.cond.bleeding){e.hp=Math.max(0,e.hp-1);clog(`${e.name} blutet bei der Bewegung (1).`);if(e.hp<=0)continue}
   const scSil=typeof spellcraftSilenced==='function'&&spellcraftSilenced(e);if(!scSil&&e.mon&&monAct(e))continue;if(!scSil&&e.krampus&&krampusAct(e))continue;if(!scSil&&e.sh&&shAct(e))continue;if(!scSil&&bossAct(e))continue;
-  if(!scSil&&!npcGearThrowEquipped(e)&&!npcGearRangedWeapon(e)&&!e.npcThrowAwaitingWeapon&&e.npcConsumableIntent===undefined&&roleAct(e))continue;
+  if(!scSil&&!npcGearThrowEquipped(e)&&!npcGearRangedWeapon(e)&&!e.npcThrowAwaitingWeapon&&e.npcConsumableIntent===undefined&&e.npcTrapIntent===undefined&&roleAct(e))continue;
   if(c.traps.length&&c.traps[0].raw){spellcraftDeferredPreflight(c.traps[0]);const tr=c.traps.shift();clog(`Falle! ${tr.raw.name} schnappt zu.`);hitEnemy(e,dice(tr.raw.d[0],tr.raw.d[1]),tr.raw.el,{src:tr.raw.name});if(e.hp<=0)continue}
   if(c.traps.length){spellcraftDeferredPreflight(c.traps[0]);const tr=c.traps.shift(),co=CORES[tr.sp.core],fxv=fxOpen('c:'+tr.sp.core,{el:co.el,echo:1});clog(`Falle! ${tr.sp.name} schnappt zu.`);hitEnemy(e,(dice(spellStats(tr.sp).d,co.dc[1])+m.spellDmg)*tr.pw,co.el,{cond:co.cond,src:tr.sp.name});if(typeof fusOf==='function'&&fusOf(tr.sp)&&co.k==='dmg')fusFeld(tr.sp.core,eCells(e),co.el);fxClose(fxv);if(fxv&&co.k!=='dmg')fxv.fx='x:stoss';if(e.hp<=0)continue}
+  if(npcGearTrapTurn(c,e))continue;
   if(npcGearConsumableTurn(c,e))continue;
   const throwItem=npcGearThrowEquipped(e),throwPlan=throwItem&&npcGearThrowPlan(c,e);
   const rangedItem=npcGearRangedWeapon(e),rangedPlan=rangedItem&&npcGearRangedPlan(c,e);
