@@ -23,7 +23,27 @@ jobs:
           node integration/npc-encounter/group-a/native-equipment-gate.test.cjs
       - uses: actions/checkout@v4
         with:
-          ref: 8bdb39af9c10569c720faca2f256bca05e30511a
+          ref: dd06c7f9b65a80bf601b8a53dc24f0afa46d95b9
           path: equipment-reference
           persist-credentials: false
       - run: node integration/npc-encounter/group-a/native-equipment-gate.test.cjs equipment-reference
+
+      - name: Apply isolated profile candidate to equipment reference
+        run: |
+          git -C equipment-reference apply --check "$GITHUB_WORKSPACE/integration/npc-encounter/group-a/runtime-overlay.patch"
+          git -C equipment-reference apply "$GITHUB_WORKSPACE/integration/npc-encounter/group-a/runtime-overlay.patch"
+          node integration/npc-encounter/group-a/native-profile-gate.test.cjs equipment-reference
+          node integration/npc-encounter/group-a/native-profile-attack.test.cjs equipment-reference
+      - name: Combined regressions on candidate
+        working-directory: equipment-reference
+        run: |
+          node integration/npc-encounter/equipment/validate.cjs
+          node integration/npc-encounter/equipment/validate-integration.cjs
+          for test in integration/npc-encounter/equipment/runtime-wave*.test.cjs; do node "$test" || exit 1; done
+          node integration/item-expansion/rc11-wave1a.cjs
+          node integration/item-expansion/rc11-wave3-combat.cjs
+          node integration/item-expansion/rc11-wave6a.cjs
+          node tests/rc11-host-regression.cjs
+          node tests/rc11-economy-host-integration.cjs
+          node integration/npc-encounter/equipment/correction.contract.cjs
+          node --test integration/spellcraft/ports/rank-v.contract.cjs

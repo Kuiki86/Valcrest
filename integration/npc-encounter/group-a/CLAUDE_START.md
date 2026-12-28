@@ -4,6 +4,9 @@
 ## Aktualisierung: native Ausrüstungsprüfung (28.12.2026)
 Siehe NATIVE_EQUIPMENT_GATE.md. Die historischen Pending-Listen unten dokumentieren den ursprünglichen Stand und sind keine aktuelle Fehlteilliste. Maßgeblich für die exakten Waffenbindungen ist die Prüfung gegen #454 W15 (8bdb39af9c10569c720faca2f256bca05e30511a), nicht ein Ersatzname. 62/64 Waffenpfade sind dort registriert und handkompatibel; zwei bleiben gesperrt. Kein Spawn-Hook, keine Freigabe. Die bestätigten Gewichte und bisherigen Designentscheidungen bleiben unverändert.
 
+## Folgestand – isolierter Test-Overlay (28.12.2026)
+Siehe NATIVE_PROFILE_WAVE_LOCAL.md. Der Autor hat den rein lokalen Test des −11-Angriffsmodifikators für markierte neue NPC-Gegner bestätigt. Das getrennte Runtime-Overlay setzt den exakt gepinnten #454-Head dd06c7f9b65a80bf601b8a53dc24f0afa46d95b9 voraus. Kein Merge, kein Live, kein automatisches Spawning. Alte Gegner-/Heldenwerte bleiben unverändert. Die Profile sind nur feste Level-1-Kandidaten; noch nicht genehmigte Skalierung, Techniken, AI und Save-/Encounter-Anbindung bleiben gesperrt. Vorherige CI an #452 und #454: vollständig grün (35/35 und 47/47). Neue CI für den Overlay abwarten; niemals #454 in #452 mergen, um die Abhängigkeit zu umgehen.
+
 ## Dateien
 - APPROVED_DESIGN.md: alle 12 bestätigten Familien samt Nutzeränderungen, unverändert aus Sicherung; hat Vorrang bei Konflikten.
 - variants.json: 46 konkret ausgearbeitete Varianten, 64 absolute Waffen-Zuordnungspfade. Alle Varianten erben Familie, Grundwerte und Fähigkeitseffekte. Unterschiedliche Waffen, taktische Prioritäten, Inventar-/Beutevorgaben, Eröffnungsreaktionen und Vorbedingungen. Gewichte der Waffenpfade ergeben je Familie genau 100, Variantengewicht ist deren Summe. Die Prioritäten sind Designschlüssel (keine bereits registrierten JS-Aktionen).
