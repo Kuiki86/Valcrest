@@ -1786,10 +1786,10 @@
         "status": "pending-hero-rule-review",
         "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
         "candidate": {
-          "anchor": "npcGearRanged",
+          "anchor": "npcGearRangedPlan / npcGearRangedCommit",
           "id": "reload",
           "path": "Gerätespezifische Ausbildung",
-          "difference": "NPC-Adapter existiert in #454; keine Spieler-Freigabe/gleichwertige Ladeaktion nachgewiesen."
+          "difference": "NPC-Grundnachladeadapter in #454, Schnellladen und Spielerfreigabe nicht nachgewiesen."
         }
       },
       "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
@@ -2080,10 +2080,10 @@
         "status": "pending-hero-rule-review",
         "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
         "candidate": {
-          "anchor": "npcGearRanged",
+          "anchor": "npcGearRangedPlan / npcGearRangedCommit",
           "id": "reload",
           "path": "Gerätespezifische Ausbildung",
-          "difference": "NPC-Adapter existiert in #454; keine Spieler-Freigabe/gleichwertige Ladeaktion nachgewiesen."
+          "difference": "NPC-Grundnachladeadapter in #454, Schnellladen und Spielerfreigabe nicht nachgewiesen."
         }
       },
       "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
