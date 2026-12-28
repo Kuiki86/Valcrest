@@ -71,6 +71,8 @@ html[data-kleid=fein]:not(#x#y#z#w) nav.tabs button .nl{font-size:10.5px!importa
 html[data-kleid=fein]:not(#x#y#z#w) nav.tabs button.on{opacity:1}
 html[data-kleid=fein]:not(#x#y#z#w) nav.tabs button.on .nl{color:var(--gold)!important}
 html[data-kleid=fein]:not(#x#y#z#w) nav.tabs button.on::before{content:""!important;display:block!important;position:absolute;top:-15px;left:50%;width:22px;height:27px;margin-left:-11px;background:var(--raute) center/contain no-repeat;box-shadow:none!important;border:0!important}
+/* wide screens keep the tabs as a rail on the left */
+@media(min-width:900px){html[data-kleid=fein]:not(#x#y#z#w) nav.tabs{right:auto!important;width:96px!important;border-top:0!important;border-right:1px solid var(--linie)!important;box-shadow:10px 0 24px #081a1e!important;padding:12px 8px!important}html[data-kleid=fein]:not(#x#y#z#w) nav.tabs button.on::before{top:50%;left:auto;right:-20px;margin:-14px 0 0}}
 /* story: the page of a book */
 html[data-kleid=fein]:not(#x#y#z#w) .story{background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;padding:6px 4px!important}
 html[data-kleid=fein]:not(#x#y#z#w) .story::before,html[data-kleid=fein]:not(#x#y#z#w) .story::after{display:none!important}
@@ -208,3 +210,5 @@ html[data-kleid=fein]:not(#x#y#z#w) .story .ent.dm{background:linear-gradient(16
 html[data-kleid=fein]:not(#x#y#z#w) .story .ent.fsk{background:linear-gradient(165deg,#5e1027d9,#3a0a1ad1)!important;border:1px solid #b49b69!important;border-color:#e1c48b #b19862 #80673e #c5aa72!important;border-image:none!important;border-radius:8px!important;padding:14px 14px 16px!important;margin:12px 0!important}
 html[data-kleid=fein]:not(#x#y#z#w) .card.fsk-bar{background:linear-gradient(165deg,#4a0e20e6,#2c0915e0)!important;border:0!important;border-top:1px solid #a8405c80!important;padding:14px!important;margin:12px 0!important}
 html[data-kleid=fein]:not(#x#y#z#w) .fsk-tag{color:#ffc2d0!important}
+/* the last paragraph of a text box leaves no second gap below itself */
+html[data-kleid=fein]:not(#x#y#z#w) .ent:is(.dm,.fsk)>.txt>p:last-child{margin-bottom:0!important}
