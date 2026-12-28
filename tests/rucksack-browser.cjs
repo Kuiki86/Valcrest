@@ -21,6 +21,8 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
  A.deepEqual(m,{teile:3,breit:3,hoch:2,feld:true,passt:true,boden:1});
  // every shape has its place: no drawing leaves the cells of its piece, every picture is there
  A.deepEqual(await p.evaluate(()=>Object.keys(IT).filter(k=>IT[k].sh&&IT[k].k!=='unter').filter(k=>{const it=makeItem(k,0),h=ruckTeil(it,0,0,null);return !/<image/.test(h)||/NaN|undefined/.test(h)})),[]);
+ // the ground has the fine round frame of the narration, the crystal divider sets the bonuses apart
+ A.deepEqual(await p.evaluate(()=>{const r=getComputedStyle(document.querySelector('.ruck-rest')),t=getComputedStyle(document.querySelector('.ruck-falte'),'::before');return[r.borderTopWidth,r.borderTopStyle,r.borderTopLeftRadius,/krone/.test(t.backgroundImage)]}),['1px','solid','8px',true]);
  // choosing: everything needed fits into the strip, nothing is pushed out of the screen
  await p.locator('.ruck-gitter .cell[aria-label*="Armbrust"]').first().click();await p.waitForFunction(()=>document.querySelector('#ruckLeiste.an')?.getBoundingClientRect().bottom<=innerHeight+1);
  A.deepEqual(await p.evaluate(()=>{const L=document.getElementById('ruckLeiste'),T=[...L.querySelectorAll('.ruck-taten button')];return{name:L.querySelector('h3').textContent,warn:/Munition/.test(L.querySelector('.warn').textContent),tat:T.map(b=>b.dataset.a).slice(0,2),greifbar:T.every(b=>{const r=b.getBoundingClientRect();return r.height>=43&&r.width>=70&&r.bottom<=innerHeight&&b.scrollWidth<=b.clientWidth+1}),marke:document.querySelectorAll('.ruck-fehlt').length>0}}),{name:'Armbrust',warn:true,tat:['rot','drop'],greifbar:true,marke:true});
