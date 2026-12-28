@@ -45,7 +45,7 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
    const d=document.createElement('main');d.className='vc-title';d.innerHTML='<section class="vc-slots">'+slotCard(1,{name:'Rhea Silberbach',cls:'Magierin',lv:1,day:2,loc:'Arkanum',fig:'char_basis_w2'})+'</section>';document.body.append(d);
    const portrait=d.querySelector('.vc-por:not(.opt)'),character=portrait.querySelector('.vc-por-in'),glow=getComputedStyle(portrait,'::before');
    const mask=glow.getPropertyValue('mask-image')||glow.getPropertyValue('-webkit-mask-image');
-   const out={normal,adult,petrol:petrol.includes('rgba(15, 58, 64, 0.6)')&&petrol.includes('rgba(10, 38, 44, 0.6)'),glow:glow.opacity,feather:mask.includes('radial-gradient')&&mask.includes('80%')&&mask.includes('100%')&&glow.backgroundImage.includes('209, 138, 67'),character:getComputedStyle(character).opacity,portrait:getComputedStyle(portrait).opacity};
+   const out={normal,adult,petrol:petrol.includes('rgba(15, 58, 64, 0.6)')&&petrol.includes('rgba(10, 38, 44, 0.6)'),glow:glow.opacity,feather:/radial-gradient\((ellipse )?57% 57% at 50% 49%/.test(mask)&&/(transparent|rgba\(0, 0, 0, 0\)) 100%/.test(mask)&&glow.backgroundImage.includes('209, 138, 67'),character:getComputedStyle(character).opacity,portrait:getComputedStyle(portrait).opacity};
    const prev=root.dataset.kleid;delete root.dataset.kleid;
    out.standardNotFramed=frame(dm).radius!=='8px';out.standardWine=getComputedStyle(fsk).backgroundImage.includes('94, 16, 39');out.voiceUnchanged=JSON.stringify(getVoice())===JSON.stringify(spoken);
    root.dataset.kleid=prev;holder.remove();d.remove();return out;
