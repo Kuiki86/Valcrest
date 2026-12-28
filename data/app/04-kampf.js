@@ -524,7 +524,7 @@ function npcGearTrapPlanner(){
  return typeof JAG!=='undefined'&&typeof JAG?.kampfFallenTrigger==='function'?JAG.kampfFallenTrigger:null;
 }
 function npcGearTrapStateValid(c){
- if(c?.npcTraps===undefined)return true;
+ if(c?.npcTraps===undefined)return c?.npcTrapStock===undefined&&c?.npcTrapRevealed===undefined;
  if(!Array.isArray(c.npcTraps)||!Array.isArray(c.en))return false;
  const seen=new Set(),cells=new Set();
  for(const t of c.npcTraps){
@@ -532,19 +532,56 @@ function npcGearTrapStateValid(c){
   seen.add(t.uid);const cell=gk(t.x,t.y);if(t.state==='armed'){if(cells.has(cell))return false;cells.add(cell)}
   if(c.en.some(e=>e.npcGear?.items?.some(i=>i.uid===t.uid))||c.npcGround?.some(g=>g.item?.uid===t.uid))return false;
  }
+ if(c.npcTrapRevealed!==undefined&&(!Array.isArray(c.npcTrapRevealed)||new Set(c.npcTrapRevealed).size!==c.npcTrapRevealed.length||c.npcTrapRevealed.some(uid=>!seen.has(uid))))return false;
+ if(c.npcTrapStock!==undefined){
+  if(!Array.isArray(c.npcTrapStock))return false;
+  const stock=new Set();
+  for(const i of c.npcTrapStock){if(!i||stock.has(i.uid)||!c.npcTraps.some(t=>t.uid===i.uid&&t.def===i.def)||i.units!==undefined)return false;stock.add(i.uid);}
+ }
  return true;
+}
+function npcGearTrapPlacement(c,e,q,old,ground,prepared=false){
+ if(!q||!Number.isInteger(q.x)||!Number.isInteger(q.y)||(!prepared&&gDistP(q.x,q.y,e)!==1)||!gFree(q.x,q.y))return null;
+ if(!npcGearValid(old)||old.owner!==e.id||old.claimed||old.revision!==q.revision||old.revision===Number.MAX_SAFE_INTEGER)return null;
+ const item=old.items.find(i=>i.uid===q.uid);
+ if(!item||!Object.hasOwn(NPC_TRAP_PROFILES,item.def)||IT[item.def]?.k!=='werkzeug'||item.dur===0||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(item.uid)||c.en.some(a=>a!==e&&a.npcGear?.items?.some(i=>i.uid===item.uid))||c.npcGround?.some(g=>g.item?.uid===item.uid)||ground.some(t=>t.uid===item.uid||(t.state==='armed'&&t.x===q.x&&t.y===q.y)))return null;
+ const next=npcGearClone(old);next.items=next.items.filter(i=>i.uid!==item.uid);next.revision++;
+ if(!npcGearValid(next))return null;
+ return {next,item:npcGearClone(item),trap:{uid:item.uid,def:item.def,owner:e.id,x:q.x,y:q.y,state:'armed'}};
+}
+function npcGearTrapReveal(c,t){
+ c.npcTrapRevealed=[...new Set([...(c.npcTrapRevealed||[]),t.uid])];
+}
+function npcGearTrapPlace(c,e,q,quick=false){
+ if(!npcGearConsumableActor(c,e)||e.heldBy||!['NPC-015','NPC-017'].includes(e.familyId)||!npcGearTrapStateValid(c))return false;
+ if(quick&&(e.familyId!=='NPC-017'||!Number.isSafeInteger(c.round)||c.round<1||(e.npcTrapQuickReady||0)>c.round))return false;
+ if(!npcGearTrapPlanner()){if(typeof jagdLaden==='function')void jagdLaden();return false}
+ const ground=c.npcTraps||[],p=npcGearTrapPlacement(c,e,q,e.npcGear,ground);if(!p)return false;
+ e.npcGear=p.next;c.npcTraps=[...ground,p.trap];c.npcTrapStock=[...(c.npcTrapStock||[]),p.item];
+ if(quick)e.npcTrapQuickReady=c.round+4;
+ if(gCombat2Line(c.g.h,[e.x,e.y])?.blocked===false&&gCombat2Line(c.g.h,[q.x,q.y])?.blocked===false){npcGearTrapReveal(c,p.trap);clog(e.name+(quick?' platziert blitzschnell eine Falle.':' stellt eine Falle auf.'));}return true;
+}
+function npcGearTrapPrepare(c,e,requests){
+ // The authorized encounter-spawn host opens this gate only before initiative.
+ // No production profile is spawned by this helper.
+ if(!npcGearConsumableActor(c,e)||e.familyId!=='NPC-017'||c.npcTrapPreparationOpen!==true||c.npcPreparedAmbush!==true||c.round!==1||c.moved||e.npcTrapPrepared||!npcGearTrapStateValid(c)||!npcGearTrapPlanner()||!Array.isArray(requests)||requests.length<1||requests.length>2)return false;
+ let next=e.npcGear,ground=[...(c.npcTraps||[])],stock=[...(c.npcTrapStock||[])];
+ for(const q of requests){
+  if(!q||c.g.h[0]===q.x&&c.g.h[1]===q.y)return false;
+  const p=npcGearTrapPlacement(c,e,q,next,ground,true);if(!p)return false;
+  next=p.next;ground.push(p.trap);stock.push(p.item);
+ }
+ e.npcGear=next;c.npcTraps=ground;c.npcTrapStock=stock;e.npcTrapPrepared=true;return true;
+}
+function npcGearTrapQuickTurn(c,e){
+ const q=e.npcTrapIntent;if(q?.kind!=='quick')return false;
+ delete e.npcTrapIntent;return npcGearTrapPlace(c,e,q,true);
 }
 function npcGearTrapTurn(c,e){
  const q=e.npcTrapIntent;if(q===undefined)return false;delete e.npcTrapIntent;
- if(!npcGearConsumableActor(c,e)||e.heldBy||!['NPC-015','NPC-017'].includes(e.familyId)||!q||!Number.isInteger(q.x)||!Number.isInteger(q.y)||gDistP(q.x,q.y,e)!==1||!gFree(q.x,q.y)||!npcGearTrapStateValid(c))return false;
- if(!npcGearTrapPlanner()){if(typeof jagdLaden==='function')void jagdLaden();return false}
- const old=e.npcGear;if(!npcGearValid(old)||old.owner!==e.id||old.claimed||old.revision!==q.revision||old.revision===Number.MAX_SAFE_INTEGER)return false;
- const item=old.items.find(i=>i.uid===q.uid);
- if(!item||!Object.hasOwn(NPC_TRAP_PROFILES,item.def)||IT[item.def]?.k!=='werkzeug'||item.dur===0||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(item.uid)||c.en.some(a=>a!==e&&a.npcGear?.items?.some(i=>i.uid===item.uid))||c.npcGround?.some(g=>g.item?.uid===item.uid)||c.npcTraps?.some(t=>t.uid===item.uid||(t.state==='armed'&&t.x===q.x&&t.y===q.y)))return false;
- const next=npcGearClone(old);next.items=next.items.filter(i=>i.uid!==item.uid);next.revision++;
- if(!npcGearValid(next))return false;
- const ground=[...(c.npcTraps||[]),{uid:item.uid,def:item.def,owner:e.id,x:q.x,y:q.y,state:'armed'}];
- e.npcGear=next;c.npcTraps=ground;clog(e.name+' stellt eine Falle auf.');return true;
+ if(q?.kind==='remote')return npcGearTrapRemote(c,e,q);
+ if(q?.kind!==undefined&&q.kind!=='place')return false;
+ return npcGearTrapPlace(c,e,q);
 }
 function npcGearTrapPathActive(c,route){
  return !!(c?.npcTraps?.length&&npcGearTrapStateValid(c)&&npcGearTrapPlanner()&&!(typeof spellcraftFormFlying==='function'&&spellcraftFormFlying())&&route.some(([x,y])=>c.npcTraps.some(t=>t.state==='armed'&&t.x===x&&t.y===y)));
@@ -588,7 +625,7 @@ function npcGearTrapOnAllyStep(c,a){
  if(c!==C()||!c.npcTraps?.length||!npcGearTrapStateValid(c)||!npcGearTrapNetEligible(c,a)||!allyAll(c).includes(a))return false;
  const t=c.npcTraps.find(t=>t.state==='armed'&&t.def==='netzfalle'&&t.x===a.x&&t.y===a.y);
  if(!t||!npcGearTrapReceipt(c,t,a.id))return false;
- t.state='spent';clog(IT[t.def].n+' löst aus!');npcGearTrapNet(c,t);return true;
+ t.state='spent';npcGearTrapReveal(c,t);clog(IT[t.def].n+' löst aus!');npcGearTrapNet(c,t);return true;
 }
 function npcGearTrapSnare(c,owner,p){
  const old=H().hc?.slowed||0;
@@ -597,26 +634,40 @@ function npcGearTrapSnare(c,owner,p){
  if(!result.ok){c.npcTrapProne=true;clog('Du wirst niedergeworfen. '+result.txt);}
  else clog('Du bleibst auf den Beinen. '+result.txt);
 }
+function npcGearTrapApplyHero(c,t,owner){
+ const p=NPC_TRAP_PROFILES[t.def],element=p.element||'phys';
+ const got=p.damage?hurtHero(dice(1,p.damage),element,owner):0;
+ if(H().hp<=0)return;
+ if(p.root)npcGearTrapRoot(c);
+ if(p.netRadius){npcGearTrapNet(c,t);return;}
+ if(p.proneSG){npcGearTrapSnare(c,owner,p);return;}
+ if(p.cond)heroCond(p.cond,Math.max(p.rounds,H().hc?.[p.cond]||0),owner);
+ if(p.nativeElementProc&&got>0){const ec=ELCOND[element];if(ec&&Math.random()<ec[1]*.6)heroCond(ec[0],Math.max(2,H().hc?.[ec[0]]||0),owner);}
+}
+function npcGearTrapRemote(c,e,q){
+ if(!npcGearConsumableActor(c,e)||e.heldBy||e.familyId!=='NPC-017'||!Number.isSafeInteger(c.round)||c.round<1||(e.npcTrapRemoteReady||0)>c.round||!npcGearTrapStateValid(c)||!q||typeof q.targetId!=='string')return false;
+ const t=c.npcTraps?.find(t=>t.uid===q.uid&&t.owner===e.id&&t.state==='armed'&&['brandfalle','blendfalle','netzfalle'].includes(t.def));
+ if(!t||gDistP(t.x,t.y,e)>4||gCombat2Line(e,[t.x,t.y])?.blocked!==false)return false;
+ const h=q.targetId==='held',a=h?null:allyAll(c).find(z=>z.id===q.targetId);
+ if(h?(H().hp<=0||(typeof spellcraftFormFlying==='function'&&spellcraftFormFlying())||cheb(t.x,t.y,...c.g.h)>1):(!npcGearTrapNetEligible(c,a)||gDistP(t.x,t.y,a)>1))return false;
+ const owner=npcGearTrapReceipt(c,t,q.targetId);if(!owner)return false;
+ t.state='spent';e.npcTrapRemoteReady=c.round+3;npcGearTrapReveal(c,t);clog(e.name+' löst '+IT[t.def].n+' aus der Ferne aus!');
+ if(t.def==='netzfalle')npcGearTrapNet(c,t);
+ else if(h)npcGearTrapApplyHero(c,t,owner);
+ else if(t.def==='blendfalle')allyCond(c,a,'blinded',1);
+ else if(allyHurt(c,a,dice(1,6),'feuer',{name:IT[t.def].n})&&Math.random()<ELCOND.feuer[1]*.6)allyCond(c,a,'burning',2);
+ return true;
+}
 function npcGearTrapOnHeroPath(c,path){
  if(c!==C()||!c.npcTraps?.length||!npcGearTrapStateValid(c)||!Array.isArray(path)||(typeof spellcraftFormFlying==='function'&&spellcraftFormFlying()))return 0;
- const plan=npcGearTrapPlanner();if(!plan)return 0;
+ if(!npcGearTrapPlanner())return 0;
  let count=0;
  for(const [x,y] of path){
   if(H().hp<=0)break;
   const t=c.npcTraps.find(t=>t.state==='armed'&&t.x===x&&t.y===y);if(!t)continue;
   const owner=npcGearTrapReceipt(c,t,'held');if(!owner)continue;
-  t.state='spent';count++;
-  const p=NPC_TRAP_PROFILES[t.def];clog(IT[t.def].n+' löst aus!');
-  const element=p.element||'phys';
-  const got=p.damage?hurtHero(dice(1,p.damage),element,owner):0;
-  if(H().hp<=0)continue;
-  if(p.root)npcGearTrapRoot(c);
-  if(p.netRadius){npcGearTrapNet(c,t);continue;}
-  if(p.proneSG){npcGearTrapSnare(c,owner,p);continue;}
-  if(p.cond)heroCond(p.cond,Math.max(p.rounds,H().hc?.[p.cond]||0),owner);
-  // Same elemental chance and duration as the standard enemy hit, not a bespoke trap percentage.
-  if(p.nativeElementProc&&got>0){const ec=ELCOND[element];if(ec&&Math.random()<ec[1]*.6)heroCond(ec[0],Math.max(2,H().hc?.[ec[0]]||0),owner);}
-
+  t.state='spent';count++;npcGearTrapReveal(c,t);clog(IT[t.def].n+' löst aus!');
+  npcGearTrapApplyHero(c,t,owner);
  }
  return count;
 }
@@ -913,6 +964,7 @@ function enemyTurn(){const c=C(),h=H();spellcraftTurnPreflight(c);combatRun('ene
   if(e.cond.madness&&!prot&&Math.random()<.35){const n=dice(1,6);e.hp=Math.max(0,e.hp-n);clog(`${e.name} verletzt sich im Wahn selbst (${n}).`);e2('madSelf',{e});e.cprot=1;continue}
   if(e.cond.bleeding){e.hp=Math.max(0,e.hp-1);clog(`${e.name} blutet bei der Bewegung (1).`);if(e.hp<=0)continue}
   const scSil=typeof spellcraftSilenced==='function'&&spellcraftSilenced(e);if(!scSil&&e.mon&&monAct(e))continue;if(!scSil&&e.krampus&&krampusAct(e))continue;if(!scSil&&e.sh&&shAct(e))continue;if(!scSil&&bossAct(e))continue;
+  npcGearTrapQuickTurn(c,e);
   if(!scSil&&!npcGearThrowEquipped(e)&&!npcGearRangedWeapon(e)&&!e.npcThrowAwaitingWeapon&&e.npcConsumableIntent===undefined&&e.npcTrapIntent===undefined&&roleAct(e))continue;
   if(c.traps.length&&c.traps[0].raw){spellcraftDeferredPreflight(c.traps[0]);const tr=c.traps.shift();clog(`Falle! ${tr.raw.name} schnappt zu.`);hitEnemy(e,dice(tr.raw.d[0],tr.raw.d[1]),tr.raw.el,{src:tr.raw.name});if(e.hp<=0)continue}
   if(c.traps.length){spellcraftDeferredPreflight(c.traps[0]);const tr=c.traps.shift(),co=CORES[tr.sp.core],fxv=fxOpen('c:'+tr.sp.core,{el:co.el,echo:1});clog(`Falle! ${tr.sp.name} schnappt zu.`);hitEnemy(e,(dice(spellStats(tr.sp).d,co.dc[1])+m.spellDmg)*tr.pw,co.el,{cond:co.cond,src:tr.sp.name});if(typeof fusOf==='function'&&fusOf(tr.sp)&&co.k==='dmg')fusFeld(tr.sp.core,eCells(e),co.el);fxClose(fxv);if(fxv&&co.k!=='dmg')fxv.fx='x:stoss';if(e.hp<=0)continue}

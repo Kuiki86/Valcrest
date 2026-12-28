@@ -31,3 +31,6 @@ Eisen-/Brandfallen: tatsächliche Pfadunterbrechung, scRooted-Bewegungsbudget/Sp
 
 ## Welle 8
 Schlingen-/Netzfallen: native GES-Probe, Slow-Timer, Aufsteh-Aktion im Kampfraster, Radius 1 und Festsetzen der echten Kampfverbündeten; alle sechs Fallenauslösepfade mit Test-Fixtures. 100 neue Checks, 8 überholte Wave-6-Sperrchecks entfernt; insgesamt 772 aktuell grün. Registry/Spawn/Beute, vorbereitete Fallen, Fernzünder/Schnellplatzierung, Entschärfung/Grafiken und Browserprüfung offen. 21 Items weiterhin gesperrt. Siehe RUNTIME_WAVE8.md.
+
+## Welle 9
+Sieben Regelbereiche vom Nutzer bestätigt (TRAP_RULES_APPROVED.md). Schnellplatzierung/Fernzünder im regulären Gegnerzug, native Sicht-/Besitzprüfung und atomarer vorbereiteter Platzierungsvertrag (Start-Host fehlt). Vollständige Iteminstanz im Encounter für spätere Bergung gesichert, kein Lootaward. 99 neue Checks, insgesamt 871 lokale Checks. Erkennung/Entschärfen, alternative Bewegungen, Spawn, UI/Grafiken/Loot/Browser weiter offen; 21 Gegenstände gesperrt. Siehe RUNTIME_WAVE9.md.

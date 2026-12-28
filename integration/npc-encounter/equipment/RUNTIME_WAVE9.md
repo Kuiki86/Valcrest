@@ -1,0 +1,13 @@
+# Welle 9 – autorisierte Fallenaktionen (28.12.2026)
+Ausgangshead 8a5f426. Siehe TRAP_RULES_APPROVED.md für alle sieben vom Nutzer bestätigten Regeln. Kein Merge/Live, keine neuen Registry-IDs.
+
+- Gemeinsamer Platzierungsvalidator: tatsächliche UID, legaler Ort, Revision und Besitzer, keine Doppelbelegung. Vollständige verbrauchte Iteminstanz im Encounter-npcTrapStock gesichert (kein zweites Inventar, keine Belohnung); alte Saves ohne Stock werden nicht nachträglich rekonstruiert. Sicht auf Besitzer und Zielzelle via nativer gCombat2Line markiert beobachtete Platzierung; ohne nachgewiesene Sicht kein Reveal. Ausgelöste Falle wird sichtbar. Sichtdaten sind vorbereitet, Renderer noch nicht angebunden.
+- Schnellplatzierung: expliziter NPC-017-Intent {kind:'quick',uid,x,y,revision}, nach nativer Aktions-/Statusprüfung im enemyTurn; freie Aktion, danach normales Verhalten/Angriff möglich, CD4 nur bei Erfolg.
+- Fernzünder: NPC-017-Intent {kind:'remote',uid,targetId}, eigene scharfe Brand/Blend/Netz innerhalb 4 Feldern, native freie Sicht zur Falle, bestätigtes Ziel (Held/echter angreifbarer Verbündeter) im Radius 1. Flug ausgeschlossen, kein Friendly Fire. Brand/Blend nur ausgewähltes Ziel, Netz vorhandene Fläche. Verbrauch und CD3 nur nach gültigem Wild-Hunting-Receipt. Voller regulärer Gegnerzug.
+- Vorbereitete Falle: npcGearTrapPrepare(c,e,requests) atomarer Batch 1–2 tatsächliche Iteminstanzen; ausschließlich NPC-017, Runde 1 bei explizit geöffnetem autorisiertem Encounter-Preflight (npcPreparedAmbush=true, npcTrapPreparationOpen=true). Kein belegtes Feld, keine Doppelbelegung, kein zweiter Batch. Der künftige Spawn-Host muss das Gate vor Initiative öffnen und anschließend schließen, und anhand tatsächlicher Karte Engstellen/Deckung bevorzugen. Kein automatischer Spawn/kein erfundener Vorrat. Noch kein Produktions-Aufruf.
+- Die konkrete Ausrüstungswahl des Jägers bei 40% ist nicht spezifiziert: keine stillschweigende Erklärung der Jagdfalle als eine bestimmte Registry-ID.
+
+## Weiter offen
+Fallenerkennung einschließlich einmaliger Probe und Renderer, Entschärfung/Bergung und Loot, Zwangsbewegung/Sturmangriff/Ausweichrolle, restliche Ally-/Spielerfallen, KI-Intent-Produktion, Spawn und Start-Gate, Fallengrafiken, 21 blockierte Gegenstände, Browser-/Save-/CI-Abnahme. Kein Gegenstand wurde freigeschaltet. 
+## Tests
+99 neue lokale Checks an nativen Platzierungs-/Gegnerturn-Funktionen und echtem Hunting-Receipt mit kontrollierten Host-Hooks. 871/871 aktuelle gezielte Checks Welle 1–9, beide statischen Validatoren und Syntax grün. Keine vollständige Browserprüfung.
