@@ -25,6 +25,9 @@ const POSEN={
 /* Walking towards the viewer: one leg is drawn up after the other. For the beam the arms are spread, for the gust everything goes low (decision 182). */
 const bein=(p,l)=>setze(p,l?{oberL:[.12,.80],unterL:[-.12,.84]}:{oberR:[-.12,.80],unterR:[.12,.84]}),breit=p=>setze(p,{oarmL:[1.18,1],uarmL:[.12,1],oarmR:[-1.18,1],uarmR:[-.12,1]});
 const tiefer=()=>breit(setze(RUHE(),{rumpf:[0,.88],oberL:[.56,.62],unterL:[-.62,.72],oberR:[-.56,.62],unterR:[.62,.72]}));
+/* Hanging from an edge or a rope with both hands, and braking a rope with the hands at the hip (decision 185). */
+const haengend=s=>setze(RUHE(),{rumpf:[.05*s,.97],kopf:[-.10*s,.93],oarmL:[2.62,.80],uarmL:[.28,.80],oarmR:[-2.62,.80],uarmR:[-.28,.80],oberL:[.10+.09*s,.90],unterL:[-.08+.10*s,.88],oberR:[-.10+.09*s,.86],unterR:[.12+.10*s,.88]});
+const bremsend=s=>setze(RUHE(),{rumpf:[.16+.03*s,.93],kopf:[-.10,.97],oarmL:[.30,.95],uarmL:[-1.32,.86],oarmR:[-.12,.95],uarmR:[.62,.90],oberL:[.42,.80],unterL:[-.40,.88],oberR:[-.34,.88],unterR:[.20,.92]});
 const zwischen=(a,b,t)=>({x:mix(a.x,b.x,t),hoch:mix(a.hoch,b.hoch,t),dreh:mix(a.dreh,b.dreh,t),b:a.b.map((q,i)=>[mix(q[0],b.b[i][0],t),mix(q[1],b.b[i][1],t)])});
 function folge(schritte,t){let i=0;while(i<schritte.length-2&&t>schritte[i+1][0])i++;const [a,p]=schritte[i],[b,q]=schritte[i+1];return zwischen(p,q,weich((t-a)/(b-a)))}
 const P=n=>POSEN[n](),mitDreh=(p,d,hoch=0)=>({...p,dreh:d,hoch});
@@ -33,7 +36,7 @@ const TREFFER=[[0,P('bereit')],[.25,P('getroffen')],[1,P('bereit')]];
 const GANG=f=>[[0,f(bein(P('bereit'),true))],[.25,f(P('bereit'))],[.5,f(bein(P('bereit'),false))],[.75,f(P('bereit'))],[1,f(bein(P('bereit'),true))]],TIEF=[[0,tiefer()],[1,setze(tiefer(),{rumpf:[0,.9],oarmL:[1.32,1],oarmR:[-1.32,1]})]];
 const ATEM=[[0,P('bereit')],[.5,setze(P('bereit'),{rumpf:[0,.985],oberL:[.065,.925],oberR:[-.065,.925]})],[1,P('bereit')]];
 /* number of frames and the way through the poses */
-export const ABLAUF={bereit:{n:6,f:t=>folge(ATEM,t)},rolle:{n:16,f:t=>folge(ROLLE,t)},treffer:{n:5,f:t=>folge(TREFFER,t)},gang:{n:8,f:t=>folge(GANG(p=>p),t)},balance:{n:8,f:t=>folge(GANG(breit),t)},tief:{n:3,f:t=>folge(TIEF,t)}};
+export const ABLAUF={bereit:{n:6,f:t=>folge(ATEM,t)},rolle:{n:16,f:t=>folge(ROLLE,t)},treffer:{n:5,f:t=>folge(TREFFER,t)},gang:{n:8,f:t=>folge(GANG(p=>p),t)},balance:{n:8,f:t=>folge(GANG(breit),t)},tief:{n:3,f:t=>folge(TIEF,t)},haengt:{n:6,f:t=>haengend(Math.sin(t*TAU))},haelt:{n:4,f:t=>bremsend(Math.sin(t*TAU))}};
 /* where every bone is in a pose: [cos*sx, ..] as an affine matrix from the sheet to the picture */
 function stelle(p){
  const c=[125+p.x,K.becken[1]],aus=[];
