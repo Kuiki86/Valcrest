@@ -48,6 +48,14 @@ for(const [r,expected] of [[19,'recovered'],[16,'disarmed'],[2,'armed'],[0,'spen
  if(r===19){eq(E.npcGearTrapClaimRecovered(c),[]);a.hp=0;const out=E.npcGearTrapClaimRecovered(c);eq(out.map(i=>i.uid),['t1']);eq(env.S.inv.items.map(i=>i.uid),['t1']);eq(c.npcTraps[0].state,'claimed');eq(E.npcGearTrapClaimRecovered(c),[]);}
 }
 a=setup('eisenfalle');intent(a);ok(E.npcGearTrapTurn(c,a));ok(!E.npcGearTrapDisarm(c,'t1'));eq(c.npcTraps[0].state,'armed');flying=true;E.gHeroMove(2,0,true);eq(c.npcTraps[0].state,'armed');eq(probeCalls,0);
+// Native existing Ritter-Ansturm legality (same function used by wmList), not a new technique.
+const ansturmLine=basis.split('\n').find(l=>l.includes("WT('ansturm'")&&l.includes('legal:'));
+const legalCode=ansturmLine.match(/legal:(\(\)=>!!C\(\)\.rc11MovedTwo)/)[1];
+const ansturmLegal=vm.runInContext(legalCode,context);
+a=setup('eisenfalle');intent(a);ok(E.npcGearTrapTurn(c,a));roll=19;c.g.cp=[0,0];E.gHeroMove(3,0,true);eq(c.g.h,[1,0]);eq(c.g.cp,[0,0]);eq(wardSteps,[]);ok(ansturmLegal(),false);
+a=setup('eisenfalle');intent(a);ok(E.npcGearTrapTurn(c,a));roll=0;E.gHeroMove(3,0,true);eq(c.g.h,[2,0]);ok(ansturmLegal(),false);
+a=setup();E.gHeroMove(3,0,true);eq(c.g.h,[3,0]);ok(ansturmLegal());
+a=setup('giftfalle');intent(a,3,0);a.x=3;a.y=1;ok(E.npcGearTrapTurn(c,a));roll=0;E.gHeroMove(3,0,true);eq(c.g.h,[3,0]);eq(c.npcTraps[0].state,'spent');ok(ansturmLegal());
 ok(ui.includes('assets/items/npc-equipment/item_'));ok(dispatch.includes("case 'npcTrapDisarm':heroAct"));ok(combat.includes("npcGearTrapOnHeroPath(c,[[x,y]])"));ok(rollSource.includes("npcGearTrapOnHeroPath(c,[nach])"));
 console.log(JSON.stringify({checks,scope:'hidden native perception bonus, movement stop, actor bypass, disarm native check and UID recovery; rendered UI source and forced movement anchors'},null,2));
 })().catch(e=>{console.error(e);process.exitCode=1});

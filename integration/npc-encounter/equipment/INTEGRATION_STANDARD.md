@@ -27,5 +27,5 @@ Vollständige Datenverträge für die 37 vorhandenen Katalogeinträge, kein zwei
 - 34 nativeDef-Kandidaten, 32 RCP-Vorschläge, 11 konkrete Portdesigns. Nicht jeder Gegenstand benötigt einen Spezialbonus; gewöhnliche Gegenstände sollen nicht automatisch magisch sein. 
 - Noch keine ausgeführten nativen Kampf-/Inventar-/Handwerksfunktionen. Die Validatoren belegen Konsistenz gegen Quellcode und Katalog, nicht Laufzeitintegration. Keine tatsächlichen Grafiken.
 
-## Statischer Teststand
-`node integration/npc-encounter/equipment/validate-integration.cjs`: 37 Profile, 34 IT-Kandidaten, 32 Rezepte, 11 Ports; 358 dokumentierte spätere native Testfälle. Quellcode-Anker, Form, Tag, Rezeptmaterial, IDs und Zuweisungen geprüft. Keine Ausführung der 358 Runtime-Testfälle.
+## Ergänzung 28.12.2026: NPC-Techniken müssen später dem Helden lehrbar sein
+Verbindlicher gemeinsamer Vertrag im separaten Draft #457: `integration/npc-encounter/shared-techniques/CLAUDE_START.md`. Neue Equipment-Aktionen und NPC-Techniken nur über gemeinsame native Effekt-/Legalitätsanschlüsse mit getrennten Akteurressourcen planen; Heldenfreigabe über bestehende Lehren/Waffenmeisterschaft/Prüfungen/Spellcraft. Gleichnamige, mechanisch verschiedene Regeln nicht ohne Abnahme vereinheitlichen. Keine automatische Lernfreigabe aus Gegnerbesitz.
