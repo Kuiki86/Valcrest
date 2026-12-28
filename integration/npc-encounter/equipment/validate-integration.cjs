@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../../..'),src=p=>fs.readFileSync(path.join(root,p),'utf8');
 const original=require('./items.json'),d=require('./integration-profiles.json'),runtime=require('./runtime-wave1.json');
-const basis=src('data/app/01-basis.js'),world=src('data/app/05-orte-darstellung.js'),combat=src('data/app/04-kampf.js'),ui=src('data/app/08-oberflaeche.js');
+const basis=src('data/app/01-basis.js'),world=src('data/app/05-orte-darstellung.js'),combat=src('data/app/04-kampf.js').replace('function mkEnemy(e)',src('data/app/04i-npc-ausruestung.js')+'\nfunction mkEnemy(e)'),ui=src('data/app/08-oberflaeche.js');
 for(const [s,tokens] of [[basis,['function makeItem','function shapeOf','function M()','const wclass=','const WMT=','const WMP=','const WMW=','const SOCKK=','function rollAffixes','const ENCH=','const sockCount=','const itemEl=','const MATS=','const PROF=','const MASTERS=']],[world,['const RCP=','function doCraft(','function vcRecipeKnown','const profHere=','const profLv=','const SHOPPOOL=','function shopStock','const priceOf=','const rawPrice=','const sellOf=','craftPool','const upTargets=']],[combat,['function attack0','function victory','function weaponsInBag']],[ui,['schmiedKaputt','schmiedPreis','function schmiedRepariert','function vcShopPic']]])for(const t of tokens)assert.ok(s.includes(t),'native source anchor missing '+t);
 const idset=new Set([...basis.matchAll(/^\s*([a-z][a-z0-9_]*):\{n:'[^']+'[^\n]*?\bk:'(?:waffe|munition|schild|ruestung|trank|werkzeug|fokus)'/gm)].map(x=>x[1]));
 const mats=new Set([...basis.matchAll(/(?:Object\.assign\(MATS,\{|const MATS=\{)([^}]+)\}/g)].flatMap(x=>[...x[1].matchAll(/([a-z_]+):'/g)].map(y=>y[1])));
@@ -18,7 +18,7 @@ for(const p of d.profiles){
  if(x.kind==='schild'){assert.equal(n.ac,x.rk);assert.equal(p.combat.nativeClass,'schild');}
  for(const a of n.stars||[]){ports++;assert.equal(a.b.dmg,1);assert.ok(['Klinge','Wucht','Axt','Stange'].includes(a.tag));assert.ok(!n.sh.some(c=>c.join(',')===a.c.join(',')));assert.ok(n.sh.some(c=>Math.abs(c[0]-a.c[0])+Math.abs(c[1]-a.c[1])===1));}
  }else if(p.existingDef){assert.ok(idset.has(p.existingDef));assert.equal(p.id,'gambeson');}else assert.equal(x.status,'decision_required');
- const r=p.craft.recipe;if(r){assert.ok(!recipes.has(r.id));recipes.add(r.id);assert.equal(r.out,p.id);assert.ok(!world.includes("'"+r.id+"'"));assert.ok(profs.includes(r.p));assert.ok(r.l>0&&r.l<=10);for(const [k,n] of Object.entries(r.mats)){assert.ok(mats.has(k),'unknown MATS '+k);assert.ok(Number.isInteger(n)&&n>0);}}
+ const r=p.craft.recipe;if(r){assert.ok(!recipes.has(r.id));recipes.add(r.id);assert.equal(r.out,p.id);if(!runtime.recipes.includes(r.id))assert.ok(!world.includes("'"+r.id+"'"));assert.ok(profs.includes(r.p));assert.ok(r.l>0&&r.l<=10);for(const [k,n] of Object.entries(r.mats)){assert.ok(mats.has(k),'unknown MATS '+k);assert.ok(Number.isInteger(n)&&n>0);}}
  assert.ok(p.economy.shops.every(s=>shopKeys.includes(s)));if(x.value)assert.equal(p.economy.baseCopper,x.value*50);
  assert.ok(p.combat.requiredAdapters.every(x=>typeof x==='string'));
  if(x.recoverable)assert.ok(p.combat.requiredAdapters.includes('physical_throw_transfer'));

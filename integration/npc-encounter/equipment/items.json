@@ -883,7 +883,7 @@
         "NPC-014"
       ],
       "visual": "Kompaktes mechanisches Bolzenmagazin aus dunklem Stahl, Messing und Leder; drei erkennbare Bolzenkanäle, keine Leuchteffekte.",
-      "combat": "Bestätigte Kapazität: drei vorhandene Bolzen pro Nachladevorgang. Keine zusätzliche Attacke, kein Schadens- oder RK-Bonus. Entwurf: 2×1 Inventarfelder, orthogonal an genau eine Armbrust angrenzend; sehr selten."
+      "combat": "Bestätigt: NPC drei vorhandene Bolzen pro Ladung. Keine Helden-Nachladeaktion; Spielerwirkung offen. Sehr selten als Vorschlag."
     }
   ]
 }

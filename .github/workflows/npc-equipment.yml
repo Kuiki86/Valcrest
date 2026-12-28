@@ -4,7 +4,16 @@ on:
     paths:
       - 'integration/npc-encounter/equipment/**'
       - 'data/app/01-basis.js'
+      - 'data/app/03-fortschritt-welt.js'
       - 'data/app/04-kampf.js'
+      - 'data/app/04i-npc-ausruestung.js'
+      - 'data/app/04b-spellcraft-familien.js'
+      - 'data/app/04h-hinterhalt.js'
+      - 'data/app/08l-ausweichrolle.js'
+      - 'integration/squire/jaegerhandwerk.mjs'
+      - 'assets/items/npc-equipment/**'
+      - 'index.html'
+      - 'sw.js'
       - 'data/app/05-orte-darstellung.js'
       - 'data/app/07-systeme-klang.js'
       - 'data/app/08-oberflaeche.js'
@@ -23,9 +32,18 @@ jobs:
       - run: |
           node --check data/app/01-basis.js
           node --check data/app/04-kampf.js
+          node --check data/app/04i-npc-ausruestung.js
+          node --check data/app/04b-spellcraft-familien.js
           node --check data/app/05-orte-darstellung.js
           node --check data/app/07-systeme-klang.js
           node --check data/app/08-oberflaeche.js
           node integration/npc-encounter/equipment/validate.cjs
           node integration/npc-encounter/equipment/validate-integration.cjs
           for test in integration/npc-encounter/equipment/runtime-wave*.test.cjs; do node "$test" || exit 1; done
+          node integration/item-expansion/rc11-wave1a.cjs
+          node integration/item-expansion/rc11-wave3-combat.cjs
+          node integration/item-expansion/rc11-wave6a.cjs
+          node tests/rc11-host-regression.cjs
+          node tests/rc11-economy-host-integration.cjs
+          node --test integration/spellcraft/ports/rank-v.contract.cjs
+          node integration/npc-encounter/equipment/correction.contract.cjs

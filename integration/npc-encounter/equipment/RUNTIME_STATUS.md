@@ -1,3 +1,6 @@
+# Korrektur 28.12.2026 (verbindlich, überschreibt historische Wellen)
+Siehe CLAUDE_START.md. Welle 13/14 für Heldenmunition zurückgebaut, Autolader NPC-only, 35%-Einzeldrop, Kriegstitan verborgen, Fallenbewegung und null-LP-Fix, ausgelagertes NPC-Skript, 15 eigene Grafiken; Akquisition gesperrt. Keine neue Welle. Historischer Wellenstatus nachfolgend, nicht als aktuelle Autorregel lesen.
+
 # Runtime-Welle 1
 Arbeitsauftrag vom 28.12.2026: Entwürfe im Draft technisch weiterentwickeln. Keine Live-Freigabe. Die Werte der Welle stammen aus dem Katalog v2; keine neue NPC-Spawnintegration.
 - 15 neue reguläre IT-Einträge: 14 Nahkampfwaffen plus Buckler. Bestehende Gambeson-Definition wiederverwendet. Native Klassen, Schadenswürfel, Tags, Form, Rotationen, Portdesigns, Seltenheit, Affixe, Socket/Enchant eligibility, RK/Schutz und native Itemansicht durch vorhandene Funktionen. Vorläufig echte Kategorie-Fallbackbilder, keine neuen Grafiken.

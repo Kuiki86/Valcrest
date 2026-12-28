@@ -91,7 +91,7 @@
         "shops": [
           "waffen"
         ],
-        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "lootPolicy": "Normaler NPC: 35% genau ein getragenes Ausrüstungsteil; Spezialmunition, Schlüssel, geborgene Fallen getrennt. Händler-/Rezeptfreigabe gesperrt.",
         "defaultRarity": 0,
         "normalLootRarityCap": 2,
         "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
@@ -107,8 +107,9 @@
       "assets": {
         "key": "item_holzknueppel",
         "brief": "Holz, grob geschnitzt; schlichtes Holz, sichtbare Maserung; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
-        "status": "design_only",
-        "fallback": "hammer"
+        "status": "generated_pending_author_review",
+        "fallback": null,
+        "path": "assets/items/npc-equipment/item_holzknueppel.webp"
       },
       "testCases": [
         "ID not active before approval",
@@ -351,7 +352,7 @@
         "shops": [
           "waffen"
         ],
-        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "lootPolicy": "Normaler NPC: 35% genau ein getragenes Ausrüstungsteil; Spezialmunition, Schlüssel, geborgene Fallen getrennt. Händler-/Rezeptfreigabe gesperrt.",
         "defaultRarity": 0,
         "normalLootRarityCap": 2,
         "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
@@ -367,8 +368,9 @@
       "assets": {
         "key": "item_streitkolben",
         "brief": "Metallkopf auf Holzgriff; Metallkopf und Ledergriff; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
-        "status": "design_only",
-        "fallback": "hammer"
+        "status": "generated_pending_author_review",
+        "fallback": null,
+        "path": "assets/items/npc-equipment/item_streitkolben.webp"
       },
       "testCases": [
         "ID not active before approval",
@@ -633,7 +635,7 @@
         "shops": [
           "waffen"
         ],
-        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "lootPolicy": "Normaler NPC: 35% genau ein getragenes Ausrüstungsteil; Spezialmunition, Schlüssel, geborgene Fallen getrennt. Händler-/Rezeptfreigabe gesperrt.",
         "defaultRarity": 0,
         "normalLootRarityCap": 2,
         "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
@@ -649,8 +651,9 @@
       "assets": {
         "key": "item_hellebarde",
         "brief": "Stangenwaffe mit Axtblatt; Stahlblatt und Holzschaft; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
-        "status": "design_only",
-        "fallback": "speer"
+        "status": "generated_pending_author_review",
+        "fallback": null,
+        "path": "assets/items/npc-equipment/item_hellebarde.webp"
       },
       "testCases": [
         "ID not active before approval",
@@ -799,7 +802,7 @@
         "shops": [
           "waffen"
         ],
-        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "lootPolicy": "Normaler NPC: 35% genau ein getragenes Ausrüstungsteil; Spezialmunition, Schlüssel, geborgene Fallen getrennt. Händler-/Rezeptfreigabe gesperrt.",
         "defaultRarity": 0,
         "normalLootRarityCap": 2,
         "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
@@ -815,8 +818,9 @@
       "assets": {
         "key": "item_zweihaender",
         "brief": "Lange breite Klinge; breite Klinge, langer Griff; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
-        "status": "design_only",
-        "fallback": "dolch"
+        "status": "generated_pending_author_review",
+        "fallback": null,
+        "path": "assets/items/npc-equipment/item_zweihaender.webp"
       },
       "testCases": [
         "ID not active before approval",
@@ -965,7 +969,7 @@
         "shops": [
           "waffen"
         ],
-        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "lootPolicy": "Normaler NPC: 35% genau ein getragenes Ausrüstungsteil; Spezialmunition, Schlüssel, geborgene Fallen getrennt. Händler-/Rezeptfreigabe gesperrt.",
         "defaultRarity": 0,
         "normalLootRarityCap": 2,
         "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
@@ -981,8 +985,9 @@
       "assets": {
         "key": "item_lanze",
         "brief": "Schlichte Lanze ohne magische Verzierungen; einfacher Schaft, Stahlspitze; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
-        "status": "design_only",
-        "fallback": "speer"
+        "status": "generated_pending_author_review",
+        "fallback": null,
+        "path": "assets/items/npc-equipment/item_lanze.webp"
       },
       "testCases": [
         "ID not active before approval",
@@ -1267,7 +1272,7 @@
         "shops": [
           "waffen"
         ],
-        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "lootPolicy": "Normaler NPC: 35% genau ein getragenes Ausrüstungsteil; Spezialmunition, Schlüssel, geborgene Fallen getrennt. Händler-/Rezeptfreigabe gesperrt.",
         "defaultRarity": 0,
         "normalLootRarityCap": 2,
         "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
@@ -1283,8 +1288,9 @@
       "assets": {
         "key": "item_zweihandaxt",
         "brief": "Breite schwere Axt; massiver Axtkopf; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
-        "status": "design_only",
-        "fallback": "hammer"
+        "status": "generated_pending_author_review",
+        "fallback": null,
+        "path": "assets/items/npc-equipment/item_zweihandaxt.webp"
       },
       "testCases": [
         "ID not active before approval",
@@ -1397,7 +1403,7 @@
         "shops": [
           "waffen"
         ],
-        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "lootPolicy": "Normaler NPC: 35% genau ein getragenes Ausrüstungsteil; Spezialmunition, Schlüssel, geborgene Fallen getrennt. Händler-/Rezeptfreigabe gesperrt.",
         "defaultRarity": 0,
         "normalLootRarityCap": 2,
         "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
@@ -1413,8 +1419,9 @@
       "assets": {
         "key": "item_schwerer_knueppel",
         "brief": "Massives unmagisches Holz; unverzierter massiver Knüppel; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
-        "status": "design_only",
-        "fallback": "hammer"
+        "status": "generated_pending_author_review",
+        "fallback": null,
+        "path": "assets/items/npc-equipment/item_schwerer_knueppel.webp"
       },
       "testCases": [
         "ID not active before approval",
@@ -1554,7 +1561,7 @@
         "shops": [
           "waffen"
         ],
-        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "lootPolicy": "Normaler NPC: 35% genau ein getragenes Ausrüstungsteil; Spezialmunition, Schlüssel, geborgene Fallen getrennt. Händler-/Rezeptfreigabe gesperrt.",
         "defaultRarity": 0,
         "normalLootRarityCap": 2,
         "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
@@ -1570,8 +1577,9 @@
       "assets": {
         "key": "item_entersaebel",
         "brief": "Kurze gebogene Schiffsklinge; Gebogene Schiffsklinge; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
-        "status": "design_only",
-        "fallback": "dolch"
+        "status": "generated_pending_author_review",
+        "fallback": null,
+        "path": "assets/items/npc-equipment/item_entersaebel.webp"
       },
       "testCases": [
         "ID not active before approval",
@@ -1694,7 +1702,7 @@
         "shops": [
           "waffen"
         ],
-        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "lootPolicy": "Normaler NPC: 35% genau ein getragenes Ausrüstungsteil; Spezialmunition, Schlüssel, geborgene Fallen getrennt. Händler-/Rezeptfreigabe gesperrt.",
         "defaultRarity": 0,
         "normalLootRarityCap": 2,
         "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
@@ -1710,8 +1718,9 @@
       "assets": {
         "key": "item_langspeer",
         "brief": "Längerer Schaft; langer Schaft und schmale Spitze; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
-        "status": "design_only",
-        "fallback": "speer"
+        "status": "generated_pending_author_review",
+        "fallback": null,
+        "path": "assets/items/npc-equipment/item_langspeer.webp"
       },
       "testCases": [
         "ID not active before approval",
@@ -1859,7 +1868,7 @@
         "shops": [
           "waffen"
         ],
-        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "lootPolicy": "Normaler NPC: 35% genau ein getragenes Ausrüstungsteil; Spezialmunition, Schlüssel, geborgene Fallen getrennt. Händler-/Rezeptfreigabe gesperrt.",
         "defaultRarity": 0,
         "normalLootRarityCap": 2,
         "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
@@ -1875,8 +1884,9 @@
       "assets": {
         "key": "item_pike",
         "brief": "Sehr lange schmale Stangenwaffe; langer Schaft; klar erkennbares Profil; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
-        "status": "design_only",
-        "fallback": "speer"
+        "status": "generated_pending_author_review",
+        "fallback": null,
+        "path": "assets/items/npc-equipment/item_pike.webp"
       },
       "testCases": [
         "ID not active before approval",
@@ -1999,7 +2009,7 @@
         "shops": [
           "waffen"
         ],
-        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "lootPolicy": "Normaler NPC: 35% genau ein getragenes Ausrüstungsteil; Spezialmunition, Schlüssel, geborgene Fallen getrennt. Händler-/Rezeptfreigabe gesperrt.",
         "defaultRarity": 0,
         "normalLootRarityCap": 2,
         "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
@@ -2015,8 +2025,9 @@
       "assets": {
         "key": "item_kriegsgabel",
         "brief": "Metallgabel auf Schaft; gegabelte Spitze; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
-        "status": "design_only",
-        "fallback": "speer"
+        "status": "generated_pending_author_review",
+        "fallback": null,
+        "path": "assets/items/npc-equipment/item_kriegsgabel.webp"
       },
       "testCases": [
         "ID not active before approval",
@@ -2156,7 +2167,7 @@
         "shops": [
           "waffen"
         ],
-        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "lootPolicy": "Normaler NPC: 35% genau ein getragenes Ausrüstungsteil; Spezialmunition, Schlüssel, geborgene Fallen getrennt. Händler-/Rezeptfreigabe gesperrt.",
         "defaultRarity": 0,
         "normalLootRarityCap": 2,
         "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
@@ -2172,8 +2183,9 @@
       "assets": {
         "key": "item_rapier",
         "brief": "Schmale elegante Klinge mit Korb; filigraner Korb; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
-        "status": "design_only",
-        "fallback": "dolch"
+        "status": "generated_pending_author_review",
+        "fallback": null,
+        "path": "assets/items/npc-equipment/item_rapier.webp"
       },
       "testCases": [
         "ID not active before approval",
@@ -2314,7 +2326,7 @@
         "shops": [
           "waffen"
         ],
-        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "lootPolicy": "Normaler NPC: 35% genau ein getragenes Ausrüstungsteil; Spezialmunition, Schlüssel, geborgene Fallen getrennt. Händler-/Rezeptfreigabe gesperrt.",
         "defaultRarity": 0,
         "normalLootRarityCap": 2,
         "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
@@ -2330,8 +2342,9 @@
       "assets": {
         "key": "item_saebel",
         "brief": "Gebogene Klinge mit Bügel; gebogene Klinge; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
-        "status": "design_only",
-        "fallback": "dolch"
+        "status": "generated_pending_author_review",
+        "fallback": null,
+        "path": "assets/items/npc-equipment/item_saebel.webp"
       },
       "testCases": [
         "ID not active before approval",
@@ -2837,7 +2850,7 @@
         "shops": [
           "waffen"
         ],
-        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "lootPolicy": "Normaler NPC: 35% genau ein getragenes Ausrüstungsteil; Spezialmunition, Schlüssel, geborgene Fallen getrennt. Händler-/Rezeptfreigabe gesperrt.",
         "defaultRarity": 0,
         "normalLootRarityCap": 2,
         "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
@@ -2853,8 +2866,9 @@
       "assets": {
         "key": "item_schlagring",
         "brief": "Metallener Handschmuck mit Kampfsilhouette; kleiner metallischer Handgegenstand; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
-        "status": "design_only",
-        "fallback": "hammer"
+        "status": "generated_pending_author_review",
+        "fallback": null,
+        "path": "assets/items/npc-equipment/item_schlagring.webp"
       },
       "testCases": [
         "ID not active before approval",
@@ -2980,7 +2994,7 @@
         "shops": [
           "ruestung"
         ],
-        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "lootPolicy": "Normaler NPC: 35% genau ein getragenes Ausrüstungsteil; Spezialmunition, Schlüssel, geborgene Fallen getrennt. Händler-/Rezeptfreigabe gesperrt.",
         "defaultRarity": 0,
         "normalLootRarityCap": 2,
         "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
@@ -2996,8 +3010,9 @@
       "assets": {
         "key": "item_buckler",
         "brief": "Kleiner runder Metallschild; kleiner Schild mit Metallbuckel; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
-        "status": "design_only",
-        "fallback": "holzschild"
+        "status": "generated_pending_author_review",
+        "fallback": null,
+        "path": "assets/items/npc-equipment/item_buckler.webp"
       },
       "testCases": [
         "ID not active before approval",
@@ -4647,7 +4662,7 @@
       },
       "combat": {
         "nativeClass": null,
-        "use": "Drei Bolzen pro Ladung, einzeln verbraucht; eine Aktion zum Nachladen, Teilmagazin bei geringerem Vorrat.",
+        "use": "Autolader ausschließlich NPC: drei Bolzen pro Ladung. Held unverändert ohne Nachladen.",
         "hands": null,
         "reach": null,
         "physicalBase": null,
@@ -4659,7 +4674,7 @@
           "crossbow_magazine"
         ],
         "runtimeReady": false,
-        "originalEffect": "Erst nach dem dritten Schuss nachladen (bestätigt)."
+        "originalEffect": "NPC erst nach dem dritten Schuss nachladen (bestätigt)."
       },
       "craft": {
         "recipe": null,

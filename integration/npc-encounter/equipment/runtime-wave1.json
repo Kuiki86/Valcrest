@@ -17,88 +17,11 @@
     "buckler"
   ],
   "recipes": [
-    "npc-equip-holzknueppel",
-    "npc-equip-streitkolben",
-    "npc-equip-hellebarde",
-    "npc-equip-zweihaender",
-    "npc-equip-lanze",
-    "npc-equip-zweihandaxt",
-    "npc-equip-schwerer_knueppel",
-    "npc-equip-entersaebel",
-    "npc-equip-langspeer",
-    "npc-equip-pike",
-    "npc-equip-kriegsgabel",
-    "npc-equip-rapier",
-    "npc-equip-saebel",
-    "npc-equip-schlagring",
-    "npc-equip-buckler",
     "npc-equip-gambeson"
   ],
   "shops": {
-    "waffen": [
-      {
-        "id": "holzknueppel",
-        "level": 1
-      },
-      {
-        "id": "streitkolben",
-        "level": 2
-      },
-      {
-        "id": "hellebarde",
-        "level": 3
-      },
-      {
-        "id": "zweihaender",
-        "level": 4
-      },
-      {
-        "id": "lanze",
-        "level": 5
-      },
-      {
-        "id": "zweihandaxt",
-        "level": 4
-      },
-      {
-        "id": "schwerer_knueppel",
-        "level": 3
-      },
-      {
-        "id": "entersaebel",
-        "level": 2
-      },
-      {
-        "id": "langspeer",
-        "level": 2
-      },
-      {
-        "id": "pike",
-        "level": 3
-      },
-      {
-        "id": "kriegsgabel",
-        "level": 2
-      },
-      {
-        "id": "rapier",
-        "level": 4
-      },
-      {
-        "id": "saebel",
-        "level": 4
-      },
-      {
-        "id": "schlagring",
-        "level": 2
-      }
-    ],
-    "ruestung": [
-      {
-        "id": "buckler",
-        "level": 4
-      }
-    ]
+    "waffen": [],
+    "ruestung": []
   },
   "blocked": [
     "improvisierte_waffe",
