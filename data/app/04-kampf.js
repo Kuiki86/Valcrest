@@ -617,9 +617,58 @@ function npcGearTrapDisarm(c,uid){
  // Future: successful check opens the disarm minigame before committing the state.
  t.state=q.n===20&&c.npcTrapStock?.some(i=>i.uid===t.uid)?'recovered':'disarmed';clog(IT[t.def].n+' entschärft.');return true;
 }
+// Claim only actual, eligible instances. No random equipment replacement or implicit
+// conversion of NPC counted ammunition into the legacy reusable hero ammo item.
+function npcGearLootProfile(e){return !!e&&e.tier==='normal'&&/^NPC-[0-9]{3}$/.test(e.familyId||'')&&e.npcGear!==undefined;}
+function npcGearLootDead(e){return Number.isFinite(e?.hp)&&e.hp<=0&&!e.fled&&!e.yielded&&!e.summon;}
+function npcGearVictoryReady(c){
+ return c===C()&&!c.duel&&H().hp>0&&Array.isArray(c.en)&&c.en.every(e=>Number.isFinite(e.hp)&&(e.hp<=0||e.fled||e.yielded))&&Array.isArray(S.inv?.items);
+}
+function npcGearLootOwnership(c){
+ if(!npcGearVictoryReady(c)||!npcGearGroundValid(c)||!npcGearTrapStateValid(c))return false;
+ const seen=new Set(),actors=new Set(),add=i=>{if(!i||typeof i.uid!=='string'||!i.uid||seen.has(i.uid))return false;seen.add(i.uid);return true;};
+ for(const i of S.inv.items)if(!add(i))return false;
+ for(const e of c.en){
+  if(typeof e.id!=='string'||!e.id||actors.has(e.id))return false;actors.add(e.id);
+  if(e.npcGear!==undefined){
+   if(!npcGearValid(e.npcGear)||e.npcGear.owner!==e.id)return false;
+   for(const i of e.npcGear.items)if(!add(i))return false;
+  }
+ }
+ for(const g of c.npcGround||[])if(!actors.has(g.from)||!add(g.item))return false;
+ for(const t of c.npcTraps||[])if(t.state!=='claimed'&&!add(t))return false;
+ return true;
+}
+function npcGearLootItem(i){const o=npcGearClone(i);o.placed=false;return o;}
 function npcGearTrapClaimRecovered(c){
- if(c!==C()||!npcGearTrapStateValid(c)||c.en.some(e=>e.hp>0&&!e.fled&&!e.yielded))return [];
- const out=[];for(const t of c.npcTraps||[]){if(t.state!=='recovered')continue;const i=c.npcTrapStock?.find(q=>q.uid===t.uid);if(!i)continue;if(!S.inv.items.some(q=>q.uid===i.uid)){const item=npcGearClone(i);item.placed=false;S.inv.items.push(item);out.push(item);}t.state='claimed';}return out;
+ if(!npcGearLootOwnership(c))return [];
+ const entries=(c.npcTraps||[]).filter(t=>t.state==='recovered').map(t=>({t,i:c.npcTrapStock?.find(q=>q.uid===t.uid)}));
+ if(entries.some(q=>!q.i))return [];
+ const out=entries.map(q=>npcGearLootItem(q.i));S.inv.items.push(...out);for(const q of entries)q.t.state='claimed';return out;
+}
+function npcGearClaimVictory(c){
+ if(!npcGearLootOwnership(c))return {ok:false,items:[],blocked:[],reason:'ownership-or-outcome'};
+ const owners=c.en.filter(e=>npcGearLootProfile(e)&&npcGearLootDead(e));
+ const out=[],patches=[],ground=new Set(),blocked=[];
+ for(const e of owners){
+  const s=e.npcGear;
+  if(s.claimed)continue;
+  // Do not partially claim a counted stock until its player-side lifecycle is ready.
+  if(s.items.some(i=>IT[i.def].k==='munition')){blocked.push(e.id);continue;}
+  const draft={...e,npcGear:npcGearClone(s)};
+  const claim=npcGearApply(draft,{kind:'claim-defeated',revision:s.revision,outcome:'defeated'});
+  if(!claim.ok)return {ok:false,items:[],blocked:[],reason:'claim-state'};
+  patches.push({e,next:draft.npcGear});out.push(...claim.items.map(npcGearLootItem));
+  for(const g of c.npcGround||[])if(g.from===e.id){ground.add(g);out.push(npcGearLootItem(g.item));}
+ }
+ const traps=(c.npcTraps||[]).filter(t=>t.state==='recovered').map(t=>({t,i:c.npcTrapStock?.find(q=>q.uid===t.uid)}));
+ if(traps.some(q=>!q.i))return {ok:false,items:[],blocked:[],reason:'trap-stock'};
+ out.push(...traps.map(q=>npcGearLootItem(q.i)));
+ // All validation and cloning precedes mutation; final native victory save persists both sides.
+ S.inv.items.push(...out);for(const p of patches)p.e.npcGear=p.next;
+ if(ground.size)c.npcGround=c.npcGround.filter(g=>!ground.has(g));
+ for(const q of traps)q.t.state='claimed';
+ return {ok:true,items:out,blocked};
 }
 function npcGearTrapRoot(c){
  // scRooted is already respected by spellcraftJumpTargets; extend its native movement gate.
@@ -1060,9 +1109,9 @@ function rc11AnalysisNarrative(c){
  const facts=rows.filter(q=>q&&typeof q.success==='boolean'&&Object.prototype.hasOwnProperty.call(MON,q.type)&&c.en.some(e=>e.id===q.target&&e.mon===q.type)).map(q=>MON[q.type].n+': '+(q.success?'Schwachstelle erkannt':'keine verlässliche Schwachstelle erkannt'));
  return facts.length?' Bestätigte Kreaturenanalyse: '+facts.join('; ')+'. Nur diese Entdeckungen erzählen, keine zusätzlichen Schwachstellen oder Boni erfinden.':'';
 }
-function victory(){if(U.sim){U.simRes='win';S.combat=null;return}const c=C(),h=H(),m=M();if(c&&c.bestId)bestResolve(c.bestId,'kampf');let xp=0,gold=0;const loot=npcGearTrapClaimRecovered(c),ch=[];sfx('win');wegSieg(c,ch);tierSieg(c,ch);if(typeof jagdSieg==='function')jagdSieg(c);if(typeof lampeSieg==='function')lampeSieg(c);
+function victory(){if(U.sim){U.simRes='win';S.combat=null;return}const c=C(),h=H(),m=M();if(c&&c.bestId)bestResolve(c.bestId,'kampf');let xp=0,gold=0;const owned=npcGearClaimVictory(c),loot=owned.items,ch=[];if(!owned.ok||owned.blocked.length)console.warn('NPC equipment loot gate',owned.reason||'counted ammunition',owned.blocked);sfx('win');wegSieg(c,ch);tierSieg(c,ch);if(typeof jagdSieg==='function')jagdSieg(c);if(typeof lampeSieg==='function')lampeSieg(c);
  for(const e of c.en.filter(x=>!x.fled&&!x.summon)){codexNote('gegner',e.name,{el:e.el,tier:e.tier,inc:1});if(e.tier==='boss'&&!HOME().troph.includes(e.name))HOME().troph.push(e.name);xp+=Math.round((15+e.L*5)*({normal:1,elite:4,boss:12}[e.tier]));gold+=(dice(1,6)*e.L*({normal:1,elite:3,boss:8}[e.tier]))*50+rnd(50);
-  const drops=e.tier==='boss'?2:e.tier==='elite'?1:(Math.random()<.35?1:0);for(let i=0;i<drops;i++)loot.push(rollLoot('beliebig',e.tier));
+  const drops=npcGearLootProfile(e)?0:e.tier==='boss'?2:e.tier==='elite'?1:(Math.random()<.35?1:0);for(let i=0;i<drops;i++)loot.push(rollLoot('beliebig',e.tier));
   if(e.sig&&!h.echoes.includes(e.sig)){const p=(e.tier==='boss'?.12:.03+.01*Math.max(0,md(h.st.WEI)))*m.echo;if(Math.random()<p)offerEcho(e.sig,e.name)}
   if(e.tier!=='normal'&&h.origin!=='knappe'&&!U.echoOffer&&!echoOwned('windross')&&Math.random()<.01*m.echo)offerEcho('windross',e.name);
   if(e.tier==='boss'&&Math.random()<.03)grantRelic();
