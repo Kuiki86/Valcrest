@@ -19,3 +19,6 @@
 
 ## Verifikation dieser Übergabe
 Validator gegen gepinnte Main-Quellen erfolgreich: 37 Einträge, 69 erkannte reguläre IDs, 108 kanonische Erweiterungszeilen. Keine Runtime-Tests; neue IDs bleiben Entwürfe.
+
+## Verbindlicher erweiterter Designstandard (v2, nach Nutzerauftrag)
+Zuerst auch `INTEGRATION_STANDARD.md` lesen. `integration-profiles.json` enthält die ergänzenden 37 konkreten Einträge: IT-Definitionen als Kandidaten, Inventarzellen, Ports, native Rezept-/Shop-Parameter, WMT/WMP/WMW, RK/Schutz, Seltenheit, Verzauberung, Reparatur, Grafikbrief und konkrete Testverträge. `INTEGRATION_MATRIX.md` bietet die Übersicht. Künftige Items müssen beide Kataloge und beide Validatoren ergänzen. Neue Werte sind Vorschläge; native Adapter nicht als bereits integriert behandeln. Erst Autorabnahme, dann produktive Änderungen.

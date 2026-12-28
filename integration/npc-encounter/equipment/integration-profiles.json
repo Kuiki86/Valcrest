@@ -1,0 +1,4627 @@
+{
+  "version": 2,
+  "sourceHead": "e656bf81f8781886a4b92e7a2b65b171aa30a6ab",
+  "sourceMain": "55fb539516e39faadb6364981e04fc27afaa0344",
+  "policy": "Alle Einträge sind Designkandidaten; keine Runtime-Registrierung. Neue Rezepte/Mengen/Level/Ports/Shopzuordnungen sind Vorschläge. Originale NPC-Entscheidungen bleiben verbindlich.",
+  "profiles": [
+    {
+      "id": "holzknueppel",
+      "designStatus": "candidate_for_approval",
+      "material": "Holz",
+      "nativeDef": {
+        "n": "Holzknüppel",
+        "ab": "Hol",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "tags": [
+          "Wucht"
+        ],
+        "v": 5,
+        "dice": [
+          1,
+          6
+        ],
+        "st": "STR",
+        "ico": "hammer"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Holz",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": "wucht",
+        "use": "Standard-Wuchtangriff",
+        "hands": 1,
+        "reach": 1,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "wucht",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Wucht-Technik; normaler Nahkampf"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-holzknueppel",
+          "p": "Schmied",
+          "l": 1,
+          "out": "holzknueppel",
+          "mats": {
+            "holz": 2
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 5,
+        "baseCopper": 250,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_holzknueppel",
+        "brief": "Holz, grob geschnitzt; schlichtes Holz, sichtbare Maserung; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "hammer"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class wucht",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "improvisierte_waffe",
+      "designStatus": "candidate_for_approval",
+      "material": "Holz",
+      "nativeDef": {
+        "n": "Improvisierte Waffe",
+        "ab": "Imp",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "tags": [
+          "Wucht"
+        ],
+        "v": 1,
+        "dice": [
+          1,
+          4
+        ],
+        "st": "STR",
+        "ico": "hammer"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Holz",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": "wucht",
+        "use": "Nur Szenen-Host, normaler Nahkampfangriff",
+        "hands": 1,
+        "reach": 1,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "wucht",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Nur tatsächlich vorhandenes Objekt; kein Gratis-Spawn; allgemeiner Nahkampf"
+      },
+      "craft": {
+        "recipe": null,
+        "profGate": null,
+        "masterList": null,
+        "source": "Fund/Handel oder Host-Ereignis, kein Rezept",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 1,
+        "baseCopper": 50,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [],
+        "lootPolicy": "Nur entsprechender Host-/Szenenbezug; kein allgemeiner Lootpool",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_improvisierte_waffe",
+        "brief": "Schlichtes Bruchholz oder Alltagsobjekt; nur aus legitimem Szenenobjekt, kein Handwerks-/Handelsloop; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "hammer"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class wucht",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "streitkolben",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Streitkolben",
+        "ab": "Str",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "tags": [
+          "Wucht",
+          "Metall"
+        ],
+        "v": 16,
+        "dice": [
+          1,
+          8
+        ],
+        "st": "STR",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Wucht",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Wucht links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "ico": "hammer"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Wucht",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Wucht links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "bonusPolicy": "Ein eigener Anschluss; Wirkung auf Zielwaffe, nicht Eigenbonus"
+      },
+      "combat": {
+        "nativeClass": "wucht",
+        "use": "attack0 Nahkampfprimitives; WMT/WMP/WMW nach Kategorie und Freischaltung",
+        "hands": 1,
+        "reach": 1,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "wucht",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands",
+          "actor_inventory_projection"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Wucht, Rüstungsbrecher nur als Fähigkeit"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-streitkolben",
+          "p": "Schmied",
+          "l": 2,
+          "out": "streitkolben",
+          "mats": {
+            "erz": 3,
+            "holz": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 16,
+        "baseCopper": 800,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_streitkolben",
+        "brief": "Metallkopf auf Holzgriff; Metallkopf und Ledergriff; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "hammer"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class wucht",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands",
+        "native adapter gate: actor_inventory_projection"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "wurfmesser",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Wurfmesser",
+        "ab": "Wur",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ]
+        ],
+        "tags": [
+          "Klinge",
+          "Metall"
+        ],
+        "v": 5,
+        "dice": [
+          1,
+          4
+        ],
+        "st": "GES",
+        "ico": "dolch"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": "klinge",
+        "use": "Wurfaktion mit Instanztransfer, Nahkampf nur legal",
+        "hands": 1,
+        "reach": 3,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "klinge",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": "Wurf-Techniken nur nach actor-neutralem Adapter"
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands",
+          "physical_throw_transfer"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Physischer Wurf, Transfer Boden/Inventar; Nahkampf nur wenn legal"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-wurfmesser",
+          "p": "Schmied",
+          "l": 2,
+          "out": "wurfmesser",
+          "mats": {
+            "erz": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 5,
+        "baseCopper": 250,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_wurfmesser",
+        "brief": "Schmale Wurfklinge; schmale Klinge, kompakter Griff; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "dolch"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class klinge",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands",
+        "native adapter gate: physical_throw_transfer"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "hellebarde",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Hellebarde",
+        "ab": "Hel",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "tags": [
+          "Stange",
+          "Metall"
+        ],
+        "v": 24,
+        "dice": [
+          1,
+          10
+        ],
+        "st": "STR",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Stange",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Stange links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "ico": "speer"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Stange",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Stange links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "bonusPolicy": "Ein eigener Anschluss; Wirkung auf Zielwaffe, nicht Eigenbonus"
+      },
+      "combat": {
+        "nativeClass": "stange",
+        "use": "attack0 Nahkampfprimitives; WMT/WMP/WMW nach Kategorie und Freischaltung",
+        "hands": 2,
+        "reach": 2,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "stange",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands",
+          "actor_inventory_projection"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Stangen-Technik, Abwehrstoß; zwei Hände"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-hellebarde",
+          "p": "Schmied",
+          "l": 3,
+          "out": "hellebarde",
+          "mats": {
+            "erz": 3,
+            "holz": 3
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 24,
+        "baseCopper": 1200,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_hellebarde",
+        "brief": "Stangenwaffe mit Axtblatt; Stahlblatt und Holzschaft; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "speer"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class stange",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands",
+        "native adapter gate: actor_inventory_projection"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "zweihaender",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Zweihänder",
+        "ab": "Zwe",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "tags": [
+          "Klinge",
+          "Metall"
+        ],
+        "v": 32,
+        "dice": [
+          2,
+          6
+        ],
+        "st": "STR",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Klinge",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Klinge links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "ico": "dolch"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Klinge",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Klinge links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "bonusPolicy": "Ein eigener Anschluss; Wirkung auf Zielwaffe, nicht Eigenbonus"
+      },
+      "combat": {
+        "nativeClass": "klinge",
+        "use": "attack0 Nahkampfprimitives; WMT/WMP/WMW nach Kategorie und Freischaltung",
+        "hands": 2,
+        "reach": 1,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "klinge",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands",
+          "actor_inventory_projection"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Klingen-Technik, kein Schild"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-zweihaender",
+          "p": "Schmied",
+          "l": 4,
+          "out": "zweihaender",
+          "mats": {
+            "erz": 5,
+            "leder": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 32,
+        "baseCopper": 1600,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_zweihaender",
+        "brief": "Lange breite Klinge; breite Klinge, langer Griff; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "dolch"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class klinge",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands",
+        "native adapter gate: actor_inventory_projection"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "lanze",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Lanze",
+        "ab": "Lan",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "tags": [
+          "Stange",
+          "Metall"
+        ],
+        "v": 22,
+        "dice": [
+          1,
+          10
+        ],
+        "st": "STR",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Stange",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Stange links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "ico": "speer"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Stange",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Stange links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "bonusPolicy": "Ein eigener Anschluss; Wirkung auf Zielwaffe, nicht Eigenbonus"
+      },
+      "combat": {
+        "nativeClass": "stange",
+        "use": "attack0 Nahkampfprimitives; WMT/WMP/WMW nach Kategorie und Freischaltung",
+        "hands": 2,
+        "reach": 2,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "stange",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands",
+          "actor_inventory_projection"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Stangen-Technik; Reiterbonus nicht automatisch; keine legendäre IX-F07"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-lanze",
+          "p": "Schmied",
+          "l": 3,
+          "out": "lanze",
+          "mats": {
+            "erz": 2,
+            "holz": 4
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 22,
+        "baseCopper": 1100,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_lanze",
+        "brief": "Schlichte Lanze ohne magische Verzierungen; einfacher Schaft, Stahlspitze; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "speer"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class stange",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands",
+        "native adapter gate: actor_inventory_projection"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "handarmbrust",
+      "designStatus": "candidate_for_approval",
+      "material": "Holz",
+      "nativeDef": {
+        "n": "Handarmbrust",
+        "ab": "Han",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "tags": [
+          "Fernwaffe"
+        ],
+        "v": 24,
+        "dice": [
+          1,
+          6
+        ],
+        "st": "GES",
+        "ammo": 1,
+        "ico": "armbrust"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Holz",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": "fern",
+        "use": "attack0 Fernwaffenprimitives, typed ammo/reload Gate",
+        "hands": 1,
+        "reach": 4,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "fern",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands",
+          "typed_ammo_stock",
+          "reload"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Standard Bolzenadapter; Ladezustand, legitime Nachladeaktion"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-handarmbrust",
+          "p": "Schmied",
+          "l": 3,
+          "out": "handarmbrust",
+          "mats": {
+            "holz": 3,
+            "erz": 2,
+            "leder": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 24,
+        "baseCopper": 1200,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_handarmbrust",
+        "brief": "Kompakte Armbrust; kompakte mechanische Fernwaffe; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "armbrust"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class fern",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands",
+        "native adapter gate: typed_ammo_stock",
+        "native adapter gate: reload"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "zweihandaxt",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Zweihandaxt",
+        "ab": "Zwe",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "tags": [
+          "Axt",
+          "Metall"
+        ],
+        "v": 29,
+        "dice": [
+          2,
+          6
+        ],
+        "st": "STR",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Axt",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Axt links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "ico": "hammer"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Axt",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Axt links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "bonusPolicy": "Ein eigener Anschluss; Wirkung auf Zielwaffe, nicht Eigenbonus"
+      },
+      "combat": {
+        "nativeClass": "wucht",
+        "use": "attack0 Nahkampfprimitives; WMT/WMP/WMW nach Kategorie und Freischaltung",
+        "hands": 2,
+        "reach": 1,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "wucht",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands",
+          "actor_inventory_projection"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Axt-Techniken; kein zusätzlicher Raserei-Multiplikator"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-zweihandaxt",
+          "p": "Schmied",
+          "l": 4,
+          "out": "zweihandaxt",
+          "mats": {
+            "erz": 5,
+            "holz": 2
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 29,
+        "baseCopper": 1450,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_zweihandaxt",
+        "brief": "Breite schwere Axt; massiver Axtkopf; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "hammer"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class wucht",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands",
+        "native adapter gate: actor_inventory_projection"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "schwerer_knueppel",
+      "designStatus": "candidate_for_approval",
+      "material": "Holz",
+      "nativeDef": {
+        "n": "Schwerer Knüppel",
+        "ab": "Sch",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "tags": [
+          "Wucht"
+        ],
+        "v": 10,
+        "dice": [
+          1,
+          10
+        ],
+        "st": "STR",
+        "ico": "hammer"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Holz",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": "wucht",
+        "use": "attack0 Nahkampfprimitives; WMT/WMP/WMW nach Kategorie und Freischaltung",
+        "hands": 2,
+        "reach": 1,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "wucht",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Wucht-Technik; keine zusätzlichen Gratis-Stuns"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-schwerer_knueppel",
+          "p": "Schmied",
+          "l": 2,
+          "out": "schwerer_knueppel",
+          "mats": {
+            "holz": 4
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 10,
+        "baseCopper": 500,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_schwerer_knueppel",
+        "brief": "Massives unmagisches Holz; unverzierter massiver Knüppel; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "hammer"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class wucht",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "entersaebel",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Entersäbel",
+        "ab": "Ent",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "tags": [
+          "Klinge",
+          "Metall"
+        ],
+        "v": 15,
+        "dice": [
+          1,
+          6
+        ],
+        "st": "fin",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Klinge",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Klinge links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "ico": "dolch"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Klinge",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Klinge links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "bonusPolicy": "Ein eigener Anschluss; Wirkung auf Zielwaffe, nicht Eigenbonus"
+      },
+      "combat": {
+        "nativeClass": "klinge",
+        "use": "attack0 Nahkampfprimitives; WMT/WMP/WMW nach Kategorie und Freischaltung",
+        "hands": 1,
+        "reach": 1,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "klinge",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands",
+          "actor_inventory_projection"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Klingen-Technik; keine pauschalen Schiffsboni am Item"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-entersaebel",
+          "p": "Schmied",
+          "l": 2,
+          "out": "entersaebel",
+          "mats": {
+            "erz": 2,
+            "leder": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 15,
+        "baseCopper": 750,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_entersaebel",
+        "brief": "Kurze gebogene Schiffsklinge; Gebogene Schiffsklinge; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "dolch"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class klinge",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands",
+        "native adapter gate: actor_inventory_projection"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "langspeer",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Langspeer",
+        "ab": "Lan",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "tags": [
+          "Stange",
+          "Metall"
+        ],
+        "v": 13,
+        "dice": [
+          1,
+          8
+        ],
+        "st": "STR",
+        "ico": "speer"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": "stange",
+        "use": "attack0 Nahkampfprimitives; WMT/WMP/WMW nach Kategorie und Freischaltung",
+        "hands": 2,
+        "reach": 2,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "stange",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Stangen-Technik; Frontbarriere nur NPC-Fähigkeit"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-langspeer",
+          "p": "Schmied",
+          "l": 2,
+          "out": "langspeer",
+          "mats": {
+            "erz": 1,
+            "holz": 4
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 13,
+        "baseCopper": 650,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_langspeer",
+        "brief": "Längerer Schaft; langer Schaft und schmale Spitze; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "speer"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class stange",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "pike",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Pike",
+        "ab": "Pik",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "tags": [
+          "Stange",
+          "Metall"
+        ],
+        "v": 16,
+        "dice": [
+          1,
+          8
+        ],
+        "st": "STR",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Stange",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Stange links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "ico": "speer"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Stange",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Stange links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "bonusPolicy": "Ein eigener Anschluss; Wirkung auf Zielwaffe, nicht Eigenbonus"
+      },
+      "combat": {
+        "nativeClass": "stange",
+        "use": "attack0 Nahkampfprimitives; WMT/WMP/WMW nach Kategorie und Freischaltung",
+        "hands": 2,
+        "reach": 2,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "stange",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands",
+          "actor_inventory_projection"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Stangen-Technik; keine automatische Zusatzreichweite über Feldregel hinaus"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-pike",
+          "p": "Schmied",
+          "l": 3,
+          "out": "pike",
+          "mats": {
+            "erz": 2,
+            "holz": 4
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 16,
+        "baseCopper": 800,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_pike",
+        "brief": "Sehr lange schmale Stangenwaffe; langer Schaft; klar erkennbares Profil; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "speer"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class stange",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands",
+        "native adapter gate: actor_inventory_projection"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "kriegsgabel",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Kriegsgabel",
+        "ab": "Kri",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "tags": [
+          "Stange",
+          "Metall"
+        ],
+        "v": 14,
+        "dice": [
+          1,
+          8
+        ],
+        "st": "STR",
+        "ico": "speer"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": "stange",
+        "use": "attack0 Nahkampfprimitives; WMT/WMP/WMW nach Kategorie und Freischaltung",
+        "hands": 2,
+        "reach": 2,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "stange",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Stangen-Technik; keine kostenlose Festsetzung"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-kriegsgabel",
+          "p": "Schmied",
+          "l": 2,
+          "out": "kriegsgabel",
+          "mats": {
+            "erz": 2,
+            "holz": 3
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 14,
+        "baseCopper": 700,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_kriegsgabel",
+        "brief": "Metallgabel auf Schaft; gegabelte Spitze; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "speer"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class stange",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "rapier",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Rapier",
+        "ab": "Rap",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "tags": [
+          "Klinge",
+          "Metall"
+        ],
+        "v": 24,
+        "dice": [
+          1,
+          8
+        ],
+        "st": "fin",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Klinge",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Klinge links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "ico": "dolch"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Klinge",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Klinge links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "bonusPolicy": "Ein eigener Anschluss; Wirkung auf Zielwaffe, nicht Eigenbonus"
+      },
+      "combat": {
+        "nativeClass": "klinge",
+        "use": "attack0 Nahkampfprimitives; WMT/WMP/WMW nach Kategorie und Freischaltung",
+        "hands": 1,
+        "reach": 1,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "klinge",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands",
+          "actor_inventory_projection"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Klingen-Technik, Parade nur über Aktion/Reaction"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-rapier",
+          "p": "Schmied",
+          "l": 3,
+          "out": "rapier",
+          "mats": {
+            "erz": 3,
+            "leder": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 24,
+        "baseCopper": 1200,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_rapier",
+        "brief": "Schmale elegante Klinge mit Korb; filigraner Korb; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "dolch"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class klinge",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands",
+        "native adapter gate: actor_inventory_projection"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "saebel",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Säbel",
+        "ab": "Säb",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "tags": [
+          "Klinge",
+          "Metall"
+        ],
+        "v": 21,
+        "dice": [
+          1,
+          8
+        ],
+        "st": "fin",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Klinge",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Klinge links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "ico": "dolch"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Klinge",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Klinge links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "bonusPolicy": "Ein eigener Anschluss; Wirkung auf Zielwaffe, nicht Eigenbonus"
+      },
+      "combat": {
+        "nativeClass": "klinge",
+        "use": "attack0 Nahkampfprimitives; WMT/WMP/WMW nach Kategorie und Freischaltung",
+        "hands": 1,
+        "reach": 1,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "klinge",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands",
+          "actor_inventory_projection"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Klingen-Technik; keine automatische Blutung"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-saebel",
+          "p": "Schmied",
+          "l": 3,
+          "out": "saebel",
+          "mats": {
+            "erz": 3,
+            "leder": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 21,
+        "baseCopper": 1050,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_saebel",
+        "brief": "Gebogene Klinge mit Bügel; gebogene Klinge; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "dolch"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class klinge",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands",
+        "native adapter gate: actor_inventory_projection"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "parierdolch",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Parierdolch",
+        "ab": "Par",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "tags": [
+          "Klinge",
+          "Metall"
+        ],
+        "v": 12,
+        "dice": [
+          1,
+          4
+        ],
+        "st": "fin",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Klinge",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Klinge links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "ico": "dolch"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Klinge",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Klinge links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "bonusPolicy": "Ein eigener Anschluss; Wirkung auf Zielwaffe, nicht Eigenbonus"
+      },
+      "combat": {
+        "nativeClass": "klinge",
+        "use": "attack0 Nahkampfprimitives; WMT/WMP/WMW nach Kategorie und Freischaltung",
+        "hands": 1,
+        "reach": 1,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "klinge",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands",
+          "actor_inventory_projection"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Offhand legal; vorhandene Parade-Reaktion; keine pauschale RK"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-parierdolch",
+          "p": "Schmied",
+          "l": 3,
+          "out": "parierdolch",
+          "mats": {
+            "erz": 2,
+            "leder": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 12,
+        "baseCopper": 600,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_parierdolch",
+        "brief": "Dolch mit ausgeprägter Parierstange; ausgeprägtes Parierstück; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "dolch"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class klinge",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands",
+        "native adapter gate: actor_inventory_projection"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "wurfspeer",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Wurfspeer",
+        "ab": "Wur",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "tags": [
+          "Stange",
+          "Metall"
+        ],
+        "v": 8,
+        "dice": [
+          1,
+          8
+        ],
+        "st": "STR",
+        "ico": "speer"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": "stange",
+        "use": "Wurfaktion mit Instanztransfer, Nahkampf nur legal",
+        "hands": 1,
+        "reach": 4,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "stange",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": "Wurf-Techniken nur nach actor-neutralem Adapter"
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands",
+          "physical_throw_transfer"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Physischer Wurf; Bodeninstance, kein Ammo-Duplikat"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-wurfspeer",
+          "p": "Schmied",
+          "l": 2,
+          "out": "wurfspeer",
+          "mats": {
+            "erz": 1,
+            "holz": 2
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 8,
+        "baseCopper": 400,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_wurfspeer",
+        "brief": "Leichter kurzer Speer; leichter kurzer Schaft; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "speer"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class stange",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands",
+        "native adapter gate: physical_throw_transfer"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "wurfaxt",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Wurfaxt",
+        "ab": "Wur",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "tags": [
+          "Axt",
+          "Metall"
+        ],
+        "v": 10,
+        "dice": [
+          1,
+          6
+        ],
+        "st": "STR",
+        "ico": "hammer"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": "wucht",
+        "use": "Wurfaktion mit Instanztransfer, Nahkampf nur legal",
+        "hands": 1,
+        "reach": 3,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "wucht",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": "Wurf-Techniken nur nach actor-neutralem Adapter"
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands",
+          "physical_throw_transfer"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Physischer Wurf; Bodeninstance; Blutung nur bestätigtes NPC-Profil"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-wurfaxt",
+          "p": "Schmied",
+          "l": 2,
+          "out": "wurfaxt",
+          "mats": {
+            "erz": 2,
+            "holz": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 10,
+        "baseCopper": 500,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_wurfaxt",
+        "brief": "Kompakte Axt; kompakter Axtkopf; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "hammer"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class wucht",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands",
+        "native adapter gate: physical_throw_transfer"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "schlagring",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Schlagring",
+        "ab": "Sch",
+        "k": "waffe",
+        "sh": [
+          [
+            0,
+            0
+          ]
+        ],
+        "tags": [
+          "Wucht",
+          "Metall"
+        ],
+        "v": 6,
+        "dice": [
+          1,
+          4
+        ],
+        "st": "STR",
+        "ico": "hammer"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": "wucht",
+        "use": "attack0 Nahkampfprimitives; WMT/WMP/WMW nach Kategorie und Freischaltung",
+        "hands": 1,
+        "reach": 1,
+        "physicalBase": "phys",
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "wucht",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_equipment",
+          "range_and_hands"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Nahkampf-Wucht; Reserve exklusiv 60%; eigene Waffe, keine Addition zu Faustschaden"
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-schlagring",
+          "p": "Schmied",
+          "l": 1,
+          "out": "schlagring",
+          "mats": {
+            "erz": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Waffenschmied",
+        "source": "RCP Vorschlag",
+        "repair": "Keine native Waffenhaltbarkeit nachgewiesen; Verfeinerung @nah, keine neue Reparaturpflicht"
+      },
+      "economy": {
+        "nativeValue": 6,
+        "baseCopper": 300,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_schlagring",
+        "brief": "Metallener Handschmuck mit Kampfsilhouette; kleiner metallischer Handgegenstand; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "hammer"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class wucht",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_equipment",
+        "native adapter gate: range_and_hands"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "buckler",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Kleiner Schild (Buckler)",
+        "ab": "Kle",
+        "k": "schild",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "tags": [
+          "Schild",
+          "Metall"
+        ],
+        "v": 9,
+        "ac": 1,
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Klinge",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Klinge links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "ico": "holzschild"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [
+          {
+            "c": [
+              -1,
+              0
+            ],
+            "tag": "Klinge",
+            "b": {
+              "dmg": 1
+            },
+            "d": "Klinge links neben dem Gegenstand: +1 Waffenschaden"
+          }
+        ],
+        "bonusPolicy": "Ein eigener Anschluss; Wirkung auf Zielwaffe, nicht Eigenbonus"
+      },
+      "combat": {
+        "nativeClass": "schild",
+        "use": "Schild-RK, WMT Schild, Schutz-/Haltbarkeitsregeln",
+        "hands": 1,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": {
+          "wclass": "schild",
+          "eligibility": "WMT/WMP/WMW nur native Freischaltung und passende Aktion; kein Spieler-XP durch NPC",
+          "gate": null
+        },
+        "requiredAdapters": [
+          "actor_inventory_projection"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Nur legitimer Schild-RK; keine zweite RK für Rüstung; Paraden/Aggro über native Engine."
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-buckler",
+          "p": "Schmied",
+          "l": 2,
+          "out": "buckler",
+          "mats": {
+            "erz": 2,
+            "leder": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Rüstungsschmied",
+        "source": "RCP Vorschlag",
+        "repair": "schmiedKaputt/schmiedPreis/schmiedRepariert"
+      },
+      "economy": {
+        "nativeValue": 9,
+        "baseCopper": 450,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "ruestung"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@nah"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_buckler",
+        "brief": "Kleiner runder Metallschild; kleiner Schild mit Metallbuckel; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "holzschild"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "correct class schild",
+        "one/two-handed legality and reach",
+        "native hit/crit/defense/status and no double damage",
+        "native adapter gate: actor_inventory_projection"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "gambeson",
+      "designStatus": "candidate_for_approval",
+      "material": "Stoff",
+      "nativeDef": null,
+      "existingDef": "gambeson",
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Stoff",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "bestehende Rüstung Schutz/Haltbarkeit",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [],
+        "runtimeReady": false,
+        "originalEffect": "Existierende IT gambeson bevorzugt nach Abnahme. Keine neue ID; Abgleich 40% Duellant."
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-gambeson",
+          "p": "Schneider",
+          "l": 2,
+          "out": "gambeson",
+          "mats": {
+            "stoff": 3,
+            "leder": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Gewandmeister",
+        "source": "RCP Vorschlag",
+        "repair": "schmiedKaputt/schmiedPreis/schmiedRepariert"
+      },
+      "economy": {
+        "nativeValue": 18,
+        "baseCopper": 900,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "ruestung"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": "@ruestung"
+      },
+      "magic": {
+        "eligible": true,
+        "runePolicy": "SOCKK/sockCount; Runen nur über bestehendes System, kein direkter freier Runenplatz",
+        "affixes": "makeItem/rollAffixes/affAllowed, keine doppelten Modifikatoren",
+        "element": "physisch bzw. ohne Element als Basis; itemEl/legale Instanzverzauberung/Elementketten",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_gambeson",
+        "brief": "Gesteppte Kleidung, nichtmetallisch; bestehendes Itembild wiederverwenden; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "reuse_existing",
+        "fallback": null
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim"
+      ],
+      "blockedReason": "Vorhandenes Item; Designfreigabe zur Wiederverwendung"
+    },
+    {
+      "id": "flasche",
+      "designStatus": "candidate_for_approval",
+      "material": "Glas",
+      "nativeDef": {
+        "n": "Flasche",
+        "ab": "Fla",
+        "k": "trank",
+        "sh": [
+          [
+            0,
+            0
+          ]
+        ],
+        "tags": [
+          "Trank",
+          "Wurf"
+        ],
+        "v": 1,
+        "ico": "heiltrank"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Glas",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "Nur einmaliger NPC-Eröffnungswurf 5% Besitz, 50% grundsätzlicher Fehlwurf, 1W4 physisch, Verbrauch; keine neue globale Fähigkeit ohne Abnahme.",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [
+          "native_consumable_action"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Nur einmaliger NPC-Eröffnungswurf 5% Besitz, 50% grundsätzlicher Fehlwurf, 1W4 physisch, Verbrauch; keine neue globale Fähigkeit ohne Abnahme."
+      },
+      "craft": {
+        "recipe": null,
+        "profGate": null,
+        "masterList": null,
+        "source": "Fund/Handel oder Host-Ereignis, kein Rezept",
+        "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
+      },
+      "economy": {
+        "nativeValue": 1,
+        "baseCopper": 50,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "markt"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_flasche",
+        "brief": "Schlichte gebrauchte Glasflasche; einfache leere Flasche; Szenenfund, kein neues Glasbläserhandwerk; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "heiltrank"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "native adapter gate: native_consumable_action"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "rauchbombe",
+      "designStatus": "candidate_for_approval",
+      "material": "Glas",
+      "nativeDef": {
+        "n": "Rauchbombe",
+        "ab": "Rau",
+        "k": "trank",
+        "sh": [
+          [
+            0,
+            0
+          ]
+        ],
+        "tags": [
+          "Trank",
+          "Wurf"
+        ],
+        "v": 12,
+        "ico": "heiltrank"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Glas",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "Native temporäre Rauchzone/Sicht, Dauer/Radius offen; item verbrauchen, keine zweite Wetter-Engine.",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [
+          "native_consumable_action"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Native temporäre Rauchzone/Sicht, Dauer/Radius offen; item verbrauchen, keine zweite Wetter-Engine."
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-rauchbombe",
+          "p": "Alchemist",
+          "l": 3,
+          "out": "rauchbombe",
+          "mats": {
+            "glas": 1,
+            "staub": 1,
+            "ess_wind": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Sprengmeister",
+        "source": "RCP Vorschlag",
+        "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
+      },
+      "economy": {
+        "nativeValue": 12,
+        "baseCopper": 600,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "schwarz"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_rauchbombe",
+        "brief": "Fantasy-Verbrauchsitem mit grauer Rauchsilhouette; graues alchemistisches Symbol; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "heiltrank"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "native adapter gate: native_consumable_action"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "blendpulver",
+      "designStatus": "candidate_for_approval",
+      "material": "Stoff",
+      "nativeDef": {
+        "n": "Blendpulver",
+        "ab": "Ble",
+        "k": "trank",
+        "sh": [
+          [
+            0,
+            0
+          ]
+        ],
+        "tags": [
+          "Trank",
+          "Wurf"
+        ],
+        "v": 8,
+        "ico": "heiltrank"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Stoff",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "Bestehende Blendung 1R bei legalem Effekt und Zustandsprobe; Verbrauch.",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [
+          "native_consumable_action"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Bestehende Blendung 1R bei legalem Effekt und Zustandsprobe; Verbrauch."
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-blendpulver",
+          "p": "Alchemist",
+          "l": 2,
+          "out": "blendpulver",
+          "mats": {
+            "stoff": 1,
+            "staub": 1,
+            "ess_licht": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Sprengmeister",
+        "source": "RCP Vorschlag",
+        "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
+      },
+      "economy": {
+        "nativeValue": 8,
+        "baseCopper": 400,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "schwarz"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_blendpulver",
+        "brief": "Kleiner versiegelter Beutel; kleiner versiegelter Beutel; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "heiltrank"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "native adapter gate: native_consumable_action"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "rumflasche",
+      "designStatus": "candidate_for_approval",
+      "material": "Glas",
+      "nativeDef": {
+        "n": "Rumflasche",
+        "ab": "Rum",
+        "k": "trank",
+        "sh": [
+          [
+            0,
+            0
+          ]
+        ],
+        "tags": [
+          "Trank"
+        ],
+        "v": 6,
+        "ico": "heiltrank"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Glas",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "Pirat: +2 Waffenschaden/-1 RK 3R, einmal; vorhandene Buff-/RK-Lifecycle, keine Stapelung.",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [
+          "native_consumable_action"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Pirat: +2 Waffenschaden/-1 RK 3R, einmal; vorhandene Buff-/RK-Lifecycle, keine Stapelung."
+      },
+      "craft": {
+        "recipe": null,
+        "profGate": null,
+        "masterList": null,
+        "source": "Fund/Handel oder Host-Ereignis, kein Rezept",
+        "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
+      },
+      "economy": {
+        "nativeValue": 6,
+        "baseCopper": 300,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "buerger"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_rumflasche",
+        "brief": "Braune Flasche mit Schiffssiegel; Flasche mit Hafensiegel; Getränk über Händler/Fund, kein Alkoholrezept; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "heiltrank"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "native adapter gate: native_consumable_action"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "krafttrank",
+      "designStatus": "candidate_for_approval",
+      "material": "Glas",
+      "nativeDef": {
+        "n": "Kraftsteigernder Trank",
+        "ab": "Kra",
+        "k": "trank",
+        "sh": [
+          [
+            0,
+            0
+          ]
+        ],
+        "tags": [
+          "Trank"
+        ],
+        "v": 18,
+        "ico": "heiltrank"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Glas",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "Vorschlag +2 STR für 3R, reguläre Aktion; keine autonome Rasereistapelung; Werte zur Abnahme.",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [
+          "native_consumable_action"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Vorschlag +2 STR für 3R, reguläre Aktion; keine autonome Rasereistapelung; Werte zur Abnahme."
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-krafttrank",
+          "p": "Alchemist",
+          "l": 3,
+          "out": "krafttrank",
+          "mats": {
+            "glas": 1,
+            "kraeuter": 2,
+            "ess_erde": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": "Tränkemeister",
+        "source": "RCP Vorschlag",
+        "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
+      },
+      "economy": {
+        "nativeValue": 18,
+        "baseCopper": 900,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "markt"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_krafttrank",
+        "brief": "Rotes Trankfläschchen; rotes Tranksymbol; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "heiltrank"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "native adapter gate: native_consumable_action"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "enterhaken",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Enterhaken",
+        "ab": "Ent",
+        "k": "werkzeug",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "tags": [
+          "Werkzeug",
+          "Metall"
+        ],
+        "v": 12,
+        "ico": "dietrich"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "Native legaler Zug 1 Feld/CD4; nicht kletterhaken gleichsetzen; Immunität, Sicht und Aktion beachten.",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [
+          "legal_forced_movement"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Native legaler Zug 1 Feld/CD4; nicht kletterhaken gleichsetzen; Immunität, Sicht und Aktion beachten."
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-enterhaken",
+          "p": "Schmied",
+          "l": 2,
+          "out": "enterhaken",
+          "mats": {
+            "erz": 2,
+            "stoff": 2
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": null,
+        "source": "RCP Vorschlag",
+        "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
+      },
+      "economy": {
+        "nativeValue": 12,
+        "baseCopper": 600,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_enterhaken",
+        "brief": "Schiffshaken mit Seilsymbol; Haken mit Seilsymbol; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "dietrich"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "native adapter gate: legal_forced_movement"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "bolzen",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Armbrustbolzen",
+        "ab": "Arm",
+        "k": "munition",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "tags": [
+          "Munition"
+        ],
+        "v": 4,
+        "ico": "pfeile"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "Native getrennte Stock-/Kompatibilitätsprüfung; geladene Instanz, Nachladen; genaue Stückmenge offen, pfeile nicht still umwidmen.",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [
+          "typed_ammo_stock",
+          "reload"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Native getrennte Stock-/Kompatibilitätsprüfung; geladene Instanz, Nachladen; genaue Stückmenge offen, pfeile nicht still umwidmen."
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-bolzen",
+          "p": "Schmied",
+          "l": 2,
+          "out": "bolzen",
+          "mats": {
+            "erz": 1,
+            "holz": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": null,
+        "source": "RCP Vorschlag",
+        "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
+      },
+      "economy": {
+        "nativeValue": 4,
+        "baseCopper": 200,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_bolzen",
+        "brief": "Köcher kurzer Bolzen; Bolzenköcher; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "pfeile"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "native adapter gate: typed_ammo_stock",
+        "native adapter gate: reload"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "pistolenkugel",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": null,
+      "existingDef": null,
+      "inventory": {
+        "shape": null,
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "Nur Konzept; reguläre physische Kugel nicht nachgewiesen; keine Runenkugel automatisch ersetzen. Physisches statt Elementarprofil zur Abnahme.",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [
+          "typed_ammo_stock",
+          "reload"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Nur Konzept; reguläre physische Kugel nicht nachgewiesen; keine Runenkugel automatisch ersetzen. Physisches statt Elementarprofil zur Abnahme."
+      },
+      "craft": {
+        "recipe": null,
+        "profGate": null,
+        "masterList": null,
+        "source": "Fund/Handel oder Host-Ereignis, kein Rezept",
+        "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
+      },
+      "economy": {
+        "nativeValue": null,
+        "baseCopper": null,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [],
+        "lootPolicy": "Nur entsprechender Host-/Szenenbezug; kein allgemeiner Lootpool",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_pistolenkugel",
+        "brief": "Neutrales Fantasy-Munitionssymbol; Entscheidung über physische Munition ausstehend; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": null
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "native adapter gate: typed_ammo_stock",
+        "native adapter gate: reload"
+      ],
+      "blockedReason": "Autor-/Hostentscheidung nötig"
+    },
+    {
+      "id": "eisenfalle",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Eisenfalle",
+        "ab": "Eis",
+        "k": "werkzeug",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "tags": [
+          "Werkzeug",
+          "Metall"
+        ],
+        "v": 10,
+        "ico": "dietrich"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "1W6 physisch, 1R Bewegungsunfähigkeit; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung.",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [
+          "persistent_trap_intent"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "1W6 physisch, 1R Bewegungsunfähigkeit; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung."
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-eisenfalle",
+          "p": "Schmied",
+          "l": 3,
+          "out": "eisenfalle",
+          "mats": {
+            "erz": 3
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": null,
+        "source": "RCP Vorschlag",
+        "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
+      },
+      "economy": {
+        "nativeValue": 10,
+        "baseCopper": 500,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "waffen"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_eisenfalle",
+        "brief": "Eigenständiges Fantasy-Inventarsymbol – Eisenfalle; stilisiertes Fallen-Inventarsymbol; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "dietrich"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "native adapter gate: persistent_trap_intent"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "schlingenfalle",
+      "designStatus": "candidate_for_approval",
+      "material": "Stoff",
+      "nativeDef": {
+        "n": "Schlingenfalle",
+        "ab": "Sch",
+        "k": "werkzeug",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "tags": [
+          "Werkzeug"
+        ],
+        "v": 10,
+        "ico": "dietrich"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Stoff",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "Slow 2R, Niederwerfen-Probe; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung.",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [
+          "persistent_trap_intent"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Slow 2R, Niederwerfen-Probe; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung."
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-schlingenfalle",
+          "p": "Schneider",
+          "l": 2,
+          "out": "schlingenfalle",
+          "mats": {
+            "stoff": 2,
+            "holz": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": null,
+        "source": "RCP Vorschlag",
+        "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
+      },
+      "economy": {
+        "nativeValue": 10,
+        "baseCopper": 500,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "natur"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_schlingenfalle",
+        "brief": "Eigenständiges Fantasy-Inventarsymbol – Schlingenfalle; abstraktes Schlingensymbol; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "dietrich"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "native adapter gate: persistent_trap_intent"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "giftfalle",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Giftfalle",
+        "ab": "Gif",
+        "k": "werkzeug",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "tags": [
+          "Werkzeug",
+          "Metall"
+        ],
+        "v": 10,
+        "ico": "dietrich"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "1W4 physisch, Vergiftung 3R; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung.",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [
+          "persistent_trap_intent"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "1W4 physisch, Vergiftung 3R; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung."
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-giftfalle",
+          "p": "Alchemist",
+          "l": 3,
+          "out": "giftfalle",
+          "mats": {
+            "erz": 1,
+            "ess_natur": 1,
+            "kraeuter": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": null,
+        "source": "RCP Vorschlag",
+        "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
+      },
+      "economy": {
+        "nativeValue": 10,
+        "baseCopper": 500,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "schwarz"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_giftfalle",
+        "brief": "Eigenständiges Fantasy-Inventarsymbol – Giftfalle; Gift-Fallensymbol; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "dietrich"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "native adapter gate: persistent_trap_intent"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "blendfalle",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Blendfalle",
+        "ab": "Ble",
+        "k": "werkzeug",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "tags": [
+          "Werkzeug",
+          "Metall"
+        ],
+        "v": 10,
+        "ico": "dietrich"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "Blendung 1R, kein Schaden; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung.",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [
+          "persistent_trap_intent"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Blendung 1R, kein Schaden; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung."
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-blendfalle",
+          "p": "Alchemist",
+          "l": 3,
+          "out": "blendfalle",
+          "mats": {
+            "erz": 1,
+            "staub": 1,
+            "ess_licht": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": null,
+        "source": "RCP Vorschlag",
+        "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
+      },
+      "economy": {
+        "nativeValue": 10,
+        "baseCopper": 500,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "schwarz"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_blendfalle",
+        "brief": "Eigenständiges Fantasy-Inventarsymbol – Blendfalle; Blend-Fallensymbol; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "dietrich"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "native adapter gate: persistent_trap_intent"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "brandfalle",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": {
+        "n": "Brandfalle",
+        "ab": "Bra",
+        "k": "werkzeug",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "tags": [
+          "Werkzeug",
+          "Metall"
+        ],
+        "v": 10,
+        "ico": "dietrich"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "1W6 Feuer, mögliche Verbrennung; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung.",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [
+          "persistent_trap_intent"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "1W6 Feuer, mögliche Verbrennung; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung."
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-brandfalle",
+          "p": "Alchemist",
+          "l": 3,
+          "out": "brandfalle",
+          "mats": {
+            "erz": 1,
+            "staub": 1,
+            "ess_feuer": 1
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": null,
+        "source": "RCP Vorschlag",
+        "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
+      },
+      "economy": {
+        "nativeValue": 10,
+        "baseCopper": 500,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "schwarz"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_brandfalle",
+        "brief": "Eigenständiges Fantasy-Inventarsymbol – Brandfalle; Brand-Fallensymbol; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "dietrich"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "native adapter gate: persistent_trap_intent"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "netzfalle",
+      "designStatus": "candidate_for_approval",
+      "material": "Stoff",
+      "nativeDef": {
+        "n": "Netzfalle",
+        "ab": "Net",
+        "k": "werkzeug",
+        "sh": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "tags": [
+          "Werkzeug"
+        ],
+        "v": 10,
+        "ico": "dietrich"
+      },
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Stoff",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "kleines Gebiet festsetzen, kein Schaden; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung.",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [
+          "persistent_trap_intent"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "kleines Gebiet festsetzen, kein Schaden; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung."
+      },
+      "craft": {
+        "recipe": {
+          "id": "npc-equip-netzfalle",
+          "p": "Schneider",
+          "l": 2,
+          "out": "netzfalle",
+          "mats": {
+            "stoff": 3
+          }
+        },
+        "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
+        "masterList": null,
+        "source": "RCP Vorschlag",
+        "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
+      },
+      "economy": {
+        "nativeValue": 10,
+        "baseCopper": 500,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [
+          "natur"
+        ],
+        "lootPolicy": "Getragene/ungeverbrauchte tatsächliche Instanz nur einmal; POOLS nur explizit zulässige Kategorie, kein Auto-Globaldrop",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_netzfalle",
+        "brief": "Eigenständiges Fantasy-Inventarsymbol – Netzfalle; Netz-Fallensymbol; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": "dietrich"
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "native adapter gate: persistent_trap_intent"
+      ],
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+    },
+    {
+      "id": "stadt_schluessel",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": null,
+      "existingDef": null,
+      "inventory": {
+        "shape": null,
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [],
+        "bonusPolicy": "Keine neue fixe Nachbarschaftswirkung; normale fremde Ports/Affixe nur wenn legal"
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "Kein neues universelles Öffnungsitem. DM autorisierte Bindung an konkretes legitimes Schloss, Lock-and-Seal-Host, persistent; kein zufälliger Questkey.",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [
+          "lock_authorized_key"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Kein neues universelles Öffnungsitem. DM autorisierte Bindung an konkretes legitimes Schloss, Lock-and-Seal-Host, persistent; kein zufälliger Questkey."
+      },
+      "craft": {
+        "recipe": null,
+        "profGate": null,
+        "masterList": null,
+        "source": "Fund/Handel oder Host-Ereignis, kein Rezept",
+        "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
+      },
+      "economy": {
+        "nativeValue": null,
+        "baseCopper": null,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [],
+        "lootPolicy": "Nur entsprechender Host-/Szenenbezug; kein allgemeiner Lootpool",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_stadt_schluessel",
+        "brief": "Generisches Schlüsselsymbol; nur vorhandener Schlossbezug, kein generisches Handelsitem; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
+        "status": "design_only",
+        "fallback": null
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "native adapter gate: lock_authorized_key"
+      ],
+      "blockedReason": "Autor-/Hostentscheidung nötig"
+    }
+  ]
+}
