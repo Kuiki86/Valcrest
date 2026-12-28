@@ -263,6 +263,29 @@ function npcGearAmmoRule(id){
  if(['pistole','revolver','gewehr','kanone'].includes(id))return {ids:NPC_GEAR_RUNES,reload:false};
  return null; // other/legendary weapons need explicit policy, no loose tag match
 }
+// Counted NPC loot is opt-in by the instance units field. Legacy inventory
+// ammunition is unchanged; only native ordinary non-reloading weapons are enabled.
+function npcHeroAmmoStackSupported(a){
+ return !!a&&IT[a.def]?.k==='munition'&&Number.isSafeInteger(a.units)&&a.units>0&&a.npcArrow===undefined&&a.npcBolt===undefined&&(a.def==='pfeile'||NPC_GEAR_RUNES.includes(a.def));
+}
+function npcHeroAmmoCompatible(w,a){
+ const rule=npcGearAmmoRule(w?.def);return npcHeroAmmoStackSupported(a)&&!!rule&&!rule.reload&&rule.ids.includes(a.def);
+}
+function npcHeroAmmoCurrent(w,a){
+ const items=S.inv.items;
+ return npcHeroAmmoCompatible(w,a)&&items.filter(i=>i.uid===w.uid).length===1&&items.filter(i=>i.uid===a.uid).length===1&&items.includes(w)&&items.includes(a)&&w.placed===true&&a.placed===true&&w.dur!==0&&a.dur!==0&&npcEquipmentAdjacent(w,a);
+}
+function npcHeroAmmoCommit(w,a,t,o={}){
+ if(!npcHeroAmmoCurrent(w,a))return false;
+ const c=C();if(!c||!t||t.hp<=0)return false;delete c.pfeilFlug;
+ // The native Jägerhandwerk quiver is an alternate projectile, not a second
+ // surcharge on a counted ordinary arrow. A legal shot consumes exactly one.
+ if(w.def==='kurzbogen'&&typeof jagdPfeilAb==='function'){
+  jagdPfeilAb(w,t,o);
+  if(c.pfeilFlug?.ziel===t.id){U.mc=null;return true;}
+ }
+ a.units--;if(a.units===0)S.inv.items=S.inv.items.filter(i=>i!==a);U.mc=null;return true;
+}
 function npcGearClone(x){return JSON.parse(JSON.stringify(x));}
 function npcGearValid(state){
  if(!state||state.schema!==1||typeof state.owner!=='string'||!state.owner||!Number.isSafeInteger(state.revision)||state.revision<0||typeof state.claimed!=='boolean'||!Array.isArray(state.items)||!state.slots||!Array.isArray(state.loaded))return false;
@@ -653,8 +676,8 @@ function npcGearClaimVictory(c){
  for(const e of owners){
   const s=e.npcGear;
   if(s.claimed)continue;
-  // Do not partially claim a counted stock until its player-side lifecycle is ready.
-  if(s.items.some(i=>IT[i.def].k==='munition')){blocked.push(e.id);continue;}
+  // Do not partially claim special or reloading stocks before their player lifecycle is ready.
+  if(s.items.some(i=>IT[i.def].k==='munition'&&!npcHeroAmmoStackSupported(i))){blocked.push(e.id);continue;}
   const draft={...e,npcGear:npcGearClone(s)};
   const claim=npcGearApply(draft,{kind:'claim-defeated',revision:s.revision,outcome:'defeated'});
   if(!claim.ok)return {ok:false,items:[],blocked:[],reason:'claim-state'};
@@ -886,12 +909,12 @@ function attack0(it,o={}){const c=C(),h=H(),m=M(),w=IT[it.def],t=target();if(!t)
  const smod=w.st==='fin'?Math.max(md(h.st.GES),md(rc11EffectiveStat(h,'STR'))):md(rc11EffectiveStat(h,w.st));
  const am=w.ammo?m.ammo[it.uid]:null;if(w.ammo&&!am){clog(`${itemName(it)}: keine Munition daneben im Rucksack!`);return false}
  const rng=IT[it.def].tags.some(x=>x==='Fernwaffe'||x==='Feuerwaffe');const reach=w.npcEquipment?.reach??(IT[it.def].tags.includes('Stange')?2:1);if(!rng&&!o.all&&dHero(t)>reach){clog(`${t.name} ist ${dHero(t)} Felder entfernt – zu weit für ${itemName(it)}. Beweg dich heran (Feld antippen) oder nutze Fernkampf oder Zauber.`);return false}
- const line=rng&&!o.all&&!w.area?gCombat2Line(c.g?.h,t):null;if(line?.blocked){clog('Der Schussweg ist vollständig blockiert.');return false}if(t.veil&&!(typeof spellcraftInNullzone==='function'&&spellcraftInNullzone(t))&&Math.random()<.5){c.first=false;cev({k:'miss',id:t.id});clog(`Dein Angriff geht durch ${t.name} hindurch – nur ein Trugbild. (verschleiert)`);return true}
- if(typeof jagdPfeilAb==='function')jagdPfeilAb(it,t,o);const rc11Manual=!o.noDouble&&!U.inProc&&!U.e2in,rc11State=rc11Manual&&/^IX-F/.test(it.def)?rc11WeaponState(it):{};const rc11F11Full=rc11Manual&&it.def==='IX-F11'&&(rc11State.charge||0)>=3;if(rc11Manual)c.rc11Attacked=true;const wc=wclass(it.def),ml=wc?mast(wc):0,wasFirst=c.first;const mh=Math.floor(ml/2),mdm=Math.ceil(ml/2),crit=Math.max(15,(o.critAt||(ml>=5?Math.max(18,m.crit-1):m.crit))-(wc?(m.wcCrit[wc]||0):0));
+ const line=rng&&!o.all&&!w.area?gCombat2Line(c.g?.h,t):null;if(line?.blocked){clog('Der Schussweg ist vollständig blockiert.');return false}const counted=!!am&&Object.hasOwn(am,'units');if(counted&&!npcHeroAmmoCommit(it,am,t,o)){clog('Keine passende Munition mit verbleibender Stückzahl.');return false}if(t.veil&&!(typeof spellcraftInNullzone==='function'&&spellcraftInNullzone(t))&&Math.random()<.5){if(counted)delete c.pfeilFlug;c.first=false;cev({k:'miss',id:t.id});clog(`Dein Angriff geht durch ${t.name} hindurch – nur ein Trugbild. (verschleiert)`);return true}
+ if(!counted&&typeof jagdPfeilAb==='function')jagdPfeilAb(it,t,o);const rc11Manual=!o.noDouble&&!U.inProc&&!U.e2in,rc11State=rc11Manual&&/^IX-F/.test(it.def)?rc11WeaponState(it):{};const rc11F11Full=rc11Manual&&it.def==='IX-F11'&&(rc11State.charge||0)>=3;if(rc11Manual)c.rc11Attacked=true;const wc=wclass(it.def),ml=wc?mast(wc):0,wasFirst=c.first;const mh=Math.floor(ml/2),mdm=Math.ceil(ml/2),crit=Math.max(15,(o.critAt||(ml>=5?Math.max(18,m.crit-1):m.crit))-(wc?(m.wcCrit[wc]||0):0));
  let adv=o.adv||(c.first&&(h.origin==='gosse'||m.ambush))||t.cond.blinded||!!t.scKneel||!!c.schleich||typeof blickFolge==='function'&&imRuecken(t);if(rc11Manual&&typeof blickFolge==='function'){blickZiel(c);if(imRuecken(t))clog(`Du greifst ${t.name} von hinten an: Vorteil.`)}if(t.scKneel)delete t.scKneel;const X2=e2('pre',{kind:'weapon',it,wc,t,first:wasFirst,manual:!o.noDouble&&!U.inProc,adv:0,pct:0,dmg:0,dmgDice:0,hit:0,crit});if(X2.adv)adv=true;if(c.schleich&&rc11Manual&&imRuecken(t))X2.dmgDice+=1;if(it.def==='IX-F02'&&t.cond.blinded&&rc11AdjTo(it).some(i=>i.def==='IX-B05'))X2.crit--;if(it.def==='IX-F11'&&dHero(t)>=4)X2.crit-=2;const crit2=X2.crit;if(o.hitB)X2.hit+=o.hitB;if(c.wmPS&&c.wmPS.id===t.id&&rng){X2.hit+=c.wmPS.b;c.wmPS=null}const r1=1+rnd(20),r2=1+rnd(20);let n=adv?Math.max(r1,r2):r1;
  const rc11=globalThis.VC_RC11,b15=rng&&rc11?.activeArmor(S.inv.items,'B15'),master=b15&&rc11.masterShot(dHero(t),Math.max(gW(),gH()));const masterPenalty=master?(it.def==='IX-F04'&&S.inv.items.some(i=>i.placed&&i.def==='IX-B15'&&rc11.adjacent({...i,cells:shapeOf(i).cells},{...it,cells:shapeOf(it).cells}))?.15:.30):0;if(b15&&!c.en.some(e=>e.hp>0&&dHero(e)<=1))X2.hit++;if(it.def==='IX-F04'&&!c.moved)X2.hit+=2;if(it.def==='IX-F11')X2.hit+=(rc11State.charge||0);let tot=n+smod+prof()+mh-h.exh+(t.cond.slowed?1:0)+(rng?(dHero(t)>1?1:-2)+gHigh([c.g.h],eCells(t)):0)+(wc?(m.wcHit[wc]||0):0)+(gFlankFoe(t)?2:0)+X2.hit-(line?.attackPenalty||0);c.first=false;
  if(typeof vertragZaehlt==='function'&&rc11Manual&&n<crit2&&(n===1||tot<t.ac)){const a=vertragZaehlt(c,n);if(a){tot+=a-n;n=a}}
- if((n<crit2&&(n===1||tot<(t.ac-(it.def==='IX-F01'&&rc11State.target===t.id?(rc11State.charge||0):0))))||(masterPenalty>0&&Math.random()<masterPenalty)){cev({k:'miss',id:t.id});e2('miss',{kind:'weapon',wc,it,t});c.wmLastT=t.id;if(wc&&!o.noDouble&&!U.inProc)mastXP(wc,2*(m.wcXp[wc]||1));gCombat2ActionHighlight(c,{kind:'weapon',name:itemName(it),target:t.name,result:'miss'});clog(`Du greifst ${t.name} mit ${itemName(it)} an: ${n}${sg(smod+prof()+mh-h.exh)} = ${tot} gegen RK ${t.ac} – verfehlt.`);return true}
+ if((n<crit2&&(n===1||tot<(t.ac-(it.def==='IX-F01'&&rc11State.target===t.id?(rc11State.charge||0):0))))||(masterPenalty>0&&Math.random()<masterPenalty)){if(counted)delete c.pfeilFlug;cev({k:'miss',id:t.id});e2('miss',{kind:'weapon',wc,it,t});c.wmLastT=t.id;if(wc&&!o.noDouble&&!U.inProc)mastXP(wc,2*(m.wcXp[wc]||1));gCombat2ActionHighlight(c,{kind:'weapon',name:itemName(it),target:t.name,result:'miss'});clog(`Du greifst ${t.name} mit ${itemName(it)} an: ${n}${sg(smod+prof()+mh-h.exh)} = ${tot} gegen RK ${t.ac} – verfehlt.`);return true}
  const isCrit=n>=crit2;if(isCrit)cev({k:'crit'});cev({k:'swing'});let dmg=dice(w.dice[0]*(isCrit?2:1),w.dice[1])+smod+mdm+it.bonus.dmg+(m.wpn[it.uid]?m.wpn[it.uid].dmg:0);if(wasFirst&&m.ambushDie)dmg+=dice(1,6);if(wc){if(!o.noDouble&&!U.inProc)mastXP(wc,2*(m.wcXp[wc]||1));dmg+=(m.wcDmg[wc]||0);if(wasFirst&&m.wcFirst[wc])dmg+=dice(m.wcFirst[wc],6)}if(h.origin==='gosse'&&(w.st==='fin'||rng))dmg+=dice(Math.floor((h.level+3)/6),6);dmg+=Math.floor(h.level/3)+m.wdmg+(m.rage?Math.floor((1-h.hp/maxHp())*4):0)+(c.buff&&c.buff.r>0?c.buff.dmg:0);if(o.extra)dmg+=dice(o.extra[0],o.extra[1]);dmg+=X2.dmg+(X2.dmgDice?dice(X2.dmgDice,6):0);if(c.retB){dmg+=c.retB;c.retB=0}if(!o.noDouble&&!U.inProc){const hr=talRank('hextechsinn');if(hr&&(it.gems||[]).length)dmg+=hr}if(o.dmgB)dmg=Math.max(1,dmg+o.dmgB);if(!o.noDouble&&!U.inProc&&X2.manual&&!rng&&dHero(t)<=1&&c.rc11A07Ready&&!c.rc11A07&&globalThis.VC_RC11?.activeArmor(S.inv.items,'A07')&&rc11Neighbors('A07').some(i=>i.uid===it.uid)){c.rc11A07=true;c.rc11A07Ready=false;dmg+=3;clog('Hextech: Schwungangriff +3 Schaden.');}if(o.advDie&&adv)dmg+=dice(o.advDie[0],o.advDie[1]);if(c.wmFin&&c.wmFin.id===t.id&&wc==='klinge'){dmg+=c.wmFin.b;c.wmFin=null}if(m.rc11Flags?.d06WeaponPct)dmg*=1+m.rc11Flags.d06WeaponPct/100;if(m.rc11C24?.category==='waffe'&&m.rc11C24.uids.includes(it.uid))dmg*=1.1;if(X2.pct)dmg*=1+X2.pct/100;if(o.multLow&&t.hp<t.max/2)dmg*=o.multLow;else if(o.mult)dmg*=o.mult;
  const el=(m.wpn[it.uid]&&m.wpn[it.uid].el)||(am&&itemEl(am))||itemEl(it)||'phys';if(globalThis.VC_RC11?.legendaryWeaponPct)dmg*=1+VC_RC11.legendaryWeaponPct(it.def,{element:o.el||el,poisoned:!!t.cond.poisoned,targetAC:t.ac,ownAC:AC(m),range:dHero(t)})/100;
  if(rc11Manual)dmg*=1+(rc11?.legendaryChargePct(it.def,rc11State.charge)||0)/100;if(rc11Manual&&am)dmg*=1+rc11AmmoPct(it,am)/100;if(rc11Manual&&it.def==='IX-F11'&&rc11AdjTo(it).some(i=>i.def==='IX-A22')&&rc11SpectrometerSpells(t).length)dmg*=1.15;if(m.elDice[el])dmg+=dice(m.elDice[el],6);if(master)dmg*=1.5;const rc11A05Pending=!rng&&X2.manual&&dHero(t)<=1&&c.rc11A05Ready&&!c.rc11A05&&rc11?.activeArmor(S.inv.items,'A05')&&rc11Neighbors('A05').some(i=>i.uid===it.uid);if(rc11A05Pending)c.rc11A05=true;if(b15&&!c.rc11B15Ammo&&X2.manual){const p={...it,cells:shapeOf(it).cells};const armor=S.inv.items.filter(i=>i.placed&&i.def==='IX-B15').map(i=>({...i,cells:shapeOf(i).cells}));const count=S.inv.items.filter(i=>i.placed&&IT[i.def].k==='munition'&&armor.some(a=>rc11.adjacent(a,{...i,cells:shapeOf(i).cells}))).length;c.rc11B15Ammo=true;dmg+=Math.min(4,count);}if(!rng&&X2.manual&&rc11?.activeArmor(S.inv.items,'B14')&&c.en.filter(e=>e.hp>0&&!e.ranged&&dHero(e)<=1).length===1&&!t.ranged&&dHero(t)<=1)dmg+=2;

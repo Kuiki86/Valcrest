@@ -27,8 +27,8 @@ const out=award();ok(out.ok);eq(ids(),['intact-trap','pot','shield','sword','thr
 eq(S.inv.items.find(i=>i.uid==='sword'),{...original[0],placed:false});eq(S.inv.items.find(i=>i.uid==='throw'),{...thrown,placed:false});
 eq(c.npcGround.map(g=>g.item.uid),['fled-throw']);eq(c.npcTraps[0].state,'claimed');ok(!b.npcGear.claimed&&!y.npcGear.claimed&&!summon.npcGear.claimed);
 c=copy(c);const saved=copy(S.inv.items);S.inv.items=saved;eq(award().items,[]);eq(ids(),['intact-trap','pot','shield','sword','throw']);
-// Counted ammo and every other item of that actor remain a single unclaimed ownership set.
-a=actor('a',[item('bow','kurzbogen'),item('ammo','pfeile',{units:3})]);b=actor('b',[item('axe','streitaxt')]);init([a,b]);let old=copy(a.npcGear);let r=award();ok(r.ok);eq(r.blocked,['a']);eq(ids(),['axe']);eq(a.npcGear,old);ok(b.npcGear.claimed);
+// Special counted ammo and every other item of that actor remain a single unclaimed ownership set.
+a=actor('a',[item('bow','kurzbogen'),item('ammo','pfeile',{units:3,npcArrow:'gift'})]);b=actor('b',[item('axe','streitaxt')]);init([a,b]);let old=copy(a.npcGear);let r=award();ok(r.ok);eq(r.blocked,['a']);eq(ids(),['axe']);eq(a.npcGear,old);ok(b.npcGear.claimed);
 // No commit for an active opponent, dead hero, nonlethal duel, or stale encounter object.
 for(const reason of ['alive','dead-hero','duel','stale']){
  a=actor('a',[item('w','dolch')],reason==='alive'?2:0);init([a],reason==='duel'?{duel:true}:{});if(reason==='dead-hero')hero.hp=0;old=copy(a.npcGear);r=E.npcGearClaimVictory(reason==='stale'?copy(c):c);ok(r.ok,false);eq(ids(),[]);eq(a.npcGear,old);

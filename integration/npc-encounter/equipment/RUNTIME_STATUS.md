@@ -43,3 +43,6 @@ Gemeinsamer Lern-/Technik-Entwicklungsvertrag in separatem Draft #457 (A/B, kein
 
 ## Welle 12 – Siegbeute
 Native `victory()`-Anbindung für die tatsächlich vorhandenen Nicht-Munitionsinstanzen normaler profilierten Gegner; geworfene Items und geborgene Fallen, UID-/Owner-Kollisionen, idempotenter Claim nach JSON-Roundtrip, keine Ersatz-Lootwürfe. Duelle, Geflohene/Ergebene/Beschwörungen geschützt. 87 neue lokale Checks; insgesamt 1084. Gezählte Munition weiterhin fail-closed (ganzer Besitzer unbeansprucht); produktiver Spawn und vollständige Browser-/Save-/Spieler-Munitionsabnahme weiterhin gesperrt. Details in RUNTIME_WAVE12.md.
+
+## Welle 13 – Gezählte Heldenmunition
+Native M()-Typprojektion, attack0-Verbrauch bei gültigem Schuss (auch Miss/Trugbild, keine Kosten bei blockierter Linie), alternative native JAG-Spezialpfeilauswahl ohne doppelten Verbrauch, UID-/Stückzahlerhalt bei gewöhnlicher Munitionsbeute, Schusszahl-Anzeige und Handelsgate. 103 neue lokale Checks; insgesamt 1187. Gewöhnlicher Kurzbogen und vier bestehende Runenkugeltypen für normale Feuerwaffen; Altmunition ohne units unverändert. Bolzen/Nachladen, Spezialbeute, Händlerpreise, Spawn und vollständige Save-/Browserprüfung offen. Zahlenvorschläge zu seltener Spezialmunition separat festgehalten und nicht aktiviert. Siehe RUNTIME_WAVE13.md und AMMO_RARITY_PROPOSAL.md.
