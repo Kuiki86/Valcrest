@@ -16,3 +16,6 @@ Actor-lokaler Equipment-/Munitions-/Ladezustandsvertrag in 04-kampf.js; 56 gezie
 
 ## Welle 3 (28.12.2026)
 Physischer NPC-Wurf mit Transfer derselben Item-UID in den Encounter-Bodenzustand und nativem enemyTurn-Dispatch; Nachweis mit lokalen Item-Fixtures. 66 gezielte Checks, alte Wellen unverändert grün. Noch keine neuen Item-IDs freigeschaltet, Spielerabholung/Beute und vollständiger Spawn offen. Siehe RUNTIME_WAVE3.md.
+
+## Welle 4
+NPC-Fernkampf mit typisiertem Munitionsverbrauch, Nachladezustand, Runenelement, nativer Jäger-Spezialpfeilplanung und Durchschlag-Bolzen-Regel (Arbeitswerte Gruppe B). 129 gezielte Checks, alte Wellen grün. Säurewirkung gegen Spieler, Spieler-/Beuteanbindung und echte Bolzen-/Handarmbrust-Registrierung offen; 21 Gegenstände gesperrt. Siehe RUNTIME_WAVE4.md.
