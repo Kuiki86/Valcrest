@@ -256,6 +256,9 @@ const IT={
 
 // NPC Equipment 2.0 wave 1: native melee items. No blocked special-action definitions.
 Object.assign(IT, {
+ wurfmesser:{"n":"Wurfmesser","ab":"Wur","k":"waffe","sh":[[0,0]],"tags":["Klinge","Metall"],"v":5,"dice":[1,4],"st":"GES","ico":"dolch","img":"dolch","npcEquipment":{"hands":1,"reach":1,"throwReach":3}},
+ wurfaxt:{"n":"Wurfaxt","ab":"Wur","k":"waffe","sh":[[0,0],[1,0]],"tags":["Axt","Metall"],"v":10,"dice":[1,6],"st":"STR","ico":"hammer","img":"hammer","npcEquipment":{"hands":1,"reach":1,"throwReach":3}},
+ wurfspeer:{"n":"Wurfspeer","ab":"Wur","k":"waffe","sh":[[0,0],[1,0],[2,0]],"tags":["Stange","Metall"],"v":8,"dice":[1,8],"st":"STR","ico":"speer","img":"speer","npcEquipment":{"hands":1,"reach":2,"throwReach":4}},
  holzknueppel:{"n":"Holzknüppel","ab":"Hol","k":"waffe","sh":[[0,0],[1,0]],"tags":["Wucht"],"v":5,"dice":[1,6],"st":"STR","ico":"hammer","img":"hammer","npcEquipment":{"hands":1,"reach":1}},
  streitkolben:{"n":"Streitkolben","ab":"Str","k":"waffe","sh":[[0,0],[1,0]],"tags":["Wucht","Metall"],"v":16,"dice":[1,8],"st":"STR","stars":[{"c":[-1,0],"tag":"Wucht","b":{"dmg":1},"d":"Wucht links neben dem Gegenstand: +1 Waffenschaden"}],"ico":"hammer","img":"hammer","npcEquipment":{"hands":1,"reach":1}},
  hellebarde:{"n":"Hellebarde","ab":"Hel","k":"waffe","sh":[[0,0],[1,0],[2,0],[3,0]],"tags":["Stange","Metall"],"v":24,"dice":[1,10],"st":"STR","stars":[{"c":[-1,0],"tag":"Stange","b":{"dmg":1},"d":"Stange links neben dem Gegenstand: +1 Waffenschaden"}],"ico":"speer","img":"speer","npcEquipment":{"hands":2,"reach":2}},

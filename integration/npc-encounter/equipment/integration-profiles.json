@@ -445,7 +445,9 @@
           "physical_throw_transfer"
         ],
         "runtimeReady": false,
-        "originalEffect": "Physischer Wurf, Transfer Boden/Inventar; Nahkampf nur wenn legal"
+        "originalEffect": "Physischer Wurf, Transfer Boden/Inventar; Nahkampf nur wenn legal",
+        "meleeReach": 1,
+        "throwReach": 3
       },
       "craft": {
         "recipe": {
@@ -486,7 +488,9 @@
         "key": "item_wurfmesser",
         "brief": "Schmale Wurfklinge; schmale Klinge, kompakter Griff; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
         "status": "design_only",
-        "fallback": "dolch"
+        "fallback": "dolch",
+        "runtimePath": "assets/items/npc-equipment/item_wurfmesser.webp",
+        "runtimeFormat": "384x384 WebP"
       },
       "testCases": [
         "ID not active before approval",
@@ -502,7 +506,8 @@
         "native adapter gate: range_and_hands",
         "native adapter gate: physical_throw_transfer"
       ],
-      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented",
+      "runtimeStatus": "implemented_in_draft_wave15; spawn and acquisition gates pending"
     },
     {
       "id": "hellebarde",
@@ -2585,7 +2590,9 @@
           "physical_throw_transfer"
         ],
         "runtimeReady": false,
-        "originalEffect": "Physischer Wurf; Bodeninstance, kein Ammo-Duplikat"
+        "originalEffect": "Physischer Wurf; Bodeninstance, kein Ammo-Duplikat",
+        "meleeReach": 2,
+        "throwReach": 4
       },
       "craft": {
         "recipe": {
@@ -2627,7 +2634,9 @@
         "key": "item_wurfspeer",
         "brief": "Leichter kurzer Speer; leichter kurzer Schaft; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
         "status": "design_only",
-        "fallback": "speer"
+        "fallback": "speer",
+        "runtimePath": "assets/items/npc-equipment/item_wurfspeer.webp",
+        "runtimeFormat": "384x384 WebP"
       },
       "testCases": [
         "ID not active before approval",
@@ -2643,7 +2652,8 @@
         "native adapter gate: range_and_hands",
         "native adapter gate: physical_throw_transfer"
       ],
-      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented",
+      "runtimeStatus": "implemented_in_draft_wave15; spawn and acquisition gates pending"
     },
     {
       "id": "wurfaxt",
@@ -2710,7 +2720,9 @@
           "physical_throw_transfer"
         ],
         "runtimeReady": false,
-        "originalEffect": "Physischer Wurf; Bodeninstance; Blutung nur bestätigtes NPC-Profil"
+        "originalEffect": "Physischer Wurf; Bodeninstance; Blutung nur bestätigtes NPC-Profil",
+        "meleeReach": 1,
+        "throwReach": 3
       },
       "craft": {
         "recipe": {
@@ -2752,7 +2764,9 @@
         "key": "item_wurfaxt",
         "brief": "Kompakte Axt; kompakter Axtkopf; Valcrest: neutrale Fantasy-Inventargrafik, lesbare Silhouette, transparente Fläche, Originalfarben",
         "status": "design_only",
-        "fallback": "hammer"
+        "fallback": "hammer",
+        "runtimePath": "assets/items/npc-equipment/item_wurfaxt.webp",
+        "runtimeFormat": "384x384 WebP"
       },
       "testCases": [
         "ID not active before approval",
@@ -2768,7 +2782,8 @@
         "native adapter gate: range_and_hands",
         "native adapter gate: physical_throw_transfer"
       ],
-      "blockedReason": "Nur Design; native runtime adapter and activation not implemented"
+      "blockedReason": "Nur Design; native runtime adapter and activation not implemented",
+      "runtimeStatus": "implemented_in_draft_wave15; spawn and acquisition gates pending"
     },
     {
       "id": "schlagring",

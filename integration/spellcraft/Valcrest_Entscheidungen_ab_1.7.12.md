@@ -2599,3 +2599,6 @@ Test: `sicherung.test.mjs`, `sicherung-browser.cjs`.
 
 ### Nachtrag – Arena (28.12.2026, Autor)
 - Kriegstitan wird ausschließlich als Champion eines mehrstufigen Arenaturniers mit abschließendem Titelkampf erworben. Eigenständiges Arena-Modul und Echo-Ausarbeitung im separaten PR, Waffen/Gegner zuerst. Kein Echo-Drop und keine Freischaltung in #454; Handregel bleibt kompatibler technischer Anschluss. Seltenheit, Bild und Turnierdetails noch abnehmen.
+
+### Nachtrag – Wurfwaffen (28.12.2026, Autor)
+- „Ja“ zur ersten Option: Wurfmesser (1W4 GES / 3 Felder), Wurfaxt (1W6 STR / 3), Wurfspeer (1W8 STR / 4) nutzbar durch Held und NPC, auch im Nahkampf. Geworfene echte Instanz verlässt Inventar und kann bei Treffer oder Fehlwurf geborgen werden. Weitere technische Detailentscheidungen zur Abnahme in RUNTIME_WAVE15.md. Keine Händler-/Rezeptfreigabe oder neue Spawngewichte.

@@ -14,7 +14,10 @@
     "rapier",
     "saebel",
     "schlagring",
-    "buckler"
+    "buckler",
+    "wurfmesser",
+    "wurfaxt",
+    "wurfspeer"
   ],
   "recipes": [
     "npc-equip-gambeson"
@@ -25,11 +28,8 @@
   },
   "blocked": [
     "improvisierte_waffe",
-    "wurfmesser",
     "handarmbrust",
     "parierdolch",
-    "wurfspeer",
-    "wurfaxt",
     "flasche",
     "rauchbombe",
     "blendpulver",

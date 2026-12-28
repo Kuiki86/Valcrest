@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "fortlaufender NPC-Ausrüstungskatalog; keine Runtime-Registrierung",
+  "scope": "fortlaufender NPC-Ausrüstungskatalog; Runtime-Status separat in runtime-wave1.json und Wellenverträgen",
   "sourceMain": "55fb539516e39faadb6364981e04fc27afaa0344",
   "sourcePRs": [
     452,
@@ -123,7 +123,11 @@
       "combat": "Physischer Wurf, Transfer Boden/Inventar; Nahkampf nur wenn legal",
       "quality": "native legal tier/quality only",
       "binding": "native item definition + actor-neutral action contract pending",
-      "recoverable": true
+      "recoverable": true,
+      "runtimeStatus": "implemented_in_draft_wave15",
+      "approvedCombat": "Autor 28.12.2026: Held und NPC können werfen und im Nahkampf einsetzen; echte Instanz bergen",
+      "meleeReach": 1,
+      "throwReach": 3
     },
     {
       "id": "hellebarde",
@@ -522,7 +526,11 @@
       "combat": "Physischer Wurf; Bodeninstance, kein Ammo-Duplikat",
       "quality": "native legal tier/quality only",
       "binding": "native item definition + actor-neutral action contract pending",
-      "recoverable": true
+      "recoverable": true,
+      "runtimeStatus": "implemented_in_draft_wave15",
+      "approvedCombat": "Autor 28.12.2026: Held und NPC können werfen und im Nahkampf einsetzen; echte Instanz bergen",
+      "meleeReach": 2,
+      "throwReach": 4
     },
     {
       "id": "wurfaxt",
@@ -550,7 +558,11 @@
       "combat": "Physischer Wurf; Bodeninstance; Blutung nur bestätigtes NPC-Profil",
       "quality": "native legal tier/quality only",
       "binding": "native item definition + actor-neutral action contract pending",
-      "recoverable": true
+      "recoverable": true,
+      "runtimeStatus": "implemented_in_draft_wave15",
+      "approvedCombat": "Autor 28.12.2026: Held und NPC können werfen und im Nahkampf einsetzen; echte Instanz bergen",
+      "meleeReach": 1,
+      "throwReach": 3
     },
     {
       "id": "schlagring",

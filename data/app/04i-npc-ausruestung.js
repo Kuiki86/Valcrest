@@ -1,5 +1,5 @@
 /* NPC Encounter: actor-local gear, ranged/throwable actions, traps, ownership and loot. */
-const NPC_EQUIPMENT_ART=Object.freeze(["holzknueppel", "streitkolben", "hellebarde", "zweihaender", "lanze", "zweihandaxt", "schwerer_knueppel", "entersaebel", "langspeer", "pike", "kriegsgabel", "rapier", "saebel", "schlagring", "buckler"]);
+const NPC_EQUIPMENT_ART=Object.freeze(["holzknueppel", "streitkolben", "hellebarde", "zweihaender", "lanze", "zweihandaxt", "schwerer_knueppel", "entersaebel", "langspeer", "pike", "kriegsgabel", "rapier", "saebel", "schlagring", "buckler","wurfmesser","wurfaxt","wurfspeer"]);
 const NPC_GEAR_LEGACY_HANDS=Object.freeze({dolch:1,kurzschwert:1,langschwert:1,streitaxt:1,hammer:2,speer:1,peitsche:1,stab:2,zauberstab:1,kurzbogen:2,armbrust:2,pistole:1,revolver:1,gewehr:2,kanone:2,"IX-F01":2,"IX-F02":1,"IX-F03":2,"IX-F04":2,"IX-F05":2,"IX-F06":2,"IX-F07":2,"IX-F08":2,"IX-F10":1,"IX-F11":2});
 const NPC_GEAR_RUNES=Object.freeze(['kugel_feuer','kugel_frost','kugel_blitz','kugel_schatten']);
 function npcGearHands(id){const d=IT[id];if(!d)return null;if(d.k==='schild')return 1;if(d.k!=='waffe')return null;const n=d.npcEquipment?.hands??NPC_GEAR_LEGACY_HANDS[d.uaBase||id];return n===1||n===2?n:null;}
@@ -100,15 +100,51 @@ function npcGearThrowEquipped(e){
  if(!d||!Object.hasOwn(NPC_THROW_REACH,x.def)||d.k!=='waffe'||npcGearHands(x.def)!==1||x.dur===0||!Array.isArray(d.dice)||d.dice.length!==2||!d.dice.every(n=>Number.isSafeInteger(n)&&n>0))return null;
  return x;
 }
+// After throwing the last projectile, a real carried reserve melee weapon is legal.
+function npcGearReserveMelee(e){
+ const s=e?.npcGear;if(!e?.npcThrowAwaitingWeapon||!npcGearValid(s)||s.owner!==e.id||s.claimed)return null;
+ const x=s.items.find(i=>i.uid===s.slots.main),d=IT[x?.def];
+ return d?.k==='waffe'&&!d.ammo&&!Object.hasOwn(NPC_THROW_REACH,x.def)&&x.dur!==0?x:null;
+}
 function npcGearGroundValid(c){
  const g=c?.npcGround;if(g===undefined)return true;if(!Array.isArray(g))return false;
  const seen=new Set();
  for(const x of g){
   if(!x||!x.item||typeof x.item.uid!=='string'||!x.item.uid||seen.has(x.item.uid)||!Object.hasOwn(IT,x.item.def)||!Object.hasOwn(NPC_THROW_REACH,x.item.def)||typeof x.from!=='string'||!Number.isInteger(x.x)||!Number.isInteger(x.y)||!inG(x.x,x.y))return false;
   seen.add(x.item.uid);
-  if(c.en.some(e=>e.npcGear?.items?.some(i=>i.uid===x.item.uid)))return false;
+  if(c.en.some(e=>e.npcGear?.items?.some(i=>i.uid===x.item.uid))||typeof S!=='undefined'&&S.inv?.items?.some(i=>i.uid===x.item.uid))return false;
  }
  return true;
+}
+// Wave 15: the hero uses the existing weapon resolver, not a second damage engine.
+// A throw is a distinct action; the exact instance lands on the target's nearest cell.
+// Duel/training is intentionally excluded until the separate arena rules are approved.
+function npcGearHeroThrowPlan(c,it,t){
+ if(!c||c!==C()||c.duel||c.schleich||c.charging||!c.g?.h||H().hp<=0||!t||t.hp<=0||!c.en.includes(t)||!npcGearGroundValid(c))return null;
+ const d=IT[it?.def],reach=NPC_THROW_REACH[it?.def];
+ if(!reach||d?.npcEquipment?.throwReach!==reach||!S.inv.items.includes(it)||!npcEquipmentWeaponLegal(it,S.inv.items)||S.inv.items.filter(i=>i.uid===it.uid).length!==1||c.en.some(e=>e.npcGear?.items?.some(i=>i.uid===it.uid))||c.npcTraps?.some(q=>q.uid===it.uid&&q.state!=='claimed'))return null;
+ const dist=dHero(t);if(dist<1||dist>reach)return null;
+ const cells=eCells(t).filter(q=>inG(...q)&&cheb(...c.g.h,...q)<=reach).map(q=>({q,line:gCombat2Line(c.g.h,q)})).filter(a=>a.line?.blocked===false).sort((a,b)=>(a.line.attackPenalty||0)-(b.line.attackPenalty||0)||cheb(...c.g.h,...a.q)-cheb(...c.g.h,...b.q));
+ if(!cells.length)return null;
+ return {uid:it.uid,def:it.def,x:cells[0].q[0],y:cells[0].q[1],line:cells[0].line};
+}
+function npcGearHeroThrow(it){
+ const c=C(),t=c&&target(),p=npcGearHeroThrowPlan(c,it,t);if(!p)return false;
+ const result=attack(it,{npcThrow:true});
+ if(result!==true)return false;
+ // attack0 resolves synchronously; heroAct performs victory/turn/save afterwards.
+ const idx=S.inv.items.indexOf(it);if(idx<0)throw Error('Throw item ownership changed during resolver');
+ S.inv.items.splice(idx,1);it.placed=false;
+ (c.npcGround??=[]).push({from:'hero',item:it,x:p.x,y:p.y,round:c.round});
+ clog(itemName(it)+' liegt auf dem Schlachtfeld.');return true;
+}
+function npcGearHeroCanRecover(c,g){
+ return !!c&&c===C()&&!!c.g?.h&&!c.duel&&!c.schleich&&!c.charging&&H().hp>0&&!H().hc?.stunned&&!H().hc?.frozen&&npcGearGroundValid(c)&&c.npcGround?.includes(g)&&(g.from==='hero'||c.en.some(e=>e.id===g.from))&&cheb(g.x,g.y,...c.g.h)<=1&&!gUnitAt(g.x,g.y,'hero')&&!c.npcTraps?.some(t=>t.uid===g.item.uid&&t.state!=='claimed');
+}
+function npcGearHeroRecover(c,uid){
+ const g=c?.npcGround?.find(q=>q.item.uid===uid);if(!npcGearHeroCanRecover(c,g))return false;
+ c.npcGround=c.npcGround.filter(q=>q!==g);g.item.placed=false;S.inv.items.push(g.item);
+ clog(itemName(g.item)+' geborgen.');return true;
 }
 function npcGearThrowPlan(c,e){
  const x=npcGearThrowEquipped(e);
@@ -390,7 +426,7 @@ function npcGearLootOwnership(c){
    for(const i of e.npcGear.items)if(!add(i))return false;
   }
  }
- for(const g of c.npcGround||[])if(!actors.has(g.from)||!add(g.item))return false;
+ for(const g of c.npcGround||[])if((g.from!=='hero'&&!actors.has(g.from))||!add(g.item))return false;
  for(const t of c.npcTraps||[])if(t.state!=='claimed'&&!add(t))return false;
  return true;
 }
@@ -405,6 +441,8 @@ function npcGearClaimVictory(c){
  if(!npcGearLootOwnership(c))return {ok:false,items:[],blocked:[],reason:'ownership-or-outcome'};
  const owners=c.en.filter(e=>npcGearLootProfile(e)&&npcGearLootDead(e));
  const out=[],patches=[],ground=new Set(),blocked=[],specialReceipts=[];let quiverPlan=null;
+ // Winning the battle returns only one's own thrown weapons, not NPC projectiles.
+ for(const g of c.npcGround||[])if(g.from==='hero'){out.push(npcGearLootItem(g.item));ground.add(g);}
  for(const e of owners){
   const s=e.npcGear;
   if(s.claimed)continue;

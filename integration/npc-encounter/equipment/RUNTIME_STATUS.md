@@ -52,3 +52,6 @@ Native M()-Typprojektion, attack0-Verbrauch bei gültigem Schuss (auch Miss/Trug
 
 ## Welle 14 – Armbrust-Autolader
 Bestätigt: drei Schüsse pro Ladung. Native NPC- und Helden-Nachladelogik über tatsächliche Bolzenstückzahl, Teilmagazin, Reservierung, gültige Schüsse, kein kostenloses Nachladen. 74 neue lokale Checks, alle bisherigen lokalen Wellen und beide Katalogvalidatoren grün. Neue Katalog-ID nur als gesperrter Entwurf: Bolzen und Autolader sind noch nicht im Produktionsregister aktiv. Siehe RUNTIME_WAVE14.md.
+
+## Welle 15 – Wurfwaffen
+Autorfreigabe und 21/21 CI auf dem Vorgängercommit. Drei native IT-/Asset-Einträge, Nahkampf und Wurf, echte Hero-/NPC-UID-Transfers, gerenderte Bodenposition, Bergeaktion und Rückgabe eigener Waffen bei Sieg. 18 Registerkandidaten, 19 gesperrte IDs, ein vorhandener Wiederverwendungskandidat. 93 neue native Hostchecks; Welle 3 erweitert auf 84 Checks, Korrekturvertrag 121. Kein Spawn und keine Händler-/Rezeptfreigabe. Siehe RUNTIME_WAVE15.md.
