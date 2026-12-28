@@ -121,7 +121,8 @@
     "blendfalle",
     "brandfalle",
     "netzfalle",
-    "stadt_schluessel"
+    "stadt_schluessel",
+    "armbrust_autolader"
   ],
   "existingReuse": [
     "gambeson"

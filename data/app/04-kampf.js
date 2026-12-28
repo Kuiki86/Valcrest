@@ -264,20 +264,68 @@ function npcGearAmmoRule(id){
  return null; // other/legendary weapons need explicit policy, no loose tag match
 }
 // Counted NPC loot is opt-in by the instance units field. Legacy inventory
-// ammunition is unchanged; only native ordinary non-reloading weapons are enabled.
+// ammunition without a units field remains unchanged.
 function npcHeroAmmoStackSupported(a){
- return !!a&&IT[a.def]?.k==='munition'&&Number.isSafeInteger(a.units)&&a.units>0&&a.npcArrow===undefined&&a.npcBolt===undefined&&(a.def==='pfeile'||NPC_GEAR_RUNES.includes(a.def));
+ return !!a&&IT[a.def]?.k==='munition'&&Number.isSafeInteger(a.units)&&a.units>0&&a.npcArrow===undefined&&a.npcBolt===undefined&&(a.def==='pfeile'||a.def==='bolzen'||NPC_GEAR_RUNES.includes(a.def));
 }
 function npcHeroAmmoCompatible(w,a){
- const rule=npcGearAmmoRule(w?.def);return npcHeroAmmoStackSupported(a)&&!!rule&&!rule.reload&&rule.ids.includes(a.def);
+ const rule=npcGearAmmoRule(w?.def);return npcHeroAmmoStackSupported(a)&&!!rule&&rule.ids.includes(a.def);
 }
 function npcHeroAmmoCurrent(w,a){
  const items=S.inv.items;
  return npcHeroAmmoCompatible(w,a)&&items.filter(i=>i.uid===w.uid).length===1&&items.filter(i=>i.uid===a.uid).length===1&&items.includes(w)&&items.includes(a)&&w.placed===true&&a.placed===true&&w.dur!==0&&a.dur!==0&&npcEquipmentAdjacent(w,a);
 }
+// A load reserves real projectiles; only firing spends them.
+function npcGearLoadCount(l){return l.count===undefined?1:Number.isSafeInteger(l.count)&&l.count>0?l.count:0;}
+function npcGearReserved(loads,uid){return loads.filter(l=>l.ammo===uid).reduce((n,l)=>n+npcGearLoadCount(l),0);}
+function npcGearNpcCapacity(s,w){return s.items.some(i=>i.def==='armbrust_autolader'&&i.npcAttachedTo===w.uid&&i.dur!==0)?3:1;}
+function npcHeroMagazineCapacity(w){
+ const placed=S.inv.items.filter(i=>i.placed===true&&i.dur!==0);
+ if(!npcGearAmmoRule(w?.def)?.reload||!placed.includes(w))return 1;
+ return placed.some(i=>i.def==='armbrust_autolader'&&IT[i.def]&&npcEquipmentAdjacent(w,i)&&placed.filter(x=>npcGearAmmoRule(x.def)?.reload&&npcEquipmentAdjacent(x,i)).length===1)?3:1;
+}
+function npcHeroReloadMode(w,a){return !!npcGearAmmoRule(w?.def)?.reload&&(w.npcReloadMode===true||w.def==='handarmbrust'||npcHeroMagazineCapacity(w)>1||!!a&&Object.hasOwn(a,'units'));}
+function npcHeroLoads(c){
+ if(!c||!Array.isArray(c.npcHeroLoaded??[]))return null;
+ const loads=c.npcHeroLoaded??[],items=S.inv.items,valid=[],seen=new Set();
+ for(const l of loads){
+  if(!l||typeof l.weapon!=='string'||typeof l.ammo!=='string'||!npcGearLoadCount(l)||seen.has(l.weapon))return null;
+  seen.add(l.weapon);const w=items.find(i=>i.uid===l.weapon),a=items.find(i=>i.uid===l.ammo);
+  if(!w||!a||!npcHeroAmmoCurrent(w,a)||!npcGearAmmoRule(w.def)?.reload||npcGearLoadCount(l)>npcHeroMagazineCapacity(w))continue;
+  valid.push(l);
+ }
+ for(const l of valid)if(npcGearReserved(valid,l.ammo)>items.find(i=>i.uid===l.ammo).units)return null;
+ return valid;
+}
+function npcHeroAmmoChoose(w,options){
+ if(!npcGearAmmoRule(w.def)?.reload)return options[0];
+ const l=npcHeroLoads(C())?.find(x=>x.weapon===w.uid);
+ const loaded=l&&options.find(x=>x.uid===l.ammo);if(loaded)return loaded;
+ const counted=options.find(x=>npcHeroAmmoCompatible(w,x));if(counted)return counted;
+ return npcHeroReloadMode(w,null)?undefined:options[0];
+}
+function npcHeroReloadInfo(w,a){
+ if(!npcHeroReloadMode(w,a))return null;
+ const loads=npcHeroLoads(C()),l=loads?.find(x=>x.weapon===w.uid&&x.ammo===a?.uid);
+ return {count:l?npcGearLoadCount(l):0,capacity:npcHeroMagazineCapacity(w),canReload:!!loads&&!loads.some(x=>x.weapon===w.uid)&&npcHeroAmmoCurrent(w,a)&&a.units>npcGearReserved(loads,a.uid)};
+}
+function npcHeroReload(w){
+ const c=C(),a=M().ammo[w.uid],info=npcHeroReloadInfo(w,a);
+ if(!c||!info?.canReload||!npcEquipmentWeaponLegal(w,S.inv.items))return false;
+ const loads=npcHeroLoads(c),count=Math.min(info.capacity,a.units-npcGearReserved(loads,a.uid));
+ if(count<1)return false;
+ c.npcHeroLoaded=[...loads,{weapon:w.uid,ammo:a.uid,count}];w.npcReloadMode=true;U.mc=null;
+ clog(itemName(w)+' nachgeladen ('+count+'/'+info.capacity+').');return true;
+}
 function npcHeroAmmoCommit(w,a,t,o={}){
  if(!npcHeroAmmoCurrent(w,a))return false;
- const c=C();if(!c||!t||t.hp<=0)return false;delete c.pfeilFlug;
+ const c=C();if(!c||!t||t.hp<=0)return false;
+ if(npcGearAmmoRule(w.def)?.reload){
+  const loads=npcHeroLoads(c),l=loads?.find(x=>x.weapon===w.uid&&x.ammo===a.uid);
+  if(!l)return false;const left=npcGearLoadCount(l)-1;
+  c.npcHeroLoaded=loads.filter(x=>x!==l);if(left)c.npcHeroLoaded.push({...l,count:left});w.npcReloadMode=true;
+ }
+ delete c.pfeilFlug;
  // The native Jägerhandwerk quiver is an alternate projectile, not a second
  // surcharge on a counted ordinary arrow. A legal shot consumes exactly one.
  if(w.def==='kurzbogen'&&typeof jagdPfeilAb==='function'){
@@ -306,14 +354,18 @@ function npcGearValid(state){
  if(o&&(!['waffe','schild'].includes(IT[o.def].k)||npcGearHands(o.def)!==1))return false;
  if(m&&npcGearHands(m.def)===2&&o)return false;
  if(a&&IT[a.def].k!=='ruestung')return false;
+ const attached=new Set();
+ for(const x of state.items)if(x.npcAttachedTo!==undefined){
+  const w=by.get(x.npcAttachedTo);if(x.def!=='armbrust_autolader'||!w||!npcGearAmmoRule(w.def)?.reload||attached.has(w.uid))return false;attached.add(w.uid);
+ }
  const loaded=new Set();
  for(const x of state.loaded){
   if(!x||!by.has(x.weapon)||!by.has(x.ammo)||loaded.has(x.weapon))return false;
   const rule=npcGearAmmoRule(by.get(x.weapon).def);
-  if(!rule?.reload||!rule.ids.includes(by.get(x.ammo).def))return false;
+  if(!rule?.reload||!rule.ids.includes(by.get(x.ammo).def)||!npcGearLoadCount(x)||npcGearLoadCount(x)>npcGearNpcCapacity(state,by.get(x.weapon)))return false;
   loaded.add(x.weapon);
  }
- for(const x of state.items)if(IT[x.def].k==='munition'&&state.loaded.filter(l=>l.ammo===x.uid).length>x.units)return false;
+ for(const x of state.items)if(IT[x.def].k==='munition'&&npcGearReserved(state.loaded,x.uid)>x.units)return false;
  return !state.claimed||(!state.items.length&&!state.loaded.length&&!equipped.length);
 }
 function npcGearInit(actor,items,slots={main:null,off:null,armor:null}){
@@ -325,7 +377,7 @@ function npcGearApply(actor,intent){
  const old=actor?.npcGear;
  if(!npcGearValid(old)||old.owner!==actor.id||old.claimed||!intent||intent.revision!==old.revision||old.revision===Number.MAX_SAFE_INTEGER)return {ok:false,reason:'state'};
  const s=npcGearClone(old), find=id=>s.items.find(x=>x.uid===id), active=id=>s.slots.main===id||s.slots.off===id;
- const held=id=>s.loaded.filter(x=>x.ammo===id).length;
+ const held=id=>npcGearReserved(s.loaded,id);
  const free=x=>x.units-held(x.uid);
  const removeOne=x=>{x.units--;if(x.units===0)s.items=s.items.filter(i=>i.uid!==x.uid);};
  let result={};
@@ -339,9 +391,9 @@ function npcGearApply(actor,intent){
   const l=s.loaded.find(x=>x.weapon===w.uid);
   if(intent.kind==='reload'){
    if(!rule.reload||l||free(a)<1)return {ok:false,reason:'reload'};
-   s.loaded.push({weapon:w.uid,ammo:a.uid});
+   const count=Math.min(npcGearNpcCapacity(s,w),free(a));s.loaded.push({weapon:w.uid,ammo:a.uid,...(count>1?{count}:{})});
   }else{
-   if(rule.reload){if(!l||l.ammo!==a.uid)return {ok:false,reason:'not-loaded'};s.loaded=s.loaded.filter(x=>x.weapon!==w.uid);}
+   if(rule.reload){if(!l||l.ammo!==a.uid)return {ok:false,reason:'not-loaded'};const left=npcGearLoadCount(l)-1;s.loaded=s.loaded.filter(x=>x.weapon!==w.uid);if(left)s.loaded.push({weapon:w.uid,ammo:a.uid,...(left>1?{count:left}:{})});}
    else if(free(a)<1)return {ok:false,reason:'empty'};
    result={ammoDef:a.def,ammoUid:a.uid};removeOne(a);
   }
@@ -422,7 +474,7 @@ function npcGearRangedPlan(c,e){
  const w=npcGearRangedWeapon(e),s=e?.npcGear,d=w&&IT[w.def],rule=w&&npcGearAmmoRule(w.def);
  if(!w||!rule||c!==C()||!c.en.includes(e)||e.tier!=='normal'||!Number.isFinite(e.hp)||e.hp<=0||e.fled||e.summon||e.scStasis||!Array.isArray(d.dice)||d.dice.length!==2||!d.dice.every(n=>Number.isSafeInteger(n)&&n>0))return null;
  const l=s.loaded.find(x=>x.weapon===w.uid);
- const a=l?s.items.find(x=>x.uid===l.ammo):s.items.find(x=>rule.ids.includes(x.def)&&x.units>s.loaded.filter(q=>q.ammo===x.uid).length);
+ const a=l?s.items.find(x=>x.uid===l.ammo):s.items.find(x=>rule.ids.includes(x.def)&&x.units>npcGearReserved(s.loaded,x.uid));
  if(!a||!rule.ids.includes(a.def))return null;
  if(a.npcArrow&&!npcGearArrowAvailable(a.npcArrow)){if(typeof jagdLaden==='function'&&typeof JAG!=='undefined'&&!JAG)void jagdLaden();return null;}
  const kind=rule.reload&&!l?'reload':'shot';
@@ -662,7 +714,7 @@ function npcGearLootOwnership(c){
  for(const t of c.npcTraps||[])if(t.state!=='claimed'&&!add(t))return false;
  return true;
 }
-function npcGearLootItem(i){const o=npcGearClone(i);o.placed=false;return o;}
+function npcGearLootItem(i){const o=npcGearClone(i);o.placed=false;delete o.npcAttachedTo;return o;}
 function npcGearTrapClaimRecovered(c){
  if(!npcGearLootOwnership(c))return [];
  const entries=(c.npcTraps||[]).filter(t=>t.state==='recovered').map(t=>({t,i:c.npcTrapStock?.find(q=>q.uid===t.uid)}));
@@ -676,7 +728,7 @@ function npcGearClaimVictory(c){
  for(const e of owners){
   const s=e.npcGear;
   if(s.claimed)continue;
-  // Do not partially claim special or reloading stocks before their player lifecycle is ready.
+  // Do not partially claim special stocks before their player lifecycle is ready.
   if(s.items.some(i=>IT[i.def].k==='munition'&&!npcHeroAmmoStackSupported(i))){blocked.push(e.id);continue;}
   const draft={...e,npcGear:npcGearClone(s)};
   const claim=npcGearApply(draft,{kind:'claim-defeated',revision:s.revision,outcome:'defeated'});
@@ -909,7 +961,7 @@ function attack0(it,o={}){const c=C(),h=H(),m=M(),w=IT[it.def],t=target();if(!t)
  const smod=w.st==='fin'?Math.max(md(h.st.GES),md(rc11EffectiveStat(h,'STR'))):md(rc11EffectiveStat(h,w.st));
  const am=w.ammo?m.ammo[it.uid]:null;if(w.ammo&&!am){clog(`${itemName(it)}: keine Munition daneben im Rucksack!`);return false}
  const rng=IT[it.def].tags.some(x=>x==='Fernwaffe'||x==='Feuerwaffe');const reach=w.npcEquipment?.reach??(IT[it.def].tags.includes('Stange')?2:1);if(!rng&&!o.all&&dHero(t)>reach){clog(`${t.name} ist ${dHero(t)} Felder entfernt – zu weit für ${itemName(it)}. Beweg dich heran (Feld antippen) oder nutze Fernkampf oder Zauber.`);return false}
- const line=rng&&!o.all&&!w.area?gCombat2Line(c.g?.h,t):null;if(line?.blocked){clog('Der Schussweg ist vollständig blockiert.');return false}const counted=!!am&&Object.hasOwn(am,'units');if(counted&&!npcHeroAmmoCommit(it,am,t,o)){clog('Keine passende Munition mit verbleibender Stückzahl.');return false}if(t.veil&&!(typeof spellcraftInNullzone==='function'&&spellcraftInNullzone(t))&&Math.random()<.5){if(counted)delete c.pfeilFlug;c.first=false;cev({k:'miss',id:t.id});clog(`Dein Angriff geht durch ${t.name} hindurch – nur ein Trugbild. (verschleiert)`);return true}
+ const line=rng&&!o.all&&!w.area?gCombat2Line(c.g?.h,t):null;if(line?.blocked){clog('Der Schussweg ist vollständig blockiert.');return false}const counted=!!am&&Object.hasOwn(am,'units');if(npcHeroReloadMode(it,am)&&!counted){clog('Diese Armbrust benötigt passende Bolzen und eine Ladung.');return false}if(counted&&!npcHeroAmmoCommit(it,am,t,o)){clog('Keine passende Munition mit verbleibender Stückzahl.');return false}if(t.veil&&!(typeof spellcraftInNullzone==='function'&&spellcraftInNullzone(t))&&Math.random()<.5){if(counted)delete c.pfeilFlug;c.first=false;cev({k:'miss',id:t.id});clog(`Dein Angriff geht durch ${t.name} hindurch – nur ein Trugbild. (verschleiert)`);return true}
  if(!counted&&typeof jagdPfeilAb==='function')jagdPfeilAb(it,t,o);const rc11Manual=!o.noDouble&&!U.inProc&&!U.e2in,rc11State=rc11Manual&&/^IX-F/.test(it.def)?rc11WeaponState(it):{};const rc11F11Full=rc11Manual&&it.def==='IX-F11'&&(rc11State.charge||0)>=3;if(rc11Manual)c.rc11Attacked=true;const wc=wclass(it.def),ml=wc?mast(wc):0,wasFirst=c.first;const mh=Math.floor(ml/2),mdm=Math.ceil(ml/2),crit=Math.max(15,(o.critAt||(ml>=5?Math.max(18,m.crit-1):m.crit))-(wc?(m.wcCrit[wc]||0):0));
  let adv=o.adv||(c.first&&(h.origin==='gosse'||m.ambush))||t.cond.blinded||!!t.scKneel||!!c.schleich||typeof blickFolge==='function'&&imRuecken(t);if(rc11Manual&&typeof blickFolge==='function'){blickZiel(c);if(imRuecken(t))clog(`Du greifst ${t.name} von hinten an: Vorteil.`)}if(t.scKneel)delete t.scKneel;const X2=e2('pre',{kind:'weapon',it,wc,t,first:wasFirst,manual:!o.noDouble&&!U.inProc,adv:0,pct:0,dmg:0,dmgDice:0,hit:0,crit});if(X2.adv)adv=true;if(c.schleich&&rc11Manual&&imRuecken(t))X2.dmgDice+=1;if(it.def==='IX-F02'&&t.cond.blinded&&rc11AdjTo(it).some(i=>i.def==='IX-B05'))X2.crit--;if(it.def==='IX-F11'&&dHero(t)>=4)X2.crit-=2;const crit2=X2.crit;if(o.hitB)X2.hit+=o.hitB;if(c.wmPS&&c.wmPS.id===t.id&&rng){X2.hit+=c.wmPS.b;c.wmPS=null}const r1=1+rnd(20),r2=1+rnd(20);let n=adv?Math.max(r1,r2):r1;
  const rc11=globalThis.VC_RC11,b15=rng&&rc11?.activeArmor(S.inv.items,'B15'),master=b15&&rc11.masterShot(dHero(t),Math.max(gW(),gH()));const masterPenalty=master?(it.def==='IX-F04'&&S.inv.items.some(i=>i.placed&&i.def==='IX-B15'&&rc11.adjacent({...i,cells:shapeOf(i).cells},{...it,cells:shapeOf(it).cells}))?.15:.30):0;if(b15&&!c.en.some(e=>e.hp>0&&dHero(e)<=1))X2.hit++;if(it.def==='IX-F04'&&!c.moved)X2.hit+=2;if(it.def==='IX-F11')X2.hit+=(rc11State.charge||0);let tot=n+smod+prof()+mh-h.exh+(t.cond.slowed?1:0)+(rng?(dHero(t)>1?1:-2)+gHigh([c.g.h],eCells(t)):0)+(wc?(m.wcHit[wc]||0):0)+(gFlankFoe(t)?2:0)+X2.hit-(line?.attackPenalty||0);c.first=false;

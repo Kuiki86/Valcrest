@@ -873,6 +873,17 @@
       ],
       "visual": "Generisches Schlüsselsymbol",
       "combat": "Kein neues universelles Öffnungsitem. DM autorisierte Bindung an konkretes legitimes Schloss, Lock-and-Seal-Host, persistent; kein zufälliger Questkey."
+    },
+    {
+      "id": "armbrust_autolader",
+      "name": "Armbrust-Autolader",
+      "kind": "werkzeug",
+      "status": "decision_required",
+      "source": [
+        "NPC-014"
+      ],
+      "visual": "Kompaktes mechanisches Bolzenmagazin aus dunklem Stahl, Messing und Leder; drei erkennbare Bolzenkanäle, keine Leuchteffekte.",
+      "combat": "Bestätigte Kapazität: drei vorhandene Bolzen pro Nachladevorgang. Keine zusätzliche Attacke, kein Schadens- oder RK-Bonus. Entwurf: 2×1 Inventarfelder, orthogonal an genau eine Armbrust angrenzend; sehr selten."
     }
   ]
 }

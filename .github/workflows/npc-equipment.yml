@@ -1,0 +1,31 @@
+name: NPC Equipment contracts
+on:
+  pull_request:
+    paths:
+      - 'integration/npc-encounter/equipment/**'
+      - 'data/app/01-basis.js'
+      - 'data/app/04-kampf.js'
+      - 'data/app/05-orte-darstellung.js'
+      - 'data/app/07-systeme-klang.js'
+      - 'data/app/08-oberflaeche.js'
+      - '.github/workflows/npc-equipment.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check data/app/01-basis.js
+          node --check data/app/04-kampf.js
+          node --check data/app/05-orte-darstellung.js
+          node --check data/app/07-systeme-klang.js
+          node --check data/app/08-oberflaeche.js
+          node integration/npc-encounter/equipment/validate.cjs
+          node integration/npc-encounter/equipment/validate-integration.cjs
+          for test in integration/npc-encounter/equipment/runtime-wave*.test.cjs; do node "$test" || exit 1; done

@@ -46,3 +46,6 @@ Native `victory()`-Anbindung für die tatsächlich vorhandenen Nicht-Munitionsin
 
 ## Welle 13 – Gezählte Heldenmunition
 Native M()-Typprojektion, attack0-Verbrauch bei gültigem Schuss (auch Miss/Trugbild, keine Kosten bei blockierter Linie), alternative native JAG-Spezialpfeilauswahl ohne doppelten Verbrauch, UID-/Stückzahlerhalt bei gewöhnlicher Munitionsbeute, Schusszahl-Anzeige und Handelsgate. 103 neue lokale Checks; insgesamt 1187. Gewöhnlicher Kurzbogen und vier bestehende Runenkugeltypen für normale Feuerwaffen; Altmunition ohne units unverändert. Bolzen/Nachladen, Spezialbeute, Händlerpreise, Spawn und vollständige Save-/Browserprüfung offen. Zahlenvorschläge zu seltener Spezialmunition separat festgehalten und nicht aktiviert. Siehe RUNTIME_WAVE13.md und AMMO_RARITY_PROPOSAL.md.
+
+## Welle 14 – Armbrust-Autolader
+Bestätigt: drei Schüsse pro Ladung. Native NPC- und Helden-Nachladelogik über tatsächliche Bolzenstückzahl, Teilmagazin, Reservierung, gültige Schüsse, kein kostenloses Nachladen. 74 neue lokale Checks, alle bisherigen lokalen Wellen und beide Katalogvalidatoren grün. Neue Katalog-ID nur als gesperrter Entwurf: Bolzen und Autolader sind noch nicht im Produktionsregister aktiv. Siehe RUNTIME_WAVE14.md.

@@ -3067,7 +3067,7 @@
           }
         },
         "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
-        "masterList": "Gewandmeister",
+        "masterList": "Lederkünstler",
         "source": "RCP Vorschlag",
         "repair": "schmiedKaputt/schmiedPreis/schmiedRepariert"
       },
@@ -3554,7 +3554,7 @@
           }
         },
         "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
-        "masterList": "Tränkemeister",
+        "masterList": "Sprengmeister",
         "source": "RCP Vorschlag",
         "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
       },
@@ -3679,7 +3679,7 @@
           }
         },
         "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
-        "masterList": null,
+        "masterList": "Waffenschmied",
         "source": "RCP Vorschlag",
         "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
       },
@@ -3788,7 +3788,7 @@
           }
         },
         "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
-        "masterList": null,
+        "masterList": "Waffenschmied",
         "source": "RCP Vorschlag",
         "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
       },
@@ -3968,7 +3968,7 @@
           }
         },
         "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
-        "masterList": null,
+        "masterList": "Waffenschmied",
         "source": "RCP Vorschlag",
         "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
       },
@@ -4076,7 +4076,7 @@
           }
         },
         "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
-        "masterList": null,
+        "masterList": "Lederkünstler",
         "source": "RCP Vorschlag",
         "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
       },
@@ -4186,7 +4186,7 @@
           }
         },
         "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
-        "masterList": null,
+        "masterList": "Sprengmeister",
         "source": "RCP Vorschlag",
         "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
       },
@@ -4296,7 +4296,7 @@
           }
         },
         "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
-        "masterList": null,
+        "masterList": "Sprengmeister",
         "source": "RCP Vorschlag",
         "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
       },
@@ -4406,7 +4406,7 @@
           }
         },
         "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
-        "masterList": null,
+        "masterList": "Sprengmeister",
         "source": "RCP Vorschlag",
         "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
       },
@@ -4513,7 +4513,7 @@
           }
         },
         "profGate": "profHere/profLv/vcRecipeKnown/hasMats/doCraft; stabiler ID-Anhang, kein bestehendes RCP umnummerieren",
-        "masterList": null,
+        "masterList": "Lederkünstler",
         "source": "RCP Vorschlag",
         "repair": "Nicht reparierbar; Verbrauch oder abbaubare persistente Instanz"
       },
@@ -4622,6 +4622,90 @@
         "native adapter gate: lock_authorized_key"
       ],
       "blockedReason": "Autor-/Hostentscheidung nötig"
+    },
+    {
+      "id": "armbrust_autolader",
+      "designStatus": "candidate_for_approval",
+      "material": "Metall",
+      "nativeDef": null,
+      "existingDef": null,
+      "inventory": {
+        "shape": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "rotation": "shapeOf",
+        "materialClass": "Metall",
+        "stars": [],
+        "bonusPolicy": "Vorschlag: orthogonal benachbart zu genau einer Armbrust, keine Stapelung."
+      },
+      "combat": {
+        "nativeClass": null,
+        "use": "Drei Bolzen pro Ladung, einzeln verbraucht; eine Aktion zum Nachladen, Teilmagazin bei geringerem Vorrat.",
+        "hands": null,
+        "reach": null,
+        "physicalBase": null,
+        "conditionPolicy": "Keine Gratis-Statuswirkung außer bestätigtem Effekt; bestehende Treffer/Status-/Resistenzregeln",
+        "weaponMastery": null,
+        "requiredAdapters": [
+          "typed_ammo_stock",
+          "reload",
+          "crossbow_magazine"
+        ],
+        "runtimeReady": false,
+        "originalEffect": "Erst nach dem dritten Schuss nachladen (bestätigt)."
+      },
+      "craft": {
+        "recipe": null,
+        "profGate": null,
+        "masterList": null,
+        "source": "Vorschlag: seltener Spezialfund oder spezialisierter Mechaniker; kein Rezept freigegeben.",
+        "repair": "Native Haltbarkeit nach Freigabe."
+      },
+      "economy": {
+        "nativeValue": null,
+        "baseCopper": null,
+        "sale": "priceOf/sellOf/craftPool, native dynamische Preise",
+        "shops": [],
+        "lootPolicy": "Sehr selten, nicht im normalen Lootpool; konkrete Dropchance offen.",
+        "defaultRarity": 0,
+        "normalLootRarityCap": 2,
+        "capStatus": "proposal; native rollRar Budget-Filter, kein fr-Fix",
+        "refinement": null
+      },
+      "magic": {
+        "eligible": false,
+        "runePolicy": "Keine zusätzlichen Runen/Verzauberungen",
+        "affixes": "Kein automatisch angelegter magischer Bonus",
+        "element": "Nur explizit bestätigter Effekt",
+        "hextech": "Kein freier Hextech-Bonus; bestehende Layout-Prädikate und tags. Keine neuen Hextech-Tags."
+      },
+      "assets": {
+        "key": "item_armbrust_autolader",
+        "brief": "Stahl/Messing/Leder, dreifacher Bolzenschacht und kompakter Vorschub, transparente Inventargrafik im Valcrest-Stil.",
+        "status": "design_only",
+        "fallback": null
+      },
+      "testCases": [
+        "ID not active before approval",
+        "legal rotation/placement and outside-grid",
+        "equip/unequip recomputes bonuses only once",
+        "native recipe authorization and material conservation",
+        "level/price/rarity and buy-sell roundtrip",
+        "save reload preserves UID, state, loot claim",
+        "native adapter gate: typed_ammo_stock",
+        "native adapter gate: reload",
+        "capacity 1/3, partial magazine, no free ammunition",
+        "miss, hit, blocked shot, stale state, save restore",
+        "one module per weapon, no sharing, no stacking"
+      ],
+      "blockedReason": "Kapazität bestätigt; Rezept, Preis, Freischaltung, Dropchance, Grafik und Bolzen-Registrierung ausstehend; keine Live-Verfügbarkeit."
     }
   ]
 }
