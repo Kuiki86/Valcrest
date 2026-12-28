@@ -2596,3 +2596,6 @@ Test: `sicherung.test.mjs`, `sicherung-browser.cjs`.
 - Nur Spezialgeschosse zählen beim Helden. Gewöhnliche Pfeile, Bolzen, Runenkugeln wie bisher endlos, gewöhnliche Beute ohne units. NPC zählen intern, Jäger-Köcher unverändert. Autolader zunächst NPC-exklusiv; Held ohne Nachladen.
 - Normale Gegner: höchstens ein tatsächlich getragenes Ausrüstungsteil mit 35 % (Vorschlag), gleichverteilt; Rest verfällt. Geld, Erfahrung, Schlüssel, Echo-Chancen, unverschossene Spezialmunition und geborgene Fallen getrennt. Kein Duplikat nach Laden.
 - Keine neue Welle ohne grüne Regressionen, kein Merge ohne Autorfreigabe. Eigene Itemgrafiken; bis Sichtprüfung Händler/Rezepte gesperrt. NPC-Code in eigenem App-Skript.
+
+### Nachtrag – Arena (28.12.2026, Autor)
+- Kriegstitan wird ausschließlich als Champion eines mehrstufigen Arenaturniers mit abschließendem Titelkampf erworben. Eigenständiges Arena-Modul und Echo-Ausarbeitung im separaten PR, Waffen/Gegner zuerst. Kein Echo-Drop und keine Freischaltung in #454; Handregel bleibt kompatibler technischer Anschluss. Seltenheit, Bild und Turnierdetails noch abnehmen.
