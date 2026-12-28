@@ -172,9 +172,9 @@ function heldWeichtAus(c,e,m,kraft){if(!m.dodge||Math.random()*100>=m.dodge)retu
  if(kraft){gCombat2EnemyHighlight(c,e,'dodge','power',e.el,kraft);clog(`${e.name} entfesselt den ${kraft} – du weichst im letzten Moment aus!`)}
  else{gCombat2EnemyHighlight(c,e,'dodge');clog(`Du weichst ${e.name} geschickt aus.`)}
  e2('dodge',{e,melee:!e.ranged});if(m.retal&&!c.retU){c.retU=1;c.retB=m.retal}return true}
-function gOpp(e){if(npcGearThrowEquipped(e)||npcGearRangedWeapon(e)||e.npcThrowAwaitingWeapon)return;const h=H(),m=M(),c=C();const r=1+rnd(20),tot=r+heldAtk(e),ac=AC(m)+(c.buff&&c.buff.r>0?c.buff.ac:0);if(r!==20&&(r===1||tot<ac)){cev({k:'emiss',id:e.id});e2('acMiss',{e});if(S.inv.items.some(i=>i.placed&&IT[i.def].k==='schild'))wmShieldXP();clog(`Gelegenheitsangriff von ${e.name} – verfehlt (${tot} gegen RK ${ac}).`);rc11DuelCounter(e);return}const got=hurtHero(dice(e.dmg[0],e.dmg[1])+e.db,e.el,e,true);clog(`Gelegenheitsangriff! ${e.name} trifft dich beim Rückzug: ${got} Schaden.`)}
+function gOpp(e){if(npcGearThrowEquipped(e)||npcGearRangedWeapon(e)||e.npcThrowAwaitingWeapon)return;const h=H(),m=M(),c=C();const r=1+rnd(20),tot=r+heldAtk(e),ac=AC(m)+(c.buff&&c.buff.r>0?c.buff.ac:0);if(r!==20&&(r===1||tot<ac)){cev({k:'emiss',id:e.id});e2('acMiss',{e});if(S.inv.items.some(i=>i.placed&&IT[i.def].k==='schild'))wmShieldXP();clog(`Gelegenheitsangriff von ${e.name} – verfehlt (${tot} gegen RK ${ac}).`);rc11DuelCounter(e);return}const got=hurtHero(dice(e.dmg[0],e.dmg[1])+e.db+npcGearRumDamage(e),e.el,e,true);clog(`Gelegenheitsangriff! ${e.name} trifft dich beim Rückzug: ${got} Schaden.`)}
 function rc11MoveBudget(){if(C()?.schleich)return 99;const c=C(),rc=globalThis.VC_RC11,b=(c?.rc11MoveBonus||0)+(typeof spellcraftMoveBonus==='function'?spellcraftMoveBonus():0)+(typeof echoMove==='function'?echoMove():0);return rc?.c04MovePlan({active:rc.activeArmor(S.inv.items,'C04'),moved:!!c?.moved,used:!!c?.rc11C04Used,start:!!c?.rc11C04Start,bonus:b,wind:rc.activeArmor(S.inv.items,'B11')&&!c?.rc11B11Move,slowed:!!H().hc?.slowed}).budget??(c?.moved?0:Math.max(1,2+b-(H().hc?.slowed?1:0)));}
-function gHeroMove(x,y,quiet){if(C()?.schleich)return schleichGeh(x,y);const c=C(),[ox,oy]=c.g.h,rc=globalThis.VC_RC11;const paths={},cost=gReach(ox,oy,rc11MoveBudget(),'hero',paths)[gk(x,y)];if(cost==null||cost<=0)return false;const extra=!!c.moved;if(extra){c.rc11C04Used=true;clog('Sanduhr: zusätzliches Bewegungsfeld.');}const p=rc?.windMovePlan({active:!extra&&rc.activeArmor(S.inv.items,'B11'),used:!!c.rc11B11Move,bonus:(c.rc11MoveBonus||0)+(c.rc11C04Start?1:0)+(typeof spellcraftMoveBonus==='function'?spellcraftMoveBonus():0)+(typeof echoMove==='function'?echoMove():0),base:2-(H().hc?.slowed?1:0),distance:cost,legal:true});if(p?.consume){c.rc11B11Move=true;clog('Schleier der vier Winde: zusätzliches Bewegungsfeld.');}if(!extra){c.rc11MoveBonus=0;c.rc11C04Start=false;}c.moved=1;if(cost!=null&&cheb(ox,oy,x,y)>=2){c.rc11MovedTwo=true;if(rc?.activeArmor(S.inv.items,'A07'))c.rc11A07Ready=true;}const adj0=alive().filter(e=>!e.ranged&&dHero(e)<=1&&!e.cond.stunned&&!e.cond.frozen);c.g.h=[x,y];if(typeof spellcraftWardMove==='function'){let from=[ox,oy];for(const dest of paths[gk(x,y)]??[[x,y]]){spellcraftWardMove(c,'friendly',from,dest,1,'hero');from=dest}}if(typeof blickFolge==='function'){const w=[[ox,oy],...(paths[gk(x,y)]||[[x,y]])],v=w.at(-2),z=w.at(-1);blickHeld(c,[2*z[0]-v[0],2*z[1]-v[1]])}for(const e of adj0)if(dHero(e)>1&&H().hp>0)gOpp(e);if(typeof blickFolge==='function')blickFolge(c);
+function gHeroMove(x,y,quiet){if(C()?.schleich)return schleichGeh(x,y);const c=C(),[ox,oy]=c.g.h,rc=globalThis.VC_RC11;const paths={},cost=gReach(ox,oy,rc11MoveBudget(),'hero',paths)[gk(x,y)];if(cost==null||cost<=0)return false;const extra=!!c.moved;if(extra){c.rc11C04Used=true;clog('Sanduhr: zusätzliches Bewegungsfeld.');}const p=rc?.windMovePlan({active:!extra&&rc.activeArmor(S.inv.items,'B11'),used:!!c.rc11B11Move,bonus:(c.rc11MoveBonus||0)+(c.rc11C04Start?1:0)+(typeof spellcraftMoveBonus==='function'?spellcraftMoveBonus():0)+(typeof echoMove==='function'?echoMove():0),base:2-(H().hc?.slowed?1:0),distance:cost,legal:true});if(p?.consume){c.rc11B11Move=true;clog('Schleier der vier Winde: zusätzliches Bewegungsfeld.');}if(!extra){c.rc11MoveBonus=0;c.rc11C04Start=false;}c.moved=1;if(cost!=null&&cheb(ox,oy,x,y)>=2){c.rc11MovedTwo=true;if(rc?.activeArmor(S.inv.items,'A07'))c.rc11A07Ready=true;}const adj0=alive().filter(e=>!e.ranged&&dHero(e)<=1&&!e.cond.stunned&&!e.cond.frozen);c.g.h=[x,y];if(typeof spellcraftWardMove==='function'){let from=[ox,oy];for(const dest of paths[gk(x,y)]??[[x,y]]){spellcraftWardMove(c,'friendly',from,dest,1,'hero');from=dest}}if(typeof blickFolge==='function'){const w=[[ox,oy],...(paths[gk(x,y)]||[[x,y]])],v=w.at(-2),z=w.at(-1);blickHeld(c,[2*z[0]-v[0],2*z[1]-v[1]])}npcGearBottleOpening(c);for(const e of adj0)if(dHero(e)>1&&H().hp>0)gOpp(e);if(typeof blickFolge==='function')blickFolge(c);
  if(c.g.cp){const n=gNb(x,y).filter(([a,b])=>gFree(a,b,'cp')).sort((p,q)=>cheb(p[0],p[1],c.g.cp[0],c.g.cp[1])-cheb(q[0],q[1],c.g.cp[0],c.g.cp[1]))[0];if(n){const from=c.g.cp;c.g.cp=n;if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',from,n)}}
  if(!quiet)clog(gTer(x,y)==='wasser'?'Du watest ins Wasser – du bist nass.':`Du bewegst dich auf ein neues Feld.${adj0.length?'':''}`)}
 function gBlast(x,y,src){const c=C(),L=H().level;if(c.g.combat2&&globalThis.ValcrestEnvironment?.terrain){for(const o of c.g.combat2.objects)if(o.x===x&&o.y===y&&o.objectId==='barrel'){o.state='destroyed';o.hp=0;}c.g.combat2.terrain=globalThis.ValcrestEnvironment.terrain(c.g.combat2.objects);c.g.t=c.g.combat2.terrain;if(typeof spellcraftWardReconcile==='function')spellcraftWardReconcile(c)}else delete c.g.t[gk(x,y)];const n=dice(2,6)+Math.floor(L/2);clog(`${src}: Das Fass explodiert in einem Feuerball!`);for(const e of [...c.en])if(e.hp>0&&gDistP(x,y,e)<=1)hitEnemy(e,n,'feuer',{src:'Explosion',cond:'burning'});if(cheb(c.g.h[0],c.g.h[1],x,y)<=1){const got=hurtHero(Math.ceil(n/2),'feuer');clog(`Die Druckwelle erwischt auch dich: ${got} Schaden.`)}}
@@ -418,6 +418,78 @@ function npcGearProjectileHit(e,p,got,el){
  if(p.bolt==='durchschlagend'&&el==='phys'&&['armbrust','handarmbrust'].includes(p.def)&&Math.random()*100<npcGearBoltBleedChance(rkTraegt('ruestung'))){
   if(heroCond('bleeding',Math.max(2,H().hc?.bleeding||0),e))clog('Durchschlagender Bolzen: Du blutest.');
  }
+}
+
+// NPC-EQUIPMENT v5: one-off opening reaction and actor-owned consumables.
+function npcGearBottlePossession(familyId,rng=Math.random){
+ if(familyId!=='NPC-001'||typeof rng!=='function')return false;
+ const r=rng();return Number.isFinite(r)&&r>=0&&r<0.05;
+}
+function npcGearConsumable(e,id){
+ const s=e?.npcGear;if(!npcGearValid(s)||s.owner!==e.id||s.claimed)return null;
+ return s.items.find(i=>i.def===id&&IT[i.def]?.k==='trank'&&i.dur!==0)||null;
+}
+function npcGearConsumableActor(c,e){
+ return c===C()&&c.en.includes(e)&&e.tier==='normal'&&Number.isFinite(e.hp)&&e.hp>0&&!e.fled&&!e.summon&&!e.scStasis&&!e.cond?.stunned&&!e.cond?.frozen&&H().hp>0;
+}
+function npcGearBottleOpening(c){
+ if(c!==C()||c.npcBottleOpeningSeen||!c.en.some(e=>e.familyId==='NPC-001'))return false;
+ // Set before any reaction: the first actual player movement cannot be replayed.
+ c.npcBottleOpeningSeen=true;
+ for(const e of c.en){
+  const item=e.familyId==='NPC-001'&&npcGearConsumable(e,'flasche');
+  if(!item||!npcGearConsumableActor(c,e)||e.heldBy||!c.g?.h||dHero(e)<1)continue;
+  const line=gCombat2Line(e,c.g.h);
+  if(!line||line.blocked!==false)continue;
+  if(!rbTake(e.id,'npc-first-hero-move','bottle'))continue;
+  if(!npcGearApply(e,{kind:'consume',uid:item.uid,revision:e.npcGear.revision}).ok)continue;
+  const before=e.ranged;e.ranged=true;
+  try{
+   if(Math.random()<.5){clog(e.name+' wirft eine Flasche – weit daneben.');continue}
+   if(c.decoy>0||(typeof spellcraftDecoys==='function'&&spellcraftDecoys(c)>0)){if(!(typeof spellcraftTakeDecoy==='function'&&spellcraftTakeDecoy(c)))c.decoy--;clog(e.name+' wirft die Flasche auf ein Trugbild.');continue}
+   if(c.scVeil&&!spellcraftInNullzone('hero')){clog(e.name+' findet dich nicht hinter dem Schleier.');continue}
+   if(c.deflR>c.round){const o=alive().find(x=>x.id!==e.id)||e;hitEnemy(o,dice(1,4),'phys',{src:'Umlenkfeld: Flaschenwurf'});continue}
+   const r1=1+rnd(20),r2=1+rnd(20),r=e.cond?.blinded?Math.min(r1,r2):r1,m=M(),ac=AC(m)+(c.buff&&c.buff.r>0?c.buff.ac:0)+gCoverPenalty(e,line)+wmAC(e),tot=r+heldAtk(e);
+   if(r!==20&&(r===1||tot<ac)){cev({k:'emiss',id:e.id});e2('acMiss',{e});gCombat2EnemyHighlight(c,e,'miss');clog(e.name+' verfehlt dich mit der Flasche.');continue}
+   if(rolleWeicht(c,e)||heldWeichtAus(c,e,m))continue;
+   const dmg=dice(1,4);if(typeof spellcraftRedirect==='function'&&spellcraftRedirect(e,dmg,'phys'))continue;if(typeof vermBild==='function'&&vermBild(e))continue;
+   const got=hurtHero(dmg,'phys',e,true);gCombat2EnemyHighlight(c,e,got>0?'hit':'blocked',null,'phys');clog(e.name+' trifft dich mit einer Flasche: '+got+' Schaden.');
+  }finally{e.ranged=before}
+ }
+ return true;
+}
+function npcGearRumExpire(c){
+ for(const e of c.en){
+  const b=e.npcRum;if(!b||b.active!==true||!Number.isInteger(b.until)||c.round<b.until)continue;
+  if(Number.isFinite(e.ac))e.ac+=1; // undo only our delta; do not overwrite other native RK changes
+  b.active=false;
+ }
+}
+function npcGearRumDamage(e,projectile=null){
+ if(e.npcRum?.active!==true||!(C()?.round<e.npcRum.until))return 0;
+ if(projectile&&IT[projectile.def]?.k==='waffe')return 2;
+ const s=e.npcGear;if(!npcGearValid(s)||s.owner!==e.id||s.claimed)return 0;
+ const w=s.items.find(i=>i.uid===s.slots.main);return w&&IT[w.def]?.k==='waffe'&&w.dur!==0?2:0;
+}
+function npcGearConsumableTurn(c,e){
+ // Deliberate actor-local intent, supplied by a future authorized profile AI.
+ // No automatic selection/priority added to existing legacy NPCs.
+ const id=e.npcConsumableIntent;if(id===undefined)return false;
+ delete e.npcConsumableIntent;
+ if(!npcGearConsumableActor(c,e)||!['blendpulver','rumflasche'].includes(id))return false;
+ const item=npcGearConsumable(e,id);if(!item)return false;
+ if(id==='rumflasche'){
+  if(e.familyId!=='NPC-009'||e.npcRum||!Number.isFinite(e.ac)||!Number.isInteger(c.round)||c.round<1)return false;
+  if(!npcGearApply(e,{kind:'consume',uid:item.uid,revision:e.npcGear.revision}).ok)return false;
+  e.ac-=1;e.npcRum={active:true,until:c.round+3};clog(e.name+' trinkt Rum: +2 Waffenschaden, −1 RK.');return true;
+ }
+ // Only adjacent, visible targets are supported until range/area is confirmed.
+ if(!['NPC-007','NPC-009'].includes(e.familyId)||e.heldBy||!c.g?.h||dHero(e)!==1||gCombat2Line(e,c.g.h)?.blocked!==false)return false;
+ if(!npcGearApply(e,{kind:'consume',uid:item.uid,revision:e.npcGear.revision}).ok)return false;
+ if(c.decoy>0||(typeof spellcraftDecoys==='function'&&spellcraftDecoys(c)>0)){if(!(typeof spellcraftTakeDecoy==='function'&&spellcraftTakeDecoy(c)))c.decoy--;clog(e.name+' wirft Blendpulver auf ein Trugbild.');return true}
+ if(!(c.scVeil&&!spellcraftInNullzone('hero'))&&heroCond('blinded',Math.max(1,H().hc?.blinded||0),e))clog(e.name+' blendet dich mit Pulver.');
+ else clog(e.name+' verbraucht sein Blendpulver.');
+ return true;
 }
 
 function mkEnemy(e){const L=clamp(Math.round(num(e.level,H().level)),1,H().level+(e.tier==='boss'?2:1));const tier=['normal','elite','boss'].includes(e.tier)?e.tier:'normal';const mult={normal:1,elite:1.6,boss:2.6}[tier];const hp=Math.round((6+L*3)*mult);
@@ -690,7 +762,7 @@ function heroAct(fn){const c=C();if(!c||U.busy||U.play)return;spellcraftTurnPref
  enemyTurn();if(typeof blickFolge==='function')blickFolge(c);if(over()){finish();return}
  heroTurnStart();if(over()){finish();return}
  if(!play(null)){save();render()}}
-function heroTurnStart(){const c=C(),h=H();spellcraftTurnPreflight(c);combatRun('heroTurnBegin',c);c.moved0=!!c.moved;for(const it of S.inv.items.filter(i=>i.placed&&['IX-F04','IX-F11'].includes(i.def))){const st=rc11WeaponState(it);st.charge=globalThis.VC_RC11.legendaryFocus(it.def,st.charge,{attacked:!!c.rc11Attacked,moved:!!c.moved});}c.rc11Attacked=false;c.round++;combatRun('roundStart',c);for(const x of c.en)if(x.scRooted&&--x.scRooted<=0)delete x.scRooted;c.moved=0;c.rc11MovedTwo=false;if(c.rc11SlowUntil!=null&&c.round>c.rc11SlowUntil){spellcraftHeroStatusWrite('slowed','clear');delete c.rc11SlowUntil;}if(c.counter>0)c.counter--;if(c.halve>0)c.halve--;if(c.buff&&c.buff.r>0)c.buff.r--;
+function heroTurnStart(){const c=C(),h=H();spellcraftTurnPreflight(c);combatRun('heroTurnBegin',c);c.moved0=!!c.moved;for(const it of S.inv.items.filter(i=>i.placed&&['IX-F04','IX-F11'].includes(i.def))){const st=rc11WeaponState(it);st.charge=globalThis.VC_RC11.legendaryFocus(it.def,st.charge,{attacked:!!c.rc11Attacked,moved:!!c.moved});}c.rc11Attacked=false;c.round++;npcGearRumExpire(c);combatRun('roundStart',c);for(const x of c.en)if(x.scRooted&&--x.scRooted<=0)delete x.scRooted;c.moved=0;c.rc11MovedTwo=false;if(c.rc11SlowUntil!=null&&c.round>c.rc11SlowUntil){spellcraftHeroStatusWrite('slowed','clear');delete c.rc11SlowUntil;}if(c.counter>0)c.counter--;if(c.halve>0)c.halve--;if(c.buff&&c.buff.r>0)c.buff.r--;
  for(const k of['burning','poisoned','bleeding'])if(h.hc[k]){const n=dice(1,k==='burning'?6:4);h.hp-=n;clog(`Du leidest unter ${COND[k]}: ${n} Schaden.`);spellcraftHeroStatusWrite(k,'tick',h.hc[k]-1)}
  gCombat2Exposure();gCombat2Tick();if(h.hp<=0)return;
  {const m=M();if(m.regen&&h.hp>0){healHero(m.regen)}if(m.manaRegen)h.mana=Math.min(maxMana(),h.mana+m.manaRegen)}fireProcs('turn');e2('turn',{});
@@ -712,9 +784,10 @@ function enemyTurn(){const c=C(),h=H();spellcraftTurnPreflight(c);combatRun('ene
   if(e.cond.madness&&!prot&&Math.random()<.35){const n=dice(1,6);e.hp=Math.max(0,e.hp-n);clog(`${e.name} verletzt sich im Wahn selbst (${n}).`);e2('madSelf',{e});e.cprot=1;continue}
   if(e.cond.bleeding){e.hp=Math.max(0,e.hp-1);clog(`${e.name} blutet bei der Bewegung (1).`);if(e.hp<=0)continue}
   const scSil=typeof spellcraftSilenced==='function'&&spellcraftSilenced(e);if(!scSil&&e.mon&&monAct(e))continue;if(!scSil&&e.krampus&&krampusAct(e))continue;if(!scSil&&e.sh&&shAct(e))continue;if(!scSil&&bossAct(e))continue;
-  if(!scSil&&!npcGearThrowEquipped(e)&&!npcGearRangedWeapon(e)&&!e.npcThrowAwaitingWeapon&&roleAct(e))continue;
+  if(!scSil&&!npcGearThrowEquipped(e)&&!npcGearRangedWeapon(e)&&!e.npcThrowAwaitingWeapon&&e.npcConsumableIntent===undefined&&roleAct(e))continue;
   if(c.traps.length&&c.traps[0].raw){spellcraftDeferredPreflight(c.traps[0]);const tr=c.traps.shift();clog(`Falle! ${tr.raw.name} schnappt zu.`);hitEnemy(e,dice(tr.raw.d[0],tr.raw.d[1]),tr.raw.el,{src:tr.raw.name});if(e.hp<=0)continue}
   if(c.traps.length){spellcraftDeferredPreflight(c.traps[0]);const tr=c.traps.shift(),co=CORES[tr.sp.core],fxv=fxOpen('c:'+tr.sp.core,{el:co.el,echo:1});clog(`Falle! ${tr.sp.name} schnappt zu.`);hitEnemy(e,(dice(spellStats(tr.sp).d,co.dc[1])+m.spellDmg)*tr.pw,co.el,{cond:co.cond,src:tr.sp.name});if(typeof fusOf==='function'&&fusOf(tr.sp)&&co.k==='dmg')fusFeld(tr.sp.core,eCells(e),co.el);fxClose(fxv);if(fxv&&co.k!=='dmg')fxv.fx='x:stoss';if(e.hp<=0)continue}
+  if(npcGearConsumableTurn(c,e))continue;
   const throwItem=npcGearThrowEquipped(e),throwPlan=throwItem&&npcGearThrowPlan(c,e);
   const rangedItem=npcGearRangedWeapon(e),rangedPlan=rangedItem&&npcGearRangedPlan(c,e);
   if(rangedItem&&!rangedPlan){clog(e.name+' hat keine verwendbare Munition oder freie Schusslinie.');continue}
@@ -734,7 +807,7 @@ function enemyTurn(){const c=C(),h=H();spellcraftTurnPreflight(c);combatRun('ene
   const beforeThrowRanged=e.ranged,projectilePlan=throwPlan||rangedPlan;if(projectilePlan)e.ranged=true;
   try{
   if(c.levR>c.round&&!e.ranged&&(e.tier==='normal'||Math.random()<.5)){clog(`${e.name} kommt nicht an dich heran – du schwebst außer Reichweite.`);continue}
-  if(c.deflR>c.round&&!e.charging&&(e.ranged||Math.random()<.3)){const o=alive().find(x=>x.id!==e.id)||e;if(throwPlan&&!npcGearThrowCommit(c,e,throwPlan,[o.x,o.y]))continue;if(rangedPlan&&!npcGearRangedCommit(c,e,rangedPlan))continue;const dd=projectilePlan?.dice||e.dmg;const n=dice(dd[0],dd[1])+e.db;clog(`Umlenkfeld: ${e.name}s Angriff wird abgelenkt${o===e?' und prallt zurück':' auf '+o.name}!`);hitEnemy(o,n,rangedPlan?.element||'phys',{src:'Umlenkfeld'});continue}
+  if(c.deflR>c.round&&!e.charging&&(e.ranged||Math.random()<.3)){const o=alive().find(x=>x.id!==e.id)||e;if(throwPlan&&!npcGearThrowCommit(c,e,throwPlan,[o.x,o.y]))continue;if(rangedPlan&&!npcGearRangedCommit(c,e,rangedPlan))continue;const dd=projectilePlan?.dice||e.dmg;const n=dice(dd[0],dd[1])+e.db+npcGearRumDamage(e,projectilePlan);clog(`Umlenkfeld: ${e.name}s Angriff wird abgelenkt${o===e?' und prallt zurück':' auf '+o.name}!`);hitEnemy(o,n,rangedPlan?.element||'phys',{src:'Umlenkfeld'});continue}
   if(e.heldBy){const al=allyTargetFor(e);if(al){if(!projectilePlan)allyAttacked(c,e,al,1+rnd(20));else clog(e.name+' kann die Fernwaffe nicht frei einsetzen.');continue}}
   if(!projectilePlan&&gCombat2EnemyTactic(e))continue;
   if(!projectilePlan&&!(c.levR>c.round)&&c.g&&!e.charging){if(e.ranged){if(dHero(e)<=1&&gStepAway(e))clog(`${e.name} springt zurück und legt an.`);else if(gRangedHighGround(e))clog(`${e.name} sucht sich eine erhöhte Schussposition.`)}else if(dHero(e)>1&&!rc11Oath){const d0=dHero(e),sp=(e.cond.slowed||e.cond.chilled)?1:2,mv=gMoveEnemyToward(e,sp);/*P2j*/if(mv>0){e.mvR=c.round;if(dHero(e)<d0)e.apR=c.round;if(e.cond.bleeding&&e2On()&&H().echoes.includes('blut_mal')&&e.mvB!==c.round){e.mvB=c.round;e.hp=Math.max(0,e.hp-1);clog(`Blutmal: ${e.name} blutet bei der Bewegung (1).`)}}if(c.wmGuard&&d0>2&&dHero(e)<=2)wmReact(e);if(e.hp<=0)continue;if(!mv){const al=allyTargetFor(e,true);if(al){allyAttacked(c,e,al,1+rnd(20));continue}}if(dHero(e)>1||mv>1){clog(mv?`${e.name} ${dHero(e)>1?'rückt vor':'stürmt heran'}.`:`${e.name} findet keinen Weg zu dir.`);continue}}}
@@ -748,7 +821,7 @@ function enemyTurn(){const c=C(),h=H();spellcraftTurnPreflight(c);combatRun('ene
    if(rangedPlan){if(!npcGearRangedCommit(c,e,rangedPlan))break;clog(e.name+' schießt mit '+IT[rangedPlan.def].n+'.')}
    if(c.decoy>0||(typeof spellcraftDecoys==='function'&&spellcraftDecoys(c)>0)){if(!(typeof spellcraftTakeDecoy==='function'&&spellcraftTakeDecoy(c)))c.decoy--;clog(`${e.name} schlägt nach einem Trugbild von dir.`);continue}if(rc11Oath&&Math.random()<.1){clog(`${e.name} patzt vor Angst.`);continue}if(typeof spellcraftCounterAttack==='function'&&spellcraftCounterAttack(e))continue;if(typeof spellcraftWatch==='function'){spellcraftWatch(c,e,!!e._scPos&&(e._scPos[0]!==e.x||e._scPos[1]!==e.y));if(e.hp<=0)break}const r1=1+rnd(20),r2=1+rnd(20);const scVeilOn=c.scVeil&&!spellcraftInNullzone('hero');if(scVeilOn&&e.ranged){clog(`${e.name} findet dich hinter deinem Schleier nicht.`);continue}const scCamo=typeof spellcraftFormCamo==='function'&&spellcraftFormCamo(c);const scDark=typeof spellcraftShadowAura==='function'&&spellcraftShadowAura(e),scGhost=typeof spellcraftGhostDistracts==='function'&&spellcraftGhostDistracts(e);const roll=e.cond.blinded||scCamo||scVeilOn||scGhost||(scDark&&e.ranged)||typeof vertragStille==='function'&&vertragStille(c,e)?Math.min(r1,r2):r1;if(scCamo)clog(`Schattenpelz: ${e.name} sieht dich kaum.`);const tot=roll+heldAtk(e)-(scDark?2:0)-(e.scDisorient?2:0)-(typeof spellcraftAuraMalus==='function'?spellcraftAuraMalus(e)+spellcraftAuraOn('schild'):0)-Math.max(e.cond.slowed?2:0,e.cond.chilled?1:0)+(c.g&&(gFlankHero(e)||typeof blickFolge==='function'&&blickOffen(e))?2:0)+(c.g&&e.ranged?gHigh(eCells(e),[c.g.h]):0);const ac=AC(m)+(c.buff&&c.buff.r>0?c.buff.ac:0)-(c.acid||0)+gCoverPenalty(e,line)+wmAC(e);
    if(roll!==20&&(roll===1||tot<ac)){cev({k:'emiss',id:e.id});e2('acMiss',{e});if(S.inv.items.some(i=>i.placed&&IT[i.def].k==='schild'))wmShieldXP();gCombat2EnemyHighlight(c,e,'miss');clog(`${e.name} greift an (${tot} gegen RK ${ac}) – verfehlt.`);rc11DuelCounter(e);if(c.counter>0&&e.hp>0){const w=weaponsInBag()[0],fp=typeof spellcraftFormProfile==='function'?spellcraftFormProfile():null;const sm=Math.max(md(fp?rc11EffectiveStat(h,'GES'):h.st.GES),md(rc11EffectiveStat(h,'STR')));hitEnemy(e,(fp?dice(fp.dice,fp.sides):w?dice(IT[w.def].dice[0],IT[w.def].dice[1]):dice(1,4))+sm,'phys',{src:'Riposte'})}continue}
-   const attackDice=projectilePlan?.dice||e.dmg;let dmg=Math.round((dice(attackDice[0]*(roll===20&&!(c.rc11B22Memory>=4&&globalThis.VC_RC11?.activeArmor(S.inv.items,'B22'))?2:1),attackDice[1])+e.db+(e.phase===2?2:0))*(n===2?.7:1));if(c.halve>0)dmg=Math.ceil(dmg/2);let el=rangedPlan?rangedPlan.element:throwPlan?'phys':e.el;if(!projectilePlan&&e.sig==='flammenseele')el='feuer';if(!projectilePlan&&e.sig==='frostherz')el='frost';if(typeof spellcraftInNullzone==='function'&&spellcraftInNullzone(e))el='phys';
+   const attackDice=projectilePlan?.dice||e.dmg;let dmg=Math.round((dice(attackDice[0]*(roll===20&&!(c.rc11B22Memory>=4&&globalThis.VC_RC11?.activeArmor(S.inv.items,'B22'))?2:1),attackDice[1])+e.db+npcGearRumDamage(e,projectilePlan)+(e.phase===2?2:0))*(n===2?.7:1));if(c.halve>0)dmg=Math.ceil(dmg/2);let el=rangedPlan?rangedPlan.element:throwPlan?'phys':e.el;if(!projectilePlan&&e.sig==='flammenseele')el='feuer';if(!projectilePlan&&e.sig==='frostherz')el='frost';if(typeof spellcraftInNullzone==='function'&&spellcraftInNullzone(e))el='phys';
    let wucht=0;if(e.tier==='elite'&&Math.random()<.25){dmg=Math.round(dmg*1.5);wucht=1}dmg=Math.round(dmg*elMult(el,null)*wxMul(el));if(e.ranged&&rolleWeicht(c,e)||heldWeichtAus(c,e,m))continue;if(typeof spellcraftRedirect==='function'&&spellcraftRedirect(e,dmg,el))continue;if(typeof vermBild==='function'&&vermBild(e))continue;const hadSh=(c.shield||0)>0;const got=hurtHero(dmg,el,e,true);gCombat2EnemyHighlight(c,e,got<=0?'blocked':roll===20?'critical':'hit',null,el);e2('struck',{e,el,direct:1,melee:!e.ranged,phys:el==='phys',hadShield:hadSh,n:got});if(!e.ranged&&typeof spellcraftLightContact==='function')spellcraftLightContact(e);if(typeof spellcraftAuraRetaliate==='function')spellcraftAuraRetaliate(e);if(got>0){if(m.thorns&&e.hp>0){e.hp=Math.max(0,e.hp-m.thorns);clog(`Dornen: ${e.name} erleidet ${m.thorns}.${e.hp<=0?' '+e.name+' fällt!':''}`)}fireProcs('struck')}const mirror=c.shield>0&&(c.shieldTr||[]).includes('spiegel');if(rangedPlan&&!mirror)npcGearProjectileHit(e,rangedPlan,got,el);if(wucht){clog(`${e.name} landet einen Wuchtschlag!`);if(!mirror&&got>0)heroCond('stunned',1,e)}clog(`${e.name} trifft${roll===20?' kritisch':''}: ${got} ${EL[el][0]}-Schaden.`);
    if(e.hp>0&&e.sig==='blutdurst'){e.hp=Math.min(e.max,e.hp+2)}
    if(e.sig==='giftzahn'&&Math.random()<.4&&!mirror)heroCond('poisoned',2,e);

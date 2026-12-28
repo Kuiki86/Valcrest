@@ -19,3 +19,6 @@ Physischer NPC-Wurf mit Transfer derselben Item-UID in den Encounter-Bodenzustan
 
 ## Welle 4
 NPC-Fernkampf mit typisiertem Munitionsverbrauch, Nachladezustand, Runenelement, nativer Jäger-Spezialpfeilplanung und Durchschlag-Bolzen-Regel (Arbeitswerte Gruppe B). 129 gezielte Checks, alte Wellen grün. Säurewirkung gegen Spieler, Spieler-/Beuteanbindung und echte Bolzen-/Handarmbrust-Registrierung offen; 21 Gegenstände gesperrt. Siehe RUNTIME_WAVE4.md.
+
+## Welle 5
+NPC-001-Flaschenreaktion mit tatsächlicher erster regulärer Heldenbewegung und einmaligem Besitzverbrauch; nativer enemyTurn-Verbrauch für Blendpulver und Rum mit befristetem RK-/Waffenschaden. 102 gezielte lokale Checks, alte Wellen grün. Rauchzone/STR-Trank, Spawn- und Spieler-/Lootpfad offen. 21 Items weiterhin gesperrt. Siehe RUNTIME_WAVE5.md (inkl. Präzisierung zur nativen Säure-Korrosion).
