@@ -1,0 +1,12 @@
+# Runtime-Welle 1
+Arbeitsauftrag vom 28.12.2026: Entwürfe im Draft technisch weiterentwickeln. Keine Live-Freigabe. Die Werte der Welle stammen aus dem Katalog v2; keine neue NPC-Spawnintegration.
+- 15 neue reguläre IT-Einträge: 14 Nahkampfwaffen plus Buckler. Bestehende Gambeson-Definition wiederverwendet. Native Klassen, Schadenswürfel, Tags, Form, Rotationen, Portdesigns, Seltenheit, Affixe, Socket/Enchant eligibility, RK/Schutz und native Itemansicht durch vorhandene Funktionen. Vorläufig echte Kategorie-Fallbackbilder, keine neuen Grafiken.
+- 16 stabile RCP-IDs als Anhang, bestehende RCP IDs unverändert; MASTERS-Zuordnungen Waffenschmied, Rüstungsschmied, Gewandmeister. Native Handwerksproben/Material-/Wirtschaftslogik unverändert.
+- Reguläre Händler erhalten nach Mindestlevel optional einen weiteren gewöhnlichen Itemslot (30% Vorschlag). Bestehende Hauptpools unverändert; kein generischer Lootpool erweitert.
+- Nur neu definierte Zweihänder sind bei platziertem funktionsfähigem Schild nicht als Waffenangriff oder Waffentechnik wählbar. Kein übergreifendes Hand-Slot-System für alte Waffen; native Grid-Inventarsemantik bleibt bestehen. Kein Schildbonus bei gleichzeitiger Zweihand-Aktion. 
+- 21 Einträge weiterhin gesperrt (runtime-wave1.json). Darunter physische Würfe/Parierdolch, Handarmbrust und Bolzen, Flasche/Tränke/Fallen, Enterhaken, Schlüssel. Nicht mit unvollständiger Mechanik registrieren.
+- NPC-Inventar und actor-neutrale Ausführung, Spawn/Beute, volle Browser/Save/Combat-Regression und echte Individualgrafiken weiterhin offen. A/B dürfen diese Welle erst nach eigener Regression anbinden, nicht stillschweigend ihre Wahrscheinlichkeiten ändern.
+## Geprüft
+node --check für 01-basis, 04-kampf, 05-orte-darstellung, 08-oberflaeche erfolgreich.
+validate.cjs, validate-integration.cjs erfolgreich.
+runtime-wave1.test.cjs: 159 gezielte Checks an extrahierten tatsächlichen nativen Funktionen in Node VM (IT, wclass, shapeOf, RK-Selektor, Waffenlegalität, Angriffsgate, Rezept-/Shop-Register); kein vollständiger Browser-/Spieltest.
