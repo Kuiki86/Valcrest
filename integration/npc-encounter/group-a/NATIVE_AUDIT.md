@@ -24,3 +24,7 @@ Test: `node integration/npc-encounter/group-a/validate-portraits.cjs`; bestehend
 | 010 Paladin | Götterbindung/Opferbereitschaft; 3 % passendes Licht-/Heilig-Echo, einmal pro besiegter Instanz. |
 | 011 Speerkämpfer | Von vorne weder Schub noch Sturmangriff-Verschiebung; Schaden separat, Seiten/Rücken nach normalen Regeln. |
 | 012 Duellant | Rückwärtsschritt nach jedem zweiten Angriff, keine Aktionskosten; keine doppelte Reaktion bei Speichern/Laden. |
+
+
+## Folgeprüfung 28.12.2026
+Die ursprüngliche Bestandsaufnahme oben bleibt historisch erhalten. Die exakten Item- und Handbindungen wurden gegen den ungemergten #454 W15 überprüft: 62/64 Waffenpfade (inkl. unbewaffnet). Details, Grenzen und Reproduktion siehe NATIVE_EQUIPMENT_GATE.md. Keine Freigabe für Laufzeit-Spawns.

@@ -1,6 +1,9 @@
 # Start hier – NPC Encounter 2.0, Gruppe A (NPC-001–012)
 **Eigenständiger Draft-PR, keine Freigabe für main oder Live.** Benutzerwunsch: jede Gegnergruppe A–H erhält einen eigenen PR; keine Arbeit an Gruppe B, bevor ihre Familien einzeln abgenommen wurden. Keine Elite-/Boss-Erweiterung in diesem PR.
 
+## Aktualisierung: native Ausrüstungsprüfung (28.12.2026)
+Siehe NATIVE_EQUIPMENT_GATE.md. Die historischen Pending-Listen unten dokumentieren den ursprünglichen Stand und sind keine aktuelle Fehlteilliste. Maßgeblich für die exakten Waffenbindungen ist die Prüfung gegen #454 W15 (8bdb39af9c10569c720faca2f256bca05e30511a), nicht ein Ersatzname. 62/64 Waffenpfade sind dort registriert und handkompatibel; zwei bleiben gesperrt. Kein Spawn-Hook, keine Freigabe. Die bestätigten Gewichte und bisherigen Designentscheidungen bleiben unverändert.
+
 ## Dateien
 - APPROVED_DESIGN.md: alle 12 bestätigten Familien samt Nutzeränderungen, unverändert aus Sicherung; hat Vorrang bei Konflikten.
 - variants.json: 46 konkret ausgearbeitete Varianten, 64 absolute Waffen-Zuordnungspfade. Alle Varianten erben Familie, Grundwerte und Fähigkeitseffekte. Unterschiedliche Waffen, taktische Prioritäten, Inventar-/Beutevorgaben, Eröffnungsreaktionen und Vorbedingungen. Gewichte der Waffenpfade ergeben je Familie genau 100, Variantengewicht ist deren Summe. Die Prioritäten sind Designschlüssel (keine bereits registrierten JS-Aktionen).

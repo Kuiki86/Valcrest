@@ -1,0 +1,29 @@
+name: NPC Gruppe A contracts
+on:
+  pull_request:
+    paths:
+      - 'integration/npc-encounter/group-a/**'
+      - 'data/app/01-basis.js'
+      - 'data/app/04i-npc-ausruestung.js'
+      - 'integration/squire/jaegerhandwerk.mjs'
+      - '.github/workflows/npc-group-a.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  group-a-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node integration/npc-encounter/group-a/validate.cjs
+          node integration/npc-encounter/group-a/native-equipment-gate.test.cjs
+      - uses: actions/checkout@v4
+        with:
+          ref: 8bdb39af9c10569c720faca2f256bca05e30511a
+          path: equipment-reference
+          persist-credentials: false
+      - run: node integration/npc-encounter/group-a/native-equipment-gate.test.cjs equipment-reference
