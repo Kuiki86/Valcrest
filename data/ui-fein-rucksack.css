@@ -15,7 +15,7 @@ html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout .bag.ruck-gitter{--cs:m
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-gitter>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
 html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout .bag.ruck-gitter .cell{width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;background:none!important;box-shadow:none!important;position:relative;cursor:pointer}
 /* the painted slots: empty, no room for the chosen piece, a bonus waits here */
-html[data-kleid=fein]:not(#x#y#z#w) .ruck-gitter .cell:not(.oc)::before{content:""!important;display:block!important;position:absolute!important;inset:2px;border:0!important;border-radius:0;background:url(../assets/ui_v2/inventory_slot_empty.webp) center/100% 100% no-repeat;transition:filter .15s}
+html[data-kleid=fein]:not(#x#y#z#w) .ruck-gitter .cell:not(.oc)::before{content:""!important;display:block!important;position:absolute!important;inset:2px;border:0!important;border-radius:16%;background:url(../assets/ui_v2/inventory_slot_empty.webp) center/100% 100% no-repeat;transition:filter .15s}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-gitter .cell.frei::before{filter:brightness(1.45) saturate(1.15)}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-gitter .cell.vc-place-blocked::before{background-image:url(../assets/ui_v2/imported/filigran-qa2/slot_blocked.webp);opacity:.75}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-gitter .cell.vc-synergy-target:not(.oc)::before{background-image:url(../assets/ui_v2/imported/filigran-qa2/slot_synergy.webp);filter:none}
@@ -43,12 +43,13 @@ html[data-kleid=fein]:not(#x#y#z#w) .ruck-leise svg{width:13px!important;height:
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile button.ruck-leise:is(:hover,:active){color:var(--gold)!important}
 /* on the ground a piece lies small in its true shape; picked up it grows to full size, over the ground it shrinks again */
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-boden{--cs:min(calc(100cqw/var(--cols)),86px);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:44px;touch-action:pan-y}
+html[data-kleid=fein]:not(#x#y#z#w) .ruck-boden:empty{min-height:14px}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-boden .it{min-width:44px!important;min-height:44px!important;width:auto!important;justify-content:center}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-boden .it svg{display:block;width:calc(var(--cs)*var(--w)*.38)!important;height:calc(var(--cs)*var(--h)*.38)!important;overflow:visible}
 html[data-kleid=fein]:not(#x#y#z#w) :is(.ruck-boden,.vc-inv-fold .ground) .it:not(.opt){display:flex!important;flex-direction:column;align-items:center;gap:5px;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;min-width:0;font:500 11.5px/1.25 Inter,sans-serif!important;color:#c9d6d2!important;text-align:center;white-space:normal!important;hyphens:auto;overflow-wrap:break-word}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-tipp{margin:12px 0 0!important;font-size:12.5px;color:var(--mute)}
 /* bonuses and clothes: one line each, open on demand */
-html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout+.vc-inv-fold,html[data-kleid=fein]:not(#x#y#z#w) .ruck-falte{border-top:1px solid var(--linie)!important;background:none!important;margin:0!important;padding:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout+.vc-inv-fold,html[data-kleid=fein]:not(#x#y#z#w) .ruck-falte{border:0!important;border-radius:0!important;border-top:1px solid var(--linie)!important;background:none!important;margin:0!important;padding:0!important}
 html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout:has(.ruck){margin-bottom:0!important;padding-bottom:0!important}
 html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout+.vc-inv-fold>summary,html[data-kleid=fein]:not(#x#y#z#w) .ruck-falte>summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:0!important;font:500 14px Inter,sans-serif!important;color:#e6ece7!important;background:none!important;border:0!important;letter-spacing:0;list-style:none}
 /* the crystal divider of the hero page sets the bonuses apart */
@@ -78,3 +79,7 @@ html[data-kleid=fein]:not(#x#y#z#w) .vc-owned-item .card>.row:first-of-type>span
 @media(prefers-reduced-motion:no-preference){.ruck-teil.sitzt .ruck-linie{animation:ruck-sitzt .45s ease-out}@keyframes ruck-sitzt{0%{stroke:#fff6d8;stroke-width:3.4px;filter:drop-shadow(0 0 9px #ffe19a)}}}
 @media(prefers-reduced-motion:reduce){html[data-kleid=fein] #ruckLeiste{transition:none!important}.ruck-geist svg{transition:none}}
 @media(forced-colors:active){.ruck-teil.an .ruck-linie{stroke:Highlight}}
+/* hero page: no second panel behind the bag, both lines start at the same edge, a tapped line needs no blue frame */
+html[data-kleid=fein]:not(#x#y#z#w) .hsec>.vc-inventory-layout{background:none!important;padding-inline:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vc-inv-fold>summary:focus-visible{outline:1px solid #e4cc98!important;outline-offset:-1px;border-radius:4px!important}
+@media(pointer:coarse){html[data-kleid=fein]:not(#x#y#z#w) .vc-inv-fold>summary:focus-visible{outline:0!important;color:var(--gold)!important}}
