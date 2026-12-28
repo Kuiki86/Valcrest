@@ -35,7 +35,10 @@ html[data-kleid=fein]:not(#x#y#z#w) .ruck-rest{box-sizing:border-box;margin-top:
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-rest.ziel{background:#1a4a4f99;box-shadow:0 0 0 1px #7af0e0,0 0 14px #47d6c455}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile h3{margin:0!important;white-space:nowrap;font-size:16px!important}html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile h3 span{font:500 13px Inter,sans-serif;color:var(--mute);margin-left:4px}
-html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile button{margin:0!important;padding-inline:14px!important}
+/* tidying is a side matter: quiet words, no button of gold */
+html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile button.ruck-leise{display:inline-flex!important;align-items:center;gap:6px;width:auto!important;min-height:44px!important;margin:0 -4px 0 0!important;padding:0 4px!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;color:var(--mute)!important;font:500 12.5px Inter,sans-serif!important;letter-spacing:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) .ruck-leise svg{width:13px!important;height:13px!important;flex:none;fill:none;stroke:var(--gold);stroke-width:1.1;opacity:.8}
+html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile button.ruck-leise:is(:hover,:active){color:var(--gold)!important}
 /* on the ground a piece lies small in its true shape; picked up it grows to full size, over the ground it shrinks again */
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-boden{--cs:min(calc(100cqw/var(--cols)),86px);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:44px;touch-action:pan-y}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-boden .it{min-width:44px!important;min-height:44px!important;width:auto!important;justify-content:center}
