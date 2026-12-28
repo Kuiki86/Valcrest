@@ -203,7 +203,8 @@ html[data-kleid=fein]:not(#x#y#z#w) .vc-card .vc-por-in{background-color:transpa
 html[data-kleid=fein]:not(#x#y#z#w) .vc-card .vc-por{position:relative}
 html[data-kleid=fein]:not(#x#y#z#w) .vc-card .vc-por:not(.opt)::before{content:""!important;display:block!important;opacity:1!important;position:absolute!important;inset:2px!important;width:auto!important;height:auto!important;border:0!important;pointer-events:none;clip-path:var(--clip)!important;background:radial-gradient(75% 80% at 6% 24%,#a8622ab0,transparent),radial-gradient(80% 85% at 96% 28%,#2a7f9eb0,transparent),#0b1d22!important}
 html[data-kleid=fein]:not(#x#y#z#w) .vc-card .vc-por-in{position:relative;z-index:1}
-/* 18+: the calm petrol of Valcrest behind the words, the picture still shines through a little */
-html[data-kleid=fein]:not(#x#y#z#w) .story .ent.fsk{background:linear-gradient(165deg,#0f3a40d9,#0a262cd1)!important;border:0!important;border-left:2px solid #4fb9b4!important;border-radius:0!important;padding:14px 14px 16px!important;margin:12px 0!important}
-html[data-kleid=fein]:not(#x#y#z#w) .card.fsk-bar{background:linear-gradient(165deg,#0f3a40e6,#0a262ce0)!important;border:0!important;border-top:1px solid #4fb9b480!important;padding:14px!important;margin:12px 0!important}
-html[data-kleid=fein]:not(#x#y#z#w) .fsk-tag{color:#9fdcd6!important}
+/* Story narration: calm translucent petrol; 18+ entries and scene bar: wine red. */
+html[data-kleid=fein]:not(#x#y#z#w) .story .ent.dm{background:linear-gradient(165deg,#0f3a40d9,#0a262cd1)!important;border:0!important;border-left:2px solid #4fb9b4!important;border-radius:0!important;padding:14px 14px 16px!important;margin:12px 0!important}
+html[data-kleid=fein]:not(#x#y#z#w) .story .ent.fsk{background:linear-gradient(165deg,#5e1027d9,#3a0a1ad1)!important;border:0!important;border-left:2px solid #a8405c!important;border-radius:0!important;padding:14px 14px 16px!important;margin:12px 0!important}
+html[data-kleid=fein]:not(#x#y#z#w) .card.fsk-bar{background:linear-gradient(165deg,#4a0e20e6,#2c0915e0)!important;border:0!important;border-top:1px solid #a8405c80!important;padding:14px!important;margin:12px 0!important}
+html[data-kleid=fein]:not(#x#y#z#w) .fsk-tag{color:#ffc2d0!important}
