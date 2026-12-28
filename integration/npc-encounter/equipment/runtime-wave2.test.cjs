@@ -1,0 +1,31 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../../..');
+const basis=fs.readFileSync(path.join(root,'data/app/01-basis.js'),'utf8'),combat=fs.readFileSync(path.join(root,'data/app/04-kampf.js'),'utf8');
+const range=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i);assert(i>=0&&j>i);return s.slice(i,j)};
+const context=vm.createContext({});vm.runInContext(range(basis,'const IT={','/* Icons: game-icons.net')+'\n'+range(combat,'const NPC_GEAR_LEGACY_HANDS=','function mkEnemy(e)')+'\n globalThis.api={IT,npcGearInit,npcGearApply,npcGearValid,npcGearHands,npcGearAmmoRule};',context);
+const E=context.api,copy=x=>JSON.parse(JSON.stringify(x));
+let count=0;const eq=(a,b)=>{assert.deepEqual(copy(a),copy(b));count++},ok=(a,v=true)=>{assert.equal(a,v);count++};
+const item=(uid,def,units)=>({uid,def,rar:0,rot:0,placed:false,bonus:{dmg:0,ac:0},...(units===undefined?{}:{units})});
+const act=(actor,kind,extra={})=>E.npcGearApply(actor,{revision:actor.npcGear.revision,kind,...extra});
+const actor=(id='a')=>({id,hp:12});
+let a=actor(),b=actor('b'),items=[item('w','kurzbogen'),item('ammo','pfeile',2),item('rune','kugel_feuer',2),item('s','buckler'),item('d','dolch'),item('pot','heiltrank')];
+ok(E.npcGearInit(a,items,{main:'w',off:null,armor:null}));ok(E.npcGearInit(b,items,{main:'w',off:null,armor:null}));
+ok(E.npcGearInit(a,items),false);ok(E.npcGearInit(actor(),[item('x','invented')]),false);ok(E.npcGearInit(actor(),[item('x','pfeile')]),false);ok(E.npcGearInit(actor(),[item('x','pfeile',0)]),false);ok(E.npcGearInit(actor(),[item('x','pfeile',1.5)]),false);ok(E.npcGearInit(actor(),[item('x','dolch'),item('x','kurzschwert')]),false);
+let cyclic=[];cyclic.push(cyclic);ok(E.npcGearInit(actor(),cyclic),false);
+let prior=copy(a.npcGear);ok(act(a,'equip',{slot:'off',uid:'s'}).ok,false);eq(a.npcGear,prior);
+ok(act(a,'shot',{weapon:'w',ammo:'rune'}).ok,false);eq(a.npcGear,prior);
+ok(act(a,'reload',{weapon:'w',ammo:'ammo'}).ok,false);
+let r=act(a,'shot',{weapon:'w',ammo:'ammo'});ok(r.ok);eq(r.ammoDef,'pfeile');eq(a.npcGear.items.find(x=>x.uid==='ammo').units,1);eq(b.npcGear.items.find(x=>x.uid==='ammo').units,2);eq(items[1].units,2);
+ok(E.npcGearApply(a,{kind:'shot',revision:0,weapon:'w',ammo:'ammo'}).ok,false);
+a=copy(a);ok(act(a,'shot',{weapon:'w',ammo:'ammo'}).ok);ok(a.npcGear.items.some(x=>x.uid==='ammo'),false);ok(act(a,'shot',{weapon:'w',ammo:'ammo'}).ok,false);
+ok(act(a,'equip',{slot:'main',uid:'d'}).ok);ok(act(a,'equip',{slot:'off',uid:'s'}).ok);ok(act(a,'equip',{slot:'off',uid:'d'}).ok,false);
+ok(act(a,'consume',{uid:'pot'}).ok);ok(act(a,'consume',{uid:'pot'}).ok,false);
+ok(act(a,'claim-defeated',{outcome:'defeated'}).ok,false);a.hp=null;ok(act(a,'claim-defeated',{outcome:'defeated'}).ok,false);a.hp=0;ok(act(a,'claim-defeated',{outcome:'fled'}).ok,false);
+const claim=act(a,'claim-defeated',{outcome:'defeated'});ok(claim.ok);eq(claim.items.map(x=>x.uid).sort(),['d','rune','s','w']);ok(E.npcGearValid(a.npcGear));ok(act(a,'claim-defeated',{outcome:'defeated'}).ok,false);a=copy(a);ok(act(a,'claim-defeated',{outcome:'defeated'}).ok,false);
+let p=actor('p');ok(E.npcGearInit(p,[item('p','pistole'),item('x','pfeile',5),item('y','kugel_frost',1)],{main:'p',off:null,armor:null}));ok(act(p,'shot',{weapon:'p',ammo:'x'}).ok,false);ok(act(p,'shot',{weapon:'p',ammo:'y'}).ok);ok(act(p,'shot',{weapon:'p',ammo:'y'}).ok,false);
+// Crossbow does NOT accept legacy arrows, and future item IDs remain disabled in production.
+let c=actor('c');ok(E.npcGearInit(c,[item('c','armbrust'),item('a','pfeile',2)],{main:'c',off:null,armor:null}));ok(act(c,'reload',{weapon:'c',ammo:'a'}).ok,false);ok(Object.hasOwn(E.IT,'bolzen'),false);ok(Object.hasOwn(E.IT,'handarmbrust'),false);
+// Non-production fixture: test reload state machine before approving/registering bolzen.
+E.IT.bolzen={k:'munition'};c=actor('c');ok(E.npcGearInit(c,[item('c','armbrust'),item('a','bolzen',2)],{main:'c',off:null,armor:null}));ok(act(c,'shot',{weapon:'c',ammo:'a'}).ok,false);ok(act(c,'reload',{weapon:'c',ammo:'a'}).ok);eq(c.npcGear.items[1].units,2);ok(act(c,'reload',{weapon:'c',ammo:'a'}).ok,false);c=copy(c);ok(act(c,'shot',{weapon:'c',ammo:'a'}).ok);eq(c.npcGear.items[1].units,1);ok(act(c,'shot',{weapon:'c',ammo:'a'}).ok,false);ok(act(c,'reload',{weapon:'c',ammo:'a'}).ok);ok(act(c,'shot',{weapon:'c',ammo:'a'}).ok);ok(c.npcGear.items.some(x=>x.uid==='a'),false);ok(E.npcGearValid(c.npcGear));delete E.IT.bolzen;
+console.log(JSON.stringify({checks:count,scope:'native actor-local inventory operations extracted from 04-kampf.js; bolzen fixture only; no native combat dispatch, UI, save host or loot award'},null,2));

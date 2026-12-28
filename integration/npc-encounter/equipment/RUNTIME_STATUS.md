@@ -10,3 +10,6 @@ Arbeitsauftrag vom 28.12.2026: Entwürfe im Draft technisch weiterentwickeln. Ke
 node --check für 01-basis, 04-kampf, 05-orte-darstellung, 08-oberflaeche erfolgreich.
 validate.cjs, validate-integration.cjs erfolgreich.
 runtime-wave1.test.cjs: 159 gezielte Checks an extrahierten tatsächlichen nativen Funktionen in Node VM (IT, wclass, shapeOf, RK-Selektor, Waffenlegalität, Angriffsgate, Rezept-/Shop-Register); kein vollständiger Browser-/Spieltest.
+
+## Welle 2 (28.12.2026)
+Actor-lokaler Equipment-/Munitions-/Ladezustandsvertrag in 04-kampf.js; 56 gezielte Checks. Siehe RUNTIME_WAVE2.md für Implementierung, Integrationsreihenfolge und Sperren. Kein NPC-Spawn oder Angriff/Beute-Dispatch aktiviert; 21 Gegenstände weiter gesperrt.

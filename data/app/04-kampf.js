@@ -231,6 +231,88 @@ function bagSync(){if(!S||!S.inv||!S.hero)return;const i=S.inv,h=H(),strB=Math.f
 /* ============ Kampf ============ */
 const UNDEAD_RE=/skelett|untot|ghul|zombie|wiedergänger|mumie/i;const isUndead=e=>!!(e&&e.undead);
 const hexMods=()=>S.inv.items.some(i=>i.placed&&(IT[i.def].tags||[]).includes('Hextech'));
+// NPC-EQUIPMENT v2: actor-local inventory lifecycle. Call only after native host
+// legality/action-budget approval. No RNG, damage, player globals or item minting.
+const NPC_GEAR_LEGACY_HANDS=Object.freeze({dolch:1,kurzschwert:1,langschwert:1,streitaxt:1,hammer:2,speer:1,peitsche:1,stab:2,zauberstab:1,kurzbogen:2,armbrust:2,pistole:1,revolver:1,gewehr:2,kanone:2});
+const NPC_GEAR_RUNES=Object.freeze(['kugel_feuer','kugel_frost','kugel_blitz','kugel_schatten']);
+function npcGearHands(id){const d=IT[id];if(!d)return null;if(d.k==='schild')return 1;if(d.k!=='waffe')return null;const n=d.npcEquipment?.hands??NPC_GEAR_LEGACY_HANDS[id];return n===1||n===2?n:null;}
+function npcGearAmmoRule(id){
+ const d=IT[id];if(!d||d.k!=='waffe'||!d.ammo)return null;
+ if(id==='kurzbogen')return {ids:['pfeile'],reload:false};
+ if(id==='armbrust'||id==='handarmbrust')return {ids:['bolzen'],reload:true};
+ if(['pistole','revolver','gewehr','kanone'].includes(id))return {ids:NPC_GEAR_RUNES,reload:false};
+ return null; // other/legendary weapons need explicit policy, no loose tag match
+}
+function npcGearClone(x){return JSON.parse(JSON.stringify(x));}
+function npcGearValid(state){
+ if(!state||state.schema!==1||typeof state.owner!=='string'||!state.owner||!Number.isSafeInteger(state.revision)||state.revision<0||typeof state.claimed!=='boolean'||!Array.isArray(state.items)||!state.slots||!Array.isArray(state.loaded))return false;
+ const seen=new Set(),by=new Map();
+ for(const x of state.items){
+  if(!x||typeof x.uid!=='string'||!x.uid||seen.has(x.uid)||typeof x.def!=='string'||!Object.hasOwn(IT,x.def))return false;
+  const d=IT[x.def];seen.add(x.uid);by.set(x.uid,x);
+  if(d.k==='munition'){if(!Number.isSafeInteger(x.units)||x.units<1)return false;}
+  else if(x.units!==undefined)return false;
+ }
+ const {main,off,armor}=state.slots;
+ if(Object.keys(state.slots).sort().join(',')!=='armor,main,off')return false;
+ const equipped=[main,off,armor].filter(x=>x!==null);if(new Set(equipped).size!==equipped.length||equipped.some(x=>!by.has(x)||by.get(x).dur===0))return false;
+ const m=main===null?null:by.get(main),o=off===null?null:by.get(off),a=armor===null?null:by.get(armor);
+ if(m&&(IT[m.def].k!=='waffe'||!npcGearHands(m.def)))return false;
+ if(o&&(!['waffe','schild'].includes(IT[o.def].k)||npcGearHands(o.def)!==1))return false;
+ if(m&&npcGearHands(m.def)===2&&o)return false;
+ if(a&&IT[a.def].k!=='ruestung')return false;
+ const loaded=new Set();
+ for(const x of state.loaded){
+  if(!x||!by.has(x.weapon)||!by.has(x.ammo)||loaded.has(x.weapon))return false;
+  const rule=npcGearAmmoRule(by.get(x.weapon).def);
+  if(!rule?.reload||!rule.ids.includes(by.get(x.ammo).def))return false;
+  loaded.add(x.weapon);
+ }
+ for(const x of state.items)if(IT[x.def].k==='munition'&&state.loaded.filter(l=>l.ammo===x.uid).length>x.units)return false;
+ return !state.claimed||(!state.items.length&&!state.loaded.length&&!equipped.length);
+}
+function npcGearInit(actor,items,slots={main:null,off:null,armor:null}){
+ if(!actor||typeof actor.id!=='string'||!actor.id||actor.npcGear!==undefined||!Array.isArray(items))return false;
+ let state;try{state={schema:1,owner:actor.id,revision:0,claimed:false,items:npcGearClone(items),slots:npcGearClone(slots),loaded:[]};}catch{return false;}
+ if(!npcGearValid(state))return false;actor.npcGear=state;return true;
+}
+function npcGearApply(actor,intent){
+ const old=actor?.npcGear;
+ if(!npcGearValid(old)||old.owner!==actor.id||old.claimed||!intent||intent.revision!==old.revision||old.revision===Number.MAX_SAFE_INTEGER)return {ok:false,reason:'state'};
+ const s=npcGearClone(old), find=id=>s.items.find(x=>x.uid===id), active=id=>s.slots.main===id||s.slots.off===id;
+ const held=id=>s.loaded.filter(x=>x.ammo===id).length;
+ const free=x=>x.units-held(x.uid);
+ const removeOne=x=>{x.units--;if(x.units===0)s.items=s.items.filter(i=>i.uid!==x.uid);};
+ let result={};
+ if(intent.kind==='equip'){
+  if(!['main','off','armor'].includes(intent.slot)||!(intent.uid===null||find(intent.uid)))return {ok:false,reason:'slot'};
+  if(s.slots[intent.slot]===intent.uid)return {ok:false,reason:'no-change'};
+  s.slots[intent.slot]=intent.uid;
+ }else if(intent.kind==='reload'||intent.kind==='shot'){
+  const w=find(intent.weapon),a=find(intent.ammo),rule=w&&npcGearAmmoRule(w.def);
+  if(!w||!a||!active(w.uid)||!rule||!rule.ids.includes(a.def)||IT[a.def].k!=='munition')return {ok:false,reason:'ammo-compatible'};
+  const l=s.loaded.find(x=>x.weapon===w.uid);
+  if(intent.kind==='reload'){
+   if(!rule.reload||l||free(a)<1)return {ok:false,reason:'reload'};
+   s.loaded.push({weapon:w.uid,ammo:a.uid});
+  }else{
+   if(rule.reload){if(!l||l.ammo!==a.uid)return {ok:false,reason:'not-loaded'};s.loaded=s.loaded.filter(x=>x.weapon!==w.uid);}
+   else if(free(a)<1)return {ok:false,reason:'empty'};
+   result={ammoDef:a.def,ammoUid:a.uid};removeOne(a);
+  }
+ }else if(intent.kind==='consume'){
+  const x=find(intent.uid);if(!x||IT[x.def].k!=='trank'||s.loaded.some(l=>l.ammo===x.uid||l.weapon===x.uid))return {ok:false,reason:'consumable'};
+  s.items=s.items.filter(i=>i.uid!==x.uid);result={item:x};
+ }else if(intent.kind==='claim-defeated'){
+  // Host must award result.items transactionally; never roll replacement equipment.
+  if(!Number.isFinite(actor.hp)||actor.hp>0||intent.outcome!=='defeated')return {ok:false,reason:'not-defeated'};
+  result={items:s.items};s.items=[];s.loaded=[];s.slots={main:null,off:null,armor:null};s.claimed=true;
+ }else return {ok:false,reason:'unknown-action'};
+ s.revision++;
+ if(!npcGearValid(s))return {ok:false,reason:'illegal-state'};
+ actor.npcGear=s;return {ok:true,revision:s.revision,...result};
+}
+
 function mkEnemy(e){const L=clamp(Math.round(num(e.level,H().level)),1,H().level+(e.tier==='boss'?2:1));const tier=['normal','elite','boss'].includes(e.tier)?e.tier:'normal';const mult={normal:1,elite:1.6,boss:2.6}[tier];const hp=Math.round((6+L*3)*mult);
  return{id:uid(),name:String(e.name||'Gegner').slice(0,40),ranged:!!e.fernkampf,darkvision:e.darkvision===true||(e.darkvision!==false&&e.element==='schatten'),tier,el:EL[e.element]?e.element:'phys',L,hp,max:hp,ac:11+Math.floor(L/3)+(tier==='elite'?1:tier==='boss'?2:0),atk:2+Math.floor(L/3)+(tier!=='normal'?1:0),dmg:[1+Math.floor(L/6)+(tier==='boss'?1:0),(tier==='normal'?(L<3?4:6):tier==='boss'&&L<5?6:8)],db:Math.floor(L/3),role:ROLES[e.rolle]?e.rolle:autoRole(e.name,tier),boss:bossKey(e,tier),cond:{},sig:tier!=='normal'?pickSig(EL[e.element]?e.element:'phys',tier):null,phase:1,/*B1*/shield:clamp(Math.round(num(e.schild,0)),0,10+L*3),undead:!!e.untot||UNDEAD_RE.test(String(e.name||'')),construct:spellcraftEnemyConstruct(e),hearing:spellcraftEnemyHears(e),desc:String(e.desc||''),veil:e.veil&&VEILN[e.veil.type]?{type:e.veil.type,level:clamp(Math.round(num(e.veil.level,1)),1,5)}:null}}
 function rc11CombatLighting(value){return {dark:value==='dark',spellPenaltyPct:value==='dark'?10:0};}
