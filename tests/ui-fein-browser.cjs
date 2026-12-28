@@ -33,6 +33,27 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
  // start page: a fine golden line around "Fortsetzen", not a second button; names keep their words; normal narration lies on petrol; 18+ text and scene bar lie on wine red
  const st=await p.evaluate(()=>{const s0=S,w0=innerWidth;S.log=[{who:'dm',text:'Die Reise beginnt.'},{who:'fsk',ai:'horde',text:'Ein ruhiger Abend am Feuer.'}];U.view='story';render();const normal=getComputedStyle(document.querySelector('.ent.dm')).backgroundImage,grund=getComputedStyle(document.querySelector('.ent.fsk')).backgroundImage;const bar=document.createElement('div');bar.className='card fsk-bar';document.body.append(bar);const barGrund=getComputedStyle(bar).backgroundImage;bar.remove();const d=document.createElement('main');d.className='vc-title';d.innerHTML='<section class="vc-slots">'+slotCard(1,{name:'Rhea Silberbach',cls:'Magierin',lv:1,day:2,loc:'Arkanum',fig:'char_basis_w2'})+'</section>';document.body.append(d);const b=d.querySelector('.vc-gold'),l=getComputedStyle(b,'::before'),n=d.querySelector('.vc-name'),wort=t=>{const r=document.createRange(),i=n.textContent.indexOf(t);r.setStart(n.firstChild,i);r.setEnd(n.firstChild,i+t.length);return r.getClientRects().length};const o={rahmen:getComputedStyle(b).borderImageSource,linie:l.display+' '+/evenodd/.test(l.clipPath),worte:[wort('Rhea'),wort('Silberbach')],petrol:/rgba\(15, 58, 64/.test(normal),weinrot:/rgba\(94, 16, 39/.test(grund),szene:/rgba\(74, 14, 32/.test(barGrund)};d.remove();return o});
  A.deepEqual(st,{rahmen:'none',linie:'block true',worte:[1,1],petrol:true,weinrot:true,szene:true});
+ // Narration and portrait refinements: both mobile and wide viewport, plus no leakage into standard dress.
+ for(const width of [390,1280]){
+  await p.setViewportSize({width,height:844});
+  const styles=await p.evaluate(()=>{
+   const dm=document.querySelector('.story .ent.dm'),fsk=document.querySelector('.story .ent.fsk'),root=document.documentElement;
+   const voice=document.createElement('p');voice.className='txt voice';const holder=document.createElement('div');holder.className='txt';holder.append(voice);dm.append(holder);
+   const getVoice=()=>{const v=getComputedStyle(voice);return [v.borderLeftWidth,v.borderLeftColor,v.backgroundColor,v.borderRadius]};
+   const frame=e=>{const s=getComputedStyle(e);return {widths:[s.borderTopWidth,s.borderRightWidth,s.borderBottomWidth,s.borderLeftWidth],style:[s.borderTopStyle,s.borderRightStyle,s.borderBottomStyle,s.borderLeftStyle],colors:[s.borderTopColor,s.borderRightColor,s.borderBottomColor,s.borderLeftColor],radius:s.borderTopLeftRadius,image:s.borderImageSource}};
+   const normal=frame(dm),adult=frame(fsk),petrol=getComputedStyle(dm).backgroundImage,spoken=getVoice();
+   const d=document.createElement('main');d.className='vc-title';d.innerHTML='<section class="vc-slots">'+slotCard(1,{name:'Rhea Silberbach',cls:'Magierin',lv:1,day:2,loc:'Arkanum',fig:'char_basis_w2'})+'</section>';document.body.append(d);
+   const portrait=d.querySelector('.vc-por:not(.opt)'),character=portrait.querySelector('.vc-por-in'),glow=getComputedStyle(portrait,'::before');
+   const mask=glow.getPropertyValue('mask-image')||glow.getPropertyValue('-webkit-mask-image');
+   const out={normal,adult,petrol:petrol.includes('rgba(15, 58, 64, 0.6)')&&petrol.includes('rgba(10, 38, 44, 0.6)'),glow:glow.opacity,feather:mask.includes('radial-gradient')&&mask.includes('100%'),character:getComputedStyle(character).opacity,portrait:getComputedStyle(portrait).opacity};
+   const prev=root.dataset.kleid;delete root.dataset.kleid;
+   out.standardNotFramed=frame(dm).radius!=='8px';out.standardWine=getComputedStyle(fsk).backgroundImage.includes('94, 16, 39');out.voiceUnchanged=JSON.stringify(getVoice())===JSON.stringify(spoken);
+   root.dataset.kleid=prev;holder.remove();d.remove();return out;
+  });
+  const expectedFrame={widths:['1px','1px','1px','1px'],style:['solid','solid','solid','solid'],colors:['rgb(225, 196, 139)','rgb(177, 152, 98)','rgb(128, 103, 62)','rgb(197, 170, 114)'],radius:'8px',image:'none'};
+  A.deepEqual(styles,{normal:expectedFrame,adult:expectedFrame,petrol:true,glow:'0.4',feather:true,character:'1',portrait:'1',standardNotFramed:true,standardWine:true,voiceUnchanged:true},width+'px');
+ }
+ await p.setViewportSize({width:390,height:844});
  // vibration: patterns follow the sounds, the switch silences them, a pin rattles
  const kann=await p.evaluate(()=>fuehlKann());A.equal(kann,true);
  A.deepEqual(await p.evaluate(()=>{__v.length=0;SFX.hurt();SFX.win();const a=JSON.stringify(__v);kleidMerk('fuehl','0');__v.length=0;SFX.hurt();const b=__v.length;kleidMerk('fuehl','1');return[a,b]}),['[[45,30,25],[20,60,20,60,70]]',0]);
