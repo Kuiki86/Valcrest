@@ -173,9 +173,28 @@ function heldWeichtAus(c,e,m,kraft){if(!m.dodge||Math.random()*100>=m.dodge)retu
  else{gCombat2EnemyHighlight(c,e,'dodge');clog(`Du weichst ${e.name} geschickt aus.`)}
  e2('dodge',{e,melee:!e.ranged});if(m.retal&&!c.retU){c.retU=1;c.retB=m.retal}return true}
 function gOpp(e){if(npcGearThrowEquipped(e)||npcGearRangedWeapon(e)||e.npcThrowAwaitingWeapon)return;const h=H(),m=M(),c=C();const r=1+rnd(20),tot=r+heldAtk(e),ac=AC(m)+(c.buff&&c.buff.r>0?c.buff.ac:0);if(r!==20&&(r===1||tot<ac)){cev({k:'emiss',id:e.id});e2('acMiss',{e});if(S.inv.items.some(i=>i.placed&&IT[i.def].k==='schild'))wmShieldXP();clog(`Gelegenheitsangriff von ${e.name} – verfehlt (${tot} gegen RK ${ac}).`);rc11DuelCounter(e);return}const got=hurtHero(dice(e.dmg[0],e.dmg[1])+e.db+npcGearRumDamage(e),e.el,e,true);clog(`Gelegenheitsangriff! ${e.name} trifft dich beim Rückzug: ${got} Schaden.`)}
-function rc11MoveBudget(){if(C()?.schleich)return 99;const c=C(),rc=globalThis.VC_RC11,b=(c?.rc11MoveBonus||0)+(typeof spellcraftMoveBonus==='function'?spellcraftMoveBonus():0)+(typeof echoMove==='function'?echoMove():0);return rc?.c04MovePlan({active:rc.activeArmor(S.inv.items,'C04'),moved:!!c?.moved,used:!!c?.rc11C04Used,start:!!c?.rc11C04Start,bonus:b,wind:rc.activeArmor(S.inv.items,'B11')&&!c?.rc11B11Move,slowed:!!H().hc?.slowed}).budget??(c?.moved?0:Math.max(1,2+b-(H().hc?.slowed?1:0)));}
-function gHeroMove(x,y,quiet){if(C()?.schleich)return schleichGeh(x,y);const c=C(),[ox,oy]=c.g.h,rc=globalThis.VC_RC11;const paths={},cost=gReach(ox,oy,rc11MoveBudget(),'hero',paths)[gk(x,y)];if(cost==null||cost<=0)return false;const extra=!!c.moved;if(extra){c.rc11C04Used=true;clog('Sanduhr: zusätzliches Bewegungsfeld.');}const p=rc?.windMovePlan({active:!extra&&rc.activeArmor(S.inv.items,'B11'),used:!!c.rc11B11Move,bonus:(c.rc11MoveBonus||0)+(c.rc11C04Start?1:0)+(typeof spellcraftMoveBonus==='function'?spellcraftMoveBonus():0)+(typeof echoMove==='function'?echoMove():0),base:2-(H().hc?.slowed?1:0),distance:cost,legal:true});if(p?.consume){c.rc11B11Move=true;clog('Schleier der vier Winde: zusätzliches Bewegungsfeld.');}if(!extra){c.rc11MoveBonus=0;c.rc11C04Start=false;}c.moved=1;if(cost!=null&&cheb(ox,oy,x,y)>=2){c.rc11MovedTwo=true;if(rc?.activeArmor(S.inv.items,'A07'))c.rc11A07Ready=true;}const adj0=alive().filter(e=>!e.ranged&&dHero(e)<=1&&!e.cond.stunned&&!e.cond.frozen);c.g.h=[x,y];if(typeof spellcraftWardMove==='function'){let from=[ox,oy];for(const dest of paths[gk(x,y)]??[[x,y]]){spellcraftWardMove(c,'friendly',from,dest,1,'hero');from=dest}}if(typeof blickFolge==='function'){const w=[[ox,oy],...(paths[gk(x,y)]||[[x,y]])],v=w.at(-2),z=w.at(-1);blickHeld(c,[2*z[0]-v[0],2*z[1]-v[1]])}npcGearBottleOpening(c);npcGearTrapOnHeroPath(c,paths[gk(x,y)]??[[x,y]]);for(const e of adj0)if(dHero(e)>1&&H().hp>0)gOpp(e);if(typeof blickFolge==='function')blickFolge(c);
- if(c.g.cp){const n=gNb(x,y).filter(([a,b])=>gFree(a,b,'cp')).sort((p,q)=>cheb(p[0],p[1],c.g.cp[0],c.g.cp[1])-cheb(q[0],q[1],c.g.cp[0],c.g.cp[1]))[0];if(n){const from=c.g.cp;c.g.cp=n;if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',from,n)}}
+function rc11MoveBudget(){if(C()?.scRooted>0)return 0;if(C()?.schleich)return 99;const c=C(),rc=globalThis.VC_RC11,b=(c?.rc11MoveBonus||0)+(typeof spellcraftMoveBonus==='function'?spellcraftMoveBonus():0)+(typeof echoMove==='function'?echoMove():0);return rc?.c04MovePlan({active:rc.activeArmor(S.inv.items,'C04'),moved:!!c?.moved,used:!!c?.rc11C04Used,start:!!c?.rc11C04Start,bonus:b,wind:rc.activeArmor(S.inv.items,'B11')&&!c?.rc11B11Move,slowed:!!H().hc?.slowed}).budget??(c?.moved?0:Math.max(1,2+b-(H().hc?.slowed?1:0)));}
+function gHeroMove(x,y,quiet){if(C()?.scRooted>0)return false;if(C()?.schleich)return schleichGeh(x,y);const c=C(),[ox,oy]=c.g.h,rc=globalThis.VC_RC11;const paths={},cost=gReach(ox,oy,rc11MoveBudget(),'hero',paths)[gk(x,y)];if(cost==null||cost<=0)return false;const extra=!!c.moved;if(extra){c.rc11C04Used=true;clog('Sanduhr: zusätzliches Bewegungsfeld.');}const p=rc?.windMovePlan({active:!extra&&rc.activeArmor(S.inv.items,'B11'),used:!!c.rc11B11Move,bonus:(c.rc11MoveBonus||0)+(c.rc11C04Start?1:0)+(typeof spellcraftMoveBonus==='function'?spellcraftMoveBonus():0)+(typeof echoMove==='function'?echoMove():0),base:2-(H().hc?.slowed?1:0),distance:cost,legal:true});if(p?.consume){c.rc11B11Move=true;clog('Schleier der vier Winde: zusätzliches Bewegungsfeld.');}if(!extra){c.rc11MoveBonus=0;c.rc11C04Start=false;}c.moved=1;const adj0=alive().filter(e=>!e.ranged&&dHero(e)<=1&&!e.cond.stunned&&!e.cond.frozen),route=paths[gk(x,y)]??[[x,y]];let walked=route;
+ const markMovedTwo=()=>{if(cheb(ox,oy,x,y)>=2){c.rc11MovedTwo=true;if(rc?.activeArmor(S.inv.items,'A07'))c.rc11A07Ready=true;}};
+ const face=()=>{if(typeof blickFolge==='function'&&walked.length){const w=[[ox,oy],...walked],v=w.at(-2),z=w.at(-1);blickHeld(c,[2*z[0]-v[0],2*z[1]-v[1]])}};
+ // Keep the legacy movement order when no eligible ground trap lies on the route.
+ // Contact paths advance cell-by-cell so an iron trap cannot be skipped by a longer move.
+ if(npcGearTrapPathActive(c,route)){
+  walked=[];let from=[ox,oy];
+  for(const dest of route){
+   c.g.h=[...dest];walked.push(dest);
+   if(walked.length===1)npcGearBottleOpening(c);
+   if(H().hp>0&&typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',from,dest,1,'hero');
+   if(H().hp>0)npcGearTrapOnHeroPath(c,[dest]);
+   from=dest;if(H().hp<=0||c.scRooted>0)break;
+  }
+  [x,y]=c.g.h;markMovedTwo();face();
+ }else{
+  markMovedTwo();c.g.h=[x,y];
+  if(typeof spellcraftWardMove==='function'){let from=[ox,oy];for(const dest of route){spellcraftWardMove(c,'friendly',from,dest,1,'hero');from=dest}}
+  face();npcGearBottleOpening(c);
+ }for(const e of adj0)if(dHero(e)>1&&H().hp>0)gOpp(e);if(typeof blickFolge==='function')blickFolge(c);
+ if(H().hp>0&&c.g.cp){const n=gNb(x,y).filter(([a,b])=>gFree(a,b,'cp')).sort((p,q)=>cheb(p[0],p[1],c.g.cp[0],c.g.cp[1])-cheb(q[0],q[1],c.g.cp[0],c.g.cp[1]))[0];if(n){const from=c.g.cp;c.g.cp=n;if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',from,n)}}
  if(!quiet)clog(gTer(x,y)==='wasser'?'Du watest ins Wasser – du bist nass.':`Du bewegst dich auf ein neues Feld.${adj0.length?'':''}`)}
 function gBlast(x,y,src){const c=C(),L=H().level;if(c.g.combat2&&globalThis.ValcrestEnvironment?.terrain){for(const o of c.g.combat2.objects)if(o.x===x&&o.y===y&&o.objectId==='barrel'){o.state='destroyed';o.hp=0;}c.g.combat2.terrain=globalThis.ValcrestEnvironment.terrain(c.g.combat2.objects);c.g.t=c.g.combat2.terrain;if(typeof spellcraftWardReconcile==='function')spellcraftWardReconcile(c)}else delete c.g.t[gk(x,y)];const n=dice(2,6)+Math.floor(L/2);clog(`${src}: Das Fass explodiert in einem Feuerball!`);for(const e of [...c.en])if(e.hp>0&&gDistP(x,y,e)<=1)hitEnemy(e,n,'feuer',{src:'Explosion',cond:'burning'});if(cheb(c.g.h[0],c.g.h[1],x,y)<=1){const got=hurtHero(Math.ceil(n/2),'feuer');clog(`Die Druckwelle erwischt auch dich: ${got} Schaden.`)}}
 function gAoeIds(t){const c=C();if(!t||t.x==null)return null;const cells=eCells(t);return new Set(c.en.filter(e=>e.hp>0&&eCells(e).some(([a,b])=>cells.some(([x,y])=>cheb(a,b,x,y)<=1))).map(e=>e.id))}
@@ -492,11 +511,12 @@ function npcGearConsumableTurn(c,e){
  return true;
 }
 
-// NPC-EQUIPMENT v6: ground-only contact traps. Other profiles fail closed
-// until their movement / area / chance contracts have a native implementation.
+// NPC-EQUIPMENT v6/7: ground-only contact traps. Unsupported profiles fail closed.
 const NPC_TRAP_PROFILES=Object.freeze({
  giftfalle:Object.freeze({damage:4,cond:'poisoned',rounds:3}),
- blendfalle:Object.freeze({damage:0,cond:'blinded',rounds:1})
+ blendfalle:Object.freeze({damage:0,cond:'blinded',rounds:1}),
+ eisenfalle:Object.freeze({damage:6,root:true}),
+ brandfalle:Object.freeze({damage:6,element:'feuer',nativeElementProc:true})
 });
 function npcGearTrapPlanner(){
  return typeof JAG!=='undefined'&&typeof JAG?.kampfFallenTrigger==='function'?JAG.kampfFallenTrigger:null;
@@ -524,6 +544,18 @@ function npcGearTrapTurn(c,e){
  const ground=[...(c.npcTraps||[]),{uid:item.uid,def:item.def,owner:e.id,x:q.x,y:q.y,state:'armed'}];
  e.npcGear=next;c.npcTraps=ground;clog(e.name+' stellt eine Falle auf.');return true;
 }
+function npcGearTrapPathActive(c,route){
+ return !!(c?.npcTraps?.length&&npcGearTrapStateValid(c)&&npcGearTrapPlanner()&&!(typeof spellcraftFormFlying==='function'&&spellcraftFormFlying())&&route.some(([x,y])=>c.npcTraps.some(t=>t.state==='armed'&&t.x===x&&t.y===y)));
+}
+function npcGearTrapRoot(c){
+ // scRooted is already respected by spellcraftJumpTargets; extend its native movement gate.
+ // The triggering partial turn and next full hero turn are locked.
+ c.scRooted=Math.max(Number.isSafeInteger(c.scRooted)?c.scRooted:0,2);
+ clog('Du bist festgesetzt und kannst dich nicht bewegen.');
+}
+function npcGearTrapRootTick(c){
+ if(Number.isSafeInteger(c.scRooted)&&c.scRooted>0&&--c.scRooted===0)delete c.scRooted;
+}
 function npcGearTrapOnHeroPath(c,path){
  if(c!==C()||!c.npcTraps?.length||!npcGearTrapStateValid(c)||!Array.isArray(path)||(typeof spellcraftFormFlying==='function'&&spellcraftFormFlying()))return 0;
  const plan=npcGearTrapPlanner();if(!plan)return 0;
@@ -536,8 +568,14 @@ function npcGearTrapOnHeroPath(c,path){
   if(r?.kind!=='native-trap-trigger'||r.trapId!==t.uid||r.targetId!=='held'||r.profile!==t.def||r.receipt?.eventId!==t.uid||r.receipt?.siteId!==siteId||r.receipt?.actorId!==owner.id)continue;
   t.state='spent';count++;
   const p=NPC_TRAP_PROFILES[t.def];clog(IT[t.def].n+' löst aus!');
-  if(p.damage)hurtHero(dice(1,p.damage),'phys',owner);
-  if(H().hp>0)heroCond(p.cond,Math.max(p.rounds,H().hc?.[p.cond]||0),owner);
+  const element=p.element||'phys';
+  const got=p.damage?hurtHero(dice(1,p.damage),element,owner):0;
+  if(H().hp<=0)continue;
+  if(p.root)npcGearTrapRoot(c);
+  if(p.cond)heroCond(p.cond,Math.max(p.rounds,H().hc?.[p.cond]||0),owner);
+  // Same elemental chance and duration as the standard enemy hit, not a bespoke trap percentage.
+  if(p.nativeElementProc&&got>0){const ec=ELCOND[element];if(ec&&Math.random()<ec[1]*.6)heroCond(ec[0],Math.max(2,H().hc?.[ec[0]]||0),owner);}
+
  }
  return count;
 }
@@ -812,7 +850,7 @@ function heroAct(fn){const c=C();if(!c||U.busy||U.play)return;spellcraftTurnPref
  enemyTurn();if(typeof blickFolge==='function')blickFolge(c);if(over()){finish();return}
  heroTurnStart();if(over()){finish();return}
  if(!play(null)){save();render()}}
-function heroTurnStart(){const c=C(),h=H();spellcraftTurnPreflight(c);combatRun('heroTurnBegin',c);c.moved0=!!c.moved;for(const it of S.inv.items.filter(i=>i.placed&&['IX-F04','IX-F11'].includes(i.def))){const st=rc11WeaponState(it);st.charge=globalThis.VC_RC11.legendaryFocus(it.def,st.charge,{attacked:!!c.rc11Attacked,moved:!!c.moved});}c.rc11Attacked=false;c.round++;npcGearRumExpire(c);combatRun('roundStart',c);for(const x of c.en)if(x.scRooted&&--x.scRooted<=0)delete x.scRooted;c.moved=0;c.rc11MovedTwo=false;if(c.rc11SlowUntil!=null&&c.round>c.rc11SlowUntil){spellcraftHeroStatusWrite('slowed','clear');delete c.rc11SlowUntil;}if(c.counter>0)c.counter--;if(c.halve>0)c.halve--;if(c.buff&&c.buff.r>0)c.buff.r--;
+function heroTurnStart(){const c=C(),h=H();spellcraftTurnPreflight(c);combatRun('heroTurnBegin',c);c.moved0=!!c.moved;for(const it of S.inv.items.filter(i=>i.placed&&['IX-F04','IX-F11'].includes(i.def))){const st=rc11WeaponState(it);st.charge=globalThis.VC_RC11.legendaryFocus(it.def,st.charge,{attacked:!!c.rc11Attacked,moved:!!c.moved});}c.rc11Attacked=false;c.round++;npcGearRumExpire(c);combatRun('roundStart',c);npcGearTrapRootTick(c);for(const x of c.en)if(x.scRooted&&--x.scRooted<=0)delete x.scRooted;c.moved=0;c.rc11MovedTwo=false;if(c.rc11SlowUntil!=null&&c.round>c.rc11SlowUntil){spellcraftHeroStatusWrite('slowed','clear');delete c.rc11SlowUntil;}if(c.counter>0)c.counter--;if(c.halve>0)c.halve--;if(c.buff&&c.buff.r>0)c.buff.r--;
  for(const k of['burning','poisoned','bleeding'])if(h.hc[k]){const n=dice(1,k==='burning'?6:4);h.hp-=n;clog(`Du leidest unter ${COND[k]}: ${n} Schaden.`);spellcraftHeroStatusWrite(k,'tick',h.hc[k]-1)}
  gCombat2Exposure();gCombat2Tick();if(h.hp<=0)return;
  {const m=M();if(m.regen&&h.hp>0){healHero(m.regen)}if(m.manaRegen)h.mana=Math.min(maxMana(),h.mana+m.manaRegen)}fireProcs('turn');e2('turn',{});

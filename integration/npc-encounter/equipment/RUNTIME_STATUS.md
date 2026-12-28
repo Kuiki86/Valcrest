@@ -25,3 +25,6 @@ NPC-001-Flaschenreaktion mit tatsächlicher erster regulärer Heldenbewegung und
 
 ## Welle 6
 NPC-015/017 Kontaktfallen: native Jägerhandwerk/Wild-Hunting-Receiptprüfung, Besitztransfer, regulärer Gegnerzug und regulärer Heldenbewegungspfad für Gift/Blend. 88 gezielte Checks; 600 insgesamt in Wellen 1–6. Vier andere Fallentypen sowie Spawn, alternative Bewegungen, Renderer, Entschärfung, Spieler-/Lootpfad offen. 21 Gegenstände weiter nicht registriert. Siehe RUNTIME_WAVE6.md.
+
+## Welle 7
+Eisen-/Brandfallen: tatsächliche Pfadunterbrechung, scRooted-Bewegungsbudget/Sprung/Rollengate und Rundentick, native Feuer-Statuschance. 88 neue Checks, 8 überholte Negativchecks in Welle 6 ersetzt; aktuell 680 lokale Checks grün. Schlinge/Netz bleiben wegen offener Regelentscheidungen gesperrt; keine neuen registrierten Gegenstände. Details/Arbeitsannahmen: RUNTIME_WAVE7.md.
