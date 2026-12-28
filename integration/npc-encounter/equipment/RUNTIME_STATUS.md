@@ -34,3 +34,6 @@ Schlingen-/Netzfallen: native GES-Probe, Slow-Timer, Aufsteh-Aktion im Kampfrast
 
 ## Welle 9
 Sieben Regelbereiche vom Nutzer bestätigt (TRAP_RULES_APPROVED.md). Schnellplatzierung/Fernzünder im regulären Gegnerzug, native Sicht-/Besitzprüfung und atomarer vorbereiteter Platzierungsvertrag (Start-Host fehlt). Vollständige Iteminstanz im Encounter für spätere Bergung gesichert, kein Lootaward. 99 neue Checks, insgesamt 871 lokale Checks. Erkennung/Entschärfen, alternative Bewegungen, Spawn, UI/Grafiken/Loot/Browser weiter offen; 21 Gegenstände gesperrt. Siehe RUNTIME_WAVE9.md.
+
+## Welle 10
+Geheime native Wahrnehmungsprobe, Bewegungshalt, echte Ally-Kontaktpfade, Konstrukte/Untote umgehen Erkennung, Fingerfertigkeit/Entschärfen/UID-Bergung, sechs generierte Icons und UI-Quellanker. Erzwungene Verschiebung/Rollenlandung angeschlossen, Rune-Warteschlange beibehalten und Roh-/Spell-Zweige getrennt. 108 neue lokale Checks, insgesamt 979. Spieler-Item-Register, Spawn, Sturmangriff, Story-Gefährte, NPC-Entschärfung, Browser und vollständige Lootabnahme offen. Siehe RUNTIME_WAVE10.md.

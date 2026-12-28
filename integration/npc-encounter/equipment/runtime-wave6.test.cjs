@@ -15,6 +15,8 @@ const env={Math:math,C:()=>c,H:()=>hero,M:()=>({}),gW:()=>7,gH:()=>7,gCombat2Lin
  heroCond:(k,n,e)=>{conds.push([k,n,e.id]);if(resist)return false;hero.hc[k]=n;return true},S:{inv:{items:[]}}};
 const context=vm.createContext(env);
 vm.runInContext(range(basis,'const IT={','/* Icons: game-icons.net')+'\n'+range(combat,'const gk=','const gTer=')+'\n'+range(combat,'const NPC_GEAR_LEGACY_HANDS=','function mkEnemy(e)')+'\n'+range(combat,'function rbTake(','function heroCond(')+'\n'+range(combat,'function gHeroMove(','function gBlast(')+'\n'+range(combat,'function enemyTurn(){','function endCheck()')+'\n globalThis.api={IT,npcGearInit,npcGearApply,npcGearBottlePossession,npcGearBottleOpening,npcGearConsumableTurn,npcGearRumExpire,npcGearRumDamage,npcGearTrapTurn,npcGearTrapOnHeroPath,npcGearTrapStateValid,gHeroMove,enemyTurn};',context);
+// Isolate contact/effect tests; W10 covers sensing with the actual movement hooks.
+vm.runInContext('npcGearTrapBeforeStep=()=>false;',context);
 const E=context.api,copy=x=>JSON.parse(JSON.stringify(x));let checks=0;const eq=(a,b)=>{assert.deepEqual(copy(a),copy(b));checks++},ok=(a,v=true)=>{assert.equal(a,v);checks++};
 
 (async()=>{

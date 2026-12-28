@@ -85,7 +85,7 @@ function allyStatus(c){return allyAll(c).filter(a=>a.kind!=='barrier').map(a=>{i
 // What the field shows of each ally (snapshot for the played-back turn). Barriers are drawn as a field.
 function allyFigures(c){return allyAll(c).filter(a=>a.kind!=='barrier'&&Number.isInteger(a.x)&&Number.isInteger(a.y)).map(a=>({id:a.id,kind:a.kind,name:a.name,x:a.x,y:a.y,hp:a.hp??null,max:a.max??null,art:a.kind==='tier'?a.art:a.kind==='summon'?(c.scSummon?.second?.allyId===a.id?c.scSummon.second:c.scSummon)?.key??null:c.scConstruct?.base??null}))}
 // All allies act at the end of the hero's turn (before the enemies).
-function alliesAct(c){for(const a of allyAll(c)){if(!c.g||!allyAlive(a))continue;const st=allyConditionPhase(c,a);if(st.skip||!allyAlive(a))continue;allyRule(a,'act')?.(c,a,st)}}
+function alliesAct(c){for(const a of allyAll(c)){if(!c.g||!allyAlive(a))continue;const st=allyConditionPhase(c,a);if(st.skip||!allyAlive(a))continue;if(a.npcTrapProne&&!a.scRooted){delete a.npcTrapProne;a.npcTrapStoodRound=c.round;}allyRule(a,'act')?.(c,a,st)}}
 // An enemy held by an ally: escape attempt at its turn (rule of the holding ally).
 function allyHeldTurn(c,e){if(!e.heldBy)return;const a=allyById(c,e.heldBy);if(!a){delete e.heldBy;delete e.heldKind;return}allyRule(a,'heldTurn')?.(c,a,e)}
 // Element combinations: one rule set for enemies and allies (formerly inline in hitEnemy).
@@ -182,6 +182,7 @@ function gHeroMove(x,y,quiet){if(C()?.scRooted>0||C()?.npcTrapProne||(C()?.npcTr
  if(npcGearTrapPathActive(c,route)){
   walked=[];let from=[ox,oy];
   for(const dest of route){
+   if(npcGearTrapBeforeStep(c,'held',dest))break;
    c.g.h=[...dest];walked.push(dest);
    if(walked.length===1)npcGearBottleOpening(c);
    if(H().hp>0&&typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',from,dest,1,'hero');
@@ -195,10 +196,10 @@ function gHeroMove(x,y,quiet){if(C()?.scRooted>0||C()?.npcTrapProne||(C()?.npcTr
   face();npcGearBottleOpening(c);
  }for(const e of adj0)if(dHero(e)>1&&H().hp>0)gOpp(e);if(typeof blickFolge==='function')blickFolge(c);
  if(H().hp>0&&c.g.cp){const n=gNb(x,y).filter(([a,b])=>gFree(a,b,'cp')).sort((p,q)=>cheb(p[0],p[1],c.g.cp[0],c.g.cp[1])-cheb(q[0],q[1],c.g.cp[0],c.g.cp[1]))[0];if(n){const from=c.g.cp;c.g.cp=n;if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',from,n)}}
- if(!quiet)clog(gTer(x,y)==='wasser'?'Du watest ins Wasser – du bist nass.':`Du bewegst dich auf ein neues Feld.${adj0.length?'':''}`)}
+ if(!quiet&&walked.length)clog(gTer(x,y)==='wasser'?'Du watest ins Wasser – du bist nass.':`Du bewegst dich auf ein neues Feld.${adj0.length?'':''}`)}
 function gBlast(x,y,src){const c=C(),L=H().level;if(c.g.combat2&&globalThis.ValcrestEnvironment?.terrain){for(const o of c.g.combat2.objects)if(o.x===x&&o.y===y&&o.objectId==='barrel'){o.state='destroyed';o.hp=0;}c.g.combat2.terrain=globalThis.ValcrestEnvironment.terrain(c.g.combat2.objects);c.g.t=c.g.combat2.terrain;if(typeof spellcraftWardReconcile==='function')spellcraftWardReconcile(c)}else delete c.g.t[gk(x,y)];const n=dice(2,6)+Math.floor(L/2);clog(`${src}: Das Fass explodiert in einem Feuerball!`);for(const e of [...c.en])if(e.hp>0&&gDistP(x,y,e)<=1)hitEnemy(e,n,'feuer',{src:'Explosion',cond:'burning'});if(cheb(c.g.h[0],c.g.h[1],x,y)<=1){const got=hurtHero(Math.ceil(n/2),'feuer');clog(`Die Druckwelle erwischt auch dich: ${got} Schaden.`)}}
 function gAoeIds(t){const c=C();if(!t||t.x==null)return null;const cells=eCells(t);return new Set(c.en.filter(e=>e.hp>0&&eCells(e).some(([a,b])=>cells.some(([x,y])=>cheb(a,b,x,y)<=1))).map(e=>e.id))}
-function rc11ForcedHeroMove(x,y,magical=false){const c=C(),h=H(),rc=globalThis.VC_RC11;if(!c?.g||!inG(x,y)||!gFree(x,y))return false;const resist=(rc?.movementResistance(S.inv.items,magical===true)||0)+(typeof spellcraftSteadfastPct==='function'?spellcraftSteadfastPct():0);if(resist&&Math.random()*100<resist){clog('Verschiebung widerstanden.');return false;}if(!c.rc11A11&&rc11Special('A11',1,{numeric:false})){c.rc11A11=true;clog('Phasenanker: Verschiebung verhindert.');return false;}const from=c.g.h;c.g.h=[x,y];if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',from,[x,y],1,'hero');return true;}
+function rc11ForcedHeroMove(x,y,magical=false){const c=C(),h=H(),rc=globalThis.VC_RC11;if(!c?.g||!inG(x,y)||!gFree(x,y))return false;const resist=(rc?.movementResistance(S.inv.items,magical===true)||0)+(typeof spellcraftSteadfastPct==='function'?spellcraftSteadfastPct():0);if(resist&&Math.random()*100<resist){clog('Verschiebung widerstanden.');return false;}if(!c.rc11A11&&rc11Special('A11',1,{numeric:false})){c.rc11A11=true;clog('Phasenanker: Verschiebung verhindert.');return false;}const from=c.g.h;c.g.h=[x,y];if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',from,[x,y],1,'hero');npcGearTrapOnHeroPath(c,[[x,y]]);return true;}
 // Existing native force step: shared by classic Stoß and radial impulse.
 function gForceStep(t,nx,ny,src,extraObstacles=false){const c=C();if(!inG(nx,ny)||!inG(nx+(t.sz||1)-1,ny+(t.sz||1)-1)){enemyApplyControlAware(t,'stunned',1);const n=dice(1,6);hitEnemy(t,n,'phys',{src:(src||'Stoß')+' gegen die Wand'});return false}const tr=gTer(nx,ny);if(tr==='deckung'){enemyApplyControlAware(t,'stunned',1);hitEnemy(t,dice(1,6),'phys',{src:(src||'Stoß')+' gegen die Deckung'});return false}if(tr==='fass'){gBlast(nx,ny,src||'Stoß');return false}if(!gFreeFor(t,nx,ny)){const n=dice(1,4);hitEnemy(t,n,'phys',{src:(src||'Stoß')+' – Zusammenprall'});return false}let fall=0;{const EV=globalThis.ValcrestElevation;if(c.g.z&&EV){const a=EV.footprint(c.g,t.x,t.y,t.sz||1),b=EV.footprint(c.g,nx,ny,t.sz||1);if(a!==b){if(a===null||b===null||b>a)return false;fall=a-b}}}{const from=[t.x,t.y];t.x=nx;t.y=ny;spellcraftWardMove(c,'hostile',from,[nx,ny],t.sz||1,t)}if(fall){const before=t.hp,fname='Sturz über '+fall+(fall>1?' Ebenen':' Ebene');hitEnemy(t,dice(fall,globalThis.ValcrestElevation?.FALL||6),'phys',{src:(src||'Stoß')+' – '+fname});const sev=globalThis.ValcrestCombatDMRules?.severity(before-Math.max(0,t.hp),t.max||before,t.hp);if(sev){clog(t.name+': '+sev.label+'.');gCombat2ActionHighlight(c,{kind:'fall',name:fname,element:'phys',target:t.name,result:sev.key})}if(t.hp<=0)return false}if(tr==='wasser')spellcraftEnemyWrite(t,"wet",'set',2);return true}
 function gPush(t,dist,src){const c=C(),[hx,hy]=c.g.h;if(t?.scStasis){clog(`${t.name} ist in der Zeit erstarrt und rührt sich nicht.`);return}for(let i=0;i<dist;i++){const nx=t.x+Math.sign(t.x-hx),ny=t.y+Math.sign(t.y-hy);if(!gForceStep(t,nx,ny,src))return}}
@@ -528,11 +529,12 @@ function npcGearTrapStateValid(c){
  if(!Array.isArray(c.npcTraps)||!Array.isArray(c.en))return false;
  const seen=new Set(),cells=new Set();
  for(const t of c.npcTraps){
-  if(!t||typeof t.uid!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(t.uid)||seen.has(t.uid)||!Object.hasOwn(NPC_TRAP_PROFILES,t.def)||IT[t.def]?.k!=='werkzeug'||!c.en.some(e=>e.id===t.owner)||!Number.isInteger(t.x)||!Number.isInteger(t.y)||!inG(t.x,t.y)||!['armed','spent'].includes(t.state))return false;
+  if(!t||typeof t.uid!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(t.uid)||seen.has(t.uid)||!Object.hasOwn(NPC_TRAP_PROFILES,t.def)||IT[t.def]?.k!=='werkzeug'||!c.en.some(e=>e.id===t.owner)||!Number.isInteger(t.x)||!Number.isInteger(t.y)||!inG(t.x,t.y)||!['armed','spent','disarmed','recovered','claimed'].includes(t.state))return false;
   seen.add(t.uid);const cell=gk(t.x,t.y);if(t.state==='armed'){if(cells.has(cell))return false;cells.add(cell)}
   if(c.en.some(e=>e.npcGear?.items?.some(i=>i.uid===t.uid))||c.npcGround?.some(g=>g.item?.uid===t.uid))return false;
  }
  if(c.npcTrapRevealed!==undefined&&(!Array.isArray(c.npcTrapRevealed)||new Set(c.npcTrapRevealed).size!==c.npcTrapRevealed.length||c.npcTrapRevealed.some(uid=>!seen.has(uid))))return false;
+ if(c.npcTrapChecks!==undefined&&(!Array.isArray(c.npcTrapChecks)||c.npcTrapChecks.some(q=>!q||!seen.has(q.uid)||typeof q.actor!=='string')||new Set(c.npcTrapChecks.map(q=>JSON.stringify([q.uid,q.actor]))).size!==c.npcTrapChecks.length))return false;
  if(c.npcTrapStock!==undefined){
   if(!Array.isArray(c.npcTrapStock))return false;
   const stock=new Set();
@@ -584,7 +586,40 @@ function npcGearTrapTurn(c,e){
  return npcGearTrapPlace(c,e,q);
 }
 function npcGearTrapPathActive(c,route){
- return !!(c?.npcTraps?.length&&npcGearTrapStateValid(c)&&npcGearTrapPlanner()&&!(typeof spellcraftFormFlying==='function'&&spellcraftFormFlying())&&route.some(([x,y])=>c.npcTraps.some(t=>t.state==='armed'&&t.x===x&&t.y===y)));
+ return !!(c?.npcTraps?.length&&npcGearTrapStateValid(c)&&npcGearTrapPlanner()&&!(typeof spellcraftFormFlying==='function'&&spellcraftFormFlying())&&route.some(([x,y])=>c.npcTraps.some(t=>t.state==='armed'&&cheb(t.x,t.y,x,y)<=2)));
+}
+const NPC_TRAP_DC=Object.freeze({eisenfalle:12,schlingenfalle:14,giftfalle:14,blendfalle:13,brandfalle:13,netzfalle:15});
+function npcGearTrapBeforeStep(c,actor,to){
+ if(c!==C()||!c.npcTraps?.length||!npcGearTrapStateValid(c)||!npcGearTrapPlanner())return false;
+ const hero=actor==='held',a=hero?null:actor;
+ if(hero?(H().hp<=0||(typeof spellcraftFormFlying==='function'&&spellcraftFormFlying())):(!npcGearTrapNetEligible(c,a)||a.kind==='construct'||a.undead===true||[c.scSummon,c.scSummon?.second].some(q=>q?.allyId===a.id&&(q.raised===true||q.key==='todesgriff'))))return false;
+ const id=hero?'held':a.id;
+ for(const t of c.npcTraps){
+  if(t.state!=='armed')continue;
+  const d=gDistP(t.x,t.y,{x:to[0],y:to[1],sz:hero?1:a.sz||1});if(d>2)continue;
+  if(c.npcTrapRevealed?.includes(t.uid)){if(d===0){clog((hero?'Du hältst':a.name+' hält')+' vor der Falle an.');return true;}continue;}
+  if(c.npcTrapChecks?.some(q=>q.uid===t.uid&&q.actor===id))continue;
+  (c.npcTrapChecks??=[]).push({uid:t.uid,actor:id});
+  const bonus=hero?chkBonus('Wahrnehmung','WEI',false,'trap').bonus:Number.isFinite(a.perceptionBonus)?a.perceptionBonus:Number.isFinite(a.st?.WEI)?md(a.st.WEI):0;
+  const r=1+rnd(20),dc=NPC_TRAP_DC[t.def]+(c.en.find(e=>e.id===t.owner)?.familyId==='NPC-017'?2:0);
+  if(r===20||(r!==1&&r+bonus>=dc)){npcGearTrapReveal(c,t);clog(hero?'Du entdeckst eine Falle und hältst an.':a.name+' entdeckt eine Falle und hält an.');return true;}
+ }
+ return false;
+}
+function npcGearTrapCanDisarm(c,t){
+ return !!c&&c===C()&&!c.schleich&&!c.charging&&H().hp>0&&!H().hc?.stunned&&!H().hc?.frozen&&npcGearTrapStateValid(c)&&t?.state==='armed'&&c.npcTrapRevealed?.includes(t.uid)&&cheb(t.x,t.y,...c.g.h)<=1;
+}
+function npcGearTrapDisarm(c,uid){
+ const t=c?.npcTraps?.find(q=>q.uid===uid);if(!npcGearTrapCanDisarm(c,t))return false;
+ const q=check('Fingerfertigkeit','GES',NPC_TRAP_DC[t.def],'trap');clog(q.txt);
+ if(q.n===1){const owner=npcGearTrapReceipt(c,t,'held');if(owner){t.state='spent';npcGearTrapApplyHero(c,t,owner);}return true;}
+ if(!q.ok)return true;
+ // Future: successful check opens the disarm minigame before committing the state.
+ t.state=q.n===20&&c.npcTrapStock?.some(i=>i.uid===t.uid)?'recovered':'disarmed';clog(IT[t.def].n+' entschärft.');return true;
+}
+function npcGearTrapClaimRecovered(c){
+ if(c!==C()||!npcGearTrapStateValid(c)||c.en.some(e=>e.hp>0&&!e.fled&&!e.yielded))return [];
+ const out=[];for(const t of c.npcTraps||[]){if(t.state!=='recovered')continue;const i=c.npcTrapStock?.find(q=>q.uid===t.uid);if(!i)continue;if(!S.inv.items.some(q=>q.uid===i.uid)){const item=npcGearClone(i);item.placed=false;S.inv.items.push(item);out.push(item);}t.state='claimed';}return out;
 }
 function npcGearTrapRoot(c){
  // scRooted is already respected by spellcraftJumpTargets; extend its native movement gate.
@@ -595,6 +630,7 @@ function npcGearTrapRoot(c){
 function npcGearTrapRootTick(c){
  if(Number.isSafeInteger(c.scRooted)&&c.scRooted>0&&--c.scRooted===0)delete c.scRooted;
  for(const a of c.allies||[])if(Number.isSafeInteger(a.scRooted)&&a.scRooted>0&&--a.scRooted===0)delete a.scRooted;
+ for(const a of c.allies||[])if(a.npcTrapStoodRound!==undefined&&a.npcTrapStoodRound!==c.round)delete a.npcTrapStoodRound;
  if(c.npcTrapStoodRound!==undefined&&c.npcTrapStoodRound!==c.round)delete c.npcTrapStoodRound;
 }
 function npcGearTrapCanStand(c){
@@ -623,9 +659,18 @@ function npcGearTrapNet(c,t){
 }
 function npcGearTrapOnAllyStep(c,a){
  if(c!==C()||!c.npcTraps?.length||!npcGearTrapStateValid(c)||!npcGearTrapNetEligible(c,a)||!allyAll(c).includes(a))return false;
- const t=c.npcTraps.find(t=>t.state==='armed'&&t.def==='netzfalle'&&t.x===a.x&&t.y===a.y);
+ const t=c.npcTraps.find(t=>t.state==='armed'&&gDistP(t.x,t.y,a)===0);
  if(!t||!npcGearTrapReceipt(c,t,a.id))return false;
- t.state='spent';npcGearTrapReveal(c,t);clog(IT[t.def].n+' löst aus!');npcGearTrapNet(c,t);return true;
+ t.state='spent';npcGearTrapReveal(c,t);clog(IT[t.def].n+' löst aus!');npcGearTrapApplyAlly(c,t,a);return true;
+}
+function npcGearTrapApplyAlly(c,t,a){
+ const p=NPC_TRAP_PROFILES[t.def],element=p.element||'phys';
+ if(p.damage&&!allyHurt(c,a,dice(1,p.damage),element,{name:IT[t.def].n}))return;
+ if(p.netRadius){npcGearTrapNet(c,t);return;}
+ if(p.root)a.scRooted=Math.max(a.scRooted||0,2);
+ if(p.cond)allyCond(c,a,p.cond,p.rounds);
+ if(p.proneSG){const r=1+rnd(20),b=Number.isFinite(a.st?.GES)?md(a.st.GES):0;if(r===1||(r!==20&&r+b<p.proneSG))a.npcTrapProne=true;}
+ if(p.nativeElementProc){const ec=ELCOND[element];if(ec&&Math.random()<ec[1]*.6)allyCond(c,a,ec[0],2);}
 }
 function npcGearTrapSnare(c,owner,p){
  const old=H().hc?.slowed||0;
@@ -967,7 +1012,7 @@ function enemyTurn(){const c=C(),h=H();spellcraftTurnPreflight(c);combatRun('ene
   npcGearTrapQuickTurn(c,e);
   if(!scSil&&!npcGearThrowEquipped(e)&&!npcGearRangedWeapon(e)&&!e.npcThrowAwaitingWeapon&&e.npcConsumableIntent===undefined&&e.npcTrapIntent===undefined&&roleAct(e))continue;
   if(c.traps.length&&c.traps[0].raw){spellcraftDeferredPreflight(c.traps[0]);const tr=c.traps.shift();clog(`Falle! ${tr.raw.name} schnappt zu.`);hitEnemy(e,dice(tr.raw.d[0],tr.raw.d[1]),tr.raw.el,{src:tr.raw.name});if(e.hp<=0)continue}
-  if(c.traps.length){spellcraftDeferredPreflight(c.traps[0]);const tr=c.traps.shift(),co=CORES[tr.sp.core],fxv=fxOpen('c:'+tr.sp.core,{el:co.el,echo:1});clog(`Falle! ${tr.sp.name} schnappt zu.`);hitEnemy(e,(dice(spellStats(tr.sp).d,co.dc[1])+m.spellDmg)*tr.pw,co.el,{cond:co.cond,src:tr.sp.name});if(typeof fusOf==='function'&&fusOf(tr.sp)&&co.k==='dmg')fusFeld(tr.sp.core,eCells(e),co.el);fxClose(fxv);if(fxv&&co.k!=='dmg')fxv.fx='x:stoss';if(e.hp<=0)continue}
+  else if(c.traps.length){spellcraftDeferredPreflight(c.traps[0]);const tr=c.traps.shift(),co=CORES[tr.sp.core],fxv=fxOpen('c:'+tr.sp.core,{el:co.el,echo:1});clog(`Falle! ${tr.sp.name} schnappt zu.`);hitEnemy(e,(dice(spellStats(tr.sp).d,co.dc[1])+m.spellDmg)*tr.pw,co.el,{cond:co.cond,src:tr.sp.name});if(typeof fusOf==='function'&&fusOf(tr.sp)&&co.k==='dmg')fusFeld(tr.sp.core,eCells(e),co.el);fxClose(fxv);if(fxv&&co.k!=='dmg')fxv.fx='x:stoss';if(e.hp<=0)continue}
   if(npcGearTrapTurn(c,e))continue;
   if(npcGearConsumableTurn(c,e))continue;
   const throwItem=npcGearThrowEquipped(e),throwPlan=throwItem&&npcGearThrowPlan(c,e);
@@ -1015,7 +1060,7 @@ function rc11AnalysisNarrative(c){
  const facts=rows.filter(q=>q&&typeof q.success==='boolean'&&Object.prototype.hasOwnProperty.call(MON,q.type)&&c.en.some(e=>e.id===q.target&&e.mon===q.type)).map(q=>MON[q.type].n+': '+(q.success?'Schwachstelle erkannt':'keine verlässliche Schwachstelle erkannt'));
  return facts.length?' Bestätigte Kreaturenanalyse: '+facts.join('; ')+'. Nur diese Entdeckungen erzählen, keine zusätzlichen Schwachstellen oder Boni erfinden.':'';
 }
-function victory(){if(U.sim){U.simRes='win';S.combat=null;return}const c=C(),h=H(),m=M();if(c&&c.bestId)bestResolve(c.bestId,'kampf');let xp=0,gold=0;const loot=[],ch=[];sfx('win');wegSieg(c,ch);tierSieg(c,ch);if(typeof jagdSieg==='function')jagdSieg(c);if(typeof lampeSieg==='function')lampeSieg(c);
+function victory(){if(U.sim){U.simRes='win';S.combat=null;return}const c=C(),h=H(),m=M();if(c&&c.bestId)bestResolve(c.bestId,'kampf');let xp=0,gold=0;const loot=npcGearTrapClaimRecovered(c),ch=[];sfx('win');wegSieg(c,ch);tierSieg(c,ch);if(typeof jagdSieg==='function')jagdSieg(c);if(typeof lampeSieg==='function')lampeSieg(c);
  for(const e of c.en.filter(x=>!x.fled&&!x.summon)){codexNote('gegner',e.name,{el:e.el,tier:e.tier,inc:1});if(e.tier==='boss'&&!HOME().troph.includes(e.name))HOME().troph.push(e.name);xp+=Math.round((15+e.L*5)*({normal:1,elite:4,boss:12}[e.tier]));gold+=(dice(1,6)*e.L*({normal:1,elite:3,boss:8}[e.tier]))*50+rnd(50);
   const drops=e.tier==='boss'?2:e.tier==='elite'?1:(Math.random()<.35?1:0);for(let i=0;i<drops;i++)loot.push(rollLoot('beliebig',e.tier));
   if(e.sig&&!h.echoes.includes(e.sig)){const p=(e.tier==='boss'?.12:.03+.01*Math.max(0,md(h.st.WEI)))*m.echo;if(Math.random()<p)offerEcho(e.sig,e.name)}

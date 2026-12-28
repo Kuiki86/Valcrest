@@ -17,7 +17,7 @@ function rolleFelder(c,e){const H0=globalThis.ValcrestCombatHazards,a=c?.g?.comb
 /* Wahr, wenn die Rolle gelungen ist: Der Angriff geht ins Leere, die Figur steht ein Feld weiter. */
 function rolleWeicht(c,e,was){const p=rolleChance();if(!p||!e||H().hp<=0||c?.scRooted>0||c?.npcTrapProne||H().hc?.stunned||H().hc?.frozen)return false;const f=rolleFelder(c,e);if(!f.length||Math.random()*100>=p)return false;
  const nah=([x,y])=>c.en.filter(q=>q.hp>0&&!q.ranged).reduce((n,q)=>Math.min(n,gDistP(x,y,q)),99),von=[...c.g.h],nach=f.length>1&&nah(f[1])>nah(f[0])?f[1]:f[0];
- c.g.h=[...nach];if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',von,nach,1,'hero');if(typeof blickHeld==='function')blickHeld(c,blickMitte(e));
+ c.g.h=[...nach];if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',von,nach,1,'hero');npcGearTrapOnHeroPath(c,[nach]);if(typeof blickHeld==='function')blickHeld(c,blickMitte(e));
  cev({k:'rolle',seite:rolleSeite(von,nach)});gCombat2EnemyHighlight(c,e,'dodge',was?'power':'ranged',e.el,was||'Ausweichrolle');
  clog(was?`${was} von ${e.name}: Du rollst dich zur Seite, und der Angriff geht ins Leere.`:`Ausweichrolle! Du rollst dich vor ${e.name} zur Seite auf das nächste Feld.`);
  const m=M();e2('dodge',{e,melee:false,rolle:1});if(m.retal&&!c.retU){c.retU=1;c.retB=m.retal}return true}
