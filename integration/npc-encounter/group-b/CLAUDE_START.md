@@ -23,3 +23,7 @@ Eigenständiger Draft aus Main 55fb539516e39faadb6364981e04fc27afaa0344, unabhä
 
 ## Verifizierter Stand
 `node integration/npc-encounter/group-b/validate.cjs` lokal gegen gepinnte Main-Quellen erfolgreich: 6 Familien, 24 Varianten, 29 Hauptpfade (3 physische Wurfwaffen mit offenen Bindings), 504 Ausrüstungs-Szenarien, 19 referenzierte reguläre IDs, 4 Spezialpfeile. Schlagring, Fallen, Rauchbombe und zwei Begleiter-Bindings weiterhin offen. Keine produktive Kampf-/CI-Freigabe.
+
+
+## Ergänzung 28.12.2026 – technische Gegenprüfung und Grafik
+Vor jeglicher nativer Integration zuerst `NATIVE_AUDIT.md` lesen. `portrait-manifest.json` und `validate-portraits.cjs` sind die neue Bildzuordnung/Prüfung; Profilspawn und Kampf-Gates bleiben ausdrücklich offen. PR #454 Welle 1 getrennt behandeln. Kein Merge/Live ohne gesonderte Abnahme.
