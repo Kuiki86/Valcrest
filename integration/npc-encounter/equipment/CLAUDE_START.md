@@ -39,3 +39,6 @@ Validator gegen gepinnte Main-Quellen erfolgreich: 37 Einträge, 69 erkannte reg
 
 ## Verbindlicher erweiterter Designstandard (v2, nach Nutzerauftrag)
 Zuerst auch `INTEGRATION_STANDARD.md` lesen. `integration-profiles.json` enthält die ergänzenden 37 konkreten Einträge: IT-Definitionen als Kandidaten, Inventarzellen, Ports, native Rezept-/Shop-Parameter, WMT/WMP/WMW, RK/Schutz, Seltenheit, Verzauberung, Reparatur, Grafikbrief und konkrete Testverträge. `INTEGRATION_MATRIX.md` bietet die Übersicht. Künftige Items müssen beide Kataloge und beide Validatoren ergänzen. Neue Werte sind Vorschläge; native Adapter nicht als bereits integriert behandeln. Erst Autorabnahme, dann produktive Änderungen.
+
+## 29.12.2026 – Tränke, bestätigte Effektkonzepte (Design-Addendum)
+Siehe POTION_EXPANSION.md und potion-expansion.json. 19 neue Kandidaten inklusive elf elementarer Widerstandstränke; vorhandener Krafttrank wiederverwenden. Vor Detailabnahme keine Registrierung, kein Rezept/Shop, kein Drop. Datenvalidator potion-expansion.test.cjs prüft den echten Registry-/Materialbestand. Native Effekte, Bilder und konkrete Preise/Rezepte noch offen. Hexenmeister-Zuordnung max. drei verschiedene Tränke; Pool/Verteilung erst nach Abnahme. Dieser Commit ist ausschließlich Katalogvorbereitung, keine neue Runtime-Welle.

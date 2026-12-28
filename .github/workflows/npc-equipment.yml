@@ -39,6 +39,7 @@ jobs:
           node --check data/app/08-oberflaeche.js
           node integration/npc-encounter/equipment/validate.cjs
           node integration/npc-encounter/equipment/validate-integration.cjs
+          node integration/npc-encounter/equipment/potion-expansion.test.cjs
           for test in integration/npc-encounter/equipment/runtime-wave*.test.cjs; do node "$test" || exit 1; done
           node integration/item-expansion/rc11-wave1a.cjs
           node integration/item-expansion/rc11-wave3-combat.cjs
