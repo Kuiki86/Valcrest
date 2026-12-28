@@ -28,3 +28,6 @@ NPC-015/017 Kontaktfallen: native Jägerhandwerk/Wild-Hunting-Receiptprüfung, B
 
 ## Welle 7
 Eisen-/Brandfallen: tatsächliche Pfadunterbrechung, scRooted-Bewegungsbudget/Sprung/Rollengate und Rundentick, native Feuer-Statuschance. 88 neue Checks, 8 überholte Negativchecks in Welle 6 ersetzt; aktuell 680 lokale Checks grün. Schlinge/Netz bleiben wegen offener Regelentscheidungen gesperrt; keine neuen registrierten Gegenstände. Details/Arbeitsannahmen: RUNTIME_WAVE7.md.
+
+## Welle 8
+Schlingen-/Netzfallen: native GES-Probe, Slow-Timer, Aufsteh-Aktion im Kampfraster, Radius 1 und Festsetzen der echten Kampfverbündeten; alle sechs Fallenauslösepfade mit Test-Fixtures. 100 neue Checks, 8 überholte Wave-6-Sperrchecks entfernt; insgesamt 772 aktuell grün. Registry/Spawn/Beute, vorbereitete Fallen, Fernzünder/Schnellplatzierung, Entschärfung/Grafiken und Browserprüfung offen. 21 Items weiterhin gesperrt. Siehe RUNTIME_WAVE8.md.

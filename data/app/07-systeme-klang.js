@@ -1770,7 +1770,8 @@ function combatPanel(){const c=C(),h=H(),m=M(),P=U.play;gEnsure();const t=target
  <span class="bt-hp"><em>MP</em><span class="bt-bar"><i id="btMp" style="width:${clamp(mp/mm,0,1)*100}%;background:linear-gradient(90deg,#3f7fe0,#7fb6ff)"></i></span></span><span class="bt-num" id="btMpN">${mp}/${maxMana()}</span></span>${tp||'<span></span>'}</div>
  <div class="bt-fx" id="btFx" aria-hidden="true"></div></div>
  ${P?'':`<div class="bt-menu">${U.busy?'<p class="bt-hint">Der Dungeonmaster bewertet deine Aktion …</p>':schleichLeiste(c)+btMenu(c,h,m,t)}</div>`}
- ${!P&&!U.busy&&!c.charging?`<p class="bt-hint gb-hint">${!rc11MoveBudget()?'Bewegung verbraucht.':'Bewegung: '+rc11MoveBudget()+(rc11MoveBudget()===1?' Punkt':' Punkte')+'. Leuchtendes Feld antippen.'}</p>`:''}
+ ${!P&&!U.busy&&!c.charging&&c.npcTrapProne?`<button class="bt-item" data-a="npcTrapStand" ${npcGearTrapCanStand(c)?'':'disabled'}><span>Aufstehen</span><span class="bt-cost">Bewegung</span></button>`:''}
+ ${!P&&!U.busy&&!c.charging?`<p class="bt-hint gb-hint">${c.npcTrapProne?'Niedergeworfen.':c.scRooted>0?'Festgesetzt.':!rc11MoveBudget()?'Bewegung verbraucht.':'Bewegung: '+rc11MoveBudget()+(rc11MoveBudget()===1?' Punkt':' Punkte')+'. Leuchtendes Feld antippen.'}</p>`:''}
  <button class="bt-box${P?' play':''}" id="btBox" data-a="btNext" aria-live="polite" ${P?'':'tabindex="-1"'}><span id="btText">${esc(last)}</span>${P?'<i class="bt-more" aria-hidden="true">▼</i>':''}</button>
  ${P?'<p class="bt-hint">Tippe auf die Textbox, um schneller weiterzulesen.</p>':''}<p class="bt-stat">${st}</p>${warn}${P||U.busy?'':rc11HexPanel(c)}
  <details class="bt-log"><summary>Kampfprotokoll</summary><div class="clog" id="clog">${c.log.slice(-14).map(l=>`<div>${esc(l)}</div>`).join('')}</div></details></section>`}

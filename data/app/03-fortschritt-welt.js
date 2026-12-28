@@ -1398,10 +1398,10 @@ function tierKommt(c){if(!c?.g)return;if(c.duel||c.rc11Vision){const a=tierUnit(
  const o=s.art==='falke'?{...TIE.FALKE,ac:13,atk:2+Math.floor(H().level/3)}:spellcraftSummonOriginal(s.art==='baer'?'bear':'wolf'),p=TIE.prozent(s)/100,hp=Math.max(1,Math.round(o.hp*p));
  allyAdd(c,{kind:'tier',art:'tier:'+s.art,name:s.name,x:z[0],y:z[1],hp,max:hp,ac:o.ac,atk:o.atk+(s.art==='wolf'&&TIE.rang(s)>=3?2:0),movement:o.movement});U.mc=null}
 // Shortest way round crates and figures; if the target is walled in, as near as possible.
-function tierSchritt(c,a,t,n){if(spellcraftAdj(a,t))return;const d=(x,y)=>Math.max(Math.abs(x-t.x),Math.abs(y-t.y)),nah=(x,y)=>d(x,y)<=Math.max(1,t.sz||1)&&spellcraftAdj({x,y},t),von=new Map([[gk(a.x,a.y),null]]),q=[[a.x,a.y]];let ziel=null,best=[a.x,a.y];
+function tierSchritt(c,a,t,n){if(a.scRooted>0||spellcraftAdj(a,t))return;const d=(x,y)=>Math.max(Math.abs(x-t.x),Math.abs(y-t.y)),nah=(x,y)=>d(x,y)<=Math.max(1,t.sz||1)&&spellcraftAdj({x,y},t),von=new Map([[gk(a.x,a.y),null]]),q=[[a.x,a.y]];let ziel=null,best=[a.x,a.y];
  for(let i=0;i<q.length&&!ziel;i++){const [x,y]=q[i];if(i&&nah(x,y)){ziel=q[i];break}if(d(x,y)<d(...best))best=q[i];for(const z of gNb(x,y).sort((p,r)=>d(...p)-d(...r)))if(!von.has(gk(...z))&&gFree(...z)){von.set(gk(...z),q[i]);q.push(z)}}
  const weg=[];for(let z=ziel||best;z&&(z[0]!==a.x||z[1]!==a.y);z=von.get(gk(...z)))weg.unshift(z);
- for(const z of weg.slice(0,n)){const alt=[a.x,a.y];[a.x,a.y]=z;if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',alt,z,a.sz||1,a)}}
+ for(const z of weg.slice(0,n)){if(a.scRooted>0)break;const alt=[a.x,a.y];[a.x,a.y]=z;if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',alt,z,a.sz||1,a);npcGearTrapOnAllyStep(c,a)}}
 function tierBiss(c,a,t,s,st){const r0=1+rnd(20),r=st.blind?Math.min(r0,1+rnd(20)):r0,rg=TIE.rang(s);if(r===1||r!==20&&r+a.atk<t.ac){clog(`${a.name} verfehlt ${t.name}.`);return}
  const w=s.art==='wolf'?[2,6]:s.art==='baer'?TIE.BAER_WURF:TIE.FALKE.dice;hitEnemy(t,Math.max(1,Math.round((dice(w[0],w[1])+Math.floor(H().level/5))*TIE.prozent(s)/100)),'phys',{src:a.name});if(t.hp<=0)return;
  if(s.art==='wolf'&&rg>=4){spellcraftEnemyWrite(t,'bleeding','max',2);clog(`${t.name} blutet.`)}

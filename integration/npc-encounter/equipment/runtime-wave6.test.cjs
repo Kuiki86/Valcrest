@@ -32,7 +32,6 @@ a=setup('blendfalle','NPC-015');intent(a);ok(E.npcGearTrapTurn(c,a));hero.hc.bli
 a=setup();intent(a);ok(E.npcGearTrapTurn(c,a));a.hp=0;resist=true;E.gHeroMove(2,0,true);eq(damage,4);eq(hero.hc,{});eq(c.npcTraps[0].state,'spent');
 a=setup();intent(a);ok(E.npcGearTrapTurn(c,a));flying=true;E.gHeroMove(2,0,true);eq(c.npcTraps[0].state,'armed');eq(damage,0);
 a=setup();intent(a);ok(E.npcGearTrapTurn(c,a));moveLegal=false;ok(E.gHeroMove(2,0,true),false);eq(c.npcTraps[0].state,'armed');
-for(const def of ['schlingenfalle','netzfalle']){a=setup(def);intent(a);ok(E.npcGearTrapTurn(c,a),false);eq(a.npcGear.items.length,1);ok(c.npcTraps===undefined)}
 for(const [x,y,rev] of [[6,6,0],[1,0,0],[2,1,0],[2,0,1],[2.5,0,0]]){a=setup();intent(a,x,y,rev);ok(E.npcGearTrapTurn(c,a),false);eq(a.npcGear.items.length,1)}
 a=setup();gTerrain='deckung';intent(a);ok(E.npcGearTrapTurn(c,a),false);eq(a.npcGear.items.length,1);
 a=setup('giftfalle','NPC-002');intent(a);ok(E.npcGearTrapTurn(c,a),false);
