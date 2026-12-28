@@ -30,11 +30,15 @@ html[data-kleid=fein]:not(#x#y#z#w) .ruck-gitter .cell:focus-visible{z-index:3}h
 /* the target lies above the pieces while one is in the air */
 .ruck-geist{position:fixed;left:0;top:0;z-index:9000;pointer-events:none;filter:drop-shadow(0 14px 12px #000b)}.ruck-geist svg{display:block;width:100%;height:100%;overflow:visible;transform:scale(1.05);transform-origin:var(--o,50% 50%);transition:transform .16s cubic-bezier(.2,.8,.3,1)}.ruck-geist.klein svg{transform:scale(.38)}
 body.ruck-zieht{cursor:grabbing;user-select:none;-webkit-user-select:none}
-html[data-kleid=fein]:not(#x#y#z#w) .ruck-rest{margin-top:14px;border-radius:4px;transition:background .15s,box-shadow .15s}
-html[data-kleid=fein]:not(#x#y#z#w) .ruck-rest.ziel{background:#1a4a4f66;box-shadow:0 0 0 1px #7af0e0,0 0 0 8px #1a4a4f66}
+/* the ground lies in the same round hairline of gold as the narration */
+html[data-kleid=fein]:not(#x#y#z#w) .ruck-rest{box-sizing:border-box;margin-top:14px;padding:6px 12px 12px;border:1px solid;border-color:#e1c48b #b19862 #80673e #c5aa72;border-radius:8px;background:#0a262c66;transition:background .15s,box-shadow .15s}
+html[data-kleid=fein]:not(#x#y#z#w) .ruck-rest.ziel{background:#1a4a4f99;box-shadow:0 0 0 1px #7af0e0,0 0 14px #47d6c455}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile h3{margin:0!important;white-space:nowrap;font-size:16px!important}html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile h3 span{font:500 13px Inter,sans-serif;color:var(--mute);margin-left:4px}
-html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile button{margin:0!important;padding-inline:14px!important}
+/* tidying is a side matter: quiet words, no button of gold */
+html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile button.ruck-leise{display:inline-flex!important;align-items:center;gap:6px;width:auto!important;min-height:44px!important;margin:0 -4px 0 0!important;padding:0 4px!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;color:var(--mute)!important;font:500 12.5px Inter,sans-serif!important;letter-spacing:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) .ruck-leise svg{width:13px!important;height:13px!important;flex:none;fill:none;stroke:var(--gold);stroke-width:1.1;opacity:.8}
+html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile button.ruck-leise:is(:hover,:active){color:var(--gold)!important}
 /* on the ground a piece lies small in its true shape; picked up it grows to full size, over the ground it shrinks again */
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-boden{--cs:min(calc(100cqw/var(--cols)),86px);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:44px;touch-action:pan-y}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-boden .it{min-width:44px!important;min-height:44px!important;width:auto!important;justify-content:center}
@@ -45,6 +49,9 @@ html[data-kleid=fein]:not(#x#y#z#w) .ruck-tipp{margin:12px 0 0!important;font-si
 html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout+.vc-inv-fold,html[data-kleid=fein]:not(#x#y#z#w) .ruck-falte{border-top:1px solid var(--linie)!important;background:none!important;margin:0!important;padding:0!important}
 html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout:has(.ruck){margin-bottom:0!important;padding-bottom:0!important}
 html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout+.vc-inv-fold>summary,html[data-kleid=fein]:not(#x#y#z#w) .ruck-falte>summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:0!important;font:500 14px Inter,sans-serif!important;color:#e6ece7!important;background:none!important;border:0!important;letter-spacing:0;list-style:none}
+/* the crystal divider of the hero page sets the bonuses apart */
+html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout .ruck-falte{border-top:0!important;margin-top:14px!important}
+html[data-kleid=fein]:not(#x#y#z#w) .ruck-falte::before{content:"";display:block;height:40px;background:var(--krone) center/122px auto no-repeat,linear-gradient(90deg,#c9a76500,#c9a765 calc(50% - 110px),#e4cc98 calc(50% - 58px),#e4cc9800 calc(50% - 57px),#e4cc9800 calc(50% + 57px),#e4cc98 calc(50% + 58px),#c9a765 calc(50% + 110px),#c9a76500) center/100% 1px no-repeat}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-falte .vc-active-bonuses{border:0!important;padding:0 0 12px!important;margin:0!important}html[data-kleid=fein]:not(#x#y#z#w) .ruck-falte .vc-active-bonuses h3{display:none!important}
 html[data-kleid=fein]:not(#x#y#z#w) .vc-inv-fold .ground{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:12px 8px;padding-bottom:12px}
 @container (min-width:640px){.ruck-feld,.ruck-rest{float:left}html[data-kleid=fein] .ruck::after{content:"";display:block;clear:both}
