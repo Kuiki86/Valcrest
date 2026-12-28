@@ -28,17 +28,18 @@ html[data-kleid=fein]:not(#x#y#z#w) .ruck-gitter .cell:focus-visible{z-index:3}h
 .ruck-stern{fill:#f3d084;stroke:#3a2508;stroke-width:1.4;filter:drop-shadow(0 1px 2px #000)}.ruck-stern.ziel{fill:#ffe3a2}
 .ruck-ziel .ja{fill:#47d6c43a;stroke:#7af0e0;stroke-width:1.5px;vector-effect:non-scaling-stroke;rx:4px}.ruck-ziel .nein{fill:#d2475a30;stroke:#e8707a;stroke-width:1.2px;vector-effect:non-scaling-stroke;rx:4px}
 /* the target lies above the pieces while one is in the air */
-.ruck-geist{position:fixed;left:0;top:0;z-index:9000;pointer-events:none;filter:drop-shadow(0 14px 12px #000b)}.ruck-geist svg{display:block;width:100%;height:100%;overflow:visible;transform:scale(1.05)}
+.ruck-geist{position:fixed;left:0;top:0;z-index:9000;pointer-events:none;filter:drop-shadow(0 14px 12px #000b)}.ruck-geist svg{display:block;width:100%;height:100%;overflow:visible;transform:scale(1.05);transform-origin:var(--o,50% 50%);transition:transform .16s cubic-bezier(.2,.8,.3,1)}.ruck-geist.klein svg{transform:scale(.38)}
 body.ruck-zieht{cursor:grabbing;user-select:none;-webkit-user-select:none}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-rest{margin-top:14px;border-radius:4px;transition:background .15s,box-shadow .15s}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-rest.ziel{background:#1a4a4f66;box-shadow:0 0 0 1px #7af0e0,0 0 0 8px #1a4a4f66}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile h3{margin:0!important;white-space:nowrap;font-size:16px!important}html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile h3 span{font:500 13px Inter,sans-serif;color:var(--mute);margin-left:4px}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile button{margin:0!important;padding-inline:14px!important}
-html[data-kleid=fein]:not(#x#y#z#w) .ruck-boden{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px 6px;min-height:14px;touch-action:pan-y}
+/* on the ground a piece lies small in its true shape; picked up it grows to full size, over the ground it shrinks again */
+html[data-kleid=fein]:not(#x#y#z#w) .ruck-boden{--cs:min(calc(100cqw/var(--cols)),86px);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:44px;touch-action:pan-y}
+html[data-kleid=fein]:not(#x#y#z#w) .ruck-boden .it{min-width:44px!important;min-height:44px!important;width:auto!important;justify-content:center}
+html[data-kleid=fein]:not(#x#y#z#w) .ruck-boden .it svg{display:block;width:calc(var(--cs)*var(--w)*.38)!important;height:calc(var(--cs)*var(--h)*.38)!important;overflow:visible}
 html[data-kleid=fein]:not(#x#y#z#w) :is(.ruck-boden,.vc-inv-fold .ground) .it:not(.opt){display:flex!important;flex-direction:column;align-items:center;gap:5px;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;min-width:0;font:500 11.5px/1.25 Inter,sans-serif!important;color:#c9d6d2!important;text-align:center;white-space:normal!important;hyphens:auto;overflow-wrap:break-word}
-html[data-kleid=fein]:not(#x#y#z#w) .ruck-boden .it i{display:block;width:62px;height:62px;border:1px solid var(--r,#d9bd8566);border-radius:4px;background:#0b2429 center/cover}
-html[data-kleid=fein]:not(#x#y#z#w) .ruck-boden .it.sel i{border-color:#ffe6ad;box-shadow:0 0 10px #ffd98a66}
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-tipp{margin:12px 0 0!important;font-size:12.5px;color:var(--mute)}
 /* bonuses and clothes: one line each, open on demand */
 html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout+.vc-inv-fold,html[data-kleid=fein]:not(#x#y#z#w) .ruck-falte{border-top:1px solid var(--linie)!important;background:none!important;margin:0!important;padding:0!important}
@@ -47,7 +48,7 @@ html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout+.vc-inv-fold>summary,ht
 html[data-kleid=fein]:not(#x#y#z#w) .ruck-falte .vc-active-bonuses{border:0!important;padding:0 0 12px!important;margin:0!important}html[data-kleid=fein]:not(#x#y#z#w) .ruck-falte .vc-active-bonuses h3{display:none!important}
 html[data-kleid=fein]:not(#x#y#z#w) .vc-inv-fold .ground{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:12px 8px;padding-bottom:12px}
 @container (min-width:640px){.ruck-feld,.ruck-rest{float:left}html[data-kleid=fein] .ruck::after{content:"";display:block;clear:both}
- html[data-kleid=fein]:not(#x#y#z#w) .ruck-feld{width:68%}html[data-kleid=fein]:not(#x#y#z#w) .ruck-rest{width:calc(32% - 24px);margin:0 0 0 24px}html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile{padding-bottom:8px}html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout .bag.ruck-gitter{--cs:min(calc(68cqw/var(--cols)),86px)!important;margin:0!important}}
+ html[data-kleid=fein]:not(#x#y#z#w) .ruck-feld{width:68%}html[data-kleid=fein]:not(#x#y#z#w) .ruck-rest{width:calc(32% - 24px);margin:0 0 0 24px}html[data-kleid=fein]:not(#x#y#z#w) .ruck-zeile{padding-bottom:8px}html[data-kleid=fein]:not(#x#y#z#w) .ruck-boden{--cs:min(calc(68cqw/var(--cols)),86px)}html[data-kleid=fein]:not(#x#y#z#w) .vc-inventory-layout .bag.ruck-gitter{--cs:min(calc(68cqw/var(--cols)),86px)!important;margin:0!important}}
 /* the strip */
 #ruckLeiste{display:none}
 html[data-kleid=fein] #ruckLeiste{display:block;position:fixed;left:50%;bottom:0;z-index:60;box-sizing:border-box;width:min(100%,620px);padding:22px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(#10303688,#0000 40%),linear-gradient(#0e2a30,#07181c);border-top:1px solid #c9a765;box-shadow:0 -16px 40px #000a;transform:translate(-50%,115%);visibility:hidden;transition:transform .22s cubic-bezier(.2,.8,.3,1),visibility 0s .22s}
@@ -66,5 +67,5 @@ html[data-kleid=fein]:not(#x#y#z#w) body.ruck-wahl main.wrap{padding-bottom:250p
 /* details window: the picture says it, the old line icon beside the name goes */
 html[data-kleid=fein]:not(#x#y#z#w) .vc-owned-item .card>.row:first-of-type>span:first-child:has(svg){display:none!important}
 @media(prefers-reduced-motion:no-preference){.ruck-teil.sitzt .ruck-linie{animation:ruck-sitzt .45s ease-out}@keyframes ruck-sitzt{0%{stroke:#fff6d8;stroke-width:3.4px;filter:drop-shadow(0 0 9px #ffe19a)}}}
-@media(prefers-reduced-motion:reduce){html[data-kleid=fein] #ruckLeiste{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html[data-kleid=fein] #ruckLeiste{transition:none!important}.ruck-geist svg{transition:none}}
 @media(forced-colors:active){.ruck-teil.an .ruck-linie{stroke:Highlight}}
