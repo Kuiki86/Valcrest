@@ -38,3 +38,7 @@ E. Gebietsgerechte Itemfilter, Ausrüstungsverteilung bei gesperrten Leveln und 
 
 ## Verifizierter Stand dieser Übergabe
 `node integration/npc-encounter/group-a/validate.cjs` lokal gegen die gepinnte Main-Quelle ausgeführt: 12 Familien, 46 Varianten, 64 Waffenpfade (25 offene Bindings), 128 Auswahl-Szenarien, 69 erkannte reguläre Registry-IDs, 4 native Spezialpfeile. Keine produktive Kampffreigabe.
+
+
+## Ergänzung 28.12.2026 – technische Gegenprüfung und Grafik
+Vor jeglicher nativer Integration zuerst `NATIVE_AUDIT.md` lesen. `portrait-manifest.json` und `validate-portraits.cjs` sind die neue Bildzuordnung/Prüfung; Profilspawn und Kampf-Gates bleiben ausdrücklich offen. PR #454 Welle 1 getrennt behandeln. Kein Merge/Live ohne gesonderte Abnahme.
