@@ -52,7 +52,7 @@ Nur Modelle mit Chat-Annahme werden genutzt, weil dort der Worker das passende G
 - Automatik: bestes verfügbares Modell nach Eignung, Wartezeit, Tempo und Länge. Eine laufende Szene bleibt bei ihrem Modell, solange es angeboten wird.
 - **Einziger Erzähler für 18+-Szenen** (Wunsch des Autors, 23.12.2026). OpenRouter bleibt nur für den Haupt-DM. Wer früher OpenRouter für Szenen nutzte, muss die neuen Einstellungen einmal speichern; vorher geht nichts an die Horde.
 - **Wer erzählt, ist zu sehen:** Texte der Horde stehen in einem bordeauxroten Feld mit „18+ · AI Horde“. Alles andere hat der Haupt-DM geschrieben.
-- **Übergabe:** Freitext, der Knopf „Szene (18+)“ und Antwortknöpfe (gelungene Verführung oder erotischer Vorschlag). Misslingt die Probe, erzählt der Haupt-DM die Abfuhr. Ist unklar, mit wem, fragt das Spiel nach.
+- **Übergabe:** Freitext, der Knopf „Szene (18+)“ (nur für admin_dev) und Antwortknöpfe (gelungene Verführung oder erotischer Vorschlag). Misslingt die Probe, erzählt der Haupt-DM die Abfuhr. Ist unklar, mit wem, fragt das Spiel nach.
 - Solange die Szene läuft, geht jeder Text an die Horde, auch mit Zaubernamen. Die alten Knöpfe des Haupt-DM verschwinden. „Szene beenden“ oder eine andere Handlung wie Reisen gibt zurück.
 - Schlägt ein Auftrag fehl, stehen „Erneut versuchen“ und „Spielleiter erzählt weiter“ da. Es wird nie still gewechselt.
 - Abbrechen, Zeitlimit und Schließen der Seite löschen den Auftrag bei der Horde.

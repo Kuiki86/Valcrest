@@ -659,7 +659,7 @@ function storyView(){try{vcStripCheck()}catch(_){}const ents=S.log.map((e,i)=>{i
  ['codex','Kodex','📖',1],
  [BOARDS[S.loc]&&!S.combat?'board':null,'Aufträge','📌',1],
  [S.loc===homeLoc()&&!S.combat?'home':null,'Zuhause','🏠',1],
- [S.mature&&!S.combat&&fskCfg().on?'fskScene':null,'Szene (18+)','♥',1],
+ [fskAdmin()&&S.mature&&!S.combat&&fskCfg().on?'fskScene':null,'Szene (18+)','♥',1],
  [!S.talk&&Object.keys(S.npcs).length?'talk':null,'Reden','💬',1],
  [canSleep()?'sleep':null,'Schlafen','🌙',canSleep()],
  [restOk()&&!S.shortUsed?'shortRest':null,'Kurze Rast','⏳',1],
