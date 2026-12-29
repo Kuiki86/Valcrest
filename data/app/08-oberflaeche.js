@@ -904,6 +904,8 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'schlossSiegel':schlossSiegel(ds.v);return;
  case 'schlossTest':schlossTest(ds.v);return; case 'schlossBrecher':schlossBrecher(ds.v);return; case 'schlossWelt':schlossWelt(ds.v);return; case 'schlossWeltBrecher':schlossWeltBrecher(ds.v);return;
  case 'book':closeModal();openBook();return;
+ case 'bookInspect':bibliothecaInspect();return;
+ case 'bookLibraryRead':bibliothecaRead(ds.v);return;
  case 'bookPrint':try{window.print()}catch(err){toast('Drucken ist hier nicht möglich.')}return;
  case 'fruitUse':heroAct(()=>fruitUse());return;
  case 'fruitEat':{const h=H(),it=S.inv.items.find(i=>i.uid===U.fruitPend);if(!it||h.fruit)return;const k=IT[it.def].use.fruit;h.fruit=k;S.inv.items=S.inv.items.filter(i=>i!==it);if(U.sel===it.uid)U.sel=null;addKorr(5);S.log.push({who:'sys',text:`Du isst die ${FRUITS[k][0]}. Sie schmeckt nach Asche und Sternen; für einen Herzschlag hörst du ein Flüstern aus der Leere. Neue Kraft: ${FRUITS[k][3]}.`,relic:1});S.memory.push(`Der Held hat die ${FRUITS[k][0]} gegessen und beherrscht „${FRUITS[k][3]}“.`);toast('✦ '+FRUITS[k][3]);closeModal();save();render();return}
