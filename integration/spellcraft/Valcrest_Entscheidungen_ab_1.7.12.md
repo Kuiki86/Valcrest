@@ -2651,6 +2651,16 @@ Tests: `npc-familien.cjs`, `npc-gegner-browser.cjs`, die Verträge unter `integr
 ## 191 · Antworten zur Roadmap (29.12.2026, Autor 12:18–12:27)
 
 - **Reihenfolge:** Nach den Normalgegnern kommen zuerst die lernbaren Techniken und die Reste der Normalgegner aus 190.
-- **Techniken der Gegner lernen (#457):** Der Held lernt sie beim Lehrmeister mit Prüfung, durch Waffenmeisterschaft oder, bei manchen, nachdem er sie hundertmal beim Gegner gesehen hat. Welche Technik welchen Weg nimmt, legt der Autor nach einem Vorschlag fest.
+- **Techniken der Gegner lernen (#457):** Der Held lernt sie beim Lehrmeister mit Prüfung, durch Waffenmeisterschaft oder, bei manchen, nachdem er sie hundertmal beim Gegner gesehen hat. Welche Technik welchen Weg nimmt, steht in 193.
 - **Echos zu den Lehren der Straße:** „Geteiltes Brot“ und „Notwehr“ kommen, „Rücken an Rücken“ nicht.
 - **18+:** Nur der Knopf „Szene (18+)“ bleibt admin_dev vorbehalten (188). Antworten, Freitext und Menü bleiben für volljährige Spieler, wie sie sind.
+
+## 192 · Neue Waffen im Handel, mit Affixen und eigenen Rucksacksynergien (29.12.2026, Autor 13:00: „Schmiede und Händler sollen sie auch verkaufen sie sollen für boni an dass pre und suffix modul angeschlossen sein vll besondere rucksacksynergien dadurch bekommen“)
+
+- **Handel:** Die neuen Waffen aus 189 und 190 stehen jetzt in den Läden, je nach Stufe des Helden (`WSHOP` in `04m-waffen-synergien.js`). Die Stufen sind die aus #454. Damit entfällt die Händlersperre aus 189; Rezepte bleiben gesperrt.
+- **Affixe:** Gekaufte Stücke bekommen Güte, Affixe, Element und Zufallssynergie wie jede Ware. Beute von Normalgegnern war bisher immer schlicht; jetzt gilt für das eine erbeutete Stück die gewöhnliche Seltenheit der Beute.
+- **Rucksacksynergien:** Jede der 20 Waffen hat eine eigene Eigenschaft, die nur neben einem passenden Stück wirkt, zum Beispiel „Fechterpaar“ beim Rapier neben einer Klinge oder „Nagelkeule“ beim Holzknüppel neben Metall. Die Gegenstandskarte nennt sie mit „aktiv“ oder „inaktiv“.
+
+Selbst festgelegt (bitte prüfen): Namen, Nachbarn und Werte der 20 Synergien (höchstens +1W6 einmal im Kampf oder +1 je Runde, wie bei den alten Waffen), welcher Laden was führt und wie viele Stücke (Waffenladen drei, Rüstungsladen und Gosse zwei, Hafen, Hain und Steinbezirk eines), Stufen für Wurfwaffen (1), Parierdolch (2) und Handarmbrust (3). Improvisierte Waffe und Krafttrank gibt es nicht zu kaufen.
+
+Tests: `waffen-handel-browser.cjs`, dazu die Verträge unter `integration/npc-encounter/equipment`.

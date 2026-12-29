@@ -5,9 +5,9 @@ const b=src('01-basis'),c=src('04-kampf').replace('function mkEnemy(e)',src('04i
 const manifest=require('./runtime-wave1.json'),profiles=require('./integration-profiles.json').profiles;
 const part=(s,start,end)=>{let i=s.indexOf(start),j=s.indexOf(end,i);assert.ok(i>=0&&j>i,start);return s.slice(i,j)};
 const single=(s,start)=>{let i=s.indexOf(start);assert.ok(i>=0,start);return s.slice(i,s.indexOf('\n',i))};
-const native=part(b,'const IT={','/* Icons: game-icons.net')+'\nObject.assign(IT,{'+single(b,' gambeson:{')+'});\n'+single(b,'const wclass=')+'\n'+single(b,'function shapeOf(')+'\n'+single(c,'const NPC_GEAR_LEGACY_HANDS=')+'\n'+single(c,'function npcGearHands(')+'\n'+single(b,'function npcEquipmentWeaponLegal(')+'\n'+single(b,'const rkVon=')+'\n'+single(b,'const rkTraegt=')+'\n'+single(c,'function weaponsInBag(')+'\n'+single(c,'function attack(it,')+'\n'+single(w,'const NPC_EQUIPMENT_SHOP=')+'\n'+single(w,"RCP.push({id:'npc-equip-gambeson'")+'\n';
+const native=part(b,'const IT={','/* Icons: game-icons.net')+'\nObject.assign(IT,{'+single(b,' gambeson:{')+'});\n'+single(b,'const wclass=')+'\n'+single(b,'function shapeOf(')+'\n'+single(c,'const NPC_GEAR_LEGACY_HANDS=')+'\n'+single(c,'function npcGearHands(')+'\n'+single(b,'function npcEquipmentWeaponLegal(')+'\n'+single(b,'const rkVon=')+'\n'+single(b,'const rkTraegt=')+'\n'+single(c,'function weaponsInBag(')+'\n'+single(c,'function attack(it,')+'\n'+part(src('04m-waffen-synergien'),'const WSHOP=','/** Was es nirgends')+'\n'+single(w,"RCP.push({id:'npc-equip-gambeson'")+'\n';
 let calls=0,logs=[];const bag={items:[]};const sandbox={S:{inv:bag},RCP:[],clog:x=>logs.push(x),spellcraftVeilBreak:()=>calls++,C:()=>null,attack0:()=>{calls++;return true}};
-vm.createContext(sandbox);vm.runInContext(native+'\nglobalThis.exports={IT,wclass,shapeOf,npcEquipmentWeaponLegal,rkVon,rkTraegt,weaponsInBag,attack,NPC_EQUIPMENT_SHOP,RCP};',sandbox);
+vm.createContext(sandbox);vm.runInContext(native+'\nglobalThis.exports={IT,wclass,shapeOf,npcEquipmentWeaponLegal,rkVon,rkTraegt,weaponsInBag,attack,WSHOP,RCP};',sandbox);
 const E=sandbox.exports;
 const item=(def,placed=true)=>({uid:def,def,placed,rot:0,x:0,y:0,bonus:{ac:0,dmg:0}});
 let tests=0;
@@ -25,5 +25,5 @@ for(const id of manifest.blocked)assert.equal(E.IT[id],undefined);
 assert.equal(E.RCP.filter(r=>r.out==='gambeson').length,1);
 assert.equal(E.rkVon(item('buckler')),1);bag.items=[item('buckler'),item('gambeson')];assert.equal(E.rkTraegt('schild').def,'buckler');assert.equal(E.rkTraegt('ruestung').def,'gambeson');
 const legacy=item('hammer'),sh=item('holzschild');assert.equal(E.npcEquipmentWeaponLegal(legacy,[legacy,sh]),false,'legacy two-handed hammer blocked with shield');
-assert.ok(E.NPC_EQUIPMENT_SHOP.waffen.every(x=>E.IT[x.id]&&x.level>0));assert.ok(u.includes('Zweihändig · kein gleichzeitig wirksamer Schild'));
+assert.ok(manifest.registered.filter(id=>E.IT[id].k==='waffe').every(id=>E.WSHOP.waffen.w.some(([k,ab])=>k===id&&ab>0)));assert.ok(u.includes('Zweihändig · kein gleichzeitig wirksamer Schild'));
 console.log(JSON.stringify({registered:manifest.registered.length,recipes:E.RCP.length,checks:tests,blocked:manifest.blocked.length,scope:'native source excerpts in VM (actual functions); not full browser/runtime regression'},null,2));

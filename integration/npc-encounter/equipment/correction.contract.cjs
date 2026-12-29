@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),A=require('node:assert/strict');
 const h=require('../../../tests/helpers/host.cjs');
-const g=h.load(['C','IT','H','ECHO','ECHO_VERBORGEN','newGame','startCombat','npcEquipmentWeaponLegal','npcGearHands','gReach','gW','gH','makeItem','npcGearInit','npcGearValid','M','shopStock','DIST','NPC_EQUIPMENT_ART','RCP']);
+const g=h.load(['C','IT','H','ECHO','ECHO_VERBORGEN','newGame','startCombat','npcEquipmentWeaponLegal','npcGearHands','gReach','gW','gH','makeItem','npcGearInit','npcGearValid','M','shopStock','DIST','NPC_EQUIPMENT_ART','NICHT_IM_HANDEL','RCP']);
 h.combat(g);
 let checks=0;const eq=(a,b)=>{A.equal(a,b);checks++};
 const hero=g.H(),s=g.S(),c=s.combat;
@@ -28,7 +28,7 @@ const reach=g.gReach(1,1,3,'hero',paths);eq(reach['2,1'],undefined);eq(paths['3,
 c.npcTrapRevealed=[];eq(g.gReach(1,1,3,'hero')['2,1'],1);
 // Real host stock must retain identity after filtering so native purchase splice persists.
 const district=Object.keys(g.DIST).find(id=>g.DIST[id].shop==='waffen');
-const offered=g.makeItem('dolch',0),withheld=g.makeItem(g.NPC_EQUIPMENT_ART[0],0);
+const offered=g.makeItem('dolch',0),withheld=g.makeItem(g.NICHT_IM_HANDEL[0],0);
 s.shops[district]=[offered,withheld];
 const stock=g.shopStock(district);
 eq(stock,s.shops[district]);eq(stock.length,1);eq(stock[0].uid,offered.uid);
