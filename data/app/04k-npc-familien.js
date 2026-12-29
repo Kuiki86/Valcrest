@@ -1,4 +1,4 @@
-/* ============ NPC Encounter 2.0: die 29 Familien der Normalgegner (Gruppen A bis D) ============
+/* ============ NPC Encounter 2.0: die 30 Familien der Normalgegner (Gruppen A bis E) ============
  * Werte, Gewichte und Chancen stammen wörtlich aus integration/npc-encounter/group-a|b|c; tests/npc-familien.cjs vergleicht beide.
  * st: STR GES KON INT WEI CHA · hp/mana auf Stufe 1 · mv Felder · min Mindeststufe · r Rüstung [Gegenstand, Gewicht] · sch Schild in %
  * kram [Gegenstand, Chance in %, Menge] · res Zweitwaffe [Gegenstand, Gewicht] · flucht/weich/krit in % bzw. W20 · orte, an denen sie gern auftauchen
@@ -150,5 +150,10 @@ const NPC_FAM={
  {k:'HOSPITALPRIESTER',n:'Hospitalpriester',g:35,waffen:[['stab',100]],a:['heiligeslicht','arkanschild','alchemistischer_wurf']},
  {k:'FELDKAPLAN',n:'Feldkaplan',g:30,waffen:[['streitkolben',100]],a:['heiligeslicht','segensklinge','alchemistischer_wurf']},
  {k:'EXORZIST',n:'Exorzist',g:20,waffen:[['zauberstab',100]],a:['heiligeslicht','heiligfeuer','alchemistischer_wurf']},
- {k:'TEMPELHUETER',n:'Tempelhüter',g:15,waffen:[['speer',100]],a:['heiligeslicht','arkanschild','alchemistischer_wurf']}]}
+ {k:'TEMPELHUETER',n:'Tempelhüter',g:15,waffen:[['speer',100]],a:['heiligeslicht','arkanschild','alchemistischer_wurf']}]},
+'NPC-030':{n:'Alchemist',rx:/\balchemist(in)?\b/i,st:[10,14,12,18,14,10],hp:16,mana:0,mv:3,min:2,r:[['lederwams',100]],waffen:[['dolch',100]],kram:[],orte:['gildenring','arkanum','hafen'],v:[
+ {k:'FELDMEDIKUS',n:'Feldmedikus',g:35,extra:[['heiltrank',100],['heiltrank',100],['heiltrank',100]],a:[]},
+ {k:'GIFTMISCHER',n:'Giftmischer',g:30,extra:[['giftphiole',100],['giftphiole',100],['heiltrank',100]],a:[]},
+ {k:'BOMBENMEISTER',n:'Bombenmeister',g:20,extra:[['feuerbombe',100],['feuerbombe',100],['rauchbombe',100]],a:[]},
+ {k:'MUTAGENIST',n:'Mutagenist',g:15,extra:[['krafttrank',100],['krafttrank',100],['heiltrank',100]],a:[]}]}
 };

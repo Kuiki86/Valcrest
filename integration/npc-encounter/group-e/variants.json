@@ -1,0 +1,11 @@
+{
+ "id":"NPC-030","name":"Alchemist","tier":"normal","minLevel":2,
+ "attributes":[10,14,12,18,14,10],"hp":16,"mana":0,"move":3,"baseAC":2,
+ "armor":"lederwams","weapon":"dolch","lootPercent":35,
+ "variants":[
+  {"key":"FELDMEDIKUS","name":"Feldmedikus","weight":35,"items":["heiltrank","heiltrank","heiltrank"],"passive":"Heilkundige Hände","healPercent":150},
+  {"key":"GIFTMISCHER","name":"Giftmischer","weight":30,"items":["giftphiole","giftphiole","heiltrank"],"passive":"Toxikologe","extraPoisonRounds":1,"prefix":{"key":"infiziert","percent":10,"meleeDisease":5}},
+  {"key":"BOMBENMEISTER","name":"Bombenmeister","weight":20,"items":["feuerbombe","feuerbombe","rauchbombe"],"passive":"Explosivexperte","bombPercent":125,"prefix":{"key":"fanatisch","percent":5,"deathPercent":25,"range":4,"move":5,"warningRounds":1,"damage":[6,8,10],"burnPercent":50,"burnRounds":2}},
+  {"key":"MUTAGENIST","name":"Mutagenist","weight":15,"items":["krafttrank","krafttrank","heiltrank"],"passive":"Überdosierung","extraRounds":2}
+ ]
+}

@@ -63,7 +63,9 @@ function allyAttacked(c,e,a,roll){if(e.npcProfile?.schema===1&&!npcProfileCombat
  const el=spellcraftEnemyAttackElement(e)||'phys';let n=Math.max(1,(e.dmg?dice(e.dmg[0],e.dmg[1]):3)+(e.db||0)),wucht=false;if(e.tier==='elite'&&Math.random()<.25){n=Math.round(n*1.5);wucht=true}
  if(typeof spellcraftAuraRetaliate==='function')spellcraftAuraRetaliate(e,a);
  const beistand=e.npcZ?.beistand&&!e.ranged;if(beistand)delete e.npcZ.beistand;
+ const lpVorWaffe=a.hp;
  if(!allyHurt(c,a,n,el,{name:e.name,wucht,weapon:el==='phys'}))return;
+ if(e.npcZ?.infiziert&&!(el==='phys'&&allyRule(a,'noWeaponConditions')))npcAnsteckung(c,e,e.ranged,lpVorWaffe-a.hp,a);
  if(beistand&&!allyHurt(c,a,dice(1,4),'licht',{name:'Göttlicher Beistand'}))return;if(el==='phys'&&allyRule(a,'noWeaponConditions'))return;
  if(wucht)allyCond(c,a,'stunned',1);if(e.sig==='giftzahn'&&Math.random()<.4)allyCond(c,a,'poisoned',2);
  const ec=ELCOND[el];if(ec&&Math.random()<ec[1]*.6)allyCond(c,a,ec[0],ec[0]==='stunned'?1:2)}
@@ -606,7 +608,7 @@ function enemyTurn(){const c=C(),h=H();spellcraftTurnPreflight(c);combatRun('ene
    if(e.hp>0&&e.sig==='blutdurst'){e.hp=Math.min(e.max,e.hp+2)}
    if(e.sig==='giftzahn'&&Math.random()<.4&&!mirror)heroCond('poisoned',2,e);
    const ec=ELCOND[el];if(ec&&!mirror&&['burning','poisoned','bleeding','stunned'].includes(ec[0])&&Math.random()<ec[1]*.6){if(heroCond(ec[0],ec[0]==='stunned'?1:2,e))clog('Du bist '+COND[ec[0]].toLowerCase()+'.')}}}finally{if(projectilePlan||meleeItem)e.ranged=beforeThrowRanged;if(e.npcZ&&typeof npcTonAus==='function')npcTonAus(c)}}}
-function endCheck(){const c=C(),h=H();if(!c)return true;if(h.hp<=0){h.hp=0;if(c.duel){duelEnd(false);return true}if(nurWachen(c)){festnahme(true);return true}deathSaves();return true}if(c.duel&&!alive().length){duelEnd(true);return true}if(!alive().length){victory();return true}return false}
+function endCheck(){const c=C(),h=H();if(typeof npcTodesprobe==="function")npcTodesprobe(c);if(!c)return true;if(h.hp<=0){h.hp=0;if(c.duel){duelEnd(false);return true}if(nurWachen(c)){festnahme(true);return true}deathSaves();return true}if(c.duel&&!alive().length){duelEnd(true);return true}if(!alive().length){victory();return true}return false}
 // Only confirmed analysis consequences, never rolls or hidden mechanics, reach the narrator.
 function rc11AnalysisNarrative(c){
  const rows=Array.isArray(c?.rc11AnalysisEvents)?c.rc11AnalysisEvents:[];

@@ -62,7 +62,7 @@ function npcAuftritt(e,o={}){
  const ok=npcProfileInit(e,{familyId:id,variantId:id+'-'+v.k,name,level:e.L,attributes:Object.fromEntries(['STR','GES','KON','INT','WEI','CHA'].map((k,i)=>[k,st[i]])),hp,mana,move:f.mv,unarmed:!slots.main},gear);
  if(!ok){e.role=alt.role;return false}
  e.npcProfile.variante=v.k;e.npcProfile.manaMax=mana;e.role=null;e.npcZ={cd:{},r:0,einmal:{}};
- if(id==='NPC-029')e.npcZ.portrait=['m1','m2','w1','w2'][rnd(4)];
+ npcFanatisch(e);npcInfiziert(e);if(id==='NPC-029'||id==='NPC-030')e.npcZ.portrait=['m1','m2','w1','w2'][rnd(4)];
  if(f.fest)e.res={...(e.res||{}),...f.fest};if(id==='NPC-021'){e.res={...(e.res||{}),[v.el]:30,[v.gegen]:-20}}
  if(items.some(x=>x.npcArrow||Object.hasOwn(NPC_TRAP_PROFILES,x.def))&&typeof jagdLaden==='function')void jagdLaden();
  return true}
@@ -156,7 +156,7 @@ function npcTonAn(c,e,nt){const z=npcZ(e);if(z.ton){z.cd[z.ton.k]=c.round+z.ton.
 function npcTonAus(c){delete c.npcDurch}
 const npcMehr=nt=>(nt.plus?dice(nt.plus[0],nt.plus[1]):0)+(nt.plus2?dice(nt.plus2[0],nt.plus2[1]):0)+nt.flat;
 /* Nach einem Treffer: Waffenverzauberung, Gift, Fähigkeit. got ist der Schaden, der wirklich ankam. */
-function npcNach(c,e,nt,got,fern){if(nt.k&&got>0)techGesehen(nt.k);if(H().hp<=0||e.hp<=0&&!nt.nach)return;const z=npcZ(e),f=npcF(e);
+function npcNach(c,e,nt,got,fern){npcAnsteckung(c,e,fern,got);if(nt.k&&got>0)techGesehen(nt.k);if(H().hp<=0||e.hp<=0&&!nt.nach)return;const z=npcZ(e),f=npcF(e);
  if(!fern&&z.beistand){delete z.beistand;const licht=hurtHero(dice(1,4),'licht',e,true);clog('Göttlicher Beistand: '+licht+' Licht-Schaden.')}
  if(H().hp>0&&z.klinge>=c.round&&!fern&&got>0){const g=hurtHero(dice(1,6),z.klingeEl,e,true);clog(`${NPC_KLINGE[z.klingeEl]||'Die Klinge'}: ${g} ${EL[z.klingeEl][0]}-Schaden.`)}
  if(H().hp<=0)return;if(z.gift>=c.round&&got>0)npcZustand(e,'poisoned',2);
@@ -315,7 +315,7 @@ const NPC_K={
  sturmangriff:{name:'Sturmangriff',cd:4,tu:(c,e)=>npcSturm(c,e,'Sturmangriff',{plus:[1,6]})},ausfallschritt:{name:'Ausfallschritt',cd:4,tu:(c,e)=>npcSturm(c,e,'Ausfallschritt',{})},
  gift_auftragen:{name:'Gift auftragen',cd:99,einmal:1,tu:(c,e,z)=>{const g=npcHat(e,'giftphiole');if(!g||npcAn(e)||!npcVerbrauch(e,g))return;z.gift=c.round+4;clog(`${e.name} streicht Gift auf die Klinge.`);return'zug'}},
  tarnung:{name:'Tarnung',cd:5,tu:(c,e,z)=>{if(dHero(e)<=1||z.tarn>c.round||npcProz(35))return;z.tarn=c.round+2;clog(`${e.name} verschwindet im Schatten: schwerer zu treffen, bis er zuschlägt.`);return'zug'}},
- rauchbombe:{name:'Rauchbombe',cd:99,einmal:1,tu:(c,e,z)=>{const r=npcHat(e,'rauchbombe');if(!r||dHero(e)>2||e.hp>e.max*.7||!npcVerbrauch(e,r))return;clog(`${e.name} wirft eine Rauchbombe.`);if(npcRuhig(c)){const p=npcProbe('KON',npcSG(e,'GES'));if(p.ok)clog('Du hältst den Atem an und blinzelst den Rauch weg ('+p.t+').');else npcZustand(e,'blinded',1)}npcWeg(e,2);z.tarn=c.round+2;return'zug'}},
+ rauchbombe:{name:'Rauchbombe',cd:99,einmal:1,tu:(c,e,z)=>{const r=npcHat(e,'rauchbombe');if(!r||(!(z.fanatisch&&!npcHat(e,'feuerbombe'))&&(dHero(e)>2||e.hp>e.max*.7))||!npcVerbrauch(e,r))return;clog(`${e.name} wirft eine Rauchbombe.`);if(dHero(e)<=2&&npcRuhig(c)){const p=npcProbe('KON',npcSG(e,'GES'));if(p.ok)clog('Du hältst den Atem an und blinzelst den Rauch weg ('+p.t+').');else npcZustand(e,'blinded',1)}if(!z.fanatisch)npcWeg(e,2);z.tarn=c.round+2;return'zug'}},
  blendpulver:{name:'Blendpulver',cd:99,einmal:1,tu:(c,e)=>{if(!npcHat(e,'blendpulver')||dHero(e)!==1||!['NPC-007','NPC-009'].includes(e.familyId))return;e.npcConsumableIntent='blendpulver';return npcGearConsumableTurn(c,e)?'zug':undefined}},
  rum:{name:'Rum',cd:99,einmal:1,tu:(c,e)=>{if(!npcHat(e,'rumflasche')||npcAn(e)&&!npcGearRangedWeapon(e))return;e.npcConsumableIntent='rumflasche';return npcGearConsumableTurn(c,e)?'zug':undefined}},
  krafttrank:{name:'Krafttrank',cd:4,tu:(c,e,z)=>{const t=npcHat(e,'krafttrank');if(!t||z.kraft>=c.round||npcAn(e)&&npcProz(50)||!npcVerbrauch(e,t))return;z.kraft=c.round+3;clog(`${e.name} trinkt einen Krafttrank.`);return'zug'}},
@@ -386,6 +386,7 @@ function npcZug(c,e,still){
  if(f.n==='Duellant'&&!e.cond.blinded)z.duell=(z.duell||0)+1;if(f.n==='Hextech-Schütze')z.hitze=Math.max(0,(z.hitze||0)-15);
  if(f.n==='Berserker'&&(c.npcGefallen||0)>(z.gesehen||0)){z.gesehen=c.npcGefallen;z.rausch=c.round+2;clog(`${e.name} gerät in Kampfrausch!`)}
  npcSpezialVorn(e);
+ if(e.familyId==='NPC-030')return npcAlchemie(c,e,z,v);
  if(f.werfer)npcNachziehen(e);if(npcEnde(c,e,f))return true;if(!npcAktiv(e))return true;if(npcTrank(c,e))return true;
  if(f.n==='Hextech-Schütze'&&z.hitze>=80){z.hitze=Math.max(0,z.hitze-40);clog(`${e.name} kühlt die Pistole.`);return true}
  if(f.ueberladung&&e.hp<e.max*.25&&!z.einmal.ueber){z.einmal.ueber=1;z.ueber=c.round+2;clog(`${e.name} überlädt sich mit ${EL[v.el][0]}: zwei Runden lang stärkere, teurere Zauber.`)}
@@ -418,7 +419,8 @@ function npcAufstellung(c){for(const e of [...c.en]){const f=npcF(e),v=npcV(e);i
 /* Echo der Familie: drei Prozent, nur vorhandene Echos mit passender Art, höchstens eines. */
 function npcEcho(c,e){const f=npcF(e);if(!f||!(f.echo||f.echoId)||U.echoOffer||!npcProz(3*M().echo))return;const frei=k=>ECHO[k]&&!ECHO_VERBORGEN.includes(k)&&!echoOwned(k);const L=f.echoId&&frei(f.echoId)?[f.echoId]:f.echo?Object.keys(ECHO).filter(k=>frei(k)&&ECHO[k][4]!=='L'&&f.echo.some(t=>JSON.stringify(ECHO[k][2]||{}).includes('"'+t+'"')||(ECHO[k][3]||[]).includes(t))):[];if(L.length)offerEcho(pick(L),e.name)}
 /* Für den Spielleiter: welche Leute hier gewöhnlich Ärger machen. Nur die Bezeichnungen, keine Werte. */
-function npcHinweisDM(){const L=H()?.level||1,l=Object.values(NPC_FAM).filter(f=>f.orte.includes(S.loc)&&f.min<=L+1).map(f=>f.n);if(S.loc==='tempel'&&L>=NPC_FAM['NPC-028'].min)l.push('Exorzist der Zwölf');return l.length?` Gewöhnliche Gegner hier heißen z. B. ${l.slice(0,8).join(', ')}; nimm für Menschen ohne eigenen Namen genau solche Bezeichnungen (tier normal), dann bringen sie passende Ausrüstung und Kampfweise mit.${S.loc==='tempel'&&L>=NPC_FAM['NPC-028'].min?' Nur für einen ausdrücklich vorgesehenen Sondereinsatz als einzigen Gegner „Kirchliches Einsatzkommando“ angeben.':''}`:''}
+function npcHinweisDM(){const L=H()?.level||1,l=Object.values(NPC_FAM).filter(f=>f.orte.includes(S.loc)&&f.min<=L+1).map(f=>f.n);if(l.includes('Alchemist')){l.splice(l.indexOf('Alchemist'),1);l.unshift('Alchemist')}
+ if(S.loc==='tempel'&&L>=NPC_FAM['NPC-028'].min)l.push('Exorzist der Zwölf');return l.length?` Gewöhnliche Gegner hier heißen z. B. ${l.slice(0,8).join(', ')}; nimm für Menschen ohne eigenen Namen genau solche Bezeichnungen (tier normal), dann bringen sie passende Ausrüstung und Kampfweise mit.${S.loc==='tempel'&&L>=NPC_FAM['NPC-028'].min?' Nur für einen ausdrücklich vorgesehenen Sondereinsatz als einzigen Gegner „Kirchliches Einsatzkommando“ angeben.':''}`:''}
 /* Fester Stand der Speerkämpfer: von vorn nicht zu verschieben, Flanke und Rücken mit Widerstand; Zauber der Kraft wirken wie gewohnt. */
 function npcStandfest(c,t,src){const f=npcF(t);if(!f||f.n!=='Speerkämpfer'||t.cond.stunned||t.cond.frozen||t.hp<=0||U.e2src?.kind==='spell')return false;const m=blickMitte(t),[hx,hy]=c.g.h,v=blickOk(t.f)?((hx-m[0])*t.f[0]+(hy-m[1])*t.f[1]):1;if(v>0||npcProz(10)){clog(`${t.name} steht fest und lässt sich nicht verschieben.`);return true}return false}
 /* Für Analyse und Gegenzauber des Helden: welche Zauber dieser Gegner beherrscht. */
@@ -432,4 +434,152 @@ function npcAbsicht(e){if(e.cond.stunned||e.cond.frozen)return'';const f=npcF(e)
 function npcFeld(c,x,y){let o='';for(const q of c.npcRunen||[]){if(cheb(x,y,q.x,q.y)>1)continue;const f=EL[q.el][1];o+=q.x===x&&q.y===y?`<svg class="npc-rune" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="color:${f}"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="31" stroke-dasharray="3 6"/><path d="M50 16 79 67H21ZM50 84 21 33h58Z"/><circle cx="50" cy="50" r="6"/></svg>`:`<span class="npc-runenfeld" aria-hidden="true" style="color:${f}"></span>`}
  if(npcInNull(c,x,y))o+='<span class="npc-null" aria-hidden="true"></span>';return o}
 /* Kurzbeschreibung für die Gegneranzeige. */
-function npcZeile(e){const f=npcF(e);if(!f)return'';const v=npcV(e),s=e.npcGear,w=s.items.find(i=>i.uid===s.slots.main),o=s.items.find(i=>i.uid===s.slots.off),r=s.items.find(i=>i.uid===s.slots.armor),q=npcProfileDefense(e);return[v.n,w?IT[w.def].n:'unbewaffnet',o?IT[o.def].n:'',r?IT[r.def].n:'',`RK ${e.ac+npcRk(e)}`,q?.percent?`Schutz ${q.percent} %`:'' ].filter(Boolean).join(' · ')}
+function npcZeile(e){const f=npcF(e);if(!f)return'';const v=npcV(e),s=e.npcGear,w=s.items.find(i=>i.uid===s.slots.main),o=s.items.find(i=>i.uid===s.slots.off),r=s.items.find(i=>i.uid===s.slots.armor),q=npcProfileDefense(e);return[v.n,e.familyId==='NPC-030'?s.items.filter(it=>IT[it.def]?.k==='trank').length+' Vorräte':'',w?IT[w.def].n:'unbewaffnet',o?IT[o.def].n:'',r?IT[r.def].n:'',`RK ${e.ac+npcRk(e)}`,q?.percent?`Schutz ${q.percent} %`:'' ].filter(Boolean).join(' · ')}
+
+// NPC-030 – Gefahrenanzeige und Schaden verwenden dieselben Felder.
+function npcFanatisch(e){
+ if(e.variantId!=='NPC-030-BOMBENMEISTER'||Object.hasOwn(e.npcZ,'fanatisch'))return;
+ e.npcZ.fanatisch=npcProz(5);
+ if(e.npcZ.fanatisch)e.name='Fanatisch · '+e.name;
+}
+function npcKreuz(c,e){
+ const cells=new Set([gk(e.x,e.y)]),arena=c.g.combat2;
+ for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]])for(let i=1;i<=4;i++){
+  const x=e.x+i*dx,y=e.y+i*dy;
+  if(!inG(x,y)||gTer(x,y)==='wall'||arena?.tiles?.some(t=>t.x===x&&t.y===y&&t.blocksSight)||
+    arena?.objects?.some(o=>o.x===x&&o.y===y&&o.objectId==='wall'&&o.hp!==0&&!['destroyed','removed','ash'].includes(o.state)))break;
+  cells.add(gk(x,y));
+ }
+ return cells;
+}
+function npcExplosion(c,e){
+ const z=e.npcZ;
+ if(!z?.fanatisch||z.erledigt||e.fled||e.yielded)return;
+ const vorzeitig=e.hp<=0;
+ z.erledigt=true;delete z.zuendung;
+ if(vorzeitig&&!npcProz(25)){clog(e.name+' fällt. Der Gürtel bleibt still.');return}
+ e.hp=0;
+ const cells=npcKreuz(c,e),n=dice(6,8)+10;
+ clog(e.name+' – '+(vorzeitig?'Der Gürtel zündet im Fallen!':'Detonation!')+' '+n+' Feuerschaden vor Schutz.');
+ if(cells.has(gk(...c.g.h))&&H().hp>0&&hurtHero(n,'feuer',e)>0&&npcProz(50))npcZustand(e,'burning',2);
+ for(const a of [...allyAll(c)])if(a.hp>0&&eCells(a).some(([x,y])=>cells.has(gk(x,y)))&&allyHurt(c,a,n,'feuer',{name:e.name})&&npcProz(50))allyCond(c,a,'burning',2);
+ for(const t of [...c.en])if(t!==e&&npcAktiv(t)&&eCells(t).some(([x,y])=>cells.has(gk(x,y)))){
+  if(hitEnemy(t,n,'feuer',{src:e.name})>0&&t.hp>0&&npcProz(50))spellcraftEnemyWrite(t,'burning','set',Math.max(2,t.cond.burning||0));
+ }
+}
+function npcTodesprobe(c){
+ if(!c?.g)return;
+ for(;;){
+  const e=c.en.find(x=>x.hp<=0&&x.npcZ?.fanatisch&&!x.npcZ.erledigt&&!x.fled&&!x.yielded);
+  if(!e)return;
+  npcExplosion(c,e);
+ }
+}
+function npcFanatikerZug(c,e){
+ const z=e.npcZ;
+ if(!z?.fanatisch||z.erledigt||!npcAktiv(e)||npcHat(e,'feuerbombe')||npcHat(e,'rauchbombe'))return false;
+ if(z.zuendung!=null){
+  if(c.round>=z.zuendung){npcExplosion(c,e);npcTodesprobe(c)}
+  return true;
+ }
+ const ziel=()=>npcKreuz(c,e).has(gk(...c.g.h));
+ if(!ziel()){
+  const mp=e.cond.slowed?4:5;
+  if(!e.heldBy&&!e.scRooted){
+   const paths={},reach=gReach(e.x,e.y,mp,e,paths);
+   const p=Object.keys(reach).map(k=>k.split(',').map(Number))
+    .filter(([x,y])=>npcKreuz(c,{x,y}).has(gk(...c.g.h)))
+    .sort(([x,y],[a,b])=>reach[gk(x,y)]-reach[gk(a,b)])[0];
+   if(p){
+    for(const step of paths[gk(...p)]){
+     if(!npcAktiv(e)||e.scRooted||e.heldBy||!gFreeFor(e,...step)||spellcraftSceneAvoid(e,...step))break;
+     const from=[e.x,e.y];[e.x,e.y]=step;spellcraftWardMove(c,'hostile',from,step,1,e);
+     if(e.x!==step[0]||e.y!==step[1])break;
+    }
+   }else gMoveEnemyToward(e,mp);
+  }
+ }
+ if(npcAktiv(e)&&ziel()){z.zuendung=c.round+1;clog(e.name+' entzündet den Gürtel. Verlasse die rot markierten Felder!')}
+ return true;
+}
+
+// Der Präfixwurf gehört zur Erzeugung, nie zum Laden oder zum Zugbeginn.
+function npcInfiziert(e){
+ if(e.variantId!=='NPC-030-GIFTMISCHER'||Object.hasOwn(e.npcZ,'infiziert'))return;
+ e.npcZ.infiziert=npcProz(10);
+ if(e.npcZ.infiziert)e.name='Infizierter '+e.name;
+}
+function npcAnsteckung(c,e,fern,schaden,ziel=null){
+ if(e.variantId!=='NPC-030-GIFTMISCHER'||!e.npcZ?.infiziert||fern||!(schaden>0))return false;
+ if(ziel){
+  if(!(ziel.hp>0)||(ziel.cond?.diseased||0)>=5||!npcProz(5))return false;
+  return allyCond(c,ziel,'diseased',(ziel.cond?.diseased||0)+1);
+ }
+ const h=H();
+ if(h.hp<=0||h.disease>=5||!npcProz(5))return false;
+ spellcraftDiseaseAdd();
+ clog(e.name+' steckt dich an. Krank (Stapel '+h.disease+').');
+ return true;
+}
+
+// Jeder Einsatz verbraucht genau die gewählte Instanz beim Alchemisten.
+function npcAlchemie(c,e,z,v){
+ if(!npcAktiv(e))return true;
+ if(npcFanatikerZug(c,e))return true;
+ const med=v.k==='FELDMEDIKUS',freunde=npcFreunde(e).filter(x=>!x.undead&&!x.construct);
+ const benachbart=x=>gDistP(e.x,e.y,x)<=1;
+ const heiler=npcHat(e,'heiltrank');
+ if(heiler){
+  const patient=med?freunde.filter(x=>x.hp<x.max/2).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0]:null;
+  if(patient&&!benachbart(patient)&&!e.heldBy&&!e.scRooted){
+   const paths={},reach=gReach(e.x,e.y,e.cond.slowed?2:3,e,paths);
+   const p=Object.keys(reach).map(k=>k.split(',').map(Number))
+    .filter(([x,y])=>gDistP(x,y,patient)<gDistP(e.x,e.y,patient))
+    .sort(([x,y],[a,b])=>gDistP(x,y,patient)-gDistP(a,b,patient)||reach[gk(x,y)]-reach[gk(a,b)])[0];
+   if(p)for(const step of paths[gk(...p)]){
+    if(!npcAktiv(e)||e.scRooted||e.heldBy||!gFreeFor(e,...step)||spellcraftSceneAvoid(e,...step))break;
+    const from=[e.x,e.y];[e.x,e.y]=step;spellcraftWardMove(c,'hostile',from,step,1,e);
+    if(e.x!==step[0]||e.y!==step[1])break;
+   }
+   if(!npcAktiv(e)||!benachbart(patient))return true;
+  }
+  const ziel=patient&&benachbart(patient)?patient:e.hp<e.max*.4?e:null;
+  if(ziel&&npcVerbrauch(e,heiler)){
+   const [a,b,k]=IT.heiltrank.use.heal;
+   npcHeile(e,ziel,Math.round((dice(a,b)+k)*(med?1.5:1)),med?'Heilkundige Hände':'Heiltrank');return true;
+  }
+ }
+ if(v.k==='MUTAGENIST'){
+  const it=npcHat(e,'krafttrank');
+  const ziel=[...freunde.filter(x=>x.npcProfile&&!x.ranged&&benachbart(x)).sort((a,b)=>dHero(a)-dHero(b)),e]
+   .find(x=>!(x.npcZ?.kraft>=c.round));
+  if(it&&ziel&&npcVerbrauch(e,it)){
+   npcZ(ziel).kraft=c.round+5;clog(e.name+' verabreicht '+ziel.name+' einen verlängerten Krafttrank.');return true;
+  }
+ }
+ if(v.k==='BOMBENMEISTER'&&!npcHat(e,'feuerbombe')&&npcHat(e,'rauchbombe')){
+  if(NPC_K.rauchbombe.tu(c,e,z)==='zug')return true;
+ }
+ const gift=v.k==='GIFTMISCHER',it=npcHat(e,gift?'giftphiole':'feuerbombe');
+ if(!it||z.cd.wurf>c.round||!npcRuhig(c))return false;
+ const held={x:c.g.h[0],y:c.g.h[1],held:true,cond:H().hc};
+ const gruppe=[held,...allyAll(c).filter(a=>a.hp>0&&a.kind!=='barrier')];
+ const nah=(a,b)=>cheb(a.x,a.y,b.x,b.y)<=1;
+ const wert=a=>gift?(!a.cond?.poisoned?1:0):gruppe.filter(b=>nah(a,b)).length;
+ const ziel=gruppe.filter(a=>gDistP(a.x,a.y,e)<=4&&!gCombat2Line(e,[a.x,a.y])?.blocked)
+  .sort((a,b)=>wert(b)-wert(a))[0];
+ if(!ziel||!npcVerbrauch(e,it))return false;
+ z.cd.wurf=c.round+2;
+ const w=IT[it.def].use.throw,n=Math.round(dice(...w.d)*(gift?1:1.25));
+ clog(e.name+' wirft '+IT[it.def].n+' auf '+(ziel.held?'dich':ziel.name)+'.');
+ for(const a of gruppe){
+  if(a!==ziel&&(!w.all||!nah(a,ziel)))continue;
+  const rettung=a.held?npcProbe('GES',npcSG(e,'GES')).ok:1+rnd(20)+md(a.st?.GES??10)>=npcSG(e,'GES');
+  const schaden=rettung?Math.ceil(n/2):n;
+  if(a.held){
+   const got=hurtHero(schaden,w.el,e);
+   if(got>0&&w.cond&&!rettung)npcZustand(e,w.cond,3);
+  }else if(allyHurt(c,a,schaden,w.el,{name:IT[it.def].n})&&w.cond&&!rettung)allyCond(c,a,w.cond,3);
+ }
+ return true;
+}
