@@ -1,3 +1,17 @@
+# Gruppe A – Treffer und Schutz, 29.12.2026
+
+Der Patch wird ausschließlich auf eine separate Testkopie von #454 (5e12974df26a6cebff005ad24e632fb585594f48) angewandt. Die Prüfung umfasst die zentrale Funktion attackTargetCheck für markierte Normalgegner. Abzug 11 auf den Angriffswert, angezeigte RK unverändert. Bei halber RK wird der Unterschied der beiden aufgerundeten Schwellen berücksichtigt. Rüstung mindert physischen Schaden. Die Stufenwerte siehe LEVEL_WEAPON_PROPOSAL.md.
+
+## Lokale Ergebnisse
+
+- 41 App-Dateien, 15 echte Aufrufe, sieben Negativkontrollen. Der Syntaxbaumtest erkennt direkte Vergleiche mit .ac. Einzige Ausnahme ist die bestehende schwere Rüstung IT[i.def].ac>=4. Kein Beweis gegen indirekte Vergleiche über beliebige lokale Aliase.
+- 1.765 Angriffsprüfungen einschließlich aller W20-Ergebnisse mit echter Heldenwaffe, beiden RK-Skalen, halber RK, vorübergehenden Änderungen und unveränderter Zielinstanz. 70 Profilprüfungen mit schildlosem Rüstungswechsel. 520 Stufen- und Waffenprüfungen, 30 zum NPC-Kampf, 106 zur Ausrüstung. Zwei der 64 Waffenpfade gesperrt.
+- Der Testaufbau der Wellen 13/14 lädt bei vorhandenem Overlay das vollständige 04j-Modul in die eigene VM. Ohne Overlay funktionieren die ursprünglichen Tests ebenfalls. Der RC11-Duellkonter extrahiert eine einzelne Funktion via new Function. preload-host-hit.cjs lädt ihren realen Resolver in den separaten Testprozess. Keine Änderungen an den fünf RC11-Fachtests. 84/84 einschließlich 50.000 Stressfällen, fünf Wirtschaftstests, alle vorhandenen Equipment-Wellen, correction.contract und 15/15 Rang V lokal bestanden.
+- Ausführung aus dem Gruppen-Checkout wie im Workflow. Der Aufruf für den Hosttest erfolgt aus dem gepatchten Equipment-Verzeichnis mit node --require /absoluter/Pfad/zu/group-a/preload-host-hit.cjs tests/rc11-host-regression.cjs. Keine Übernahme der Vorladung in den Spielcode.
+- Browserprüfung für den kombinierten Stand im Workflow vorgesehen. Lokal fehlte die Chromium-Binärdatei. Native Prüfungen erfolgten mit Node 24, CI verwendet Node 22. Keine Aussage über Freigabe, vollständige KI, produktive Speicherung oder Gameplay.
+
+## Historische Referenz, durch den Stand oben ergänzt
+
 # Gruppe A: lokale Prüfstufe, als isolierter Overlay im Draft (28.12.2026)
 Ausgang: #452 693c5eac4f8f6025fb8f9e62cd8473af0a66dbde und #454 dd06c7f9b65a80bf601b8a53dc24f0afa46d95b9 (main f248bcbc01b801214c0a42122f0d381439458afe).
 Autor erlaubte ausdrücklich lokale Entwicklung während der CI. Ursprüngliche Upload-Sperre: erfüllt durch 35/35 (#452) und 47/47 (#454) am Referenzstand. Kein Merge oder Live.

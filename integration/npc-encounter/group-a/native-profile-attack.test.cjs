@@ -4,7 +4,7 @@ const {pathToFileURL}=require('node:url');
 const root=path.resolve(process.argv[2]||'../host'),host=require(path.join(root,'tests/helpers/host.cjs'));
 const {prepareNativeProfile}=require('./native-profile-gate.cjs');
 (async()=>{
- const g=host.load(['C','IT','H','M','newGame','startCombat','mkEnemy','makeItem','npcGearHands','npcGearAmmoRule','npcGearInit','npcGearValid','npcGearApply','npcProfileInit','npcProfileDefense','npcProfileAttackOffset','npcProfileAttackTotal','npcProfileRefreshDefense','attack','cast','wmReact','rc11AxeWhirl','spellcraftSummonBite','tierBiss','setTierModule:v=>TIE=v']);
+ const g=host.load(['C','IT','H','M','newGame','startCombat','mkEnemy','makeItem','npcGearHands','npcGearAmmoRule','npcGearInit','npcGearValid','npcGearApply','npcProfileInit','npcProfileDefense','attackTargetCheck','npcProfileRefreshDefense','attack','cast','wmReact','rc11AxeWhirl','spellcraftSummonBite','tierBiss','setTierModule:v=>TIE=v']);
  host.combat(g);
  let n=0;const eq=(a,b)=>{A.deepEqual(a,b);n++};const yes=x=>eq(!!x,true);
  const h={definition:id=>g.IT[id],hands:g.npcGearHands,ammoRule:g.npcGearAmmoRule,makeItem:g.makeItem,initGear:g.npcGearInit,ownedIds:()=>g.S().inv.items.map(i=>i.uid),createDetached:(name,level)=>g.mkEnemy({name,level,tier:'normal'}),initProfile:g.npcProfileInit};
@@ -13,13 +13,36 @@ const {prepareNativeProfile}=require('./native-profile-gate.cjs');
  function cand(id,weaponRoll,r=.99){g.math.random=oldRnd;const a=prepareNativeProfile(id,{level:1,rng:()=>r,weaponRoll,armorRoll:0},h);yes(a.ok);return a.actor}
  const brawler=cand('NPC-001',40),bandit=cand('NPC-002',10,.1),legacy=g.C().en[0];
  eq(brawler.ac,0);eq(bandit.ac,3);eq(legacy.ac,11);
- eq(g.npcProfileAttackOffset(brawler),-11);eq(g.npcProfileAttackOffset(bandit),-11);eq(g.npcProfileAttackOffset(legacy),0);
- eq(g.npcProfileAttackOffset({...legacy,tier:'elite'}),0);eq(g.npcProfileAttackOffset({...legacy,tier:'boss'}),0);
- eq(g.npcProfileAttackOffset(brawler,2),-6);eq(g.npcProfileAttackOffset(bandit,2),-5);eq(g.npcProfileAttackOffset(legacy,2),0);
- const hit=(e,r,b)=>r===20||(r!==1&&g.npcProfileAttackTotal(e,r+b)>=e.ac);
+ eq(g.attackTargetCheck(brawler,10,14).offset,-11);eq(g.attackTargetCheck(bandit,10,14).offset,-11);eq(g.attackTargetCheck(legacy,10,14).offset,0);
+ eq(g.attackTargetCheck({...legacy,tier:'elite'},10,14).offset,0);eq(g.attackTargetCheck({...legacy,tier:'boss'},10,14).offset,0);
+ eq(g.attackTargetCheck(brawler,10,14,{divisor:2}).offset,-6);eq(g.attackTargetCheck(bandit,10,14,{divisor:2}).offset,-5);eq(g.attackTargetCheck(legacy,10,14,{divisor:2}).offset,0);
+ const hit=(e,r,b)=>g.attackTargetCheck(e,r,r+b).hit;
  const pct=(e,b)=>Array.from({length:20},(_,i)=>i+1).filter(r=>hit(e,r,b)).length*5;
  eq(pct(legacy,4),70);eq(pct(brawler,4),70);eq(pct(bandit,4),55);
  for(let r=1;r<=20;r++)eq(hit(brawler,r,4),hit(legacy,r,4));
+ // Include temporary RK changes and the odd/even boundary for half-RK.
+ // The reference is the old target scale. Check every natural roll including
+ // a guaranteed hit, a lowered crit threshold and paths with no special rolls.
+ for(const delta of [-2,-1,0,1,2]){
+  for(const sample of [brawler,bandit]){
+   const foe=JSON.parse(JSON.stringify(sample));foe.ac+=delta;
+   const before=JSON.stringify(foe);
+   for(const divisor of [1,2]){
+    for(const [criticalAt,naturalOne,acReduction,bonus] of [[20,true,0,4],[18,true,2,-6],[Infinity,false,0,0],[20,true,0,25]]){
+     const threshold=Math.ceil((foe.ac+11)/divisor)-acReduction;
+     for(let r=1;r<=20;r++){
+      const expected=r>=criticalAt||((!naturalOne||r!==1)&&r+bonus>=threshold);
+      eq(g.attackTargetCheck(foe,r,r+bonus,{divisor,criticalAt,naturalOne,acReduction}).hit,expected);
+     }
+    }
+   }
+   eq(JSON.stringify(foe),before);
+  }
+ }
+ for(const tier of ['elite','boss']){
+  const foe={...bandit,tier};
+  eq(g.attackTargetCheck(foe,10,14).offset,0);
+ }
  // Actual native weapon, spell and reaction resolvers, no production spawn.
  function target(e){const c=g.C();c.en=[e];c.target=e.id;e.x=1;e.y=1;e.hp=e.max=100;c.g.h=[0,1];c.g.cp=null;c.g.t={};c.g.z=null;c.g.combat2.objects=[];c.first=false;c.rb={};c.rbS={};return c}
  const w=g.makeItem('kurzschwert',0);w.placed=true;w.x=0;w.y=0;g.S().inv.items=[w];g.H().exh=0;

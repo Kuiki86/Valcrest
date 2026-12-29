@@ -23,7 +23,7 @@ jobs:
           node integration/npc-encounter/group-a/native-equipment-gate.test.cjs
       - uses: actions/checkout@v4
         with:
-          ref: dd06c7f9b65a80bf601b8a53dc24f0afa46d95b9
+          ref: 5e12974df26a6cebff005ad24e632fb585594f48
           path: equipment-reference
           persist-credentials: false
       - run: node integration/npc-encounter/group-a/native-equipment-gate.test.cjs equipment-reference
@@ -34,6 +34,9 @@ jobs:
           git -C equipment-reference apply "$GITHUB_WORKSPACE/integration/npc-encounter/group-a/runtime-overlay.patch"
           node integration/npc-encounter/group-a/native-profile-gate.test.cjs equipment-reference
           node integration/npc-encounter/group-a/native-profile-attack.test.cjs equipment-reference
+          node integration/npc-encounter/group-a/native-hit-routing.test.cjs equipment-reference
+          node integration/npc-encounter/group-a/native-level-weapon-plan.test.cjs equipment-reference
+          node integration/npc-encounter/group-a/native-npc-combat.test.cjs equipment-reference
       - name: Combined regressions on candidate
         working-directory: equipment-reference
         run: |
@@ -43,7 +46,19 @@ jobs:
           node integration/item-expansion/rc11-wave1a.cjs
           node integration/item-expansion/rc11-wave3-combat.cjs
           node integration/item-expansion/rc11-wave6a.cjs
-          node tests/rc11-host-regression.cjs
+          node --require "$GITHUB_WORKSPACE/integration/npc-encounter/group-a/preload-host-hit.cjs" tests/rc11-host-regression.cjs
           node tests/rc11-economy-host-integration.cjs
           node integration/npc-encounter/equipment/correction.contract.cjs
           node --test integration/spellcraft/ports/rank-v.contract.cjs
+
+      - name: Browser smoke on the combined host (desktop and mobile)
+        working-directory: equipment-reference
+        run: |
+          npm install --prefix "$RUNNER_TEMP/npc-browser" --no-save --ignore-scripts playwright@1.56.1
+          export NODE_PATH="$RUNNER_TEMP/npc-browser/node_modules"
+          "$RUNNER_TEMP/npc-browser/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/npc-browser.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused --silent --fail http://127.0.0.1:8765/index.html -o /dev/null
+          node tests/rc11-browser-smoke.cjs

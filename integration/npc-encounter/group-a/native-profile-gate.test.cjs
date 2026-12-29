@@ -15,11 +15,18 @@ const off=e.npcGear.slots.off;yes(g.npcGearApply(e,{kind:'equip',slot:'off',uid:
 yes(g.npcGearApply(e,{kind:'equip',slot:'off',uid:off,revision:e.npcGear.revision}).ok);eq(e.ac,3);
 const restored=JSON.parse(JSON.stringify(e));eq(g.npcProfileDefense(restored),g.npcProfileDefense(e));eq(restored.npcGear.owner,restored.id);
 const c=prepareNativeProfile('NPC-004',opt(10,.99,99),{...host,armorAllowed:()=>true});yes(c.ok);eq(c.actor.hp,16);eq(g.npcProfileDefense(c.actor).armorPoints,5);eq(g.npcProfileDefense(c.actor).ac,1);eq(g.npcProfilePhysicalDamage(c.actor,10),5);
+// The same shieldless actor must keep its RK when the armor is removed and restored.
+const guard=c.actor,guardArmor=guard.npcGear.slots.armor;
+eq(guard.npcGear.slots.off,null);
+yes(g.npcGearApply(guard,{kind:'equip',slot:'armor',uid:null,revision:guard.npcGear.revision}).ok);
+eq(guard.ac,1);eq(g.npcProfileDefense(guard).protection,0);eq(g.npcProfilePhysicalDamage(guard,10),10);
+yes(g.npcGearApply(guard,{kind:'equip',slot:'armor',uid:guardArmor,revision:guard.npcGear.revision}).ok);
+eq(guard.ac,1);eq(g.npcProfilePhysicalDamage(guard,10),5);
 eq(prepareNativeProfile('NPC-004',opt(10,.99,99),host).ok,false);
 eq(prepareNativeProfile('NPC-001',opt(90),host).ok,false);
 eq(prepareNativeProfile('NPC-001',opt(40,0),host).ok,false);
-eq(prepareNativeProfile('NPC-006',opt(10),host).reason,'level-scaling-not-authorized');
-eq(prepareNativeProfile('NPC-002',{...opt(10),level:2},host).reason,'level-scaling-not-authorized');
+eq(prepareNativeProfile('NPC-006',opt(10),host).reason,'minimum-encounter-level');
+const scaled=prepareNativeProfile('NPC-002',{...opt(10),level:2},host);yes(scaled.ok);eq(scaled.actor.hp,17);eq(scaled.actor.L,2);
 eq(JSON.stringify(g.S().inv.items),oldInv);eq(JSON.stringify(g.C().en),oldEnemies);
 const legacy=g.C().en[0];eq(legacy.ac,11);eq(g.npcProfileDefense(legacy),null);eq(g.npcProfilePhysicalDamage(legacy,10),10);
 eq(g.npcProfileInit(e,{},e.npcGear),false);
