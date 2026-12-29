@@ -6,7 +6,8 @@ let n=0;const eq=(a,b)=>{A.deepEqual(a,b);n++};const yes=x=>eq(!!x,true);
 const host={definition:id=>g.IT[id],hands:g.npcGearHands,ammoRule:g.npcGearAmmoRule,makeItem:g.makeItem,initGear:g.npcGearInit,ownedIds:()=>g.S().inv.items.map(x=>x.uid),createDetached:(name,level)=>g.mkEnemy({name,level,tier:'normal'}),initProfile:g.npcProfileInit};
 const oldRnd=g.math.random,roll=x=>{g.math.random=()=>(x-1+.01)/20};
 function candidate(id,level,weaponRoll,armorRoll=0){g.math.random=oldRnd;const a=prepareNativeProfile(id,{level,rng:()=>.99,weaponRoll,armorRoll},{...host,armorAllowed:()=>true});yes(a.ok);return a.actor}
-function setup(e){const c=g.C();c.en=[e];c.target=e.id;e.x=1;e.y=1;e.cond={};c.g.h=[0,1];c.g.cp=null;c.g.t={};c.g.z=null;c.g.combat2.objects=[];c.shield=0;g.S().inv.items=[];g.H().hp=100;return c}
+// Hier zählt der einfache Angriff; Fähigkeiten (npcZ.cd) prüft tests/npc-gegner-browser.cjs.
+function setup(e){e.npcZ={cd:new Proxy({},{get:()=>99,set:()=>true}),r:1,einmal:{}};const c=g.C();c.en=[e];c.target=e.id;e.x=1;e.y=1;e.cond={};c.g.h=[0,1];c.g.cp=null;c.g.t={};c.g.z=null;c.g.combat2.objects=[];c.shield=0;g.S().inv.items=[];g.H().hp=100;return c}
 let e=candidate('NPC-001',1,40);
 eq(e.dmg,[1,6]);eq(e.atk,4);eq(e.db,2);eq(g.heldAtk(e),1);
 setup(e);roll(20);g.enemyTurn();eq(g.H().hp,86);

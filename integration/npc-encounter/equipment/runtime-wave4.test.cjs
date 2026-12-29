@@ -30,7 +30,7 @@ a=setup('pistole',[item('rune','kugel_schatten',{units:1})]);c.deflR=2;E.enemyTu
 for(const [id,k,n] of [['gift','poisoned',3],['fessel','slowed',3],['bann','marked',2]]){
  a=setup('kurzbogen',[item('sp','pfeile',{units:2,npcArrow:id})]);E.enemyTurn();eq(conds,[[k,n,'a']]);eq(stock(a),1);ok(!Object.hasOwn(hero,'pfeile'));reset();roll=0;E.enemyTurn();eq(conds,[]);eq(stock(a),0);
 }
-a=setup('kurzbogen',[item('sp','pfeile',{units:1,npcArrow:'saeure'})]);E.enemyTurn();eq(conds,[]);eq(stock(a),1);eq(damage,0);
+a=setup('kurzbogen',[item('sp','pfeile',{units:1,npcArrow:'saeure'})]);E.enemyTurn();eq(conds,[]);eq(stock(a),0);ok(damage>0);eq(c.acid,1);delete c.acid;delete c.heroCorr; // seit 29.12.2026: Säure senkt die RK des Helden wie der Schleim
 a=setup('kurzbogen',[item('sp','pfeile',{units:1,npcArrow:'gift'})]);blockDamage=true;E.enemyTurn();eq(conds,[]);eq(stock(a),0);
 env.JAG=null;a=setup('kurzbogen',[item('sp','pfeile',{units:1,npcArrow:'gift'})]);E.enemyTurn();eq(stock(a),1);eq(damage,0);env.JAG=JAG;
 ok(E.npcGearInit({id:'invalid'},[item('bad','pfeile',{units:1,npcArrow:'invented'})]),false);ok(E.npcGearInit({id:'invalid'},[item('bad','pfeile',{units:10,npcArrow:'gift'})]),false);

@@ -23,7 +23,7 @@ eq(guard.ac,1);eq(g.npcProfileDefense(guard).protection,0);eq(g.npcProfilePhysic
 yes(g.npcGearApply(guard,{kind:'equip',slot:'armor',uid:guardArmor,revision:guard.npcGear.revision}).ok);
 eq(guard.ac,1);eq(g.npcProfilePhysicalDamage(guard,10),5);
 eq(prepareNativeProfile('NPC-004',opt(10,.99,99),host).ok,false);
-eq(prepareNativeProfile('NPC-001',opt(90),host).ok,false);
+eq(prepareNativeProfile('NPC-001',opt(90),host).ok,true); // improvisierte Waffe seit 29.12.2026 registriert
 eq(prepareNativeProfile('NPC-001',opt(40,0),host).ok,false);
 eq(prepareNativeProfile('NPC-006',opt(10),host).reason,'minimum-encounter-level');
 const scaled=prepareNativeProfile('NPC-002',{...opt(10),level:2},host);yes(scaled.ok);eq(scaled.actor.hp,17);eq(scaled.actor.L,2);

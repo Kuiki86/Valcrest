@@ -2626,3 +2626,24 @@ Test: `rucksack-browser.cjs`.
 
 ### Nachtrag – Wurfwaffen (28.12.2026, Autor)
 - „Ja“ zur ersten Option: Wurfmesser (1W4 GES / 3 Felder), Wurfaxt (1W6 STR / 3), Wurfspeer (1W8 STR / 4) nutzbar durch Held und NPC, auch im Nahkampf. Geworfene echte Instanz verlässt Inventar und kann bei Treffer oder Fehlwurf geborgen werden. Weitere technische Detailentscheidungen zur Abnahme in RUNTIME_WAVE15.md. Keine Händler-/Rezeptfreigabe oder neue Spawngewichte.
+
+## 190 · Normalgegner mit eigener Ausrüstung und Kampfweise: 28 Familien (29.12.2026, Autor 10:04: „fertig entwickeln und live schalten“)
+
+- **Wer:** 12 Nahkämpfer (#452), 6 Fernkämpfer (#453), 10 Zauberkundige samt Inquisitor (#466), zusammen 112 Varianten. Werte, Gewichte und Chancen stehen wörtlich wie abgenommen in `04k-npc-familien.js`; `tests/npc-familien.cjs` vergleicht sie mit den Entwürfen.
+- **Wann:** Nennt der Spielleiter einen gewöhnlichen Gegner („Bandit“, „Stadtwache“, „Hexenmeister“), tritt ein Mitglied dieser Familie auf. Er bekommt dafür je Bezirk passende Bezeichnungen, keine Werte. Duelle, Übungskämpfe, Bosse, Elite und Untote bleiben, wie sie sind.
+- **Rüstungsklasse:** dieselbe Regel wie beim Helden. RK aus Geschick, Schild und Stufe, Rüstung mindert nur körperlichen Schaden (10 % je Punkt, höchstens 70 %). Den Ausgleich von −11 rechnet allein `attackTargetCheck`.
+- **Kampfweise:** Fähigkeiten mit Abklingzeit, Reaktionen (Riposte, Abwehrstoß, Deckungsschuss, Gegenzauber), Tränke, Fallen, Munition, Flucht und Aufgabe. Zauber kosten eigenes Mana; Gegenzauber, Nullzone und Stille des Helden wirken.
+- **Beute:** 35 % auf genau ein getragenes Stück, unverschossene Spezialmunition extra, 3 % passendes vorhandenes Echo. Gestohlenes Geld gibt es beim Sieg zurück.
+- **Zustände des Helden:** Geblendet, Verängstigt und Markiert waren bisher ohne Wirkung und liefen nie ab. Jetzt: geblendet der schlechtere von zwei Würfen, verängstigt −2 auf Angriffe, markiert −2 auf die eigene RK. Nach dem Kampf sind sie weg.
+
+Selbst festgelegt (bitte prüfen):
+
+- **Gruppen:** Ein ausgebildeter Gegner ist etwa doppelt so stark wie ein bisheriger. Einzeln tritt jeder voll auf, in Gruppen nur so viele, wie der Held verträgt; der Rest sind Mitläufer mit den bisherigen Werten (`npcSpielraum`). Grundlage sind Probekämpfe im Spiel mit einem einfachen Spielautomaten.
+- **Mindeststufen der Zauberkundigen:** Nekromant und Illusionist 2, Kampf-, Runen-, Bannmagier, Hexenmeister und Druide 3, Elementarmagier 4, Schamane 5, Blutmagier 6. Große Zauber ab Stufe 4 oder 9. Kettenhemd ab Stufe 2, Platte ab Stufe 5.
+- **Zahl der Fähigkeiten:** eine auf Stufe 1, alle zwei Stufen eine mehr. Verstärkung durch den Wachruf erst ab Stufe 3 und als Mitläufer.
+- **Genauere Wirkungen, wo der Entwurf nur den Namen nennt:** Entwaffnen −4 auf Waffenangriffe im nächsten Zug, Tarnung +3 RK bis zum nächsten Schlag, Rauchbombe blendet und verschafft zwei Felder Abstand, Säurepfeil RK −1 für drei Runden, Kampfrune 2W6 auf drei mal drei Feldern nach einem Zug Vorwarnung, Gegenzauber gegen 13 + ein Drittel der Stufe + Zaubermodifikator.
+- **Gegenstände:** Magier- und Holzstab sind der Lehrlingsstab, das Einhandschwert das Kurzschwert, der Ritualdolch der Dolch. Flasche, Blendpulver, Rauchbombe, Rum, Bolzen, Enterhaken und Autolader zeigen vorläufig verwandte Bilder.
+
+Noch nicht gebaut: Überhitzung der Hextech-Pistolen beim Helden, Elementwechsel, Bestechung und Auftragsbriefe der Söldner, Festnahme durch die Wache statt Kampf, Stadtschlüssel, Luchs und Jagdhund, erlernbare Techniken (#457), Kochendes Blut als Forschung des Helden, eigene Bilder je Variante. Neue Waffen gibt es nur als Beute, nicht im Handel.
+
+Tests: `npc-familien.cjs`, `npc-gegner-browser.cjs`, die Verträge unter `integration/npc-encounter`.

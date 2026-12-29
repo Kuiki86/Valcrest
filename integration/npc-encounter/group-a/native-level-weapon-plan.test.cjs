@@ -37,6 +37,6 @@ for(const f of catalog.families)for(const v of f.variants)for(const w of v.weapo
  candidate.npcProfile={schema:1,variantId:v.id,attributes:{...f.attributes}};
  const projected=projectWeapon(candidate,host,{simulate:true});yes(projected.ok);eq(projected.itemId,binding.id);eq(projected.dice,item?g.IT[item.def].dice:[1,4]);eq(projected.runtimeReady,false);bound++;
 }
-eq(bound,62);eq(blocked,2);
+eq(bound,64);eq(blocked,0); // seit 29.12.2026 sind auch improvisierte Waffe und Handarmbrust registriert
 eq(JSON.stringify(g.S().inv.items),old);
 console.log(JSON.stringify({checks:n,scope:'approved level scaling for all 12 families; actual native weapon projection at baseline, no gameplay activation'}));
