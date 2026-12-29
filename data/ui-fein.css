@@ -219,3 +219,7 @@ html[data-kleid=fein]:not(#x#y#z#w) .tbar2 .tb:not(.opt):not(.vc-mx):not(.tut-x)
 html[data-kleid=fein]:not(#x#y#z#w) .tbar2 .tb :is(img,svg){width:26px!important;height:26px!important}
 html[data-kleid=fein]:not(#x#y#z#w) .tbar2 .tb>span:first-child:not(.tbimg){display:grid;place-items:center;height:26px;font-size:21px;line-height:1;color:var(--gold)}
 html[data-kleid=fein]:not(#x#y#z#w) .tbar2 .tb>.tbimg{width:26px!important;height:26px!important}
+/* a short text sits beside its "i" when the heading stands in the window's own bar */
+html[data-kleid=fein]:not(#x#y#z#w) :not(h2):not(h3)+.vc-mehr:not([open]):has(+p[data-kurz]),html[data-kleid=fein]:not(#x#y#z#w) .vc-mehr:first-child:not([open]):has(+p[data-kurz]){float:right;margin:-12px -10px 0 2px}
+/* two long labels side by side break into two lines instead of running into each other */
+html[data-kleid=fein]:not(#x#y#z#w) .tut-act .tut-b{white-space:normal!important;padding-inline:8px!important;line-height:1.2!important}
