@@ -1034,6 +1034,7 @@ function devOffers(){if(!devIsHero()||S.combat)return[];const ok=S.mature;
    `<button class="opt" data-a="schattenTest"><span><b>Schattengang testen</b><br><span class="small mute">admin_dev · drei Räume, nichts wird gespeichert</span></span></button>`,
    `<button class="opt" data-a="lehreTest" data-v="topf"><span><b>Testaufgabe: Der volle Topf</b><br><span class="small mute">admin_dev · nur als Gossenkind; setzt diese Lehre zurück</span></span></button>`,
    `<button class="opt" data-a="lehreTest" data-v="wieder"><span><b>Testaufgabe: Man sieht sich wieder</b><br><span class="small mute">admin_dev · nur als Gossenkind; setzt diese Lehre zurück</span></span></button>`,
+   `<button class="opt" data-a="kommtTest" data-v="alle"><span><b>Testaufgabe: Wer für dich kommt</b><br><span class="small mute">admin_dev · nur als Gossenkind; startet den Kampf mit allen neun Helfern</span></span></button>`,
    `<button class="opt" data-a="fundeTest"><span><b>Auftragsbrief und Stadtschlüssel geben</b><br><span class="small mute">admin_dev · erscheint unter Held → Welt</span></span></button>`,
    `<button class="opt" data-a="lehreTest" data-v="helfen"><span><b>Testaufgabe: Einer muss anfangen</b><br><span class="small mute">admin_dev · nur als Gossenkind; setzt diese Lehre zurück</span></span></button>`,
    `<button class="opt" data-a="lehreTest" data-v="streit"><span><b>Testaufgabe: Nach dem Streit</b><br><span class="small mute">admin_dev · nur als Gossenkind; setzt diese Lehre zurück</span></span></button>`,

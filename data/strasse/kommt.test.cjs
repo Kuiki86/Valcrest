@@ -1,0 +1,10 @@
+'use strict';
+const test=require('node:test'),A=require('node:assert/strict'),K=require('./kommt.js'),S=require('./strasse.js');
+test('every lesson brings exactly one person, and only a mastered one',()=>{const l=K.HELFER.map(h=>h.lehre);A.deepEqual([...l].sort(),['brot',...Object.keys(S.MEHR)].sort());
+ A.deepEqual(K.wer({},false),[]);A.deepEqual(K.wer(null,false),[]);A.deepEqual(K.wer({topf:1,streit:1},false),['topf','brann']);A.deepEqual(K.wer({brot:2},false),[]);A.deepEqual(K.wer({brot:3},true),['ratte']);
+ A.equal(K.wer(Object.fromEntries(l.map(k=>[k,1])),true).length,9);A.deepEqual(K.wer({topf:'1',nest:true,__proto__:{schlag:1}},false),[])});
+test('Fips is a child: he fetches help and never stands on the field',()=>{A.ok(K.HELFER.every(h=>!/fips/i.test(h.n+h.kommt)));A.match(K.T.ruf,/Fips/);A.match(K.T.verloren,/Fips neben dir/)});
+test('at most three at once, and everyone gets a turn',()=>{for(let n=0;n<=9;n++){let warten=K.HELFER.slice(0,n).map(h=>h.id),da=[];const kam=[];for(let r=2;r<40;r++){const weg=K.abloesen(da,warten,r);if(weg)da=da.filter(x=>x.id!==weg);let x;while((x=K.naechster(warten,da.length))){warten=warten.slice(1);da.push({id:x,seit:r});kam.push(x)}A.ok(da.length<=3)}A.equal(kam.length,n);A.equal(new Set(kam).size,n)}});
+test('nobody is sent away while no one waits',()=>{A.equal(K.abloesen([{id:'ole',seit:1},{id:'lin',seit:1},{id:'jost',seit:1}],[],50),null);A.equal(K.abloesen([{id:'ole',seit:4},{id:'lin',seit:3},{id:'jost',seit:3}],['darg'],6),'lin')});
+test('strength follows the level of the hero',()=>{for(const h of K.HELFER){const a=K.werte(h.id,15),b=K.werte(h.id,25);A.ok(a.hp>0&&b.hp>a.hp&&b.atk>a.atk)}A.equal(K.werte('fips',15),null)});
+test('the closing words name everyone who came',()=>{A.match(K.T.gewonnen([]),/Niemand ist gekommen/);A.match(K.T.gewonnen(['Rika Zwirn']),/noch jemand: Rika Zwirn\./);A.match(K.T.gewonnen(['A','B','C']),/A, B und C\./);A.match(K.T.gewonnen(K.HELFER.map(h=>h.n)),/Die Gasse ist voll/)});
