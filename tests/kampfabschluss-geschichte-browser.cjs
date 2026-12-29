@@ -1,5 +1,5 @@
 'use strict';
-// Funde aus dem Magier-Testlauf (Entscheidung 213): Geschichte bleibt nach Kämpfen erhalten, Rivale zählt, Schlafen und Zusagen per Option, Zauber als Option kosten Mana, neue Szene bleibt sichtbar.
+// Funde aus dem Magier-Testlauf (Entscheidung 214): Geschichte bleibt nach Kämpfen erhalten, Rivale zählt, Schlafen und Zusagen per Option, Zauber als Option kosten Mana, neue Szene bleibt sichtbar.
 const A=require('node:assert/strict'),pw=require('playwright');
 const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Boolean);
 const T='Der Reif auf den Steinen schmilzt schon wieder. Cassian klopft sich den Ärmel ab und nickt dir zu, und oben auf der Galerie wird es erst still und dann sehr laut.';

@@ -2910,7 +2910,28 @@ Tests: `arena.test.cjs`, `arena-browser.cjs`. Die Reihenfolge der Schwierigkeit 
 
 Test: `boss-weg-browser.cjs`.
 
-## 213 · Funde aus dem Magier-Testlauf (29.12.2026, Fehlerbehebung, keine neue Regel)
+## 213 · Update auf dem iPad (29.12.2026, Autor 20:39: „danach bitte das ipad update korrigieren und ein update irgendwie erzwingen?“)
+
+- **Ursache:** Vor dem Neuladen fragt die Seite den neuen Hintergrunddienst nach seiner Version. WebKit weckt einen schlafenden Dienst für eine solche Nachricht nicht. Er antwortete nie, und nach 45 Sekunden blieb die alte Version. Außerdem verwarf eine einzige fehlgeschlagene Datei die ganze Installation.
+- **Jetzt laden** weckt den Dienst und lädt nach der Frist trotzdem neu. Seiten, Skripte und Daten kommen immer zuerst aus dem Netz.
+- **Von selbst:** Öffnet man das Spiel mit einer alten Version und hat auf dem Titelbild noch nichts berührt, lädt es die neue Version sofort, je Version einmal.
+- **Erzwingen:** ein Knopf in der Leiste, wenn das Update nicht durchkommt, und immer unter „Held“, „Einstellungen“. Er meldet den Hintergrunddienst ab, leert den Vorrat der App und lädt alles neu. Vorher prüft er die Verbindung und speichert. Lässt sich das Speichern nicht bestätigen, fragt er ein zweites Mal. Spielstände und der Bildspeicher werden nie gelöscht.
+- Unter „Einstellungen“ steht jetzt auch die Version und „Nach Update suchen“.
+- Der Vorrat wird mit acht Dateien gleichzeitig und bis zu drei Versuchen je Datei geladen.
+
+Tests: `pwa-force-browser.cjs`, dazu unverändert `pwa-update-browser.cjs` und `pwa-service-worker.cjs`.
+
+## 212 · 18+-Erzähler ab der Altersbestätigung an (29.12.2026, Autor 20:54)
+
+- Wer beim Erstellen des Helden den reifen Modus wählt und bestätigt, volljährig zu sein, hat den 18+-Erzähler sofort eingeschaltet. Dasselbe gilt für „Ich bin volljährig, einschalten“ im Menü „Held“.
+- Der Hinweis, dass der Text auf dem Rechner einer freiwilligen Person der AI Horde entsteht, steht jetzt direkt bei der Bestätigung. Gesendet wird erst etwas, wenn eine Szene beginnt.
+- **Optionen:** eigener Schlüssel, Erzählweise, Stilprobe, persönliche Grenzen. Verbindung, Wartezeit, Datenschutz und das Ausschalten stehen eingeklappt darunter.
+- Wer nur „reif“ wählt und das Alter nicht bestätigt, kann nicht beginnen (wie bisher). Bestehende Helden behalten ihre Einstellung.
+- Die Regeln für Minderjährige sind unverändert.
+
+Tests: `fsk-einschalten-browser.cjs`, dazu unverändert `fsk-ai-horde.cjs`, `fsk-ai-horde-browser.cjs`, `fsk18-szenenmodell.cjs`.
+
+## 214 · Funde aus dem Magier-Testlauf (29.12.2026, Fehlerbehebung, keine neue Regel)
 
 Grundlage: 20 Züge als Novize im echten Spiel, vom Autor zur Behebung freigegeben.
 
