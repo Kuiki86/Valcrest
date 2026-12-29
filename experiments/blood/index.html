@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valcrest · Blood-Test</title>
+<style>
+*{box-sizing:border-box}body{background:#102329;color:#f3ecdb;font:16px/1.5 system-ui;margin:auto;max-width:760px;padding:6vh 5vw}
+header{letter-spacing:.14em;color:#e3bf84;font-size:.75rem}h1{font:2rem Georgia}button{padding:.8rem 1rem;background:#efcb8a;border:0;border-radius:6px;color:#1a2224;font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:clamp(12px,3vw,16px)}td,th{padding:.7rem .2rem;text-align:right;border-bottom:1px solid #536464}th:first-child,td:first-child{text-align:left}p{color:#c3d6d6}a{color:#edce9f}
+</style>
+<header>VALCREST · EXPERIMENT</header>
+<h1>JavaScript und Blood</h1>
+<p>10.000 Duelle, 100.000 Wege und 1 Million Schadenswerte. Die Messung läuft in diesem Browser, ohne Zugriff auf Spielstände.</p>
+<button id="go">Vergleich starten</button>
+<p id="status" role="status">Zwei Aufwärmrunden und sieben Messungen pro Test.</p>
+<table><thead><tr><th>Aufgabe</th><th>JS (ms)</th><th>Blood (ms)</th><th>JS / Blood</th></tr></thead><tbody></tbody></table>
+<p>Median pro Durchlauf. Ein Faktor über 1 bedeutet einen Zeitvorteil für Blood. Alle Ergebnisse müssen übereinstimmen.</p>
+<a hidden download="valcrest-blood.json">Messdaten speichern</a>
+<script type="module">
+import {inputs,load,run} from './bench.mjs';
+const go=document.querySelector('button'),status=document.querySelector('#status'),link=document.querySelector('a');
+const names={duel:'Duelle',distance:'Wege',damage:'Schaden'};
+go.onclick=async()=>{
+  go.disabled=true;link.hidden=true;
+  if(link.href)URL.revokeObjectURL(link.href);
+  document.querySelector('tbody').replaceChildren();
+  status.textContent='Lade WebAssembly …';
+  try{
+    const t=performance.now(),response=await fetch('./vc.wasm',{cache:'no-store'});
+    if(!response.ok)throw Error('vc.wasm fehlt. Bitte zuerst den Build ausführen.');
+    const bytes=await response.arrayBuffer(),fetchMs=performance.now()-t;
+    const {api,compileInitMs}=await load(bytes);
+    const results=[],memory=()=>({wasm:api.memory?.buffer.byteLength,jsHeap:performance.memory?.usedJSHeapSize??null});
+    const cases=inputs(),before=memory();
+    for(const c of cases){
+      status.textContent=names[c.key]+' werden geprüft …';
+      await new Promise(resolve=>setTimeout(resolve,40));
+      const r=run(c,api);results.push(r);
+      const row=document.querySelector('tbody').insertRow();
+      for(const value of [names[c.key],r.jsMs.toFixed(2),r.bloodMs.toFixed(2),r.speedup?.toFixed(2)??'–'])row.insertCell().textContent=value;
+    }
+    const report={browser:navigator.userAgent,viewport:[innerWidth,innerHeight],bytes:bytes.byteLength,fetchMs,compileInitMs,before,after:memory(),results};
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));link.hidden=false;
+    status.textContent='Alle Ergebnisse identisch. Laden '+fetchMs.toFixed(1)+' ms · Kompilieren und Start '+compileInitMs.toFixed(1)+' ms.';
+    status.dataset.state='ok';
+  }catch(e){status.textContent=String(e);status.dataset.state='error'}
+  finally{go.disabled=false}
+};
+</script></html>

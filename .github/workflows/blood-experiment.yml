@@ -1,0 +1,61 @@
+name: Blood experiment
+on:
+  pull_request:
+    paths:
+      - experiments/blood/**
+      - .github/workflows/blood-experiment.yml
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: experiments/blood
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate JavaScript against Valcrest
+        run: node check.mjs --js-only > baseline.json
+      - name: Install pinned compiler and WebAssembly linker
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y clang lld
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/anomalyco/blood/releases/download/v0.0.26/blood-0.0.26-linux-x86_64.tar.gz -o compiler.tgz
+          echo '48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6  compiler.tgz' | sha256sum -c -
+          mkdir toolchain
+          tar -xzf compiler.tgz -C toolchain
+          compiler=$(find "$PWD/toolchain" -type f -name blood -print -quit)
+          test -x "$compiler"
+          dirname "$compiler" >> "$GITHUB_PATH"
+      - name: Build Blood and compare every result
+        run: |
+          bash build.sh
+          node check.mjs | tee node.json
+        shell: bash
+      - name: Touch viewport smoke tests
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save --ignore-scripts playwright@1.58.2
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          "$NODE_PATH/.bin/playwright" install --with-deps chromium webkit
+          python3 -m http.server 8805 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8805/ >/dev/null
+          node browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blood-experiment
+          path: |
+            experiments/blood/*.json
+            experiments/blood/vc.wasm
+            experiments/blood/index.html
+            experiments/blood/bench.mjs

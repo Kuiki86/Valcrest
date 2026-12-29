@@ -1,0 +1,66 @@
+namespace vcbench
+
+// Midpoints of ten equal intervals avoid floating-point ties in defenseDamage.
+priv fn reduced(amount: i32, armor: i32, draw: i32) -> i32 {
+    if amount <= 1 { return amount }
+    let points = if armor > 7 { 7 } else { armor }
+    let scaled = amount * (10 - points)
+    let value = scaled / 10
+    if draw < scaled % 10 { value += 1 }
+    if value < 1 { return 1 }
+    value
+}
+
+@export("damage")
+pub fn damage(amount: i32, armor: i32, draw: i32) -> i32 {
+    reduced(amount, armor, draw)
+}
+
+priv fn step(seed: i32) -> i32 {
+    (seed * 25173 + 13849) % 65521
+}
+
+// Alternating attacks, first unit has 25 HP, second has 20.
+@export("duel")
+pub fn duel(seed: i32) -> i32 {
+    let state = seed
+    let a: i32 = 25
+    let b: i32 = 20
+    for turn in 0..100 {
+        state = step(state)
+        let roll = state % 20 + 1
+        let first = turn % 2 == 0
+        let ac = if first { 2 } else { 3 }
+        if roll == 20 || (roll > 1 && roll + 4 >= ac + 11) {
+            state = step(state)
+            let raw = state % 8 + 3
+            if roll == 20 {
+                state = step(state)
+                raw += state % 8 + 1
+            }
+            state = step(state)
+            if first {
+                b -= reduced(raw, 2, state % 10)
+            } else {
+                a -= reduced(raw, 1, state % 10)
+            }
+        }
+        if a <= 0 { return (turn.to_i32() + 1) * 10000 + b }
+        if b <= 0 { return (turn.to_i32() + 1) * 10000 + a * 100 }
+    }
+    a * 100 + b
+}
+
+// 5 x 5 board. Extend the frontier horizontally, then vertically.
+@export("distance")
+pub fn distance(free: i32, start: i32, goal: i32) -> i32 {
+    let seen = start
+    for depth in 0..25 {
+        if (seen & goal) != 0 { return depth.to_i32() }
+        let row = seen | ((seen & 16236015) * 2) | ((seen & 32472030) / 2)
+        let next = (row | (row * 32) | (row / 32)) & free
+        if next == seen { return 99 }
+        seen = next
+    }
+    99
+}
