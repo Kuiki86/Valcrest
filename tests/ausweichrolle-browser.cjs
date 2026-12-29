@@ -88,6 +88,8 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    assert.equal(await rolleLoesen(),'passed');assert.match(await page.locator('.vro-info').innerText(),/Rang I erreicht! Chance 1\d %/);assert.deepEqual(await stand(),{rang:1,n:0,tag:await page.evaluate(()=>S.day),min:720,dm:0});
    await page.locator('[data-vro="weiter"]').click();await page.waitForFunction(()=>sent.length===1);assert.match(await page.evaluate(()=>sent[0].text),/Ausweichrolle jetzt auf Rang I;/);
    assert.equal(await page.evaluate(()=>{render();rolleLektion();return $('#modal').classList.contains('on')}),false,'one lesson a day');
+   // like the lessons of the academy: the offer is gone for today and back tomorrow
+   assert.deepEqual(await page.evaluate(()=>{const da=()=>/rolleLehre/.test(offersPanel()),heute=da();S.day++;const morgen=da();S.day--;return[heute,morgen]}),[false,true]);
    // the next days: two lessons for rank II (the rules decide, the hand is quick)
    for(const [n,rang] of[[1,1],[0,2]]){await page.evaluate(()=>{S.day++;S.min=600;render();save()});await page.evaluate(()=>rolleLektion());assert.equal(await rolleLoesen(),'passed');const s=await stand();assert.deepEqual([s.rang,s.n],[rang,n]);await page.locator('[data-vro="weiter"]').click()}
    // it survives saving and loading
