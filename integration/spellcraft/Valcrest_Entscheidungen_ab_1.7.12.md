@@ -2694,3 +2694,14 @@ Selbst festgelegt (bitte prüfen): Staffel der Strafe (5, 15, 30, 50, 75, 100, 1
 Weiter offen aus 190: Elementwechsel der Hextech-Schützen, Auftragsbriefe der Söldner, Stadtschlüssel, Kochendes Blut als Forschung, eigene Bilder je Variante.
 
 Test: `wache-hitze-browser.cjs`.
+
+## 195 · Neue Fertigkeit „Betören“ (29.12.2026, Autor 14:07 und 15:01: „Fertigkeit“, „Knappe (Ritterpfad) und Gossenkind“)
+
+- **Fertigkeit** auf Charisma, bei der Erstellung wählbar. Gossenkind und Knappe auf dem Weg des Ritters sind von Anfang an geübt, auch in alten Spielständen. Wie bei den Waffentechniken gilt der Knappe als Ritter, bis er Jagd oder Paladin wählt.
+- **Im Gespräch:** Knopf „Betören“, einmal am Tag je Person. Erfolg +5 Beziehung (+8 bei einer 20), Misserfolg −2. Nur bei Erwachsenen und nie bei Familie; darüber entscheiden die vorhandenen Regeln für Minderjährige, die unverändert bleiben. Etwa jede vierte Figur hat kein Interesse an mehr als Freundschaft (+2), und das bleibt so. Ohne den 18+-Modus bleibt es bei zarten Gefühlen.
+- **Taschendiebstahl:** Vorher ablenken ist freiwillig. Gelingt es, bleibt das Opfer ein Viertel länger arglos, sonst ein Viertel kürzer.
+- **Adel:** In Kronhügel springt Betören für Überzeugen ein, wenn es besser ist. Nicht bei Richtern, Priestern und ähnlich Strengen.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen, die Schwierigkeiten (12 bis 17 im Gespräch, +3 bei Strengen; 11, 13, 15 beim Ablenken) und dass das Einspringen beim Adel von selbst geschieht. Noch nicht gebaut: Einfluss der Kleidung und Bälle außerhalb von Kronhügel.
+
+Test: `betoeren-browser.cjs`; das Kennungsregister der Fertigkeiten hat einen Eintrag mehr.
