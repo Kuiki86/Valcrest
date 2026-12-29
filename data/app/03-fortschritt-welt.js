@@ -2227,7 +2227,7 @@ function devManuscriptFinish(){
  if(r.status!=='ok'){toast('Lektüre konnte nicht vermerkt werden. Bitte Buch neu öffnen.');return}
  q.revision=S.persist.revision;save();render();toast('Test-Lektüre abgeschlossen · 25 Basis-EP');
 }
-function bookView(){if(U.book?.kind==='admin-manuscript')return devManuscriptView(U.book);if(U.book?.kind==='library')return libView(U.book);const h=H(),b=U.book||{};const g=bodyG(),a=wornArmor();const cover=armorImage(a,g)||imgUrl('char_unterwaesche_'+g);const chs=S.chapters||[];
+function bookView(){if(U.book?.kind==='location-library'&&typeof bibliothecaBookView==='function')return bibliothecaBookView(U.book);if(U.book?.kind==='admin-manuscript')return devManuscriptView(U.book);if(U.book?.kind==='library')return libView(U.book);const h=H(),b=U.book||{};const g=bodyG(),a=wornArmor();const cover=armorImage(a,g)||imgUrl('char_unterwaesche_'+g);const chs=S.chapters||[];
  const top=`<div class="row noprint" style="justify-content:space-between;margin-bottom:10px"><button class="ghost sm" data-a="tab" data-v="story">← Zurück</button><button class="sm pri" data-a="bookPrint">Drucken oder als PDF sichern</button></div>`;
  if(b.loading)return top+'<p class="mute">Die Chronik wird gebunden …</p>';
  const data=b.data||[];const words=data.reduce((s,c)=>s+c.items.reduce((t,i)=>t+(i.k==='dm'?i.x.split(/\s+/).length:0),0),0);
