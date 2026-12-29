@@ -487,7 +487,10 @@ for(const[id,n,req,d,fx]of[['glutklinge','Glutklinge',['feuer','c_klinge'],'Klin
 // Verborgenes Echo (Entscheidung 126): nicht im gewöhnlichen Beutetopf. Knappen finden es im Botenritt, alle anderen selten bei Elitegegnern.
 ECHO.windross=['Legende: Windross','+2 Initiative, 5 % Ausweichen, +1 Bewegungsfeld je Zug',{init:2,dodge:5},['wind','koerper'],'L'];
 ECHO.kriegstitan=['Kriegstitan','Ab Stärke 18: Zweihand-Nahkampfwaffen einhändig führen; darunter ruht das Echo.',{},[],'L'];
-const ECHO_VERBORGEN=['windross','kriegstitan'],echoOwned=k=>H().echoes.includes(k)||(H().echoBook||[]).includes(k),echoMove=()=>(H()?.echoes||[]).includes('windross')?1:0;
+// Echos der Straße (Entscheidung 204): nur durch die Lehren, nie als Beute.
+ECHO.geteiltesbrot=['Geteiltes Brot','Heilst du dich im Kampf, heilt ein Verbündeter die Hälfte davon mit',{},[]];
+ECHO.notwehr=['Notwehr','+20 % Schaden gegen Gegner, die dich in diesem Kampf schon angegriffen haben',{},[]];
+const ECHO_VERBORGEN=['windross','kriegstitan','geteiltesbrot','notwehr'],echoOwned=k=>H().echoes.includes(k)||(H().echoBook||[]).includes(k),echoMove=()=>(H()?.echoes||[]).includes('windross')?1:0;
 const PROCS=[{on:'crit',p:1,core:'funke',n:'Bei kritischen Treffern: Funke'},{on:'struck',p:.2,core:'arkanschild',n:'Wenn du getroffen wirst (20 %): Arkaner Schild'},{on:'kill',p:1,core:'feuerball',form:'flaeche',n:'Wenn ein Gegner fällt: Feuerball auf alle'},{on:'start',p:1,core:'hast',n:'Kampfbeginn: Hast'},{on:'turn',p:.25,core:'heiligeslicht',n:'Jede Runde (25 %): Heiliges Licht'},{on:'hit',p:.2,core:'hexblitz',n:'Bei Treffern (20 %): Hextech-Blitz'},{on:'hit',p:.15,core:'seelenfrost',n:'Bei Treffern (15 %): Seelenfrost'},{on:'struck',p:.25,core:'dornen',n:'Wenn du getroffen wirst (25 %): Dornenranken'},{on:'kill',p:.5,core:'lebensband',n:'Wenn ein Gegner fällt (50 %): Lebensband'},{on:'turn',p:.2,core:'sturmruf',form:'wirbel',n:'Jede Runde (20 %): Sturmruf als Wirbel'},{on:'crit',p:1,core:'zeitriss',n:'Bei kritischen Treffern: Zeitriss'},{on:'start',p:1,core:'runenwall',n:'Kampfbeginn: Runenwall'}];
 const SHRINE=['tempel','tiefe'];
 const RELICS={
