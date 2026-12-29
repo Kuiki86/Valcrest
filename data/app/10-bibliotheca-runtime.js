@@ -136,7 +136,7 @@ async function bibliothecaLoad(){
    ]);
    if(!ir.ok||!cr.ok)throw Error("BOOK_CATALOG_HTTP");
    const index=await ir.json(),data=await cr.json();
-   if(index.status!=="published"||data.status!=="published"||!Array.isArray(index.books)||index.books.length!==41||!Array.isArray(data.catalog?.titles)||data.catalog.titles.length!==41)throw Error("BOOK_CATALOG_SHAPE");
+   if(index.status!=="published"||data.status!=="published"||!Array.isArray(index.books)||!index.books.length||!Array.isArray(data.catalog?.titles)||data.catalog.titles.length!==index.books.length)throw Error("BOOK_CATALOG_SHAPE");
    const engine=mod.createBookCatalog(data.catalog),entries=new Map(index.books.map(b=>[b.id,b]));
    return {index,engine,entries};
   })();
