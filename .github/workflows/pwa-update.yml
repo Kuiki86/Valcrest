@@ -4,7 +4,7 @@ on:
     branches: [fix/ipad-update-notification]
   pull_request:
     branches: [main]
-    paths: [index.html, sw.js, version.json, tests/pwa-update-browser.cjs, tests/pwa-service-worker.cjs, tools/stamp-release.cjs, .github/workflows/pwa-update.yml]
+    paths: [index.html, sw.js, version.json, tests/pwa-update-browser.cjs, tests/pwa-service-worker.cjs, tests/pwa-force-browser.cjs, tools/stamp-release.cjs, .github/workflows/pwa-update.yml]
 permissions:
   contents: read
 # Neuer Stand auf demselben Pull Request oder Zweig bricht den überholten Lauf ab; auf main läuft jeder Stand zu Ende
@@ -27,3 +27,4 @@ jobs:
       - run: node tests/pwa-update-browser.cjs
 
       - run: node tests/pwa-service-worker.cjs
+      - run: node tests/pwa-force-browser.cjs

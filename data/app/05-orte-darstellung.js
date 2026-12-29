@@ -792,26 +792,30 @@ function fskCfg(){try{const c=JSON.parse(localStorage.getItem(FSK_KEY)||'null');
 function fskSaveCfg(c){try{localStorage.setItem(FSK_KEY,JSON.stringify(c))}catch(e){}}
 /* prov:'horde' wird erst beim Speichern gesetzt. Wer früher OpenRouter für die Szenen nutzte, sieht so zuerst den
    Datenschutzhinweis, bevor etwas an fremde Rechner geht. */
+/** Confirmed to be of age, with the data notice in view (hero creation or switching the mature mode on): the narrator is on from then on (212). */
+function fskEin(){const c=fskCfg();c.age=true;c.on=true;c.prov='horde';fskSaveCfg(c)}
+const FSK_HINWEIS='Explizite Szenen schreibt ein eigener 18+-Erzähler. Sein Text entsteht auf dem Rechner einer freiwilligen Person im Netz (AI Horde), die ihn technisch mitlesen kann. Schreib dort nichts hinein, was dich erkennbar macht.';
 function fskReady(){const c=fskCfg();return !!(S&&S.mature&&c.on&&c.age&&c.prov==='horde')}
 // Anbieter und Modell sieht nur admin_dev. Alle anderen lesen in Meldungen „Erzähldienst“; der Datenschutzhinweis nennt den Empfänger weiterhin.
 function fskAdmin(){return typeof devIsHero==='function'&&devIsHero()}
 const FSK_WORTE=[[/ Wähle ein anderes Modell oder eine kürzere Antwort; ein eigener Schlüssel hilft ebenfalls\./g,' Versuch es später noch einmal; ein eigener Schlüssel hilft ebenfalls.'],[/Wähle ein anderes Modell oder beende/g,'Beende'],[/Wähle ein anderes Modell\./g,'Versuch es noch einmal.'],[/ oder wähle in den Einstellungen ein anderes Modell| oder ein anderes Modell wählen/g,''],[/für dieses Modell zu lang/g,'zu lang'],[/Für das gewählte Modell ist gerade/g,'Gerade ist'],[/Das (gewählte )?Modell/g,'Der Erzähler'],[/kein passendes Modell/g,'keinen freien Erzähler'],[/zur AI Horde/g,'zum Erzähldienst'],[/bei der AI Horde/g,'beim Erzähldienst'],[/der AI Horde/g,'des Erzähldienstes'],[/Die AI Horde/g,'Der Erzähldienst'],[/die AI Horde/g,'der Erzähldienst']];
 function fskText(t){t=String(t||'');return fskAdmin()?t:FSK_WORTE.reduce((x,[a,b])=>x.replace(a,b),t)}
 function fskLabel(){const c=fskCfg();return 'AI Horde, '+(c.hmodel?fskhShort(c.hmodel):'Modell automatisch')}
-function fskModal(){const c=fskCfg(),alt=c.prov!=='horde'&&(c.on||c.key);
+function fskModal(){const c=fskCfg(),alt=c.prov!=='horde'&&(c.on||c.key),an=fskReady(),schalter=`<label class="row" style="gap:10px"><input type="checkbox" id="fskOn" ${c.on&&!alt?'checked':''} style="width:22px;height:22px"> <span>18+-Erzähler verwenden</span></label>`;
  return`<h2>Adult Storytelling (18+)</h2><p class="small">Romantische und erotische Szenen übernimmt ein eigener, ungefilterter Erzähler${fskAdmin()?' der AI Horde':''}, kostenlos und ohne Konto. Der Spielleiter erzählt danach mit einer jugendfreien Zusammenfassung weiter und sieht die Szene selbst nie.</p>${S&&S.mature?'':'<p class="err small">Der reife Modus (18+) ist bei diesem Helden aus. Schalte ihn im Menü „Held“ ein.</p>'}
  ${alt?'<div class="card" style="margin:8px 0"><p class="small" style="margin:0"><b>Neu:</b> Für 18+-Szenen nutzt das Spiel '+(fskAdmin()?'nur noch die AI Horde':'jetzt einen eigenen, kostenlosen Erzähldienst')+'. OpenRouter bleibt für den normalen Spielleiter. Lies unten den Datenschutzhinweis und speichere einmal, dann geht es weiter.</p></div>':''}
- <label class="row" style="gap:10px"><input type="checkbox" id="fskOn" ${c.on&&!alt?'checked':''} style="width:22px;height:22px"> <span>18+-Erzähler verwenden</span></label>
+ ${an?fskhForm('key'):`${schalter}
  <label class="row small" style="gap:10px;margin-top:8px"><input type="checkbox" id="fskAge" ${c.age?'checked':''} style="width:20px;height:20px"> Ich bin volljährig.</label>
- ${fskhForm()}
+ ${fskhForm()}`}
  <p class="small" style="margin:12px 0 4px">Erzählweise</p><select id="fskIntIn">${[1,2,3].map(i=>`<option value="${i}"${fskInt()===i?' selected':''}>${FSK_INT[i].n}</option>`).join('')}</select>
  <p class="small" style="margin:12px 0 4px">Stilprobe (optional)</p><textarea id="fskProbeIn" rows="4" maxlength="${FSK_PROBE}" placeholder="Ein selbst geschriebener Absatz, so wie du die Szenen lesen möchtest.">${esc(c.probe||'')}</textarea><p class="small mute" style="margin:2px 0 0">Der Erzähler übernimmt daraus nur Ton, Wortwahl und Ausführlichkeit. Ein eigenes Beispiel wirkt stärker als jede Anweisung.</p>
  <p class="small" style="margin:12px 0 4px">Persönliche Grenzen (optional)</p><input id="fskTabuIn" type="text" autocomplete="off" maxlength="300" placeholder="Was in keiner Szene vorkommen soll" value="${esc(c.tabu||'')}">
+ ${an?`<details style="margin-top:12px" ${U.fskMehr?'open':''}><summary class="small" data-a="fskMehr">Verbindung, Datenschutz und Ausschalten</summary>${fskhForm('rest')}${schalter}</details>`:''}
  ${c.key?'<p class="small mute" style="margin:12px 0 4px">Dein früherer OpenRouter-Key für die Szenen ist noch auf diesem Gerät gespeichert. Er wird nicht mehr benutzt.</p><div class="row" style="gap:8px"><button class="sm" data-a="fskCopy">Key kopieren</button><button class="sm" data-a="fskKeyDel">Key löschen</button></div>':''}
  ${U.fskMsg?`<p class="small" role="status"><b>${esc(fskText(U.fskMsg))}</b></p>`:''}
  <div class="row" style="margin-top:10px"><button class="pri" data-a="fskSave">Speichern</button><button data-a="fskTest">Testen</button><button data-a="close">Schließen</button></div>`}
 // soft: Zwischenstand sichern (Modellliste), ohne zu prüfen und ohne den Anbieter zu bestätigen.
-function fskReadForm(soft){const g=id=>document.getElementById(id),val=id=>String((g(id)||{}).value||'').trim(),c=fskCfg();c.age=!!(g('fskAge')&&g('fskAge').checked);if(!soft||c.prov==='horde')c.on=!!(g('fskOn')&&g('fskOn').checked);
+function fskReadForm(soft){const g=id=>document.getElementById(id),val=id=>String((g(id)||{}).value||'').trim(),c=fskCfg();if(g('fskAge')||!fskReady())c.age=!!(g('fskAge')&&g('fskAge').checked);if(!soft||c.prov==='horde')c.on=!!(g('fskOn')&&g('fskOn').checked);
  if(g('fskhModelIn'))c.hmodel=String(g('fskhModelIn').value||'');if(g('fskhKeyIn'))c.hkey=val('fskhKeyIn');if(g('fskhLenIn'))c.hlen=Number(val('fskhLenIn'))||0;if(g('fskhWaitIn'))c.hwait=Number(val('fskhWaitIn'))||300;
  c.int=Math.min(3,Math.max(1,Number(val('fskIntIn'))||2));c.probe=val('fskProbeIn').slice(0,FSK_PROBE);if(g('fskTabuIn'))c.tabu=val('fskTabuIn').slice(0,300);
  const bad=m=>{if(soft)return false;U.fskMsg=m;return true};
@@ -891,15 +895,16 @@ function fskCancel(){const r=U.fskRun;if(!r)return;r.stop=true;r.ctl.abort()}
 function fskWaitBar(){const r=U.fskRun;return r?`<div class="card fsk-bar"><p class="small" id="fskWaitTxt" role="status" style="margin:0 0 8px">${esc(r.info||'Der 18+-Erzähler schreibt …')}</p><button data-a="fskCancel">Abbrechen</button></div>`:''}
 // Einstellungen der AI Horde. Der Modellname kommt aus dem Netz und wird deshalb maskiert ausgegeben.
 function fskhShort(n){return String(n).trim().split('/').pop().replace(/\.gguf$/i,'')}
-function fskhForm(){const ad=fskAdmin(),c=fskCfg(),L=U.fskhList,m=L?L.m:[],use=m.filter(x=>x.fit),cur=c.hmodel||'',row=x=>`<option value="${esc(x.name)}"${x.name===cur?' selected':''}>${esc(fskhShort(x.name))} · ${esc(['NSFW',...x.tags].join(', '))}${x.eta>60?' · Wartezeit '+Math.round(x.eta/60)+' min':''}</option>`,x=m.find(y=>y.name===cur);
+function fskhForm(teil){const ad=fskAdmin(),c=fskCfg(),L=U.fskhList,m=L?L.m:[],use=m.filter(x=>x.fit),cur=c.hmodel||'',row=x=>`<option value="${esc(x.name)}"${x.name===cur?' selected':''}>${esc(fskhShort(x.name))} · ${esc(['NSFW',...x.tags].join(', '))}${x.eta>60?' · Wartezeit '+Math.round(x.eta/60)+' min':''}</option>`,x=m.find(y=>y.name===cur);
+ const key=`<p class="small" style="margin:12px 0 4px">Eigener Schlüssel (optional)</p><input id="fskhKeyIn" type="password" autocomplete="off" placeholder="leer = anonym" value="${esc(c.hkey||'')}">
+ <p class="small mute" style="margin:2px 0 0">Kostenlos auf aihorde.net/register. Anonyme Aufträge kommen zuletzt dran.</p>`;if(teil==='key')return key;
  return`<div id="fskHorde"><p class="small" style="margin:12px 0 4px"><b>Verbindung:</b> <span role="status">${esc(fskText(U.fskhMsg)||(!L?'noch nicht geprüft':ad?use.length+' passende Modelle gerade verfügbar.':use.length?'Der Erzähler ist bereit.':'Gerade ist kein Erzähler frei.'))}</span></p>
  ${ad?`<p class="small" style="margin:12px 0 4px">Modell</p><select id="fskhModelIn"><option value="">Automatisch (empfohlen)</option>${cur&&!x?`<option value="${esc(cur)}" selected>${esc(fskhShort(cur))} · gerade nicht angeboten</option>`:''}${m.filter(y=>y.fit||y.name===cur).map(row).join('')}</select>
  <p class="small mute" style="margin:2px 0 0">NSFW: Der Rechner erlaubt Erwachseneninhalte; andere werden nicht angezeigt. Uncensored und Heretic: Das Modell selbst ist entfiltert.${x?' Gewählt: '+x.n+(x.n===1?' Rechner':' Rechner')+', höchstens '+x.len+' Token je Antwort'+(x.sp?', etwa '+Math.round(x.sp)+' Token pro Sekunde':'')+'.':''}</p>
  <div class="row" style="margin-top:8px"><button class="sm" data-a="fskhLoad">Modelle neu laden</button></div>
  <p class="small" style="margin:12px 0 4px">Längste Antwort</p><select id="fskhLenIn">${FSKH_LENS.map(v=>`<option value="${v}"${(Number(c.hlen)||0)===v?' selected':''}>${v?v+' Token (etwa '+Math.round(v*.55/50)*50+' Wörter)':'Wie die Erzählweise'}</option>`).join('')}</select>`:`<div class="row" style="margin-top:8px"><button class="sm" data-a="fskhLoad">Verbindung prüfen</button></div>`}
  <p class="small" style="margin:12px 0 4px">Längste Wartezeit</p><select id="fskhWaitIn">${FSKH_WAITS.map(v=>`<option value="${v}"${fskhWait()===v?' selected':''}>${v/60} Minuten</option>`).join('')}</select>
- <p class="small" style="margin:12px 0 4px">Eigener Schlüssel (optional)</p><input id="fskhKeyIn" type="password" autocomplete="off" placeholder="leer = anonym" value="${esc(c.hkey||'')}">
- <p class="small mute" style="margin:2px 0 0">Kostenlos auf aihorde.net/register. Anonyme Aufträge kommen zuletzt dran.</p>
+ ${teil?'':key}
  <div class="card" style="margin:10px 0"><p class="small" style="margin:0"><b>Datenschutz:</b> Die Szene wird auf dem Rechner einer fremden, freiwilligen Person geschrieben. Sie kann deinen Text technisch mitlesen: Figuren, Ort, die letzten Absätze der Geschichte und deinen Wunsch. Dein Name und deine Adresse gehen laut AI Horde nicht mit. Schreib nichts hinein, was dich oder andere erkennbar macht.</p></div>
  ${ad?`<div class="row"><button class="sm" data-a="fskhBench">admin_dev · Modelle vergleichen</button></div>${U.fskhBench?`<div class="small" id="fskhBenchOut">${U.fskhBench.map(b=>`<details><summary>${esc(fskhShort(b.n))}: ${esc(b.r)}</summary><p>${esc(b.t||'')}</p></details>`).join('')}</div>`:''}`:''}</div>`}
 // Nach einer Abfrage nur neu zeichnen, wenn die Einstellungen noch offen sind; Eingaben bleiben erhalten.

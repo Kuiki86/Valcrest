@@ -25,6 +25,8 @@ const workerBuild=worker=>new Promise(resolve=>{
  if(!worker||typeof MessageChannel==='undefined'){resolve(null);return}
  const c=new MessageChannel();let done=false;const finish=value=>{if(done)return;done=true;clearTimeout(timer);c.port1.close();resolve(value)};
  const timer=setTimeout(()=>finish(null),900);
+ // WebKit does not wake an idle worker for a message alone; a request does.
+ try{fetch('version.json?vc_update=wach',{cache:'no-store'}).catch(()=>{})}catch(e){}
  c.port1.onmessage=e=>finish(e.data);try{worker.postMessage('VC_BUILD_QUERY',[c.port2])}catch(e){finish(null)}
 });
 async function updateWorker(build){
@@ -44,9 +46,23 @@ async function updateWorker(build){
   if(await workerBuild(sw.controller)===expected)return;
   await delay(250);
  }while(Date.now()<deadline);
- throw Error('new service worker not controlling this page');
+ // Not ready in time: go on anyway. Pages, scripts and data come from the network first, also through the old worker.
 }
-const canReload=()=>{if(typeof S!=='undefined'&&S&&(U.busy||U.saveConflict))throw Error('busy or conflict')};
+const canReload=()=>{if(typeof S!=='undefined'&&S&&(U.busy||U.saveConflict))throw Error(U.busy?'busy':'conflict')};
+const go=()=>{const u=new URL(location.href);u.searchParams.set('vc_reload',Date.now().toString());location.replace(u.href)};
+const say=t=>{if(typeof toast==='function')toast(t);else console.warn(t)};
+/* The way out when the normal update does not get through: put away the worker and the release cache of this app and load everything anew.
+   Saves (localStorage, cloud) and the image cache stay untouched. Without a confirmed save it asks once more. */
+let sicher=false;
+window.vcForce=async()=>{if(reloading)return;if(typeof U!=='undefined'&&U&&U.busy&&typeof S!=='undefined'&&S){say('Der Erzähler schreibt gerade. Versuch es gleich noch einmal.');return}
+ reloading=true;try{
+  if(typeof S!=='undefined'&&S&&!sicher){let ok=false;if(!U.saveConflict)try{const key=lkey(U.slot||1),vor=localStorage.getItem(key);save();clearTimeout(saveT);await Promise.race([flush(),delay(8000)]);const nach=localStorage.getItem(key);ok=!!nach&&nach!==vor&&!U.saveConflict}catch(e){}
+   if(!ok){sicher=true;reloading=false;say('Dein letzter Zug ließ sich nicht speichern. Tippe noch einmal, um trotzdem zu laden. Der zuletzt gespeicherte Stand bleibt.');return}}
+  // Nothing is put away before the new page has really arrived.
+  const r=await fresh('index.html');if(!r.ok||!/window\.VC_BUILD=/.test(await r.text()))throw Error('offline');
+  const sw=navigator.serviceWorker;if(sw)try{const reg=await Promise.race([sw.getRegistration(location.href),delay(4000)]);if(reg)await Promise.race([reg.unregister(),delay(4000)])}catch(e){}
+  if(typeof caches!=='undefined')try{for(const k of await caches.keys())if(k.startsWith('vc-')&&k!=='vc-media')await caches.delete(k)}catch(e){}
+  go()}catch(e){reloading=false;say('Keine Verbindung. Es wurde nichts verändert.')}};
 window.vcReload=async()=>{if(reloading)return;reloading=true;const btn=document.querySelector('#vcUpd button');if(btn){btn.disabled=true;btn.textContent='Update lädt…'}try{
  if(navigator.onLine===false)throw Error('offline');canReload();
  // The notified build may have been superseded while the app was suspended.
@@ -62,10 +78,15 @@ window.vcReload=async()=>{if(reloading)return;reloading=true;const btn=document.
   if(saving||dirty||U.saveConflict||localStorage.getItem(key)===previous||!localStorage.getItem(key))throw Error('save not confirmed')
  }
  canReload();if(navigator.onLine===false)throw Error('offline');
- const u=new URL(location.href);u.searchParams.set('vc_reload',Date.now().toString());location.replace(u.href);
- }catch(e){reloading=false;if(btn){btn.disabled=false;btn.textContent='Erneut versuchen'}if(typeof toast==='function')toast('Update noch nicht geladen. Bitte Verbindung und Spielstand prüfen.');console.warn('Valcrest update retained current page:',String(e))}};
+ go();
+ }catch(e){reloading=false;if(btn){btn.disabled=false;btn.textContent='Erneut versuchen'}const g=String(e&&e.message);say(/busy/.test(g)?'Der Erzähler schreibt gerade. Danach kannst du laden.':/offline/.test(g)?'Keine Verbindung. Das Update wartet.':'Das Update kam nicht durch. Tippe auf „Erzwingen“, dann wird alles neu geladen. Dein gespeicherter Stand bleibt.');
+  const bar=document.getElementById('vcUpd');if(bar&&!/busy|offline/.test(g)&&!document.getElementById('vcZwang')){const z=document.createElement('button');z.id='vcZwang';z.textContent='Erzwingen';z.style.cssText='min-height:44px;padding:6px 12px;border-radius:9px;border:1px solid #c9a54a;background:none;color:#f2d89a;font-weight:700';z.onclick=()=>window.vcForce();bar.append(z)}
+  console.warn('Valcrest update retained current page:',String(e))}};
+/* Opened with an old version and nothing touched yet: load the new one at once, once per version. Nobody loses anything on the title screen. */
+let beruehrt=false;for(const t of ['pointerdown','keydown'])addEventListener(t,()=>{beruehrt=true},{capture:true,passive:true});
+const vonSelbst=build=>{if(beruehrt||reloading||typeof U==='undefined'||!U||U.busy||typeof S==='undefined'||S)return;try{if(sessionStorage.getItem('vc-auto')===String(build))return;sessionStorage.setItem('vc-auto',String(build))}catch(e){return}window.vcReload()};
 window.vcCheck=async()=>{if(checking||reloading||document.hidden||document.readyState==='loading'||document.getElementById('vcUpd'))return;checking=true;try{capture();
- try{const v=await fresh('version.json');if(v.ok){const j=await v.json();if(j.build){const build=String(j.build);if(build!==window.VC_BUILD){notify(build);return}const controlled=navigator.serviceWorker?.controller;if(controlled){const observed=await workerBuild(controlled);if(observed&&observed!=='vc-'+build){notify(build);return}}}}}catch(e){}
+ try{const v=await fresh('version.json');if(v.ok){const j=await v.json();if(j.build){const build=String(j.build);if(build!==window.VC_BUILD){notify(build);vonSelbst(build);return}/* The page is new already and only the worker lags behind: let it catch up quietly. */const controlled=navigator.serviceWorker?.controller;if(controlled){const observed=await workerBuild(controlled);if(observed&&observed!=='vc-'+build)navigator.serviceWorker.getRegistration(location.href).then(r=>r&&r.update()).catch(()=>{})}}}}catch(e){}
  if(Date.now()-lastHtmlCheck<300000&&lastHtmlCheck!==0)return;
  lastHtmlCheck=Date.now();
  try{const r=await fresh('index.html');if(!r.ok)return;const doc=new DOMParser().parseFromString(await r.text(),'text/html');if(!doc.querySelector('script')||!doc.title||doc.title!==document.title)return;if(initialSignature!==null&&signature(doc)!==initialSignature)notify()}catch(e){lastHtmlCheck=0}
