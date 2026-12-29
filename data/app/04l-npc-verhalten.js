@@ -133,11 +133,11 @@ function npcTon(c,e,schuss){const f=npcF(e),v=npcV(e),z=npcZ(e),t=z.ton||{},an=n
  if(z.tarn>c.round&&t.k!=='meuchelstich')o.hit+=2;
  if(v.k==='NULLWAECHTER'&&c.npcNull&&npcInNull(c,e.x,e.y))o.flat+=2;return o}
 /* Die Fähigkeit gilt als eingesetzt, sobald wirklich zugeschlagen oder geschossen wird. */
-function npcTonAn(c,e,nt){const z=npcZ(e);if(z.ton){z.cd[z.ton.k]=c.round+z.ton.cd;if(z.ton.einmal)z.einmal[z.ton.k]=1;clog(`${e.name}: ${z.ton.name}.`);delete z.ton}if(nt.bloss)c.npcBloss={v:nt.bloss,r:c.round};delete z.tarn;c.npcDurch=nt.durch||0;if(npcF(e).n==='Hextech-Schütze')z.hitze=Math.min(100,(z.hitze||0)+(nt.k==='ueberladener_schuss'?40:20))}
+function npcTonAn(c,e,nt){const z=npcZ(e);if(z.ton){z.cd[z.ton.k]=c.round+z.ton.cd;if(z.ton.einmal)z.einmal[z.ton.k]=1;clog(`${e.name}: ${z.ton.name}.`);techGesehen(z.ton.k);delete z.ton}if(nt.bloss)c.npcBloss={v:nt.bloss,r:c.round};delete z.tarn;c.npcDurch=nt.durch||0;if(npcF(e).n==='Hextech-Schütze')z.hitze=Math.min(100,(z.hitze||0)+(nt.k==='ueberladener_schuss'?40:20))}
 function npcTonAus(c){delete c.npcDurch}
 const npcMehr=nt=>(nt.plus?dice(nt.plus[0],nt.plus[1]):0)+(nt.plus2?dice(nt.plus2[0],nt.plus2[1]):0)+nt.flat;
 /* Nach einem Treffer: Waffenverzauberung, Gift, Fähigkeit. got ist der Schaden, der wirklich ankam. */
-function npcNach(c,e,nt,got,fern){if(H().hp<=0||e.hp<=0&&!nt.nach)return;const z=npcZ(e),f=npcF(e);
+function npcNach(c,e,nt,got,fern){if(nt.k&&got>0)techGesehen(nt.k);if(H().hp<=0||e.hp<=0&&!nt.nach)return;const z=npcZ(e),f=npcF(e);
  if(z.klinge>=c.round&&!fern&&got>0){const g=hurtHero(dice(1,6),z.klingeEl,e,true);clog(`${NPC_KLINGE[z.klingeEl]||'Die Klinge'}: ${g} ${EL[z.klingeEl][0]}-Schaden.`)}
  if(H().hp<=0)return;if(z.gift>=c.round&&got>0)npcZustand(e,'poisoned',2);
  if(f.werfer&&fern&&got>0&&npcGearBoltBleedChance(rkTraegt('ruestung'))>0&&npcProz(20))npcZustand(e,'bleeding',2);
@@ -347,7 +347,7 @@ function npcZug(c,e,still){
  const eid=e.npcZiel&&allyAll(c).find(a=>a.id===e.npcZiel&&a.hp>0);if(eid&&allyAdj(eid,e)&&npcNahOk(e)){allyAttacked(c,e,eid,1+rnd(20));return true}
  for(const k of npcKoennen(e)){const K=NPC_K[k];if(!K||z.cd[k]>c.round||K.einmal&&z.einmal[k]||still&&(K.zauber||f.zauber&&!K.schlag)||z.wolf&&!K.schlag)continue;if(K.wenn&&!K.wenn(c,e,z))continue;
   if(K.schlag){const o=K.schlag;if(!npcKannSchlagen(e)||!K.einmal&&npcProz(30)||o.nah&&dHero(e)>1||o.flanke&&!(gFlankHero(e)||blickOffen(e))||o.wurf&&!npcGearThrowPlan(c,e))continue;z.ton={k,name:K.name,cd:K.cd,einmal:K.einmal,...o};return false}
-  const r=K.tu(c,e,z);if(r===undefined)continue;z.cd[k]=c.round+K.cd;if(K.einmal)z.einmal[k]=1;if(r==='zug'||e.hp<=0||H().hp<=0)return true;if(r==='frei')continue;if(typeof r==='object'){z.ton={name:K.name,cd:K.cd,...r,k};return false}}
+  const spur=techSpur(),r=K.tu(c,e,z);if(r===undefined)continue;techGesehen(k,techSpuerbar(spur)?2:1);z.cd[k]=c.round+K.cd;if(K.einmal)z.einmal[k]=1;if(r==='zug'||e.hp<=0||H().hp<=0)return true;if(r==='frei')continue;if(typeof r==='object'){z.ton={name:K.name,cd:K.cd,...r,k};return false}}
  // Magier ohne passenden Zauber: Waffe, notfalls Nahkampf
  return false}
 const npcNahOk=e=>!npcGearRangedWeapon(e)&&!npcGearThrowEquipped(e);
@@ -358,8 +358,10 @@ function npcGefallen(c,e,taeter){if(!c)return;const f=npcF(e);if(f?.n==='Ritter'
  const z=e.npcZ;if(z?.beute&&!e.fled){H().cu+=z.beute;clog(`Du nimmst dir dein Geld zurück: ${fm(z.beute)}.`);z.beute=0}}
 /* Zu Beginn der Gegnerphase: Zustände des Helden, Runen, gerufene Helfer. */
 function npcPhase(c){npcHeldTick(c);npcRunenTakt(c);npcDienerTakt(c);for(const e of c.en){if(e.npcProfile&&e.hp<=0&&!e.npcAbgerechnet){e.npcAbgerechnet=1;npcGefallen(c,e,e.npcTaeter)}if(e.npcProfile&&e.hp>0){const v=npcV(e),z=npcZ(e);if(v.blutwall&&!z.einmal.blutwall&&e.hp<e.max*.5){z.einmal.blutwall=1;npcSchildAuf(e,e,dice(1,6),'Blutwall')}}}}
+/* Falke 27 von 100 wie abgenommen; Jagdhund und Luchs teilen sich den Rest mit dem Wolf. */
+const NPC_TIERE=[{n:'Jagdfalke',wen:'einen Jagdfalken',g:27,hp:L=>4+L,dmg:[1,4],db:()=>0},{n:'Jagdwolf',wen:'einen Jagdwolf',g:28,hp:L=>5+2*L,dmg:[1,6],db:L=>Math.floor(L/3)},{n:'Jagdhund',wen:'einen Jagdhund',g:30,hp:L=>6+2*L,dmg:[1,4],db:L=>Math.floor(L/3)},{n:'Luchs',wen:'einen Luchs',g:15,hp:L=>4+2*L,dmg:[1,6],db:L=>1+Math.floor(L/4)}];
 /* Tier des Jägers und vorbereitete Fallen stehen schon da, wenn der Kampf beginnt. */
-function npcAufstellung(c){for(const e of [...c.en]){const f=npcF(e),v=npcV(e);if(!f||e.x==null)continue;if(v.tier&&npcProz(v.tier)){const falke=npcProz(27),s=npcRufe(c,e,falke?{name:'Jagdfalke',el:'phys',hp:4+e.L,dmg:[1,4],db:0}:{name:'Jagdwolf',el:'phys',hp:5+2*e.L,dmg:[1,6],db:Math.floor(e.L/3)});if(s)clog(`${e.name} hat ${falke?'einen Jagdfalken':'einen Jagdwolf'} dabei.`)}}}
+function npcAufstellung(c){for(const e of [...c.en]){const f=npcF(e),v=npcV(e);if(!f||e.x==null)continue;if(v.tier&&npcProz(v.tier)){const T=npcWahl(NPC_TIERE.map(t=>[t,t.g]))[0],s=npcRufe(c,e,{name:T.n,el:'phys',hp:T.hp(e.L),dmg:T.dmg,db:T.db(e.L)});if(s)clog(`${e.name} hat ${T.wen} dabei.`)}}}
 /* Echo der Familie: drei Prozent, nur vorhandene Echos mit passender Art, höchstens eines. */
 function npcEcho(c,e){const f=npcF(e);if(!f||!(f.echo||f.echoId)||U.echoOffer||!npcProz(3*M().echo))return;const frei=k=>ECHO[k]&&!ECHO_VERBORGEN.includes(k)&&!echoOwned(k);const L=f.echoId&&frei(f.echoId)?[f.echoId]:f.echo?Object.keys(ECHO).filter(k=>frei(k)&&ECHO[k][4]!=='L'&&f.echo.some(t=>JSON.stringify(ECHO[k][2]||{}).includes('"'+t+'"')||(ECHO[k][3]||[]).includes(t))):[];if(L.length)offerEcho(pick(L),e.name)}
 /* Für den Spielleiter: welche Leute hier gewöhnlich Ärger machen. Nur die Bezeichnungen, keine Werte. */

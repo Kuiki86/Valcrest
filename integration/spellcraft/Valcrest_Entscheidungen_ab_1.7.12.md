@@ -2651,6 +2651,46 @@ Tests: `npc-familien.cjs`, `npc-gegner-browser.cjs`, die Verträge unter `integr
 ## 191 · Antworten zur Roadmap (29.12.2026, Autor 12:18–12:27)
 
 - **Reihenfolge:** Nach den Normalgegnern kommen zuerst die lernbaren Techniken und die Reste der Normalgegner aus 190.
-- **Techniken der Gegner lernen (#457):** Der Held lernt sie beim Lehrmeister mit Prüfung, durch Waffenmeisterschaft oder, bei manchen, nachdem er sie hundertmal beim Gegner gesehen hat. Welche Technik welchen Weg nimmt, legt der Autor nach einem Vorschlag fest.
+- **Techniken der Gegner lernen (#457):** Der Held lernt sie beim Lehrmeister mit Prüfung, durch Waffenmeisterschaft oder, bei manchen, nachdem er sie hundertmal beim Gegner gesehen hat. Welche Technik welchen Weg nimmt, steht in 193.
 - **Echos zu den Lehren der Straße:** „Geteiltes Brot“ und „Notwehr“ kommen, „Rücken an Rücken“ nicht.
 - **18+:** Nur der Knopf „Szene (18+)“ bleibt admin_dev vorbehalten (188). Antworten, Freitext und Menü bleiben für volljährige Spieler, wie sie sind.
+
+## 192 · Neue Waffen im Handel, mit Affixen und eigenen Rucksacksynergien (29.12.2026, Autor 13:00: „Schmiede und Händler sollen sie auch verkaufen sie sollen für boni an dass pre und suffix modul angeschlossen sein vll besondere rucksacksynergien dadurch bekommen“)
+
+- **Handel:** Die neuen Waffen aus 189 und 190 stehen jetzt in den Läden, je nach Stufe des Helden (`WSHOP` in `04m-waffen-synergien.js`). Die Stufen sind die aus #454. Damit entfällt die Händlersperre aus 189; Rezepte bleiben gesperrt.
+- **Affixe:** Gekaufte Stücke bekommen Güte, Affixe, Element und Zufallssynergie wie jede Ware. Beute von Normalgegnern war bisher immer schlicht; jetzt gilt für das eine erbeutete Stück die gewöhnliche Seltenheit der Beute.
+- **Rucksacksynergien:** Jede der 20 Waffen hat eine eigene Eigenschaft, die nur neben einem passenden Stück wirkt, zum Beispiel „Fechterpaar“ beim Rapier neben einer Klinge oder „Nagelkeule“ beim Holzknüppel neben Metall. Die Gegenstandskarte nennt sie mit „aktiv“ oder „inaktiv“.
+
+Selbst festgelegt (bitte prüfen): Namen, Nachbarn und Werte der 20 Synergien (höchstens +1W6 einmal im Kampf oder +1 je Runde, wie bei den alten Waffen), welcher Laden was führt und wie viele Stücke (Waffenladen drei, Rüstungsladen und Gosse zwei, Hafen, Hain und Steinbezirk eines), Stufen für Wurfwaffen (1), Parierdolch (2) und Handarmbrust (3). Improvisierte Waffe und Krafttrank gibt es nicht zu kaufen.
+
+Tests: `waffen-handel-browser.cjs`, dazu die Verträge unter `integration/npc-encounter/equipment`.
+
+## 193 · Der Held lernt Techniken seiner Gegner (29.12.2026, Autor 13:00: Aufteilung „passt perfekt“, Zählweise „Gute idee“)
+
+- **Abgeschaut, nach hundertmal Sehen:** Sandwurf, Dreckiger Tritt, Schmutziger Trick, Einschüchtern, Kriegsschrei, Gewandter Rückzug. Trifft der Kniff den Helden selbst, zählt er doppelt. Der Stand steht im Heldenbogen unter „Welt“, etwa „Sandwurf · 37/100 gesehen“.
+- **Beim Lehrmeister, mit Prüfungskampf:** Meisterparade, Ausfallschritt, Doppelfinte, Schildwall, Festnageln, Durchdringender Schuss. Der Lehrmeister ficht mit der Ausrüstung und Kampfweise der Familie, die diese Technik beherrscht. Es ist eine Übung, niemand stirbt.
+- **Mit der Waffenmeisterschaft:** Wuchtschlag, Beinschnitt, Durchbohren, Beinschuss ab „Vertraut“; Blutender Schnitt, Rundschlag, Schnellladen ab „Meisterhaft“.
+- Riposte, Entwaffnen und Rüstungsbrecher bleiben dem Ritter.
+- Technisch eine weitere Kategorie der vorhandenen Waffentechniken (`04n-techniken.js`), keine zweite Regelmaschine. Gespeichert wird nur `h.tech`; alte Spielstände bleiben, wie sie sind.
+
+Selbst festgelegt (bitte prüfen):
+
+- **Orte und Kosten:** Arena am Hafen (fünf Trainingsgebühren), für Knappen auch der Übungsplatz der Silbernen Lanze (kostenlos). Ein Versuch am Tag, er zählt als Training. Voraussetzung ist Rang „Vertraut“ mit der passenden Waffenart und die Mindeststufe der Gegnerfamilie.
+- **Stärke der Prüfer:** 70 % ihrer LP, der Ritter 45 %, die Schützen 120 %. Ein Spielautomat, der nur zuschlägt, besteht damit auf Stufe 5 bis 12 knapp die Hälfte der Nahkampfprüfungen; bei den Schützen fast alle.
+- **Wirkung beim Helden:** Chancen (40 bis 75 %) statt der Proben, die der Held gegen die Gegner würfelt. Pausen von zwei bis vier Zügen nach den Abklingzeiten der Gegner. „Schmutziger Trick“ ist ein Waffenangriff mit 50 % Geblendet, damit er sich vom Sandwurf unterscheidet. „Schnellladen“ sind zwei Schüsse mit je drei Vierteln des Schadens, weil der Held nicht nachladen muss (189). „Durchdringender Schuss“ umgeht die Rüstung und verletzt einen zweiten Gegner.
+
+Test: `techniken-browser.cjs`.
+
+## 194 · Festnahme, Bestechung und heiße Pistolen (29.12.2026, Autor 13:50: „Bei einem Tag Kerker verliert man auch 20 Kupfer bei direkt bezahlen je nach verbrechen 5 silber aufwärts. 2 genau so 3 ja so“)
+
+- **Strafe:** ab 5 Silber, nach Schwere. **Kerker:** ein Tag und 20 Kupfer, danach ist die Fahndung gelöscht; die Ausrüstung bekommt der Held zurück. Ab Fahndung 40 bleibt es beim Gericht mit mehreren Tagen, ebenfalls 20 Kupfer je Tag; der Galgen ab 80 bleibt.
+- **Festnahme statt Tod:** Wer sich der Stadtwache ergibt oder von ihr besiegt wird, ist festgenommen. Er wird weder ausgeraubt noch getötet und wählt zwischen Strafe und Kerker. Das gilt nur, wenn ausschließlich Wachen gegen ihn stehen.
+- **Bestechung:** Banditen, Söldner und Piraten nehmen Geld, die Stadtwache manchmal. Der Preis steigt mit der Stufe, eine gelungene Probe auf Überzeugen senkt ihn. Knopf unter „Taktik“.
+- **Hitze:** Pistole und Revolver überhitzen beim Helden nach fünf Schüssen in Folge. Ab dem vierten trifft er schlechter; zwei Runden ohne Schuss kühlen sie wieder ab.
+- **Jagdtiere:** Neben Falke und Wolf begleiten den Jäger jetzt auch Jagdhund und Luchs.
+
+Selbst festgelegt (bitte prüfen): Staffel der Strafe (5, 15, 30, 50, 75, 100, 125, 150, 175, 200 Silber je zehn Punkte Fahndung; vorher 2 Silber je Punkt), Festnahme setzt die Fahndung mindestens auf 10, Bestechungspreis (40 + 30 je Stufe in Kupfer und Gegner, Wache doppelt, Elite dreifach, 30 % Nachlass), 35 % der Wachen nehmen an, sonst Fahndung +10, ein Versuch je Kampf, ein Viertel der Erfahrung. Hitze 20 je Schuss, −40 je Runde Ruhe, −1 ab 50, −2 ab 75. Häufigkeit und Werte von Jagdhund und Luchs.
+
+Weiter offen aus 190: Elementwechsel der Hextech-Schützen, Auftragsbriefe der Söldner, Stadtschlüssel, Kochendes Blut als Forschung, eigene Bilder je Variante.
+
+Test: `wache-hitze-browser.cjs`.

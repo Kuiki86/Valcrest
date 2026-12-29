@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'../../..'),basis=fs.readFileSync(path.join(ro
 const range=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i);assert(i>=0&&j>i);return s.slice(i,j);};
 let c,hero={hp:20},S={inv:{items:[]}};
 let roll=.1;const math=Object.create(Math);math.random=()=>roll;
-const env={Math:math,C:()=>c,H:()=>hero,S,inG:(x,y)=>x>=0&&y>=0&&x<5&&y<5,gk:(x,y)=>x+','+y};
+/* Affixe der Beute prüft tests/waffen-handel-browser.cjs; hier geht es um Besitz und Anzahl. */const env={wbeute:i=>i,Math:math,C:()=>c,H:()=>hero,S,inG:(x,y)=>x>=0&&y>=0&&x<5&&y<5,gk:(x,y)=>x+','+y};
 const ctx=vm.createContext(env);
 vm.runInContext(range(basis,'const IT={','/* Icons: game-icons.net')+'\n'+range(combat,'const NPC_GEAR_LEGACY_HANDS=','function mkEnemy(e)')+'\n globalThis.api={IT,npcGearInit,npcGearApply,npcGearValid,npcGearLootProfile,npcGearLootOwnership,npcGearClaimVictory,npcGearTrapClaimRecovered};',ctx);
 const E=ctx.api,copy=x=>JSON.parse(JSON.stringify(x));let checks=0;

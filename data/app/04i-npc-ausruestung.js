@@ -464,7 +464,7 @@ function npcGearClaimVictory(c){
    }
    if(remainder>0)out.push(npcGearLootItem({...i,units:remainder}));
   }
-  if(candidates.length&&Math.random()<.35)out.push(npcGearLootItem(candidates[Math.floor(Math.random()*candidates.length)]));
+  if(candidates.length&&Math.random()<.35)out.push(wbeute(npcGearLootItem(candidates[Math.floor(Math.random()*candidates.length)])));
   for(const g of c.npcGround||[])if(g.from===e.id)ground.add(g);
  }
  const traps=(c.npcTraps||[]).filter(t=>t.state==='recovered').map(t=>({t,i:c.npcTrapStock?.find(q=>q.uid===t.uid)}));
