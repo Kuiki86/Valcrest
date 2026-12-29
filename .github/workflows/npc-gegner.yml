@@ -13,6 +13,7 @@ on:
       - 'tests/beutefunde-browser.cjs'
       - 'tests/kochendes-blut-browser.cjs'
       - 'tests/arena-browser.cjs'
+      - 'tests/boss-weg-browser.cjs'
       - 'data/arena/**'
       - '.github/workflows/npc-gegner.yml'
 permissions:
@@ -50,3 +51,4 @@ jobs:
           node tests/kochendes-blut-browser.cjs
           node --test data/arena/arena.test.cjs
           node tests/arena-browser.cjs
+          node tests/boss-weg-browser.cjs
