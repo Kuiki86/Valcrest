@@ -7,7 +7,7 @@ const {ok,id,int}=require('../valcrest_spellcraft_work/modular_transaction');
 const {classifyDailyRoll,dailyDrawStatus}=require('../../arcane-research/core/host/nexus-research-order.cjs');
 const Model=require('../../arcane-research/core/nexus2/model');
 const Placement=require('../../arcane-research/core/nexus2/placement');
-const Approved=require('../../arcane-research/core/host/nexus-approved-catalog.cjs');
+const Approved=require('../../arcane-research/core/host/nexus-playable-catalog.cjs');
 const {readProgress}=require('./research-progress');
 const copy=structuredClone;
 const lessonNames=new Map(require('./research-index').designSnapshot().tasks.map(t=>[t.id,t.name]));

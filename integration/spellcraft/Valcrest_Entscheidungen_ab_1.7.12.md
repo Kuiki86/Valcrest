@@ -2812,3 +2812,38 @@ Quelle zum Wissen: § 32 StGB.
 - Das zweite Kapitel hat kein Echo (191).
 
 Test für 201 bis 204: `helfen.test.cjs`, `streit.test.cjs`, `schlag.test.cjs`, `lehren-rest-browser.cjs`.
+
+## 205 · Antworten zu Höhepunkt, Arena, Schmieden und Bossen (29.12.2026, Autor 17:35: „1. Ja 2. Schwierigkeit steigt mit jeder runde, runden müssen nicht sirekt hintereinander gespielt werden, es könnten auch runden gegen bestien sein 4. Natürlich nur der Beruf 5. Bosse machen wir beide“)
+
+- **Wer für dich kommt:** ein Kampf im dritten Akt. Jede gemeisterte Lehre bringt einen Helfer, höchstens drei stehen gleichzeitig auf dem Feld.
+- **Arena:** am Hafen, drei Ränge mit je drei Kämpfen, danach der Titelkampf. Niemand stirbt, verlieren kostet das Startgeld. Jede Runde ist schwerer als die vorige. Zwischen den Runden darf beliebig viel Zeit liegen. Manche Runden gehen gegen Bestien.
+- **Waffen schmieden:** nur der Beruf Schmied.
+- **Bosse:** Der Autor und Claude entwerfen sie gemeinsam.
+
+- **Echo Kriegstitan** ist legendär, und alle Herkünfte dürfen in der Arena antreten (Autor 18:30: „Ja kriegstitan ist legendär und ja alle dürfen antreten“).
+
+## 206 · Auftragsbriefe und Stadtschlüssel (29.12.2026, Autor 17:13: „2. Ja 3. Ja“)
+
+- **Auftragsbrief:** Ein getöteter Söldner trägt manchmal einen Brief bei sich. Der Held liest ihn auf der Seite „Held“ unter „Welt“. Dabei legt der Spielleiter einmal fest, wer bezahlt hat und wofür; den Lohn nennt das Spiel. Danach ändert sich nichts mehr, und der Spielleiter bekommt die letzten drei gelesenen Briefe als feste Angabe.
+- Der Auftraggeber ist eine Randfigur. Das Spiel weist Götter, den Schläfer und den Drahtzieher der Akademie ab. Meldet der Spielleiter zweimal nichts Brauchbares, bleibt nur ein verwischtes Siegel.
+- Der Brief ist eine Spur: keine Quest, keine Pflicht, keine Frist.
+- **Stadtschlüssel:** Eine getötete Wache trägt selten einen Schlüssel. Er passt zu genau einem der festen Schlösser der Stadt (155), zuerst im Bezirk des Kampfes. Er öffnet das mechanische Schloss leise und ohne Dietrich; ein magisches Siegel bleibt. Danach ist er verbraucht.
+- Sieht eine anwesende Figur zu, steigt die Fahndung um 10. Begleiter zählen nicht als Zeugen.
+- Wer flieht, aufgibt oder den Helden festnimmt, lässt nichts zurück. Beide Funde brauchen keinen Platz im Rucksack.
+- Gespeichert unter `S.funde`; alte Spielstände laden unverändert. Spielteil `data/app/08w-beutefunde.js`. `admin_dev` kann beides zum Testen bekommen.
+
+Selbst festgelegt (bitte prüfen): 20 % für den Brief, höchstens ein ungelesener, mindestens drei Tage Abstand; 12 % für den Schlüssel; nur Schlösser bis Rang III, also keine Bank und keine Münzprägerei; Lohn nach Stufe.
+
+Test: `beutefunde-browser.cjs`.
+
+## 207 · Kochendes Blut als Forschung (29.12.2026, Autor 17:13: „4. Ja“, Wirkung aus dem abgenommenen Entwurf NPC-027)
+
+- **Fusion aus Blut und Feuer** (Blutpakt und Funke): 9 Mana, 2W8 + 4 Blutschaden, ein Feld langsamer, dazu 10 % Chance, dass der Gegner bis zum Ende seines nächsten Zuges keine besonderen Techniken einsetzt. Angriffe und Zauber bleiben ihm. Bosse sammeln in dieser Zeit keinen Kraftangriff.
+- **Erlernen** wie die zehn bisherigen Fusionen: Akademie, Stufe 4, beide Elementkerne auf Stufe 5, Auftrag im Nexus, übliche Materialien und Kosten, Korruption wie bei jeder verbotenen Schule.
+- **Drei Aufgaben:** was Blut zu den Zellen bringt (Aspektvervollständigung, Stufe II), Wärme und Temperatur (Wissenspfad, Stufe II), Ursache und Wirkung der Wärme (Kausalkette, Stufe III). Lehren: ARC-012, THE-006, VIT-009. Der Zauber bleibt erfunden und sagt nichts über den menschlichen Körper.
+- **Technik:** Der abgeschlossene Katalog der 203 Forschungsprofile bleibt samt Zahlen und Nachweisen unverändert. Neue Profile stehen in `NEXUS_ADDED_PROFILES.json`; der Nexus zieht aus beiden (`nexus-playable-catalog.cjs`).
+- Eigener Kampfeffekt und eigenes Bodenfeld wie bei jeder Fusion (128).
+
+Selbst festgelegt (bitte prüfen): das Bodenfeld „Brodelndes Blut“ mit 1W6 für zwei Runden, der Drache fliegt damit im Kreuz; die Auswahl der drei Aufgaben; die Verlangsamung hält so lange wie bei anderen Zaubern.
+
+Test: `kochendes-blut-browser.cjs`, `nexus-playable-catalog.test.cjs`, `native-study.contract.mjs` (Startwerte 0, 7, 23).

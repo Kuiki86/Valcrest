@@ -3,7 +3,7 @@
 // inventory/XP/save, not a mock host or an injected completed assignment.
 const A=require('node:assert/strict'),{chromium,webkit,devices}=require('playwright');
 const Model=require('../integration/arcane-research/core/nexus2/model');
-const Approved=require('../integration/arcane-research/core/host/nexus-approved-catalog.cjs');
+const Approved=require('../integration/arcane-research/core/host/nexus-playable-catalog.cjs');
 const url='http://127.0.0.1:8765/';
 const entry='details.offers [data-a="spellcraftNexusOpen"]',teacher='details.offers [data-a="spellcraftResearchOpen"]',root='#vc-native-nexus';
 async function seed(page){

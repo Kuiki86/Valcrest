@@ -422,6 +422,9 @@ const FUSION={feuersturm:['feuer','wind'],seelenfrost:['frost','schatten'],dampf
 Object.assign(CORES,{
  abgrundruf:{n:'Ruf des Abgrunds',sc:'Eldritch',el:'leere',dc:[3,6],k:'dmg',m:2,cond:'feared',pakt:1,desc:'eine Stimme aus der Tiefe, die nur das Ziel hört'},
  namenlos:{n:'Die namenlose Hand',sc:'Eldritch',el:'leere',dc:[4,8],k:'dmg',m:4,cond:'slowed',pakt:1,desc:'eine Hand aus Leere, die greift und festhält'}});
+// Kochendes Blut (decision 207): Blutpakt + Funke. Not part of the old catalogue of ten, but researched, bought and mastered like them.
+CORES.kochendes_blut={n:'Kochendes Blut',sc:'Blutmagie',el:'blut',dc:[2,8],flat:4,k:'dmg',m:9,cond:'slowed',sperre:10,fus:1,nachtrag:1};
+FUSION.kochendes_blut=['blut','feuer'];
 const FUSPRICE=1500;
 const FORB=['Nekromantie','Blutmagie','Eldritch','Dunkle Künste'];
 const plainCore=c=>!CORES[c].fus&&!CORES[c].chrono&&!CORES[c].kraft&&!CORES[c].pakt;

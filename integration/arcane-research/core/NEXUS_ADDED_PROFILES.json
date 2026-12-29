@@ -1,0 +1,83 @@
+{
+ "schemaVersion": 1,
+ "policy": "EXPLICIT_USER_APPROVAL_ONLY",
+ "note": "Fusionen, die nach dem abgeschlossenen Katalog der 203 Profile dazukamen. Der Katalog und seine Nachweise bleiben unverändert.",
+ "profiles": [
+  {
+   "id": "kochendes_blut",
+   "kind": "classic",
+   "revision": "blut-waerme-20261229-v1",
+   "lessons": [
+    "ARC-012",
+    "THE-006",
+    "VIT-009"
+   ],
+   "specs": [
+    {
+     "type": 2,
+     "tier": 2,
+     "chain": [
+      "VIT5",
+      "VIT6",
+      "VIT7"
+     ]
+    },
+    {
+     "type": 0,
+     "tier": 2,
+     "chain": [
+      "THE1",
+      "THE2",
+      "THE3",
+      "THE5"
+     ]
+    },
+    {
+     "type": 6,
+     "tier": 3,
+     "chain": [
+      "THE1",
+      "THE2",
+      "THE3"
+     ]
+    }
+   ],
+   "approval": "explicit owner approval, three tasks on heat and blood circulation, 2026-12-29 17:13",
+   "reviewTasks": [
+    {
+     "position": 1,
+     "lessonIds": [
+      "ARC-012",
+      "THE-006",
+      "VIT-009"
+     ],
+     "learningGoal": "Stofftransport, Zellatmung und nutzbare Energie unterscheiden: Blut bringt Stoffe zu den Zellen, die Wärme des Körpers entsteht dort.",
+     "limitation": "Grundlagen zu Wärme und Stofftransport. Kochendes Blut bleibt ein erfundener Zauber, keine Aussage über den menschlichen Körper und keine neue Wirkung im Kampf.",
+     "scope": "FOUNDATION_OR_ANALOGY"
+    },
+    {
+     "position": 2,
+     "lessonIds": [
+      "ARC-012",
+      "THE-006",
+      "VIT-009"
+     ],
+     "learningGoal": "Wärme und Temperatur unterscheiden: Wärmezufuhr kann die Temperatur erhöhen oder den Aggregatzustand ändern.",
+     "limitation": "Grundlagen zu Wärme und Stofftransport. Kochendes Blut bleibt ein erfundener Zauber, keine Aussage über den menschlichen Körper und keine neue Wirkung im Kampf.",
+     "scope": "FOUNDATION_OR_ANALOGY"
+    },
+    {
+     "position": 3,
+     "lessonIds": [
+      "ARC-012",
+      "THE-006",
+      "VIT-009"
+     ],
+     "learningGoal": "Ursache und Wirkung ordnen: Verbrennung überträgt Wärme, Wärmezufuhr kann die Temperatur erhöhen.",
+     "limitation": "Grundlagen zu Wärme und Stofftransport. Kochendes Blut bleibt ein erfundener Zauber, keine Aussage über den menschlichen Körper und keine neue Wirkung im Kampf.",
+     "scope": "FOUNDATION_OR_ANALOGY"
+    }
+   ]
+  }
+ ]
+}

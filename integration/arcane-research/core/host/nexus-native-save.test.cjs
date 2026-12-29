@@ -105,8 +105,8 @@ test('Kraftwerkwirken native gates: guild, order, minimum level, Wispel night co
  A.throws(()=>draft.nexusLearnKraftCore('implosion'),/NEXUS_NATIVE_KRAFT_REQUIREMENTS/);
 });
 
-test('all ten classical fusion quotes derive from native registry: exact costs, academy and mastery, corruption, isolated grant',()=>{
- const initial=setup(),ids=Object.keys(initial.g.FUSION);A.equal(ids.length,10);
+test('all eleven classical fusion quotes derive from native registry: exact costs, academy and mastery, corruption, isolated grant',()=>{
+ const initial=setup(),ids=Object.keys(initial.g.FUSION);A.equal(ids.length,11);
  for(const id of ids){
   const {s,g}=setup(),p=g.spellcraftNativeNexusPorts(),[a,b]=g.FUSION[id],cores=[a,b].map(el=>Object.keys(g.CORES).find(k=>g.CORES[k].el===el&&!g.CORES[k].fus));
   A.ok(cores.every(Boolean));s.hero.cores=cores;s.hero.coreXp=Object.fromEntries(cores.map(k=>[k,10]));s.hero.level=4;
