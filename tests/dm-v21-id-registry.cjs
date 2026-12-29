@@ -281,7 +281,8 @@ const entries=Object.freeze([
 ["ski028","Musik"],
 ["ski029","Runenkunde"],
 ["ski030","Schmiedekunst"],
-["ski031","Schneiderei"]
+["ski031","Schneiderei"],
+["ski032","Betören"]
 ].map(Object.freeze));
 function createRegistry(rows){
  const byId=new Map(),byKey=new Map();

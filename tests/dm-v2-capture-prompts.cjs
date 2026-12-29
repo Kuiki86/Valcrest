@@ -317,7 +317,7 @@ function drrProbe(prompt,old){
 const {entries,createRegistry,registry}=require('./dm-v21-id-registry.cjs');
 const {compareEnums}=require('./dm-v21-id-prompt.cjs');
 assert.equal(compareEnums('Unbekannter Text',{loc:['gosse'],ski:['Athletik']}).prompt,'Unbekannter Text');
-assert.equal(entries.length,78);
+assert.equal(entries.length,79);
 assert.throws(()=>createRegistry([['loc001','a'],['loc001','b']]));
 assert.throws(()=>createRegistry([['loc001','a'],['loc002','a']]));
 assert.throws(()=>createRegistry([['loc000','a']]));
@@ -612,7 +612,7 @@ for(const f of sandbox.captureResult){
  const end=originalHost.indexOf("let cu=0;if(j.geld",start);
  assert(start>=0&&end>start,'Option resolver anchor changed');
  const source=originalHost.slice(start,end);
- const helpers=['num','clamp','ST','SK'].map(name=>{const lines=originalHost.split('\n').filter(l=>l.startsWith('const '+name+'='));assert.equal(lines.length,1,'Missing or ambiguous helper '+name);return lines[0]}).join('\n');
+ const helpers=['num','clamp','ST','SK','GARCTX','garAnlass'].map(name=>{const lines=originalHost.split('\n').filter(l=>l.startsWith('const '+name+'='));assert.equal(lines.length,1,'Missing or ambiguous helper '+name);return lines[0]}).join('\n');
  const run=vm.runInContext('(function(j,a,state,ranks){'+helpers+'\nconst S=structuredClone(state),TALENTS={test:1},talRank=id=>ranks[id]||0;'+source+';return S;})',sandbox);
  const state={mature:false,npcs:{},opts:[],pending:null};
  const execute=(j,ranks={})=>JSON.parse(JSON.stringify(run(j,{text:'Versuch'},state,ranks)));

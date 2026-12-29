@@ -16,8 +16,8 @@ export function profil(id,rang,{puppe=false}={}){rang=[1,2,3].includes(rang)?ran
 const eins=v=>Math.max(0,Math.min(1,Number(v)||0));
 // koennen: finger (lift faster), still (the victim stays calm longer), blick (see into neighbouring places), ausrede (number of excuses),
 // kniff (trick Federgriff), gespuer (talent rank: 1 and 2 feel that many places further, 3 knows the whole pocket), schleier (the thief is invisible)
-export function runde(p,k={}){return{p,k:{finger:eins(k.finger),still:eins(k.still),blick:eins(k.blick),ausrede:Math.max(0,Math.min(2,Math.floor(Number(k.ausrede)||0))),kniff:!!k.kniff,gespuer:Math.max(0,Math.min(3,Math.floor(Number(k.gespuer)||0))),schleier:!!k.schleier},lupe:0,teil:'fuehlen',status:'spielt',t:0,argwohn:0,gesamt:0,zeit:0,pos:0,ziel:0,lauf:0,richtung:0,fort:p.plaetze.map(()=>0),geholt:[],gesehen:p.plaetze.map((_,i)=>i===0),rest:0,neu:[]}}
-export const argwohnAn=(p,k,t)=>t<=0?0:Math.max(0,t/(p.arglos*(1+.35*k.still)*(k.schleier?1.35:1))+p.zucken*Math.min(1,t)*Math.sin(p.puls*t+p.phase));
+export function runde(p,k={}){return{p,k:{finger:eins(k.finger),still:eins(k.still),blick:eins(k.blick),ausrede:Math.max(0,Math.min(2,Math.floor(Number(k.ausrede)||0))),kniff:!!k.kniff,ablenk:Math.sign(Number(k.ablenk)||0),gespuer:Math.max(0,Math.min(3,Math.floor(Number(k.gespuer)||0))),schleier:!!k.schleier},lupe:0,teil:'fuehlen',status:'spielt',t:0,argwohn:0,gesamt:0,zeit:0,pos:0,ziel:0,lauf:0,richtung:0,fort:p.plaetze.map(()=>0),geholt:[],gesehen:p.plaetze.map((_,i)=>i===0),rest:0,neu:[]}}
+export const argwohnAn=(p,k,t)=>t<=0?0:Math.max(0,t/(p.arglos*(1+.35*k.still)*(k.schleier?1.35:1)*(1+.25*(k.ablenk||0)))+p.zucken*Math.min(1,t)*Math.sin(p.puls*t+p.phase));
 export const zeitFuer=t=>t<MARKE?0:Math.min(ZEIT_MAX,ZEIT_GRUND+ZEIT_JE*t);
 export const dauerVon=(g,i)=>{const x=g.p.plaetze[i];return x?x.dauer*(1-.3*g.k.finger)*(g.k.kniff?.9:1):0};
 export const sicht=g=>g.k.gespuer>=3?g.p.plaetze.length:Math.max(g.k.gespuer,g.k.blick>=.5||g.k.kniff?1:0);
