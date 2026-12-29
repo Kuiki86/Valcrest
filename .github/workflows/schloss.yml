@@ -16,6 +16,7 @@ on:
       - 'tests/strasse-browser.cjs'
       - 'tests/nest-browser.cjs'
       - 'tests/luege-browser.cjs'
+      - 'tests/lehren-browser.cjs'
       - 'tests/schatten-browser.cjs'
       - 'tests/daecher-browser.cjs'
       - 'tests/sicherung-browser.cjs'
@@ -54,7 +55,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test data/schloss/schloss.test.mjs data/schatten/schatten.test.mjs data/daecher/daecher.test.mjs data/sicherung/sicherung.test.mjs data/lampe/lampe.test.cjs data/vertrag/vertrag.test.cjs data/strasse/strasse.test.cjs data/strasse/nest.test.cjs data/strasse/luege.test.cjs tests/gegenstand-im-text.cjs
+      - run: node --test data/schloss/schloss.test.mjs data/schatten/schatten.test.mjs data/daecher/daecher.test.mjs data/sicherung/sicherung.test.mjs data/lampe/lampe.test.cjs data/vertrag/vertrag.test.cjs data/strasse/strasse.test.cjs data/strasse/nest.test.cjs data/strasse/luege.test.cjs data/strasse/topf.test.cjs data/strasse/tausch.test.cjs tests/gegenstand-im-text.cjs
       - run: node --test tests/schloss-welt.cjs
       - run: node tests/app-files.cjs
       - run: npm install --no-save --no-package-lock playwright@1.58.2
@@ -70,6 +71,7 @@ jobs:
           node tests/strasse-browser.cjs
           node tests/nest-browser.cjs
           node tests/luege-browser.cjs
+          node tests/lehren-browser.cjs
           node tests/schatten-browser.cjs
           node tests/daecher-browser.cjs
           node tests/sicherung-browser.cjs
@@ -89,6 +91,7 @@ jobs:
             test-results/strasse
             test-results/nest
             test-results/luege
+            test-results/lehren
             test-results/schatten
             test-results/daecher
             test-results/sicherung

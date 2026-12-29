@@ -2708,3 +2708,55 @@ Test: `wache-hitze-browser.cjs`.
 Selbst festgelegt (bitte prüfen): alle Zahlen, die Schwierigkeiten (12 bis 17 im Gespräch, +3 bei Strengen; 11, 13, 15 beim Ablenken) und dass das Einspringen beim Adel von selbst geschieht.
 
 Test: `betoeren-browser.cjs`; das Kennungsregister der Fertigkeiten hat einen Eintrag mehr.
+
+## 196 · Der Spielleiter kennt die Orte auch dort, wo Karte und Szenentext sich widersprechen (29.12.2026, Autor 15:48: „alles der roadmap nach abarbeiten“, Paket 3)
+
+- Die Werkstatt der Runenmeister (HN02-S01) und die Nachtbibliothek (HN07-S01) stehen auf der Karte als eigene Gebäude. Die Szenentexte nennen noch alte Stockwerksnummern; der Spielleiter bekommt jetzt die Lage nach der Karte.
+- Das Treppenpodest (HN03-S04) liegt zwischen Erdgeschoss und Erstem Stock des Hauptgebäudes.
+- Der Empfang im Schloss (HK01-S03 und HK01-S04, HK09-S01 bis S05): Vorhalle, Bankettsaal und Arkadengang im Obergeschoss, Wintergarten im Erdgeschoss, Dienstbotengang im Keller, jeweils nach dem Plan von Schloss Valcrest.
+- Die Szenentexte bleiben unverändert.
+
+Selbst festgelegt (bitte prüfen): Die Vorhalle hat auf der Karte keinen eigenen Raum; sie liegt laut Szene direkt vor dem Bankettsaal und deshalb auf derselben Ebene.
+
+Test: `akademie-stockwerke.cjs`.
+
+## 197 · Elementwechsel des Kryoschützen (29.12.2026, Autor 15:48: „alles der roadmap nach abarbeiten“, Rest aus 190)
+
+- Der Kryoschütze führt neben seinen Frostkugeln eine zweite Sorte Runenkugeln (Blitz, Schatten oder Feuer) und beherrscht den Elementwechsel, wie im abgenommenen Entwurf: ohne eigenen Zug, zwei Runden Abklingzeit.
+- Er wechselt sofort, wenn der Held dem geladenen Element widersteht. Er wechselt nie in ein Element, dem der Held widersteht, solange das geladene besser ist. Sonst wechselt er ab der zweiten Runde gelegentlich.
+- Beide Sorten sind gezählte Munition. Der Wechsel erzeugt und verbraucht keine Kugel.
+
+Selbst festgelegt (bitte prüfen): 3 bis 6 Kugeln der zweiten Sorte, 35 % Neigung zum Wechsel ohne Anlass.
+
+Test: `npc-gegner-browser.cjs`.
+
+## 198 · Die Lehren der Straße, Schritt 5: Der volle Topf (29.12.2026, Entwurf vom 26.12., Autor 15:48: „alles der roadmap nach abarbeiten“)
+
+- **Das Spiel:** Der Held und drei Leute sitzen sechs Abende um Rikas Topf. Jeder hat am Abend 5 Kupfer und legt verdeckt 0 bis 5 hinein. Rika legt die Hälfte drauf, dann bekommen alle gleich viel. Geschafft ist es, wenn am Ende jeder der vier 35 Kupfer für eine Decke hat.
+- **Einer knausert** von Anfang an. Die anderen geben ungefähr so viel, wie sie von den übrigen erwarten. Nach jedem Abend darf der Held eine Sache tun: jemanden die Hand öffnen lassen oder mit jemandem reden. Ein Wort an den Richtigen hilft, ein ungerechter Vorwurf kränkt.
+- **Schwierigkeit:** Erst nachsehen, dann reden gelingt in jeder Runde, auch wenn der Held nur 3 Kupfer gibt. Stilles Geben gelingt nie, blindes Beschuldigen in etwa einer von drei Runden.
+- **Gassenfrage** wie im Entwurf: Ole hat doppelt gearbeitet, die Neue lag krank. Danach dreht Rika eine Tatsache um. Keine Punkte, keine Musterlösung, ein eigener Satz im Kodex.
+- **Belohnung:** einmalig Überzeugen +1 und ein echter Eintrag unter „Wissen“. Kein Aufruf der KI.
+- Regeln und Texte `data/strasse/topf.js`, Spielteil `data/app/08v-lehren.js`. Der Rahmen dort trägt auch die vier Lehren, die noch fehlen. Gespeichert unter `S.gasse.lehren.topf`.
+
+Selbst festgelegt (bitte prüfen): Ziel 35 statt des vollen Ertrags von 45 Kupfer; Überzeugen als Fertigkeit; Zeit 17 bis 23 Uhr nach „Das Brot der Witwe“; die acht Namen am Topf; die eigene Wendung zur Antwort „Wer mehr gearbeitet hat“. Der Topf ist gezeichnet und nur ein Platzhalter.
+
+Quelle zum Wissen: Fischbacher, Gächter und Fehr 2001, dort etwa die Hälfte bedingt Gebende und ein Drittel Trittbrettfahrer.
+
+Test: `topf.test.cjs`, `lehren-browser.cjs`.
+
+## 199 · Die Lehren der Straße, Schritt 6: Man sieht sich wieder (29.12.2026, Entwurf vom 26.12., Autor 15:48: „alles der roadmap nach abarbeiten“)
+
+- **Das Spiel:** Bei Ole packt der Held an jedem Markttag drei Kisten, je eine für Hafenkrähen, Eisenzähne und Nebelkinder. Beide Seiten packen verdeckt voll oder leer. Beide voll bringt 3 Vorräte, nur die eigene leer 5, beide leer 1, nur die fremde leer nichts.
+- **Drei Arten**, in jeder Runde neu verteilt: Eine Bande macht nach, was der Held zuletzt tat. Eine vergisst einen Betrug lange nicht. Eine probiert, was sie sich erlauben kann, und lenkt nach einer Antwort ein. Einmal geht eine ehrliche Kiste wirklich kaputt; die Ausrede klingt immer gleich.
+- **Das Ende ist offen:** sechs bis neun Markttage, niemand sagt vorher, wie viele.
+- **Schwierigkeit:** Freundlich anfangen, antworten und verzeihen gelingt in jeder Runde. Immer volle und immer leere Kisten gelingen nie, blindes Raten in etwa einer von sechs Runden.
+- **Gassenfrage** wie im Entwurf: „Die schwachen Krähen“.
+- **Belohnung:** einmalig Wahrnehmung +1 und ein echter Eintrag unter „Wissen“. Kein Aufruf der KI.
+- Regeln und Texte `data/strasse/tausch.js`, Spielteil in `data/app/08v-lehren.js`. Gespeichert unter `S.gasse.lehren.wieder`.
+
+Selbst festgelegt (bitte prüfen): im Schnitt 7 Vorräte je Markttag als Ziel; Wahrnehmung als Fertigkeit; Zeit 8 bis 19 Uhr nach „Das Brot der Witwe“; die eigene Wendung zur Antwort „Wir holen uns, was wir brauchen“. Die Art der Bande gilt nur in diesem Spiel und sagt nichts über die Banden in der Geschichte. Die drei Bandenzeichen sind gezeichnet und nur Platzhalter.
+
+Quelle zum Wissen: Robert Axelrods Computerturniere um 1980, Sieger „Tit for Tat“; bei Versehen schneiden großzügigere Programme besser ab.
+
+Test: `tausch.test.cjs`, `lehren-browser.cjs`.

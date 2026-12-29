@@ -80,7 +80,7 @@ const NPC_FAM={
  {k:'TIER',n:'Tierführer',tier:100,w:[['kurzbogen',15]],a:['markierte_beute','jagdschuss','falle_platzieren']}]},
 'NPC-016':{n:'Hextech-Schütze',rx:/hextech-?\s?schütz|pistolenschütz|pistolero|revolverheld/i,st:[10,16,12,16,12,10],hp:16,mana:0,mv:2,min:5,r:[[null,20],['flickenwams',20],['lederwams',50],['kettenhemd',10]],res:[['dolch',30],['kurzschwert',20],[null,50]],kram:[['giftphiole',10],['heiltrank',15],['*hextech',30]],zweitpistole:10,kugeln:[3,6],flucht:25,echo:['feuer','frost','blitz','schatten'],orte:['messing'],v:[
  {k:'PYRO',n:'Pyroschütze',kugel:'kugel_feuer',w:[['pistole',30]],a:['ueberladener_schuss','praezisionsschuss2']},
- {k:'KRYO',n:'Kryoschütze',kugel:'kugel_frost',w:[['pistole',30]],a:['praezisionsschuss2']},
+ {k:'KRYO',n:'Kryoschütze',kugel:'kugel_frost',zweit:['kugel_blitz','kugel_schatten','kugel_feuer'],w:[['pistole',30]],a:['praezisionsschuss2','elementwechsel']},
  {k:'VOLT',n:'Voltaischer Schütze',kugel:'kugel_blitz',w:[['pistole',25]],a:['stoerschuss','ueberladener_schuss']},
  {k:'SCHATTEN',n:'Schattenschütze',kugel:'kugel_schatten',w:[['pistole',15]],a:['praezisionsschuss2','runensalve']}]},
 'NPC-017':{n:'Fallensteller',rx:/fallenstell|saboteur/i,st:[10,16,12,16,14,10],hp:14,mana:0,mv:3,min:3,r:[[null,25],['flickenwams',25],['lederwams',50]],res:[[null,100]],kram:[['dietrich',30],['giftphiole',20],['rauchbombe',15],['heiltrank',15]],spezial:[25,1,3],fallen:[2,4],fw:{eisenfalle:30,schlingenfalle:25,giftfalle:15,blendfalle:10,brandfalle:10,netzfalle:10},flucht:30,orte:['hain','tiefe'],v:[

@@ -65,7 +65,7 @@ function npcAuftritt(e,o={}){
  if(items.some(x=>x.npcArrow||Object.hasOwn(NPC_TRAP_PROFILES,x.def))&&typeof jagdLaden==='function')void jagdLaden();
  return true}
 function npcMunition(e,f,v,waffe,mr,lege){
- if(v.kugel){lege(v.kugel,f.kugeln[0]+rnd(f.kugeln[1]-f.kugeln[0]+1)+4);return}
+ if(v.kugel){lege(v.kugel,f.kugeln[0]+rnd(f.kugeln[1]-f.kugeln[0]+1)+4);if(v.zweit)lege(pick(v.zweit),f.kugeln[0]+rnd(f.kugeln[1]-f.kugeln[0]+1));return}
  const sonder=()=>f.spezial[1]+rnd(f.spezial[2]-f.spezial[1]+1),hat=f.spezial&&npcProz(f.spezial[0]);
  if(mr.ids[0]==='pfeile'){if(hat){const it=lege('pfeile',sonder());it.npcArrow=npcWahl(f.pfeile||[['gift',1],['saeure',1],['fessel',1],['bann',1]])[0]}lege('pfeile',12)}
  else if(mr.ids[0]==='bolzen'){if(hat&&waffe!=='pistole'){const it=lege('bolzen',sonder());it.npcBolt='durchschlagend'}lege('bolzen',12)}
@@ -281,6 +281,9 @@ const NPC_K={
  reinigung:{name:'Reinigung',cd:3,tu:(c,e)=>{const B=['burning','poisoned','bleeding','cursed','blinded','slowed','feared'],z=[e,...npcFreunde(e)].find(x=>B.some(k=>x.cond?.[k]));if(!z)return;return npcWirkt(c,e,'heiligeslicht',()=>{const k=B.find(k=>z.cond[k]);spellcraftEnemyWrite(z,k,'clear');clog(`Reinigung: ${z.name} ist nicht mehr ${COND[k].toLowerCase()}.`)})}},
  // Schützen
  schnellladen:{name:'Schnellladen',cd:4,tu:(c,e)=>{const p=npcGearRangedPlan(c,e);if(p?.kind!=='reload'||!npcGearRangedCommit(c,e,p))return;clog(`${e.name} lädt blitzschnell nach.`);return'frei'}},
+ /* Der Kryoschütze führt eine zweite Sorte Runenkugeln: Er wechselt, wenn der Held dem geladenen Element widersteht, sonst nur, um die Rüstung zu prüfen. */
+ elementwechsel:{name:'Elementwechsel',cd:2,tu:(c,e,z)=>{const p=npcGearRangedPlan(c,e);if(!p||p.kind!=='shot')return;const s=e.npcGear,fest=M().resist,wider=el=>fest.includes(el),a=s.items.find(i=>i.def!==p.ammoDef&&NPC_GEAR_RUNES.includes(i.def)&&i.units>0);
+  if(!a||wider(IT[a.def].el)&&!wider(p.element)||wider(IT[a.def].el)===wider(p.element)&&(z.r<2||!npcProz(35)))return;s.items=[a,...s.items.filter(i=>i!==a)];clog(`${e.name} wechselt auf ${IT[a.def].n}.`);return'frei'}},
  markierte_beute:{name:'Markierte Beute',cd:5,tu:(c,e)=>{if(H().hc?.marked||gCombat2Line(e,c.g.h)?.blocked||!npcRuhig(c))return;npcZustand(e,'marked',3);return'frei'}},
  falle_platzieren:{name:'Falle',cd:2,tu:(c,e)=>npcFalle(c,e,false)},schnellplatzierung:{name:'Schnellplatzierung',cd:4,tu:(c,e)=>npcFalle(c,e,true)},
  fernzuender:{name:'Fernzünder',cd:3,tu:(c,e)=>{const t=(c.npcTraps||[]).find(t=>t.owner===e.id&&t.state==='armed'&&['brandfalle','blendfalle','netzfalle'].includes(t.def)&&cheb(t.x,t.y,...c.g.h)<=1);return t&&npcGearTrapRemote(c,e,{uid:t.uid,targetId:'held'})?'zug':undefined}},
