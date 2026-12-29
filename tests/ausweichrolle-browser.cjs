@@ -10,7 +10,7 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
   const browser=await pw[name].launch({headless:true});
   try{
    const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:name==='chromium',serviceWorkers:'block'}),page=await ctx.newPage(),errors=[];
-   page.on('pageerror',e=>errors.push(e.message));await page.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
+   page.on('pageerror',e=>errors.push(e.message));const geholt=new Set();page.on('request',r=>/\/bewegung\//.test(r.url())&&geholt.add(r.url().split('/').pop()));await page.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
    await page.goto(url);await page.waitForFunction(()=>typeof U!=='undefined'&&!U.loading&&!U.busy);
    // A foe with the better initiative strikes at once and can fell a hero of level 1 before the fight begins; it waits here.
    await page.evaluate(()=>{window.ruhig=f=>{const e=enemyTurn;enemyTurn=()=>{};try{return f()}finally{enemyTurn=e}}});
@@ -92,6 +92,10 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    for(const [n,rang] of[[1,1],[0,2]]){await page.evaluate(()=>{S.day++;S.min=600;render();save()});await page.evaluate(()=>rolleLektion());assert.equal(await rolleLoesen(),'passed');const s=await stand();assert.deepEqual([s.rang,s.n],[rang,n]);await page.locator('[data-vro="weiter"]').click()}
    // it survives saving and loading
    await page.evaluate(async()=>{save();await flush()});assert.equal(await page.evaluate(()=>{const s=JSON.parse(JSON.stringify(S));return s.hero.talents.ausweichrolle}),2);
+   // decision 186: each of the four figures has its own painted movement; without the pictures the old way still plays
+   const uebe=async()=>{await page.evaluate(()=>{closeModal();rolleUeben(1)});await page.locator('[data-vro="los"]:not([disabled])').waitFor();return page.locator('.vro').getAttribute('data-vro-figur')};
+   await page.route('**/assets/bewegung/**',r=>r.abort());await page.evaluate(()=>{S.settings.body='m'});assert.equal(await uebe(),'gebogen');assert.equal(await rolleLoesen(),'passed');await page.unroute('**/assets/bewegung/**');
+   for(const [g,look,soll] of[['m',1,'m'],['w',1,'w'],['w',2,'w2'],['w',3,'w3']]){await page.evaluate(([g,look])=>{S.settings.body=g;S.settings.look=look},[g,look]);assert.equal(await page.evaluate(()=>rolleFigur().modell),soll);const art=await uebe();assert.equal(art,'gemalt');assert.ok(geholt.has(soll+'_rolle.webp'),soll+' loads its own sheet')}await page.evaluate(()=>closeModal());
    assert.deepEqual(errors,[]);console.log(name+': Ausweichrolle im Kampf und beim Lehrer geprüft');
   }finally{await browser.close()}
  }

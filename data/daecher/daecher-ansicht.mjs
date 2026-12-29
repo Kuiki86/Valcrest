@@ -1,5 +1,6 @@
 // View of the rooftop lesson (decision 182). It draws the real state of daecher.mjs with the painted houses of the battle map and decides nothing.
 import {DT,HALTE,ROEM,STUFEN,HOLZ,FLUG,FENSTER,runde,teil,bahnen,waehle,los,wind,rolle,schritt} from './daecher.mjs';
+import {lade as ladeBewegung,haltung,ablauf} from '../rolle/bewegung.mjs';
 // The room for the scroll bar stays free, so the picture never changes its width when the bar comes and goes.
 const CSS=`#modal .box:has(.vdl){overflow-y:scroll}#modal .box:has(.vdl)::-webkit-scrollbar-track{background:none}.vdl{display:flex;flex-direction:column;gap:8px}.vdl p{margin:0}.vdl-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.vdl-kopf b{letter-spacing:3px;color:var(--gold,#e8c46a)}.vdl-feld{position:relative;margin:0 auto;width:min(100%,56dvh,620px);aspect-ratio:1/1.04;background:#0a0d16;border-radius:12px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 0 0 2px #8a6236}.vdl-feld canvas{display:block;width:100%;height:100%;outline-offset:-3px}.vdl-feld canvas:focus-visible{outline:2px solid #c99a48}.vdl-info{min-height:2.7em}.vdl-tasten{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;touch-action:none}.vdl .vdl-tasten button{min-height:60px;margin:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.vdl-tasten .an{border-color:var(--gold,#e8c46a);box-shadow:0 0 0 2px var(--gold,#e8c46a)}
 .vdl-start{position:absolute;inset:auto 0 0 0;display:grid;justify-items:center;gap:8px;padding:26px 14px 14px;text-align:center;background:linear-gradient(#0000,#060912e6 34%);color:#f6e7c6}@media(min-width:760px) and (orientation:landscape){.vdl-feld{aspect-ratio:1.4/1;width:min(100%,72dvh)}}@media(orientation:landscape) and (max-height:520px){.vdl-feld{width:min(100%,88dvh);aspect-ratio:1.9/1}}`;
@@ -8,7 +9,7 @@ const HAUS={houseRow:[.17,.385,.90,.215],houseWorkshop:[.17,.37,.90,.215],houseL
 const mix=(a,b,t)=>a+(b-a)*t;
 export function mountDaecher(root,{id,stufe,held={},spruch='',base='assets/',ton=()=>{},aktiv=()=>true,onFertig=()=>'',onBack=()=>{},zweiterWeg=null}){
  const d=root.ownerDocument,win=d.defaultView,el=(t,c,x)=>{const e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},btn=(t,f,k,cls)=>{const b=el('button',cls,t);b.type='button';b.dataset.vdl=k;if(f)b.addEventListener('click',f);return b};
- let g=runde(id,stufe),W=0,H=0,dpr=1,frame=0,letzte=0,rest=0,laeuft=false,ende=false,tot=false,uhr=0,F=null,fig=null,cam=[0,0],zoom=0,gelesen='',vers=1,ankunft=1,fall=0,fallAn=null,rollt=0,hart=0,druck=new Map(),tasten=new Set(),lage=[0,0],hilfe=false,knick=0;
+ let g=runde(id,stufe),W=0,H=0,dpr=1,frame=0,letzte=0,rest=0,laeuft=false,ende=false,tot=false,uhr=0,F=null,M=null,fig=null,cam=[0,0],zoom=0,gelesen='',vers=1,ankunft=1,fall=0,fallAn=null,rollt=0,hart=0,druck=new Map(),tasten=new Set(),lage=[0,0],hilfe=false,knick=0;
  const ruhig=win.matchMedia?.('(prefers-reduced-motion: reduce)').matches,box=el('div','vdl'),stil=el('style');stil.textContent=CSS;root.replaceChildren(stil,box);if(spruch)box.append(el('p',null,spruch));
  const kopf=el('div','vdl-kopf small mute'),halt=el('span');kopf.append(el('span',null,'Strecke '+ROEM[stufe-1]+': '+STUFEN[stufe].name),halt);
  const feld=el('div','vdl-feld'),cv=el('canvas'),c=cv.getContext('2d'),info=el('p','vdl-info'),leiste=el('div','vdl-tasten'),reihe=el('div','row');info.setAttribute('role','status');cv.tabIndex=0;cv.setAttribute('role','application');cv.setAttribute('aria-label','Dächer von schräg oben. Links und rechts mit den Pfeiltasten, ducken, losgehen, springen und abrollen mit der Pfeiltaste nach unten.');feld.append(cv);box.append(kopf,feld,info,leiste,reihe);
@@ -18,7 +19,7 @@ export function mountDaecher(root,{id,stufe,held={},spruch='',base='assets/',ton
  const namen=Object.keys(HAUS),wahl=i=>{let h=2166136261;for(const z of id+'|'+i)h=Math.imul(h^z.charCodeAt(0),16777619)>>>0;return h};
  const haeuser=[];{let x=0,y=0,vor=-1;for(let i=0;i<=g.teile.length;i++){let n=wahl(i)%namen.length;if(n===vor)n=(n+1)%namen.length;vor=n;const[a,b,e,f]=HAUS[namen[n]],h={n:namen[n],x:x-a*GR,y:y-b*GR,ein:[x,y],aus:[x+(e-a)*GR,y+(f-b)*GR]};haeuser.push(h);const t=g.teile[i];if(t){const l=(t.art==='sprung'?3.6:t.lang)*SCHR;x=h.aus[0]+RI[0]*l;y=h.aus[1]+RI[1]*l+(t.art==='sprung'?26:0)}}}
  const quer=(t,b)=>t?.art==='balken'?(b-(t.balken.length-1)/2)*40:0,neben=([x,y],q)=>[x+QU[0]*q,y+QU[1]*q];
- const laden=async()=>{await Promise.all([...new Set(haeuser.map(h=>h.n))].map(async n=>{B[n]=await bild(pfad('combat2/objects/'+n))}).concat([...['holz','pfosten','tuch_hell','tuch_rot','stadt'].map(async n=>{B[n]=await bild(pfad('daecher/'+n))}),(async()=>{fig=await bild(held.bild)||await bild(held.ersatz)})()]));
+ const laden=async()=>{await Promise.all([...new Set(haeuser.map(h=>h.n))].map(async n=>{B[n]=await bild(pfad('combat2/objects/'+n))}).concat([...['holz','pfosten','tuch_hell','tuch_rot','stadt'].map(async n=>{B[n]=await bild(pfad('daecher/'+n))}),(async()=>{M=await ladeBewegung(base,held.modell,['rolle','sprung','balken'],d);box.dataset.vdlFigur=M?'gemalt':'gebogen';if(!M)fig=await bild(held.bild)||await bild(held.ersatz)})()]));
   if(fig){try{const m=await import('./../rolle/figur.mjs');F={zeige:m.zeige,b:await m.male(fig,{hoehe:Math.round(300*Math.min(1.4,win.devicePixelRatio||1)),was:['bereit','gang','balance','tief','rolle','treffer'],d})}}catch(e){F=null}}};
  // ---- camera
  function groesse(){const r=feld.getBoundingClientRect();dpr=Math.min(2,win.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
@@ -43,13 +44,22 @@ export function mountDaecher(root,{id,stufe,held={},spruch='',base='assets/',ton
   c.lineCap='round';c.lineJoin='round';for(const[f,d1]of[['#1d1208',6.8],['#8a6a42',5]]){c.strokeStyle=f;c.lineWidth=d1*zoom;c.beginPath();for(let i=0;i<=40;i++){const[x,y]=at(i/40);i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
   /* twisted strands */const l=Math.hypot(B0[0]-A0[0],B0[1]-A0[1]),n=Math.round(l/(5.2*zoom));for(let i=0;i<n;i++){const[x,y]=at((i+.5)/n);for(const[f,dx,d1]of[['rgba(58,38,18,.75)',-1.6,1.1],['rgba(206,176,124,.62)',.2,1.3]]){c.strokeStyle=f;c.lineWidth=d1*zoom;c.beginPath();c.moveTo(x+(dx-1.5)*zoom,y+2*zoom);c.lineTo(x+(dx+1.5)*zoom,y-2.2*zoom);c.stroke()}}
   pfosten(a[0]-QU[0]*7,a[1]-QU[1]*7)}
+ /* the painted poses for what the figure is doing right now */
+ function gemalt(was,t,s){
+  if(fallAn||was==='treffer')haltung(c,M,'balken',6,0,0,s);
+  else if(rollt>0)ablauf(c,M,'abrollen',t,0,0,s,{ruhig});
+  else if(g.phase==='sprung')haltung(c,M,'sprung',g.rolle||g.flug>FLUG-.06?3:g.flug<.13?1:2,0,0,s,{dreh:ruhig||g.rolle||g.flug<.13?0:(g.flug/FLUG-.5)*.22,mitte:.3});
+  else if(was==='tief')haltung(c,M,'balken',5,0,0,s,{atem:ruhig?0:Math.sin(uhr*9)*.008});
+  else if(was==='balance'){const steht=!eingabe()[0];if(steht)haltung(c,M,'balken',1,0,0,s,{atem:ruhig?0:Math.sin(uhr*3)*.006});else ablauf(c,M,'gehen',(uhr*1.5)%1,0,0,s)}
+  else if(was==='gang')ablauf(c,M,'gehen',t,0,0,s);
+  else haltung(c,M,'rolle',1,0,0,s,{atem:ruhig?0:Math.sin(uhr*2.4)*.006})}
  function figur(){let[x,y]=lage;const h=104*zoom,sx=g.neig*.62;let was='bereit',t=(uhr*.4)%1,wi=0,dy=0,a=1;
   if(fallAn){const k=fall;was='treffer';t=.3;[x,y]=fallAn.ort;dy=k*k*250;x+=fallAn.seite*k*46;wi=fallAn.seite*(1+k*2);a=Math.max(0,1-k*1.05)}else if(rollt>0){was='rolle';t=1-rollt}else if(hart>0){was='treffer';t=.3}
   else if(g.phase==='sprung'){was=g.rolle?'rolle':'balance';t=g.rolle?Math.min(.5,Math.max(.16,.16+(g.flug-FLUG+.3)*.7)):.1}else if(g.phase==='weg'){const[s,tief]=eingabe();was=tief?'tief':'balance';t=tief?(uhr*1.2)%1:s?(uhr*1.5)%1:.25;wi=sx}else if(ankunft<1){was='gang';t=(uhr*1.9)%1}
   const[p,q]=P(x,y+dy);{const r=96*zoom,v=c.createRadialGradient(p,q-h*.5,0,p,q-h*.5,r);v.addColorStop(0,`rgba(255,196,120,${.62*a})`);v.addColorStop(.5,`rgba(255,160,84,${.26*a})`);v.addColorStop(1,'rgba(255,140,60,0)');c.save();c.globalCompositeOperation='screen';c.fillStyle=v;c.beginPath();c.arc(p,q-h*.5,r,0,7);c.fill();c.restore()}
   c.save();c.globalAlpha=a;if(!fallAn&&g.phase!=='sprung'&&g.phase!=='weg'){c.fillStyle='rgba(4,3,8,.45)';c.beginPath();c.ellipse(p,q,21*zoom,9*zoom,0,0,7);c.fill()}c.translate(p,q);c.rotate(wi);
-  if(g.stange&&g.phase==='weg'&&!fallAn){c.save();c.rotate(-wi*.35);if(B.holz){c.fillStyle='#1d1208';c.fillRect(-93*zoom,-55*zoom,186*zoom,7.4*zoom);c.drawImage(B.holz,0,6,640,48,-92*zoom,-54*zoom,184*zoom,5.4*zoom)}c.restore()}
-  if(F)F.zeige(c,F.b,was,t,0,0,h);else if(fig){const b=h*.9*fig.width/fig.height;c.drawImage(fig,-b/2,-h*.95,b,h*.95)}c.restore()}
+  if(g.stange&&g.phase==='weg'&&!fallAn){c.save();c.rotate(-wi*.35);if(M){/* the painted hands: the far one is higher, crouching both come down */c.translate(0,(was==='tief'?25:-9)*zoom);c.rotate(-.29)}if(B.holz){c.fillStyle='#1d1208';c.fillRect(-93*zoom,-55*zoom,186*zoom,7.4*zoom);c.drawImage(B.holz,0,6,640,48,-92*zoom,-54*zoom,184*zoom,5.4*zoom)}c.restore()}
+  if(M)gemalt(was,t,h*.85);else if(F)F.zeige(c,F.b,was,t,0,0,h);else if(fig){const b=h*.9*fig.width/fig.height;c.drawImage(fig,-b/2,-h*.95,b,h*.95)}c.restore()}
  /* The town below, seen from the same height: it moves slower than the roofs, that makes the depth. */
  function hintergrund(){c.fillStyle='#080b17';c.fillRect(0,0,W,H);const b=B.stadt;if(b){const s=Math.max(zoom*.64,W*1.02/b.width,H*1.02/b.height),bw=b.width*s,bh=b.height*s,x=-Math.min(bw-W,Math.max(0,60*s+cam[0]*zoom*.26)),y=-Math.min(bh-H,Math.max(0,bh*.42+cam[1]*zoom*.26));c.drawImage(b,x,y,bw,bh)}
   if(!ruhig)for(let i=0;i<4;i++){const x=((uhr*7+i*210-cam[0]*zoom*.12)%(W+420)+W+420)%(W+420)-210,y=H*(.2+.22*i),v=c.createRadialGradient(x,y,0,x,y,W*.46);v.addColorStop(0,'rgba(96,104,150,.13)');v.addColorStop(1,'rgba(96,104,150,0)');c.fillStyle=v;c.fillRect(0,0,W,H)}}

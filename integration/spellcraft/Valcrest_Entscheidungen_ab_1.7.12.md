@@ -2064,6 +2064,17 @@ Schließt HOLY-02a an das Spiel an. Grundlage ist die Vorgabe des Autors vom 15.
 
 Selbst festgelegt (bitte prüfen): alle Zahlen oben; Dämonen brennen ebenfalls, aber ohne Säure; der Preis entspricht der Giftphiole.
 
+## 186 · Gemalte Bewegungen für Ausweichrolle und Dächer (29.12.2026, Autor 01:35: „schöne animationsgrafiktn für den ausweichrolle pder deine dachspünge“)
+
+Bisher bog das Spiel ein einziges stehendes Bild. Jetzt hat jede der vier Figuren 18 gemalte Haltungen des Autors.
+
+- **Bilder:** `assets/bewegung/<m|w|w2|w3>_<rolle|sprung|balken>.webp`, sechs Zellen zu 512, tiefster Punkt auf Zeile 470, stehend 380 hoch. Geladen werden nur die Blätter der eigenen Figur.
+- **Übungskleidung:** In beiden Übungen tragen alle ein Lederwams. Gemalte Bewegungen für jede Rüstung wären Hunderte Bilder. Die eigene Rüstung zählt im Kampf unverändert.
+- **Ablauf:** Eine kleine Drehung verbindet die Haltungen, mit „Bewegung verringern“ entfällt sie. Für links wird das Bild gespiegelt.
+- **Unverändert:** Regeln, Zeiten, Treffer, Belohnungen und Kampf. Fehlt ein Bild, biegt das Spiel wie bisher das stehende (`figur.mjs`). „Nicht zwei fallen“ behält die alte Darstellung.
+
+Werkzeug: `tools/bewegung/packen.py`. Prüfung: `data/rolle/rolle.test.mjs`, `tests/ausweichrolle-browser.cjs`, `tests/daecher-browser.cjs`.
+
 ## 184 · Unterwäsche der blonden Heldin vollständig (27.12.2026, Autor 08:17: „Für blonede die unterwäsche“)
 
 Aus den gemalten Bildern des Autors. Bisher fehlten ihr 13 von 24 Sets und alle Rückansichten.
