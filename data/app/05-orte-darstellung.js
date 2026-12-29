@@ -1033,6 +1033,7 @@ function devOffers(){if(!devIsHero()||S.combat)return[];const ok=S.mature;
    `<button class="opt" data-a="seilTest"><span><b>Nicht zwei fallen testen</b><br><span class="small mute">admin_dev · drei Runden mit dem Seil, nichts wird gespeichert</span></span></button>`,
    `<button class="opt" data-a="schattenTest"><span><b>Schattengang testen</b><br><span class="small mute">admin_dev · drei Räume, nichts wird gespeichert</span></span></button>`,
    `<button class="opt" data-a="lehreTest" data-v="topf"><span><b>Testaufgabe: Der volle Topf</b><br><span class="small mute">admin_dev · nur als Gossenkind; setzt diese Lehre zurück</span></span></button>`,
+   `<button class="opt" data-a="lehreTest" data-v="wieder"><span><b>Testaufgabe: Man sieht sich wieder</b><br><span class="small mute">admin_dev · nur als Gossenkind; setzt diese Lehre zurück</span></span></button>`,
    `<button class="opt" data-a="luegeTest"><span><b>Testaufgabe: Die gute Lüge</b><br><span class="small mute">admin_dev · nur als Gossenkind; setzt diese Lehre zurück</span></span></button>`,
    `<button class="opt" data-a="nestTest"><span><b>Testaufgabe: Die Ratte im Nest</b><br><span class="small mute">admin_dev · nur als Gossenkind; setzt diese Lehre zurück</span></span></button>`,
    `<button class="opt" data-a="strasseTest"><span><b>Testaufgabe: Das Brot der Witwe</b><br><span class="small mute">admin_dev · nur als Gossenkind; beginnt die Lehren der Straße neu</span></span></button>`,

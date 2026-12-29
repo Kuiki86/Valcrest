@@ -2744,3 +2744,19 @@ Selbst festgelegt (bitte prüfen): Ziel 35 statt des vollen Ertrags von 45 Kupfe
 Quelle zum Wissen: Fischbacher, Gächter und Fehr 2001, dort etwa die Hälfte bedingt Gebende und ein Drittel Trittbrettfahrer.
 
 Test: `topf.test.cjs`, `lehren-browser.cjs`.
+
+## 199 · Die Lehren der Straße, Schritt 6: Man sieht sich wieder (29.12.2026, Entwurf vom 26.12., Autor 15:48: „alles der roadmap nach abarbeiten“)
+
+- **Das Spiel:** Bei Ole packt der Held an jedem Markttag drei Kisten, je eine für Hafenkrähen, Eisenzähne und Nebelkinder. Beide Seiten packen verdeckt voll oder leer. Beide voll bringt 3 Vorräte, nur die eigene leer 5, beide leer 1, nur die fremde leer nichts.
+- **Drei Arten**, in jeder Runde neu verteilt: Eine Bande macht nach, was der Held zuletzt tat. Eine vergisst einen Betrug lange nicht. Eine probiert, was sie sich erlauben kann, und lenkt nach einer Antwort ein. Einmal geht eine ehrliche Kiste wirklich kaputt; die Ausrede klingt immer gleich.
+- **Das Ende ist offen:** sechs bis neun Markttage, niemand sagt vorher, wie viele.
+- **Schwierigkeit:** Freundlich anfangen, antworten und verzeihen gelingt in jeder Runde. Immer volle und immer leere Kisten gelingen nie, blindes Raten in etwa einer von sechs Runden.
+- **Gassenfrage** wie im Entwurf: „Die schwachen Krähen“.
+- **Belohnung:** einmalig Wahrnehmung +1 und ein echter Eintrag unter „Wissen“. Kein Aufruf der KI.
+- Regeln und Texte `data/strasse/tausch.js`, Spielteil in `data/app/08v-lehren.js`. Gespeichert unter `S.gasse.lehren.wieder`.
+
+Selbst festgelegt (bitte prüfen): im Schnitt 7 Vorräte je Markttag als Ziel; Wahrnehmung als Fertigkeit; Zeit 8 bis 19 Uhr nach „Das Brot der Witwe“; die eigene Wendung zur Antwort „Wir holen uns, was wir brauchen“. Die Art der Bande gilt nur in diesem Spiel und sagt nichts über die Banden in der Geschichte. Die drei Bandenzeichen sind gezeichnet und nur Platzhalter.
+
+Quelle zum Wissen: Robert Axelrods Computerturniere um 1980, Sieger „Tit for Tat“; bei Versehen schneiden großzügigere Programme besser ab.
+
+Test: `tausch.test.cjs`, `lehren-browser.cjs`.
