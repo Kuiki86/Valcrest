@@ -1,4 +1,5 @@
 'use strict';
+require('./helpers/treffer.cjs');
 // Wave F: legendary weapons F01–F11 in the real host (functions executed from index.html in an isolated VM-like scope).
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..');

@@ -1406,7 +1406,7 @@ function tierSchritt(c,a,t,n){if(a.scRooted>0||a.npcTrapProne||a.npcTrapStoodRou
  for(let i=0;i<q.length&&!ziel;i++){const [x,y]=q[i];if(i&&nah(x,y)){ziel=q[i];break}if(d(x,y)<d(...best))best=q[i];for(const z of gNb(x,y).sort((p,r)=>d(...p)-d(...r)))if(!von.has(gk(...z))&&gFree(...z)){von.set(gk(...z),q[i]);q.push(z)}}
  const weg=[];for(let z=ziel||best;z&&(z[0]!==a.x||z[1]!==a.y);z=von.get(gk(...z)))weg.unshift(z);
  for(const z of weg.slice(0,n)){if(a.scRooted>0||a.npcTrapProne||a.hp<=0||npcGearTrapBeforeStep(c,a,z))break;const alt=[a.x,a.y];[a.x,a.y]=z;if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',alt,z,a.sz||1,a);npcGearTrapOnAllyStep(c,a)}}
-function tierBiss(c,a,t,s,st){const r0=1+rnd(20),r=st.blind?Math.min(r0,1+rnd(20)):r0,rg=TIE.rang(s);if(r===1||r!==20&&r+a.atk<t.ac){clog(`${a.name} verfehlt ${t.name}.`);return}
+function tierBiss(c,a,t,s,st){const r0=1+rnd(20),r=st.blind?Math.min(r0,1+rnd(20)):r0,rg=TIE.rang(s);if(!attackTargetCheck(t,r,r+a.atk).hit){clog(`${a.name} verfehlt ${t.name}.`);return}
  const w=s.art==='wolf'?[2,6]:s.art==='baer'?TIE.BAER_WURF:TIE.FALKE.dice;hitEnemy(t,Math.max(1,Math.round((dice(w[0],w[1])+Math.floor(H().level/5))*TIE.prozent(s)/100)),'phys',{src:a.name});if(t.hp<=0)return;
  if(s.art==='wolf'&&rg>=4){spellcraftEnemyWrite(t,'bleeding','max',2);clog(`${t.name} blutet.`)}
  if(s.art==='falke'&&rg>=4&&Math.random()<.4){spellcraftEnemyWrite(t,'blinded','max',1);clog(`${a.name} fährt ${t.name} in die Augen.`)}

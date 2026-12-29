@@ -1,0 +1,41 @@
+'use strict';
+// Normalgegner aus 28 Familien im echten Spiel: Auftritt, Ausrüstung, Fähigkeiten, Zustände des Helden, Gruppenmaß, Speichern, Beute.
+const A=require('node:assert/strict'),pw=require('playwright');
+const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Boolean);
+(async()=>{for(const name of engines){const b=await pw[name].launch({headless:true});try{
+ const p=await (await b.newContext({viewport:{width:411,height:870},serviceWorkers:'block'})).newPage(),err=[];p.on('pageerror',e=>err.push(e.message));p.on('console',m=>{if(m.type()==='warning'&&/NPC/.test(m.text()))err.push(m.text())});
+ await p.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());await p.goto(url);await p.waitForFunction(()=>typeof U!=='undefined'&&!U.loading&&!U.busy);
+ await p.evaluate(async()=>{window.__noPlay=1;tutOpen=()=>{};recapOpen=()=>{};dm=()=>{};void jagdLaden();for(let i=0;i<40&&!JAG;i++)await new Promise(r=>setTimeout(r,100));
+  window.held=(L,o='knappe')=>{if(S)S.combat=null;newGame({name:'Rhea',gender:'w',origin:o,mature:false,look:1,st:{STR:16,GES:14,KON:14,INT:14,WEI:12,CHA:10},skills:[]});closeModal();S.prolog={phase:'main'};H().level=L;S.inv.items=S.inv.items.filter(isClothing);const w=makeItem('langschwert',0);w.x=0;w.y=0;w.placed=true;S.inv.items.push(w);U.mc=null;H().hp=maxHp();H().mana=maxMana();H().cu=500};
+  window.auf=(L,fam,v,o)=>{held(L,o);startCombat([{name:'Probe',tier:'normal',element:'phys',level:L}]);const c=S.combat,e=c.en[0],alt=[e.x,e.y];c.en=[];const n=mkEnemy({name:NPC_FAM[fam].n,tier:'normal',element:'phys',level:L});if(!npcAuftritt(n,{fam,var:v}))return null;[n.x,n.y]=alt;n.sz=1;c.en=[n];c.g.h=[2,4];n.x=2;n.y=3;blickEnsure(c);return n};
+  window.wuerfel=v=>{const r=Math.random;Math.random=()=>v;return()=>{Math.random=r}}});
+ // jede Variante tritt mit gültiger Ausrüstung auf und kämpft zwölf Runden ohne Fehler; ihr Zustand übersteht Speichern und Laden
+ const alle=await p.evaluate(()=>{const out={n:0,fehler:[]};for(const [id,f] of Object.entries(NPC_FAM))for(const v of f.v)for(let i=0;i<4;i++){const L=Math.max(f.min,[1,5,8,12][i]);try{const e=auf(L,id,v.k);if(!e){out.fehler.push(id+v.k+' tritt nicht auf');continue}out.n++;
+   if(e.max<f.hp*.85+3*(L-1)-1||e.max>f.hp*1.15+3*(L-1)+1)out.fehler.push(id+v.k+' LP '+e.max);if(!npcGearValid(e.npcGear))out.fehler.push(id+v.k+' Ausrüstung');if(!npcProfileCombatStats(e))out.fehler.push(id+v.k+' Waffe');
+   const s=JSON.stringify(e);if(JSON.stringify(JSON.parse(s))!==s)out.fehler.push(id+v.k+' nicht speicherbar');
+   for(let k=0;k<12&&S.combat;k++){H().hp=maxHp();const c=C();c.rb={};enemyTurn();if(!S.combat||!alive().length)break;c.round++;if(k===4){S.combat=JSON.parse(JSON.stringify(S.combat));U.mc=null}if(k%3===1&&c.g){const z=Object.keys(gReach(...c.g.h,2,'hero'))[0];if(z)gHeroMove(...z.split(',').map(Number),true)}if(k%2&&target())attack(weaponsInBag()[0])}
+  }catch(x){out.fehler.push(id+' '+v.k+' '+String(x.stack).slice(0,260))}}S.combat=null;return out});
+ A.deepEqual(alle.fehler,[]);A.equal(alle.n,112*4);
+ // Namen des Spielleiters finden ihre Familie; Bosse, Untote und unbekannte Namen bleiben, wie sie sind
+ A.deepEqual(await p.evaluate(()=>['Schläger','Zwei finstere Banditen','Taschendiebin','Stadtwache','Hafenpirat','Pyromant','Inquisitor Malven','Kopfgeldjäger','Untoter Ritter','Wolf','Mira'].map(n=>npcFamilieZu(n)?.f.n??null)),['Schläger','Bandit','Dieb','Stadtwache','Pirat','Elementarmagier','Bannmagier',null,null,null,null]);
+ // unter der Mindeststufe und außerhalb der Erzählung treten keine ausgebildeten Gegner auf
+ A.deepEqual(await p.evaluate(()=>{const z=(L,n,o)=>{held(L);startCombat(n.map(x=>({name:x,tier:'normal',element:'phys',level:L})),null,o);const r=S.combat?S.combat.en.map(e=>!!e.npcProfile):[];S.combat=null;return r};return[z(2,['Ritter'],{npc:true}),z(3,['Bandit']),z(1,['Stadtwache'],{npc:true}),z(1,['Bandit','Bandit'],{npc:true}),z(1,['Bandit','Bandit','Bandit'],{npc:true}),z(5,['Stadtwache','Stadtwache'],{npc:true}),z(8,['Bandit','Bandit','Bandit'],{npc:true}),z(12,['Stadtwache','Stadtwache'],{npc:true})]}),[[false],[false],[true],[true,false],[false,false,false],[true,false],[true,true,true],[true,true]]);
+ // Rüstungsklasse niedrig, Rüstung mindert nur körperlichen Schaden, Zauber gehen ungemindert durch
+ A.deepEqual(await p.evaluate(()=>{const e=auf(6,'NPC-006','SCHWER');e.npcGear.items.find(i=>i.uid===e.npcGear.slots.armor).def='plattenpanzer';e.hp=e.max=200;npcProfileRefreshDefense(e);const f=wuerfel(.99);try{const a=hitEnemy(e,20,'phys',{}),z=hitEnemy(e,20,'arkan',{});return[e.ac<=3,a,z]}finally{f()}}),[true,10,20]);
+ // geblendet: der schlechtere von zwei Würfen; verängstigt −2; alles läuft ab und bleibt nie nach dem Kampf
+ A.deepEqual(await p.evaluate(()=>{const e=auf(3,'NPC-001','FAUST'),h=H();heroCond('blinded',1,e);heroCond('feared',2,e);const r=[npcHeldWurf(18,18,4),npcHeldAbzug()];npcHeldTick(C());r.push(!!h.hc.blinded,h.hc.feared);heroCond('marked',3,e);S.combat=null;save();r.push(NPC_HELD_ZUSTAND.some(k=>h.hc[k]));return r}),[4,2,false,1,false]);
+ // Dieb: gestohlenes Geld kommt beim Sieg zurück und ist bei seiner Flucht weg
+ A.deepEqual(await p.evaluate(()=>{const lauf=flucht=>{const e=auf(3,'NPC-003','DOLCH');const f=wuerfel(.05);let nach;try{NPC_K.taschendiebstahl.tu(C(),e,npcZ(e))}finally{f()}nach=H().cu;if(flucht){e.fled=1;e.hp=0}else e.hp=0;npcPhase(C());const r=[nach<500,H().cu===500];S.combat=null;return r};return[lauf(false),lauf(true)]}),[[true,true],[true,false]]);
+ // Kampfrune: gewarnt, erst im nächsten Gegnerzug, weggehen hilft
+ A.deepEqual(await p.evaluate(()=>{const t=weg=>{const e=auf(5,'NPC-024','RUNENFALLENSTELLER'),c=C();e.y=0;NPC_K.kampfrune.tu(c,e,npcZ(e));const hp=H().hp,r=[c.npcRunen.length];npcPhase(c);r.push(H().hp===hp);c.round++;if(weg)c.g.h=[4,4],c.npcRunen[0].x=0,c.npcRunen[0].y=0;npcPhase(c);r.push(H().hp<hp,c.npcRunen.length);S.combat=null;return r};return[t(false),t(true)]}),[[1,true,true,0],[1,true,false,0]]);
+ // Gegenzauber: höchstens ein Versuch je Runde, kostet Mana; Nullzone schluckt Zauber beider Seiten
+ A.deepEqual(await p.evaluate(()=>{const e=auf(8,'NPC-028','KONTERMAGIER','novize'),c=C(),m=e.npcProfile.mana,co=CORES.funke;let f=wuerfel(.999);const a=npcGegenzauber(c,{},co);f();const r=[a,m-e.npcProfile.mana,npcGegenzauber(c,{},co)];c.round++;c.npcNull={m:[...c.g.h],bis:c.round+3,von:e.id};r.push(npcGegenzauber(c,{},co),npcZauberStoert(c,e,'Probe'));S.combat=null;return r}),[true,11,false,true,true]);
+ // Speerkämpfer stehen von vorn fest, Krafttrank und Rum wirken beim Helden
+ A.deepEqual(await p.evaluate(()=>{const e=auf(4,'NPC-011','SCHILD');e.f=[0,1];const v=[e.x,e.y].join();gPush(e,1,'Stoß');const r=[[e.x,e.y].join()===v],s=rc11EffectiveStat(H(),'STR');const k=makeItem('krafttrank',0);S.inv.items.push(k);useItem(k);r.push(rc11EffectiveStat(H(),'STR')-s);S.combat=null;return r}),[true,2]);
+ // Beute: nur getragene Dinge, höchstens eines, nichts nach Flucht oder Aufgabe
+ A.deepEqual(await p.evaluate(()=>{let mehr=0,fremd=0,flucht=0;for(let i=0;i<120;i++){const e=auf(5,'NPC-005','KLINGE'),hat=e.npcGear.items.map(x=>x.uid),vor=S.inv.items.length;e.hp=0;if(i%3===0)e.fled=1;const c=C(),q=npcGearClaimVictory(c);if(q.items.length>1)mehr++;if(q.items.some(x=>!hat.includes(x.uid)))fremd++;if(i%3===0&&q.items.length)flucht++;S.combat=null}return[mehr,fremd,flucht]}),[0,0,0]);
+ // der Spielleiter bekommt nur Bezeichnungen, passend zum Bezirk
+ A.match(await p.evaluate(()=>{held(5);S.loc='hafen';return npcHinweisDM()}),/Pirat/);A.doesNotMatch(await p.evaluate(()=>npcHinweisDM()),/\d/);
+ // Anzeige: Portrait der Familie, sichtbare Ausrüstung, nichts ragt hinaus
+ for(const w of [360,820]){await p.setViewportSize({width:w,height:900});A.deepEqual(await p.evaluate(()=>{const e=auf(6,'NPC-012','FECHT');C().target=e.id;U.view='story';render();const t=document.querySelector('.bt-plates').innerText;return[/Fechtmeister · Rapier/.test(t),/typ_duellant/.test(foeImg(e)),document.documentElement.scrollWidth<=innerWidth+1]}),[true,true,true])}
+ A.deepEqual(err,[]);console.log(name+': 28 Familien, 112 Varianten im echten Kampf geprüft')}finally{await b.close()}}})().catch(e=>{console.error(e);process.exit(1)});

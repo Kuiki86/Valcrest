@@ -7,7 +7,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const dice=(n,s)=>{let t=0;for(let i=0;i<n;i++)t+=1+rnd(s);return t};
 const md=v=>Math.floor((v-10)/2);
 // Equipment-derived effective attributes; never change the stored base score.
-function rc11EffectiveStat(h,k){return h.st[k]+(globalThis.VC_RC11?.effectiveStatBonus(S?.inv?.items,k)||0)+(typeof spellcraftBoostBonus==='function'?spellcraftBoostBonus(h,k):0)+(typeof spellcraftFormStat==='function'?spellcraftFormStat(h,k):0)+(typeof vermStat==='function'?vermStat():0);}
+function rc11EffectiveStat(h,k){return h.st[k]+(globalThis.VC_RC11?.effectiveStatBonus(S?.inv?.items,k)||0)+(typeof spellcraftBoostBonus==='function'?spellcraftBoostBonus(h,k):0)+(typeof spellcraftFormStat==='function'?spellcraftFormStat(h,k):0)+(typeof vermStat==='function'?vermStat():0)+(k==='STR'&&typeof S!=='undefined'&&S?.combat?.krafttrank>S?.combat?.round?2:0);}
 const fm=c=>{c=Math.round(c);if(!c)return'0 Kupfer';const neg=c<0;c=Math.abs(c);const k=Math.floor(c/62500),g=Math.floor(c%62500/500),si=Math.floor(c%500/50),ku=c%50;const p=[];if(k)p.push(k+(k===1?' Krone':' Kronen'));if(g)p.push(g+' Gold');if(si)p.push(si+' Silber');if(ku)p.push(ku+' Kupfer');return(neg?'−':'')+p.join(' ')};
 const sg=n=>(n>=0?'+':'')+n;
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -515,7 +515,8 @@ const beiname=n=>n&&Object.hasOwn(BEINAME,n)?BEINAME[n]:'';
 let S=null;
 const U={screen:'title',view:'story',sel:null,busy:false,cr:null,b:null,slots:[],dmOk:null,draft:''};
 const H=()=>S.hero, O=()=>ORIG[S.hero.origin];
-const prof=()=>2+Math.floor((H().level-1)/4);
+const combatProficiency=level=>2+Math.floor((level-1)/4);
+const prof=()=>combatProficiency(H().level);
 const castMod=()=>md(H().st[O().cast]);
 const xpNeed=L=>Math.round(300*Math.pow(L,1.8));
 function maxHp(){const h=H(),o=O(),c=md(h.st.KON);return Math.round(Math.max(10,10+o.hd+c+(h.level-1)*(Math.floor(o.hd/2)+1+c))+((S.buffs&&S.buffs.hp)||0)+M().hp)+(typeof spellcraftVitalityBonus==='function'?spellcraftVitalityBonus():0)}
@@ -608,16 +609,19 @@ function M(){if(U.inR&&U.mc)return U.mc;const m={praek:0,wEl:[],procs:[],elRes:{
  if(U.inR)U.mc=m;return m}
 const AC=m=>{const c=S.combat,ctx=c?{previousTurnMoved:c.round>1&&c.moved0!=null?Boolean(c.moved0):undefined,adjacentEnemies:c.g?c.en.filter(e=>e.hp>0&&dHero(e)<=1).length:undefined}:{};return Math.min(rkGrenze(),rkRoh(m||M(),ctx))};
 /** Armour class before the cap. A worn armour does not count here: it protects, see schutzPunkte. */
-const rkRoh=(m,ctx={})=>Math.ceil(md(H().st.GES)+m.ac+Math.floor(H().level/5)+(H().origin==='novize'?Math.floor(H().level/6):0)+(globalThis.VC_RC11?.armorContext(S.inv.items,ctx).ac||0)-1e-9)||0;
+const defenseRaw=(dex,level,bonus,extra=0)=>Math.ceil(md(dex)+bonus+Math.floor(level/5)+extra-1e-9)||0;
+const rkRoh=(m,ctx={})=>defenseRaw(H().st.GES,H().level,m.ac,(H().origin==='novize'?Math.floor(H().level/6):0)+(globalThis.VC_RC11?.armorContext(S.inv.items,ctx).ac||0));
 const HELDWERT=globalThis.ValcrestCombatBalance?.hero||{acCap:13,acCapLevels:3,atkLess:3,guardPct:10,guardMax:70};
 /** The hero has no armour class for free, so a foe's attack counts that much less against the hero; against companions it stays as it is. */
 const heldAtk=e=>(e.atk||0)-HELDWERT.atkLess;
-const rkGrenze=()=>HELDWERT.acCap+Math.floor(H().level/HELDWERT.acCapLevels);
+const defenseCap=level=>HELDWERT.acCap+Math.floor(level/HELDWERT.acCapLevels);
+const rkGrenze=()=>defenseCap(H().level);
 /** Protection: the best worn armour plus every point of armour class above the cap; each point takes a share off physical blows. */
 const schutzPunkte=m=>(m.schutz||0)+Math.max(0,rkRoh(m)-rkGrenze());
 const schutzProzent=(n)=>Math.min(HELDWERT.guardMax,Math.max(0,n)*HELDWERT.guardPct);
 /** What is left of a blow of n. The fraction is a chance, so that even one point helps against small blows; a hit always hurts. */
-function nachSchutz(n,m){const p=schutzProzent(schutzPunkte(m));if(!p||n<=1)return n;const x=n*(1-p/100),g=Math.floor(x);return Math.max(1,g+(Math.random()<x-g?1:0))}
+function defenseDamage(n,points){const p=schutzProzent(points);if(!p||n<=1)return n;const x=n*(1-p/100),g=Math.floor(x);return Math.max(1,g+(Math.random()<x-g?1:0))}
+function nachSchutz(n,m){return defenseDamage(n,schutzPunkte(m)-(typeof npcSchutzMinus==='function'?npcSchutzMinus():0))}
 const rkVon=it=>(IT[it.def].ac||0)+(it.bonus?.ac||0);
 const rkTraegt=k=>S.inv.items.filter(i=>i.placed&&i.dur!==0&&IT[i.def]?.k===k).sort((a,b)=>rkVon(b)-rkVon(a))[0];
 /** Where the armour class comes from, as [label, value]; the values add up to AC(m). */
@@ -1104,7 +1108,7 @@ const WMT={
   {id:'zuegeln',n:'Zügeln',d:'Treffer: Ziel ein Feld heranziehen (Positionssystem)',cd2:1,pos:1,run:(it,t)=>attack(it,{onHit:(t)=>{if(t.hp>0&&C().g&&t.tier!=='boss'&&dHero(t)>1){gMoveEnemyToward(t,1);clog(`${t.name} wird herangezogen.`)}}})},
   {id:'kreis',n:'Kreisender Hieb',d:'Treffer: 1W6 Natur auf bis zu zwei andere Ziele in Reichweite; sonst +2 Natur primär',run:(it,t)=>attack(it,{onHit:(t)=>{const o=wmOther(t,2).slice(0,2);if(o.length)o.forEach(e=>e2x(e,dice(1,6),'natur','Kreisender Hieb'));else e2x(t,2,'natur','Kreisender Hieb')}})}],
  schild:[{id:'deckung',n:'Deckung',d:'Statt Angriff: +2 RK gegen den ersten direkten Angriff bis zum nächsten Zug',stance:1,cd2:1,run:()=>{wmTAC(2,{});clog('Deckung: +2 RK gegen den nächsten Angriff.');return true}},
-  {id:'schildstoss',n:'Schildstoß',d:'Nahkampfwurf mit STÄ: 1W4 physisch und 25 % Verlangsamt',run:(it,t)=>{if(C().g&&dHero(t)>1){clog('Zu weit für einen Schildstoß.');return false}const n=1+rnd(20),tot=n+md(rc11EffectiveStat(H(),'STR'))+prof();if(n===20||(n!==1&&tot>=t.ac)){e2x(t,dice(1,4)+md(rc11EffectiveStat(H(),'STR')),'phys','Schildstoß');e2cond(t,'slowed',.25,'Schildstoß')}else clog(`Schildstoß verfehlt (${tot} gegen RK ${t.ac}).`);return true}},
+  {id:'schildstoss',n:'Schildstoß',d:'Nahkampfwurf mit STÄ: 1W4 physisch und 25 % Verlangsamt',run:(it,t)=>{if(C().g&&dHero(t)>1){clog('Zu weit für einen Schildstoß.');return false}const n=1+rnd(20),tot=n+md(rc11EffectiveStat(H(),'STR'))+prof();const check=attackTargetCheck(t,n,tot);if(check.hit){e2x(t,dice(1,4)+md(rc11EffectiveStat(H(),'STR')),'phys','Schildstoß');e2cond(t,'slowed',.25,'Schildstoß')}else clog(`Schildstoß verfehlt (${check.total} gegen RK ${check.ac}).`);return true}},
   {id:'bastion',n:'Bastion',d:'Statt Angriff: 6 Schild und +1 RK bis zum nächsten Zug',stance:1,run:()=>{wmShield(6);C().tAC2={v:1,r:C().round};return true}}]};
 // Signaturen (Meisterhaft, gemeinsam einmal pro Kampf)
 // Prüfungstechniken der Silbernen Lanze (Entscheidung 99): zusätzlich zu den Rängen, je bestandener Stufe des Meisterschusses.
@@ -1125,7 +1129,7 @@ const WT=(id,n,cd,req,d,run,o={})=>({id:'w_'+id,n,cd,req,run,...o,kurz:d+(req?' 
 const WMW={
  ritter:{
   klinge:WT('riposte','Riposte',1,'ein Gegner hat dich seit deinem letzten Zug verfehlt','Angriff mit +2 Treffer und +1W8 physisch',(it,t)=>attack(it,{hitB:2,extra:[1,8]}),{legal:()=>C().wmMissR!=null&&C().wmMissR>=C().round-1}),
-  wucht:WT('brecher','Rüstungsbrecher',3,'jedes Ziel nur einmal','Treffer: Rüstungsklasse des Ziels bis Kampfende −2 und 1W6 physisch',(it,t)=>attack(it,{onHit:t=>{if(!t.wmBruch){t.wmBruch=1;t.ac=Math.max(8,t.ac-2);clog(`${t.name}: Rüstung gebrochen (RK ${t.ac}).`)}e2x(t,dice(1,6),'phys','Rüstungsbrecher')}}),{legal:(it,t)=>!t.wmBruch}),
+  wucht:WT('brecher','Rüstungsbrecher',3,'jedes Ziel nur einmal','Treffer: Rüstungsklasse des Ziels bis Kampfende −2 und 1W6 physisch',(it,t)=>attack(it,{onHit:t=>{if(!t.wmBruch){t.wmBruch=1;if(t.npcProfile?.schema===1&&npcProfileDefense(t)){t.ac-=2;if(Number.isFinite(t.ac0))t.ac0-=2;}else t.ac=Math.max(8,t.ac-2);clog(`${t.name}: Rüstung gebrochen (RK ${t.ac}).`)}e2x(t,dice(1,6),'phys','Rüstungsbrecher')}}),{legal:(it,t)=>!t.wmBruch}),
   stange:WT('ansturm','Ansturm',2,'du hast dich in diesem Zug mindestens zwei Felder bewegt','Angriff mit +2W6 physisch; Treffer stößt das Ziel ein Feld zurück',(it,t)=>attack(it,{extra:[2,6],onHit:t=>{if(t.hp>0&&t.tier!=='boss')gPush(t,1,'Ansturm')}}),{pos:1,legal:()=>!!C().rc11MovedTwo}),
   fern:WT('eroeffnung','Eröffnungsschuss',3,'kein Gegner steht neben dir','Angriff mit +1W8 physisch; Treffer markiert das Ziel',(it,t)=>attack(it,{extra:[1,8],onHit:t=>e2cond(t,'marked',1,'Eröffnungsschuss')}),{legal:()=>!wmNah()}),
   feuer:WT('warnschuss','Warnschuss',3,'mindestens zwei Gegner stehen','Treffer: 60 % Verängstigt',(it,t)=>attack(it,{onHit:t=>e2cond(t,'feared',.6,'Warnschuss')}),{legal:()=>alive().length>1}),
@@ -1189,7 +1193,7 @@ const WPROP={
 const movedSince=e=>e&&e.mvR!=null&&e.mvR>=C().round-1,approached=e=>e&&e.apR!=null&&e.apR>=C().round-1;
 WPROP.speer={hit(x,s,c,I){if(x.it&&x.it.uid===I.u&&approached(x.e)&&R1(s,'a'))e2x(x.e,1,'phys','Speer')}};
 function npcEquipmentWeaponLegal(it,items){const d=IT[it?.def];if(!d||d.k!=='waffe')return true;if(!it.placed||it.dur===0||!items.some(i=>i.uid===it.uid&&i.def===it.def&&i.placed))return false;const two=d.npcEquipment?.hands===2||(typeof npcGearHands==='function'&&npcGearHands(it.def)===2);if(!two||!items.some(i=>i.placed&&i.dur!==0&&IT[i.def]?.k==='schild'))return true;const h=typeof H==='function'?H():null;return !d.ammo&&!d.tags?.some(t=>t==='Fernwaffe'||t==='Feuerwaffe')&&!!h?.echoes?.includes('kriegstitan')&&(typeof rc11EffectiveStat==='function'?rc11EffectiveStat(h,'STR'):h.st?.STR)>=18;}
-function wmList(w,t){const c=C(),d=IT[w.def],wc=wclass(w.def);if(!wc||!t||!npcEquipmentWeaponLegal(w,S.inv.items))return[];const r=wmRank(wc),out=[];const T=WMT[wc]||[];
+function wmList(w,t){const c=C(),d=IT[w.def],wc=wclass(w.def);if(!wc||!t||!npcEquipmentWeaponLegal(w,S.inv.items)||c?.npcTechnikSperre>=c?.round)return[];const r=wmRank(wc),out=[];const T=WMT[wc]||[];
  const ok=(x)=>!(x.pos&&!c.g)&&(!x.legal||x.legal(w,t));
  if(r>=1&&T[0])out.push(['I',T[0]]);if(r>=2&&T[1])out.push(['II',T[1]]);
  if(r>=3&&WSIG[w.def])out.push(['S',{id:'sig_'+w.def,n:WSIG[w.def][0],d:WSIG[w.def][1],run:WSIG[w.def][2],stance:WSIG[w.def][3]}]);
@@ -1218,7 +1222,7 @@ function wmRun(uid,tid){const c=C(),w=S.inv.items.find(i=>i.uid===uid),t=target(
  clog(`Technik: ${o.x.n}.`);return true}
 function wmWegCard(){const w=wmWeg();if(!w)return'';return'<details class="card" data-squire-weg><summary><b>'+WMWN[w][1]+' Waffentechniken deines Weges: '+WMWN[w][0]+'</b></summary><p class="small mute">Eine für jede Waffenart, ab dem Rang „'+WMR[2][1]+'“ mit ihr. Im Kampf stehen sie unter „Waffentechniken“.'+(w==='ritter'&&H().path==null?' Wählst du später den Weg der Jagd oder des Paladins, wechseln die Techniken mit.':'')+'</p>'+Object.entries(WMW[w]).map(([k,x])=>{const ok=wmRank(k)>=2;return'<p class="small'+(ok?'':' mute')+'"><b>'+esc(WCL[k])+' · '+esc(x.n)+(ok?' ✓':'')+'</b><br>'+esc(x.d)+(ok?'':'<br>Rang: '+WMR[wmRank(k)][1]+' ('+Math.floor(wmPts(k))+' von '+WMR[2][0]+')')+'</p>'}).join('')+'</details>'}
 function wmShieldXP(){const c=C();if(c&&c.wmSXP===c.round)return;if(c)c.wmSXP=c.round;mastXP('schild',2*(M().wcXp.schild||1))}
-function wmReact(e){const c=C(),g=c.wmGuard;if(!g||g.r!==c.round)return;c.wmGuard=null;const w=S.inv.items.find(i=>i.uid===g.u);if(!w||e.hp<=0)return;const h=H(),d=IT[w.def],sm=d.st==='fin'?Math.max(md(h.st.GES),md(rc11EffectiveStat(h,'STR'))):md(rc11EffectiveStat(h,d.st||'STR'));const n=1+rnd(20),tot=n+sm+prof();if(n===20||(n!==1&&tot>=e.ac)){const dm=Math.floor((dice(d.dice[0],d.dice[1])+sm)*.5);e2x(e,dm,'phys','Reaktionsstoß');clog('Abwehrstellung: Reaktionsstoß!')}else clog('Abwehrstellung: Reaktionsstoß verfehlt.')}
+function wmReact(e){const c=C(),g=c.wmGuard;if(!g||g.r!==c.round)return;c.wmGuard=null;const w=S.inv.items.find(i=>i.uid===g.u);if(!w||e.hp<=0)return;const h=H(),d=IT[w.def],sm=d.st==='fin'?Math.max(md(h.st.GES),md(rc11EffectiveStat(h,'STR'))):md(rc11EffectiveStat(h,d.st||'STR'));const n=1+rnd(20),tot=n+sm+prof();if(attackTargetCheck(e,n,tot).hit){const dm=Math.floor((dice(d.dice[0],d.dice[1])+sm)*.5);e2x(e,dm,'phys','Reaktionsstoß');clog('Abwehrstellung: Reaktionsstoß!')}else clog('Abwehrstellung: Reaktionsstoß verfehlt.')}
 function wmAC(e){const c=C();let v=0;if(c.tAC&&c.tAC.r===c.round&&(!c.tAC.melee||!e.ranged)){v+=c.tAC.v;c.tAC=null}if(c.tAC2&&c.tAC2.r===c.round)v+=c.tAC2.v;return v}
 /* ============ P2b-2 Affix 2.0 + Zufallssynergien E1 ============ */
 // [Name, Kategorien, fx(r), Text, Mindestseltenheit, Endwert(keine Skalierung), Tag-Filter je Kategorie, Gruppe]

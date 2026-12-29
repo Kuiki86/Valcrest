@@ -1,5 +1,5 @@
 /* NPC Encounter: actor-local gear, ranged/throwable actions, traps, ownership and loot. */
-const NPC_EQUIPMENT_ART=Object.freeze(["holzknueppel", "streitkolben", "hellebarde", "zweihaender", "lanze", "zweihandaxt", "schwerer_knueppel", "entersaebel", "langspeer", "pike", "kriegsgabel", "rapier", "saebel", "schlagring", "buckler","wurfmesser","wurfaxt","wurfspeer"]);
+const NPC_EQUIPMENT_ART=Object.freeze(["holzknueppel", "streitkolben", "hellebarde", "zweihaender", "lanze", "zweihandaxt", "schwerer_knueppel", "entersaebel", "langspeer", "pike", "kriegsgabel", "rapier", "saebel", "schlagring", "buckler","wurfmesser","wurfaxt","wurfspeer","improvisierte_waffe","handarmbrust","parierdolch","krafttrank"]);
 const NPC_GEAR_LEGACY_HANDS=Object.freeze({dolch:1,kurzschwert:1,langschwert:1,streitaxt:1,hammer:2,speer:1,peitsche:1,stab:2,zauberstab:1,kurzbogen:2,armbrust:2,pistole:1,revolver:1,gewehr:2,kanone:2,"IX-F01":2,"IX-F02":1,"IX-F03":2,"IX-F04":2,"IX-F05":2,"IX-F06":2,"IX-F07":2,"IX-F08":2,"IX-F10":1,"IX-F11":2});
 const NPC_GEAR_RUNES=Object.freeze(['kugel_feuer','kugel_frost','kugel_blitz','kugel_schatten']);
 function npcGearHands(id){const d=IT[id];if(!d)return null;if(d.k==='schild')return 1;if(d.k!=='waffe')return null;const n=d.npcEquipment?.hands??NPC_GEAR_LEGACY_HANDS[d.uaBase||id];return n===1||n===2?n:null;}
@@ -88,7 +88,7 @@ function npcGearApply(actor,intent){
  }else return {ok:false,reason:'unknown-action'};
  s.revision++;
  if(!npcGearValid(s))return {ok:false,reason:'illegal-state'};
- actor.npcGear=s;return {ok:true,revision:s.revision,...result};
+ actor.npcGear=s;if(actor.npcProfile?.schema===1){npcProfileRefreshDefense(actor);npcProfileRefreshCombat(actor);}return {ok:true,revision:s.revision,...result};
 }
 
 // NPC-EQUIPMENT v3: throw uses the ordinary enemy attack resolver. Ground state
@@ -185,7 +185,7 @@ function npcGearRangedWeapon(e){
 }
 function npcGearArrowAvailable(id){
  // JAG is the actual asynchronously loaded hunter's craft module.
- return ['gift','fessel','bann'].includes(id)&&typeof JAG!=='undefined'&&typeof JAG?.schuss==='function'&&Object.hasOwn(JAG.PFEILE||{},id);
+ return ['gift','fessel','bann','saeure'].includes(id)&&typeof JAG!=='undefined'&&typeof JAG?.schuss==='function'&&Object.hasOwn(JAG.PFEILE||{},id);
 }
 function npcGearRangedPlan(c,e){
  const w=npcGearRangedWeapon(e),s=e?.npcGear,d=w&&IT[w.def],rule=w&&npcGearAmmoRule(w.def);
@@ -225,6 +225,7 @@ function npcGearProjectileHit(e,p,got,el){
   // Isolated stock of the one committed projectile. Never read or change the hero's hunting quiver.
   const r=JAG.schuss({[p.arrow]:1},p.arrow,{id:'npc-'+e.id+'-'+p.revision,waffe:p.weapon,munition:p.ammo,ziel:'hero',getroffen:true});
   if(r?.wirkung==='poisoned'||r?.wirkung==='slowed'){const k=r.wirkung;if(heroCond(k,Math.max(3,H().hc?.[k]||0),e))clog(JAG.PFEILE[p.arrow].name+': '+(COND[k]||k)+'.')}
+  else if(r?.wirkung==='corrosion'){const c=C();c.acid=Math.min(3,(c.acid||0)+1);c.heroCorr={level:c.acid,remaining:3};clog(`☣ ${JAG.PFEILE[p.arrow].name}: RK −${c.acid}, drei Runden.`)}
   else if(r?.wirkung==='ban'){if(heroCond('marked',Math.max(2,H().hc?.marked||0),e))clog(JAG.PFEILE[p.arrow].name+': markiert.')}
  }
  if(p.bolt==='durchschlagend'&&el==='phys'&&['armbrust','handarmbrust'].includes(p.def)&&Math.random()*100<npcGearBoltBleedChance(rkTraegt('ruestung'))){

@@ -314,7 +314,7 @@ const spellcraftSummonUnit=c=>allyById(c,c?.scSummon?.allyId);
 const spellcraftSummonActive=c=>!!c?.scSummon&&!spellcraftInNullzone('hero')&&!(spellcraftSummonUnit(c)&&spellcraftInNullzone({x:spellcraftSummonUnit(c).x,y:spellcraftSummonUnit(c).y}));
 const spellcraftSummonDamage=k=>Math.max(1,Math.round((dice(k.original.dice[0],k.original.dice[1])+k.original.db)*k.pct/100));
 function spellcraftSummonResist(t,k){return spellcraftPlagueResists(t,k.rank)}
-function spellcraftSummonBite(c,u,t){const k=c.scSummon,r0=1+rnd(20),r=k.blind?Math.min(r0,1+rnd(20)):r0;if(k.key==='tiergeist')k.revealed=c.round;if(r===1||(r!==20&&r+u.atk<t.ac)){clog(`${k.label} verfehlt ${t.name} (${r}+${u.atk} gegen RK ${t.ac}).`);return}
+function spellcraftSummonBite(c,u,t){const k=c.scSummon,r0=1+rnd(20),r=k.blind?Math.min(r0,1+rnd(20)):r0;if(k.key==='tiergeist')k.revealed=c.round;const check=attackTargetCheck(t,r,r+u.atk);if(!check.hit){clog(`${k.label} verfehlt ${t.name} (${check.total} gegen RK ${check.ac}).`);return}
  const hp0=t.hp;hitEnemy(t,spellcraftSummonDamage(k),k.original.element,{src:k.label});const dealt=Math.max(0,hp0-Math.max(0,t.hp));
  if(k.key==='blutpakt'&&k.rank>=4&&dealt>1){const n=Math.floor(dealt/2);healHero(n);clog(`Lebensraub: Du erhältst ${n} LP.`)}
  if(t.hp<=0)return;const K=k.key;
