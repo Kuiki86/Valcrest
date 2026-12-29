@@ -612,7 +612,7 @@ for(const f of sandbox.captureResult){
  const end=originalHost.indexOf("let cu=0;if(j.geld",start);
  assert(start>=0&&end>start,'Option resolver anchor changed');
  const source=originalHost.slice(start,end);
- const helpers=['num','clamp','ST','SK'].map(name=>{const lines=originalHost.split('\n').filter(l=>l.startsWith('const '+name+'='));assert.equal(lines.length,1,'Missing or ambiguous helper '+name);return lines[0]}).join('\n');
+ const helpers=['num','clamp','ST','SK','GARCTX','garAnlass'].map(name=>{const lines=originalHost.split('\n').filter(l=>l.startsWith('const '+name+'='));assert.equal(lines.length,1,'Missing or ambiguous helper '+name);return lines[0]}).join('\n');
  const run=vm.runInContext('(function(j,a,state,ranks){'+helpers+'\nconst S=structuredClone(state),TALENTS={test:1},talRank=id=>ranks[id]||0;'+source+';return S;})',sandbox);
  const state={mature:false,npcs:{},opts:[],pending:null};
  const execute=(j,ranks={})=>JSON.parse(JSON.stringify(run(j,{text:'Versuch'},state,ranks)));
