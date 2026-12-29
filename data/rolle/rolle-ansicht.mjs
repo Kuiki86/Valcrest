@@ -2,10 +2,11 @@
 // Seen from the practice engines: the player's own painted hero stands opposite in the yard and rolls aside (figur.mjs).
 import {STEP,BAHNEN,ROLLZEIT,PAUSE,HERZEN,ROEM,STUFEN,runde,rolle,schritt,nebenbahn} from './rolle.mjs';
 import {male,zeige} from './figur.mjs';
+import {lade as ladeBewegung,haltung,ablauf} from './bewegung.mjs';
 const CSS=`.vro{display:flex;flex-direction:column;gap:8px}.vro p{margin:0}.vro-kopf{display:flex;justify-content:space-between;gap:8px}.vro-feld{position:relative;margin:0 auto;width:min(100%,58dvh,560px);aspect-ratio:1/1.2;background:#14101a;border-radius:12px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 0 0 2px #8a6236}.vro-feld canvas{display:block;width:100%;height:100%}.vro-info{min-height:2.7em}.vro-tasten{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vro .vro-tasten button{min-height:52px;font-size:1.05rem;touch-action:none}
 .vro-start{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:18px;text-align:center;background:#120c07b8;color:#f6e7c6}@media (orientation:landscape) and (max-height:520px){.vro-feld{width:min(100%,62dvh)}}`;
 const HOR=.27,ZH=1.9,ROT=['255,86,60','255,196,150'],BLAU=['70,170,255','190,236,255']; // horizon as in tools/rolle-3d/hof.py, depth of the hero's row
-export function mountRolle(root,{id,stufe,figur,ersatz=null,spruch='',base='assets/',hof='kronhuegel',effekt=()=>null,ton=()=>{},aktiv=()=>true,onFertig=()=>'',onDaneben=()=>'',onNochmal=null,onBack=()=>{}}){
+export function mountRolle(root,{id,stufe,figur,ersatz=null,modell='',spruch='',base='assets/',hof='kronhuegel',effekt=()=>null,ton=()=>{},aktiv=()=>true,onFertig=()=>'',onDaneben=()=>'',onNochmal=null,onBack=()=>{}}){
  const d=root.ownerDocument,win=d.defaultView,el=(t,c,x)=>{const e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},btn=(t,f,k,cls)=>{const b=el('button',cls,t);b.type='button';b.dataset.vro=k;b.addEventListener('click',f);return b};
  const g=runde(id,stufe),s=STUFEN[stufe],ruhig=win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;let frame=0,letzte=0,rest=0,laeuft=false,pause=false,ende=false,W=0,H=0,dpr=1,uhr=0,staub=[],truemmer=[],blitze=[],stecken=[],wackel=0,rot=0,langsam=0,ruf=null,treffer=0,gelesen='',F=null,tot=false;
  const box=el('div','vro'),stil=el('style');stil.textContent=CSS;root.replaceChildren(stil,box);if(spruch)box.append(el('p',null,spruch));
@@ -42,7 +43,7 @@ export function mountRolle(root,{id,stufe,figur,ersatz=null,spruch='',base='asse
   schatten(m.x,H*.99,W*.16,.6);setz(b,m.x,y+h*(linse?.70:.91),w,{dreh:richt[i],um:.35});
   if(zi){const a=1-zi.z.ziel/zi.z.zielGesamt,f=zi.z.magie?BLAU:['255,196,90','255,236,180'],r=W*(linse?.088:.032),yy=linse?y+h*.0:y+h*.09;c.save();c.globalCompositeOperation='screen';schein(m.x,yy,r*(1.6+a*1.6),f[0],.25+.6*a);c.restore();c.lineWidth=3;c.strokeStyle='rgba(10,6,16,.55)';c.beginPath();c.arc(m.x,yy,r*1.35,0,7);c.stroke();c.strokeStyle=`rgb(${f[1]})`;c.beginPath();c.arc(m.x,yy,r*1.35,-Math.PI/2,-Math.PI/2+Math.PI*2*a);c.stroke()}
   if(stoss>0){c.save();c.globalCompositeOperation='screen';schein(m.x,m.y,W*.17*stoss,fl.z.magie?BLAU[1]:'255,214,150',stoss);c.restore()}}
- const richt=[0,0,0];
+ const richt=[0,0,0];let M=null,nach=0;
  function zeichne(dt){
   c.save();if(wackel>0&&!ruhig)c.translate(Math.sin(uhr*70)*wackel*8,Math.cos(uhr*55)*wackel*5);
   const hg=bilder.hof;if(hg)c.drawImage(hg,-8,-8,W+16,H+16);else{c.fillStyle='#241c2c';c.fillRect(0,0,W,H)}
@@ -50,9 +51,14 @@ export function mountRolle(root,{id,stufe,figur,ersatz=null,spruch='',base='asse
   for(const z of g.ziele)if(z.flug!=null)for(const b of z.bahnen)bahn(b,1-z.flug/z.gesamt,z.magie?BLAU:ROT);
   for(const f of stecken){f.t+=dt;const b=bilder.bolzen,q=P(f.b,2.35),w=W*.03;c.save();c.globalAlpha=Math.max(0,1-f.t/1.8);c.translate(q.x+f.o,q.y);c.rotate(Math.PI+.35+Math.sin(f.t*46)*.1*Math.max(0,1-f.t*3));if(b)c.drawImage(b,-w/2,0,w,w*b.height/b.width);c.restore()}stecken=stecken.filter(f=>f.t<1.8);
   const fall=Math.max(0,g.kistenNeu-uhr);for(const b of g.kisten){const fass=g.art[b]==='fass',q=P(b,ZH-.06),w=W*(fass?.135:.165);schatten(q.x,q.y,W*.12,.65);setz(bilder[fass?(g.ganz[b]<2?'fass_riss':'fass'):'kiste'],q.x,q.y+3-fall*fall*H*1.6,w,{alpha:Math.min(1,1-fall*2)})}
-  // the hero: his own figure in the armour he wears
+  // the hero in practice clothes, painted in every phase of the roll; without the sheets his standing picture is bent instead
   const q=P(g.x),h=H*.47;schatten(q.x,q.y,W*.115,.7);
-  if(F){if(g.rollt>0||g.ruhe>0&&g.zuletzt){const roll=ROLLZEIT+PAUSE,u=g.rollt>0?(ROLLZEIT-g.rollt)/roll:(ROLLZEIT+PAUSE-g.ruhe)/roll;if(g.rollt>0&&!ruhig)for(const [z,a]of[[.16,.10],[.08,.2]]){const x=P(g.x-g.richtung*z*3);zeige(c,F,'rolle',Math.max(0,u-z),x.x,x.y,h,{richtung:g.richtung,alpha:a})}zeige(c,F,'rolle',Math.min(1,u),q.x,q.y,h,{richtung:g.richtung})}
+  if(M){const s=h*.85,roll=ROLLZEIT+PAUSE,an=g.rollt>0||g.ruhe>0&&g.zuletzt,wohin=g.richtung||1;if(an)nach=.16;else nach=Math.max(0,nach-dt);
+   if(an){const u=(ROLLZEIT-g.rollt+(g.rollt>0?0:PAUSE-g.ruhe))/roll;if(g.rollt>0&&!ruhig)for(const [z,a]of[[.16,.10],[.08,.2]])if(u>z){const x=P(g.x-wohin*z*3);ablauf(c,M,'ausweichen',u-z,x.x,x.y,s,{richtung:wohin,alpha:a})}ablauf(c,M,'ausweichen',u,q.x,q.y,s,{richtung:wohin,ruhig})}
+   else if(treffer>0)haltung(c,M,'balken',6,q.x,q.y,s,{richtung:wohin,alpha:Math.floor(uhr*18)%2?.65:1});
+   else if(nach>0)haltung(c,M,'rolle',6,q.x,q.y,s,{richtung:wohin});
+   else haltung(c,M,'rolle',1,q.x+(g.ruhe>.05?Math.sin(uhr*60)*3:0),q.y,s,{atem:ruhig?0:Math.sin(uhr*2.4)*.006})}
+  else if(F){if(g.rollt>0||g.ruhe>0&&g.zuletzt){const roll=ROLLZEIT+PAUSE,u=g.rollt>0?(ROLLZEIT-g.rollt)/roll:(ROLLZEIT+PAUSE-g.ruhe)/roll;if(g.rollt>0&&!ruhig)for(const [z,a]of[[.16,.10],[.08,.2]]){const x=P(g.x-g.richtung*z*3);zeige(c,F,'rolle',Math.max(0,u-z),x.x,x.y,h,{richtung:g.richtung,alpha:a})}zeige(c,F,'rolle',Math.min(1,u),q.x,q.y,h,{richtung:g.richtung})}
    else if(treffer>0)zeige(c,F,'treffer',1-treffer/.45,q.x,q.y,h,{alpha:Math.floor(uhr*18)%2?.65:1});else zeige(c,F,'bereit',ruhig?0:uhr*.55,q.x+(g.ruhe>.05?Math.sin(uhr*60)*3:0),q.y,h)}
   for(const z of g.ziele)if(z.flug==null)for(const x of schuesse(z)){const a=mund(x.von),e=P(x.b,ZH,.3),f=z.magie?BLAU[1]:'255,214,130',v=c.createLinearGradient(a.x,a.y,e.x,e.y),p=1-z.ziel/z.zielGesamt;v.addColorStop(0,`rgba(${f},${.25+.5*p})`);v.addColorStop(1,`rgba(${f},${.55+.45*p})`);c.setLineDash([5,8]);c.lineDashOffset=-uhr*46;c.strokeStyle=v;c.lineWidth=2.2;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(e.x,e.y);c.stroke();c.setLineDash([]);c.lineWidth=1.8;c.beginPath();c.arc(e.x,e.y,W*(.052-.026*p),0,7);c.stroke();for(let i=0;i<4;i++){const o=i*Math.PI/2+uhr,r=W*(.052-.026*p);c.beginPath();c.moveTo(e.x+Math.cos(o)*r*.7,e.y+Math.sin(o)*r*.7);c.lineTo(e.x+Math.cos(o)*r*1.35,e.y+Math.sin(o)*r*1.35);c.stroke()}}
   for(const f of truemmer){f.t+=dt;f.vy+=760*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.o+=f.vo*dt;if(f.y>f.grund){f.y=f.grund;f.vy*=-.32;f.vx*=.55;f.vo*=.4}c.save();c.globalAlpha=Math.min(1,Math.max(0,(f.l-f.t)/.35));c.translate(f.x,f.y);c.rotate(f.o);c.drawImage(f.m,f.sx,f.sy,f.sw,f.sh,-f.w/2,-f.h/2,f.w,f.h);c.restore()}truemmer=truemmer.filter(f=>f.t<f.l);
@@ -92,7 +98,7 @@ export function mountRolle(root,{id,stufe,figur,ersatz=null,spruch='',base='asse
  function dispose(){tot=true;laeuft=false;if(frame)win.cancelAnimationFrame(frame);frame=0;d.removeEventListener('keydown',taste);d.removeEventListener('visibilitychange',versteckt);win.removeEventListener('resize',mass);box.dataset.vroState??='zu'}
  const auftakt=el('div','vro-start');auftakt.append(el('b',null,s.text),el('span','small','Die Geschütze zielen mit, wohin du auch gehst. Erst wenn deine Bahn rot oder blau aufglüht, ist geschossen: Dann wische oder tippe zur freien Seite. Kisten zerbrechen beim ersten Treffer, Fässer beim zweiten.'));const lb=btn('Los!',()=>{auftakt.remove();laeuft=true;letzte=0;box.dataset.vroState='spielt';for(const b of tasten.children)b.disabled=false;reihe.replaceChildren();sage('')},'los','pri');lb.disabled=true;auftakt.append(lb);feld.append(auftakt);
  reihe.append(btn('Lieber nicht',()=>{dispose();onBack()},'zurueck','ghost'));sage('Drei Treffer beenden die Lektion.');box.dataset.vroState='bereit';
- groesse();(async()=>{const held=(async()=>{const b=await bild(figur)||await bild(ersatz);if(b&&!tot)try{F=await male(b,{hoehe:Math.round(Math.min(430,H*.47*dpr)),d})}catch(e){}})();
+ groesse();(async()=>{const held=(async()=>{M=await ladeBewegung(base,modell,['rolle','balken'],d);box.dataset.vroFigur=M?'gemalt':'gebogen';if(M||tot)return;const b=await bild(figur)||await bild(ersatz);if(b&&!tot)try{F=await male(b,{hoehe:Math.round(Math.min(430,H*.47*dpr)),d})}catch(e){}})();
   await Promise.all([lade('hof',pfad('hof_'+hof)),...['armbrust','armbrust_leer','linse','bolzen','kiste','fass','fass_riss'].map(n=>lade(n,pfad(n))),...['blitz','arkan','hurt'].map(n=>lade('fx_'+n,effekt(n))),held]);if(tot)return;groesse();lb.disabled=false;frame=win.requestAnimationFrame(schleife)})();
  return{dispose,get runde(){return g}};
 }

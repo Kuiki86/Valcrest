@@ -23,7 +23,9 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
  await p.evaluate(()=>closeModal());
  // answers and the place to write are framed, offers stay open; the setting is metal around a plate and never swallows the corner
  const r=await p.evaluate(()=>{U.view='story';S.log=[{who:'dm',text:'Auf dem Tisch stehen zwei Heiltränke.'}];S.opts=[{t:'Einen Trank nehmen'},{t:'Weitergehen'}];render();const f=q=>{const e=document.querySelector(q);return e?getComputedStyle(e).borderImageSource.match(/\w+(?=_[ab]\.webp)/)?.[0]??'offen':'fehlt'};return{antwort:f('.opts>.opt.op'),frei:f('#free'),senden:f('.compose .pri'),kachel:f('.tbar2 .tb'),angebot:f('.opt:not(.op)'),unterstrichen:[...document.querySelectorAll('.story .ilink')].map(e=>e.textContent+getComputedStyle(e).textDecorationLine).join()}});
- A.deepEqual(r,{antwort:'antwort',frei:'mulde',senden:'knopf_haupt',kachel:'knopf',angebot:'offen',unterstrichen:'Heiltränkeunderline'});
+ A.deepEqual(r,{antwort:'antwort_klar',frei:'mulde',senden:'knopf_haupt',kachel:'kachel',angebot:'offen',unterstrichen:'Heiltränkeunderline'});
+ // four tools fit into a row, on a narrow phone too, and every word stays inside its tile
+ for(const w of [360,390]){await p.setViewportSize({width:w,height:844});A.deepEqual(await p.evaluate(()=>{render();const T=[...document.querySelectorAll('.tbar2 .tb')],y=T[0].getBoundingClientRect().top;return[T.filter(t=>Math.abs(t.getBoundingClientRect().top-y)<2).length,T.every(t=>t.scrollWidth<=t.clientWidth+1&&t.getBoundingClientRect().height>=44)]}),[4,true],w+'px')}
  // every view fits and every button can be hit
  for(const k of ['story','map','inv','spells','craft','hero']){await p.evaluate(k=>{U.view=k;render()},k);const r=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,[...document.querySelectorAll('nav.tabs button,main.wrap button.pri,main.wrap button.ghost')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43).length]);A.ok(r[0]<=1,k+' width '+r[0]);A.equal(r[1],0,k)}
  // a hero far into the game shows five tabs: all of them fit, chosen or not they are buttons, and no words stick out of any of them
@@ -45,13 +47,13 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
    const d=document.createElement('main');d.className='vc-title';d.innerHTML='<section class="vc-slots">'+slotCard(1,{name:'Rhea Silberbach',cls:'Magierin',lv:1,day:2,loc:'Arkanum',fig:'char_basis_w2'})+'</section>';document.body.append(d);
    const portrait=d.querySelector('.vc-por:not(.opt)'),character=portrait.querySelector('.vc-por-in'),glow=getComputedStyle(portrait,'::before');
    const mask=glow.getPropertyValue('mask-image')||glow.getPropertyValue('-webkit-mask-image');
-   const out={normal,adult,petrol:petrol.includes('rgba(15, 58, 64, 0.6)')&&petrol.includes('rgba(10, 38, 44, 0.6)'),glow:glow.opacity,feather:mask.includes('radial-gradient')&&mask.includes('100%'),character:getComputedStyle(character).opacity,portrait:getComputedStyle(portrait).opacity};
+   const out={normal,adult,petrol:petrol.includes('rgba(15, 58, 64, 0.6)')&&petrol.includes('rgba(10, 38, 44, 0.6)'),glow:glow.opacity,feather:/radial-gradient\((ellipse )?57% 57% at 50% 49%/.test(mask)&&/(transparent|rgba\(0, 0, 0, 0\)) 100%/.test(mask)&&glow.backgroundImage.includes('209, 138, 67'),character:getComputedStyle(character).opacity,portrait:getComputedStyle(portrait).opacity};
    const prev=root.dataset.kleid;delete root.dataset.kleid;
    out.standardNotFramed=frame(dm).radius!=='8px';out.standardWine=getComputedStyle(fsk).backgroundImage.includes('94, 16, 39');out.voiceUnchanged=JSON.stringify(getVoice())===JSON.stringify(spoken);
    root.dataset.kleid=prev;holder.remove();d.remove();return out;
   });
   const expectedFrame={widths:['1px','1px','1px','1px'],style:['solid','solid','solid','solid'],colors:['rgb(225, 196, 139)','rgb(177, 152, 98)','rgb(128, 103, 62)','rgb(197, 170, 114)'],radius:'8px',image:'none'};
-  A.deepEqual(styles,{normal:expectedFrame,adult:expectedFrame,petrol:true,glow:'0.4',feather:true,character:'1',portrait:'1',standardNotFramed:true,standardWine:true,voiceUnchanged:true},width+'px');
+  A.deepEqual(styles,{normal:expectedFrame,adult:expectedFrame,petrol:true,glow:'0.6',feather:true,character:'1',portrait:'1',standardNotFramed:true,standardWine:true,voiceUnchanged:true},width+'px');
  }
  await p.setViewportSize({width:390,height:844});
  // vibration: patterns follow the sounds, the switch silences them, a pin rattles

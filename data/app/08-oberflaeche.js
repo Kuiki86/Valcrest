@@ -1045,7 +1045,7 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'fskhLoad':fskhLoad(true);return;
  case 'fskhBench':fskhBenchRun();return;
  case 'fskCancel':fskCancel();return;
- case 'fskScene':U.fskAsk='';modal(fskSceneModal());return;
+ case 'fskScene':if(!fskAdmin())return;U.fskAsk='';modal(fskSceneModal());return;
  case 'fskRun':fskRun();return;
  case 'fskMore':{const w=fskOpenWho();if(w)fskStart(w,'');return}
  case 'fskEnd':fskEnd();return;

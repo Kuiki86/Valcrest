@@ -5,6 +5,7 @@ on:
       - 'data/rolle/**'
       - 'data/app/**'
       - 'assets/ausweichrolle/**'
+      - 'assets/bewegung/**'
       - 'index.html'
       - 'sw.js'
       - 'tests/ausweichrolle-browser.cjs'

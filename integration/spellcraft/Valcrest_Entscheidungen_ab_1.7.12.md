@@ -2064,6 +2064,17 @@ Schließt HOLY-02a an das Spiel an. Grundlage ist die Vorgabe des Autors vom 15.
 
 Selbst festgelegt (bitte prüfen): alle Zahlen oben; Dämonen brennen ebenfalls, aber ohne Säure; der Preis entspricht der Giftphiole.
 
+## 186 · Gemalte Bewegungen für Ausweichrolle und Dächer (29.12.2026, Autor 01:35: „schöne animationsgrafiktn für den ausweichrolle pder deine dachspünge“)
+
+Bisher bog das Spiel ein einziges stehendes Bild. Jetzt hat jede der vier Figuren 18 gemalte Haltungen des Autors.
+
+- **Bilder:** `assets/bewegung/<m|w|w2|w3>_<rolle|sprung|balken>.webp`, sechs Zellen zu 512, tiefster Punkt auf Zeile 470, stehend 380 hoch. Geladen werden nur die Blätter der eigenen Figur.
+- **Übungskleidung:** In beiden Übungen tragen alle ein Lederwams. Gemalte Bewegungen für jede Rüstung wären Hunderte Bilder. Die eigene Rüstung zählt im Kampf unverändert.
+- **Ablauf:** Eine kleine Drehung verbindet die Haltungen, mit „Bewegung verringern“ entfällt sie. Für links wird das Bild gespiegelt.
+- **Unverändert:** Regeln, Zeiten, Treffer, Belohnungen und Kampf. Fehlt ein Bild, biegt das Spiel wie bisher das stehende (`figur.mjs`). „Nicht zwei fallen“ behält die alte Darstellung.
+
+Werkzeug: `tools/bewegung/packen.py`. Prüfung: `data/rolle/rolle.test.mjs`, `tests/ausweichrolle-browser.cjs`, `tests/daecher-browser.cjs`.
+
 ## 184 · Unterwäsche der blonden Heldin vollständig (27.12.2026, Autor 08:17: „Für blonede die unterwäsche“)
 
 Aus den gemalten Bildern des Autors. Bisher fehlten ihr 13 von 24 Sets und alle Rückansichten.
@@ -2589,8 +2600,21 @@ Selbst festgelegt (bitte prüfen): alle Texte, die Namen Jaro und Tove, Gewichte
 
 Test: `sicherung.test.mjs`, `sicherung-browser.cjs`.
 
+## 188 · Knopf „Szene (18+)“ nur für admin_dev (29.12.2026, Autor 08:03)
 
-## Autorentscheidungen 28.12.2026 – NPC Encounter / Equipment #454 (Korrektur)
+- Der Knopf „Szene (18+)“ im Bereich Geschichte erscheint nur noch beim Helden `admin_dev`. Reifer Modus und eingeschalteter Erzähler bleiben zusätzlich nötig. Auch der Auslöser dahinter ist für andere Helden gesperrt.
+- Unverändert: die Einstellungen im Menü „Held“, die Übergabe aus Antwortknöpfen und freiem Text, laufende Szenen und alle Schutzfilter.
+
+Test: `fsk-ai-horde-browser.cjs`.
+
+## 187 · Gegenstandsbilder im Rucksack 15 % kleiner (29.12.2026, Autor 08:19)
+
+- Die Bilder der Gegenstände sind im Rucksack 15 % kleiner: im Gitter, auf dem Boden und beim Ziehen, im feinen wie im alten Kleid. Felder, Goldrahmen, Formen und Bedienung bleiben gleich groß.
+- Der gemalte Hintergrund der Bilder läuft am Rand weich aus, damit im Rahmen kein zweites Kästchen zu sehen ist (selbst festgelegt, bitte prüfen).
+
+Test: `rucksack-browser.cjs`.
+
+## 189 · Autorentscheidungen 28.12.2026 – NPC Encounter / Equipment #454 (Korrektur)
 - Einheitliche Handregel bei alten/neuen Zweihandwaffen, Held und NPC, Kriegshammer eingeschlossen; alte Spielstände behalten alle Gegenstände. Bei Konflikt verständlicher Ablegehinweis.
 - Echo Kriegstitan: mindestens Stärke 18, darunter ruht es; nur Zweihand-Nahkampfwaffen können einhändig mit Schild geführt werden. Native Echo-Struktur, Fundort/Seltenheit/Bild offen, kein Beutedrop.
 - Nur Spezialgeschosse zählen beim Helden. Gewöhnliche Pfeile, Bolzen, Runenkugeln wie bisher endlos, gewöhnliche Beute ohne units. NPC zählen intern, Jäger-Köcher unverändert. Autolader zunächst NPC-exklusiv; Held ohne Nachladen.
