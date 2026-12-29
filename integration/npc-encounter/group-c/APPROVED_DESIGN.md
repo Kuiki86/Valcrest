@@ -67,7 +67,7 @@ Auf Stufe 1 hat der Bannmagier 17 LP, 26 Mana, Bewegung 3 und RK 1 ohne Ausrüst
 | Kontermagier | 30 % | ja | ja | ja | ja | ja | – |
 | Schildhüter | 20 % | ja | ja | ja | – | – | – |
 | Nullwächter | 15 % | ja | ja | ja | – | – | ja |
-| Inquisitor | nur Sonderbegegnung | ja | ja | ja | ja | – | – |
+| Inquisitor | ortsabhängig, siehe unten | ja | ja | ja | ja | – | – |
 
 Der Arkane Schild gibt 2W6 Schildpunkte für 2 Mana. Kraftstoß verursacht 2W6 Arkanschaden und Rückstoß für 2 Mana. Gezielter Bann entfernt nach den üblichen Bannregeln einen zulässigen Effekt für 10 Mana. Gegenzauber unterbricht, Sphärenkonter reflektiert einen geeigneten elementaren Fernangriff. Beide kosten auf Rang I jeweils 11 Mana. Arkane Nullzone unterdrückt Magie auf 3×3 Feldern für drei Runden und kostet 8 Mana auf Rang I. Rang, Reichweite, Sicht, Stärkegrenze, Widerstand, Vorbereitung, Reservierung und Reaktionsbudget bleiben verbindlich.
 
@@ -75,13 +75,21 @@ Der Arkane Schild gibt 2W6 Schildpunkte für 2 Mana. Kraftstoß verursacht 2W6 A
 - **Kontermagier – Magische Vorahnung.** Bereitet sich auf Zauberwirker vor. +2 auf Gegenzauber- und Sphärenkonterproben.
 - **Schildhüter – Verdichteter Äther.** Schützt sich früh und hält Abstand. Ein selbst gewirkter Arkaner Schild gewährt 2 zusätzliche Schildpunkte.
 - **Nullwächter – Magische Leere.** Nähert sich Zauberwirkern und meidet verbündete Magier beim Platzieren. Die eigene Nullzone unterdrückt auch seine Magie. In ihr verursacht er +2 physischen Nahkampfschaden.
-- **Inquisitor – Ketzerjäger.** Ausschließlich ausdrücklich zugewiesene Sonderbegegnungen, weiterhin Normalgegner. +2 auf Gegenzauberproben gegen Nekromantie, Blutmagie, Eldritch und Dunkle Künste. Die Schule des eingehenden Zaubers entscheidet. Kein allgemeiner Schadensbonus. Ein besonderer Ort allein löst keinen Inquisitor aus.
+- **Inquisitor – Ketzerjäger.** Normalgegner mit eigener Auswahlregel. +2 auf Gegenzauberproben gegen Nekromantie, Blutmagie, Eldritch und Dunkle Künste. Die Schule des eingehenden Zaubers entscheidet. Kein allgemeiner Schadensbonus.
 
 Keine Kontervorbereitung gegen rein physische Gegner. Einsatz im Arkanum, in der Verbotenen Bibliothek, in magischen Gefängnissen, gesicherten Archiven und Schatzkammern, bei Gefangenentransporten und in Magierjägergruppen. 35 % auf genau einen tatsächlich mitgeführten Ausrüstungsgegenstand, Kupfer bis Silber und separat 3 % Echo Arkanwall. Das Echo gewährt zum Kampfbeginn 8 Schildpunkte und 30 % Widerstand gegen Arkanschaden.
 
-### Inquisitor · Sonderbegegnungen
+### Inquisitor · Tempelbezirk und Kirchenbegegnungen
 
-Der Inquisitor ist bevorzugt im Kirchenbezirk um den Tempel der Zwölf (Orts-ID tempel) und bei kirchlichen Begegnungen anzutreffen. Die Begegnung muss die Sondervariante ausdrücklich anfordern. Die Herkunft und die Ausrüstung des Helden lösen keine Begegnung aus.
+Sobald ein neuer Bannmagier im Kirchenbezirk um den Tempel der Zwölf (Orts-ID tempel) oder bei einer Kirchenbegegnung ausgewählt wird, wird er mit 20 % Wahrscheinlichkeit zum Inquisitor. Das gilt pro Bannmagier und erzeugt keinen zusätzlichen Gegner. Treffen beide Bedingungen zu, bleibt es bei 20 %. Außerhalb beider Bedingungen erscheinen Inquisitoren nur auf ausdrückliche Zuweisung einer Sonderbegegnung. Bereits festgelegte Gegner behalten ihre Variante.
+
+| Variante | W100 bei Kirchenbegegnung oder im Tempelbezirk | Dort | Sonst bei Zufallsauswahl |
+|---|---|---:|---:|
+| Inquisitor | 1–20 | 20 % | 0 % |
+| Bannbrecher | 21–48 | 28 % | 35 % |
+| Kontermagier | 49–72 | 24 % | 30 % |
+| Schildhüter | 73–88 | 16 % | 20 % |
+| Nullwächter | 89–100 | 12 % | 15 % |
 
 Er erbt die Grundwerte des Bannmagiers mit STR 14 statt 8, die Bannmagierrobe, die Trankchancen und die regulären Beuteregeln. Die einzige Hauptwaffe ist das Langschwert (1W8 physisch, STR). Die normale Waffenwahl entfällt vollständig. Der Inquisitor benutzt die Klingenfähigkeiten mit seinen eigenen Ressourcen.
 

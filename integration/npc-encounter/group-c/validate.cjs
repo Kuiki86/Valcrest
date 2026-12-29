@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const {families,tier,runtimeReady}=require('./variants.json');
 const {variants:portraits}=require('./portrait-manifest.json');
-const {plan,reactionBonus}=require('./selection.cjs');
+const {plan,reactionBonus,choiceRecord,restoreChoice}=require('./selection.cjs');
 const expected = Array.from({length:10},(_,i)=>'NPC-0'+(19+i));
 assert.deepEqual(families.map(f=>f.id),expected);
 assert.equal(tier,'normal');
@@ -16,7 +16,8 @@ for (const f of families) {
   weights(f.variants);
   if (f.weaponPlan) weights(f.weaponPlan);
   for(const s of f.specialVariants||[]) {
-    assert.equal(s.specialEncounterOnly,true);
+    assert.equal(s.encounterRule.explicitSpecialAllowed,true);
+    assert.equal(s.encounterRule.chancePct,20);
     assert.ok(!Object.hasOwn(s,'weight'));
     weights(s.weaponPlan);
   }
@@ -27,7 +28,7 @@ for (const f of families) {
   }
   const distribution=new Map();
   for(let roll=1;roll<=100;roll++) {
-    const p=plan(f.id,{variantRoll:roll,weaponRoll:roll,district:'tempel',church:true});
+    const p=plan(f.id,{variantRoll:roll,weaponRoll:roll,district:'hafen',church:false});
     assert.equal(p.runtimeReady,false);
     distribution.set(p.variantId,(distribution.get(p.variantId)||0)+1);
   }
@@ -36,6 +37,38 @@ for (const f of families) {
 assert.equal(ids.size,42);
 assert.equal(Object.keys(portraits).length,42);
 const specialId='NPC-028-INQUISITOR', family='NPC-028';
+const regularIds=families.at(-1).variants.map(v=>v.id);
+const cases=[
+  [{district:'tempel'},true],
+  [{district:'hafen',churchEncounter:true},true],
+  [{faction:'Kirche der Zwölf'},true],
+  [{district:'tempel',church:true,churchEncounter:true,faction:'Kirche der Zwölf'},true],
+  [{district:'hafen',churchEncounter:'true',faction:'Händlerbund'},false]
+];
+for(const [context,eligible] of cases){
+  const counts=new Map();
+  for(let roll=1;roll<=100;roll++){
+    const p=plan(family,{...context,variantRoll:roll,weaponRoll:1});
+    counts.set(p.variantId,(counts.get(p.variantId)||0)+1);
+    assert.equal(p.variantId===specialId,eligible && roll<=20);
+    const saved=JSON.parse(JSON.stringify(choiceRecord(p)));
+    assert.deepEqual(restoreChoice(saved),p);
+    if(p.variantId===specialId){
+      assert.equal(p.weapon.id,'langschwert');
+      assert.equal(restoreChoice({...saved,weapon:{id:'stab',weight:30}}),null);
+    }
+    for(const f of families.slice(0,-1)){
+      const other=plan(f.id,{...context,variantRoll:roll,weaponRoll:1});
+      assert.deepEqual(other,plan(f.id,{variantRoll:roll,weaponRoll:1}));
+    }
+  }
+  assert.deepEqual([specialId,...regularIds].map(k=>counts.get(k)||0),
+    eligible?[20,28,24,16,12]:[0,35,30,20,15]);
+}
+for(const variantRoll of [0,101,-1,20.5,undefined]) {
+  assert.equal(plan(family,{district:'tempel',weaponRoll:1,variantRoll}),null);
+}
+assert.equal(restoreChoice({familyId:family,variantId:'unknown',weapon:null}),null);
 const options={specialId,specialEncounter:true,weaponRoll:1};
 for(const bad of [{specialEncounter:false},{specialEncounter:'true'},{specialId:'NPC-028-UNKNOWN'},{weaponRoll:0},{weaponRoll:101}])
   assert.equal(plan(family,{...options,...bad}),null);
@@ -63,4 +96,5 @@ for(const v of families.at(-1).variants) {
 }
 iq.spells.length=0;
 assert.equal(plan(family,options).spells.length,7);
+console.log('500 context rolls and choice roundtrips. 20% in temple or church encounters, 0% outside.');
 console.log('10 families, 41 regular variants, one special Inquisitor. 1000 regular rolls and 100 special weapon rolls verified.');

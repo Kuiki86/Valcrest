@@ -875,7 +875,6 @@
         {
           "id": "NPC-028-INQUISITOR",
           "name": "Inquisitor",
-          "specialEncounterOnly": true,
           "spells": [
             "arkanschild",
             "kraftstoss",
@@ -935,6 +934,13 @@
             "segensklinge": 1,
             "heiligeslicht": 2,
             "heiligfeuer": 3
+          },
+          "encounterRule": {
+            "chancePct": 20,
+            "district": "tempel",
+            "churchEncounter": true,
+            "faction": "Kirche der Zwölf",
+            "explicitSpecialAllowed": true
           }
         }
       ],

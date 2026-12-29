@@ -62,3 +62,7 @@ Maßgeblich für den aktuellen Stand ist APPROVED_DESIGN.md. Ältere offene Punk
 Autor: „Inqiisitor vor allen
 M im tempelbezirk oder kirchen encountern. Soll auch guter schwertkämpfer sein und lichtmagie nutzen dürfen“
 Autor zur konkreten Ausgestaltung: „Ja, das Schwertprofil und alle drei Lichtzauber übernehmen“. Die Sondervariante hat STR 14 und trägt immer ein Langschwert. Sie kennt Bindender Schnitt, Riposte, Segensklinge, Heiliges Licht und Heiliges Feuer zusätzlich zum zuvor bestätigten Repertoire. Der Kirchenbezirk (tempel) und Kirchenbegegnungen haben Vorrang bei der Platzierung. Ausschließlich Sonderbegegnungen, keine zusätzliche Zufallschance und keine Änderung der übrigen Bannmagier.
+
+### Aktuelle Auswahlregel · ersetzt die Beschränkung auf rein manuelle Begegnungen
+Autor: „Bei kirchen enounter und im templebezirk soll mit 20% wkeit ein bannmagier zum onquisitor werden“
+Bei jeder neu bestimmten Bannmagier-Instanz im Kirchenbezirk oder in einem Kirchenencounter gilt einmalig eine Chance von 20 %. Überschneidungen haben keinen zusätzlichen Wurf. Außerhalb beider Bedingungen bleibt nur die ausdrücklich vorgegebene Sonderbegegnung. Bereits gewählte Varianten werden beim Laden beibehalten.

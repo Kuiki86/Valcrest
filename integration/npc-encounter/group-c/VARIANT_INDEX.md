@@ -1,6 +1,6 @@
 # Gruppe C · Varianten der Normalgegner
 
-Die Prozentwerte beziehen sich auf die jeweilige Familie. Sonderbegegnungen werden separat zugewiesen.
+Die Prozentwerte beziehen sich auf die jeweilige Familie. Bei NPC-028 sind die regulären Anteile bedingt. Im Tempelbezirk oder bei Kirchenbegegnungen ergeben sich absolut 28/24/16/12 % plus 20 % Inquisitor.
 
 | Familie | ID | Variante | Auswahl |
 |---|---|---|---|
@@ -45,4 +45,4 @@ Die Prozentwerte beziehen sich auf die jeweilige Familie. Sonderbegegnungen werd
 | Bannmagier | NPC-028-KONTERMAGIER | Kontermagier | 30 % |
 | Bannmagier | NPC-028-SCHILDHUETER | Schildhüter | 20 % |
 | Bannmagier | NPC-028-NULLWAECHTER | Nullwächter | 15 % |
-| Bannmagier | NPC-028-INQUISITOR | Inquisitor | Nur Sonderbegegnungen |
+| Bannmagier | NPC-028-INQUISITOR | Inquisitor | 20 % bei Kirche oder Tempelbezirk, sonst nur ausdrücklich gesetzt |

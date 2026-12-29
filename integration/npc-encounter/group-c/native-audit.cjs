@@ -2,7 +2,7 @@
 // Detached read-only design audit. Never enter combat with the draft profiles.
 const assert=require('node:assert/strict'),path=require('node:path');
 const h=require(path.resolve(process.argv[2],'tests/helpers/host.cjs'));
-const g=h.load(['C','H','newGame','startCombat','CORES','ECHO','IT','makeItem','npcGearInit','npcGearValid','mkEnemy','rkVon','DIST','FORB','WSIG','WMW','npcGearHands','spellcraftCombatEngines']);
+const g=h.load(['C','H','newGame','startCombat','CORES','ECHO','IT','makeItem','npcGearInit','npcGearValid','mkEnemy','rkVon','DIST','FACTIONS','FORB','WSIG','WMW','npcGearHands','spellcraftCombatEngines']);
 h.combat(g);
 const {families,runtimeReady,tier}=require('./variants.json');
 assert.equal(runtimeReady,false);assert.equal(tier,'normal');
@@ -63,6 +63,8 @@ for(const w of blood.weaponPlan){
 }
 const bann=families.find(f=>f.id==='NPC-028'),inq=bann.specialVariants[0];
 assert.deepEqual(inq.passive.schools,g.FORB);
+assert.ok(g.FACTIONS.includes(inq.encounterRule.faction));
+assert.equal(inq.encounterRule.district,inq.preferredDistrict);
 assert.equal(g.DIST[inq.preferredDistrict].n,'Kirchenbezirk');
 assert.equal(g.ECHO[bann.echo.id][0],'Arkanwall');
 assert.equal(g.ECHO[bann.echo.id][2].shieldStart,8);
