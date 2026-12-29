@@ -1155,7 +1155,7 @@ function foeImg(e){const n=String(e.name||'');if(e.krampus&&IMGS.has('exp_com_00
  }if(e.tier==='normal'&&!e.boss&&e.npcProfile?.familyId==='NPC-029'&&typeof npcV==='function'){
  const v=npcV(e),slot=e.npcZ?.portrait;
  if(v&&v.k===e.npcProfile.variante&&['m1','m2','w1','w2'].includes(slot))return 'img/npc/029/'+v.k.toLowerCase()+'_'+slot+'.webp';
- }return imgUrl('gegner_'+slug(n))||(e.boss&&BOSSDEF[e.boss]&&imgUrl('gegner_'+slug(BOSSDEF[e.boss].n)))||(()=>{for(const[k,rx]of GTYPES)if(rx.test(n)){const u=foeGesicht(k,n,e);if(u)return u}return null})()||imgUrl('gegner_'+e.el)}
+ }return imgUrl('gegner_'+slug(n))||(e.boss&&BOSSDEF[e.boss]&&imgUrl('gegner_'+slug(BOSSDEF[e.boss].n)))||(()=>{for(const[k,rx]of GTYPES)if(rx.test(n)){const u=foeGesicht(k,n,e);if(u)return u}return null})()||imgUrl('gegner_'+e.el)||imgUrl('gegner_phys')}
 function bossKey(e,tier){const n=String(e.name||'');for(const k in BOSSDEF){const B=BOSSDEF[k];if(B.rx.test(n)&&(!B.needBoss||tier==='boss'))return k}return null}
 function bossSummon(e,name,lvl,frac){const c=C();if(c.en.length>=7)return;const s=mkEnemy({name,tier:'normal',element:e.el,level:lvl});s.max=s.hp=Math.ceil(s.max*(frac||1));s.summon=1;s.role=null;s.boss=null;c.en.push(s);gCombat2EnemyHighlight(c,e,'reinforce','power',e.el,'Verstärkung',s.name);clog(`✦ ${name} stürzt sich in den Kampf!`);return s}
 // NPC Encounter Gruppe B: exakte Profilnamen, keine mehrdeutigen Varianten.
