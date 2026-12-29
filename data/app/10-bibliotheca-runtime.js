@@ -2,24 +2,94 @@
    Books are offered only while the scene is inside a registered, accessible
    place. Opening a title is read-only: it does not award XP or unlock content. */
 const VC_BIBLIOTHECA_PLACEMENTS=Object.freeze({
- "ARK-053":["book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte"],
- "KRH-010":["book-chronica-magorum.02-die-magierin-die-niemals-siegte"],
+ "ARK-104":["book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte"],
+ "STE-004":["book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte"],
+ "GIL-104":["book-chronica-magorum.02-die-magierin-die-niemals-siegte"],
+ "GIL-105":["book-chronica-magorum.02-die-magierin-die-niemals-siegte"],
+ "KRH-104":["book-chronica-magorum.03-der-k-nig-aus-asche","book-chronica-obscura.chronica-obscura-ii-der-krieg-der-sieben-magier"],
  "KRH-019":["book-chronica-magorum.03-der-k-nig-aus-asche","book-chronica-obscura.chronica-obscura-ii-der-krieg-der-sieben-magier"],
- "ARK-017":["book-chronica-magorum.04-jenseits-der-bekannten-welt","book-chronica-magorum.10-der-erste-magier"],
- "ARK-029":["book-chronica-magorum.05-der-dieb-des-donners"],
- "STE-019":["book-chronica-magorum.06-der-garten-der-tausend-jahre"],
+ "ARK-103":["book-chronica-magorum.04-jenseits-der-bekannten-welt"],
+ "HAF-034":["book-chronica-magorum.04-jenseits-der-bekannten-welt","book-chronica-obscura.chronica-obscura-vi-das-k-nigreich-hinter-dem-nebel"],
+ "GIL-102":["book-chronica-magorum.05-der-dieb-des-donners"],
+ "MES-005":["book-chronica-magorum.05-der-dieb-des-donners"],
+ "STE-109":["book-chronica-magorum.06-der-garten-der-tausend-jahre"],
+ "KRH-023":["book-chronica-magorum.06-der-garten-der-tausend-jahre"],
  "GIL-014":["book-chronica-magorum.07-das-gold-der-narren"],
- "ARK-037":["book-chronica-magorum.08-die-blinde-seherin"],
+ "GIL-016":["book-chronica-magorum.07-das-gold-der-narren"],
+ "GIL-040":["book-chronica-magorum.07-das-gold-der-narren","book-chronica-obscura.chronica-obscura-vi-das-k-nigreich-hinter-dem-nebel","book-herbarium-valcrestis.02-flora-silvestris","book-bestiarium-valcrestis.01-bestiae-silvestres"],
+ "ARK-037":["book-chronica-magorum.08-die-blinde-seherin","book-chronica-obscura.chronica-obscura-ix-der-stern-unter-der-erde"],
+ "KIR-023":["book-chronica-magorum.08-die-blinde-seherin","book-chronica-obscura.chronica-obscura-vii-die-kathedrale-ohne-gott"],
+ "STE-107":["book-chronica-magorum.09-der-baumeister-der-unendlichkeit"],
  "STE-032":["book-chronica-magorum.09-der-baumeister-der-unendlichkeit"],
- "STE-033":["book-chronica-obscura.chronica-obscura-i-die-stadt-unter-der-stadt"],
- "ARK-054":["book-liber-prohibitus.01-jenseits-des-letzten-atemzugs","book-liber-prohibitus.02-die-gestohlene-stunde","book-liber-prohibitus.03-der-magier-ohne-schatten","book-liber-prohibitus.04-das-schweigen-der-sph-ren","book-liber-prohibitus.05-die-dreizehnte-rune","book-liber-prohibitus.06-briefe-an-eine-tote","book-liber-prohibitus.07-der-name-den-niemand-sprach","book-liber-prohibitus.08-das-schweigen-der-zw-lf","book-liber-prohibitus.09-die-nacht-der-zerbrochenen-siegel","book-liber-prohibitus.10-die-anklage-des-severin-veyr"]
+ "STE-016":["book-chronica-magorum.02-die-magierin-die-niemals-siegte","book-chronica-magorum.06-der-garten-der-tausend-jahre","book-chronica-magorum.09-der-baumeister-der-unendlichkeit","book-chronica-obscura.chronica-obscura-iv-die-stunde-die-niemals-endete","book-herbarium-valcrestis.01-herba-medicinalis"],
+ "ARK-017":["book-chronica-magorum.10-der-erste-magier"],
+ "ARK-013":["book-chronica-magorum.10-der-erste-magier"],
+ "ARK-054":["book-liber-prohibitus.01-jenseits-des-letzten-atemzugs","book-liber-prohibitus.02-die-gestohlene-stunde","book-liber-prohibitus.03-der-magier-ohne-schatten","book-liber-prohibitus.04-das-schweigen-der-sph-ren","book-liber-prohibitus.05-die-dreizehnte-rune","book-liber-prohibitus.06-briefe-an-eine-tote","book-liber-prohibitus.07-der-name-den-niemand-sprach","book-liber-prohibitus.08-das-schweigen-der-zw-lf","book-liber-prohibitus.09-die-nacht-der-zerbrochenen-siegel","book-liber-prohibitus.10-die-anklage-des-severin-veyr"],
+ "STE-110":["book-chronica-obscura.chronica-obscura-i-die-stadt-unter-der-stadt"],
+ "TIE-030":["book-chronica-obscura.chronica-obscura-i-die-stadt-unter-der-stadt","book-chronica-obscura.chronica-obscura-ix-der-stern-unter-der-erde"],
+ "KIR-031":["book-chronica-obscura.chronica-obscura-iii-das-kloster-der-vergessenen-namen"],
+ "KIR-036":["book-chronica-obscura.chronica-obscura-iii-das-kloster-der-vergessenen-namen"],
+ "ARK-009":["book-chronica-obscura.chronica-obscura-iii-das-kloster-der-vergessenen-namen"],
+ "MES-016":["book-chronica-obscura.chronica-obscura-iv-die-stunde-die-niemals-endete"],
+ "GOS-024":["book-chronica-obscura.chronica-obscura-v-die-pfeife-im-nebel"],
+ "GOS-013":["book-chronica-obscura.chronica-obscura-v-die-pfeife-im-nebel"],
+ "STE-027":["book-chronica-obscura.chronica-obscura-v-die-pfeife-im-nebel"],
+ "GIL-029":["book-chronica-obscura.chronica-obscura-v-die-pfeife-im-nebel"],
+ "GIL-023":["book-chronica-obscura.chronica-obscura-vi-das-k-nigreich-hinter-dem-nebel"],
+ "HAF-030":["book-chronica-obscura.chronica-obscura-vi-das-k-nigreich-hinter-dem-nebel"],
+ "ARK-055":["book-chronica-obscura.chronica-obscura-vi-das-k-nigreich-hinter-dem-nebel"],
+ "KIR-030":["book-chronica-obscura.chronica-obscura-vii-die-kathedrale-ohne-gott"],
+ "MES-015":["book-chronica-obscura.chronica-obscura-vii-die-kathedrale-ohne-gott"],
+ "ARK-045":["book-chronica-obscura.chronica-obscura-viii-der-spiegel-der-ungelebten-leben"],
+ "ARK-049":["book-chronica-obscura.chronica-obscura-viii-der-spiegel-der-ungelebten-leben"],
+ "ARK-008":["book-chronica-obscura.chronica-obscura-viii-der-spiegel-der-ungelebten-leben"],
+ "ARK-033":["book-chronica-obscura.chronica-obscura-ix-der-stern-unter-der-erde"],
+ "TIE-019":["book-chronica-obscura.chronica-obscura-ix-der-stern-unter-der-erde"],
+ "ARK-020":["book-chronica-obscura.chronica-obscura-x-die-chronik-der-ungeschriebenen-dinge"],
+ "ARK-014":["book-chronica-obscura.chronica-obscura-x-die-chronik-der-ungeschriebenen-dinge"],
+ "GIL-019":["book-chronica-obscura.chronica-obscura-x-die-chronik-der-ungeschriebenen-dinge"],
+ "GIL-004":["book-herbarium-valcrestis.01-herba-medicinalis","book-herbarium-valcrestis.02-flora-silvestris","book-herbarium-valcrestis.03-radices-et-fungi","book-herbarium-valcrestis.04-flora-aquatica","book-herbarium-valcrestis.05-flora-extremis","book-herbarium-valcrestis.06-herba-arcana","book-herbarium-valcrestis.07-catalysatores","book-herbarium-valcrestis.08-flora-venenata","book-herbarium-valcrestis.09-flora-obscura","book-herbarium-valcrestis.10-hortus-alchemicus"],
+ "GIL-028":["book-herbarium-valcrestis.01-herba-medicinalis","book-herbarium-valcrestis.02-flora-silvestris","book-herbarium-valcrestis.03-radices-et-fungi","book-herbarium-valcrestis.04-flora-aquatica","book-herbarium-valcrestis.05-flora-extremis","book-herbarium-valcrestis.06-herba-arcana","book-herbarium-valcrestis.07-catalysatores","book-herbarium-valcrestis.08-flora-venenata","book-herbarium-valcrestis.09-flora-obscura","book-herbarium-valcrestis.10-hortus-alchemicus"],
+ "ARK-022":["book-herbarium-valcrestis.01-herba-medicinalis","book-herbarium-valcrestis.02-flora-silvestris","book-herbarium-valcrestis.03-radices-et-fungi","book-herbarium-valcrestis.04-flora-aquatica","book-herbarium-valcrestis.05-flora-extremis","book-herbarium-valcrestis.06-herba-arcana","book-herbarium-valcrestis.07-catalysatores","book-herbarium-valcrestis.08-flora-venenata","book-herbarium-valcrestis.09-flora-obscura","book-herbarium-valcrestis.10-hortus-alchemicus"],
+ "ARK-051":["book-herbarium-valcrestis.01-herba-medicinalis","book-herbarium-valcrestis.08-flora-venenata"],
+ "KIR-010":["book-herbarium-valcrestis.01-herba-medicinalis","book-herbarium-valcrestis.08-flora-venenata"],
+ "GOS-042":["book-herbarium-valcrestis.01-herba-medicinalis","book-herbarium-valcrestis.08-flora-venenata"],
+ "STE-023":["book-herbarium-valcrestis.01-herba-medicinalis"],
+ "KIR-014":["book-herbarium-valcrestis.01-herba-medicinalis","book-herbarium-valcrestis.10-hortus-alchemicus"],
+ "HAI-011":["book-herbarium-valcrestis.01-herba-medicinalis","book-herbarium-valcrestis.02-flora-silvestris","book-herbarium-valcrestis.03-radices-et-fungi","book-herbarium-valcrestis.10-hortus-alchemicus"],
+ "HAI-024":["book-herbarium-valcrestis.02-flora-silvestris","book-herbarium-valcrestis.03-radices-et-fungi","book-herbarium-valcrestis.08-flora-venenata"],
+ "TIE-024":["book-herbarium-valcrestis.03-radices-et-fungi"],
+ "HAF-037":["book-herbarium-valcrestis.04-flora-aquatica"],
+ "ARK-058":["book-herbarium-valcrestis.04-flora-aquatica"],
+ "KIR-035":["book-herbarium-valcrestis.04-flora-aquatica"],
+ "HAI-013":["book-herbarium-valcrestis.04-flora-aquatica"],
+ "KRH-035":["book-herbarium-valcrestis.05-flora-extremis"],
+ "HAF-046":["book-herbarium-valcrestis.05-flora-extremis"],
+ "HAI-022":["book-herbarium-valcrestis.06-herba-arcana","book-herbarium-valcrestis.09-flora-obscura"],
+ "ARK-059":["book-herbarium-valcrestis.06-herba-arcana","book-herbarium-valcrestis.10-hortus-alchemicus"],
+ "ARK-063":["book-herbarium-valcrestis.06-herba-arcana"],
+ "ARK-031":["book-herbarium-valcrestis.07-catalysatores"],
+ "ARK-003":["book-herbarium-valcrestis.07-catalysatores"],
+ "GIL-041":["book-herbarium-valcrestis.07-catalysatores"],
+ "HAF-002":["book-herbarium-valcrestis.08-flora-venenata"],
+ "ARK-060":["book-herbarium-valcrestis.09-flora-obscura"],
+ "GOS-035":["book-herbarium-valcrestis.09-flora-obscura"],
+ "STE-019":["book-herbarium-valcrestis.10-hortus-alchemicus"],
+ "KRH-025":["book-herbarium-valcrestis.10-hortus-alchemicus"],
+ "KRH-024":["book-herbarium-valcrestis.10-hortus-alchemicus"],
+ "HAI-017":["book-herbarium-valcrestis.10-hortus-alchemicus"],
+ "HAI-006":["book-herbarium-valcrestis.10-hortus-alchemicus"],
+ "HAI-014":["book-bestiarium-valcrestis.01-bestiae-silvestres"]
 });
 const VC_BIBLIOTHECA_SERIES=Object.freeze({
  "chronica-magorum":{name:"Chronica Magorum",icon:"📘"},
  "chronica-obscura":{name:"Chronica Obscura",icon:"📜"},
- "liber-prohibitus":{name:"Liber Prohibitus",icon:"🔒"}
+ "liber-prohibitus":{name:"Liber Prohibitus",icon:"🔒"},
+ "herbarium-valcrestis":{name:"Herbarium Valcrestis",icon:"🌿"},
+ "bestiarium-valcrestis":{name:"Bestiarium Valcrestis",icon:"🐾"}
 });
 let vcBibliothecaCache=null;
+function bibliothecaSeries(id){return Object.keys(VC_BIBLIOTHECA_SERIES).find(s=>id.startsWith("book-"+s+"."))||"chronica-magorum"}
 function bibliothecaPlace(){
  if(!S||!S.scene||S.scene.loc!==S.loc||typeof S.scene.ort!=="string"||!S.scene.ort.trim())return null;
  const api=globalThis.ValcrestLocationContext;if(!api)return null;
@@ -32,26 +102,27 @@ function bibliothecaPlace(){
 function bibliothecaTitlesAt(place){
  if(!place)return [];
  const ids=VC_BIBLIOTHECA_PLACEMENTS[place.id]||[];
- if(place.id!=="ARK-054")return ids.map(id=>({id,series:id.startsWith("book-chronica-obscura.")?"chronica-obscura":"chronica-magorum"}));
- // The prohibited list is never projected unless the map registry confirms
- // that the secret ARK-054 place is actually discovered and current.
- if(!S.locationKnowledge?.discovered?.includes("ARK-054"))return [];
- return ids.map(id=>({id,series:"liber-prohibitus"}));
+ if(place.id==="ARK-054"&&!S.locationKnowledge?.discovered?.includes("ARK-054"))return [];
+ return [...new Set(ids)].map(id=>({id,series:bibliothecaSeries(id)}));
 }
 function bibliothecaCanInspect(){const place=bibliothecaPlace();return !!place&&bibliothecaTitlesAt(place).length>0}
 function bibliothecaPrompt(a){
  const place=bibliothecaPlace(),titles=bibliothecaTitlesAt(place);
  if(!place||!titles.length||!/(buch|bücher|band|lesen|lese|schrift|einband|seiten)/i.test(String(a&&(a.say||a.text)||"")))return "";
- return "\n\nBUCHFUND AM AKTUELLEN ORT (Host-Katalog): Der Held betrachtet Bücher in "+place.n+". Verfügbare Titel: "+titles.map(x=>VC_BIBLIOTHECA_SERIES[x.series].name+" · "+x.id).join("; ")+". Erzähle kurz, wie diese Bände am Ort liegen. Keine Inhalte, Folgen, Belohnungen oder Freischaltungen erfinden. Der Spieler kann anschließend über „Bücher ansehen“ ein Piktogramm wählen; nur dort gelistete Bände sind auswählbar.";
+ const names=vcBibliothecaCache?.index?.books||[];
+ return "\n\nBUCHFUND AM AKTUELLEN ORT (Host-Katalog): Der Held fragt nach Büchern in "+place.n+". Angebotene Titel: "+titles.map(x=>{const t=names.find(b=>b.id===x.id);return t?t.title:x.id}).join("; ")+". Erzähle kurz, wie diese Bände am Ort liegen. Keine Inhalte, Folgen, Belohnungen oder Freischaltungen erfinden. Der Spieler kann anschließend über „Bücher ansehen“ ein Piktogramm wählen; nur dort gelistete Bände sind auswählbar.";
 }
-function bibliothecaInspect(){
+async function bibliothecaInspect(){
  const place=bibliothecaPlace(),available=bibliothecaTitlesAt(place);
  if(!place||!available.length){toast("Hier ist kein zugänglicher Buchfund verzeichnet.");return}
+ try{await bibliothecaLoad()}catch(_){toast("Der Buchkatalog konnte nicht geladen werden.");return}
+ if(bibliothecaPlace()?.id!==place.id){toast("Der Fundort hat sich geändert.");return}
  const cards=available.map(x=>{
   const series=VC_BIBLIOTHECA_SERIES[x.series],entry=vcBibliothecaCache?.index?.books?.find(b=>b.id===x.id);
-  const title=entry?.title||({ "book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte":"Der Mann, der den Himmel vermessen wollte" })[x.id]||"Buch";
-  return '<button class="opt" data-a="bookLibraryRead" data-v="'+esc(x.id)+'"><span style="font-size:25px;flex:none" aria-hidden="true">'+series.icon+'</span><span style="flex:1"><b>'+esc(title)+'</b><br><span class="small mute">'+esc(series.name)+' · '+esc(place.n)+'</span></span><span aria-hidden="true">›</span></button>';
+  if(!entry)return "";
+  return '<button class="opt" data-a="bookLibraryRead" data-v="'+esc(x.id)+'"><span style="font-size:25px;flex:none" aria-hidden="true">'+series.icon+'</span><span style="flex:1"><b>'+esc(entry.title)+'</b><br><span class="small mute">'+esc(series.name)+' · '+esc(place.n)+'</span></span><span aria-hidden="true">›</span></button>';
  }).join("");
+ if(!cards){toast("Für diesen Ort sind keine Buchtexte im Katalog vorhanden.");return}
  modal('<h2>📚 Bücher am Fundort</h2><p class="small mute">'+esc(place.n)+' · Wähle einen Band zum Lesen.</p><div class="opts">'+cards+'</div><div class="row" style="margin-top:12px"><button class="ghost" data-a="close">Schließen</button></div>');
 }
 async function bibliothecaLoad(){
@@ -65,7 +136,7 @@ async function bibliothecaLoad(){
    ]);
    if(!ir.ok||!cr.ok)throw Error("BOOK_CATALOG_HTTP");
    const index=await ir.json(),data=await cr.json();
-   if(index.status!=="published"||data.status!=="published"||!Array.isArray(index.books)||index.books.length!==22||!Array.isArray(data.catalog?.titles))throw Error("BOOK_CATALOG_SHAPE");
+   if(index.status!=="published"||data.status!=="published"||!Array.isArray(index.books)||index.books.length!==41||!Array.isArray(data.catalog?.titles)||data.catalog.titles.length!==41)throw Error("BOOK_CATALOG_SHAPE");
    const engine=mod.createBookCatalog(data.catalog),entries=new Map(index.books.map(b=>[b.id,b]));
    return {index,engine,entries};
   })();
@@ -93,5 +164,5 @@ function bibliothecaBookView(q){
  if(q!==U.book||q.owner!==S||q.slot!==U.slot||q.run!==S.persist?.run_id)return back+'<p class="mute">Diese Lektüre ist nicht mehr mit dem aktiven Spielstand verbunden.</p>';
  if(q.loading)return back+'<p role="status">Der Band wird aufgeschlagen …</p>';
  if(q.error||!Array.isArray(q.pages))return back+'<p role="alert">Der Band konnte nicht geladen werden.</p><button class="sm pri" data-a="bookLibraryRead" data-v="'+esc(q.id)+'">Erneut versuchen</button>';
- return back+'<article id="book" class="book"><section class="bcover"><div aria-hidden="true" style="font-size:42px">'+(q.series==="Chronica Obscura"?"📜":q.series==="Liber Prohibitus"?"🔒":"📘")+'</div><h1>'+esc(q.title)+'</h1><p class="bsub">'+esc(q.series)+'</p><p class="small mute">Fundort: '+esc(q.placeName)+' · Lektüre ohne Spielstandbelohnung</p></section><section class="btoc"><h2>Inhalt</h2>'+q.pages.map((p,i)=>'<p>'+esc((p.text.split("\n")[0]||("Seite "+(i+1))).replace(/^#+\s*/,''))+'</p>').join("")+'</section>'+q.pages.map((p,i)=>'<section class="bchap"><h2>Seite '+(i+1)+'</h2>'+manuscriptChapterHtml({text:p.text})+'</section>').join("")+'<p class="bend">~ Ende des Bandes ~</p></article>';
+ return back+'<article id="book" class="book"><section class="bcover"><div aria-hidden="true" style="font-size:42px">'+VC_BIBLIOTHECA_SERIES[bibliothecaSeries(q.id)]?.icon+'</div><h1>'+esc(q.title)+'</h1><p class="bsub">'+esc(q.series)+'</p><p class="small mute">Fundort: '+esc(q.placeName)+' · Lektüre ohne Spielstandbelohnung</p></section><section class="btoc"><h2>Inhalt</h2>'+q.pages.map((p,i)=>'<p>'+esc((p.text.split("\n")[0]||("Seite "+(i+1))).replace(/^#+\s*/,''))+'</p>').join("")+'</section>'+q.pages.map((p,i)=>'<section class="bchap"><h2>Seite '+(i+1)+'</h2>'+manuscriptChapterHtml({text:p.text})+'</section>').join("")+'<p class="bend">~ Ende des Bandes ~</p></article>';
 }
