@@ -1725,7 +1725,7 @@ function manuscriptChapterHtml(c){
   if(/^## /.test(block))return '<h3>'+manuscriptInline(block.slice(3))+'</h3>';
   if(/^> /.test(block))return '<blockquote>'+manuscriptInline(block.replace(/^> /gm,''))+'</blockquote>';
   if(/^1\. /.test(block)&&block.split('\n').every(l=>/^\d+\. /.test(l)))return '<ol>'+block.split('\n').map(l=>'<li>'+manuscriptInline(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
-  // Botanical plate: ![name](URL "caption"), from the author (assets/herbarium) or the Wikimedia image server (see ASSET_LICENSES.md).
+  // Plate in a book: ![name](URL "caption"), from the author (assets/herbarium) or, in the bestiary, the Wikimedia image server (see ASSET_LICENSES.md).
   const plate=block.match(/^!\[([^\]\n]*)\]\((https:\/\/thumb\.wikimedia\.org\/[^"\s]+|assets\/herbarium\/\d\d_\d\d\.webp) "([^"\n]*)"\)$/);
   if(plate)return '<figure class="book-plate'+(plate[2].startsWith('assets/')?' gemalt':'')+'"><img src="'+esc(plate[2])+'" alt="'+esc(plate[1])+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>'+esc(plate[3])+'</figcaption></figure>';
   // Fact lists ("**Licht:** Sonne" lines or a two-column table): one line per fact.

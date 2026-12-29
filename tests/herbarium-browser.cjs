@@ -9,8 +9,7 @@ const HB=n=>'book-herbarium-valcrestis.0'+n;
  try{for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
   const page=await browser.newPage({viewport,serviceWorkers:'block'}),errors=[],plates=new Set();
   page.on('pageerror',e=>errors.push(e.message));
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="500" height="800"><rect width="500" height="800" fill="#dcc9a0"/><circle cx="250" cy="300" r="150" fill="#6a8a4a"/></svg>';
-  await page.route(u=>u.hostname!=='127.0.0.1',r=>{if(!r.request().url().startsWith('https://thumb.wikimedia.org/wikipedia/commons/thumb/'))return r.abort();plates.add(r.request().url());return r.fulfill({contentType:'image/svg+xml',body:svg})});
+  await page.route(u=>u.hostname!=='127.0.0.1',r=>{if(/wikimedia/.test(r.request().url()))plates.add(r.request().url());return r.abort()});
   await page.goto('http://127.0.0.1:8765/index.html');
   await page.evaluate(()=>{tutOpen=()=>{};dm=()=>{};newGame({name:'Test',gender:'w',origin:'gosse',mature:false,look:1,st:{STR:10,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[]});closeModal()});
   const here=(loc,ort)=>page.evaluate(([loc,ort])=>{S.loc=loc;S.scene={loc,ort};return libHere().map(h=>h.b.id).filter(i=>i.includes('herbarium')).map(i=>+i.match(/\.(\d\d)/)[1]).join(' ')},[loc,ort]);
@@ -34,10 +33,10 @@ const HB=n=>'book-herbarium-valcrestis.0'+n;
    }
    assert.equal(seen,16,id+' plates shown');
   }
-  assert(plates.size>=95,'plates requested: '+plates.size);
-  // volumes I and VI and the garden plants are painted by the author and lie in the game itself
-  const own=await page.evaluate(async()=>{const o=[];for(const [v,f] of [['01','01_Herba_Medicinalis'],['06','06_Herba_Arcana']]){const t=await(await fetch('data/books/bibliotheca-valcrestis/texts/herbarium-valcrestis/'+f+'.md')).text(),b=[...t.matchAll(/^## (\d\d) – (.+)$[\s\S]*?^!\[(.*?)\]\((\S+) /gm)];o.push(b.length===16&&b.every(x=>x[2]===x[3]&&x[4]==='assets/herbarium/'+v+'_'+x[1]+'.webp'))}
-   for(const k of PFLANZEN){const d=document.createElement('div');d.innerHTML=ico(k,'#fff',24);const i=d.querySelector('img');await i.decode();o.push(!!MATS[k]&&i.naturalWidth===256)}return o});assert.deepEqual(own,Array(8).fill(true));
+  assert.deepEqual([...plates],[],'every plate lies in the game itself');
+  // all volumes and the garden plants are painted by the author; every plant has the plate with its own number
+  const own=await page.evaluate(async()=>{const o=[];for(const f of ['01_Herba_Medicinalis','02_Flora_Silvestris','03_Radices_et_Fungi','04_Flora_Aquatica','05_Flora_Extremis','06_Herba_Arcana','07_Catalysatores','08_Flora_Venenata','09_Flora_Obscura','10_Hortus_Alchemicus']){const t=await(await fetch('data/books/bibliotheca-valcrestis/texts/herbarium-valcrestis/'+f+'.md')).text(),b=[...t.matchAll(/^## (\d\d) – (.+)$[\s\S]*?^!\[(.*?)\]\((\S+) /gm)];o.push(b.length===16&&b.every(x=>x[2]===x[3]&&x[4]==='assets/herbarium/'+f.slice(0,2)+'_'+x[1]+'.webp'))}
+   for(const k of PFLANZEN){const d=document.createElement('div');d.innerHTML=ico(k,'#fff',24);const i=d.querySelector('img');await i.decode();o.push(!!MATS[k]&&i.naturalWidth===256)}return o});assert.deepEqual(own,Array(16).fill(true));
   assert.deepEqual(errors,[]);await page.close();
  }
  console.log('Herbarium I–X: Fundorte, 160 Tafeln, Merkmalslisten, kein Bild angeschnitten');

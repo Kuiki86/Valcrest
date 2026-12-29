@@ -12,7 +12,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Atropa belladonna*
 
-![Tollkirsche](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Atropa_belladonna_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-018.jpg/330px-Atropa_belladonna_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-018.jpg "Tafel nach Köhler, 1887")
+![Tollkirsche](assets/herbarium/08_01.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -36,7 +36,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Aconitum napellus*
 
-![Eisenhut](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Illustration_Aconitum_napellus0.jpg/500px-Illustration_Aconitum_napellus0.jpg "Tafel nach Thomé, 1885")
+![Eisenhut](assets/herbarium/08_02.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -60,7 +60,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Digitalis purpurea*
 
-![Fingerhut](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Illustration_Digitalis_purpurea0.jpg/500px-Illustration_Digitalis_purpurea0.jpg "Tafel nach Thomé, 1885")
+![Fingerhut](assets/herbarium/08_03.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -84,7 +84,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Colchicum autumnale*
 
-![Herbstzeitlose](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Illustration_Colchicum_autumnale0.jpg/500px-Illustration_Colchicum_autumnale0.jpg "Tafel nach Thomé, 1885")
+![Herbstzeitlose](assets/herbarium/08_04.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -108,7 +108,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Convallaria majalis*
 
-![Maiglöckchen](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Illustration_Convallaria_majalis0.jpg/500px-Illustration_Convallaria_majalis0.jpg "Tafel nach Thomé, 1885")
+![Maiglöckchen](assets/herbarium/08_05.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -132,7 +132,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Taxus baccata*
 
-![Eibe](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Illustration_Taxus_baccata0.jpg/500px-Illustration_Taxus_baccata0.jpg "Tafel nach Thomé, 1885")
+![Eibe](assets/herbarium/08_06.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -156,7 +156,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Daphne mezereum*
 
-![Seidelbast](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Illustration_Daphne_mezereum0.jpg/500px-Illustration_Daphne_mezereum0.jpg "Tafel nach Thomé, 1885")
+![Seidelbast](assets/herbarium/08_07.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -180,7 +180,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Laburnum anagyroides*
 
-![Goldregen](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Afbeeldingen_der_fraaiste,_meest_uitheemsche_boomen_en_heesters_(Plate_97)_(7899822176).jpg/500px-Afbeeldingen_der_fraaiste,_meest_uitheemsche_boomen_en_heesters_(Plate_97)_(7899822176).jpg "Tafel nach Krauss, 1802")
+![Goldregen](assets/herbarium/08_08.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -204,7 +204,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Amanita muscaria*
 
-![Fliegenpilz](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Agaricus_muscarius_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v7.jpg/500px-Agaricus_muscarius_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v7.jpg "Tafel nach Flora Batava")
+![Fliegenpilz](assets/herbarium/08_09.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -228,7 +228,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Amanita phalloides*
 
-![Grüner Knollenblätterpilz](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Bresadola_-_Amanita_phalloides.png/500px-Bresadola_-_Amanita_phalloides.png "Tafel nach Bresadola")
+![Grüner Knollenblätterpilz](assets/herbarium/08_10.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -250,7 +250,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 11 – Natterndorn
 
-![Natterndorn](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Illustration_Berberis_vulgaris0.jpg/500px-Illustration_Berberis_vulgaris0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Berberis vulgaris")
+![Natterndorn](assets/herbarium/08_11.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -272,7 +272,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 12 – Nebelgiftblüte
 
-![Nebelgiftblüte](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Datura_stramonium_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-051.jpg/330px-Datura_stramonium_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-051.jpg "Tafel nach Köhler, 1887 · Vergleichstafel: Datura stramonium")
+![Nebelgiftblüte](assets/herbarium/08_12.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -294,7 +294,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 13 – Schweigekelch
 
-![Schweigekelch](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Illustration_Arum_maculatum0.jpg/500px-Illustration_Arum_maculatum0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Arum maculatum")
+![Schweigekelch](assets/herbarium/08_13.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -316,7 +316,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 14 – Bannsalbei
 
-![Bannsalbei](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Salvia_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-126.jpg/330px-Salvia_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-126.jpg "Tafel nach Köhler, 1887 · Vergleichstafel: Salvia officinalis")
+![Bannsalbei](assets/herbarium/08_14.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -338,7 +338,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 15 – Reinherzblüte
 
-![Reinherzblüte](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Bellis_perennis_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v1.jpg/500px-Bellis_perennis_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v1.jpg "Tafel nach Flora Batava · Vergleichstafel: Bellis perennis")
+![Reinherzblüte](assets/herbarium/08_15.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -360,7 +360,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 16 – Wächterwurz
 
-![Wächterwurz](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Gentiana_lutea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-066.jpg/330px-Gentiana_lutea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-066.jpg "Tafel nach Köhler, 1887 · Vergleichstafel: Gentiana lutea")
+![Wächterwurz](assets/herbarium/08_16.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|

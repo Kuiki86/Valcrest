@@ -12,7 +12,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Althaea officinalis*
 
-![Eibischblatt](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Althaea_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-008.jpg/330px-Althaea_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-008.jpg "Tafel nach Köhler, 1887")
+![Eibischblatt](assets/herbarium/07_01.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -36,7 +36,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Linum usitatissimum*
 
-![Leinsamen](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Linum_usitatissimum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-088.jpg/330px-Linum_usitatissimum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-088.jpg "Tafel nach Köhler, 1887")
+![Leinsamen](assets/herbarium/07_02.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -60,7 +60,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Senegalia senegal*
 
-![Akaziengummi](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Acacia_senegal_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-004.jpg/330px-Acacia_senegal_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-004.jpg "Tafel nach Köhler, 1887")
+![Akaziengummi](assets/herbarium/07_03.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -84,7 +84,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Ceratonia siliqua*
 
-![Johannisbrot](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Illustration_Ceratonia_siliqua0.jpg/500px-Illustration_Ceratonia_siliqua0.jpg "Tafel nach Thomé, 1885")
+![Johannisbrot](assets/herbarium/07_04.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -108,7 +108,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Malus domestica*
 
-![Pektinapfel](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Malus_domestica_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-108.jpg/330px-Malus_domestica_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-108.jpg "Tafel nach Köhler, 1887")
+![Pektinapfel](assets/herbarium/07_05.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -132,7 +132,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Cyamopsis tetragonoloba*
 
-![Guarbohne](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/American_medicinal_plants_(Plate_51)_(6025404227).jpg/500px-American_medicinal_plants_(Plate_51)_(6025404227).jpg "Tafel nach Millspaugh, 1887 · Vergleichstafel: Phaseolus vulgaris")
+![Guarbohne](assets/herbarium/07_06.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -156,7 +156,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Saponaria officinalis*
 
-![Seifenkraut](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Saponaria_officinalis_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v10.jpg/500px-Saponaria_officinalis_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v10.jpg "Tafel nach Flora Batava")
+![Seifenkraut](assets/herbarium/07_07.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -180,7 +180,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Isatis tinctoria*
 
-![Färberwaid](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Isatis_tinctoria_Sturm28.jpg/500px-Isatis_tinctoria_Sturm28.jpg "Tafel nach Sturm, Deutschlands Flora")
+![Färberwaid](assets/herbarium/07_08.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -204,7 +204,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Pinus sylvestris*
 
-![Harzkiefer](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Illustration_Pinus_sylvestris0.jpg/500px-Illustration_Pinus_sylvestris0.jpg "Tafel nach Thomé, 1885")
+![Harzkiefer](assets/herbarium/07_09.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -228,7 +228,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Chondrus crispus*
 
-![Carrageen](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Chondrus_crispus_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-034.jpg/330px-Chondrus_crispus_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-034.jpg "Tafel nach Köhler, 1887")
+![Carrageen](assets/herbarium/07_10.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -252,7 +252,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Gelidium corneum*
 
-![Agaralge](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Gelidium_pulchellum_as_Fucus_corneus_var._pulchellus_in_Turner_1819.jpg/250px-Gelidium_pulchellum_as_Fucus_corneus_var._pulchellus_in_Turner_1819.jpg "Tafel nach Turner, 1819 · Vergleichstafel: Gelidium pulchellum")
+![Agaralge](assets/herbarium/07_11.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -276,7 +276,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Humulus lupulus*
 
-![Hopfen](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Humulus_lupulus_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-072.jpg/330px-Humulus_lupulus_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-072.jpg "Tafel nach Köhler, 1887")
+![Hopfen](assets/herbarium/07_12.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -298,7 +298,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 13 – Zwillingsranke
 
-![Zwillingsranke](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Lonicera_periclymenum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v1.jpg/500px-Lonicera_periclymenum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v1.jpg "Tafel nach Flora Batava · Vergleichstafel: Lonicera periclymenum")
+![Zwillingsranke](assets/herbarium/07_13.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -320,7 +320,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 14 – Gleichgewichtsblüte
 
-![Gleichgewichtsblüte](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Viola_tricolor_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-280.jpg/330px-Viola_tricolor_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-280.jpg "Tafel nach Köhler, 1887 · Vergleichstafel: Viola tricolor")
+![Gleichgewichtsblüte](assets/herbarium/07_14.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -342,7 +342,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 15 – Echowurzel
 
-![Echowurzel](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Geum_urbanum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v1.jpg/500px-Geum_urbanum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v1.jpg "Tafel nach Flora Batava · Vergleichstafel: Geum urbanum")
+![Echowurzel](assets/herbarium/07_15.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -364,7 +364,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 16 – Siegelmoos
 
-![Siegelmoos](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Haeckel_Muscinae.jpg/500px-Haeckel_Muscinae.jpg "Tafel nach Haeckel, 1904 · Vergleichstafel: Laubmoose")
+![Siegelmoos](assets/herbarium/07_16.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
