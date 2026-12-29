@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "scope": "Normal NPC",
+  "fallback": "family portrait; ambiguous names require stable familyId; then existing generic renderer",
+  "ambiguousNames": [
+    "Messerwerfer",
+    "Speerwerfer"
+  ],
+  "families": [
+    {
+      "familyId": "NPC-013",
+      "name": "Bogenschütze",
+      "asset": "img/gegner_typ_bogenschuetze.webp",
+      "key": "typ_bogenschuetze",
+      "newAsset": true,
+      "nameAliases": [
+        "Bogenschütze",
+        "Milizbogenschütze",
+        "Späher",
+        "Kriegsbogenschütze",
+        "Heckenschütze"
+      ],
+      "variants": [
+        {
+          "id": "NPC-013-MILIZ",
+          "sourceVariantId": "MILIZ",
+          "name": "Milizbogenschütze",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-013-SPAEHER",
+          "sourceVariantId": "SPAEHER",
+          "name": "Späher",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-013-KRIEG",
+          "sourceVariantId": "KRIEG",
+          "name": "Kriegsbogenschütze",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-013-HECKE",
+          "sourceVariantId": "HECKE",
+          "name": "Heckenschütze",
+          "portrait": "family"
+        }
+      ]
+    },
+    {
+      "familyId": "NPC-014",
+      "name": "Armbrustschütze",
+      "asset": "img/gegner_typ_armbrustschuetze.webp",
+      "key": "typ_armbrustschuetze",
+      "newAsset": true,
+      "nameAliases": [
+        "Armbrustschütze",
+        "Wacharmbrustschütze",
+        "Söldnerarmbrustschütze",
+        "Hinterhaltschütze",
+        "Schwerer Armbrustschütze"
+      ],
+      "variants": [
+        {
+          "id": "NPC-014-WACHE",
+          "sourceVariantId": "WACHE",
+          "name": "Wacharmbrustschütze",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-014-SOELDNER",
+          "sourceVariantId": "SOELDNER",
+          "name": "Söldnerarmbrustschütze",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-014-HINTERHALT",
+          "sourceVariantId": "HINTERHALT",
+          "name": "Hinterhaltschütze",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-014-SCHWER",
+          "sourceVariantId": "SCHWER",
+          "name": "Schwerer Armbrustschütze",
+          "portrait": "family"
+        }
+      ]
+    },
+    {
+      "familyId": "NPC-015",
+      "name": "Jäger",
+      "asset": "img/gegner_typ_jaeger.webp",
+      "key": "typ_jaeger",
+      "newAsset": true,
+      "nameAliases": [
+        "Jäger",
+        "Waldjäger",
+        "Großwildjäger",
+        "Wilderer",
+        "Tierführer"
+      ],
+      "variants": [
+        {
+          "id": "NPC-015-WALD",
+          "sourceVariantId": "WALD",
+          "name": "Waldjäger",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-015-GROSSWILD",
+          "sourceVariantId": "GROSSWILD",
+          "name": "Großwildjäger",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-015-WILDERER",
+          "sourceVariantId": "WILDERER",
+          "name": "Wilderer",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-015-TIER",
+          "sourceVariantId": "TIER",
+          "name": "Tierführer",
+          "portrait": "family"
+        }
+      ]
+    },
+    {
+      "familyId": "NPC-016",
+      "name": "Hextech-Schütze",
+      "asset": "img/gegner_typ_hextech-schuetze.webp",
+      "key": "typ_hextech-schuetze",
+      "newAsset": true,
+      "nameAliases": [
+        "Hextech-Schütze",
+        "Pyroschütze",
+        "Kryoschütze",
+        "Voltaischer Schütze",
+        "Schattenschütze"
+      ],
+      "variants": [
+        {
+          "id": "NPC-016-PYRO",
+          "sourceVariantId": "PYRO",
+          "name": "Pyroschütze",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-016-KRYO",
+          "sourceVariantId": "KRYO",
+          "name": "Kryoschütze",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-016-VOLT",
+          "sourceVariantId": "VOLT",
+          "name": "Voltaischer Schütze",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-016-SCHATTEN",
+          "sourceVariantId": "SCHATTEN",
+          "name": "Schattenschütze",
+          "portrait": "family"
+        }
+      ]
+    },
+    {
+      "familyId": "NPC-017",
+      "name": "Fallensteller",
+      "asset": "img/gegner_typ_fallensteller.webp",
+      "key": "typ_fallensteller",
+      "newAsset": true,
+      "nameAliases": [
+        "Fallensteller",
+        "Wildnisfallensteller",
+        "Saboteur",
+        "Giftfallensteller",
+        "Mechanischer Fallensteller"
+      ],
+      "variants": [
+        {
+          "id": "NPC-017-WILD",
+          "sourceVariantId": "WILD",
+          "name": "Wildnisfallensteller",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-017-SABOT",
+          "sourceVariantId": "SABOT",
+          "name": "Saboteur",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-017-GIFT",
+          "sourceVariantId": "GIFT",
+          "name": "Giftfallensteller",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-017-MECH",
+          "sourceVariantId": "MECH",
+          "name": "Mechanischer Fallensteller",
+          "portrait": "family"
+        }
+      ]
+    },
+    {
+      "familyId": "NPC-018",
+      "name": "Wurfwaffenkämpfer",
+      "asset": "img/gegner_typ_wurfwaffenkaempfer.webp",
+      "key": "typ_wurfwaffenkaempfer",
+      "newAsset": true,
+      "nameAliases": [
+        "Wurfwaffenkämpfer",
+        "Axtwerfer",
+        "Kampfalchemist"
+      ],
+      "variants": [
+        {
+          "id": "NPC-018-MESSER",
+          "sourceVariantId": "MESSER",
+          "name": "Messerwerfer",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-018-SPEER",
+          "sourceVariantId": "SPEER",
+          "name": "Speerwerfer",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-018-AXT",
+          "sourceVariantId": "AXT",
+          "name": "Axtwerfer",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-018-ALCHEM",
+          "sourceVariantId": "ALCHEM",
+          "name": "Kampfalchemist",
+          "portrait": "family"
+        }
+      ]
+    }
+  ]
+}
