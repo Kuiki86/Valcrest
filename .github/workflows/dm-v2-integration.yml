@@ -90,5 +90,6 @@ jobs:
           node tests/kampf-statt-probe-browser.cjs
           node tests/freitext-schlaf-browser.cjs
           node tests/fsk-ai-horde-browser.cjs
+          VC_ENGINES=chromium node tests/fsk-einschalten-browser.cjs
           node tests/ki-fenster-browser.cjs
           node tests/dm-prompt-order-browser.cjs
