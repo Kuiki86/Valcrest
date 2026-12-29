@@ -9,10 +9,6 @@ const geuebt=sk=>H().skills.includes(sk)||sk===BET&&betHerkunft();
 /* ---- Kleidung: dieselbe Tabelle wie bei der Etikette ---- */
 /** Welcher Anlass gilt, wo der Held gerade ist. Nennt der Spielleiter bei einer Probe einen eigenen (etwa einen Ball), geht der vor. */
 const BET_ANLASS={kronhuegel:'court',hafen:'harbour',arkanum:'academy',tempel:'temple',gildenring:'guild',messing:'guild',steinbezirk:'folk',gosse:'folk',hain:'folk'};
-/** Der Anlass, den der Spielleiter an einer Probe nennt. Er ging bisher beim Einlesen verloren, darum zählte Festkleidung nie. */
-const garAnlass=c=>GARCTX.includes(c?.anlass)?{anlass:c.anlass,pref:clamp(Math.round(num(c.pref)),-1,1)}:{};
-const garCtxAus=c=>c?.anlass?{a:c.anlass,p:c.pref|0,l:S.loc,d:S.day}:null;
-const garMit=(c,f)=>{const alt=U.garCtx;U.garCtx=garCtxAus(c);try{return f()}finally{U.garCtx=alt}};
 const garJetzt=()=>U.garCtx&&U.garCtx.l===S.loc&&U.garCtx.d===S.day?U.garCtx:null;
 const betAnlass=()=>garJetzt()?.a||BET_ANLASS[S.loc];
 /** Sichtbare Festkleidung zählt je nach Anlass von −2 bis +3. Eine Robe im Schleier-Schnitt bringt im 18+-Modus einen Punkt, zusammen höchstens 3. */
