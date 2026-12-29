@@ -120,7 +120,8 @@ async function bibliothecaInspect(){
  const cards=available.map(x=>{
   const series=VC_BIBLIOTHECA_SERIES[x.series],entry=vcBibliothecaCache?.index?.books?.find(b=>b.id===x.id);
   if(!entry)return "";
-  return '<button class="opt" data-a="bookLibraryRead" data-v="'+esc(x.id)+'"><span style="font-size:25px;flex:none" aria-hidden="true">'+series.icon+'</span><span style="flex:1"><b>'+esc(entry.title)+'</b><br><span class="small mute">'+esc(series.name)+' · '+esc(place.n)+'</span></span><span aria-hidden="true">›</span></button>';
+  const icon=entry.art?'<img src="'+esc(entry.art)+'" alt="" width="46" height="46" style="object-fit:cover;border-radius:4px;flex:none" loading="lazy">':'<span style="font-size:25px;flex:none" aria-hidden="true">'+series.icon+'</span>';
+  return '<button class="opt" data-a="bookLibraryRead" data-v="'+esc(x.id)+'">'+icon+'<span style="flex:1"><b>'+esc(entry.title)+'</b><br><span class="small mute">'+esc(series.name)+' · '+esc(place.n)+'</span></span><span aria-hidden="true">›</span></button>';
  }).join("");
  if(!cards){toast("Für diesen Ort sind keine Buchtexte im Katalog vorhanden.");return}
  modal('<h2>📚 Bücher am Fundort</h2><p class="small mute">'+esc(place.n)+' · Wähle einen Band zum Lesen.</p><div class="opts">'+cards+'</div><div class="row" style="margin-top:12px"><button class="ghost" data-a="close">Schließen</button></div>');
@@ -156,7 +157,7 @@ async function bibliothecaRead(id){
   const projected=lib.engine.project({uid:"location-read-"+id,def:id},[]);
   if(!projected||projected.pages.length!==meta.pageCount)throw Error("BOOK_PROJECTION");
   if(S!==owner||U.slot!==slot||S.persist?.run_id!==run||U.book!==q||U.view!=="book")return;
-  q.loading=false;q.title=meta.title;q.series=VC_BIBLIOTHECA_SERIES[meta.series]?.name||meta.series;q.pages=projected.pages;render();
+  q.loading=false;q.title=meta.title;q.series=VC_BIBLIOTHECA_SERIES[meta.series]?.name||meta.series;q.art=meta.art;q.pages=projected.pages;render();
  }catch(e){if(S===owner&&U.book===q&&U.view==="book"){q.loading=false;q.error=true;render()}}
 }
 function bibliothecaBookView(q){
@@ -164,5 +165,5 @@ function bibliothecaBookView(q){
  if(q!==U.book||q.owner!==S||q.slot!==U.slot||q.run!==S.persist?.run_id)return back+'<p class="mute">Diese Lektüre ist nicht mehr mit dem aktiven Spielstand verbunden.</p>';
  if(q.loading)return back+'<p role="status">Der Band wird aufgeschlagen …</p>';
  if(q.error||!Array.isArray(q.pages))return back+'<p role="alert">Der Band konnte nicht geladen werden.</p><button class="sm pri" data-a="bookLibraryRead" data-v="'+esc(q.id)+'">Erneut versuchen</button>';
- return back+'<article id="book" class="book"><section class="bcover"><div aria-hidden="true" style="font-size:42px">'+VC_BIBLIOTHECA_SERIES[bibliothecaSeries(q.id)]?.icon+'</div><h1>'+esc(q.title)+'</h1><p class="bsub">'+esc(q.series)+'</p><p class="small mute">Fundort: '+esc(q.placeName)+' · Lektüre ohne Spielstandbelohnung</p></section><section class="btoc"><h2>Inhalt</h2>'+q.pages.map((p,i)=>'<p>'+esc((p.text.split("\n")[0]||("Seite "+(i+1))).replace(/^#+\s*/,''))+'</p>').join("")+'</section>'+q.pages.map((p,i)=>'<section class="bchap"><h2>Seite '+(i+1)+'</h2>'+manuscriptChapterHtml({text:p.text})+'</section>').join("")+'<p class="bend">~ Ende des Bandes ~</p></article>';
+ return back+'<article id="book" class="book"><section class="bcover"><div aria-hidden="true">'+(q.art?'<img src="'+esc(q.art)+'" alt="" width="160" height="160" style="object-fit:cover;border-radius:6px" loading="lazy">':VC_BIBLIOTHECA_SERIES[bibliothecaSeries(q.id)]?.icon)+'</div><h1>'+esc(q.title)+'</h1><p class="bsub">'+esc(q.series)+'</p><p class="small mute">Fundort: '+esc(q.placeName)+' · Lektüre ohne Spielstandbelohnung</p></section><section class="btoc"><h2>Inhalt</h2>'+q.pages.map((p,i)=>'<p>'+esc((p.text.split("\n")[0]||("Seite "+(i+1))).replace(/^#+\s*/,''))+'</p>').join("")+'</section>'+q.pages.map((p,i)=>'<section class="bchap"><h2>Seite '+(i+1)+'</h2>'+manuscriptChapterHtml({text:p.text})+'</section>').join("")+'<p class="bend">~ Ende des Bandes ~</p></article>';
 }
