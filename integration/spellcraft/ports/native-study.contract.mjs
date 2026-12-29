@@ -116,7 +116,7 @@ test('paid practical study lesson: decision 54 reservation, failure loss, renewe
 
 // Parameterized native qualification for the exact explicit approved catalogue.
 // Ordinary review entries never receive a fabricated native grant or lesson award.
-const nxApproved=require(arc+'/host/nexus-approved-catalog.cjs'),nxModel=require(arc+'/nexus2/model'),nxPlacement=require(arc+'/nexus2/placement');
+const nxApproved=require(arc+'/host/nexus-playable-catalog.cjs'),nxModel=require(arc+'/nexus2/model'),nxPlacement=require(arc+'/nexus2/placement');
 const nativeReport=[];
 const progress=require(arc+'/NEXUS_PROFILE_PROGRESS.json');
 // Every model-qualified core/classic profile with an existing native route
@@ -129,7 +129,7 @@ const candidateProfiles=progress.profiles.filter(row=>!row.stale&&row.allTasksQu
 // the exact native host. Neither the published runtime nor approved data
 // accepts a caller's injected catalogue; approval still follows native CI.
 function candidateHost(profile){
- const approvedPath=require.resolve(arc+'/host/nexus-approved-catalog.cjs'),nativePath=require.resolve('./native-nexus-host');
+ const approvedPath=require.resolve(arc+'/host/nexus-playable-catalog.cjs'),nativePath=require.resolve('./native-nexus-host');
  const approvedModule=require.cache[approvedPath],saved=approvedModule.exports,previous=require.cache[nativePath];
  try{
   approvedModule.exports=Object.freeze({profiles:[profile],puzzle:(id,revision,index,seed)=>{

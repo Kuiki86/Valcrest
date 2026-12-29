@@ -13,7 +13,8 @@ const FUSF={
  dampfstoss:{n:'Dampfschwaden',d:[1,4],cond:'blinded',r:2,muster:'linie',stoss:1},
  leerenblitz:{n:'Leerenriss',d:[1,8],r:2,muster:'x',sog:1},
  blutdornen:{n:'Blutranken',d:[1,4],cond:'bleeding',r:2,muster:'ring',trank:2},
- sternenfall:{n:'Sternsplitter',d:[1,6],r:2,muster:'stern'}};
+ sternenfall:{n:'Sternsplitter',d:[1,6],r:2,muster:'stern'},
+ kochendes_blut:{n:'Brodelndes Blut',d:[1,6],r:2,muster:'kreuz'}};
 const FUSM={x:['zwei Sturzflüge im X',2],kreuz:['zwei Sturzflüge im Kreuz',2],ring:['ein Rundflug, dann der Sturz in die Mitte',1],linie:['ein Tiefflug durch die dichteste Reihe',1],zacken:['zwei Zickzackflüge',2],feld:['ein Tiefflug über neun Felder',1],stern:['drei Sturzflüge im Stern',3]};
 const fusOf=sp=>sp&&!sp.rc11PrismEl&&Object.hasOwn(FUSF,sp.core)?FUSF[sp.core]:null;
 const fusOn=(e,cells)=>eCells(e).some(([a,b])=>cells.some(([x,y])=>a===x&&b===y));

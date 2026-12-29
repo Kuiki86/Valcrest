@@ -2819,7 +2819,7 @@ Test für 201 bis 204: `helfen.test.cjs`, `streit.test.cjs`, `schlag.test.cjs`, 
 - **Waffen schmieden:** nur der Beruf Schmied.
 - **Bosse:** Der Autor und Claude entwerfen sie gemeinsam.
 
-Noch offen: ob das Echo Kriegstitan legendär ist und ob alle Herkünfte in der Arena antreten dürfen.
+- **Echo Kriegstitan** ist legendär, und alle Herkünfte dürfen in der Arena antreten (Autor 18:30: „Ja kriegstitan ist legendär und ja alle dürfen antreten“).
 
 ## 206 · Auftragsbriefe und Stadtschlüssel (29.12.2026, Autor 17:13: „2. Ja 3. Ja“)
 
@@ -2834,3 +2834,15 @@ Noch offen: ob das Echo Kriegstitan legendär ist und ob alle Herkünfte in der 
 Selbst festgelegt (bitte prüfen): 20 % für den Brief, höchstens ein ungelesener, mindestens drei Tage Abstand; 12 % für den Schlüssel; nur Schlösser bis Rang III, also keine Bank und keine Münzprägerei; Lohn nach Stufe.
 
 Test: `beutefunde-browser.cjs`.
+
+## 207 · Kochendes Blut als Forschung (29.12.2026, Autor 17:13: „4. Ja“, Wirkung aus dem abgenommenen Entwurf NPC-027)
+
+- **Fusion aus Blut und Feuer** (Blutpakt und Funke): 9 Mana, 2W8 + 4 Blutschaden, ein Feld langsamer, dazu 10 % Chance, dass der Gegner bis zum Ende seines nächsten Zuges keine besonderen Techniken einsetzt. Angriffe und Zauber bleiben ihm. Bosse sammeln in dieser Zeit keinen Kraftangriff.
+- **Erlernen** wie die zehn bisherigen Fusionen: Akademie, Stufe 4, beide Elementkerne auf Stufe 5, Auftrag im Nexus, übliche Materialien und Kosten, Korruption wie bei jeder verbotenen Schule.
+- **Drei Aufgaben:** was Blut zu den Zellen bringt (Aspektvervollständigung, Stufe II), Wärme und Temperatur (Wissenspfad, Stufe II), Ursache und Wirkung der Wärme (Kausalkette, Stufe III). Lehren: ARC-012, THE-006, VIT-009. Der Zauber bleibt erfunden und sagt nichts über den menschlichen Körper.
+- **Technik:** Der abgeschlossene Katalog der 203 Forschungsprofile bleibt samt Zahlen und Nachweisen unverändert. Neue Profile stehen in `NEXUS_ADDED_PROFILES.json`; der Nexus zieht aus beiden (`nexus-playable-catalog.cjs`).
+- Eigener Kampfeffekt und eigenes Bodenfeld wie bei jeder Fusion (128).
+
+Selbst festgelegt (bitte prüfen): das Bodenfeld „Brodelndes Blut“ mit 1W6 für zwei Runden, der Drache fliegt damit im Kreuz; die Auswahl der drei Aufgaben; die Verlangsamung hält so lange wie bei anderen Zaubern.
+
+Test: `kochendes-blut-browser.cjs`, `nexus-playable-catalog.test.cjs`, `native-study.contract.mjs` (Startwerte 0, 7, 23).
