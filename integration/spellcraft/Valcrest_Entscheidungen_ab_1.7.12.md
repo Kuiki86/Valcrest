@@ -2811,3 +2811,26 @@ Quelle zum Wissen: § 32 StGB.
 - Das zweite Kapitel hat kein Echo (191).
 
 Test für 201 bis 204: `helfen.test.cjs`, `streit.test.cjs`, `schlag.test.cjs`, `lehren-rest-browser.cjs`.
+
+## 205 · Antworten zu Höhepunkt, Arena, Schmieden und Bossen (29.12.2026, Autor 17:35: „1. Ja 2. Schwierigkeit steigt mit jeder runde, runden müssen nicht sirekt hintereinander gespielt werden, es könnten auch runden gegen bestien sein 4. Natürlich nur der Beruf 5. Bosse machen wir beide“)
+
+- **Wer für dich kommt:** ein Kampf im dritten Akt. Jede gemeisterte Lehre bringt einen Helfer, höchstens drei stehen gleichzeitig auf dem Feld.
+- **Arena:** am Hafen, drei Ränge mit je drei Kämpfen, danach der Titelkampf. Niemand stirbt, verlieren kostet das Startgeld. Jede Runde ist schwerer als die vorige. Zwischen den Runden darf beliebig viel Zeit liegen. Manche Runden gehen gegen Bestien.
+- **Waffen schmieden:** nur der Beruf Schmied.
+- **Bosse:** Der Autor und Claude entwerfen sie gemeinsam.
+
+Noch offen: ob das Echo Kriegstitan legendär ist und ob alle Herkünfte in der Arena antreten dürfen.
+
+## 206 · Auftragsbriefe und Stadtschlüssel (29.12.2026, Autor 17:13: „2. Ja 3. Ja“)
+
+- **Auftragsbrief:** Ein getöteter Söldner trägt manchmal einen Brief bei sich. Der Held liest ihn auf der Seite „Held“ unter „Welt“. Dabei legt der Spielleiter einmal fest, wer bezahlt hat und wofür; den Lohn nennt das Spiel. Danach ändert sich nichts mehr, und der Spielleiter bekommt die letzten drei gelesenen Briefe als feste Angabe.
+- Der Auftraggeber ist eine Randfigur. Das Spiel weist Götter, den Schläfer und den Drahtzieher der Akademie ab. Meldet der Spielleiter zweimal nichts Brauchbares, bleibt nur ein verwischtes Siegel.
+- Der Brief ist eine Spur: keine Quest, keine Pflicht, keine Frist.
+- **Stadtschlüssel:** Eine getötete Wache trägt selten einen Schlüssel. Er passt zu genau einem der festen Schlösser der Stadt (155), zuerst im Bezirk des Kampfes. Er öffnet das mechanische Schloss leise und ohne Dietrich; ein magisches Siegel bleibt. Danach ist er verbraucht.
+- Sieht eine anwesende Figur zu, steigt die Fahndung um 10. Begleiter zählen nicht als Zeugen.
+- Wer flieht, aufgibt oder den Helden festnimmt, lässt nichts zurück. Beide Funde brauchen keinen Platz im Rucksack.
+- Gespeichert unter `S.funde`; alte Spielstände laden unverändert. Spielteil `data/app/08w-beutefunde.js`. `admin_dev` kann beides zum Testen bekommen.
+
+Selbst festgelegt (bitte prüfen): 20 % für den Brief, höchstens ein ungelesener, mindestens drei Tage Abstand; 12 % für den Schlüssel; nur Schlösser bis Rang III, also keine Bank und keine Münzprägerei; Lohn nach Stufe.
+
+Test: `beutefunde-browser.cjs`.

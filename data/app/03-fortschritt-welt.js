@@ -2095,7 +2095,7 @@ function libHere(){const ort=vcPlace();if(!ort)return [];return LIB_BOOKS.map(b=
 // so the prompt hint and the shown covers agree for the same turn.
 function libPick(){const fol=folHere(),eds=libEdHere().map(b=>b.id),read=S.libRead||{},seen=S.libSeen||{};return libHere().map((h,i)=>({...h,i})).sort((x,y)=>(read[x.b.id]?1:0)-(read[y.b.id]?1:0)||x.pr-y.pr||(seen[x.b.id]||0)-(seen[y.b.id]||0)||x.i-y.i).map(x=>x.b.id).concat(fol.slice(1)).reduce((o,id)=>o.length<3?[...o,id]:o,[...eds,...fol.slice(0,1)])}
 function libFind(a){return libSearchIntent(a)?libPick():[]}
-function libDM(a){return libFundDM(a)+folPrompt()+(typeof vertragDM==='function'?vertragDM():'')+(typeof strasseDM==='function'?strasseDM():'')}
+function libDM(a){return libFundDM(a)+folPrompt()+(typeof vertragDM==='function'?vertragDM():'')+(typeof strasseDM==='function'?strasseDM():'')+(typeof fundeDM==='function'?fundeDM():'')}
 function libFundDM(a){try{const ids=libFind(a);if(!ids.length)return'';return '\n\nBÜCHERFUND (vom Spiel festgelegt): Sucht die Figur hier, findet sie genau diese Bücher: '+ids.map(id=>{const b=libGet(id);return (b.ed?'eine seltene alte Abschrift von ':'')+'„'+b.t+'“ ('+LIB_SERIES[b.s].n+')'}).join(', ')+'. Erwähne den Fund kurz. Erfinde keine weiteren Titel, keinen Inhalt und keine Belohnung; das Spiel zeigt die Bücher selbst zum Lesen an.'}catch(_){return''}}
 function libRecord(e,a,ch){const ids=libFind(a);if(!ids.length||!e)return;e.books=ids;S.libSeen=S.libSeen||{};for(const id of ids)S.libSeen[id]=(S.libSeen[id]||0)+1;ch.push(['Bücher entdeckt: '+ids.length,1])}
 // Pictogram covers by the author (assets/ui_v2/book-covers/<Reihe>_<Band>.svg).
