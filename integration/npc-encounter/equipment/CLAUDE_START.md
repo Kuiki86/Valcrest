@@ -42,3 +42,6 @@ Zuerst auch `INTEGRATION_STANDARD.md` lesen. `integration-profiles.json` enthäl
 
 ## 29.12.2026 – Tränke, bestätigte Effektkonzepte (Design-Addendum)
 Siehe POTION_EXPANSION.md und potion-expansion.json. 19 neue Kandidaten inklusive elf elementarer Widerstandstränke; vorhandener Krafttrank wiederverwenden. Vor Detailabnahme keine Registrierung, kein Rezept/Shop, kein Drop. Datenvalidator potion-expansion.test.cjs prüft den echten Registry-/Materialbestand. Native Effekte, Bilder und konkrete Preise/Rezepte noch offen. Hexenmeister-Zuordnung max. drei verschiedene Tränke; Pool/Verteilung erst nach Abnahme. Dieser Commit ist ausschließlich Katalogvorbereitung, keine neue Runtime-Welle.
+
+### Trankgrafiken – gleicher Designstand
+20 eigene 384×384-WebP-Icons (19 geplante IDs plus vorhandener Krafttrank) in assets/items/npc-equipment. `potion-art-manifest.json` pinnt die genaue ID-/SHA256-Zuordnung; der Test prüft Dateiformat, Maße und eindeutige Zuordnung. Grafik-Gate auf Dateiebene erfüllt; Runtime/Renderer, Trankpreise, Rezepte und Freigabe weiterhin offen. Keine Aktivierung neuer Items oder neue Runtime-Welle.
