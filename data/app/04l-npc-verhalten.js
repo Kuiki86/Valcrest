@@ -697,15 +697,19 @@ function npcNarrenbild(c,e){
  e.veil={type:'illusion',level:1};npcZ(e).trug=c.round+3;
 }
 const npcDarfHand=e=>e.familyId==='NPC-003'&&npcV(e)?.a.includes('taschendiebstahl')||e.familyId==='NPC-031'&&e.npcZ?.diebisch;
-const npcHandNah=(c,e)=>npcDarfHand(e)&&c.en.some(x=>x.npcHand006&&x.npcHerr===e.id&&npcAktiv(x)&&dHero(x)<=1&&!spellcraftInNullzone(x));
+const npcHandNah=(c,e)=>npcDarfHand(e)&&c.en.some(x=>x.npcHand006&&x.npcGreift&&x.npcHerr===e.id&&npcAktiv(x)&&dHero(x)<=1&&!spellcraftInNullzone(x));
+/* The hand has to come to the hero before it can steal (author 30.12.2026): it appears beside its master and does nothing that round, then it moves,
+   and only a hand that has come up by itself may reach for the purse. The master never steals through it in his own turn. */
 function npcHandZug(c,s,still){
  const e=c.en.find(x=>x.id===s.npcHerr&&npcAktiv(x));
  if(!e||!npcDarfHand(e)){s.hp=0;s.fled=1;return}
- if(still||spellcraftInNullzone(s))return;
- if(dHero(s)>1)gMoveEnemyToward(s,npcHandRegel().movement,1);
- if(dHero(s)<=1&&!e.npcZ.einmal.taschendiebstahl&&NPC_K.taschendiebstahl.tu(c,e,e.npcZ)){
-  e.npcZ.einmal.taschendiebstahl=1;s.hp=0;s.fled=1;
- }
+ if(still||spellcraftInNullzone(s)||s.npcSeit===c.round)return;
+ let kam=!!s.npcHeran;
+ if(dHero(s)>1){const n=gMoveEnemyToward(s,npcHandRegel().movement,1);if(!n)return;kam=true;clog(dHero(s)<=1?'Die Ätherische Hand schwebt zu dir heran.':'Die Ätherische Hand schwebt auf dich zu.')}
+ else if(!kam){s.npcHeran=1;clog('Die Ätherische Hand schwebt an deinen Beutel heran.');return}
+ s.npcHeran=1;if(dHero(s)>1||!kam||e.npcZ.einmal.taschendiebstahl)return;
+ s.npcGreift=1;const tat=NPC_K.taschendiebstahl.tu(c,e,e.npcZ);delete s.npcGreift;
+ if(tat){e.npcZ.einmal.taschendiebstahl=1;s.hp=0;s.fled=1}
 }
 const npcHandRegel=()=>spellcraftCombatEngines().constructs.cores['006'].rules[0];
 function npcHandRufen(c,e){
@@ -713,8 +717,10 @@ function npcHandRufen(c,e){
  const dieb=e.familyId==='NPC-003';
  if(!npcDarfHand(e)||!npcAktiv(e)||spellcraftSilenced(e)||npcInNull(c,e.x,e.y)||
     (dieb?!(e.npcZ.handReserve>=kosten):!npcManaDa(e,kosten))||e.npcZ.hand||e.npcZ.einmal.taschendiebstahl||H().cu<20||dHero(e)>npcHandRegel().range)return false;
- const s=npcRufe(c,e,{name:'Ätherische Hand',hp:npcHandRegel().hp,el:'arkan'});
- if(!s)return false;
+ // Beside the master and, if there is room, not beside the hero.
+ const frei=[];for(let x=0;x<gW();x++)for(let y=0;y<gH();y++)if(gFree(x,y)&&gDistP(x,y,e)<=2)frei.push([x,y,cheb(x,y,...c.g.h)<=1?9:gDistP(x,y,e)]);
+ const wo=frei.sort((a,b)=>a[2]-b[2])[0]?.slice(0,2),s=npcRufe(c,e,{name:'Ätherische Hand',hp:npcHandRegel().hp,el:'arkan',wo});
+ if(!s)return false;s.npcSeit=c.round;
  if(dieb)e.npcZ.handReserve-=kosten;else e.npcProfile.mana-=kosten;
  e.npcZ.hand=s.id;s.npcHand006=true;s.construct=true;s.bis=c.round+npcHandRegel().duration;
  clog(e.name+' beschwört die Ätherische Hand (006).');return true;

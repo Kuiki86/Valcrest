@@ -8,7 +8,8 @@ for(const [f,digest] of Object.entries(pics))A.equal(crypto.createHash('sha256')
 const random=g.math.random;
 function start(name){
  g.math.random=random;g.S().combat=null;g.H().hp=150;g.H().hc={};g.H().cu=100;
- g.startCombat([{name,level:1,tier:'normal'}],null,{npc:true});
+ // Until the hero moves first: otherwise the bard may already have acted and paid mana before the test begins.
+ do{g.S().combat=null;g.H().hp=150;g.H().hc={};g.H().cu=100;g.startCombat([{name,level:1,tier:'normal'}],null,{npc:true})}while(g.C().round>1);
  const c=g.C(),e=c.en[0];c.g.h=[2,2];e.x=3;e.y=2;c.g.t={};delete c.g.combat2;delete c.g.z;
  A.equal(e.familyId,'NPC-031');A.equal(e.ac,2);A.equal(e.hp,15);A.equal(e.npcProfile.mana,20);
  Object.assign(e.npcZ,{romantisch:true,diebisch:false});return [c,e];
@@ -48,8 +49,12 @@ const friend=c=>{const x={id:'freund',x:3,y:3,hp:3,max:30,name:'Freund',cond:{},
  const [c,e]=start('Barde');A.equal(g.npcHandRufen(c,e),false);e.npcZ.diebisch=true;e.x=5;
  A.ok(g.npcZug(c,e,false));A.equal(e.npcProfile.mana,15);
  g.S().combat=JSON.parse(JSON.stringify(c));const saved=g.C(),[b,s]=saved.en;
- A.equal(s.npcHerr,b.id);A.ok(s.npcHand006);s.x=3;s.y=2;g.math.random=()=>0;
- g.npcHandZug(saved,s,false);A.equal(g.H().cu,90);A.equal(b.npcZ.beute,10);
+ A.equal(s.npcHerr,b.id);A.ok(s.npcHand006);g.math.random=()=>0;
+ // The hand must come up to the hero before it can steal (author 30.12.2026): not in the round it appears, not from where it was put, not by its master from afar.
+ const [hx,hy]=saved.g.h;s.x=hx+1;s.y=hy;g.npcHandZug(saved,s,false);A.equal(g.H().cu,100);
+ A.notEqual(g.NPC_K.taschendiebstahl.tu(saved,b,b.npcZ),'zug');A.equal(g.H().cu,100);
+ saved.round++;s.x=hx+1;s.y=hy;g.npcHandZug(saved,s,false);A.equal(g.H().cu,100);A.ok(s.hp>0);
+ saved.round++;g.npcHandZug(saved,s,false);A.equal(g.H().cu,90);A.equal(b.npcZ.beute,10);A.equal(s.hp,0);
  g.npcGefallen(saved,b);A.equal(g.H().cu,100);
 }
 {

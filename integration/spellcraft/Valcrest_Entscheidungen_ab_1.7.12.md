@@ -2935,6 +2935,7 @@ Tests: `fsk-einschalten-browser.cjs`, dazu unverändert `fsk-ai-horde.cjs`, `fsk
 
 - **NPC-029 Priester der Zwölf** (vier Varianten, Kirchliches Einsatzkommando), **NPC-030 Alchemist** (vier Varianten, Infizierter, Fanatischer) und **NPC-031 Barde** (Minnesänger, Kriegstrommler, Klagensänger, Narr) sind auf einem Stand mit Arena, Höhepunkt und Kochendem Blut zusammengeführt.
 - **Schall** ist die 13. Schadensart. Er geht an magischen Schilden vorbei, physische Resistenz wirkt, Rüstung fängt nichts ab. Das Stillefeld und die Nullzone dämpfen ihn. Benutzt wird er vom Barden und vom Zauber Sonic Boom.
+- **Ätherische Hand** (Autor 30.12., 00:26: „die hand muss sich zum spieler bewegen bevor sie klauen kann“): Sie erscheint neben Dieb oder Barde und tut in dieser Runde nichts. Danach schwebt sie sichtbar zum Helden, erst dann kann sie greifen. Der Held kann sie vorher zerstören (15 LP) oder ausweichen. Der Dieb selbst stiehlt nur, wenn er neben dem Helden steht.
 - **Fanatischer Bombenmeister** bleibt wie entworfen (Autor 19:51: „Nein so lassen, seine mechanikist gut das man ihr ausweichen kann da es ein bomberman pattern mit ankündigung ist“).
 - Beim Zusammenführen ergänzt: Wer im Kampf „Wer für dich kommt“ unterliegt, bekommt von Dieben Gestohlenes zurück, denn dort verliert der Held nichts. Ein Gegner mit dem Element Schall ohne eigenes Bild bekommt das allgemeine Gegnerbild.
 
