@@ -27,6 +27,11 @@ const {chromium}=require('playwright');
   if(process.env.SHOT)await page.locator('#mbox').screenshot({path:process.env.SHOT+width+'.png'});
   await page.locator('#fskOn').check();await page.locator('[data-a="fskSave"]').click();assert.match(await page.locator('#mbox').innerText(),/volljährig bist/);
   await page.locator('#fskOn').check();await page.locator('#fskAge').check();await page.locator('[data-a="fskSave"]').click();assert.equal(await page.evaluate(()=>fskReady()),true);
+  // Der Knopf „Szene (18+)“ in der Geschichte gehört nur admin_dev; auch ein nachgebauter Knopf öffnet bei anderen nichts.
+  const knopf=()=>page.locator('#app [data-a="fskScene"]').count();await page.evaluate(()=>render());assert.equal(await knopf(),0,'Spieler sehen den Knopf nicht');
+  await page.evaluate(()=>{closeModal();const b=document.createElement('button');b.dataset.a='fskScene';b.id='nachbau';document.querySelector('#app').append(b);b.click()});assert.equal(await page.locator('#modal.on').count(),0,'Nachbau öffnet nichts');
+  await page.evaluate(()=>{S.hero.name=DEV_NAME;render()});assert.equal(await knopf(),1,'admin_dev sieht ihn');await page.evaluate(()=>document.querySelector('#app [data-a="fskScene"]').click());assert.match(await page.locator('#mbox').innerText(),/Szene ausspielen/);
+  await page.evaluate(()=>{closeModal();S.hero.name='Aria';render()});assert.equal(await knopf(),0);
   // Abbrechen in der Warteschlange.
   hang=true;await page.evaluate(()=>{fskStart('Mira','')});await page.getByText('In der Warteschlange, Platz 2').waitFor();await fits('Warten');
   if(process.env.SHOT)await page.screenshot({path:process.env.SHOT+width+'-warten.png'});

@@ -2588,3 +2588,10 @@ Test: `daecher.test.mjs`, `daecher-browser.cjs`.
 Selbst festgelegt (bitte prüfen): alle Texte, die Namen Jaro und Tove, Gewichte, Seillängen und Zeiten, Athletik als Fertigkeit.
 
 Test: `sicherung.test.mjs`, `sicherung-browser.cjs`.
+
+## 186 · Knopf „Szene (18+)“ nur für admin_dev (29.12.2026, Autor 08:03)
+
+- Der Knopf „Szene (18+)“ im Bereich Geschichte erscheint nur noch beim Helden `admin_dev`. Reifer Modus und eingeschalteter Erzähler bleiben zusätzlich nötig. Auch der Auslöser dahinter ist für andere Helden gesperrt.
+- Unverändert: die Einstellungen im Menü „Held“, die Übergabe aus Antwortknöpfen und freiem Text, laufende Szenen und alle Schutzfilter.
+
+Test: `fsk-ai-horde-browser.cjs`.
