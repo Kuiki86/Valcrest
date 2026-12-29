@@ -8,6 +8,7 @@ on:
       - 'data/strasse/**'
       - 'data/schatten/**'
       - 'data/daecher/**'
+      - 'data/sicherung/**'
       - 'tests/siebte-lampe-browser.cjs'
       - 'tests/vertrag-browser.cjs'
       - 'tests/strasse-browser.cjs'
@@ -15,10 +16,14 @@ on:
       - 'tests/luege-browser.cjs'
       - 'tests/schatten-browser.cjs'
       - 'tests/daecher-browser.cjs'
+      - 'tests/sicherung-browser.cjs'
       - 'tests/admin-stufe-browser.cjs'
       - 'tests/schneiderin-browser.cjs'
       - 'tests/ui-fein-browser.cjs'
+      - 'tests/rucksack-browser.cjs'
       - 'data/ui-fein.css'
+      - 'data/ui-fein-rucksack.css'
+      - 'assets/ui_v3/ruck_armbrust.webp'
       - 'data/rc11-rules.js'
       - 'data/app/**'
       - 'index.html'
@@ -46,7 +51,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test data/schloss/schloss.test.mjs data/schatten/schatten.test.mjs data/daecher/daecher.test.mjs data/lampe/lampe.test.cjs data/vertrag/vertrag.test.cjs data/strasse/strasse.test.cjs data/strasse/nest.test.cjs data/strasse/luege.test.cjs tests/gegenstand-im-text.cjs
+      - run: node --test data/schloss/schloss.test.mjs data/schatten/schatten.test.mjs data/daecher/daecher.test.mjs data/sicherung/sicherung.test.mjs data/lampe/lampe.test.cjs data/vertrag/vertrag.test.cjs data/strasse/strasse.test.cjs data/strasse/nest.test.cjs data/strasse/luege.test.cjs tests/gegenstand-im-text.cjs
       - run: node --test tests/schloss-welt.cjs
       - run: node tests/app-files.cjs
       - run: npm install --no-save --no-package-lock playwright@1.58.2
@@ -64,9 +69,11 @@ jobs:
           node tests/luege-browser.cjs
           node tests/schatten-browser.cjs
           node tests/daecher-browser.cjs
+          node tests/sicherung-browser.cjs
           node tests/admin-stufe-browser.cjs
           node tests/schneiderin-browser.cjs
           node tests/ui-fein-browser.cjs
+          node tests/rucksack-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -80,5 +87,7 @@ jobs:
             test-results/luege
             test-results/schatten
             test-results/daecher
+            test-results/sicherung
             test-results/admin-stufe
             test-results/schneiderin
+            test-results/rucksack

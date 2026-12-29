@@ -2572,3 +2572,19 @@ Test: `schatten.test.mjs`, `schatten-browser.cjs`.
 Selbst festgelegt (bitte prüfen): die drei Strecken und ihre Texte, Kippgeschwindigkeit und Wind, drei Halt, die Balancierstange nach dem zweiten Fehlversuch. Das Dächerrennen gegen die Hafenkrähen wird weiter gewürfelt.
 
 Test: `daecher.test.mjs`, `daecher-browser.cjs`.
+
+## 185 · Die Lehren der Straße, Schritt 4: Nicht zwei fallen (27.12.2026, Vorschlag 27.12., Autor 11:31: „Ja“)
+
+- **Spiel:** Jemand hängt an der Dachkante. Wer hinrennt und zupackt, hängt daneben. Der Held baut eine Sicherung: etwas suchen, das hält, das Seil herumlegen, eine Blechkante mit der Jacke polstern, sich selbst am Eisenring anbinden, die Schlinge im richtigen Augenblick werfen und das Seil langsam durch die Hände laufen lassen.
+- **Drei Runden mit Krähe Lin:** I ein Sandsack, II ein Mensch und lose Ziegel, III Regen. Ein nasses Seil rutscht mehr und braucht mehr Umdrehungen.
+- **Echte Reibung:** Jede Umdrehung vervielfacht, was die Hand hält (Seilreibung nach Euler und Eytelwein). Zu wenig, und das Seil rauscht durch. Zu viel, und nichts bewegt sich; dann lässt sich eine halbe Umdrehung lösen. Das Seil ist begrenzt, deshalb hilft der festeste Schornstein nichts, wenn er zu weit weg steht.
+- **Ansehen und rütteln:** Risse, schiefe Kamine, Ofenrohre und Pilze am Holz sind im Bild zu sehen. Rütteln gibt Gewissheit und kostet Zeit.
+- **Immer schaffbar:** In jeder Runde führt genau ein Halt zum Ziel. Der Test spielt je Runde 300 Dächer, auch mit sechs Sekunden Bedenkzeit vor jedem Handgriff. Wer sich auf losen Ziegeln nicht anbindet, scheitert immer.
+- **Hilfen:** Unten liegt Heu, niemand wird verletzt. Nach zwei Fehlversuchen hält Lin die Zeit an.
+- **Gassenfrage:** „Die morsche Kante“ aus dem Entwurf vom 26.12.: greifen, das Seil holen oder rufen? Danach die Wendung und der eigene Satz im Kodex, ohne Urteil des Spiels.
+- **Belohnung:** einmalig Athletik +1 und „Eigenschutz“ unter „Wissen“. Kein Aufruf der KI. Gespeichert als `S.gasse.lehren.fallen`. In der Geschichte abends, sobald Lin dem Helden die erste Dächer-Lektion gegeben hat, in der Gassenschule jederzeit.
+- **Bilder:** `assets/sicherung`, zusammengesetzt aus den gemalten Häusern der Kampfkarte, dazu der Pfosten und die Stadt aus `assets/daecher`. Die Figur bekommt zwei neue Haltungen (hängen, bremsen). Dort hängt nie das Gesicht des Helden: Jaro, bei einem Helden Tove.
+
+Selbst festgelegt (bitte prüfen): alle Texte, die Namen Jaro und Tove, Gewichte, Seillängen und Zeiten, Athletik als Fertigkeit.
+
+Test: `sicherung.test.mjs`, `sicherung-browser.cjs`.

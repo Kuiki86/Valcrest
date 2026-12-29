@@ -3,7 +3,7 @@
  * Android ja, iPhone und iPad nein (Safari kennt sie nicht). Wahl je Gerät in localStorage, nicht im Spielstand. */
 const kleidLies=(k,d)=>{try{return localStorage.getItem('vc-'+k)??d}catch(e){return d}},kleidMerk=(k,v)=>{try{localStorage.setItem('vc-'+k,v)}catch(e){}};
 const kleidFein=()=>document.documentElement?.dataset?.kleid==='fein',ruhigeSicht=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
-function kleidSetze(an){const d=document.documentElement;if(!d?.dataset)return;if(an){if(!document.getElementById('vcFein')){const l=document.createElement('link');l.id='vcFein';l.rel='stylesheet';l.href='data/ui-fein.css';document.head.append(l)}d.dataset.kleid='fein'}else delete d.dataset.kleid;kleidMerk('kleid',an?'fein':'')}
+function kleidSetze(an){const d=document.documentElement;if(!d?.dataset)return;if(an){for(const [id,f] of [['vcFein','ui-fein'],['vcFeinRuck','ui-fein-rucksack']])if(!document.getElementById(id)){const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href='data/'+f+'.css';document.head.append(l)}d.dataset.kleid='fein'}else delete d.dataset.kleid;kleidMerk('kleid',an?'fein':'')}
 /* Vibration: kurze, unterscheidbare Muster in Millisekunden. */
 const FUEHL={tipp:8,wahl:12,rast:5,fest:18,kreis:30,miss:[12,40,12],hit:22,crit:[18,30,55],hurt:[45,30,25],win:[20,60,20,60,70],level:[15,50,15,50,15,50,60],spell:[8,20,14,20,22],coin:[6,30,6],offen:[20,40,60],los:[10,20,30]};
 const fuehlKann=()=>typeof navigator!=='undefined'&&typeof navigator.vibrate==='function'&&matchMedia('(pointer:coarse)').matches,fuehlAn=()=>kleidLies('fuehl','1')==='1';
@@ -33,18 +33,18 @@ function kleidSeite(){if(!kleidFein())return;for(const c of document.querySelect
 {const r0=render;render=(...a)=>{const r=r0(...a);try{kleidSeite()}catch(e){console.error(e)}return r}}
 {const m0=modal;modal=html=>{const r=m0(html);kleidOrdne($('#mbox'));if(kleidFein())kleidSteine($('#mbox'));return r}}
 /* Gesten: wischen wechselt den Reiter, ein Zug nach unten schließt ein Fenster, langes Halten zeigt mehr. */
-{let g=null,halt=0,lang=false;const X='canvas,input,textarea,select,.bag,.htabs,.vc-cat-tabs,[data-vc-map],.sk-buehne,.gb-map,svg,.combat2,.bt-wrap',
+{let g=null,halt=0,lang=false;const X='canvas,input,textarea,select,.bag,.ruck-boden,#ruckLeiste,.htabs,.vc-cat-tabs,[data-vc-map],.sk-buehne,.gb-map,svg,.combat2,.bt-wrap',
  rollt=e=>{for(;e&&e!==document.body;e=e.parentElement)if(e.scrollWidth>e.clientWidth+4&&/auto|scroll/.test(getComputedStyle(e).overflowX))return true;return false};
  const reiter=r=>{const T=Object.keys(TABN),i=T.indexOf(U.view)+r;if(i<0||i>=T.length||S.combat)return;fuehl('wahl');document.querySelector(`nav.tabs [data-v="${T[i]}"]`)?.click();const w=document.querySelector('main.wrap');if(w)w.classList.add(r>0?'von-rechts':'von-links')};
  addEventListener('touchstart',e=>{lang=false;clearTimeout(halt);if(!kleidFein()||e.touches.length>1){g=null;return}const t=e.touches[0],z=e.target;g={x:t.clientX,y:t.clientY,t:Date.now(),z,box:z.closest('#mbox')};
-  const c=z.closest('button.opt,.cell.oc');if(c)halt=setTimeout(()=>{lang=true;if(c.matches('.cell')){const o=S.inv.items.find(i=>i.placed&&shapeOf(i).cells.some(([x,y])=>i.x+x==c.dataset.x&&i.y+y==c.dataset.y));if(!o)return;fuehl('fest');U.sel=o.uid;render();panOpen(vcOwnedItemModal(o),'tutD')}else{fuehl('fest');c.classList.toggle('lang')}},480)},{passive:true,capture:true});
+  const c=z.closest('button.opt');if(c)halt=setTimeout(()=>{lang=true;fuehl('fest');c.classList.toggle('lang')},480)},{passive:true,capture:true});
  addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0];if(Math.hypot(t.clientX-g.x,t.clientY-g.y)>10)clearTimeout(halt)},{passive:true,capture:true});
  addEventListener('touchend',e=>{clearTimeout(halt);if(!g||lang){g=null;return}const t=e.changedTouches[0],dx=t.clientX-g.x,dy=t.clientY-g.y,q=g,dt=Date.now()-g.t;g=null;if(dt>650)return;
   if(q.box){if(dy>90&&dy>2*Math.abs(dx)&&q.box.scrollTop<=0&&!q.z.closest('canvas,input,textarea,select')){const x=q.box.querySelector('.vc-mx,.tut-x');if(x){fuehl('wahl');x.click()}}return}
   if(U.screen!=='game'||document.querySelector('#modal.on')||Math.abs(dx)<70||Math.abs(dx)<2*Math.abs(dy)||q.x<26||q.x>innerWidth-26||q.z.closest(X)||rollt(q.z))return;reiter(dx<0?1:-1)},{passive:true,capture:true});
  addEventListener('touchcancel',()=>{clearTimeout(halt);g=null},{passive:true,capture:true});
  // the click that follows a long hold is not a choice
- addEventListener('click',e=>{if(lang){lang=false;e.preventDefault();e.stopPropagation()}},true);addEventListener('contextmenu',e=>{if(kleidFein()&&e.target.closest?.('button.opt,.cell'))e.preventDefault()})}
+ addEventListener('click',e=>{if(lang){lang=false;e.preventDefault();e.stopPropagation()}},true);addEventListener('contextmenu',e=>{if(kleidFein()&&e.target.closest?.('button.opt'))e.preventDefault()})}
 /* Das Gold antwortet auf die Neigung des Geräts, sonst auf das Blättern. Fünf Stufen genügen. */
 {let l=-1;const licht=v=>{if(!kleidFein()||ruhigeSicht())return;const n=Math.max(0,Math.min(4,Math.round(v*4)));if(n!==l){l=n;document.documentElement.dataset.l=n}};let kippt=false;
  addEventListener('deviceorientation',e=>{if(e.gamma==null)return;kippt=true;licht(.5+e.gamma/50)},{passive:true});addEventListener('scroll',()=>{if(!kippt)licht(.5-.5*Math.cos(scrollY/170))},{passive:true})}
