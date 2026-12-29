@@ -1,0 +1,2458 @@
+{
+  "schemaVersion": 1,
+  "sourceHeads": {
+    "A": "f538b69c74a0f75800eaafc71e1256723831da0f",
+    "B": "676d8d232a45aa1e196384dfc2232f2de1ed99f0",
+    "equipment": "9a97292564e2086c4e0479086ff89fd439a75ac3",
+    "nativeMain": "b05b8881b2a96ee7d0555f0468a89c631ae166f4"
+  },
+  "policy": "Family-specific source aliases; not globally callable IDs. Only shared rules and handlers after review. Hero learning never granted by mere encounter.",
+  "rows": [
+    {
+      "id": "NPC-001:wuchtschlag",
+      "family": "NPC-001",
+      "key": "wuchtschlag",
+      "name": "wuchtschlag",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-001:schubser",
+      "family": "NPC-001",
+      "key": "schubser",
+      "name": "schubser",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-001:sandwurf",
+      "family": "NPC-001",
+      "key": "sandwurf",
+      "name": "sandwurf",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-001:einschuechtern",
+      "family": "NPC-001",
+      "key": "einschuechtern",
+      "name": "einschuechtern",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-001:flaschenwurf",
+      "family": "NPC-001",
+      "key": "flaschenwurf",
+      "name": "flaschenwurf",
+      "group": "A",
+      "kind": "equipment",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-001:umgebung",
+      "family": "NPC-001",
+      "key": "umgebung",
+      "name": "umgebung",
+      "group": "A",
+      "kind": "ordinary-action",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "existing-action-no-unlock",
+        "route": "vorhandene Aktion"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-002:gezielter_hieb",
+      "family": "NPC-002",
+      "key": "gezielter_hieb",
+      "name": "gezielter_hieb",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-002:finte",
+      "family": "NPC-002",
+      "key": "finte",
+      "name": "finte",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.klinge",
+          "id": "finte",
+          "path": "Waffenmeisterschaft Geübt",
+          "difference": "Fintenstoß erhöht eigenen Folgeangriff statt Ziel-RK temporär zu senken."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-002:beinschnitt",
+      "family": "NPC-002",
+      "key": "beinschnitt",
+      "name": "beinschnitt",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-002:rueckzug",
+      "family": "NPC-002",
+      "key": "rueckzug",
+      "name": "rueckzug",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-002:schmutziger_trick",
+      "family": "NPC-002",
+      "key": "schmutziger_trick",
+      "name": "schmutziger_trick",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-002:normaler_fernschuss",
+      "family": "NPC-002",
+      "key": "normaler_fernschuss",
+      "name": "normaler_fernschuss",
+      "group": "A",
+      "kind": "ordinary-action",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "existing-action-no-unlock",
+        "route": "vorhandene Aktion"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-003:hinterhaeltiger_stich",
+      "family": "NPC-003",
+      "key": "hinterhaeltiger_stich",
+      "name": "hinterhaeltiger_stich",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-003:sandwurf",
+      "family": "NPC-003",
+      "key": "sandwurf",
+      "name": "sandwurf",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-003:rauchbombe",
+      "family": "NPC-003",
+      "key": "rauchbombe",
+      "name": "rauchbombe",
+      "group": "A",
+      "kind": "equipment",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-003:gewandter_rueckzug",
+      "family": "NPC-003",
+      "key": "gewandter_rueckzug",
+      "name": "gewandter_rueckzug",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-003:taschendiebstahl",
+      "family": "NPC-003",
+      "key": "taschendiebstahl",
+      "name": "taschendiebstahl",
+      "group": "A",
+      "kind": "contextual-feature",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "passende Lehre/Klassenpfad oder explizite Beschränkung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-003:wurfmesser",
+      "family": "NPC-003",
+      "key": "wurfmesser",
+      "name": "wurfmesser",
+      "group": "A",
+      "kind": "equipment",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-004:schildstoss",
+      "family": "NPC-004",
+      "key": "schildstoss",
+      "name": "schildstoss",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.schild",
+          "id": "schildstoss",
+          "path": "Waffenmeisterschaft Vertraut",
+          "difference": "Native Technik verlangsamt statt bestätigter Verschiebung."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-004:waffenparade",
+      "family": "NPC-004",
+      "key": "waffenparade",
+      "name": "waffenparade",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.klinge",
+          "id": "parier",
+          "path": "Waffenmeisterschaft Vertraut",
+          "difference": "Native Nahkampfbegrenzung und Cooldown abgleichen."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-004:entwaffnen",
+      "family": "NPC-004",
+      "key": "entwaffnen",
+      "name": "entwaffnen",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-004:festhaltegriff",
+      "family": "NPC-004",
+      "key": "festhaltegriff",
+      "name": "festhaltegriff",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-004:wachruf",
+      "family": "NPC-004",
+      "key": "wachruf",
+      "name": "wachruf",
+      "group": "A",
+      "kind": "contextual-feature",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "passende Lehre/Klassenpfad oder explizite Beschränkung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-004:abwehrstoss",
+      "family": "NPC-004",
+      "key": "abwehrstoss",
+      "name": "abwehrstoss",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.stange",
+          "id": "abwehr",
+          "path": "Waffenmeisterschaft Vertraut",
+          "difference": "Native vorbereitete Haltung; Reichweite, Reaktion, Schaden abgleichen."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-004:normaler_fernschuss",
+      "family": "NPC-004",
+      "key": "normaler_fernschuss",
+      "name": "normaler_fernschuss",
+      "group": "A",
+      "kind": "ordinary-action",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "existing-action-no-unlock",
+        "route": "vorhandene Aktion"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-005:finte",
+      "family": "NPC-005",
+      "key": "finte",
+      "name": "finte",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.klinge",
+          "id": "finte",
+          "path": "Waffenmeisterschaft Geübt",
+          "difference": "Fintenstoß erhöht eigenen Folgeangriff statt Ziel-RK temporär zu senken."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-005:wuchtangriff",
+      "family": "NPC-005",
+      "key": "wuchtangriff",
+      "name": "wuchtangriff",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-005:riposte",
+      "family": "NPC-005",
+      "key": "riposte",
+      "name": "riposte",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMW.ritter.klinge",
+          "id": "w_riposte",
+          "path": "Weg Ritter, Vertraut",
+          "difference": "Native Reaktion, Zusatzwürfel und Abklingzeit gesondert vergleichen."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-005:defensive_haltung",
+      "family": "NPC-005",
+      "key": "defensive_haltung",
+      "name": "defensive_haltung",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.klinge",
+          "id": "parier",
+          "path": "Waffenmeisterschaft Vertraut",
+          "difference": "Native Nahkampf und erster Angriff; Dauer/RK abgleichen."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-005:ruestungsbrecher",
+      "family": "NPC-005",
+      "key": "ruestungsbrecher",
+      "name": "ruestungsbrecher",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMW.ritter.wucht",
+          "id": "w_brecher",
+          "path": "Weg Ritter, Vertraut",
+          "difference": "Native RK-Abzug ist nicht bestätigter Schutzpunktabbau."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-005:gezielter_angriff",
+      "family": "NPC-005",
+      "key": "gezielter_angriff",
+      "name": "gezielter_angriff",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-005:waffentechnik",
+      "family": "NPC-005",
+      "key": "waffentechnik",
+      "name": "waffentechnik",
+      "group": "A",
+      "kind": "ordinary-action",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "existing-action-no-unlock",
+        "route": "vorhandene Aktion"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-005:spezialmunition",
+      "family": "NPC-005",
+      "key": "spezialmunition",
+      "name": "spezialmunition",
+      "group": "A",
+      "kind": "equipment",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-005:normaler_fernschuss",
+      "family": "NPC-005",
+      "key": "normaler_fernschuss",
+      "name": "normaler_fernschuss",
+      "group": "A",
+      "kind": "ordinary-action",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "existing-action-no-unlock",
+        "route": "vorhandene Aktion"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-006:kraftvoller_hieb",
+      "family": "NPC-006",
+      "key": "kraftvoller_hieb",
+      "name": "kraftvoller_hieb",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-006:meisterparade",
+      "family": "NPC-006",
+      "key": "meisterparade",
+      "name": "meisterparade",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.klinge",
+          "id": "parier",
+          "path": "Waffenmeisterschaft Vertraut",
+          "difference": "Native +2 RK statt +3."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-006:riposte",
+      "family": "NPC-006",
+      "key": "riposte",
+      "name": "riposte",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMW.ritter.klinge",
+          "id": "w_riposte",
+          "path": "Weg Ritter, Vertraut",
+          "difference": "Native Reaktion, Zusatzwürfel und Abklingzeit gesondert vergleichen."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-006:schildwall",
+      "family": "NPC-006",
+      "key": "schildwall",
+      "name": "schildwall",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-006:entwaffnen",
+      "family": "NPC-006",
+      "key": "entwaffnen",
+      "name": "entwaffnen",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-006:sturmangriff",
+      "family": "NPC-006",
+      "key": "sturmangriff",
+      "name": "sturmangriff",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMW.ritter.stange",
+          "id": "w_ansturm",
+          "path": "Weg Ritter, Vertraut",
+          "difference": "Native Bewegung zuvor >=2 Felder, kein eigenständiger Bewegungsbefehl; NPC-Sturmangriff nicht gleichsetzen."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-006:ruestungsbrecher",
+      "family": "NPC-006",
+      "key": "ruestungsbrecher",
+      "name": "ruestungsbrecher",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMW.ritter.wucht",
+          "id": "w_brecher",
+          "path": "Weg Ritter, Vertraut",
+          "difference": "Native RK-Abzug ist nicht bestätigter Schutzpunktabbau."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-006:zweiter_atem",
+      "family": "NPC-006",
+      "key": "zweiter_atem",
+      "name": "zweiter_atem",
+      "group": "A",
+      "kind": "contextual-feature",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "passende Lehre/Klassenpfad oder explizite Beschränkung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-007:meuchelstich",
+      "family": "NPC-007",
+      "key": "meuchelstich",
+      "name": "meuchelstich",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-007:doppelstich",
+      "family": "NPC-007",
+      "key": "doppelstich",
+      "name": "doppelstich",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-007:sehnenschnitt",
+      "family": "NPC-007",
+      "key": "sehnenschnitt",
+      "name": "sehnenschnitt",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-007:blutender_schnitt",
+      "family": "NPC-007",
+      "key": "blutender_schnitt",
+      "name": "blutender_schnitt",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-007:schattenrueckzug",
+      "family": "NPC-007",
+      "key": "schattenrueckzug",
+      "name": "schattenrueckzug",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-007:tarnung",
+      "family": "NPC-007",
+      "key": "tarnung",
+      "name": "tarnung",
+      "group": "A",
+      "kind": "contextual-feature",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "passende Lehre/Klassenpfad oder explizite Beschränkung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-007:rauchbombe",
+      "family": "NPC-007",
+      "key": "rauchbombe",
+      "name": "rauchbombe",
+      "group": "A",
+      "kind": "equipment",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-007:hinterhaeltiger_angriff",
+      "family": "NPC-007",
+      "key": "hinterhaeltiger_angriff",
+      "name": "hinterhaeltiger_angriff",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-007:gift_auftragen",
+      "family": "NPC-007",
+      "key": "gift_auftragen",
+      "name": "gift_auftragen",
+      "group": "A",
+      "kind": "equipment",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-007:spezialmunition",
+      "family": "NPC-007",
+      "key": "spezialmunition",
+      "name": "spezialmunition",
+      "group": "A",
+      "kind": "equipment",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-007:normaler_fernschuss",
+      "family": "NPC-007",
+      "key": "normaler_fernschuss",
+      "name": "normaler_fernschuss",
+      "group": "A",
+      "kind": "ordinary-action",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "existing-action-no-unlock",
+        "route": "vorhandene Aktion"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-007:wurfmesser",
+      "family": "NPC-007",
+      "key": "wurfmesser",
+      "name": "wurfmesser",
+      "group": "A",
+      "kind": "equipment",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-008:brutaler_hieb",
+      "family": "NPC-008",
+      "key": "brutaler_hieb",
+      "name": "brutaler_hieb",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-008:wirbelangriff",
+      "family": "NPC-008",
+      "key": "wirbelangriff",
+      "name": "wirbelangriff",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-008:kriegsschrei",
+      "family": "NPC-008",
+      "key": "kriegsschrei",
+      "name": "kriegsschrei",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-008:sturmangriff",
+      "family": "NPC-008",
+      "key": "sturmangriff",
+      "name": "sturmangriff",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMW.ritter.stange",
+          "id": "w_ansturm",
+          "path": "Weg Ritter, Vertraut",
+          "difference": "Native Bewegung zuvor >=2 Felder, kein eigenständiger Bewegungsbefehl; NPC-Sturmangriff nicht gleichsetzen."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-008:erschuetterung",
+      "family": "NPC-008",
+      "key": "erschuetterung",
+      "name": "erschuetterung",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.wucht",
+          "id": "erschuett",
+          "path": "Waffenmeisterschaft Vertraut",
+          "difference": "Native Verlangsamung statt Betäubung."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-008:zerreissender_hieb",
+      "family": "NPC-008",
+      "key": "zerreissender_hieb",
+      "name": "zerreissender_hieb",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-008:raserei",
+      "family": "NPC-008",
+      "key": "raserei",
+      "name": "raserei",
+      "group": "A",
+      "kind": "contextual-feature",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "passende Lehre/Klassenpfad oder explizite Beschränkung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-009:saebelhieb",
+      "family": "NPC-009",
+      "key": "saebelhieb",
+      "name": "saebelhieb",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-009:dreckiger_tritt",
+      "family": "NPC-009",
+      "key": "dreckiger_tritt",
+      "name": "dreckiger_tritt",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-009:pistolenschuss",
+      "family": "NPC-009",
+      "key": "pistolenschuss",
+      "name": "pistolenschuss",
+      "group": "A",
+      "kind": "ordinary-action",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "existing-action-no-unlock",
+        "route": "vorhandene Aktion"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-009:enterhaken",
+      "family": "NPC-009",
+      "key": "enterhaken",
+      "name": "enterhaken",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-009:wurfmesser",
+      "family": "NPC-009",
+      "key": "wurfmesser",
+      "name": "wurfmesser",
+      "group": "A",
+      "kind": "equipment",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-009:blendpulver",
+      "family": "NPC-009",
+      "key": "blendpulver",
+      "name": "blendpulver",
+      "group": "A",
+      "kind": "equipment",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-009:rum",
+      "family": "NPC-009",
+      "key": "rum",
+      "name": "rum",
+      "group": "A",
+      "kind": "equipment",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-009:pistolengruss",
+      "family": "NPC-009",
+      "key": "pistolengruss",
+      "name": "pistolengruss",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-009:spezialmunition",
+      "family": "NPC-009",
+      "key": "spezialmunition",
+      "name": "spezialmunition",
+      "group": "A",
+      "kind": "equipment",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-009:normaler_fernschuss",
+      "family": "NPC-009",
+      "key": "normaler_fernschuss",
+      "name": "normaler_fernschuss",
+      "group": "A",
+      "kind": "ordinary-action",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "existing-action-no-unlock",
+        "route": "vorhandene Aktion"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-010:segensklinge",
+      "family": "NPC-010",
+      "key": "segensklinge",
+      "name": "segensklinge",
+      "group": "A",
+      "kind": "spellcraft",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Spellcraft/Arkanum/Paladinlehre"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-010:heiliges_licht",
+      "family": "NPC-010",
+      "key": "heiliges_licht",
+      "name": "heiliges_licht",
+      "group": "A",
+      "kind": "spellcraft",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Spellcraft/Arkanum/Paladinlehre"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-010:handauflegung",
+      "family": "NPC-010",
+      "key": "handauflegung",
+      "name": "handauflegung",
+      "group": "A",
+      "kind": "spellcraft",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Spellcraft/Arkanum/Paladinlehre"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-010:goettlicher_schild",
+      "family": "NPC-010",
+      "key": "goettlicher_schild",
+      "name": "goettlicher_schild",
+      "group": "A",
+      "kind": "spellcraft",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Spellcraft/Arkanum/Paladinlehre"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-010:exorzismus",
+      "family": "NPC-010",
+      "key": "exorzismus",
+      "name": "exorzismus",
+      "group": "A",
+      "kind": "spellcraft",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Spellcraft/Arkanum/Paladinlehre"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-010:reinigung",
+      "family": "NPC-010",
+      "key": "reinigung",
+      "name": "reinigung",
+      "group": "A",
+      "kind": "spellcraft",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Spellcraft/Arkanum/Paladinlehre"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-010:schutzsegen",
+      "family": "NPC-010",
+      "key": "schutzsegen",
+      "name": "schutzsegen",
+      "group": "A",
+      "kind": "spellcraft",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Spellcraft/Arkanum/Paladinlehre"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-010:schildstoss",
+      "family": "NPC-010",
+      "key": "schildstoss",
+      "name": "schildstoss",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.schild",
+          "id": "schildstoss",
+          "path": "Waffenmeisterschaft Vertraut",
+          "difference": "Native Technik verlangsamt statt bestätigter Verschiebung."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-010:waffenparade",
+      "family": "NPC-010",
+      "key": "waffenparade",
+      "name": "waffenparade",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.klinge",
+          "id": "parier",
+          "path": "Waffenmeisterschaft Vertraut",
+          "difference": "Native Nahkampfbegrenzung und Cooldown abgleichen."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-010:letztes_gebet",
+      "family": "NPC-010",
+      "key": "letztes_gebet",
+      "name": "letztes_gebet",
+      "group": "A",
+      "kind": "spellcraft",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Spellcraft/Arkanum/Paladinlehre"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-010:opferbereitschaft",
+      "family": "NPC-010",
+      "key": "opferbereitschaft",
+      "name": "opferbereitschaft",
+      "group": "A",
+      "kind": "contextual-feature",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "passende Lehre/Klassenpfad oder explizite Beschränkung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-010:heiligfeuer_if_legal",
+      "family": "NPC-010",
+      "key": "heiligfeuer_if_legal",
+      "name": "heiligfeuer_if_legal",
+      "group": "A",
+      "kind": "spellcraft",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Spellcraft/Arkanum/Paladinlehre"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-011:gezielter_stoss",
+      "family": "NPC-011",
+      "key": "gezielter_stoss",
+      "name": "gezielter_stoss",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-011:durchbohren",
+      "family": "NPC-011",
+      "key": "durchbohren",
+      "name": "durchbohren",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-011:abwehrstoss",
+      "family": "NPC-011",
+      "key": "abwehrstoss",
+      "name": "abwehrstoss",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.stange",
+          "id": "abwehr",
+          "path": "Waffenmeisterschaft Vertraut",
+          "difference": "Native vorbereitete Haltung; Reichweite, Reaktion, Schaden abgleichen."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-011:rundschlag",
+      "family": "NPC-011",
+      "key": "rundschlag",
+      "name": "rundschlag",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-011:niederringen",
+      "family": "NPC-011",
+      "key": "niederringen",
+      "name": "niederringen",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-011:distanzstoss",
+      "family": "NPC-011",
+      "key": "distanzstoss",
+      "name": "distanzstoss",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.stange",
+          "id": "distanz",
+          "path": "Waffenmeisterschaft Geübt",
+          "difference": "Native +2 Treffer bei Distanz 2 statt Rückstoß."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-011:speerwurf",
+      "family": "NPC-011",
+      "key": "speerwurf",
+      "name": "speerwurf",
+      "group": "A",
+      "kind": "equipment",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-011:speerbarriere",
+      "family": "NPC-011",
+      "key": "speerbarriere",
+      "name": "speerbarriere",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.stange",
+          "id": "abwehr",
+          "path": "Waffenmeisterschaft Vertraut",
+          "difference": "Native vorbereitete Haltung; Unterbrechung und Anlaufbonus fehlen."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-011:fester_stand",
+      "family": "NPC-011",
+      "key": "fester_stand",
+      "name": "fester_stand",
+      "group": "A",
+      "kind": "contextual-feature",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "passende Lehre/Klassenpfad oder explizite Beschränkung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-012:finte",
+      "family": "NPC-012",
+      "key": "finte",
+      "name": "finte",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.klinge",
+          "id": "finte",
+          "path": "Waffenmeisterschaft Geübt",
+          "difference": "Fintenstoß erhöht eigenen Folgeangriff statt Ziel-RK temporär zu senken."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-012:praezisionsstich",
+      "family": "NPC-012",
+      "key": "praezisionsstich",
+      "name": "praezisionsstich",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-012:meisterparade",
+      "family": "NPC-012",
+      "key": "meisterparade",
+      "name": "meisterparade",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.klinge",
+          "id": "parier",
+          "path": "Waffenmeisterschaft Vertraut",
+          "difference": "Native +2 RK statt +3."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-012:riposte",
+      "family": "NPC-012",
+      "key": "riposte",
+      "name": "riposte",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMW.ritter.klinge",
+          "id": "w_riposte",
+          "path": "Weg Ritter, Vertraut",
+          "difference": "Native Reaktion, Zusatzwürfel und Abklingzeit gesondert vergleichen."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-012:ausfallschritt",
+      "family": "NPC-012",
+      "key": "ausfallschritt",
+      "name": "ausfallschritt",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-012:entwaffnen",
+      "family": "NPC-012",
+      "key": "entwaffnen",
+      "name": "entwaffnen",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-012:doppelfinte",
+      "family": "NPC-012",
+      "key": "doppelfinte",
+      "name": "doppelfinte",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-012:rueckwaertsschritt",
+      "family": "NPC-012",
+      "key": "rueckwaertsschritt",
+      "name": "rueckwaertsschritt",
+      "group": "A",
+      "kind": "martial-technique",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-012:kampfanpassung",
+      "family": "NPC-012",
+      "key": "kampfanpassung",
+      "name": "kampfanpassung",
+      "group": "A",
+      "kind": "contextual-feature",
+      "source": "#452 APPROVED_DESIGN.md / variants.json",
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "passende Lehre/Klassenpfad oder explizite Beschränkung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-013:gezielter_schuss",
+      "family": "NPC-013",
+      "key": "gezielter_schuss",
+      "name": "Gezielter Schuss",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "+2 Treffer",
+        "cd": 3
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.fern",
+          "id": "gezielt",
+          "path": "Waffenmeisterschaft Geübt",
+          "difference": "Native +2 Treffer nur ohne Bewegung, andere Abklingzeit."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-013:durchdringender_schuss",
+      "family": "NPC-013",
+      "key": "durchdringender_schuss",
+      "name": "Durchdringender Schuss",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "ignoriert 1 Schutzpunkt",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-013:doppelschuss",
+      "family": "NPC-013",
+      "key": "doppelschuss",
+      "name": "Doppelschuss",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "2×75%, zwei Pfeile",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMP.fern",
+          "id": "zweiziel",
+          "path": "Meisterschuss II",
+          "difference": "Native zwei unterschiedliche Ziele, −2 Treffer statt 75 %."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-013:beinschuss",
+      "family": "NPC-013",
+      "key": "beinschuss",
+      "name": "Beinschuss",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "Schaden, slow 2R",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-013:rueckzugsschritt",
+      "family": "NPC-013",
+      "key": "rueckzugsschritt",
+      "name": "Rückzugsschritt",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "1 Feld ohne Gelegenheitsangriff",
+        "cd": 3
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-013:deckungsschuss",
+      "family": "NPC-013",
+      "key": "deckungsschuss",
+      "name": "Deckungsschuss",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "vorbereiteter Reaktionsangriff in überwachten Bereich",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.fern",
+          "id": "deckung_s",
+          "path": "Waffenmeisterschaft Vertraut",
+          "difference": "Native Trefferchance auf Slow statt Überwachungsreaktion."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-013:spezialpfeil",
+      "family": "NPC-013",
+      "key": "spezialpfeil",
+      "name": "Spezialpfeil",
+      "group": "B",
+      "kind": "equipment",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "native Munition",
+        "cd": "Verbrauch"
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-014:praezisionsschuss",
+      "family": "NPC-014",
+      "key": "praezisionsschuss",
+      "name": "Präzisionsschuss",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "+3 Treffer",
+        "cd": 3
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-014:panzerbrecher",
+      "family": "NPC-014",
+      "key": "panzerbrecher",
+      "name": "Panzerbrecher",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "insgesamt 2 Schutzpunkte ignorieren",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-014:schwerer_bolzen",
+      "family": "NPC-014",
+      "key": "schwerer_bolzen",
+      "name": "Schwerer Bolzen",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "+1W6 physisch",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-014:festnageln",
+      "family": "NPC-014",
+      "key": "festnageln",
+      "name": "Festnageln",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "Schaden und 1R Bewegungsunfähigkeit bei Zustandsprobe",
+        "cd": 5
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-014:schnellladen",
+      "family": "NPC-014",
+      "key": "schnellladen",
+      "name": "Schnellladen",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "kostenfrei",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "npcGearRangedPlan / npcGearRangedCommit",
+          "id": "reload",
+          "path": "Gerätespezifische Ausbildung",
+          "difference": "NPC-Grundnachladeadapter in #454, Schnellladen und Spielerfreigabe nicht nachgewiesen."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-014:abwehrschuss",
+      "family": "NPC-014",
+      "key": "abwehrschuss",
+      "name": "Abwehrschuss",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "vorbereitete Reaktion",
+        "cd": 3
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-014:spezialbolzen",
+      "family": "NPC-014",
+      "key": "spezialbolzen",
+      "name": "Spezialbolzen",
+      "group": "B",
+      "kind": "equipment",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "native kompatible Munition",
+        "cd": "Verbrauch"
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-015:markierte_beute",
+      "family": "NPC-015",
+      "key": "markierte_beute",
+      "name": "Markierte Beute",
+      "group": "B",
+      "kind": "contextual-feature",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "+2 Angriff gegen markiert 3R",
+        "cd": 5
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "passende Lehre/Klassenpfad oder explizite Beschränkung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-015:gezielter_schuss",
+      "family": "NPC-015",
+      "key": "gezielter_schuss",
+      "name": "Gezielter Schuss",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "+2 Treffer",
+        "cd": 3
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.fern",
+          "id": "gezielt",
+          "path": "Waffenmeisterschaft Geübt",
+          "difference": "Native +2 Treffer nur ohne Bewegung, andere Abklingzeit."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-015:jagdschuss",
+      "family": "NPC-015",
+      "key": "jagdschuss",
+      "name": "Jagdschuss",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "+1W6 gegen Markierung",
+        "cd": 3
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-015:beinschuss",
+      "family": "NPC-015",
+      "key": "beinschuss",
+      "name": "Beinschuss",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "slow 2R",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-015:fallenlegen",
+      "family": "NPC-015",
+      "key": "fallenlegen",
+      "name": "Fallenlegen",
+      "group": "B",
+      "kind": "equipment",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "aus Vorrat",
+        "cd": "Verbrauch"
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-015:mehrfachschuss",
+      "family": "NPC-015",
+      "key": "mehrfachschuss",
+      "name": "Mehrfachschuss",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "2×75%, zwei Pfeile",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMP.fern",
+          "id": "zweiziel",
+          "path": "Meisterschuss II",
+          "difference": "Native zwei unterschiedliche Ziele, −2 Treffer statt 75 %."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-015:tarnung",
+      "family": "NPC-015",
+      "key": "tarnung",
+      "name": "Tarnung",
+      "group": "B",
+      "kind": "contextual-feature",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "Deckung/Vegetation",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "passende Lehre/Klassenpfad oder explizite Beschränkung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-015:tierbefehl",
+      "family": "NPC-015",
+      "key": "tierbefehl",
+      "name": "Tierbefehl",
+      "group": "B",
+      "kind": "contextual-feature",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "Zielzuweisung",
+        "cd": 2
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "passende Lehre/Klassenpfad oder explizite Beschränkung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-015:spezialpfeil",
+      "family": "NPC-015",
+      "key": "spezialpfeil",
+      "name": "Spezialpfeil",
+      "group": "B",
+      "kind": "equipment",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "native Wirkung",
+        "cd": "Verbrauch"
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-016:praezisionsschuss",
+      "family": "NPC-016",
+      "key": "praezisionsschuss",
+      "name": "Präzisionsschuss",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "+2 Treffer",
+        "cd": 3
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-016:ueberladener_schuss",
+      "family": "NPC-016",
+      "key": "ueberladener_schuss",
+      "name": "Überladener Schuss",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "+50% Elementarschaden, +40 Hitze",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.feuer",
+          "id": "ueberdruck",
+          "path": "Waffenmeisterschaft Vollendet",
+          "difference": "Native Zusatzwürfel/Hextechbonus statt +50 % und Hitze."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-016:runensalve",
+      "family": "NPC-016",
+      "key": "runensalve",
+      "name": "Runensalve",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "2 geladene Pistolen, 2×75%",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-016:schnellladen",
+      "family": "NPC-016",
+      "key": "schnellladen",
+      "name": "Schnellladen",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "kostenfrei eine Pistole",
+        "cd": 3
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "npcGearRangedPlan / npcGearRangedCommit",
+          "id": "reload",
+          "path": "Gerätespezifische Ausbildung",
+          "difference": "NPC-Grundnachladeadapter in #454, Schnellladen und Spielerfreigabe nicht nachgewiesen."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-016:elementwechsel",
+      "family": "NPC-016",
+      "key": "elementwechsel",
+      "name": "Elementwechsel",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "geladene Munitionsart wechseln",
+        "cd": 2
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-016:stoerschuss",
+      "family": "NPC-016",
+      "key": "stoerschuss",
+      "name": "Störschuss",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "Konzentrationsunterbrechung möglich",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-016:kuehlung",
+      "family": "NPC-016",
+      "key": "kuehlung",
+      "name": "Kühlung",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "-40 Hitze",
+        "cd": "Aktion"
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-017:falle_platzieren",
+      "family": "NPC-017",
+      "key": "falle_platzieren",
+      "name": "Falle platzieren",
+      "group": "B",
+      "kind": "equipment",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "Vorrat, legales Feld",
+        "cd": "Verbrauch"
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-017:schnellplatzierung",
+      "family": "NPC-017",
+      "key": "schnellplatzierung",
+      "name": "Schnellplatzierung",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "eine Falle kostenfrei",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "npcGearTrapQuickTurn",
+          "id": "trap-quick",
+          "path": "Jägerhandwerk",
+          "difference": "NPC-Adapter in #454; Spielerplatzierung und Besitzprüfung offen."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-017:fernzuender",
+      "family": "NPC-017",
+      "key": "fernzuender",
+      "name": "Fernzünder",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "geeignete eigene Falle",
+        "cd": 3
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "npcGearTrapRemote",
+          "id": "trap-remote",
+          "path": "Jägerhandwerk",
+          "difference": "NPC-Adapter in #454; Spieler-Dispatch, freundliche Ziele und Besitz offen."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-017:ablenkung",
+      "family": "NPC-017",
+      "key": "ablenkung",
+      "name": "Ablenkung",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "Aufmerksamkeit umlenken",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-017:stolperangriff",
+      "family": "NPC-017",
+      "key": "stolperangriff",
+      "name": "Stolperangriff",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "Schaden, mögliches Niederwerfen",
+        "cd": 3
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-017:gezielter_schuss",
+      "family": "NPC-017",
+      "key": "gezielter_schuss",
+      "name": "Gezielter Schuss",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "+2 Treffer",
+        "cd": 3
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "WMT.fern",
+          "id": "gezielt",
+          "path": "Waffenmeisterschaft Geübt",
+          "difference": "Native +2 Treffer nur ohne Bewegung, andere Abklingzeit."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-017:gewandter_rueckzug",
+      "family": "NPC-017",
+      "key": "gewandter_rueckzug",
+      "name": "Gewandter Rückzug",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "bis 2 Felder ohne Gelegenheitsangriff",
+        "cd": 3
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-017:fallenentschaerfung",
+      "family": "NPC-017",
+      "key": "fallenentschaerfung",
+      "name": "Fallenentschärfung",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "entdeckte gegnerische Falle",
+        "cd": 2
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung",
+        "candidate": {
+          "anchor": "npcGearTrapDisarm",
+          "id": "trap-disarm",
+          "path": "Jägerhandwerk / Fingerfertigkeit",
+          "difference": "Spielerprobe aktuell in #454, NPC-Entschärfen und Minispiel offen."
+        }
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-018:praezisionswurf",
+      "family": "NPC-018",
+      "key": "praezisionswurf",
+      "name": "Präzisionswurf",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "+2 Treffer",
+        "cd": 3
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-018:doppelwurf",
+      "family": "NPC-018",
+      "key": "doppelwurf",
+      "name": "Doppelwurf",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "2 leichte Wurfwaffen je 75%",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-018:durchdringender_wurf",
+      "family": "NPC-018",
+      "key": "durchdringender_wurf",
+      "name": "Durchdringender Wurf",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "1 Schutzpunkt ignorieren",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-018:beintreffer",
+      "family": "NPC-018",
+      "key": "beintreffer",
+      "name": "Beintreffer",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "slow 2R und Schaden",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-018:blutender_treffer",
+      "family": "NPC-018",
+      "key": "blutender_treffer",
+      "name": "Blutender Treffer",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "Schaden, Blutung 2R",
+        "cd": 4
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-018:rueckzugswurf",
+      "family": "NPC-018",
+      "key": "rueckzugswurf",
+      "name": "Rückzugswurf",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "Angriff +1 Feld Rückzug ohne Gelegenheitsangriff",
+        "cd": 3
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-018:schnellziehen",
+      "family": "NPC-018",
+      "key": "schnellziehen",
+      "name": "Schnellziehen",
+      "group": "B",
+      "kind": "martial-technique",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "kostenfreier Wechsel Reserve",
+        "cd": 3
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Waffenmeisterschaft, Lehrer oder Prüfung"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    },
+    {
+      "id": "NPC-018:alchemistischer_wurf",
+      "family": "NPC-018",
+      "key": "alchemistischer_wurf",
+      "name": "Alchemistischer Wurf",
+      "group": "B",
+      "kind": "equipment",
+      "source": "#453 variants.json",
+      "npcRule": {
+        "effect": "native Itemwirkung",
+        "cd": "Verbrauch"
+      },
+      "learning": {
+        "status": "pending-hero-rule-review",
+        "route": "Ausrüstung/Jägerhandwerk"
+      },
+      "runtime": "blocked-until-shared-handler-and-approved-hero-rule"
+    }
+  ]
+}
