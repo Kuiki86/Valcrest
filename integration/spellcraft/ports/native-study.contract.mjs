@@ -141,7 +141,10 @@ function candidateHost(profile){
 }
 const seedFilter=process.env.NEXUS_NATIVE_SEED;A.ok(seedFilter===undefined||['0','7','23'].includes(seedFilter),'invalid Nexus seed');
 const nativeSeeds=seedFilter===undefined?[0,7,23]:[Number(seedFilter)],qualifiedProfiles=[...nxApproved.profiles,...candidateProfiles];
-for(const profile of qualifiedProfiles)for(const seed of nativeSeeds)test('Nexus '+profile.id+' seed '+seed+': native learning, materials, resume, single reward',async()=>{
+// NEXUS_NATIVE_SHARD "i/n": this process plays every n-th profile (native-nexus-parallel.mjs joins the reports).
+const [shard,shards]=(process.env.NEXUS_NATIVE_SHARD||'0/1').split('/').map(Number);A.ok(Number.isInteger(shard)&&shard>=0&&shard<shards,'invalid Nexus shard');
+const shardProfiles=qualifiedProfiles.filter((_,i)=>i%shards===shard);
+for(const profile of shardProfiles)for(const seed of nativeSeeds)test('Nexus '+profile.id+' seed '+seed+': native learning, materials, resume, single reward',async()=>{
  const target=profile.id,report={id:target,revision:profile.revision,seed,status:'FAILED',...(profile.qualificationOnly?{qualificationOnly:true}:{})};nativeReport.push(report);
  try{
  const {g,s,api}=setup({origin:['zeitriss','zeitschleife','hast'].includes(target)?'novize':'gosse'});g.U().screen='game';g.U().view='story';
@@ -467,4 +470,4 @@ test('Nexus imperative ward: granted only with mastered roles, then known as an 
  A.ok(g.spellcraftStorySpells().some(([,e])=>e.effectId===target),'castable in the adventure');
  A.equal(planFusion(target,p.game).eligible,false,'once');
 });
-test.after(()=>{if(process.env.NEXUS_NATIVE_REPORT){A.equal(nativeReport.length,qualifiedProfiles.length*nativeSeeds.length,'incomplete Nexus native seed matrix');fs.writeFileSync(process.env.NEXUS_NATIVE_REPORT,JSON.stringify({commit:process.env.NEXUS_TEST_COMMIT??null,expectedProfiles:qualifiedProfiles.length,seeds:nativeSeeds,results:nativeReport},null,2)+'\n');}console.log('Native Nexus: '+nativeReport.filter(r=>r.status==='PASS').length+'/'+nativeReport.length+' approved and isolated qualification seed scenarios passed');});
+test.after(()=>{if(process.env.NEXUS_NATIVE_REPORT){A.equal(nativeReport.length,shardProfiles.length*nativeSeeds.length,'incomplete Nexus native seed matrix');fs.writeFileSync(process.env.NEXUS_NATIVE_REPORT,JSON.stringify({commit:process.env.NEXUS_TEST_COMMIT??null,expectedProfiles:qualifiedProfiles.length,seeds:nativeSeeds,results:nativeReport},null,2)+'\n');}console.log('Native Nexus: '+nativeReport.filter(r=>r.status==='PASS').length+'/'+nativeReport.length+' approved and isolated qualification seed scenarios passed');});

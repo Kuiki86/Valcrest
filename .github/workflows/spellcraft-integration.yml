@@ -212,11 +212,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ "$NEXUS_NATIVE_SEED" = "0" ]; then
-            node --test --test-reporter=dot integration/spellcraft/ports/native-study.contract.mjs
-          else
-            node --test --test-reporter=dot --test-name-pattern='^Nexus .* seed (7|23): native learning, materials, resume, single reward$|^Tier IV/V native partial seed (7|23): paid networks and missing lesson gate$' integration/spellcraft/ports/native-study.contract.mjs
-          fi
+          # Alle Prozessorkerne des Prüfrechners statt eines einzigen
+          node integration/spellcraft/ports/native-nexus-parallel.mjs
           node -e "const r=require(process.env.NEXUS_NATIVE_REPORT),a=require('node:assert/strict');a.equal(r.commit,process.env.NEXUS_TEST_COMMIT);a.equal(r.results.length,r.expectedProfiles);a.ok(r.expectedProfiles>0);a.ok(r.results.every(x=>x.seed===Number(process.env.NEXUS_NATIVE_SEED)&&x.status==='PASS'));console.log('Native profiles: '+r.results.length+'/'+r.expectedProfiles+' (seed '+process.env.NEXUS_NATIVE_SEED+')')"
       - name: Exact seed report
         if: success() || failure()

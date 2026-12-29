@@ -1,6 +1,7 @@
 name: Mastery regression
 on:
   push:
+    branches: [main]
     paths:
       - 'index.html'
       - 'data/engine/mastery-engine.js'
