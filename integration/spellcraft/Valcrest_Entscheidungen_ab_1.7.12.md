@@ -2719,3 +2719,13 @@ Test: `betoeren-browser.cjs`; das Kennungsregister der Fertigkeiten hat einen Ei
 Selbst festgelegt (bitte prüfen): Die Vorhalle hat auf der Karte keinen eigenen Raum; sie liegt laut Szene direkt vor dem Bankettsaal und deshalb auf derselben Ebene.
 
 Test: `akademie-stockwerke.cjs`.
+
+## 197 · Elementwechsel des Kryoschützen (29.12.2026, Autor 15:48: „alles der roadmap nach abarbeiten“, Rest aus 190)
+
+- Der Kryoschütze führt neben seinen Frostkugeln eine zweite Sorte Runenkugeln (Blitz, Schatten oder Feuer) und beherrscht den Elementwechsel, wie im abgenommenen Entwurf: ohne eigenen Zug, zwei Runden Abklingzeit.
+- Er wechselt sofort, wenn der Held dem geladenen Element widersteht. Er wechselt nie in ein Element, dem der Held widersteht, solange das geladene besser ist. Sonst wechselt er ab der zweiten Runde gelegentlich.
+- Beide Sorten sind gezählte Munition. Der Wechsel erzeugt und verbraucht keine Kugel.
+
+Selbst festgelegt (bitte prüfen): 3 bis 6 Kugeln der zweiten Sorte, 35 % Neigung zum Wechsel ohne Anlass.
+
+Test: `npc-gegner-browser.cjs`.
