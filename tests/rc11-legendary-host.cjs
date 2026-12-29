@@ -98,7 +98,7 @@ test('weapon special buttons render for every special weapon without errors',()=
  for(const id of ['IX-F01','IX-F05','IX-F07','IX-F08','IX-F09']){const {items,start}=fresh([id]);api.autoPlace(items[id]);start();assert.equal(typeof api.rc11WeaponButtons(),'string');}
 });
 test('every weapon completes 20 manual attacks against a dummy without exceptions',()=>{
- for(const id of F.filter(id=>id!=='IX-F09')){const {items,start}=fresh([id]);api.autoPlace(items[id]);const c=start();const t=api.target();t.hp=t.max=100000;if(c.g){t.x=c.g.h[0]+1;t.y=c.g.h[1];}
+ for(const id of F.filter(id=>id!=='IX-F09')){const {S,items,start}=fresh([id]);/* Two-handed weapons need both hands (author, 28.12.2026): the starting shield is put away. */for(const i of S.inv.items)if(api.IT[i.def].k==='schild')i.placed=false;api.autoPlace(items[id]);const c=start();const t=api.target();t.hp=t.max=100000;if(c.g){t.x=c.g.h[0]+1;t.y=c.g.h[1];}
   const am=api.IT[id].ammo?api.makeItem(id==='IX-F04'?'pfeile':'kugel_feuer',0):null;if(am){api.getState().inv.items.push(am);for(let y=0;y<12&&!api.rc11AdjTo(items[id]).includes(am);y++)for(let x=0;x<8;x++){am.placed=false;if(api.fits(am,x,y)){am.x=x;am.y=y;am.placed=true;if(api.rc11AdjTo(items[id]).includes(am))break;}}}
   for(let i=0;i<20;i++){q.length=0;api.attack(items[id]);}assert.ok(t.hp<100000,id+' dealt damage');}
 });
