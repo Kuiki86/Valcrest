@@ -2708,3 +2708,14 @@ Test: `wache-hitze-browser.cjs`.
 Selbst festgelegt (bitte prüfen): alle Zahlen, die Schwierigkeiten (12 bis 17 im Gespräch, +3 bei Strengen; 11, 13, 15 beim Ablenken) und dass das Einspringen beim Adel von selbst geschieht.
 
 Test: `betoeren-browser.cjs`; das Kennungsregister der Fertigkeiten hat einen Eintrag mehr.
+
+## 196 · Der Spielleiter kennt die Orte auch dort, wo Karte und Szenentext sich widersprechen (29.12.2026, Autor 15:48: „alles der roadmap nach abarbeiten“, Paket 3)
+
+- Die Werkstatt der Runenmeister (HN02-S01) und die Nachtbibliothek (HN07-S01) stehen auf der Karte als eigene Gebäude. Die Szenentexte nennen noch alte Stockwerksnummern; der Spielleiter bekommt jetzt die Lage nach der Karte.
+- Das Treppenpodest (HN03-S04) liegt zwischen Erdgeschoss und Erstem Stock des Hauptgebäudes.
+- Der Empfang im Schloss (HK01-S03 und HK01-S04, HK09-S01 bis S05): Vorhalle, Bankettsaal und Arkadengang im Obergeschoss, Wintergarten im Erdgeschoss, Dienstbotengang im Keller, jeweils nach dem Plan von Schloss Valcrest.
+- Die Szenentexte bleiben unverändert.
+
+Selbst festgelegt (bitte prüfen): Die Vorhalle hat auf der Karte keinen eigenen Raum; sie liegt laut Szene direkt vor dem Bankettsaal und deshalb auf derselben Ebene.
+
+Test: `akademie-stockwerke.cjs`.
