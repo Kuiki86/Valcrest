@@ -43,7 +43,10 @@ const MEHR=F({nest:F({n:'Die Ratte im Nest',urteil:F({jagen:'Ich sage es allen. 
  luege:F({n:'Die gute Lüge',urteil:F({wahrheit:'Ich gebe es zu, auch wenn es mich trifft.',decken:'Ich erfinde noch etwas, damit niemand dafür büßt.',gehen:'Ich gehe. Es war für eine gute Sache.'})}),
  fallen:F({n:'Nicht zwei fallen',urteil:F({greifen:'Ich bleibe und greife nach ihm.',holen:'Ich laufe los und hole das Seil.',rufen:'Ich bleibe bei ihm und rufe um Hilfe.'})}),
  topf:F({n:'Der volle Topf',urteil:F({gleich:'Alle bekommen gleich viel.',arbeit:'Wer mehr gearbeitet hat, bekommt mehr.',not:'Wer es am nötigsten hat, bekommt mehr.'})}),
- wieder:F({n:'Man sieht sich wieder',urteil:F({nehmen:'Wir holen uns, was wir brauchen.',halten:'Abgemacht ist abgemacht. Ich gehe nicht hin.',warnen:'Ich sage ihnen, dass ihr Lager offen steht.'})})});
+ wieder:F({n:'Man sieht sich wieder',urteil:F({nehmen:'Wir holen uns, was wir brauchen.',halten:'Abgemacht ist abgemacht. Ich gehe nicht hin.',warnen:'Ich sage ihnen, dass ihr Lager offen steht.'})}),
+ helfen:F({n:'Einer muss anfangen',urteil:F({helfen:'Ich knie mich hin und helfe ihm.',schicken:'Ich hole jemanden und verschwinde.',gehen:'Ich gehe weiter.'})}),
+ streit:F({n:'Nach dem Streit',urteil:F({gut:'Ich nehme es ihm nicht übel.',reden:'Ich sage ihm, dass ich so etwas selbst entscheiden will.',abstand:'Ich brauche erst einmal Abstand.'})}),
+ schlag:F({n:'Der letzte Schlag',urteil:F({gehen:'Er liegt. Ich gehe.',halten:'Ich halte ihn fest, bis jemand kommt.',schlagen:'Ich sorge dafür, dass er nicht wiederkommt.'})})});
 const GRUND=F({
  folgen:F({n:'Weil sonst jemand leidet.',satz:'Ich sehe zuerst nach, wem es wehtut.'}),
  regel:F({n:'Weil es Dinge gibt, die man tut oder lässt.',satz:'Manches tue ich nicht, auch wenn es mir nützt.'}),

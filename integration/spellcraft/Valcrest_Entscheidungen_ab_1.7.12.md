@@ -2760,3 +2760,54 @@ Selbst festgelegt (bitte prüfen): im Schnitt 7 Vorräte je Markttag als Ziel; W
 Quelle zum Wissen: Robert Axelrods Computerturniere um 1980, Sieger „Tit for Tat“; bei Versehen schneiden großzügigere Programme besser ab.
 
 Test: `tausch.test.cjs`, `lehren-browser.cjs`.
+
+## 200 · Antworten zu Schmieden, Auftragsbriefen, Stadtschlüsseln und Kochendem Blut (29.12.2026, Autor 17:13: „1. Episch und legendäre Meistertücke nur mit spiel, jede Waffe muss einmal mit dem spiel geschmiedet werden 2. Ja 3. Ja 4. Ja“)
+
+- **Waffen schmieden:** Würfeln bleibt als zweiter Weg. Jede Waffe muss zuerst einmal im Schmiedespiel gelungen sein, erst danach darf man sie auch würfeln. Epische und legendäre Meisterstücke gibt es nur im Spiel.
+- **Auftragsbriefe:** Besiegte Söldner tragen manchmal einen Brief mit Auftraggeber, Ziel und Lohn. Der Spielleiter legt den Auftraggeber einmal fest, danach bleibt er. Nur eine Spur, keine Pflichtquest.
+- **Stadtschlüssel:** Eine besiegte Wache hat selten einen Schlüssel für genau eine Tür oder Truhe der Stadt. Wer ihn vor Zeugen benutzt, dessen Fahndung steigt.
+- **Kochendes Blut:** Magier erforschen es im Nexus aus Blutpakt und Funke, mit drei Aufgaben zu Wärme und Blutkreislauf.
+
+Noch nicht gebaut. Reihenfolge: zuerst die drei fehlenden Lehren der Straße mit den Echos, dann diese Reste.
+
+## 201 · Die Lehren der Straße, Schritt 7: Einer muss anfangen (29.12.2026, Entwurf vom 26.12., Autor 17:13: „dann die lehrn“)
+
+- **Das Spiel:** Auf dem Lumpenmarkt bricht ein Mann zusammen, acht Leute stehen herum. Der Held spricht ihn an, prüft den Atem und gibt fünf Leuten je eine klare Aufgabe: Heilerin holen, Platz schaffen, beim Drehen helfen, etwas Warmes bringen, der Heilerin leuchten.
+- Zu jeder Aufgabe passt genau eine Person. Drei sehen nur so aus. Hinsehen kostet nichts, jede Handlung einen von neun Augenblicken. In die Menge zu rufen kostet nur Zeit.
+- Dem Mann geschieht nie etwas Schlimmes. Schafft es der Held nicht, übernimmt Mutter Ratte.
+- Die Reihenfolge folgt der heutigen Ersten Hilfe: ansprechen, Hilfe holen, Atmung prüfen, Seitenlage, warm halten.
+- **Belohnung:** Medizin +1, ein Eintrag unter „Wissen“, die Gassenfrage „Der Wächter in der Gasse“.
+
+Selbst festgelegt (bitte prüfen): neun Augenblicke, Heilerin spätestens im fünften; Medizin als Fertigkeit; Zeit 8 bis 19 Uhr; die eigene Wendung zu „Ich gehe weiter“ und „Ich hole jemanden“.
+
+Quellen zum Wissen: DGUV Information 204-036, gesund.bund.de (Erste Hilfe).
+
+## 202 · Die Lehren der Straße, Schritt 8: Nach dem Streit (29.12.2026, wie 201)
+
+- **Das Spiel:** An Meister Branns Amboss legt der Held vier von zwölf Satzstücken zusammen. Gebraucht werden die Tat, die eigene Schuld, der Blick auf den anderen und die Wiedergutmachung. Ein „aber“ gibt einen Riss, Ausflüchte bleiben kalt, große Worte verbrennen. Drei Schläge; was hält, bleibt liegen.
+- Drei Fälle mit erfundenen Leuten, bei jedem neuen Versuch ein anderer.
+- **Belohnung:** Auftreten +1, ein Eintrag unter „Wissen“, die Gassenfrage „Zu deinem Besten“.
+
+Selbst festgelegt (bitte prüfen): Im Entwurf stand die Lehre bei den Geschicklichkeitsspielen. Hier zählt die Wortwahl, nicht die schnelle Hand; das Hämmern im Takt kommt mit dem Schmiedespiel. Dazu Auftreten als Fertigkeit, Zeit 10 bis 21 Uhr, alle Sätze.
+
+Quelle zum Wissen: Lewicki, Polin und Lount 2016.
+
+## 203 · Die Lehren der Straße, Schritt 9: Der letzte Schlag (29.12.2026, wie 201)
+
+- **Das Spiel:** In Dargs Grube wehrt der Held Fäuste von links, rechts und oben ab, bei drei Gegnern nacheinander und jedes Mal schneller. Es zählen nur die Hände: Zwei Fäuste vor der Brust sind nur eine Pause, zwei offene Hände das Ende. Was gerufen wird, führt absichtlich in die Irre.
+- Wer nach dem Ende noch zuschlägt, hat sich gerächt; Darg bricht sofort ab. Drei Fehler je Gegner sind zu viel.
+- **Tempo „Ruhiger“** gibt 70 % mehr Zeit und zählt genauso. Schließt man das Fenster, hält der Kampf an.
+- **Belohnung:** Akrobatik +1, ein Eintrag unter „Wissen“, die Gassenfrage „Er kommt wieder“.
+
+Selbst festgelegt (bitte prüfen): 1,7 / 1,4 / 1,15 Sekunden je Schlag; Akrobatik als Fertigkeit; Zeit 18 bis 23:30 Uhr; die Namen der drei Gegner; die eigene Wendung zu „Ich sorge dafür, dass er nicht wiederkommt“. Die Hände sind gezeichnet und nur Platzhalter.
+
+Quelle zum Wissen: § 32 StGB.
+
+## 204 · Echos „Geteiltes Brot“ und „Notwehr“ (29.12.2026, Autor 12:27, Wirkung nach dem Entwurf vom 26.12.)
+
+- **Geteiltes Brot:** kommt, sobald „Der volle Topf“, „Einer muss anfangen“ und „Nicht zwei fallen“ gemeistert sind. Heilt sich der Held im Kampf, heilt der am schwersten verletzte Verbündete die Hälfte mit. Es zählt, was der Held wirklich zurückbekommt.
+- **Notwehr:** kommt, sobald „Das Brot der Witwe“, „Die gute Lüge“ und „Der letzte Schlag“ gemeistert sind. +20 % Schaden mit eigenen Angriffen und Zaubern gegen Gegner, die den Helden in diesem Kampf schon angegriffen haben, auch wenn sie verfehlten.
+- Beide liegen nie in der Beute. Wer die Lehren schon hat, bekommt das Echo nach der nächsten abgeschlossenen Lehre.
+- Das zweite Kapitel hat kein Echo (191).
+
+Test für 201 bis 204: `helfen.test.cjs`, `streit.test.cjs`, `schlag.test.cjs`, `lehren-rest-browser.cjs`.
