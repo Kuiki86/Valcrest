@@ -675,7 +675,8 @@ function storyView(){try{vcStripCheck()}catch(_){}const ents=S.log.map((e,i)=>{i
  [S.spells.length?'castPickOut':null,'Zaubern','✶',1],
  [Object.keys(H().util).length?'revealPick':null,'Enthüllen','👁',1],
  [vcWorkshopHere()?'tab:spells':null,'Zauberwerkstatt','⚗',1],
- [PROFS.some(p=>H().profs[p]&&profHere(p))||GATHER[S.loc]?'tab:craft':null,'Handwerk','⚒',1]
+ [PROFS.some(p=>H().profs[p]&&profHere(p))||GATHER[S.loc]?'tab:craft':null,'Handwerk','⚒',1],
+ [!S.talk&&!S.combat&&typeof bibliothecaCanInspect==='function'&&bibliothecaCanInspect()?'bookInspect':null,'Bücher ansehen','📚',1]
  ] )}${canSleep()?'':'<p class="small mute" style="margin:4px 0 0">Schlafen geht nur an einem sicheren Ort.</p>'}`}
  /* In combat the board and the actions come first so they fit one phone screen (audit 08.12.2026); story recap and
     the DM setup notice follow below. */
