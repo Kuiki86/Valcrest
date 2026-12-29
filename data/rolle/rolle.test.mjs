@@ -1,4 +1,4 @@
-import test from 'node:test';import A from 'node:assert/strict';import * as R from './rolle.mjs';
+import test from 'node:test';import A from 'node:assert/strict';import * as R from './rolle.mjs';import {ABLAUF,phase,BLAETTER,FIGUREN} from './bewegung.mjs';import {statSync} from 'node:fs';
 test('chance: 15, 25, 40 less twice the armour class of the worn armour, never below zero',()=>{
  A.deepEqual([0,1,2,3].map(r=>R.chance(r)),[0,15,25,40]);A.deepEqual([1,2,3].map(r=>R.chance(r,3)),[9,19,34]);A.equal(R.chance(3,6),28);A.equal(R.chance(1,8),0);A.equal(R.chance(0,0),0)});
 test('the sides stand across the shot, in all eight directions',()=>{
@@ -21,3 +21,7 @@ test('a crate breaks at the first hit, a barrel at the second, and the lane is f
  const g=R.runde('k',1);g.naechster=99;g.kisten=[1,3];g.art={1:'kiste',3:'fass'};g.ganz={1:R.HALT.kiste,3:R.HALT.fass};
  A.deepEqual(R.wege(g),[]);A.deepEqual(schuss(g,1),['splitter']);A.deepEqual(R.wege(g),[-1]);A.deepEqual(schuss(g,3),['riss']);A.deepEqual(R.wege(g),[-1]);A.deepEqual(schuss(g,3),['splitter']);A.deepEqual(R.wege(g),[-1,1]);A.equal(g.zerbrochen,2)});
 test('crates really get hit in the later lessons',()=>{for(const s of [2,3]){let n=0;for(let i=0;i<30;i++)n+=spiel('h'+i,s,.3).zerbrochen;A.ok(n>=15,s+': '+n)}});
+test('painted movement: every sheet is there and light, the poses follow each other without a gap',()=>{
+ for(const f of FIGUREN)for(const b of BLAETTER){const n=statSync(new URL(`../../assets/bewegung/${f}_${b}.webp`,import.meta.url)).size;A.ok(n>40e3&&n<220e3,f+'_'+b+' '+n)}
+ for(const [was,l] of Object.entries(ABLAUF)){A.equal(l.at(-1)[0],1);const seh=[];for(let t=0;t<=1.0001;t+=.01){const p=phase(was,t);A.ok(BLAETTER.includes(p.blatt)&&p.nr>=1&&p.nr<=6&&Math.abs(p.dreh)<=.5,was+' '+t);const k=p.blatt+p.nr;if(seh.at(-1)!==k)seh.push(k)}A.deepEqual(seh,l.map(x=>x[1]+x[2]))}
+ A.equal(phase('ausweichen',-1).nr,2);A.equal(phase('ausweichen',2).nr,6)});

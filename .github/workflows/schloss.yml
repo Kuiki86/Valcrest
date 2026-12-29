@@ -8,6 +8,8 @@ on:
       - 'data/strasse/**'
       - 'data/schatten/**'
       - 'data/daecher/**'
+      - 'data/rolle/bewegung.mjs'
+      - 'assets/bewegung/**'
       - 'data/sicherung/**'
       - 'tests/siebte-lampe-browser.cjs'
       - 'tests/vertrag-browser.cjs'
