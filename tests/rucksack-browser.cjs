@@ -21,6 +21,8 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
  A.deepEqual(m,{teile:3,breit:3,hoch:2,feld:true,passt:true,boden:1});
  // every shape has its place: no drawing leaves the cells of its piece, every picture is there
  A.deepEqual(await p.evaluate(()=>Object.keys(IT).filter(k=>IT[k].sh&&IT[k].k!=='unter').filter(k=>{const it=makeItem(k,0),h=ruckTeil(it,0,0,null);return !/<image/.test(h)||/NaN|undefined/.test(h)})),[]);
+ // the picture keeps air inside the frame: 85 % of the shape, its painted background fades out; the frame and the cells stay as large as before
+ A.deepEqual(await p.evaluate(()=>{const t=document.querySelector('.ruck-gitter .ruck-teil[data-u^="t_armbrust"]'),b=t.querySelector('image').getBoundingClientRect(),c=document.querySelector('.ruck-gitter').getBoundingClientRect().width/COLS,h=document.querySelector('.ruck-gitter .ruck-teil[data-u^="t_heiltrank"]');return[Math.round(b.width/c/3*100),Math.round(b.height/c/2*100),h.querySelectorAll('.ruck-saum').length]}),[85,85,8]);
  // the ground has the fine round frame of the narration, the crystal divider sets the bonuses apart
  A.deepEqual(await p.evaluate(()=>{const r=getComputedStyle(document.querySelector('.ruck-rest')),t=getComputedStyle(document.querySelector('.ruck-falte'),'::before');return[r.borderTopWidth,r.borderTopStyle,r.borderTopLeftRadius,/krone/.test(t.backgroundImage)]}),['1px','solid','8px',true]);
  // the painted slots stay: empty cells and free bag places

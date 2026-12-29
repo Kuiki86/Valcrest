@@ -2606,3 +2606,10 @@ Test: `sicherung.test.mjs`, `sicherung-browser.cjs`.
 - Unverändert: die Einstellungen im Menü „Held“, die Übergabe aus Antwortknöpfen und freiem Text, laufende Szenen und alle Schutzfilter.
 
 Test: `fsk-ai-horde-browser.cjs`.
+
+## 187 · Gegenstandsbilder im Rucksack 15 % kleiner (29.12.2026, Autor 08:19)
+
+- Die Bilder der Gegenstände sind im Rucksack 15 % kleiner: im Gitter, auf dem Boden und beim Ziehen, im feinen wie im alten Kleid. Felder, Goldrahmen, Formen und Bedienung bleiben gleich groß.
+- Der gemalte Hintergrund der Bilder läuft am Rand weich aus, damit im Rahmen kein zweites Kästchen zu sehen ist (selbst festgelegt, bitte prüfen).
+
+Test: `rucksack-browser.cjs`.
