@@ -2847,3 +2847,28 @@ Test: `beutefunde-browser.cjs`.
 Selbst festgelegt (bitte prüfen): das Bodenfeld „Brodelndes Blut“ mit 1W6 für zwei Runden, der Drache fliegt damit im Kreuz; die Auswahl der drei Aufgaben; die Verlangsamung hält so lange wie bei anderen Zaubern.
 
 Test: `kochendes-blut-browser.cjs`, `nexus-playable-catalog.test.cjs`, `native-study.contract.mjs` (Startwerte 0, 7, 23).
+
+## 208 · Wer für dich kommt (29.12.2026, Autor 17:35: „1. Ja“, Entwurf in 178 und 205)
+
+- **Wann:** im dritten Akt des Gossenkinds, in der Gosse, zwischen 20 und 4 Uhr. Der Kampf beginnt nur, wenn der Spieler „Schritte in der Gasse“ antippt und stehen bleibt. Er ist keine Pflicht.
+- **Der Kampf:** drei Gruppen Plünderer hintereinander (3, 4 und 4, zuletzt mit ihrem Anführer). In der ersten Runde steht der Held allein.
+- **Wer kommt:** Jede gemeisterte Lehre bringt genau einen Menschen. Höchstens drei stehen gleichzeitig auf dem Feld. Warten noch andere, macht nach drei Runden der Nächste Platz. Offene Lehren bringen niemanden. Ohne gemeisterte Lehre bleibt der Held allein.
+- **Fips** holt die Helfer und kämpft nie. Ihm passiert nichts.
+- **Niemand stirbt auf der Seite des Helden:** Ein Helfer mit 0 LP wird in einen Hauseingang gezogen. Unterliegt der Held, wacht er mit halben LP auf, verliert nichts und kann es an einem anderen Tag wieder versuchen.
+- Nach dem Sieg ist die Szene erledigt. Der Spielleiter weiß, wer gekommen ist.
+
+| Lehre | Es kommt | Beim Eintreffen |
+| --- | --- | --- |
+| Das Brot der Witwe | Mutter Ratte | nächster Gegner verlangsamt |
+| Die gute Lüge | Rika Zwirn | alle Gegner eine Runde verängstigt |
+| Man sieht sich wieder | Ole Kettenbrecher | Schild 8 + Stufe |
+| Die Ratte im Nest | Zinken-Jost | Ziel drei Runden markiert |
+| Nicht zwei fallen | Krähe Lin | 2W6 + halbe Stufe Schaden |
+| Der volle Topf | Einer vom Topf | heilt 2W8 + halbe Stufe |
+| Einer muss anfangen | Der Mann vom Karren | trifft bis zu drei Gegner |
+| Nach dem Streit | Meister Brann | Schaden und eine Runde betäubt |
+| Der letzte Schlag | Grubenwolf Darg | greift jede Runde zweimal an |
+
+Selbst festgelegt (bitte prüfen): Plünderer als Gegner; alle Zahlen und die Wirkungen beim Eintreffen; wer zu welcher Lehre gehört; alle Texte; Ansehen in der Gosse +10 als einzige besondere Belohnung; Bilder der Helfer aus dem vorhandenen Bestand, wo es kein eigenes gibt.
+
+Tests: `kommt.test.cjs`, `kommt-browser.cjs`.
