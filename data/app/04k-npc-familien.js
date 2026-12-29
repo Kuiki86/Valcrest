@@ -1,4 +1,4 @@
-/* ============ NPC Encounter 2.0: die 28 Familien der Normalgegner (Gruppen A, B, C) ============
+/* ============ NPC Encounter 2.0: die 29 Familien der Normalgegner (Gruppen A bis D) ============
  * Werte, Gewichte und Chancen stammen wörtlich aus integration/npc-encounter/group-a|b|c; tests/npc-familien.cjs vergleicht beide.
  * st: STR GES KON INT WEI CHA · hp/mana auf Stufe 1 · mv Felder · min Mindeststufe · r Rüstung [Gegenstand, Gewicht] · sch Schild in %
  * kram [Gegenstand, Chance in %, Menge] · res Zweitwaffe [Gegenstand, Gewicht] · flucht/weich/krit in % bzw. W20 · orte, an denen sie gern auftauchen
@@ -145,5 +145,10 @@ const NPC_FAM={
  {k:'KONTERMAGIER',n:'Kontermagier',g:30,gegen0:2,a:['arkanschild','gezielter_bann','kraftstoss']},
  {k:'SCHILDHUETER',n:'Schildhüter',g:20,schildplus:2,a:['arkanschild','gezielter_bann','kraftstoss']},
  {k:'NULLWAECHTER',n:'Nullwächter',g:15,a:['nullzone','arkanschild','gezielter_bann','kraftstoss']},
- {k:'INQUISITOR',n:'Inquisitor',g:0,gegen0:0,ketzer:2,str:14,waffen:[['langschwert',100]],a:['gezielter_bann','heiligeslicht','segensklinge','bindender_schnitt','riposte','heiligfeuer','arkanschild']}]}
+ {k:'INQUISITOR',n:'Inquisitor',g:0,gegen0:0,ketzer:2,str:14,waffen:[['langschwert',100]],a:['gezielter_bann','heiligeslicht','segensklinge','bindender_schnitt','riposte','heiligfeuer','arkanschild']}]},
+'NPC-029':{n:'Priester der Zwölf',rx:/priester(?:in)? der zw(?:ö|oe)lf/i,st:[12,10,14,12,18,16],hp:18,mana:22,mv:3,min:1,zauber:'WEI',r:[['priesterornat',100]],kram:[['symbol',100],['weihwasser',30],['manatrank',20]],fest:{licht:20,schatten:-15},echoId:'heilhand',orte:['tempel','hospital','pilgerherberge','eskorte'],v:[
+ {k:'HOSPITALPRIESTER',n:'Hospitalpriester',g:35,waffen:[['stab',100]],a:['heiligeslicht','arkanschild','alchemistischer_wurf']},
+ {k:'FELDKAPLAN',n:'Feldkaplan',g:30,waffen:[['streitkolben',100]],a:['heiligeslicht','segensklinge','alchemistischer_wurf']},
+ {k:'EXORZIST',n:'Exorzist',g:20,waffen:[['zauberstab',100]],a:['heiligeslicht','heiligfeuer','alchemistischer_wurf']},
+ {k:'TEMPELHUETER',n:'Tempelhüter',g:15,waffen:[['speer',100]],a:['heiligeslicht','arkanschild','alchemistischer_wurf']}]}
 };

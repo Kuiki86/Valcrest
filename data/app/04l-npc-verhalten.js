@@ -22,6 +22,7 @@ const npcWahl=L=>{const g=L.reduce((a,x)=>a+x[1],0);let r=Math.random()*g;for(co
 const npcProz=p=>Math.random()*100<p;
 /* Welche Familie steckt hinter dem Namen, den der Spielleiter nennt? Erst die Variante, dann die Familie. */
 function npcFamilieZu(name){const n=String(name||'');if(!n||UNDEAD_RE.test(n))return null;
+ if(/exorzist(in)? der zw(ö|oe)lf/i.test(n)){const f=NPC_FAM['NPC-029'];return{id:'NPC-029',f,v:f.v.find(v=>v.k==='EXORZIST')}}
  for(const [id,f] of Object.entries(NPC_FAM))for(const v of f.v)if(n.toLowerCase().includes(v.n.toLowerCase()))return{id,f,v};
  for(const [id,f] of Object.entries(NPC_FAM))if(f.rx.test(n))return{id,f,v:null};return null}
 /* ---- Auftritt: aus einem gewöhnlichen Gegner des Spielleiters wird ein ausgerüstetes Mitglied seiner Familie ---- */
@@ -61,6 +62,7 @@ function npcAuftritt(e,o={}){
  const ok=npcProfileInit(e,{familyId:id,variantId:id+'-'+v.k,name,level:e.L,attributes:Object.fromEntries(['STR','GES','KON','INT','WEI','CHA'].map((k,i)=>[k,st[i]])),hp,mana,move:f.mv,unarmed:!slots.main},gear);
  if(!ok){e.role=alt.role;return false}
  e.npcProfile.variante=v.k;e.npcProfile.manaMax=mana;e.role=null;e.npcZ={cd:{},r:0,einmal:{}};
+ if(id==='NPC-029')e.npcZ.portrait=['m1','m2','w1','w2'][rnd(4)];
  if(f.fest)e.res={...(e.res||{}),...f.fest};if(id==='NPC-021'){e.res={...(e.res||{}),[v.el]:30,[v.gegen]:-20}}
  if(items.some(x=>x.npcArrow||Object.hasOwn(NPC_TRAP_PROFILES,x.def))&&typeof jagdLaden==='function')void jagdLaden();
  return true}
@@ -75,7 +77,24 @@ function npcMunition(e,f,v,waffe,mr,lege){
  * Ausrüstung, wie der Held verträgt; die übrigen sind Mitläufer mit den bisherigen Werten. Kräftige Familien (ab 16 LP) und Zauberkundige zählen doppelt, ab Stufe 9 (große Zauber) dreifach. */
 const npcSpielraum=(L,n)=>n<2?99:L<3?(n<3?1:0):L<5?1:L<8?2:L<11?3:4;
 const npcGewicht=(f,L)=>f.zauber&&L>=9?3:f.hp>=16||f.zauber?2:1;
-function npcAuftritte(c,liste){let n=0,frei=npcSpielraum(H().level,c.en.length);for(let i=0;i<c.en.length;i++){const e=c.en[i],x=liste[i]||{},q=x.npc===false?null:npcFamilieZu(e.name);if(!q||npcGewicht(q.f,e.L)>frei)continue;frei-=npcGewicht(q.f,e.L);try{if(npcAuftritt(e,{kirche:/kirche/i.test(String(x.fraktion||''))}))n++}catch(err){console.warn('NPC-Auftritt',err)}}
+// Nur die ausdrücklich angeforderte Formation umgeht das Budget für zufällige Gruppen.
+const NPC_KIRCHE=['Inquisitor','Tempelhüter','Tempelhüter','Hospitalpriester'];
+function npcKirchenListe(liste){
+ if(liste.length!==1||liste[0].name!=='Kirchliches Einsatzkommando'||liste[0].npc===false||
+    (liste[0].tier||'normal')!=='normal'||H().level<NPC_FAM['NPC-028'].min)return liste;
+ return NPC_KIRCHE.map(name=>({name,tier:'normal',level:H().level,fraktion:'Kirche',element:'phys',kirchenTrupp:true}));
+}
+function npcAuftritte(c,liste){
+ if(liste.length===4&&NPC_KIRCHE.every((name,i)=>liste[i].kirchenTrupp===true&&liste[i].name===name&&liste[i].tier==='normal')){
+  const trupp=c.en.map(e=>({...e}));
+  if(trupp.length===4&&trupp.every(e=>npcAuftritt(e,{kirche:true}))){
+   c.en=trupp;
+   for(const e of trupp)for(const it of e.npcGear.items)delete it.placed;
+   return 4;
+  }
+  return 0;
+ }
+ let n=0,frei=npcSpielraum(H().level,c.en.length);for(let i=0;i<c.en.length;i++){const e=c.en[i],x=liste[i]||{},q=x.npc===false?null:npcFamilieZu(e.name);if(!q||npcGewicht(q.f,e.L)>frei)continue;frei-=npcGewicht(q.f,e.L);try{if(npcAuftritt(e,{kirche:/kirche/i.test(String(x.fraktion||''))}))n++}catch(err){console.warn('NPC-Auftritt',err)}}
  for(const e of c.en)for(const g of e.npcGear?.items||[])delete g.placed;return n}
 /* ---- kleine Helfer ---- */
 const npcMod=(e,k)=>md(e.npcProfile.attributes[k]);
@@ -138,7 +157,8 @@ function npcTonAus(c){delete c.npcDurch}
 const npcMehr=nt=>(nt.plus?dice(nt.plus[0],nt.plus[1]):0)+(nt.plus2?dice(nt.plus2[0],nt.plus2[1]):0)+nt.flat;
 /* Nach einem Treffer: Waffenverzauberung, Gift, Fähigkeit. got ist der Schaden, der wirklich ankam. */
 function npcNach(c,e,nt,got,fern){if(nt.k&&got>0)techGesehen(nt.k);if(H().hp<=0||e.hp<=0&&!nt.nach)return;const z=npcZ(e),f=npcF(e);
- if(z.klinge>=c.round&&!fern&&got>0){const g=hurtHero(dice(1,6),z.klingeEl,e,true);clog(`${NPC_KLINGE[z.klingeEl]||'Die Klinge'}: ${g} ${EL[z.klingeEl][0]}-Schaden.`)}
+ if(!fern&&z.beistand){delete z.beistand;const licht=hurtHero(dice(1,4),'licht',e,true);clog('Göttlicher Beistand: '+licht+' Licht-Schaden.')}
+ if(H().hp>0&&z.klinge>=c.round&&!fern&&got>0){const g=hurtHero(dice(1,6),z.klingeEl,e,true);clog(`${NPC_KLINGE[z.klingeEl]||'Die Klinge'}: ${g} ${EL[z.klingeEl][0]}-Schaden.`)}
  if(H().hp<=0)return;if(z.gift>=c.round&&got>0)npcZustand(e,'poisoned',2);
  if(f.werfer&&fern&&got>0&&npcGearBoltBleedChance(rkTraegt('ruestung'))>0&&npcProz(20))npcZustand(e,'bleeding',2);
  const F=NPC_NACH[nt.nach];if(F&&got>0)F(c,e,got);
@@ -198,6 +218,18 @@ function npcZauberStoert(c,e,name){if(typeof spellcraftInNullzone==='function'&&
 function npcZahle(e,k){const m=npcManaKosten(e,k),p=e.npcProfile,v=npcV(e),z=npcZ(e);if(npcManaDa(e,m)){p.mana-=m;return true}
  if(v.opfer&&['blutpakt','blutdornen'].includes(k)&&z.opferR!==C().round&&e.hp>v.opfer){z.opferR=C().round;e.hp-=v.opfer;clog(`${e.name} bezahlt mit ${v.opfer} eigenen LP.`);return true}return false}
 const npcKannZahlen=(e,k)=>{const m=npcManaKosten(e,k),v=npcV(e);return npcManaDa(e,m)||!!v.opfer&&['blutpakt','blutdornen'].includes(k)&&npcZ(e).opferR!==C().round&&e.hp>v.opfer};
+const npcUnheilig=a=>!!(a.undead||a.demon||(a.kind==='summon'&&[C()?.scSummon,C()?.scSummon?.second].some(q=>q&&q.allyId===a.id&&(q.raised||q.key==='todesgriff'||q.key==='daemon'||q.key==='demon')))||['undead','demon','untot','daemon'].includes(a.kind)||['undead','demon'].includes(a.type));
+function npcExorzismus(c,e){
+ const a=allyAll(c).filter(t=>t.hp>0&&npcUnheilig(t)&&!gCombat2Line(e,[t.x,t.y])?.blocked)
+  .sort((a,b)=>gDistP(a.x,a.y,e)-gDistP(b.x,b.y,e))[0];
+ if(!a||!npcReif(e,'heiligfeuer'))return;
+ return npcWirkt(c,e,'heiligfeuer',K=>{
+  const r=1+rnd(20),bonus=combatProficiency(e.L)+npcMod(e,'WEI')-HELDWERT.atkLess;
+  if(!attackTargetCheck(a,r,r+bonus).hit){clog(K.n+' verfehlt '+a.name+'.');return}
+  const n=dice(K.dc[0]*(r===20?2:1),K.dc[1])+Math.floor(e.L/3);
+  if(allyHurt(c,a,Math.round(n*1.25*wxMul(K.el)),K.el,{name:'Läuterung'})&&K.cond&&npcProz(50))allyCond(c,a,K.cond,1);
+ });
+}
 function npcZauber(c,e,k,o={}){const K=npcKern(k),z=npcZ(e),v=npcV(e),f=npcF(e),line=gCombat2Line(e,c.g.h);if(!K||line?.blocked||!npcKannZahlen(e,k)||!npcReif(e,k))return undefined;
  npcZahle(e,k);clog(`✦ ${e.name} wirkt ${K.n}.`);if(npcZauberStoert(c,e,K.n))return'zug';
  if(c.decoy>0||(typeof spellcraftDecoys==='function'&&spellcraftDecoys(c)>0)){if(!(typeof spellcraftTakeDecoy==='function'&&spellcraftTakeDecoy(c)))c.decoy--;clog(`${K.n} trifft ein Trugbild von dir.`);return'zug'}
@@ -206,6 +238,7 @@ function npcZauber(c,e,k,o={}){const K=npcKern(k),z=npcZ(e),v=npcV(e),f=npcF(e),
   if(r!==20&&(r===1||tot<ac)){cev({k:'emiss',id:e.id});gCombat2EnemyHighlight(c,e,'miss','power',K.el,K.n);clog(`${K.n} verfehlt dich (${tot} gegen RK ${ac}).`);return'zug'}
   if(rolleWeicht(c,e,K.n)||heldWeichtAus(c,e,m,K.n))return'zug';
   let n=dice(K.dc[0]*(r===20?2:1),K.dc[1])+(K.flat||0)+Math.floor(e.L/3)+(v.stapel?z.stapel||0:0);const hc=H().hc||{};
+  if(e.variantId==='NPC-029-EXORZIST'&&K.el==='licht'&&npcUnheilig(H()))n*=1.25;
   if(f.ueberladung&&K.el===v.el)n*=1.1;if(z.ueber>=c.round&&K.el===v.el)n*=1.25;if(f.fluchmehr&&hc.cursed)n*=1+f.fluchmehr/100;if(v.blutmehr&&K.el==='blut'&&hc.bleeding)n*=1+v.blutmehr/100;if(v.giftmehr&&K.el==='natur'&&hc.poisoned)n*=1+v.giftmehr/100;
   n=Math.max(1,Math.round(n*wxMul(K.el)));if(c.halve>0)n=Math.ceil(n/2);if(typeof spellcraftRedirect==='function'&&spellcraftRedirect(e,n,K.el))return'zug';
   const got=hurtHero(n,K.el,e,true);gCombat2EnemyHighlight(c,e,got<=0?'blocked':r===20?'critical':'hit','power',K.el,K.n);e2('struck',{e,el:K.el,direct:1,melee:false,phys:false,n:got});clog(`${K.n} trifft dich${r===20?' kritisch':''}: ${got} ${EL[K.el][0]}-Schaden.`);
@@ -218,8 +251,24 @@ function npcZauber(c,e,k,o={}){const K=npcKern(k),z=npcZ(e),v=npcV(e),f=npcF(e),
   if(v.stapel&&K.el==='natur')npcStapel(e);return'zug'}finally{e.ranged=fern}}
 function npcStapel(e){const z=npcZ(e),v=npcV(e);if((z.stapel||0)<v.stapel){z.stapel=(z.stapel||0)+1;clog(`${e.name} nimmt die Kraft des Hains auf: +${z.stapel} Schaden.`)}}
 function npcWirkt(c,e,k,tu){const K=npcKern(k);if(!K||!npcManaDa(e,npcManaKosten(e,k)))return undefined;npcZahle(e,k);clog(`✦ ${e.name} wirkt ${K.n}.`);if(npcZauberStoert(c,e,K.n))return'zug';tu(K);if(npcV(e).stapel&&K.el==='natur')npcStapel(e);return'zug'}
-const npcSchild=(c,e,k)=>{const v=npcV(e);if((e.shield||0)>2)return undefined;return npcWirkt(c,e,k,K=>npcSchildAuf(e,e,dice(...K.dc)+(k==='arkanschild'?v.schildplus||0:0),K.n))};
-const npcHeilt=(c,e,k)=>{const z=[e,...npcFreunde(e)].filter(x=>x.hp<x.max*.5&&!x.undead&&gDistP(x.x,x.y,e)<=4).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];if(!z)return undefined;return npcWirkt(c,e,k,K=>npcHeile(e,z,dice(...K.dc)+(npcV(e).heilplus||0),K.n))};
+const npcSchild=(c,e,k)=>{const v=npcV(e);if(v.k==='TEMPELHUETER'){
+ const ziel=npcFreunde(e).filter(x=>x.hp<x.max&&!(x.shield>0)&&gDistP(x.x,x.y,e)<=4).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
+ if(ziel)return npcWirkt(c,e,k,K=>npcSchildAuf(e,ziel,dice(...K.dc),K.n));
+ }if((e.shield||0)>2)return undefined;return npcWirkt(c,e,k,K=>npcSchildAuf(e,e,dice(...K.dc)+(k==='arkanschild'?v.schildplus||0:0),K.n))};
+function npcPriesterHeilung(c,e){
+ const v=npcV(e),verletzte=npcFreunde(e).filter(x=>!x.undead&&x.hp<x.max/2&&gDistP(x.x,x.y,e)<=4);
+ const ziel=verletzte.sort((a,b)=>a.hp/a.max-b.hp/b.max)[0]||(e.hp<e.max/2?e:null);
+ if(!ziel)return;
+ return npcWirkt(c,e,'heiligeslicht',K=>{
+  const ornat=npcHat(e,'priesterornat'),symbol=npcHat(e,'symbol');
+  const bonus=(ornat&&ornat.uid===e.npcGear.slots.armor?IT[ornat.def].fx.heal:0)+(symbol?IT[symbol.def].fx.heal:0);
+  const mild=ziel!==e&&v.k==='HOSPITALPRIESTER';
+  npcHeile(e,ziel,dice(...K.dc)+bonus+(mild?2:0),mild?'Barmherzigkeit':K.n);
+  if(ziel!==e&&v.k==='FELDKAPLAN')npcZ(e).beistand=1;
+ });
+}
+const npcHeilt=(c,e,k)=>{if(e.familyId==='NPC-029')return npcPriesterHeilung(c,e);
+ const z=[e,...npcFreunde(e)].filter(x=>x.hp<x.max*.5&&!x.undead&&gDistP(x.x,x.y,e)<=4).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];if(!z)return undefined;return npcWirkt(c,e,k,K=>npcHeile(e,z,dice(...K.dc)+(npcV(e).heilplus||0),K.n))};
 /* Nullzone des Nullwächters: 3×3 Felder um den Zielort, drei Runden, auch für seine eigenen Zauber. */
 const npcInNull=(c,x,y)=>!!c?.npcNull&&c.npcNull.bis>=c.round&&cheb(x,y,...c.npcNull.m)<=1;
 /* Gegenzauber gegen den Helden: Bannmagier (jede Magie) und Kampfmagier (nur ihr Gegenelement). Höchstens ein Versuch je Runde und Kampf-Runde. */
@@ -273,7 +322,7 @@ const NPC_K={
  enterhaken:{name:'Enterhaken',cd:4,tu:(c,e)=>{if(!npcHat(e,'enterhaken')||dHero(e)<2||dHero(e)>3||!npcRuhig(c)||gCombat2Line(e,c.g.h)?.blocked)return;const p=npcProbe('STR',npcSG(e,'STR'));if(p.ok){clog(`Du hältst gegen ${e.name}s Enterhaken (${p.t}).`);return'zug'}npcStossHeld(e,true);return'frei'}},
  wurfgriff:{name:'Wurfmesser',cd:3,tu:(c,e)=>npcWurfAus(c,e,'wurfmesser')},speerwurf:{name:'Speerwurf',cd:3,tu:(c,e)=>npcWurfAus(c,e,'wurfspeer')},
  // Paladin und Heiler
- segensklinge:{name:'Segensklinge',cd:4,tu:(c,e,z)=>npcKlinge(c,e,z,'segensklinge','licht')},heiligfeuer:{name:'Heiliges Feuer',cd:3,tu:(c,e)=>npcProz(45)||!npcAn(e)?npcZauber(c,e,'heiligfeuer'):undefined},
+ segensklinge:{name:'Segensklinge',cd:4,tu:(c,e,z)=>npcKlinge(c,e,z,'segensklinge','licht')},heiligfeuer:{name:'Heiliges Feuer',cd:3,tu:(c,e)=>(e.variantId==='NPC-029-EXORZIST'?npcExorzismus(c,e):undefined)??(npcProz(45)||!npcAn(e)?npcZauber(c,e,'heiligfeuer'):undefined)},
  handauflegung:{name:'Handauflegung',cd:2,tu:(c,e)=>npcHeilt(c,e,'heiligeslicht')},heiligeslicht:{name:'Heiliges Licht',cd:2,tu:(c,e)=>npcHeilt(c,e,'heiligeslicht')},lebenskraft:{name:'Lebenskraft',cd:2,tu:(c,e)=>npcHeilt(c,e,'lebenskraft')},
  goettlicher_schild:{name:'Göttlicher Schild',cd:4,tu:(c,e)=>e.hp<e.max*.8||!npcAn(e)?npcSchild(c,e,'arkanschild'):undefined},
  schutzsegen:{name:'Schutzsegen',cd:4,tu:(c,e)=>{const z=npcFreunde(e).filter(x=>!(x.shield>0)&&dHero(x)<=2)[0];if(!z)return;return npcWirkt(c,e,'arkanschild',()=>npcSchildAuf(e,z,dice(1,6)+Math.ceil(e.L/2),'Schutzsegen'))}},
@@ -341,7 +390,7 @@ function npcZug(c,e,still){
  if(f.n==='Hextech-Schütze'&&z.hitze>=80){z.hitze=Math.max(0,z.hitze-40);clog(`${e.name} kühlt die Pistole.`);return true}
  if(f.ueberladung&&e.hp<e.max*.25&&!z.einmal.ueber){z.einmal.ueber=1;z.ueber=c.round+2;clog(`${e.name} überlädt sich mit ${EL[v.el][0]}: zwei Runden lang stärkere, teurere Zauber.`)}
  if(z.wolf){e.dmg=[1,6];e.db=1+Math.max(npcMod(e,'STR'),2);e.ranged=false}
- const magier=!!f.zauber&&f.n!=='Paladin'&&!z.wolf&&v.k!=='INQUISITOR',nahkaempfer=['Kampfmagier'].includes(f.n)||v.k==='NULLWAECHTER'&&c.npcNull?.bis>=c.round;
+ const magier=!!f.zauber&&f.n!=='Paladin'&&!z.wolf&&v.k!=='INQUISITOR',nahkaempfer=['FELDKAPLAN','TEMPELHUETER'].includes(v.k)||['Kampfmagier'].includes(f.n)||v.k==='NULLWAECHTER'&&c.npcNull?.bis>=c.round;
  // Fernkämpfer und Magier halten Abstand
  if((npcGearRangedWeapon(e)||magier&&!nahkaempfer&&npcManaDa(e,2))&&dHero(e)<=1&&!e.scRooted&&!e.heldBy){const w=npcGearRangedWeapon(e);if(w&&e.hp>e.max*.5&&npcProz(35)&&npcNahwaffe(e)&&npcZiehe(e,npcNahwaffe(e)))clog(`${e.name} zieht ${IT[e.npcGear.items.find(i=>i.uid===e.npcGear.slots.main).def].n}.`);else if(npcProz(60)&&npcWeg(e,1))clog(`${e.name} weicht zurück.`)}
  if(npcGearRangedWeapon(e)&&e.L<3&&z.r===1&&dHero(e)>1){clog(`${e.name} legt auf dich an.`);return true}
@@ -351,6 +400,7 @@ function npcZug(c,e,still){
  for(const k of npcKoennen(e)){const K=NPC_K[k];if(!K||z.cd[k]>c.round||K.einmal&&z.einmal[k]||still&&(K.zauber||f.zauber&&!K.schlag)||z.wolf&&!K.schlag)continue;if(K.wenn&&!K.wenn(c,e,z))continue;
   if(K.schlag){const o=K.schlag;if(!npcKannSchlagen(e)||!K.einmal&&npcProz(30)||o.nah&&dHero(e)>1||o.flanke&&!(gFlankHero(e)||blickOffen(e))||o.wurf&&!npcGearThrowPlan(c,e))continue;z.ton={k,name:K.name,cd:K.cd,einmal:K.einmal,...o};return false}
   const spur=techSpur(),r=K.tu(c,e,z);if(r===undefined)continue;techGesehen(k,techSpuerbar(spur)?2:1);z.cd[k]=c.round+K.cd;if(K.einmal)z.einmal[k]=1;if(r==='zug'||e.hp<=0||H().hp<=0)return true;if(r==='frei')continue;if(typeof r==='object'){z.ton={name:K.name,cd:K.cd,...r,k};return false}}
+ if(v.k==='HOSPITALPRIESTER'&&npcManaDa(e,2)&&npcFreunde(e).length&&dHero(e)>1)return true;
  // Magier ohne passenden Zauber: Waffe, notfalls Nahkampf
  return false}
 const npcNahOk=e=>!npcGearRangedWeapon(e)&&!npcGearThrowEquipped(e);
@@ -368,11 +418,11 @@ function npcAufstellung(c){for(const e of [...c.en]){const f=npcF(e),v=npcV(e);i
 /* Echo der Familie: drei Prozent, nur vorhandene Echos mit passender Art, höchstens eines. */
 function npcEcho(c,e){const f=npcF(e);if(!f||!(f.echo||f.echoId)||U.echoOffer||!npcProz(3*M().echo))return;const frei=k=>ECHO[k]&&!ECHO_VERBORGEN.includes(k)&&!echoOwned(k);const L=f.echoId&&frei(f.echoId)?[f.echoId]:f.echo?Object.keys(ECHO).filter(k=>frei(k)&&ECHO[k][4]!=='L'&&f.echo.some(t=>JSON.stringify(ECHO[k][2]||{}).includes('"'+t+'"')||(ECHO[k][3]||[]).includes(t))):[];if(L.length)offerEcho(pick(L),e.name)}
 /* Für den Spielleiter: welche Leute hier gewöhnlich Ärger machen. Nur die Bezeichnungen, keine Werte. */
-function npcHinweisDM(){const L=H()?.level||1,l=Object.values(NPC_FAM).filter(f=>f.orte.includes(S.loc)&&f.min<=L+1).map(f=>f.n);return l.length?` Gewöhnliche Gegner hier heißen z. B. ${l.slice(0,8).join(', ')}; nimm für Menschen ohne eigenen Namen genau solche Bezeichnungen (tier normal), dann bringen sie passende Ausrüstung und Kampfweise mit.`:''}
+function npcHinweisDM(){const L=H()?.level||1,l=Object.values(NPC_FAM).filter(f=>f.orte.includes(S.loc)&&f.min<=L+1).map(f=>f.n);if(S.loc==='tempel'&&L>=NPC_FAM['NPC-028'].min)l.push('Exorzist der Zwölf');return l.length?` Gewöhnliche Gegner hier heißen z. B. ${l.slice(0,8).join(', ')}; nimm für Menschen ohne eigenen Namen genau solche Bezeichnungen (tier normal), dann bringen sie passende Ausrüstung und Kampfweise mit.${S.loc==='tempel'&&L>=NPC_FAM['NPC-028'].min?' Nur für einen ausdrücklich vorgesehenen Sondereinsatz als einzigen Gegner „Kirchliches Einsatzkommando“ angeben.':''}`:''}
 /* Fester Stand der Speerkämpfer: von vorn nicht zu verschieben, Flanke und Rücken mit Widerstand; Zauber der Kraft wirken wie gewohnt. */
 function npcStandfest(c,t,src){const f=npcF(t);if(!f||f.n!=='Speerkämpfer'||t.cond.stunned||t.cond.frozen||t.hp<=0||U.e2src?.kind==='spell')return false;const m=blickMitte(t),[hx,hy]=c.g.h,v=blickOk(t.f)?((hx-m[0])*t.f[0]+(hy-m[1])*t.f[1]):1;if(v>0||npcProz(10)){clog(`${t.name} steht fest und lässt sich nicht verschieben.`);return true}return false}
 /* Für Analyse und Gegenzauber des Helden: welche Zauber dieser Gegner beherrscht. */
-function npcZauberListe(e){const v=npcV(e);if(!v||!npcF(e).zauber)return[];return v.a.filter(k=>npcKern(k)||!NPC_K[k]?.schlag&&!['riposte','waffenparade','schildstoss','rauchbombe','letztes_gebet','krafttrank'].includes(k)).map(k=>({id:'npc-'+k,name:npcKern(k)?.n||NPC_K[k]?.name||k,element:npcKern(k)?.el||v.el||'arkan'}))}
+function npcZauberListe(e){const v=npcV(e);if(!v||!npcF(e).zauber)return[];return v.a.filter(k=>e.familyId==='NPC-029'?!!npcKern(k):npcKern(k)||!NPC_K[k]?.schlag&&!['riposte','waffenparade','schildstoss','rauchbombe','letztes_gebet','krafttrank'].includes(k)).map(k=>({id:'npc-'+k,name:npcKern(k)?.n||NPC_K[k]?.name||k,element:npcKern(k)?.el||v.el||'arkan'}))}
 /* Was man einem Gegner ansieht: Art, Waffe, Schild, Rüstung und Haltung. Keine Zahlen. */
 function npcChips(e){const f=npcF(e);if(!f)return'';const v=npcV(e),s=e.npcGear,z=npcZ(e),r=C().round,g=k=>{const i=s.items.find(i=>i.uid===s.slots[k]);return i?IT[i.def].n:''};const h=[z.par?'in Parade':'',z.wehr?'in Deckung':'',z.wall>=r?'Schildwall':'',z.tarn>r?'im Schatten':'',z.klinge>=r?NPC_KLINGE[z.klingeEl]:'',z.wolf?'Wolfsgestalt':'',e.shield>0?'Schild '+e.shield:''].filter(Boolean);
  return`<span class="chip">${esc([v.n,z.wolf?'':g('main')||'unbewaffnet',g('off'),g('armor')].filter(Boolean).join(' · '))}</span>${h.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}`}

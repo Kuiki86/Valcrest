@@ -1,0 +1,145 @@
+{
+  "families": [
+    {
+      "id": "NPC-029",
+      "stage": "accepted",
+      "runtimeReady": true,
+      "tier": "normal",
+      "name": "Priester der Zwölf",
+      "level": 1,
+      "hp": 18,
+      "mana": 22,
+      "move": 3,
+      "attributes": {
+        "STR": 12,
+        "GES": 10,
+        "KON": 14,
+        "INT": 12,
+        "WEI": 18,
+        "CHA": 16
+      },
+      "armor": "priesterornat",
+      "focus": "symbol",
+      "independentItemPct": {
+        "weihwasser": 30,
+        "manatrank": 20
+      },
+      "resistancePct": {
+        "licht": 20
+      },
+      "vulnerabilityPct": {
+        "schatten": 15
+      },
+      "variants": [
+        {
+          "id": "NPC-029-HOSPITALPRIESTER",
+          "name": "Hospitalpriester",
+          "weight": 35,
+          "weapon": "stab",
+          "spells": [
+            "heiligeslicht",
+            "arkanschild"
+          ],
+          "passive": {
+            "when": "healOtherBelowHalf",
+            "bonus": 2,
+            "name": "Barmherzigkeit"
+          },
+          "priority": "Hinter der Front bleiben und zuerst schwer verwundete Verbündete heilen."
+        },
+        {
+          "id": "NPC-029-FELDKAPLAN",
+          "name": "Feldkaplan",
+          "weight": 30,
+          "weapon": "streitkolben",
+          "spells": [
+            "heiligeslicht",
+            "segensklinge"
+          ],
+          "passive": {
+            "when": "firstMeleeHitAfterHealingAlly",
+            "extraLightDice": [
+              1,
+              4
+            ],
+            "stacking": false,
+            "name": "Göttlicher Beistand"
+          },
+          "priority": "Zwischen Heilung und Nahkampf wechseln."
+        },
+        {
+          "id": "NPC-029-EXORZIST",
+          "name": "Exorzist",
+          "weight": 20,
+          "weapon": "zauberstab",
+          "spells": [
+            "heiligeslicht",
+            "heiligfeuer"
+          ],
+          "passive": {
+            "directLightDamagePct": 25,
+            "targetTypes": [
+              "undead",
+              "demon"
+            ],
+            "stacking": false,
+            "name": "Läuterung"
+          },
+          "priority": "Untote, Dämonen und entsprechende Beschwörungen bevorzugen."
+        },
+        {
+          "id": "NPC-029-TEMPELHUETER",
+          "name": "Tempelhüter",
+          "weight": 15,
+          "weapon": "speer",
+          "spells": [
+            "heiligeslicht",
+            "arkanschild"
+          ],
+          "passive": {
+            "when": "firstHitBelowHalfSurvived",
+            "shieldDice": [
+              1,
+              6
+            ],
+            "perCombat": 1,
+            "name": "Göttliche Obhut"
+          },
+          "priority": "Gefährdete Gruppenmitglieder schützen."
+        }
+      ],
+      "encounters": [
+        "Kirchenbezirk",
+        "Hospital",
+        "Pilgerherberge",
+        "Tempelwache",
+        "kirchliche Eskorte"
+      ],
+      "loot": {
+        "carriedEquipmentPct": 35,
+        "maxEquipment": 1,
+        "echo": {
+          "id": "heilhand",
+          "chancePct": 3
+        }
+      },
+      "role": "heiler",
+      "progression": {
+        "hpPerLevel": 3,
+        "manaPerLevel": 2,
+        "autoAttributeGrowth": false
+      },
+      "specialEncounter": {
+        "name": "Kirchliches Einsatzkommando",
+        "specialEncounter": true,
+        "roster": [
+          "NPC-028-INQUISITOR",
+          "NPC-029-TEMPELHUETER",
+          "NPC-029-TEMPELHUETER",
+          "NPC-029-HOSPITALPRIESTER"
+        ]
+      }
+    }
+  ],
+  "runtimeReady": true
+}

@@ -5,6 +5,7 @@ on:
       - 'data/app/**'
       - 'data/combat-balance.js'
       - 'integration/npc-encounter/**'
+      - 'img/npc/029/**'
       - 'index.html'
       - 'tests/npc-*.cjs'
       - 'tests/waffen-handel-browser.cjs'
@@ -20,7 +21,7 @@ concurrency:
 
 jobs:
   gegner:
-    name: 28 families in the real game
+    name: 29 families in the real game
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -31,6 +32,11 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/npc-familien.cjs
+      - run: |
+          d=integration/npc-encounter/group-d
+          node "$d/validate.cjs"
+          node "$d/native-audit.cjs" . .
+          node "$d/host-test.cjs" .
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: |
           for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; done
