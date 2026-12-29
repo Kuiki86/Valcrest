@@ -2639,7 +2639,7 @@ Test: `rucksack-browser.cjs`.
 Selbst festgelegt (bitte prüfen):
 
 - **Gruppen:** Ein ausgebildeter Gegner ist etwa doppelt so stark wie ein bisheriger. Einzeln tritt jeder voll auf, in Gruppen nur so viele, wie der Held verträgt; der Rest sind Mitläufer mit den bisherigen Werten (`npcSpielraum`). Grundlage sind Probekämpfe im Spiel mit einem einfachen Spielautomaten.
-- **Mindeststufen der Zauberkundigen:** Nekromant und Illusionist 2, Kampf-, Runen-, Bannmagier, Hexenmeister und Druide 3, Elementarmagier 4, Schamane 5, Blutmagier 6. Große Zauber ab Stufe 4 oder 9. Kettenhemd ab Stufe 2, Platte ab Stufe 5.
+- **Mindeststufen der Zauberkundigen:** Nekromant und Illusionist 2, Kampf-, Runen-, Bannmagier, Hexenmeister und Druide 3, Elementarmagier 4, Schamane 5, Blutmagier 6. Große Zauber ab Stufe 4 oder 12. Kettenhemd ab Stufe 2, Platte ab Stufe 5.
 - **Zahl der Fähigkeiten:** eine auf Stufe 1, alle zwei Stufen eine mehr. Verstärkung durch den Wachruf erst ab Stufe 3 und als Mitläufer.
 - **Genauere Wirkungen, wo der Entwurf nur den Namen nennt:** Entwaffnen −4 auf Waffenangriffe im nächsten Zug, Tarnung +3 RK bis zum nächsten Schlag, Rauchbombe blendet und verschafft zwei Felder Abstand, Säurepfeil RK −1 für drei Runden, Kampfrune 2W6 auf drei mal drei Feldern nach einem Zug Vorwarnung, Gegenzauber gegen 13 + ein Drittel der Stufe + Zaubermodifikator.
 - **Gegenstände:** Magier- und Holzstab sind der Lehrlingsstab, das Einhandschwert das Kurzschwert, der Ritualdolch der Dolch. Flasche, Blendpulver, Rauchbombe, Rum, Bolzen, Enterhaken und Autolader zeigen vorläufig verwandte Bilder.

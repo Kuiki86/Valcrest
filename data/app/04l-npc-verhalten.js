@@ -72,10 +72,10 @@ function npcMunition(e,f,v,waffe,mr,lege){
  else lege(pick(NPC_GEAR_RUNES),6)}
 /* Ruf aus startCombat: nur gewöhnliche Gegner, die der Spielleiter oder eine Straßenszene bringt. Duelle, Bosse und erzählte Sondergegner bleiben, wie sie sind. */
 /* Ein ausgebildeter Gegner ist etwa doppelt so stark wie ein bisheriger. Einzeln tritt jeder voll auf. In einer Gruppe tragen nur so viele die volle
- * Ausrüstung, wie der Held verträgt; die übrigen sind Mitläufer mit den bisherigen Werten. Kräftige Familien (ab 16 LP) und Zauberkundige zählen doppelt. */
-const npcSpielraum=(L,n)=>n<2?99:L<3?(n<3?1:0):L<5?1:L<8?2:L<11?3:n<3?99:4;
-const npcGewicht=f=>f.hp>=16||f.zauber?2:1;
-function npcAuftritte(c,liste){let n=0,frei=npcSpielraum(H().level,c.en.length);for(let i=0;i<c.en.length;i++){const e=c.en[i],x=liste[i]||{},q=x.npc===false?null:npcFamilieZu(e.name);if(!q||npcGewicht(q.f)>frei)continue;frei-=npcGewicht(q.f);try{if(npcAuftritt(e,{kirche:/kirche/i.test(String(x.fraktion||''))}))n++}catch(err){console.warn('NPC-Auftritt',err)}}
+ * Ausrüstung, wie der Held verträgt; die übrigen sind Mitläufer mit den bisherigen Werten. Kräftige Familien (ab 16 LP) und Zauberkundige zählen doppelt, ab Stufe 9 (große Zauber) dreifach. */
+const npcSpielraum=(L,n)=>n<2?99:L<3?(n<3?1:0):L<5?1:L<8?2:L<11?3:4;
+const npcGewicht=(f,L)=>f.zauber&&L>=9?3:f.hp>=16||f.zauber?2:1;
+function npcAuftritte(c,liste){let n=0,frei=npcSpielraum(H().level,c.en.length);for(let i=0;i<c.en.length;i++){const e=c.en[i],x=liste[i]||{},q=x.npc===false?null:npcFamilieZu(e.name);if(!q||npcGewicht(q.f,e.L)>frei)continue;frei-=npcGewicht(q.f,e.L);try{if(npcAuftritt(e,{kirche:/kirche/i.test(String(x.fraktion||''))}))n++}catch(err){console.warn('NPC-Auftritt',err)}}
  for(const e of c.en)for(const g of e.npcGear?.items||[])delete g.placed;return n}
 /* ---- kleine Helfer ---- */
 const npcMod=(e,k)=>md(e.npcProfile.attributes[k]);
@@ -191,7 +191,7 @@ const npcKern=k=>{const q=NPC_ZAUBER[k];return q?.kern?CORES[q.kern]:q||CORES[k]
 function npcManaKosten(e,k){const K=npcKern(k);let m=K.m;const z=npcZ(e);if(z.ueber>=C().round&&K.k==='dmg')m=Math.ceil(m*1.5);return m}
 const npcManaDa=(e,m)=>(e.npcProfile.mana||0)>=m;
 /* Große Zauber erst ab der Stufe, ab der ein Held sie übersteht (gemessen in Probekämpfen). */
-const npcReif=(e,k)=>{const K=npcKern(k),s=K.dc[0]*(K.dc[1]+1)/2+(K.flat||0);return e.L>=(s>13?9:s>10?4:1)};
+const npcReif=(e,k)=>{const K=npcKern(k),s=K.dc[0]*(K.dc[1]+1)/2+(K.flat||0);return e.L>=(s>13?12:s>10?4:1)};
 function npcZauberStoert(c,e,name){if(typeof spellcraftInNullzone==='function'&&spellcraftInNullzone(e)){clog(`Nullzone: ${e.name}s Zauber erstickt.`);return true}if(typeof spellcraftFieldSilenced==='function'&&spellcraftFieldSilenced(e)){clog(`Stillefeld: ${e.name}s Zauber bleibt stumm.`);return true}
  if(npcInNull(c,e.x,e.y)&&npcV(e).k!=='x'){clog(`Die Nullzone erstickt ${e.name}s Zauber.`);return true}
  if(typeof spellcraftCounter==='function'&&spellcraftCounter(e,name))return true;if(c.rc11NullWard){c.rc11NullWard=false;clog('Leerenartefakt: gegnerischer Zauber neutralisiert.');return true}return false}
