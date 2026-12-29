@@ -34,7 +34,11 @@ const HB=n=>'book-herbarium-valcrestis.0'+n;
    }
    assert.equal(seen,16,id+' plates shown');
   }
-  assert(plates.size>=120,'plates requested: '+plates.size);assert.deepEqual(errors,[]);await page.close();
+  assert(plates.size>=95,'plates requested: '+plates.size);
+  // volumes I and VI and the garden plants are painted by the author and lie in the game itself
+  const own=await page.evaluate(async()=>{const o=[];for(const [v,f] of [['01','01_Herba_Medicinalis'],['06','06_Herba_Arcana']]){const t=await(await fetch('data/books/bibliotheca-valcrestis/texts/herbarium-valcrestis/'+f+'.md')).text(),b=[...t.matchAll(/^## (\d\d) – (.+)$[\s\S]*?^!\[(.*?)\]\((\S+) /gm)];o.push(b.length===16&&b.every(x=>x[2]===x[3]&&x[4]==='assets/herbarium/'+v+'_'+x[1]+'.webp'))}
+   for(const k of PFLANZEN){const d=document.createElement('div');d.innerHTML=ico(k,'#fff',24);const i=d.querySelector('img');await i.decode();o.push(!!MATS[k]&&i.naturalWidth===256)}return o});assert.deepEqual(own,Array(8).fill(true));
+  assert.deepEqual(errors,[]);await page.close();
  }
  console.log('Herbarium I–X: Fundorte, 160 Tafeln, Merkmalslisten, kein Bild angeschnitten');
  }finally{await browser.close()}
