@@ -568,7 +568,7 @@ function rc11GardenPanel(it){
  return `<section class="card" style="margin:8px 0"><h4>Produktion</h4><p class="small">${esc(label)} · ${pct}%</p><progress max="100" value="${pct}" style="width:100%;accent-color:var(--gold)" aria-label="Wachstumsfortschritt"></progress>
  ${active?`<p class="small">Verbleibend: ${Math.floor(remaining/60)} h ${remaining%60} min Spielzeit</p>`:''}
  <p class="small mute">Natur: ${supply?.enabled?'aktiv':'fehlt'} · Wachstum: ${supply?.speed||100}% · Ertrag: ${ready?st.harvestSupply?.yieldPct||100:supply?.yieldPct||100}%</p>
- ${ready?'<p class="small">Eine Ernte auswählen:</p>'+outputs.map(([id,n])=>`<button class="sm" data-a="gardenCollect" data-u="${esc(it.uid)}" data-v="${esc(id)}" ${locked?'disabled':''}>${n} × ${esc(MATS[id])} ernten</button>`).join(''):st.seedReserved?'':`<button class="sm" data-a="gardenReserve" data-u="${esc(it.uid)}" ${locked||seeds<1?'disabled':''}>Aussäen · 1 Saatgut (${seeds} vorhanden)</button>`}</section>`;
+ ${ready?'<p class="small">Eine Ernte auswählen:</p>'+outputs.map(([id,n])=>`<button class="sm" data-a="gardenCollect" data-u="${esc(it.uid)}" data-v="${esc(id)}" ${locked?'disabled':''} style="display:inline-flex;align-items:center;gap:8px">${ico(id,matCol(id),26)}<span>${n} × ${esc(MATS[id])} ernten</span></button>`).join(''):st.seedReserved?'':`<button class="sm" data-a="gardenReserve" data-u="${esc(it.uid)}" ${locked||seeds<1?'disabled':''} style="display:inline-flex;align-items:center;gap:8px">${ico('saatgut',matCol('saatgut'),26)}<span>Aussäen · 1 Saatgut (${seeds} vorhanden)</span></button>`}</section>`;
 }
 function rc11GardenTick(mins){
  const rc=globalThis.VC_RC11;if(!rc?.gardenGrowth||!S?.inv||S.combat)return;
@@ -1725,9 +1725,9 @@ function manuscriptChapterHtml(c){
   if(/^## /.test(block))return '<h3>'+manuscriptInline(block.slice(3))+'</h3>';
   if(/^> /.test(block))return '<blockquote>'+manuscriptInline(block.replace(/^> /gm,''))+'</blockquote>';
   if(/^1\. /.test(block)&&block.split('\n').every(l=>/^\d+\. /.test(l)))return '<ol>'+block.split('\n').map(l=>'<li>'+manuscriptInline(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
-  // Botanical plate: ![name](URL "caption"), only from the Wikimedia image server (see ASSET_LICENSES.md).
-  const plate=block.match(/^!\[([^\]\n]*)\]\((https:\/\/thumb\.wikimedia\.org\/[^"\s]+) "([^"\n]*)"\)$/);
-  if(plate)return '<figure class="book-plate"><img src="'+esc(plate[2])+'" alt="'+esc(plate[1])+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>'+esc(plate[3])+'</figcaption></figure>';
+  // Botanical plate: ![name](URL "caption"), from the author (assets/herbarium) or the Wikimedia image server (see ASSET_LICENSES.md).
+  const plate=block.match(/^!\[([^\]\n]*)\]\((https:\/\/thumb\.wikimedia\.org\/[^"\s]+|assets\/herbarium\/\d\d_\d\d\.webp) "([^"\n]*)"\)$/);
+  if(plate)return '<figure class="book-plate'+(plate[2].startsWith('assets/')?' gemalt':'')+'"><img src="'+esc(plate[2])+'" alt="'+esc(plate[1])+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>'+esc(plate[3])+'</figcaption></figure>';
   // Fact lists ("**Licht:** Sonne" lines or a two-column table): one line per fact.
   const lines=block.split('\n').map(l=>l.trim());
   const facts=lines.length>2&&/^\|[-| ]+\|$/.test(lines[1])&&lines.every(l=>/^\|.*\|$/.test(l))?lines.slice(2).map(l=>{const c=l.slice(1,-1).split('|').map(x=>x.trim());return '**'+c[0]+':** '+c.slice(1).join(' · ')}):lines.length>1&&lines.every(l=>/^\*\*[^*]+:\*\* /.test(l))?lines:null;

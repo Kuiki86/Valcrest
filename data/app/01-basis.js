@@ -290,7 +290,9 @@ const WCLICO={klinge:'langschwert',wucht:'streitaxt',stange:'speer',fern:'kurzbo
 // A row in a list window: round sign, text, price.
 const rowSign=(k,c)=>`<span class="vc-sign" style="--s:${c}">${ico(k,c,26)}</span>`;
 const matCol=k=>k.startsWith('ess_')&&EL[k.slice(4)]?.[1]||MATCOL[k]||'#cfe';
-const ico=(k,c='currentColor',sz=20)=>ICO[icoKey(k)]?`<svg viewBox="0 0 512 512" width="${sz}" height="${sz}" fill="${c}" aria-hidden="true" style="flex:none">${ICO[icoKey(k)]}</svg>`:'';
+/* the garden plants are painted (author, 29.12.2026); their drawn symbols stay as data */
+const PFLANZEN=new Set(['saatgut','glutkraut','blutkraut','nachtkraut','giftkraut','daemmerbluete']);
+const ico=(k,c='currentColor',sz=20)=>PFLANZEN.has(k)?`<img class="ico-pflanze" src="assets/herbarium/${k}.webp" alt="" width="${sz}" height="${sz}" decoding="async" style="flex:none;object-fit:contain;transform:scale(1.25)">`:ICO[icoKey(k)]?`<svg viewBox="0 0 512 512" width="${sz}" height="${sz}" fill="${c}" aria-hidden="true" style="flex:none">${ICO[icoKey(k)]}</svg>`:'';
 
 /* ============ Rüstungen: Schulroben, Kampfmagier, Erzmagier, Kampfrüstungen ============ */
 const SCHOOLS=[['hervor','Hervorrufung','feuer','Arkanes Wissen'],['bann','Bannmagie','arkan','Arkanes Wissen'],['illu','Illusion','arkan','Täuschung'],['verz','Verzauberung','arkan','Überzeugen'],['nekro','Nekromantie','schatten','Religion'],['beschw','Beschwörung','natur','Arkanes Wissen'],['erk','Erkenntnis','erde','Einblick'],['verw','Verwandlung','erde','Natur'],['licht','Lichtmagie','licht','Religion'],['runen','Runenmagie','erde','Geschichte'],['hex','Hextech','blitz','Nachforschung'],['blut','Blutmagie','blut','Medizin'],['dunkel','Dunkle Künste','schatten','Einschüchtern'],['voodoo','Voodoo','schatten','Täuschung'],['scham','Schamanismus','wind','Überleben'],['druide','Druidentum','natur','Natur'],['eldritch','Eldritch','leere','Arkanes Wissen'],['chrono','Chronomantie','arkan','Geschichte'],['kraft','Kraftwirken','wind','Fingerfertigkeit']];

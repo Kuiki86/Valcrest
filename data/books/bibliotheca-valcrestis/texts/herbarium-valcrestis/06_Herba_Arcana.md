@@ -10,7 +10,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 01 – Ätherlilie
 
-![Ätherlilie](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Lilium_martagon_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v16.jpg/500px-Lilium_martagon_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v16.jpg "Tafel nach Flora Batava · Vergleichstafel: Lilium martagon")
+![Ätherlilie](assets/herbarium/06_01.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -32,7 +32,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 02 – Runenefeu
 
-![Runenefeu](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Illustration_Hedera_helix0.jpg/500px-Illustration_Hedera_helix0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Hedera helix")
+![Runenefeu](assets/herbarium/06_02.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -54,7 +54,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 03 – Sternenkelch
 
-![Sternenkelch](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Aquilegia_vulgaris_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v20.jpg/500px-Aquilegia_vulgaris_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v20.jpg "Tafel nach Flora Batava · Vergleichstafel: Aquilegia vulgaris")
+![Sternenkelch](assets/herbarium/06_03.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -76,7 +76,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 04 – Dämmerglöckchen
 
-![Dämmerglöckchen](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Illustration_Campanula_rotundifolia0.jpg/500px-Illustration_Campanula_rotundifolia0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Campanula rotundifolia")
+![Dämmerglöckchen](assets/herbarium/06_04.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -98,7 +98,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 05 – Windfedergras
 
-![Windfedergras](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Illustration_Stipa_pennata0.jpg/500px-Illustration_Stipa_pennata0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Stipa pennata")
+![Windfedergras](assets/herbarium/06_05.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -120,7 +120,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 06 – Donnerdistel
 
-![Donnerdistel](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Eryngium_alpinum_Atlas_Alpenflora.jpg/500px-Eryngium_alpinum_Atlas_Alpenflora.jpg "Tafel nach Atlas der Alpenflora, 1882 · Vergleichstafel: Eryngium alpinum")
+![Donnerdistel](assets/herbarium/06_06.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -142,7 +142,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 07 – Schattenorchidee
 
-![Schattenorchidee](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Epipogium_aphyllum_Sturm16.jpg/500px-Epipogium_aphyllum_Sturm16.jpg "Tafel nach Sturm, Deutschlands Flora · Vergleichstafel: Epipogium aphyllum")
+![Schattenorchidee](assets/herbarium/06_07.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -164,7 +164,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 08 – Zeitklee
 
-![Zeitklee](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Illustration_Trifolium_repens0.jpg/500px-Illustration_Trifolium_repens0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Trifolium repens")
+![Zeitklee](assets/herbarium/06_08.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -186,7 +186,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 09 – Sphärenmohn
 
-![Sphärenmohn](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Papaver_rhoeas_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v4.jpg/500px-Papaver_rhoeas_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v4.jpg "Tafel nach Flora Batava · Vergleichstafel: Papaver rhoeas")
+![Sphärenmohn](assets/herbarium/06_09.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -208,7 +208,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 10 – Spiegelrose
 
-![Spiegelrose](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Illustration_Rosa_canina0.jpg/500px-Illustration_Rosa_canina0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Rosa canina")
+![Spiegelrose](assets/herbarium/06_10.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -230,7 +230,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 11 – Gravitationsgras
 
-![Gravitationsgras](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Festuca_ovina_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v8.jpg/500px-Festuca_ovina_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v8.jpg "Tafel nach Flora Batava · Vergleichstafel: Festuca ovina")
+![Gravitationsgras](assets/herbarium/06_11.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -252,7 +252,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 12 – Resonanzmoos
 
-![Resonanzmoos](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Polytrichum_commune_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v8.jpg/500px-Polytrichum_commune_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v8.jpg "Tafel nach Flora Batava · Vergleichstafel: Polytrichum commune")
+![Resonanzmoos](assets/herbarium/06_12.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -274,7 +274,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 13 – Nullblume
 
-![Nullblume](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Monotropa_uniflora-2,_by_Mary_Vaux_Walcott.jpg/330px-Monotropa_uniflora-2,_by_Mary_Vaux_Walcott.jpg "Tafel nach Walcott · Vergleichstafel: Monotropa uniflora")
+![Nullblume](assets/herbarium/06_13.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -296,7 +296,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 14 – Traumranke
 
-![Traumranke](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Flore_pittoresque_et_m%C3%A9dicale_des_Antilles_(Pl._34)_BHL3481320.jpg/500px-Flore_pittoresque_et_m%C3%A9dicale_des_Antilles_(Pl._34)_BHL3481320.jpg "Tafel nach Descourtilz · Vergleichstafel: Passiflora caerulea")
+![Traumranke](assets/herbarium/06_14.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -318,7 +318,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 15 – Phönixsamen
 
-![Phönixsamen](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Banksia_serrata_watercolour_from_Bank%27s_Florilegium.jpg/500px-Banksia_serrata_watercolour_from_Bank%27s_Florilegium.jpg "Tafel nach Banks’ Florilegium · Vergleichstafel: Banksia serrata")
+![Phönixsamen](assets/herbarium/06_15.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -340,7 +340,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 16 – Leerseide
 
-![Leerseide](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Illustration_Cuscuta_europaea0.jpg/500px-Illustration_Cuscuta_europaea0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Cuscuta europaea")
+![Leerseide](assets/herbarium/06_16.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|

@@ -2585,6 +2585,14 @@ Selbst festgelegt (bitte prüfen): die drei Strecken und ihre Texte, Kippgeschwi
 
 Test: `daecher.test.mjs`, `daecher-browser.cjs`.
 
+## 211 · Gemalte Tafeln für das Herbarium, Bände I und VI (29.12.2026, Autor 19:23: „Das sind die Bilder fürs Herbarium“)
+
+- **Herbarium I und VI:** Alle 32 Pflanzen haben eine Tafel des Autors statt der historischen Zeichnung von Wikimedia Commons. Sie liegen im Spiel (`assets/herbarium/`). Texte und Reihenfolge der Bände sind unverändert.
+- **Sechs weitere Bilder** zeigen Saatgut, Glutkraut, Blutkraut, Nachtkraut, Giftkraut und Dämmerblüte. Sie stehen in keinem Band und ersetzen die einfarbigen Symbole bei Materialien, Experimenten und im Hexengarten.
+- **Offen:** Die Bände II bis V und VII bis X zeigen weiter die historischen Tafeln, bis der Autor eigene liefert.
+
+Werkzeug: `tools/herbarium/schneiden.py`. Prüfung: `tests/herbarium-browser.cjs`.
+
 ## 185 · Die Lehren der Straße, Schritt 4: Nicht zwei fallen (27.12.2026, Vorschlag 27.12., Autor 11:31: „Ja“)
 
 - **Spiel:** Jemand hängt an der Dachkante. Wer hinrennt und zupackt, hängt daneben. Der Held baut eine Sicherung: etwas suchen, das hält, das Seil herumlegen, eine Blechkante mit der Jacke polstern, sich selbst am Eisenring anbinden, die Schlinge im richtigen Augenblick werfen und das Seil langsam durch die Hände laufen lassen.
