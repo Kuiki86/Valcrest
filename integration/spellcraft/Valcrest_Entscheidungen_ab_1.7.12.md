@@ -2909,3 +2909,18 @@ Tests: `arena.test.cjs`, `arena-browser.cjs`. Die Reihenfolge der Schwierigkeit 
 - Ein Gegner, dem vor tiefem Wasser die Bewegung ausgeht, bleibt stehen und geht im nächsten Zug weiter. Vorher lief er wieder zurück.
 
 Test: `boss-weg-browser.cjs`.
+
+## 213 · Funde aus dem Magier-Testlauf (29.12.2026, Fehlerbehebung, keine neue Regel)
+
+Grundlage: 20 Züge als Novize im echten Spiel, vom Autor zur Behebung freigegeben.
+
+- **Nach Kämpfen bleibt die Geschichte erhalten.** Bisher übernahm das Spiel nur Text und Optionen. Jetzt bleiben auch Ort, Anwesende, Erinnerung, feste Fakten und Notizen zu Figuren, dazu die Proben an den Optionen. Beute, Geld, Erfahrung, Lebenspunkte, Mana, Zeit, Ortswechsel, Aufträge und neue Kämpfe entscheidet dabei weiter nur das Spiel.
+- **Der Rivale zählt.** Ein gewonnener oder verlorener Kampf gegen ihn steht sofort in der Bilanz. Meldet der Dungeonmaster dasselbe Ergebnis am selben Tag noch einmal, zählt es nicht doppelt.
+- **Schlafen per Option:** „Ich lege mich schlafen“ lässt die Nacht vergehen, wenn der Schlafplatz passt. Nur eindeutige Sätze zählen, „Ich tue so, als ob ich schlafe“ nicht.
+- **Zusagen:** „Ich nehme die Wette an“ und „Ich nehme die Herausforderung an“ gelten als Ja.
+- **Zauber als Option** kosten dasselbe wie über „Zaubern“ und „Enthüllen“. Das gilt für Optionen ohne Probe.
+- **Warten auf den Dungeonmaster:** Schließt sich vorher ein Fenster, holt es nicht mehr die alte Leseposition zurück.
+
+Selbst festgelegt (bitte prüfen): Nach einem Kampf ändert sich eine Beziehung höchstens um 5. Aufgeben und bewusstlos werden zählen als Niederlage gegen den Rivalen, Flucht und Verhandeln zählen nicht.
+
+Test: `kampfabschluss-geschichte-browser.cjs`.

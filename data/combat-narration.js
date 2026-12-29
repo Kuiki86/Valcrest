@@ -51,6 +51,18 @@ function narrativeOnly(j){
  if(Array.isArray(j?.options))out.options=j.options.slice(0,5).map(o=>typeof o==="string"?o:typeof o?.text==="string"?o.text:"").filter(Boolean);
  return out;
 }
+// Story facts that outlast the fight (place, people, memory). Everything mechanical stays with the engine.
+function closureStory(j){
+ const o=j&&typeof j==="object"?j:{},t=(v,n)=>typeof v==="string"?v.trim().slice(0,n):"";
+ const out={anwesend:(Array.isArray(o.anwesend)?o.anwesend:[]).filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,40)).slice(0,8),npcs:[],kanon:(Array.isArray(o.kanon)?o.kanon:[]).filter(x=>typeof x==="string").slice(0,3),memory:t(o.memory,220)};
+ if(o.szene&&typeof o.szene==="object"&&!Array.isArray(o.szene)&&t(o.szene.ort,90))out.szene={ort:o.szene.ort,anwesend:o.szene.anwesend,lage:o.szene.lage};
+ for(const n of (Array.isArray(o.npcs)?o.npcs:[]).slice(0,4)){
+  const name=t(n?.name,40);if(!name||Object.hasOwn(Object.prototype,name))continue;
+  const rel=Number(n.rel);
+  out.npcs.push({name,role:t(n.role,60),g:n.g==="w"||n.g==="m"?n.g:"",rel:Number.isFinite(rel)?Math.max(-5,Math.min(5,Math.round(rel))):0,note:t(n.note,140),erinnerung:t(n.erinnerung,100)});
+ }
+ return out;
+}
 // Internal closure identity never needs to be sent to the storyteller.
 function finaleKey(a){const id=a?.combatFinale?.id;return isFinaleAction(a)&&typeof id==="string"&&/^[a-z0-9:-]{1,80}$/.test(id)?"combat-final:"+id:null;}
 function promptPacket(packet){
@@ -67,5 +79,5 @@ function recoverFinale(p,ledger){
  if(Array.isArray(ledger)&&ledger.some(e=>e.id===p.key))return null;
  return p.action;
 }
-return Object.freeze({version:"2.0-engine-first-alpha",create,append,route,finale,actionHighlights,selectActions,isFinaleAction,narrativeOnly,finaleKey,promptPacket,pendingFinale,recoverFinale});
+return Object.freeze({version:"2.0-engine-first-alpha",create,append,route,finale,actionHighlights,selectActions,isFinaleAction,narrativeOnly,closureStory,finaleKey,promptPacket,pendingFinale,recoverFinale});
 });

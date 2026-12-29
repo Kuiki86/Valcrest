@@ -94,14 +94,27 @@ A.ok(applyStart>=0&&applyEnd>applyStart);
 const narrativeStart=host.indexOf("function dmNarrativeOnlyTurn(a){");
 const narrativeEnd=host.indexOf("function buildPrompt(a)",narrativeStart);
 A.ok(narrativeStart>=0&&narrativeEnd>narrativeStart);
-const guard=new Function("S","globalThis","j","e","a",host.slice(narrativeStart,narrativeEnd)+host.slice(applyStart,applyEnd)+"throw Error('regular effect path');} return applyEffects(j,e,a);");
+const storyStart=host.indexOf("const dmOptions=");
+A.ok(storyStart>=0&&storyStart<applyStart);
+// Knappe Ersatzteile für den Rest des Spiels; geprüft wird, dass der Abschluss nur Geschichte schreibt.
+const stubs="const num=(v,d=0)=>Number.isFinite(+v)?+v:d,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),SK={Einblick:'WEI'},ST=['STR'],TALENTS={},talRank=()=>0,rc11ProbeContext=()=>null,garAnlass=()=>({}),optFight=()=>false,stageOf=o=>o.rel>9?'Bekannt':'Fremd',npcKnowledgeWitnesses=()=>new Set(S.present||[]),memAdd=(n,t)=>{(S.npcs[n].mem=S.npcs[n].mem||[]).push(t)},applyScene=j=>{if(j.szene)S.scene=j.szene;if(j.kanon)S.kanon=[...(S.kanon||[]),...j.kanon]};";
+const guard=new Function("S","globalThis","j","e","a",stubs+host.slice(narrativeStart,narrativeEnd)+host.slice(storyStart,applyEnd)+"throw Error('regular effect path');} return applyEffects(j,e,a);");
 for(const kind of ["combatEnd","fled","duel","parley","surrender","survived","wake"]){
- const S={hero:{hp:3,mana:2,cu:17},inv:{items:[]},combat:null,pending:{old:true},opts:[]};
- const before=JSON.stringify({hero:S.hero,inv:S.inv,combat:S.combat});
+ const S={day:4,loc:'arkanum',min:600,quests:[],hero:{hp:3,mana:2,cu:17},inv:{items:[]},combat:null,pending:{old:true},opts:[],npcs:{},memory:[],present:[]};
+ const mech=()=>JSON.stringify({hero:S.hero,inv:S.inv,combat:S.combat,loc:S.loc,min:S.min,quests:S.quests,day:S.day});
+ const before=mech();
  guard(S,{ValcrestCombatNarration:N},hostile,{chips:[]},{kind,combatFinale:{}});
- A.equal(JSON.stringify({hero:S.hero,inv:S.inv,combat:S.combat}),before);
+ A.equal(mech(),before);
+ A.equal(S.npcs["Wächter"].rel,5);
  A.equal(S.pending,null);
  A.deepEqual(S.opts,[{t:"Mit dem Wächter sprechen",c:null,lock:null},{t:"Weitergehen",c:null,lock:null}]);
+}
+{
+ const S={day:4,npcs:{},memory:[],present:[],opts:[]};
+ guard(S,{ValcrestCombatNarration:N},{narration:"x",options:[{text:"Fragen",check:{skill:"Einblick",dc:12}}],szene:{ort:"Duellsaal",anwesend:[],lage:"ruhig",loc:"hafen"},anwesend:["Ilka",7],npcs:[{name:"Ilka",rel:-90,note:"verlor",erinnerung:"kalt",romanze:true,geheimnis:"g"},{name:"__proto__",rel:5},{name:"Fern",note:"war nicht da"}],memory:"m".repeat(400),kanon:["Fakt",{}]},{chips:[]},{kind:"duel"});
+ A.deepEqual(S.scene,{ort:"Duellsaal",anwesend:[],lage:"ruhig"});A.deepEqual(S.present,["Ilka"]);A.deepEqual(S.kanon,["Fakt"]);
+ A.deepEqual(S.npcs.Ilka,{role:"",rel:-5,notes:["verlor"],por:1,mem:["kalt"]});A.deepEqual(S.npcs.Fern.notes,[]);A.deepEqual(Object.keys(S.npcs),["Ilka","Fern"]);
+ A.equal(S.memory[0].length,"Tag 4: ".length+220);A.equal(S.opts[0].c.skill,"Einblick");A.equal(S.opts[0].c.dc,12);
 }
 A.throws(()=>guard({}, {ValcrestCombatNarration:N},hostile,{}, {kind:"free"}),/regular effect path/);
 console.log("Finale authority guard, malicious effects and enemy mode regression passed");
