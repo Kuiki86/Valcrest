@@ -2680,3 +2680,17 @@ Selbst festgelegt (bitte prüfen):
 - **Wirkung beim Helden:** Chancen (40 bis 75 %) statt der Proben, die der Held gegen die Gegner würfelt. Pausen von zwei bis vier Zügen nach den Abklingzeiten der Gegner. „Schmutziger Trick“ ist ein Waffenangriff mit 50 % Geblendet, damit er sich vom Sandwurf unterscheidet. „Schnellladen“ sind zwei Schüsse mit je drei Vierteln des Schadens, weil der Held nicht nachladen muss (189). „Durchdringender Schuss“ umgeht die Rüstung und verletzt einen zweiten Gegner.
 
 Test: `techniken-browser.cjs`.
+
+## 194 · Festnahme, Bestechung und heiße Pistolen (29.12.2026, Autor 13:50: „Bei einem Tag Kerker verliert man auch 20 Kupfer bei direkt bezahlen je nach verbrechen 5 silber aufwärts. 2 genau so 3 ja so“)
+
+- **Strafe:** ab 5 Silber, nach Schwere. **Kerker:** ein Tag und 20 Kupfer, danach ist die Fahndung gelöscht; die Ausrüstung bekommt der Held zurück. Ab Fahndung 40 bleibt es beim Gericht mit mehreren Tagen, ebenfalls 20 Kupfer je Tag; der Galgen ab 80 bleibt.
+- **Festnahme statt Tod:** Wer sich der Stadtwache ergibt oder von ihr besiegt wird, ist festgenommen. Er wird weder ausgeraubt noch getötet und wählt zwischen Strafe und Kerker. Das gilt nur, wenn ausschließlich Wachen gegen ihn stehen.
+- **Bestechung:** Banditen, Söldner und Piraten nehmen Geld, die Stadtwache manchmal. Der Preis steigt mit der Stufe, eine gelungene Probe auf Überzeugen senkt ihn. Knopf unter „Taktik“.
+- **Hitze:** Pistole und Revolver überhitzen beim Helden nach fünf Schüssen in Folge. Ab dem vierten trifft er schlechter; zwei Runden ohne Schuss kühlen sie wieder ab.
+- **Jagdtiere:** Neben Falke und Wolf begleiten den Jäger jetzt auch Jagdhund und Luchs.
+
+Selbst festgelegt (bitte prüfen): Staffel der Strafe (5, 15, 30, 50, 75, 100, 125, 150, 175, 200 Silber je zehn Punkte Fahndung; vorher 2 Silber je Punkt), Festnahme setzt die Fahndung mindestens auf 10, Bestechungspreis (40 + 30 je Stufe in Kupfer und Gegner, Wache doppelt, Elite dreifach, 30 % Nachlass), 35 % der Wachen nehmen an, sonst Fahndung +10, ein Versuch je Kampf, ein Viertel der Erfahrung. Hitze 20 je Schuss, −40 je Runde Ruhe, −1 ab 50, −2 ab 75. Häufigkeit und Werte von Jagdhund und Luchs.
+
+Weiter offen aus 190: Elementwechsel der Hextech-Schützen, Auftragsbriefe der Söldner, Stadtschlüssel, Kochendes Blut als Forschung, eigene Bilder je Variante.
+
+Test: `wache-hitze-browser.cjs`.

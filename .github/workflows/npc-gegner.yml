@@ -9,6 +9,7 @@ on:
       - 'tests/npc-*.cjs'
       - 'tests/waffen-handel-browser.cjs'
       - 'tests/techniken-browser.cjs'
+      - 'tests/wache-hitze-browser.cjs'
       - '.github/workflows/npc-gegner.yml'
 permissions:
   contents: read
@@ -40,3 +41,4 @@ jobs:
           node tests/npc-gegner-browser.cjs
           node tests/waffen-handel-browser.cjs
           node tests/techniken-browser.cjs
+          node tests/wache-hitze-browser.cjs
