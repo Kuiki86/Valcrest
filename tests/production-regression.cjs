@@ -55,7 +55,7 @@ const hostEnd=html.indexOf('function advMin(',hostStart);
 assert.ok(hostStart>=0&&hostEnd>hostStart);
 vm.runInContext(`
  var S={hero:{mats:{saatgut:2}},inv:{items:[]},combat:false,persist:{revision:0,ledger:[]}};
- var U={busy:false};var MATS={saatgut:'Saatgut',kraeuter:'Kräuter',glutkraut:'Glutkraut',blutkraut:'Blutkraut',nachtkraut:'Nachtkraut',giftkraut:'Giftkraut',daemmerbluete:'Dämmerblüte'};
+ var ico=()=>'',matCol=()=>'';var U={busy:false};var MATS={saatgut:'Saatgut',kraeuter:'Kräuter',glutkraut:'Glutkraut',blutkraut:'Blutkraut',nachtkraut:'Nachtkraut',giftkraut:'Giftkraut',daemmerbluete:'Dämmerblüte'};
  var IT={'IX-D04':{k:'werkzeug'},runenstein:{k:'runenstein'}};
  var H=()=>S.hero,shapeOf=i=>({cells:i.cells}),esc=s=>String(s),saveCount=0,renderCount=0;
  var save=()=>saveCount++,render=()=>renderCount++;

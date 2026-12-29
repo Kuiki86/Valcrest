@@ -9,26 +9,12 @@ Die GPL-Lizenz in `LICENSE` gilt für den Programmcode. Für Bilder, Musik und S
 
 ## Herbarium Valcrestis: Pflanzentafeln
 
-Historische Tafeln, auf Wikimedia Commons als gemeinfrei (Public domain) geführt, geprüft am 22.12.2026. Die Bilder liegen nicht im Repository; der Buchleser lädt sie beim Aufschlagen von Wikimedia Commons. Cover I–X: vom Autor. Die Dattelpalme (V) steht unter CC0, die Heuchera-Tafel (IX) ist als „No restrictions“ geführt.
+Die 32 Tafeln der Bände I und VI und die sechs Gartenpflanzen in `assets/herbarium/` sind vom Autor (29.12.2026).
+
+Die übrigen Bände: Historische Tafeln, auf Wikimedia Commons als gemeinfrei (Public domain) geführt, geprüft am 22.12.2026. Die Bilder liegen nicht im Repository; der Buchleser lädt sie beim Aufschlagen von Wikimedia Commons. Cover I–X: vom Autor. Die Dattelpalme (V) steht unter CC0, die Heuchera-Tafel (IX) ist als „No restrictions“ geführt.
 
 | Datei auf Wikimedia Commons | Verwendet für | Vorlage |
 |---|---|---|
-| [Illustration Matricaria chamomilla0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Matricaria_chamomilla0.jpg>) | I: Echte Kamille | Thomé, 1885 |
-| [Illustration Calendula officinalis0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Calendula_officinalis0.jpg>) | I: Ringelblume | Thomé, 1885 |
-| [Illustration Achillea millefolium0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Achillea_millefolium0.jpg>) | I: Schafgarbe | Thomé, 1885 |
-| [Plantago lanceolata Sturm61.jpg](<https://commons.wikimedia.org/wiki/File:Plantago_lanceolata_Sturm61.jpg>) | I: Spitzwegerich | Sturm, Deutschlands Flora |
-| [Illustration Melissa officinalis0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Melissa_officinalis0.jpg>) | I: Zitronenmelisse | Thomé, 1885 |
-| [Illustration Valeriana officinalis0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Valeriana_officinalis0.jpg>) | I: Baldrian | Thomé, 1885 |
-| [Salvia officinalis - Köhler–s Medizinal-Pflanzen-126.jpg](<https://commons.wikimedia.org/wiki/File:Salvia_officinalis_-_Köhler–s_Medizinal-Pflanzen-126.jpg>) | I: Salbei | Köhler, 1887 |
-| [Mentha × piperita - Köhler–s Medizinal-Pflanzen-095.jpg](<https://commons.wikimedia.org/wiki/File:Mentha_×_piperita_-_Köhler–s_Medizinal-Pflanzen-095.jpg>) | I: Pfefferminze | Köhler, 1887 |
-| [Illustration Urtica dioica0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Urtica_dioica0.jpg>) | I: Brennnessel | Thomé, 1885 |
-| [Illustration Symphytum officinale0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Symphytum_officinale0.jpg>) | I: Beinwell | Thomé, 1885 |
-| [Thymus vulgaris - Köhler–s Medizinal-Pflanzen-271.jpg](<https://commons.wikimedia.org/wiki/File:Thymus_vulgaris_-_Köhler–s_Medizinal-Pflanzen-271.jpg>) | I: Thymian | Köhler, 1887 |
-| [Illustration Lavandula angustifolia0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Lavandula_angustifolia0.jpg>) | I: Lavendel | Thomé, 1885 |
-| [Hypericum perforatum — Flora Batava — Volume v7.jpg](<https://commons.wikimedia.org/wiki/File:Hypericum_perforatum_—_Flora_Batava_—_Volume_v7.jpg>) | I: Sonnenwundkraut | Flora Batava |
-| [WitteHeinrichFlora1868-042-Lunaria annua.png](<https://commons.wikimedia.org/wiki/File:WitteHeinrichFlora1868-042-Lunaria_annua.png>) | I: Silberblatt | Witte, Flora, 1868 |
-| [Illustration Alchemilla vulgaris0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Alchemilla_vulgaris0.jpg>) | I: Morgentaukelch | Thomé, 1885 |
-| [Haeckel Hepaticae.jpg](<https://commons.wikimedia.org/wiki/File:Haeckel_Hepaticae.jpg>) | I: Herzmoos | Haeckel, 1904 |
 | [Asperula odorata — Flora Batava — Volume v10.jpg](<https://commons.wikimedia.org/wiki/File:Asperula_odorata_—_Flora_Batava_—_Volume_v10.jpg>) | II: Waldmeister | Flora Batava |
 | [Illustration Allium ursinum0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Allium_ursinum0.jpg>) | II: Bärlauch | Thomé, 1885 |
 | [Illustration Vaccinium myrrtillus0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Vaccinium_myrrtillus0.jpg>) | II: Heidelbeere; II: Nebelbeere | Thomé, 1885 |
@@ -89,22 +75,11 @@ Historische Tafeln, auf Wikimedia Commons als gemeinfrei (Public domain) geführ
 | [Euphorbia milii var. splendens Bot. Mag. 56. t. 2902. 1829.jpg](<https://commons.wikimedia.org/wiki/File:Euphorbia_milii_var._splendens_Bot._Mag._56._t._2902._1829.jpg>) | V: Glutdorn | Curtis’s Botanical Magazine, 1829 |
 | [Cladonia coccinea — Flora Batava — Volume v11.jpg](<https://commons.wikimedia.org/wiki/File:Cladonia_coccinea_—_Flora_Batava_—_Volume_v11.jpg>) | V: Kristallflechte | Flora Batava |
 | [Illustration Artemisia absinthium0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Artemisia_absinthium0.jpg>) | V: Aschenwurzel | Thomé, 1885 |
-| [Lilium martagon — Flora Batava — Volume v16.jpg](<https://commons.wikimedia.org/wiki/File:Lilium_martagon_—_Flora_Batava_—_Volume_v16.jpg>) | VI: Ätherlilie; IX: Aschenlilie | Flora Batava |
-| [Illustration Hedera helix0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Hedera_helix0.jpg>) | VI: Runenefeu | Thomé, 1885 |
-| [Aquilegia vulgaris — Flora Batava — Volume v20.jpg](<https://commons.wikimedia.org/wiki/File:Aquilegia_vulgaris_—_Flora_Batava_—_Volume_v20.jpg>) | VI: Sternenkelch; IX: Dämmerkelch | Flora Batava |
-| [Illustration Campanula rotundifolia0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Campanula_rotundifolia0.jpg>) | VI: Dämmerglöckchen | Thomé, 1885 |
-| [Illustration Stipa pennata0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Stipa_pennata0.jpg>) | VI: Windfedergras; IX: Windschriftgras | Thomé, 1885 |
-| [Eryngium alpinum Atlas Alpenflora.jpg](<https://commons.wikimedia.org/wiki/File:Eryngium_alpinum_Atlas_Alpenflora.jpg>) | VI: Donnerdistel | Atlas der Alpenflora, 1882 |
-| [Epipogium aphyllum Sturm16.jpg](<https://commons.wikimedia.org/wiki/File:Epipogium_aphyllum_Sturm16.jpg>) | VI: Schattenorchidee | Sturm, Deutschlands Flora |
-| [Illustration Trifolium repens0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Trifolium_repens0.jpg>) | VI: Zeitklee | Thomé, 1885 |
-| [Papaver rhoeas — Flora Batava — Volume v4.jpg](<https://commons.wikimedia.org/wiki/File:Papaver_rhoeas_—_Flora_Batava_—_Volume_v4.jpg>) | VI: Sphärenmohn | Flora Batava |
-| [Illustration Rosa canina0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Rosa_canina0.jpg>) | VI: Spiegelrose | Thomé, 1885 |
-| [Festuca ovina — Flora Batava — Volume v8.jpg](<https://commons.wikimedia.org/wiki/File:Festuca_ovina_—_Flora_Batava_—_Volume_v8.jpg>) | VI: Gravitationsgras | Flora Batava |
-| [Polytrichum commune — Flora Batava — Volume v8.jpg](<https://commons.wikimedia.org/wiki/File:Polytrichum_commune_—_Flora_Batava_—_Volume_v8.jpg>) | VI: Resonanzmoos | Flora Batava |
-| [Monotropa uniflora-2, by Mary Vaux Walcott.jpg](<https://commons.wikimedia.org/wiki/File:Monotropa_uniflora-2,_by_Mary_Vaux_Walcott.jpg>) | VI: Nullblume; IX: Knochenblüte | Walcott |
-| [Flore pittoresque et médicale des Antilles (Pl. 34) BHL3481320.jpg](<https://commons.wikimedia.org/wiki/File:Flore_pittoresque_et_médicale_des_Antilles_(Pl._34)_BHL3481320.jpg>) | VI: Traumranke; IX: Namenlose Ranke | Descourtilz |
-| [Banksia serrata watercolour from Bank's Florilegium.jpg](<https://commons.wikimedia.org/wiki/File:Banksia_serrata_watercolour_from_Bank's_Florilegium.jpg>) | VI: Phönixsamen | Banks’ Florilegium |
-| [Illustration Cuscuta europaea0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Cuscuta_europaea0.jpg>) | VI: Leerseide | Thomé, 1885 |
+| [Lilium martagon — Flora Batava — Volume v16.jpg](<https://commons.wikimedia.org/wiki/File:Lilium_martagon_—_Flora_Batava_—_Volume_v16.jpg>) | IX: Aschenlilie | Flora Batava |
+| [Aquilegia vulgaris — Flora Batava — Volume v20.jpg](<https://commons.wikimedia.org/wiki/File:Aquilegia_vulgaris_—_Flora_Batava_—_Volume_v20.jpg>) | IX: Dämmerkelch | Flora Batava |
+| [Illustration Stipa pennata0.jpg](<https://commons.wikimedia.org/wiki/File:Illustration_Stipa_pennata0.jpg>) | IX: Windschriftgras | Thomé, 1885 |
+| [Monotropa uniflora-2, by Mary Vaux Walcott.jpg](<https://commons.wikimedia.org/wiki/File:Monotropa_uniflora-2,_by_Mary_Vaux_Walcott.jpg>) | IX: Knochenblüte | Walcott |
+| [Flore pittoresque et médicale des Antilles (Pl. 34) BHL3481320.jpg](<https://commons.wikimedia.org/wiki/File:Flore_pittoresque_et_médicale_des_Antilles_(Pl._34)_BHL3481320.jpg>) | IX: Namenlose Ranke | Descourtilz |
 | [Althaea officinalis - Köhler–s Medizinal-Pflanzen-008.jpg](<https://commons.wikimedia.org/wiki/File:Althaea_officinalis_-_Köhler–s_Medizinal-Pflanzen-008.jpg>) | VII: Eibischblatt | Köhler, 1887 |
 | [Linum usitatissimum - Köhler–s Medizinal-Pflanzen-088.jpg](<https://commons.wikimedia.org/wiki/File:Linum_usitatissimum_-_Köhler–s_Medizinal-Pflanzen-088.jpg>) | VII: Leinsamen; X: Lein | Köhler, 1887 |
 | [Acacia senegal - Köhler–s Medizinal-Pflanzen-004.jpg](<https://commons.wikimedia.org/wiki/File:Acacia_senegal_-_Köhler–s_Medizinal-Pflanzen-004.jpg>) | VII: Akaziengummi | Köhler, 1887 |

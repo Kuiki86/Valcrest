@@ -16,7 +16,7 @@ async function run(browserType){
  await page.addScriptTag({path:path.join(root,'data/engine/production-transaction-planner.js')});
  await page.addScriptTag({content:`
  var S={hero:{mats:{saatgut:2}},inv:{items:[]},combat:false,persist:{revision:0,ledger:[]}};
- var U={busy:false};var MATS={saatgut:'Saatgut',kraeuter:'Kräuter',glutkraut:'Glutkraut',blutkraut:'Blutkraut',nachtkraut:'Nachtkraut',giftkraut:'Giftkraut',daemmerbluete:'Dämmerblüte'};
+ var ico=()=>'',matCol=()=>'';var U={busy:false};var MATS={saatgut:'Saatgut',kraeuter:'Kräuter',glutkraut:'Glutkraut',blutkraut:'Blutkraut',nachtkraut:'Nachtkraut',giftkraut:'Giftkraut',daemmerbluete:'Dämmerblüte'};
  var IT={'IX-D04':{k:'werkzeug'},runenstein:{k:'werkzeug'}};var GEMS={};
  var H=()=>S.hero,shapeOf=i=>({cells:i.cells}),esc=s=>String(s);
  var persistInit=()=>S.persist,dig=o=>JSON.stringify(o),ledFind=id=>S.persist.ledger.find(x=>x.id===id),LEDMAX=100;
