@@ -12,7 +12,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Nymphaea alba*
 
-![Weiße Seerose](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Illustration_Nymphaea_alba0.jpg/500px-Illustration_Nymphaea_alba0.jpg "Tafel nach Thomé, 1885")
+![Weiße Seerose](assets/herbarium/04_01.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -36,7 +36,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Nuphar lutea*
 
-![Gelbe Teichrose](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Illustration_Nuphar_lutea0.jpg/500px-Illustration_Nuphar_lutea0.jpg "Tafel nach Thomé, 1885")
+![Gelbe Teichrose](assets/herbarium/04_02.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -60,7 +60,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Mentha aquatica*
 
-![Wasserminze](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Mentha_aquatica_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v3.jpg/500px-Mentha_aquatica_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v3.jpg "Tafel nach Flora Batava")
+![Wasserminze](assets/herbarium/04_03.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -84,7 +84,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Nasturtium officinale*
 
-![Brunnenkresse](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Illustration_Nasturtium_officinale0.jpg/500px-Illustration_Nasturtium_officinale0.jpg "Tafel nach Thomé, 1885")
+![Brunnenkresse](assets/herbarium/04_04.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -108,7 +108,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Filipendula ulmaria*
 
-![Echtes Mädesüß](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Illustration_Filipendula_ulmaria0.jpg/500px-Illustration_Filipendula_ulmaria0.jpg "Tafel nach Thomé, 1885")
+![Echtes Mädesüß](assets/herbarium/04_05.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -130,7 +130,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Caltha palustris*
 
-![Sumpfdotterblume](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Illustration_Caltha_palustris0.jpg/500px-Illustration_Caltha_palustris0.jpg "Tafel nach Thomé, 1885")
+![Sumpfdotterblume](assets/herbarium/04_06.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -154,7 +154,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Typha latifolia*
 
-![Rohrkolben](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Illustration_Typha_latifolia0.jpg/500px-Illustration_Typha_latifolia0.jpg "Tafel nach Thomé, 1885")
+![Rohrkolben](assets/herbarium/04_07.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -178,7 +178,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Phragmites australis*
 
-![Schilfrohr](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Illustration_Phragmites_australis0.jpg/500px-Illustration_Phragmites_australis0.jpg "Tafel nach Thomé, 1885")
+![Schilfrohr](assets/herbarium/04_08.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -202,7 +202,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Lemna minor*
 
-![Wasserlinse](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Lemna_minor_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v20.jpg/500px-Lemna_minor_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v20.jpg "Tafel nach Flora Batava")
+![Wasserlinse](assets/herbarium/04_09.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -226,7 +226,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Sphagnum palustre*
 
-![Torfmoos](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Haeckel_Muscinae.jpg/500px-Haeckel_Muscinae.jpg "Tafel nach Haeckel, 1904; Nr. 4")
+![Torfmoos](assets/herbarium/04_10.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -250,7 +250,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Drosera rotundifolia*
 
-![Sonnentau](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Drosera_rotundifolia_Sturm.jpg/500px-Drosera_rotundifolia_Sturm.jpg "Tafel nach Sturm, Deutschlands Flora")
+![Sonnentau](assets/herbarium/04_11.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -274,7 +274,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Fucus vesiculosus*
 
-![Blasentang](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Fucus_vesiculosus_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v11.jpg/500px-Fucus_vesiculosus_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v11.jpg "Tafel nach Flora Batava")
+![Blasentang](assets/herbarium/04_12.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -298,7 +298,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Nymphaea lunaris*
 
-![Mondseerose](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Illustration_Nymphaea_alba0.jpg/500px-Illustration_Nymphaea_alba0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Nymphaea alba")
+![Mondseerose](assets/herbarium/04_13.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -322,7 +322,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Phragmites nebulosa*
 
-![Nebelschilf](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Illustration_Phragmites_australis0.jpg/500px-Illustration_Phragmites_australis0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Phragmites australis")
+![Nebelschilf](assets/herbarium/04_14.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -346,7 +346,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Specularia aquatica*
 
-![Spiegelalge](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Haeckel_Siphoneae.jpg/500px-Haeckel_Siphoneae.jpg "Tafel nach Haeckel, 1904 · Vergleichstafel: Schlauchalgen")
+![Spiegelalge](assets/herbarium/04_15.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -370,7 +370,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Lacrima palustris*
 
-![Moorträne](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Drosera_longifolia_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v7.jpg/500px-Drosera_longifolia_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v7.jpg "Tafel nach Flora Batava · Vergleichstafel: Drosera longifolia")
+![Moorträne](assets/herbarium/04_16.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|

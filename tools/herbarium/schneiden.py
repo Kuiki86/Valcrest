@@ -1,14 +1,16 @@
 # The author's herbarium sheets become pictures for the game.
 # python schneiden.py <sheet of volume I> <sheet of volume VI> <sheet of the six garden plants>
-# Volumes: 4 x 4 plates in the order of the book -> assets/herbarium/<01|06>_<01..16>.webp (parchment stays, only the grid line goes).
+# python schneiden.py <folder with herbarium_02.png ... herbarium_10.png>
+# Volumes: 4 x 4 plates in the order of the book -> assets/herbarium/<volume>_<01..16>.webp (parchment stays, only the grid line goes).
 # Garden: 3 x 2 plants, cut out of the parchment -> assets/herbarium/<material>.webp, used by ico() for the materials.
-import sys,os,numpy as np,cv2
+import sys,os,glob,numpy as np,cv2
 from PIL import Image
 Z=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','assets','herbarium');os.makedirs(Z,exist_ok=True);summe=0
 def sichere(b,n,q):
     global summe
     p=f'{Z}/{n}.webp';b.save(p,quality=q,alpha_quality=100,method=6);summe+=os.path.getsize(p)
-for f,band in((sys.argv[1],'01'),(sys.argv[2],'06')):
+ordner=os.path.isdir(sys.argv[1])
+for f,band in([(p,p[-6:-4]) for p in sorted(glob.glob(sys.argv[1]+'/herbarium_[01][0-9].png'))] if ordner else [(sys.argv[1],'01'),(sys.argv[2],'06')]):
     b=Image.open(f).convert('RGB');assert b.size==(1024,1536)
     for i in range(16):x,y=i%4*256,i//4*384;sichere(b.crop((x+3,y+3,x+253,y+381)),f'{band}_{i+1:02d}',92)
 def frei(z):
@@ -20,7 +22,8 @@ def frei(z):
     fern=cv2.dilate(np.uint8(sicher),np.ones((23,23)))==0;g[fern|r]=cv2.GC_BGD;cv2.grabCut(cv2.cvtColor(z,cv2.COLOR_RGB2BGR),g,None,np.zeros((1,65)),np.zeros((1,65)),5,cv2.GC_INIT_WITH_MASK)
     m=np.uint8((g==1)|(g==3));n,l,s,_=cv2.connectedComponentsWithStats(m);m=np.uint8(np.isin(l,1+np.nonzero(s[1:,4]>300)[0]));return m
 BOHNE=[(124,290),(132,264),(151,252),(180,249),(215,254),(250,252),(281,237),(306,217),(330,204),(354,206),(366,223),(367,250),(357,284),(333,313),(299,336),(255,351),(210,355),(166,343),(137,319)]
-if __name__=='__main__':
+if __name__=='__main__'and ordner:print(f'zusammen {summe/1e6:.2f} MB')
+elif __name__=='__main__':
     b=np.array(Image.open(sys.argv[3]).convert('RGB'));assert b.shape==(1024,1536,3)
     for i,n in enumerate(('saatgut','glutkraut','blutkraut','nachtkraut','giftkraut','daemmerbluete')):
         x,y=i%3*512,i//3*512;z=b[y+4:y+508,x+4:x+508].copy();m=frei(z)
