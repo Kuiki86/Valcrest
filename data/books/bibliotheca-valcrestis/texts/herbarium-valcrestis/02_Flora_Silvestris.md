@@ -12,7 +12,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Galium odoratum*
 
-![Waldmeister](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Asperula_odorata_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v10.jpg/500px-Asperula_odorata_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v10.jpg "Tafel nach Flora Batava")
+![Waldmeister](assets/herbarium/02_01.webp "Tafel aus dem Arkanum")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -40,7 +40,7 @@ Die Waldhüter legen das duftende Kraut in ihre Truhen, damit sie sich im Winter
 
 *Allium ursinum*
 
-![Bärlauch](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Illustration_Allium_ursinum0.jpg/500px-Illustration_Allium_ursinum0.jpg "Tafel nach Thomé, 1885")
+![Bärlauch](assets/herbarium/02_02.webp "Tafel aus dem Arkanum")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel bis hoch  
@@ -68,7 +68,7 @@ Die Köche der Waldlager nennen ihn Frühlingsfeuer.
 
 *Vaccinium myrtillus*
 
-![Heidelbeere](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Illustration_Vaccinium_myrrtillus0.jpg/500px-Illustration_Vaccinium_myrrtillus0.jpg "Tafel nach Thomé, 1885")
+![Heidelbeere](assets/herbarium/02_03.webp "Tafel aus dem Arkanum")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -96,7 +96,7 @@ Waldläufer erzählen, die Farbe der Beeren sei ein Rest der Abenddämmerung.
 
 *Fragaria vesca*
 
-![Wilde Erdbeere](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Illustration_Fragaria_vesca0.jpg/500px-Illustration_Fragaria_vesca0.jpg "Tafel nach Thomé, 1885")
+![Wilde Erdbeere](assets/herbarium/02_04.webp "Tafel aus dem Arkanum")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -124,7 +124,7 @@ Ein Korb Walderdbeeren gilt in manchen Dörfern als Zeichen friedlicher Absicht.
 
 *Rubus fruticosus agg.*
 
-![Brombeere](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Rubus_fruticosus_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v15.jpg/500px-Rubus_fruticosus_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v15.jpg "Tafel nach Flora Batava")
+![Brombeere](assets/herbarium/02_05.webp "Tafel aus dem Arkanum")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -152,7 +152,7 @@ Hecken markieren seit alten Zeiten die Grenzen der Waldweiden.
 
 *Sambucus nigra*
 
-![Holunder](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Illustration_Sambucus_nigra0.jpg/500px-Illustration_Sambucus_nigra0.jpg "Tafel nach Thomé, 1885")
+![Holunder](assets/herbarium/02_06.webp "Tafel aus dem Arkanum")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel bis hoch  
@@ -180,7 +180,7 @@ An alten Häusern gilt er als Wächter der Schwelle.
 
 *Corylus avellana*
 
-![Hasel](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Illustration_Corylus_avellana0.jpg/500px-Illustration_Corylus_avellana0.jpg "Tafel nach Thomé, 1885")
+![Hasel](assets/herbarium/02_07.webp "Tafel aus dem Arkanum")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -208,7 +208,7 @@ Wanderstäbe aus Haselholz werden in den Gilden als Zeichen des Neubeginns versc
 
 *Hedera helix*
 
-![Efeu](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Illustration_Hedera_helix0.jpg/500px-Illustration_Hedera_helix0.jpg "Tafel nach Thomé, 1885")
+![Efeu](assets/herbarium/02_08.webp "Tafel aus dem Arkanum")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -236,7 +236,7 @@ An Ruinen wird sein immergrünes Laub als Zeichen der Beharrlichkeit gelesen.
 
 *Quercus robur*
 
-![Eiche](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Illustration_Quercus_robur0.jpg/500px-Illustration_Quercus_robur0.jpg "Tafel nach Thomé, 1885")
+![Eiche](assets/herbarium/02_09.webp "Tafel aus dem Arkanum")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel  
@@ -264,7 +264,7 @@ Die Gilden bewahren alte Verträge in Truhen aus Eichenholz.
 
 *Betula pendula*
 
-![Birke](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Illustration_Betula_pendula0.jpg/500px-Illustration_Betula_pendula0.jpg "Tafel nach Thomé, 1885")
+![Birke](assets/herbarium/02_10.webp "Tafel aus dem Arkanum")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** gering bis mittel  
@@ -292,7 +292,7 @@ Die weiße Rinde gilt als Sinnbild eines unbeschriebenen Blattes.
 
 *Picea abies*
 
-![Fichte](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Illustration_Picea_abies0.jpg/500px-Illustration_Picea_abies0.jpg "Tafel nach Thomé, 1885")
+![Fichte](assets/herbarium/02_11.webp "Tafel aus dem Arkanum")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** mittel bis hoch  
@@ -320,7 +320,7 @@ Die Handwerker des Steinbezirks schätzen das Harz als Werkstoff.
 
 *Dryopteris filix-mas*
 
-![Wurmfarn](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Dryopteris_filix-mas_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-202.jpg/330px-Dryopteris_filix-mas_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-202.jpg "Tafel nach Köhler, 1887")
+![Wurmfarn](assets/herbarium/02_12.webp "Tafel aus dem Arkanum")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** mittel bis hoch  
@@ -348,7 +348,7 @@ Die vermeintliche Farnblüte ist Gegenstand vieler Märchen.
 
 *Umbrofilix tacita*
 
-![Schattenfarn](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Dryopteris_filix-mas_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-202.jpg/330px-Dryopteris_filix-mas_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-202.jpg "Tafel nach Köhler, 1887 · Vergleichstafel: Dryopteris filix-mas")
+![Schattenfarn](assets/herbarium/02_13.webp "Tafel aus dem Arkanum")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** hoch  
@@ -376,7 +376,7 @@ Ein Waldhüter berichtete, dass sein Lichtzauber zwischen den Wedeln schwächer 
 
 *Bacca nebulosa*
 
-![Nebelbeere](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Illustration_Vaccinium_myrrtillus0.jpg/500px-Illustration_Vaccinium_myrrtillus0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Vaccinium myrtillus")
+![Nebelbeere](assets/herbarium/02_14.webp "Tafel aus dem Arkanum")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** hoch  
@@ -404,7 +404,7 @@ Die Früchte sollen erst reifen, wenn der erste Herbstnebel im Tal liegt.
 
 *Salix susurrans*
 
-![Flüsterweide](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Illustration_Salix_alba0.jpg/500px-Illustration_Salix_alba0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Salix alba")
+![Flüsterweide](assets/herbarium/02_15.webp "Tafel aus dem Arkanum")
 
 **Klimazone:** gemäßigt  
 **Feuchtigkeit:** hoch  
@@ -432,7 +432,7 @@ Am Ufer hören Reisende im Rascheln manchmal zwei Stimmen zugleich.
 
 *Lucerna erratica*
 
-![Irrlichtblüte](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Illustration_Campanula_rotundifolia0.jpg/500px-Illustration_Campanula_rotundifolia0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Campanula rotundifolia")
+![Irrlichtblüte](assets/herbarium/02_16.webp "Tafel aus dem Arkanum")
 
 **Klimazone:** kühl-gemäßigt  
 **Feuchtigkeit:** hoch  

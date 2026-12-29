@@ -2589,7 +2589,7 @@ Test: `daecher.test.mjs`, `daecher-browser.cjs`.
 
 - **Herbarium I und VI:** Alle 32 Pflanzen haben eine Tafel des Autors statt der historischen Zeichnung von Wikimedia Commons. Sie liegen im Spiel (`assets/herbarium/`). Texte und Reihenfolge der Bände sind unverändert.
 - **Sechs weitere Bilder** zeigen Saatgut, Glutkraut, Blutkraut, Nachtkraut, Giftkraut und Dämmerblüte. Sie stehen in keinem Band und ersetzen die einfarbigen Symbole bei Materialien, Experimenten und im Hexengarten.
-- **Offen:** Die Bände II bis V und VII bis X zeigen weiter die historischen Tafeln, bis der Autor eigene liefert.
+- **Bände II bis V und VII bis X** (29.12.2026, Autor 23:35): Die übrigen 128 Tafeln sind ebenfalls da. Damit ist das ganze Herbarium gemalt und lädt nichts mehr von Wikimedia Commons. Die Bilder des Bestiariums sind davon nicht berührt.
 
 Werkzeug: `tools/herbarium/schneiden.py`. Prüfung: `tests/herbarium-browser.cjs`.
 

@@ -12,7 +12,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Leontopodium nivale*
 
-![Edelweiß](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Illustration_Leontopodium_alpinum0.jpg/500px-Illustration_Leontopodium_alpinum0.jpg "Tafel nach Thomé, 1885")
+![Edelweiß](assets/herbarium/05_01.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -36,7 +36,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Saxifraga oppositifolia*
 
-![Steinbrech](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Saxifraga_oppositifolia_Atlas_Alpenflora.jpg/500px-Saxifraga_oppositifolia_Atlas_Alpenflora.jpg "Tafel nach Atlas der Alpenflora, 1882")
+![Steinbrech](assets/herbarium/05_02.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -60,7 +60,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Sempervivum tectorum*
 
-![Hauswurz](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Sempervivum_tectorum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v12.jpg/500px-Sempervivum_tectorum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v12.jpg "Tafel nach Flora Batava")
+![Hauswurz](assets/herbarium/05_03.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -84,7 +84,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Hippophae rhamnoides*
 
-![Sanddorn](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Hippopha%C3%AB_rhamnoides_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v2.jpg/500px-Hippopha%C3%AB_rhamnoides_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v2.jpg "Tafel nach Flora Batava")
+![Sanddorn](assets/herbarium/05_04.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -108,7 +108,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Aloe vera*
 
-![Aloe](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Aloe_succotrina_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-007.jpg/330px-Aloe_succotrina_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-007.jpg "Tafel nach Köhler, 1887 · Vergleichstafel: Aloe succotrina")
+![Aloe](assets/herbarium/05_05.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -132,7 +132,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Adenium obesum*
 
-![Wüstenrose](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Edwards%27s_botanical_register_(Plate_54)_(8409057086).jpg/500px-Edwards%27s_botanical_register_(Plate_54)_(8409057086).jpg "Tafel nach Edwards’s Botanical Register")
+![Wüstenrose](assets/herbarium/05_06.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -156,7 +156,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Welwitschia mirabilis*
 
-![Welwitschie](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Curtis%27s_botanical_magazine_(8272606272).jpg/500px-Curtis%27s_botanical_magazine_(8272606272).jpg "Tafel nach Curtis’s Botanical Magazine, 1863")
+![Welwitschie](assets/herbarium/05_07.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -180,7 +180,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Phoenix dactylifera*
 
-![Dattelpalme](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Planche_botanique_de_Phoenix_dactylifera,_le_dattier_vrai.jpg/500px-Planche_botanique_de_Phoenix_dactylifera,_le_dattier_vrai.jpg "Botanische Tafel")
+![Dattelpalme](assets/herbarium/05_08.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -204,7 +204,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Papaver radicatum*
 
-![Arktischer Mohn](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/183_Papaver_dubium,_Papaver_radicatum.jpg/330px-183_Papaver_dubium,_Papaver_radicatum.jpg "Tafel nach Lindman")
+![Arktischer Mohn](assets/herbarium/05_09.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -228,7 +228,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Betula nana*
 
-![Zwergbirke](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/372_Betula_nana.jpg/330px-372_Betula_nana.jpg "Tafel nach Lindman")
+![Zwergbirke](assets/herbarium/05_10.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -252,7 +252,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Cladonia rangiferina*
 
-![Rentierflechte](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Haeckel_Lichenes.jpg/500px-Haeckel_Lichenes.jpg "Tafel nach Haeckel, 1904 · Vergleichstafel: Flechten")
+![Rentierflechte](assets/herbarium/05_11.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -276,7 +276,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Stereocaulon vesuvianum*
 
-![Lavasteinflechte](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Stereocaulon_condyloideum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v11.jpg/500px-Stereocaulon_condyloideum_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v11.jpg "Tafel nach Flora Batava · Vergleichstafel: Stereocaulon condyloideum")
+![Lavasteinflechte](assets/herbarium/05_12.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -298,7 +298,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 13 – Frostblüte
 
-![Frostblüte](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Soldanella_alpina_Atlas_Alpenflora.jpg/500px-Soldanella_alpina_Atlas_Alpenflora.jpg "Tafel nach Atlas der Alpenflora, 1882 · Vergleichstafel: Soldanella alpina")
+![Frostblüte](assets/herbarium/05_13.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -320,7 +320,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 14 – Glutdorn
 
-![Glutdorn](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Euphorbia_milii_var._splendens_Bot._Mag._56._t._2902._1829.jpg/500px-Euphorbia_milii_var._splendens_Bot._Mag._56._t._2902._1829.jpg "Tafel nach Curtis’s Botanical Magazine, 1829 · Vergleichstafel: Euphorbia milii")
+![Glutdorn](assets/herbarium/05_14.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -342,7 +342,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 15 – Kristallflechte
 
-![Kristallflechte](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Cladonia_coccinea_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v11.jpg/500px-Cladonia_coccinea_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v11.jpg "Tafel nach Flora Batava · Vergleichstafel: Cladonia coccinea")
+![Kristallflechte](assets/herbarium/05_15.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -364,7 +364,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 ## 16 – Aschenwurzel
 
-![Aschenwurzel](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Illustration_Artemisia_absinthium0.jpg/500px-Illustration_Artemisia_absinthium0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Artemisia absinthium")
+![Aschenwurzel](assets/herbarium/05_16.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
