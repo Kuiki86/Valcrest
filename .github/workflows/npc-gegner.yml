@@ -7,6 +7,9 @@ on:
       - 'integration/npc-encounter/**'
       - 'index.html'
       - 'tests/npc-*.cjs'
+      - 'tests/waffen-handel-browser.cjs'
+      - 'tests/techniken-browser.cjs'
+      - 'tests/wache-hitze-browser.cjs'
       - '.github/workflows/npc-gegner.yml'
 permissions:
   contents: read
@@ -36,3 +39,6 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/npc-http.log 2>&1 &
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
           node tests/npc-gegner-browser.cjs
+          node tests/waffen-handel-browser.cjs
+          node tests/techniken-browser.cjs
+          node tests/wache-hitze-browser.cjs
