@@ -12,6 +12,9 @@ on:
       - 'tests/wache-hitze-browser.cjs'
       - 'tests/beutefunde-browser.cjs'
       - 'tests/kochendes-blut-browser.cjs'
+      - 'tests/arena-browser.cjs'
+      - 'tests/boss-weg-browser.cjs'
+      - 'data/arena/**'
       - '.github/workflows/npc-gegner.yml'
 permissions:
   contents: read
@@ -46,3 +49,6 @@ jobs:
           node tests/wache-hitze-browser.cjs
           node tests/beutefunde-browser.cjs
           node tests/kochendes-blut-browser.cjs
+          node --test data/arena/arena.test.cjs
+          node tests/arena-browser.cjs
+          node tests/boss-weg-browser.cjs

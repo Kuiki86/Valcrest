@@ -2872,3 +2872,32 @@ Test: `kochendes-blut-browser.cjs`, `nexus-playable-catalog.test.cjs`, `native-s
 Selbst festgelegt (bitte prüfen): Plünderer als Gegner; alle Zahlen und die Wirkungen beim Eintreffen; wer zu welcher Lehre gehört; alle Texte; Ansehen in der Gosse +10 als einzige besondere Belohnung; Bilder der Helfer aus dem vorhandenen Bestand, wo es kein eigenes gibt.
 
 Tests: `kommt.test.cjs`, `kommt-browser.cjs`.
+
+## 209 · Die Arena am Hafen (29.12.2026, Autor 17:35 und 18:30, Entwurf in 205)
+
+- **Aufbau:** drei Ränge (Sand, Eisen, Löwe) mit je drei Kämpfen, danach der Titelkampf. Alle Herkünfte dürfen antreten, der Held immer allein.
+- **Zeit:** Zwischen den Kämpfen darf beliebig viel Zeit liegen. Die Arena ist von 10 bis 23 Uhr offen, jeder Kampf dauert eine Stunde.
+- **Schwierigkeit:** Jeder Kampf ist schwerer als der vorige. Die Gegner wachsen mit der Stufe des Helden mit.
+- **Bestien:** in jedem Rang ein Kampf (Wölfe, Bär, Spinnen).
+- **Niemand stirbt.** Der Einsatz wird vorher bezahlt. Ein Sieg bringt ihn doppelt zurück, eine Niederlage kostet ihn, und der nächste Versuch ist am nächsten Tag möglich.
+- **Titel:** Der Titan der Arena führt einen Zweihänder in einer Hand und in der anderen einen Schild. Wer ihn besiegt, ist Champion und bekommt das legendäre Echo Kriegstitan. Das Echo gibt es nur hier. Unter Stärke 18 ruht es (189).
+- Der Titan steht auf einem Feld statt auf vier. Sonst versperren ihm auf dem kleinen Kampffeld oft Kisten den Weg.
+
+| Rang | ab Stufe | Einsatz | Kämpfe |
+| --- | --- | --- | --- |
+| Sand | 1 | 2 Silber | Raufbold, zwei Wölfe, Speerkämpfer |
+| Eisen | 5 | 5 Silber | Duellant, Bär, Söldner und Armbrustschütze |
+| Löwe | 10 | 1 Gold | Berserker, drei Spinnen, Ritter mit Speerkämpfer und Bogenschütze |
+| Titel | 15 | 2 Gold | Titan der Arena |
+
+Selbst festgelegt (bitte prüfen): alle Werte der Tabelle, Öffnungszeiten, Erfahrung (15 je Kampf und Schritt), eine Niederlage am Tag, Namen und Texte, der Titan als Gegner des Titelkampfs.
+
+Tests: `arena.test.cjs`, `arena-browser.cjs`. Die Reihenfolge der Schwierigkeit ist mit je 60 simulierten Kämpfen auf den Stufen 5, 10, 15 und 20 gemessen. Ab der Stufe, die der jeweilige Rang verlangt, steigt sie bis auf kleine Schwankungen an.
+
+## 210 · Große Gegner finden den Weg (29.12.2026, Fehlerbehebung, keine neue Regel)
+
+- Gegner auf vier Feldern (Bosse) kamen auf dem kleinen Kampffeld oft nicht zum Helden, weil Kisten, Fässer oder Wasser den Weg versperrten. In 80 Probekämpfen je Bezirk war das am Hafen 55-mal so, im Tempel 28-mal, im Hain 26-mal.
+- Beim Aufbau des Kampffelds fallen jetzt so wenige Hindernisse wie möglich weg, zuerst Kisten und Fässer, dann Wasser. Reicht das nicht, bleibt der Kampf eben. Felder mit freiem Weg ändern sich nicht.
+- Ein Gegner, dem vor tiefem Wasser die Bewegung ausgeht, bleibt stehen und geht im nächsten Zug weiter. Vorher lief er wieder zurück.
+
+Test: `boss-weg-browser.cjs`.

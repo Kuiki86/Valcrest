@@ -1,0 +1,11 @@
+'use strict';
+// A foe on four fields always finds a way to the hero (decision 210): the random field may not lock it out, and water ahead does not make it walk to and fro.
+const A=require('node:assert/strict'),pw=require('playwright');
+(async()=>{for(const name of (process.env.VC_ENGINES||'chromium,webkit').split(',')){const b=await pw[name].launch({headless:true});try{
+ const p=await (await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'})).newPage(),err=[];p.on('pageerror',e=>err.push(e.message));await p.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());await p.goto('http://127.0.0.1:8765/index.html');await p.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);
+ await p.evaluate(()=>{window.__noPlay=1;tutOpen=()=>{};dm=()=>{};newGame({name:'Mika',gender:'m',origin:'gosse',mature:false,look:1,st:{STR:14,GES:16,KON:14,INT:12,WEI:12,CHA:12},skills:[]});closeModal();S.prolog={phase:'main'};U.slot=1;H().level=15;save=()=>{};render=()=>{}});
+ const r=await p.evaluate(()=>{const o={};for(const loc of ['hafen','tempel','hain','steinbezirk','gosse','tiefe']){let fern=0,leer=0,n=0;for(let i=0;i<60;i++){S.combat=null;S.loc=loc;S.scene=null;H().hc={};H().hp=maxHp();startCombat([{name:'Probe',tier:'boss',element:'phys',level:15}]);const c=S.combat;if(!c)continue;n++;if(!Object.keys(c.g.t).length)leer++;let da=false;for(let k=0;k<7&&S.combat;k++){if(dHero(c.en[0])<=1){da=true;break}enemyTurn();H().hp=maxHp();if(!endCheck())heroTurnStart()}if(!da)fern++}o[loc]=[fern,leer<n]}return o});
+ A.deepEqual(r,Object.fromEntries(['hafen','tempel','hain','steinbezirk','gosse','tiefe'].map(k=>[k,[0,true]])));
+ // fields that do not lock anybody out stay as they are, and foes on one field change nothing
+ A.deepEqual(await p.evaluate(()=>{S.combat=null;S.loc='hafen';H().hp=maxHp();startCombat([{name:'Probe',tier:'normal',element:'phys',level:15}]);const c=S.combat,o=c.g.combat2.objects,e=c.en[0];e.sz=2;e.x=0;e.y=0;c.g.z=undefined;const T=globalThis.ValcrestEnvironment.terrain;c.g.combat2.objects=[];c.g.combat2.terrain=c.g.t=T([]);const l=c.g.combat2.objects;gGrossWeg(c,e,()=>false);return c.g.combat2.objects===l&&gGrossKommt(c,e)}),true);
+ A.deepEqual(err,[]);console.log('PASS Große Gegner finden den Weg '+name)}finally{await b.close()}}})().catch(e=>{console.error(e);process.exit(1)});
