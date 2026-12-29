@@ -1225,5 +1225,5 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  const sched=()=>{if(!q)q=requestAnimationFrame(run)};
  const start=()=>{const app=document.getElementById('app');if(!app)return setTimeout(start,200);new MutationObserver(sched).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});sched()};
  if(typeof document!=='undefined'&&typeof MutationObserver!=='undefined'&&typeof requestAnimationFrame!=='undefined')start();})();
-/* ---- Update von Hand (decision 211) ---- */
+/* ---- Update von Hand (decision 213) ---- */
 async function updSuche(){if(!window.vcCheck)return;await window.vcCheck();if(!document.getElementById('vcUpd'))toast(navigator.onLine===false?'Keine Verbindung.':'Du hast die neueste Version.')}

@@ -2910,7 +2910,7 @@ Tests: `arena.test.cjs`, `arena-browser.cjs`. Die Reihenfolge der Schwierigkeit 
 
 Test: `boss-weg-browser.cjs`.
 
-## 211 · Update auf dem iPad (29.12.2026, Autor 20:39: „danach bitte das ipad update korrigieren und ein update irgendwie erzwingen?“)
+## 213 · Update auf dem iPad (29.12.2026, Autor 20:39: „danach bitte das ipad update korrigieren und ein update irgendwie erzwingen?“)
 
 - **Ursache:** Vor dem Neuladen fragt die Seite den neuen Hintergrunddienst nach seiner Version. WebKit weckt einen schlafenden Dienst für eine solche Nachricht nicht. Er antwortete nie, und nach 45 Sekunden blieb die alte Version. Außerdem verwarf eine einzige fehlgeschlagene Datei die ganze Installation.
 - **Jetzt laden** weckt den Dienst und lädt nach der Frist trotzdem neu. Seiten, Skripte und Daten kommen immer zuerst aus dem Netz.

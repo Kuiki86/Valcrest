@@ -1,5 +1,5 @@
 'use strict';
-// The update gets through on an iPad (decision 211): a worker that does not answer, an installation that fails, a save that cannot be confirmed, no network, and the title screen that updates by itself.
+// The update gets through on an iPad (decision 213): a worker that does not answer, an installation that fails, a save that cannot be confirmed, no network, and the title screen that updates by itself.
 const A=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http'),pw=require('playwright');
 const sw=fs.readFileSync('sw.js','utf8'),pwa=fs.readFileSync('index.html','utf8').match(/<script>\/\*PWA\*\/[\s\S]*?<\/script>/)[0],B=['a'.repeat(40),'b'.repeat(40)];
 A.equal(pwa.split('+45000').length,2);A.match(sw,/VC_BUILD_QUERY/);
