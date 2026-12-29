@@ -2071,6 +2071,7 @@ Bisher bog das Spiel ein einziges stehendes Bild. Jetzt hat jede der vier Figure
 - **Bilder:** `assets/bewegung/<m|w|w2|w3>_<rolle|sprung|balken>.webp`, sechs Zellen zu 512, tiefster Punkt auf Zeile 470, stehend 380 hoch. Geladen werden nur die Blätter der eigenen Figur.
 - **Übungskleidung:** In beiden Übungen tragen alle ein Lederwams. Gemalte Bewegungen für jede Rüstung wären Hunderte Bilder. Die eigene Rüstung zählt im Kampf unverändert.
 - **Ablauf:** Eine kleine Drehung verbindet die Haltungen, mit „Bewegung verringern“ entfällt sie. Für links wird das Bild gespiegelt.
+- **Nach der Lektion** (29.12.2026, Autor 18:33: „soll sie wie beim magier mit dem unterricht verschwinden bis zum nächsten tag“): Das Angebot der Ausweichrolle steht nicht mehr mit „heute schon geübt“ da, sondern ist bis zum nächsten Tag weg. Eine gescheiterte Lektion lässt es stehen.
 - **Unverändert:** Regeln, Zeiten, Treffer, Belohnungen und Kampf. Fehlt ein Bild, biegt das Spiel wie bisher das stehende (`figur.mjs`). „Nicht zwei fallen“ behält die alte Darstellung.
 
 Werkzeug: `tools/bewegung/packen.py`. Prüfung: `data/rolle/rolle.test.mjs`, `tests/ausweichrolle-browser.cjs`, `tests/daecher-browser.cjs`.
