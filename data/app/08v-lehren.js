@@ -1,0 +1,65 @@
+'use strict';
+/* Weitere Lehren der Straße (decision 198): one frame for the games that are played at a table. Rules, rounds and wording of each game live in data/strasse/,
+   what stays is S.gasse.lehren.<id> (1) and one sentence in the codex. A game brings: V (module), fert (skill), zeit, wo, kurz, frei, neu, spiel, zug, ergebnis. */
+const lehreDef=id=>Object.hasOwn(LEHRE,id)&&LEHRE[id].V?LEHRE[id]:null,lehreFertig=id=>strasseAn()&&strasse()[id]===1;
+const lehreB=(id,v,t,s='',o='')=>strasseB(id+'|'+v,t,s,o).replace('data-a="strasse"','data-a="lehre"');
+const lehreIds=()=>strasseAn()?Object.keys(LEHRE).filter(k=>lehreDef(k)):[];
+/* ---- Zugang ---- */
+function lehreOffers(){const m=S.min??420;return STR.heute(strasse(),S.day)?[]:lehreIds().filter(k=>{const L=LEHRE[k];return!lehreFertig(k)&&L.frei()&&m>=L.zeit[0]&&m<L.zeit[1]}).slice(0,1).map(k=>lehreB(k,'los','Lehren der Straße: '+LEHRE[k].V.T.n,`${LEHRE[k].V.T.lehrer} · ${LEHRE[k].wo} · 1 Stunde`))}
+function lehreSchule(){return lehreIds().map(k=>{const L=LEHRE[k],T=L.V.T,zu=STR.heute(strasse(),S.day);return lehreFertig(k)?`<div class="card small"><b>✓ ${T.n}</b> · ${T.lehrer}</div><div class="row"><button class="ghost" data-a="lehre" data-v="${k}|ueben" ${strasseFrei()?'':'disabled'}>${L.ueben}</button></div>`:`<div class="opts">${lehreB(k,'los',T.n,!L.frei()?'Erst nach „Das Brot der Witwe“':zu?'Heute hat hier keiner mehr Zeit für dich':`${T.lehrer} · ${L.kurz} · ${L.fert} dauerhaft +1`,'data-lehre '+(zu||!L.frei()||!strasseFrei()?'disabled':''))}</div>`}).join('')}
+/* ---- Runde ---- */
+const lehreSeed=(id,v)=>[S.persist?.run_id||'',S.day,id,v].join(':');
+function lehreNeu(id,ueben){const v=(U.lehre?.run===S&&U.lehre.id===id?U.lehre.versuch:0)+1;U.lehre={id,run:S,slot:U.slot,tag:S.day,ueben,versuch:v,g:LEHRE[id].V.runde(lehreSeed(id,v)),teil:'anfang',sagt:'',ton:'',...LEHRE[id].neu()};lehreZeig();$('#mbox').scrollTop=0}
+const lehreDa=id=>{const q=U.lehre;return q&&q.id===id&&q.run===S&&q.slot===U.slot&&strasseFrei()&&(q.ueben?lehreFertig(id):q.tag===S.day&&!lehreFertig(id)&&!STR.heute(strasse(),S.day))?q:null};
+/* ---- Seiten ---- */
+const lehreHuelle=(q,h,t)=>`<div class="strasse nest lehre ${q.id}"><h2>${h}</h2>${t}</div>`,lehreKnopf=(q,v,t,o='',k='')=>`<button ${k?`class="${k}"`:''} data-a="lehre" data-v="${q.id}|${v}" ${o}>${t}</button>`;
+const lehreAnfang=q=>{const L=LEHRE[q.id],T=L.V.T;return lehreHuelle(q,T.n,`${L.buehne(q,true)}<p>${q.versuch===1&&!q.ueben?T.anfang:L.wieder}</p>${lehreKnopf(q,'setzen','Dich dazusetzen','','pri')}<details class="small nest-hilfe" ${q.versuch===1&&!q.ueben?'open':''}><summary>So geht es</summary><ul class="nest-regeln">${T.regeln.map(x=>`<li>${x}</li>`).join('')}</ul></details><button class="ghost" data-a="close">Später</button>`)};
+const lehreF=q=>STR.MEHR[q.id],lehreWahl=(q,art,l)=>`<div class="opts">${l.map(([k,t])=>lehreB(q.id,art+':'+k,t)).join('')}</div>`;
+const lehreUrteil=q=>lehreHuelle(q,'Die Gassenfrage',`<p>${LEHRE[q.id].V.FRAGE}</p><p class="small mute">Es gibt hier keine richtige Antwort und keine Belohnung für eine bestimmte.</p>${lehreWahl(q,'urteil',Object.entries(lehreF(q).urteil))}`);
+const lehreWarum=q=>lehreHuelle(q,'Warum?',`<p class="st-wahl">„${lehreF(q).urteil[q.urteil]}“</p>${lehreWahl(q,'grund',Object.entries(STR.GRUND).map(([k,x])=>[k,x.n]))}`);
+const lehreDreh=q=>lehreHuelle(q,'Bleibst du dabei?',`<p class="st-dreh">„${LEHRE[q.id].V.WENDUNG[q.urteil]()}“</p>${lehreWahl(q,'danach',Object.entries(lehreF(q).urteil).map(([k,t])=>[k,t+(k===q.urteil?' <span class="small mute">(wie eben)</span>':'')]))}`);
+const lehreSatz=q=>lehreHuelle(q,'Ein Satz für dich',`<p>${LEHRE[q.id].V.T[q.danach===q.urteil?'gleich':'anders']}</p><label class="small st-feld" for="lehreSatz">Schreib auf, was für dich gilt. Du kannst es später ändern.<textarea id="lehreSatz" rows="2" maxlength="${STR.SATZ}">${esc(q.satz??STR.GRUND[q.grund].satz)}</textarea></label>${lehreKnopf(q,'fertig','In den Kodex schreiben','','pri')}${lehreKnopf(q,'weiter','Noch einmal überlegen','','ghost')}`);
+function lehreEnde(q){const L=LEHRE[q.id],ok=L.V.gelungen(q.g);return lehreHuelle(q,ok?'Geschafft':'Noch nicht',`${L.ergebnis(q)}<p>${L.V.T[ok?'geschafft':'verfehlt']}</p>${ok&&!q.ueben?lehreKnopf(q,'weiter','Eine Frage noch','','pri'):`${lehreKnopf(q,'nochmal','Neue Runde','','pri')}<button class="ghost" data-a="close">${ok?'Fertig':'Später'}</button>`}`)}
+function lehreZeig(){const q=U.lehre;modal({anfang:lehreAnfang,spiel:x=>LEHRE[x.id].spiel(x),ergebnis:lehreEnde,urteil:lehreUrteil,grund:lehreWarum,dreh:lehreDreh,satz:lehreSatz}[q.teil](q))}
+/* ---- Eingaben ---- */
+function lehreAct(v){const [id,rest='']=String(v).split('|'),[was,a]=rest.split(':'),L=lehreDef(id);if(!L||!strasseAn()||S.combat||!strasseFrei())return;
+ if(was==='los'){if(lehreFertig(id)||!L.frei()||STR.heute(strasse(),S.day)){toast('Heute nicht mehr.');return}if(lehreDa(id)&&!U.lehre.ueben)lehreZeig();else lehreNeu(id,false);return}
+ if(was==='ueben'){if(lehreFertig(id))lehreNeu(id,true);return}
+ const q=lehreDa(id);if(!q){toast('Das zählt nicht mehr.');closeModal();return}
+ if(q.teil==='anfang'){if(was!=='setzen')return;q.teil='spiel'}
+ else if(q.teil==='spiel'){const y=$('#mbox').scrollTop;if(!L.zug(q,was,a))return;lehreZeig();$('#mbox').scrollTop=q.teil==='spiel'?y:0;if(q.teil==='spiel')$('#mbox').querySelector(`[data-v="${CSS.escape(v)}"]`)?.focus({preventScroll:true});return}
+ else if(q.teil==='ergebnis'&&was==='nochmal'&&(q.ueben||!L.V.gelungen(q.g))){lehreNeu(id,q.ueben);return}
+ else{if(q.ueben||!L.V.echt(q.g,lehreSeed(id,q.versuch)))return;const hat=(o,k)=>Object.hasOwn(o,k);
+  if(was==='weiter'&&['ergebnis','satz'].includes(q.teil)){if(q.teil==='satz')delete q.satz;q.teil='urteil'}
+  else if(q.teil==='urteil'&&was==='urteil'&&hat(lehreF(q).urteil,a)){q.urteil=a;q.teil='grund'}
+  else if(q.teil==='grund'&&was==='grund'&&hat(STR.GRUND,a)){q.grund=a;q.teil='dreh'}
+  else if(q.teil==='dreh'&&was==='danach'&&hat(lehreF(q).urteil,a)){q.danach=a;q.teil='satz'}
+  else if(q.teil==='satz'&&was==='fertig'){q.satz=$('#lehreSatz')?.value;lehreBuche(q);return}else return}
+ lehreZeig();$('#mbox').scrollTop=0}
+/** Mastery, knowledge and text are written together, once. */
+function lehreBuche(q){const L=LEHRE[q.id],T=L.V.T,W=L.V.WISSEN,n=STR.meistere(S.gasse?.lehren,q.id,{urteil:q.urteil,grund:q.grund,danach:q.danach,satz:q.satz},S.day);if(!n)return;const satz=n.kodex.at(-1).satz;
+ closeModal();const r=tx('strasse:'+q.id,{tag:S.day},()=>{GA().lehren=n;S.wissen=[...(S.wissen||[]),{t:W.t,x:W.x,d:S.day}].slice(-60);S.log.push({who:'you',text:L.ich});S.log.push({who:'dm',text:[T.erzaehlt,T.geschafft,T[q.danach===q.urteil?'gleich':'anders'],T.ende].join('\n\n'),chips:[['Wissen: '+W.t,1],[`Lehre gemeistert: ${T.n} · ${L.fert} dauerhaft +1`,1]]});S.memory.push(`Tag ${S.day}: ${T.lehrer} hat dem Helden die Lehre „${T.n}“ beigebracht. ${L.merke} Entscheidung: ${lehreF(q).urteil[q.danach]} Sein Satz: ${satz}`);S.opts=S.opts||[];return 1},{rev:S.persist.revision});
+ if(r.status!=='ok'){toast('Die Lehre konnte nicht gespeichert werden.');return}U.lehre=null;U.mc=null;U.view='story';advMin(60);save();render();if(typeof lampeZeig==='function')lampeZeig()}
+/* ---- admin_dev ---- */
+function lehreTest(id){const L=lehreDef(id);if(!L||!devIsHero()||S.combat||U.busy)return;if(!gosseL()){toast('Dafür braucht es ein Gossenkind.');return}const l=STR.stand(GA().lehren);delete l[id];l.kodex=l.kodex.filter(x=>x.fall!==id);l.tag=null;l.brot=3;GA().lehren=l;if(S.persist?.ledger)S.persist.ledger=S.persist.ledger.filter(x=>x.id!=='strasse:'+id);U.lehre=null;S.prolog={phase:'main'};if(S.loc!=='gosse')npcChangeDistrict('gosse');S.min=L.zeit[0]+60;S.talk=null;S.pending=null;U.mc=null;U.view='story';closeModal();save();render();lehreAct(id+'|los')}
+/* ---- Lehre 1: Der volle Topf ---- */
+const TOPF=globalThis.ValcrestTopf||null,TOPFORT=[[17,46],[50,24],[83,46]];
+const topfBild=(g,i)=>imgUrl(TOPF.person(g,i).b)||'';
+/** The pot on the crate; the coins of the last evening lie in it. */
+const topfTopf=n=>`<svg class="topf-topf" viewBox="0 0 160 120" role="img" aria-label="${n===null?'Der leere Topf':'Im Topf lagen '+n+' Kupfer'}"><ellipse cx="80" cy="106" rx="66" ry="10" fill="#0008"/><path d="M24 40C18 86 40 108 80 108S142 86 136 40Z" fill="#3a2d23" stroke="#c99a48" stroke-width="3"/><path d="M34 62q46 14 92 0" fill="none" stroke="#7a5522" stroke-width="3"/><ellipse cx="80" cy="40" rx="57" ry="15" fill="#140e09" stroke="#c99a48" stroke-width="3"/>${Array.from({length:n||0},(_,i)=>{const w=i*2.4,r=(i%5)*9;return`<ellipse cx="${(80+Math.cos(w)*r*1.05).toFixed(1)}" cy="${(43+Math.sin(w)*r*.2-(i>9?3:0)).toFixed(1)}" rx="7" ry="3.6" fill="${i%2?'#d08a4a':'#e6a765'}" stroke="#6d3d17"/>`}).join('')}<path d="M22 46C6 44 8 68 26 66M138 46c16-2 14 22-4 20" fill="none" stroke="#c99a48" stroke-width="5"/></svg>`;
+function topfBuehne(q,fest=false,o={}){const g=q.g,l=TOPF.letzter(g);return`<div class="nest-buehne topf-buehne"><img class="nest-ort" src="assets/szenen-hg01-hg26/loc-hg01-s02.webp" alt="" decoding="async">${topfTopf(l?l.reduce((a,b)=>a+b,0):null)}
+ ${TOPFORT.map(([x,y],i)=>{const n=TOPF.name(g,i),sah=g.gesehen.filter(z=>z[1]===i).at(-1),tag=fest?'div':'button';return`<${tag} class="nest-kopf ${!fest&&q.wahl===i?'wahl':''} ${o.klasse?.(i)||''}" style="left:${x}%;top:${y}%" ${fest?'':`data-a="lehre" data-v="topf|wer:${i}" aria-pressed="${q.wahl===i}" aria-label="${n} auswählen"`}><img src="${esc(topfBild(g,i))}" alt="${fest?n:''}"><b>${n}</b>${o.zahl?`<em>${o.zahl(i)}</em>`:sah?`<em title="Abend ${sah[0]}">${sah[2]}</em>`:''}</${tag}>`}).join('')}</div>`}
+const topfMuenzen=n=>`${n} Kupfer`;
+function topfSpiel(q){const g=q.g,l=TOPF.letzter(g),n=q.wahl===null?'':TOPF.name(g,q.wahl),kann=g.i>0&&g.wort&&q.wahl!==null;
+ return lehreHuelle(q,TOPF.T.n,`${topfBuehne(q)}<ul class="luege-plan topf-stand"><li class="da"><b>Abend</b>${g.i+1} von ${TOPF.ABENDE}</li><li class="da"><b>Dein Beutel</b>${topfMuenzen(g.geld[0])}</li><li class="da"><b>Ziel</b>jeder ${TOPF.ZIEL}</li></ul>
+ ${q.sagt?`<p class="nest-sagt ${q.ton}" aria-live="polite">${q.sagt}</p>`:''}
+ ${g.i?`<p class="small mute topf-hin">${g.wort?q.wahl===null?'Tippe jemanden an, wenn du etwas tun willst. Eine Sache je Abend.':'':'Für heute hast du genug gesagt.'}</p><div class="luege-leer">${lehreKnopf(q,'schau',kann?`${n}: Hand öffnen lassen`:'Hand öffnen lassen',kann?'':'disabled')}${lehreKnopf(q,'rede',kann?`Mit ${n} reden`:'Mit jemandem reden',kann?'':'disabled')}</div>`:''}
+ <p class="luege-frage">Du hast heute ${topfMuenzen(TOPF.HAND)} in der Hand. Wie viel legst du in den Topf?</p><div class="topf-wahl" role="group" aria-label="Kupfer in den Topf">${[0,1,2,3,4,5].map(x=>lehreKnopf(q,'lege:'+x,x,`aria-label="${x} Kupfer hineinlegen"`)).join('')}</div>
+ ${l?`<details class="small nest-hilfe"><summary>Was bisher im Topf lag</summary><p>${g.gelegt.map((a,i)=>`Abend ${i+1}: ${a.reduce((x,y)=>x+y,0)} Kupfer, davon ${a[0]} von dir`).join('<br>')}</p></details>`:''}<button class="ghost" data-a="close">Später</button>`)}
+function topfZug(q,was,a){const g=q.g;
+ if(was==='wer'&&/^[0-2]$/.test(a||'')){q.wahl=q.wahl===+a?null:+a;return true}
+ if(was==='schau'&&q.wahl!==null){const r=TOPF.schau(g,q.wahl);if(!r)return false;q.g=r.g;q.sagt=`${TOPF.name(g,q.wahl)} öffnet die Hand. Gestern ${r.n===1?'war':'waren'} es ${topfMuenzen(r.n)}.`;q.ton=r.n<2?'faden':'';return true}
+ if(was==='rede'&&q.wahl!==null){const r=TOPF.rede(g,q.wahl),n=TOPF.name(g,q.wahl);if(!r)return false;q.g=r.g;q.sagt=r.recht?TOPF.T.recht(n):q.wahl===g.geiz?TOPF.T.schon(n):TOPF.T.unrecht(n);q.ton=r.recht?'passt':'faden';return true}
+ if(was!=='lege'||!/^[0-5]$/.test(a||''))return false;const r=TOPF.lege(g,+a);if(!r)return false;q.g=r.g;q.wahl=null;q.ton='';q.sagt=`Im Topf liegen ${topfMuenzen(r.topf)}. Rika legt die Hälfte drauf, jeder bekommt ${r.teil}.`;if(r.g.status!=='da')q.teil='ergebnis';return true}
+function topfErgebnis(q){const g=q.g,r=TOPF.reichster(g),wer=i=>i?TOPF.name(g,i-1):'Du';return`${topfBuehne(q,true,{zahl:i=>g.geld[i+1],klasse:i=>g.geld[i+1]>=TOPF.ZIEL?'gut':'arg'})}<p>${q.sagt}</p><ul class="topf-liste">${g.geld.map((x,i)=>`<li class="${x>=TOPF.ZIEL?'gut':'arg'}"><b>${wer(i)}</b> ${topfMuenzen(x)}</li>`).join('')}</ul><p class="small mute">Geknausert hat zuerst ${TOPF.name(g,g.geiz)}. ${r===0?'Am meisten hast du behalten.':`Am meisten hat ${wer(r)}.`} Hätten alle immer alles gegeben, hätte jeder 45. Hätte keiner etwas gegeben, jeder 30.</p>`}
+const LEHRE={topf:{V:TOPF,fert:'Überzeugen',zeit:[1020,1380],wo:'unter der Kupferbrücke',kurz:'Teilen, ohne ausgenutzt zu werden',ueben:'Noch einmal um den Topf',wieder:'Rika stellt den leeren Topf wieder auf die Kiste. „Neue Leute, neuer Topf.“',ich:'Ich setze mich zu Rika an den Topf.',merke:'Vier Leute haben sechs Abende lang in einen gemeinsamen Topf gelegt, bis jeder eine Decke bezahlen konnte.',frei:()=>STR.fertig(strasse()),neu:()=>({wahl:null}),buehne:topfBuehne,spiel:topfSpiel,zug:topfZug,ergebnis:topfErgebnis}};

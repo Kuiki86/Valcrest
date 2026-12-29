@@ -2729,3 +2729,18 @@ Test: `akademie-stockwerke.cjs`.
 Selbst festgelegt (bitte prüfen): 3 bis 6 Kugeln der zweiten Sorte, 35 % Neigung zum Wechsel ohne Anlass.
 
 Test: `npc-gegner-browser.cjs`.
+
+## 198 · Die Lehren der Straße, Schritt 5: Der volle Topf (29.12.2026, Entwurf vom 26.12., Autor 15:48: „alles der roadmap nach abarbeiten“)
+
+- **Das Spiel:** Der Held und drei Leute sitzen sechs Abende um Rikas Topf. Jeder hat am Abend 5 Kupfer und legt verdeckt 0 bis 5 hinein. Rika legt die Hälfte drauf, dann bekommen alle gleich viel. Geschafft ist es, wenn am Ende jeder der vier 35 Kupfer für eine Decke hat.
+- **Einer knausert** von Anfang an. Die anderen geben ungefähr so viel, wie sie von den übrigen erwarten. Nach jedem Abend darf der Held eine Sache tun: jemanden die Hand öffnen lassen oder mit jemandem reden. Ein Wort an den Richtigen hilft, ein ungerechter Vorwurf kränkt.
+- **Schwierigkeit:** Erst nachsehen, dann reden gelingt in jeder Runde, auch wenn der Held nur 3 Kupfer gibt. Stilles Geben gelingt nie, blindes Beschuldigen in etwa einer von drei Runden.
+- **Gassenfrage** wie im Entwurf: Ole hat doppelt gearbeitet, die Neue lag krank. Danach dreht Rika eine Tatsache um. Keine Punkte, keine Musterlösung, ein eigener Satz im Kodex.
+- **Belohnung:** einmalig Überzeugen +1 und ein echter Eintrag unter „Wissen“. Kein Aufruf der KI.
+- Regeln und Texte `data/strasse/topf.js`, Spielteil `data/app/08v-lehren.js`. Der Rahmen dort trägt auch die vier Lehren, die noch fehlen. Gespeichert unter `S.gasse.lehren.topf`.
+
+Selbst festgelegt (bitte prüfen): Ziel 35 statt des vollen Ertrags von 45 Kupfer; Überzeugen als Fertigkeit; Zeit 17 bis 23 Uhr nach „Das Brot der Witwe“; die acht Namen am Topf; die eigene Wendung zur Antwort „Wer mehr gearbeitet hat“. Der Topf ist gezeichnet und nur ein Platzhalter.
+
+Quelle zum Wissen: Fischbacher, Gächter und Fehr 2001, dort etwa die Hälfte bedingt Gebende und ein Drittel Trittbrettfahrer.
+
+Test: `topf.test.cjs`, `lehren-browser.cjs`.
