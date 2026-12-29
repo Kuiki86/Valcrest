@@ -39,6 +39,12 @@ function spellcraftStoryCast(k,how='',choice=null){const r=spellcraftStoryCastRu
 function spellcraftStoryCastRun(k,how,choice){if(S?.combat||U.busy||!spellcraftWorldActionAllowed())return null;if(S.spellcraftStoryVeil&&!(S.spellcraft?.personal?.[k]?.family==='double'&&choice==='veil'))delete S.spellcraftStoryVeil;const x=S?.spellcraft?.personal?.[k];if(!x||!spellcraftStorySpells().some(([id])=>id===k))return null;
  if(spellcraftStoryForm()){toast('In Tiergestalt kannst du nicht zaubern.');return null}
  const e={...x,rank:spellcraftPersonalRank(x)},cost=spellcraftPersonalCost(e),h=H();
+ if(e.family==='construct'&&e.effectId==='006'&&gosseL()){
+  if(h.mana<cost){toast('Nicht genug Mana für die Ätherische Hand.');return null}
+  const q=spellcraftCombatEngines().constructs.cores['006'].rules[e.rank-1];
+  h.mana-=cost;spellcraftCoreUse(x);S.tascheHandBis=spellcraftNow()+q.minutes;
+  return {kind:'free',_sbr:{kind:'cast',resource:'mana',cost},say:how||'Ich beschwöre die Ätherische Hand.',text:'Die Ätherische Hand unterstützt für '+q.minutes+' Minuten den nächsten Taschendiebstahl des Gossenkinds. Das Minispiel entscheidet über die Beute. Die Manakosten sind bezahlt.'}
+ }
  if(e.family==='analysis'&&!S.inv.items.some(i=>i.uid===choice))return null;
  // Decision 76 (author: eye in combat and story): the Späherauge scouts the
  // scene for the engine's minutes and range; the DM keeps the spoiler limit.
@@ -112,9 +118,9 @@ const SPELLCRAFT_NULL_BLOCKED=new Set(['castPick','castNow','castCharge','charge
 const spellcraftFormBlocks=a=>(typeof spellcraftAstralBlocks==='function'&&spellcraftAstralBlocks(a))||(!!S?.combat?.scNull&&SPELLCRAFT_NULL_BLOCKED.has(a))||(!S?.combat&&!!spellcraftStoryForm()&&SPELLCRAFT_STORY_FORM_BLOCKED.has(a))||!!spellcraftForm()&&SPELLCRAFT_FORM_BLOCKED.has(a)&&!(a==='ability'&&spellcraftFormStance());
 // fusion_rules.absorb: Titanengestalt (STR) absorbs up to its rank, then the
 // Lebensbastion pool; applied before the element shield (damage_engine order).
-function spellcraftFusionAbsorb(c,n){if(!Number.isSafeInteger(n)||n<=0)return n;if(typeof spellcraftSharingAbsorb==='function')n=spellcraftSharingAbsorb(c,n);let rest=n;const b=c?.spellcraftBoost,v=S.hero?.spellcraftVitality;
+function spellcraftFusionAbsorb(c,n,el){if(!Number.isSafeInteger(n)||n<=0)return n;if(typeof spellcraftSharingAbsorb==='function')n=spellcraftSharingAbsorb(c,n);let rest=n;const b=c?.spellcraftBoost,v=S.hero?.spellcraftVitality;
  if(b?.effect==='STR'&&b.remaining>0){const k=Math.min(rest,b.rank);rest-=k;if(k)clog(`Titanengestalt fängt ${k} ab.`)}
- if(v?.effect==='bastion'&&v.combatRun===c?.spellcraftRun&&v.pool>0&&rest>0){const k=Math.min(rest,v.pool);v.pool-=k;rest-=k;clog(`Lebensbastion fängt ${k} ab.`)}
+ if(el!=='schall'&&v?.effect==='bastion'&&v.combatRun===c?.spellcraftRun&&v.pool>0&&rest>0){const k=Math.min(rest,v.pool);v.pool-=k;rest-=k;clog(`Lebensbastion fängt ${k} ab.`)}
  return rest}
 // Bonus of an active combat strengthening on an effective attribute.
 function spellcraftBoostBonus(h,k){const b=S?.combat?.spellcraftBoost;return b&&h===S.hero&&b.attribute===k&&b.remaining>0&&Number.isSafeInteger(b.bonus)?b.bonus:0}

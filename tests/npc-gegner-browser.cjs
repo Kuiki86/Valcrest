@@ -1,5 +1,5 @@
 'use strict';
-// Normalgegner aus 28 Familien im echten Spiel: Auftritt, Ausrüstung, Fähigkeiten, Zustände des Helden, Gruppenmaß, Speichern, Beute.
+// Normalgegner aus 31 Familien im echten Spiel: Auftritt, Ausrüstung, Fähigkeiten, Zustände des Helden, Gruppenmaß, Speichern, Beute.
 const A=require('node:assert/strict'),pw=require('playwright');
 const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Boolean);
 (async()=>{for(const name of engines){const b=await pw[name].launch({headless:true});try{
@@ -15,7 +15,7 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
    const s=JSON.stringify(e);if(JSON.stringify(JSON.parse(s))!==s)out.fehler.push(id+v.k+' nicht speicherbar');
    for(let k=0;k<12&&S.combat;k++){H().hp=maxHp();const c=C();c.rb={};enemyTurn();if(!S.combat||!alive().length)break;c.round++;if(k===4){S.combat=JSON.parse(JSON.stringify(S.combat));U.mc=null}if(k%3===1&&c.g){const z=Object.keys(gReach(...c.g.h,2,'hero'))[0];if(z)gHeroMove(...z.split(',').map(Number),true)}if(k%2&&target())attack(weaponsInBag()[0])}
   }catch(x){out.fehler.push(id+' '+v.k+' '+String(x.stack).slice(0,260))}}S.combat=null;return out});
- A.deepEqual(alle.fehler,[]);A.equal(alle.n,112*4);
+ A.deepEqual(alle.fehler,[]);A.equal(alle.n,124*4);
  // Namen des Spielleiters finden ihre Familie; Bosse, Untote und unbekannte Namen bleiben, wie sie sind
  A.deepEqual(await p.evaluate(()=>['Schläger','Zwei finstere Banditen','Taschendiebin','Stadtwache','Hafenpirat','Pyromant','Inquisitor Malven','Kopfgeldjäger','Untoter Ritter','Wolf','Mira'].map(n=>npcFamilieZu(n)?.f.n??null)),['Schläger','Bandit','Dieb','Stadtwache','Pirat','Elementarmagier','Bannmagier',null,null,null,null]);
  // unter der Mindeststufe und außerhalb der Erzählung treten keine ausgebildeten Gegner auf
@@ -42,4 +42,53 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
  A.match(await p.evaluate(()=>{held(5);S.loc='hafen';return npcHinweisDM()}),/Pirat/);A.doesNotMatch(await p.evaluate(()=>npcHinweisDM()),/\d/);
  // Anzeige: Portrait der Familie, sichtbare Ausrüstung, nichts ragt hinaus
  for(const w of [360,820]){await p.setViewportSize({width:w,height:900});A.deepEqual(await p.evaluate(()=>{const e=auf(6,'NPC-012','FECHT');C().target=e.id;U.view='story';render();const t=document.querySelector('.bt-plates').innerText;return[/Fechtmeister · Rapier/.test(t),/typ_duellant/.test(foeImg(e)),document.documentElement.scrollWidth<=innerWidth+1]}),[true,true,true])}
- A.deepEqual(err,[]);console.log(name+': 28 Familien, 112 Varianten im echten Kampf geprüft')}finally{await b.close()}}})().catch(e=>{console.error(e);process.exit(1)});
+ A.equal(await p.evaluate(async()=>{
+  const urls=new Set();
+  for(const v of NPC_FAM['NPC-029'].v){
+   const e=auf(6,'NPC-029',v.k);C().target=e.id;U.view='story';
+   for(const slot of ['m1','m2','w1','w2']){
+    e.npcZ.portrait=slot;render();
+    const url=foeImg(e),im=new Image();im.src=url;await im.decode();
+    if(im.naturalWidth!==384||im.naturalHeight!==384||!document.querySelector('.bt-foe').outerHTML.includes(url))throw Error(url);
+    urls.add(url);
+   }
+  }
+  return urls.size;
+ }),16);
+ A.equal(await p.evaluate(async()=>{
+  const urls=new Set();
+  for(const [k,prefix] of [['FELDMEDIKUS'],['GIFTMISCHER'],['BOMBENMEISTER'],['MUTAGENIST'],['GIFTMISCHER','infiziert'],['BOMBENMEISTER','fanatisch']]){
+   const e=auf(6,'NPC-030',k);C().target=e.id;U.view='story';
+   e.npcZ.infiziert=prefix==='infiziert';e.npcZ.fanatisch=prefix==='fanatisch';
+   for(const slot of ['m1','m2','w1','w2']){
+    e.npcZ.portrait=slot;render();
+    const url=foeImg(e),im=new Image();im.src=url;await im.decode();
+    if(im.naturalWidth!==384||im.naturalHeight!==384||!document.querySelector('.bt-foe').outerHTML.includes(url))throw Error(url);
+    urls.add(url);
+   }
+  }
+  const smoke=new Image();smoke.src=itemPic('rauchbombe');await smoke.decode();
+  if(smoke.naturalWidth!==384||smoke.naturalHeight!==384||itemPic('rauchbombe')===itemPic('feuerbombe'))throw Error('Rauchbombe');
+  const c=C(),e=c.en[0];e.npcZ.zuendung=c.round+1;render();
+  if(document.querySelectorAll('.npc-sprengfeld').length!==npcKreuz(c,e).size)throw Error('Warnfelder');
+  e.hp=0;render();
+  if(document.querySelector('.npc-sprengfeld'))throw Error('Warnfelder nach Tod');
+  return urls.size;
+ }),24);
+ A.equal(await p.evaluate(async()=>{
+  const urls=new Set();
+  for(const v of NPC_FAM['NPC-031'].v){
+   const e=auf(6,'NPC-031',v.k);C().target=e.id;U.view='story';
+   for(const slot of ['m1','m2','w1','w2']){
+    e.npcZ.portrait=slot;render();
+    const url=foeImg(e),im=new Image();im.src=url;await im.decode();
+    if(im.naturalWidth!==384||im.naturalHeight!==384||!document.querySelector('.bt-foe').outerHTML.includes(url))throw Error(url);
+    urls.add(url);
+   }
+   const icon=new Image();icon.src=itemPic(v.extra[0][0]);await icon.decode();
+   if(icon.naturalWidth!==256||icon.naturalHeight!==256)throw Error(icon.src);
+   urls.add(icon.src);
+  }
+  return urls.size;
+ }),20);
+ A.deepEqual(err,[]);console.log(name+': 31 Familien, 124 Varianten im echten Kampf geprüft')}finally{await b.close()}}})().catch(e=>{console.error(e);process.exit(1)});

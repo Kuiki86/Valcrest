@@ -1,0 +1,105 @@
+{
+  "runtimeReady": true,
+  "variants": {
+    "NPC-029-HOSPITALPRIESTER": {
+      "familyId": "NPC-029",
+      "portraits": [
+        {
+          "slot": "m1",
+          "path": "img/npc/029/hospitalpriester_m1.webp",
+          "sha256": "a1c3b7dd7f08694919a08ff53a44dbe5591679cdaf7345bcd878d36b43c06367"
+        },
+        {
+          "slot": "m2",
+          "path": "img/npc/029/hospitalpriester_m2.webp",
+          "sha256": "8436fd2bee1535f6a9c99862ac02d3d27b120843dcf6d23a15ae5ea501ab7ede"
+        },
+        {
+          "slot": "w1",
+          "path": "img/npc/029/hospitalpriester_w1.webp",
+          "sha256": "ccfc5816604e4c36ce9af30a5da0bd721475aa785e1a82e2e3222bc26d5947e6"
+        },
+        {
+          "slot": "w2",
+          "path": "img/npc/029/hospitalpriester_w2.webp",
+          "sha256": "e3cfaae8e1106fe2e99ede35de9706637fea7fbdf30d1495d712d9db6b92967a"
+        }
+      ]
+    },
+    "NPC-029-FELDKAPLAN": {
+      "familyId": "NPC-029",
+      "portraits": [
+        {
+          "slot": "m1",
+          "path": "img/npc/029/feldkaplan_m1.webp",
+          "sha256": "1b283cee62bb5f747b9d0cb10e4ef9c37baff62146c527e04a1f4d033225e148"
+        },
+        {
+          "slot": "m2",
+          "path": "img/npc/029/feldkaplan_m2.webp",
+          "sha256": "7f011b17f9ca4aebd82c41a82253d49d63f1eea05be899e351e9c76e8c19da5a"
+        },
+        {
+          "slot": "w1",
+          "path": "img/npc/029/feldkaplan_w1.webp",
+          "sha256": "64486e24ad8a0db23cc05004f7633edcdd11600a2f0c846b3299326e99e3e775"
+        },
+        {
+          "slot": "w2",
+          "path": "img/npc/029/feldkaplan_w2.webp",
+          "sha256": "862672e12a60da2fe0baa96868ef49a9c0c817feff8fa730f15485448cf59be2"
+        }
+      ]
+    },
+    "NPC-029-EXORZIST": {
+      "familyId": "NPC-029",
+      "portraits": [
+        {
+          "slot": "m1",
+          "path": "img/npc/029/exorzist_m1.webp",
+          "sha256": "2657ee70fdf71eda5310db2b253aec291bc02895acccdbac3796845931707606"
+        },
+        {
+          "slot": "m2",
+          "path": "img/npc/029/exorzist_m2.webp",
+          "sha256": "c8462bfe4d242e81f0524a8078736db8a08a334cf349074c447189928ca624d0"
+        },
+        {
+          "slot": "w1",
+          "path": "img/npc/029/exorzist_w1.webp",
+          "sha256": "a6ee17308358b93152712f80b097625f67f84667d51251744212b093b658585b"
+        },
+        {
+          "slot": "w2",
+          "path": "img/npc/029/exorzist_w2.webp",
+          "sha256": "94b15d4fceb068fdf47868a038dbcaa40011a2d22ed10ab096fe7a4a9f45f999"
+        }
+      ]
+    },
+    "NPC-029-TEMPELHUETER": {
+      "familyId": "NPC-029",
+      "portraits": [
+        {
+          "slot": "m1",
+          "path": "img/npc/029/tempelhueter_m1.webp",
+          "sha256": "b83911d510d3de5ea74cbfcae5b03327cf764e36a961bb307df5b2b24894fcb7"
+        },
+        {
+          "slot": "m2",
+          "path": "img/npc/029/tempelhueter_m2.webp",
+          "sha256": "aff32332a014f887443a7845462937b2ba3eb0b7aba4b86383bfaad71dd5071d"
+        },
+        {
+          "slot": "w1",
+          "path": "img/npc/029/tempelhueter_w1.webp",
+          "sha256": "d91ec2bf3d865623eb34a0921ffc2645fe88ebc04d1d518d4fb48aa33302bb8a"
+        },
+        {
+          "slot": "w2",
+          "path": "img/npc/029/tempelhueter_w2.webp",
+          "sha256": "d75cfbed7b90c7328b9af02e202e85dc8622072e4f17f2eca8ab1bd5a6b82870"
+        }
+      ]
+    }
+  }
+}

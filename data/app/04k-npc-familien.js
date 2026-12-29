@@ -1,4 +1,4 @@
-/* ============ NPC Encounter 2.0: die 28 Familien der Normalgegner (Gruppen A, B, C) ============
+/* ============ NPC Encounter 2.0: die 30 Familien der Normalgegner (Gruppen A bis E) ============
  * Werte, Gewichte und Chancen stammen wörtlich aus integration/npc-encounter/group-a|b|c; tests/npc-familien.cjs vergleicht beide.
  * st: STR GES KON INT WEI CHA · hp/mana auf Stufe 1 · mv Felder · min Mindeststufe · r Rüstung [Gegenstand, Gewicht] · sch Schild in %
  * kram [Gegenstand, Chance in %, Menge] · res Zweitwaffe [Gegenstand, Gewicht] · flucht/weich/krit in % bzw. W20 · orte, an denen sie gern auftauchen
@@ -145,5 +145,20 @@ const NPC_FAM={
  {k:'KONTERMAGIER',n:'Kontermagier',g:30,gegen0:2,a:['arkanschild','gezielter_bann','kraftstoss']},
  {k:'SCHILDHUETER',n:'Schildhüter',g:20,schildplus:2,a:['arkanschild','gezielter_bann','kraftstoss']},
  {k:'NULLWAECHTER',n:'Nullwächter',g:15,a:['nullzone','arkanschild','gezielter_bann','kraftstoss']},
- {k:'INQUISITOR',n:'Inquisitor',g:0,gegen0:0,ketzer:2,str:14,waffen:[['langschwert',100]],a:['gezielter_bann','heiligeslicht','segensklinge','bindender_schnitt','riposte','heiligfeuer','arkanschild']}]}
+ {k:'INQUISITOR',n:'Inquisitor',g:0,gegen0:0,ketzer:2,str:14,waffen:[['langschwert',100]],a:['gezielter_bann','heiligeslicht','segensklinge','bindender_schnitt','riposte','heiligfeuer','arkanschild']}]},
+'NPC-029':{n:'Priester der Zwölf',rx:/priester(?:in)? der zw(?:ö|oe)lf/i,st:[12,10,14,12,18,16],hp:18,mana:22,mv:3,min:1,zauber:'WEI',r:[['priesterornat',100]],kram:[['symbol',100],['weihwasser',30],['manatrank',20]],fest:{licht:20,schatten:-15},echoId:'heilhand',orte:['tempel','hospital','pilgerherberge','eskorte'],v:[
+ {k:'HOSPITALPRIESTER',n:'Hospitalpriester',g:35,waffen:[['stab',100]],a:['heiligeslicht','arkanschild','alchemistischer_wurf']},
+ {k:'FELDKAPLAN',n:'Feldkaplan',g:30,waffen:[['streitkolben',100]],a:['heiligeslicht','segensklinge','alchemistischer_wurf']},
+ {k:'EXORZIST',n:'Exorzist',g:20,waffen:[['zauberstab',100]],a:['heiligeslicht','heiligfeuer','alchemistischer_wurf']},
+ {k:'TEMPELHUETER',n:'Tempelhüter',g:15,waffen:[['speer',100]],a:['heiligeslicht','arkanschild','alchemistischer_wurf']}]},
+'NPC-030':{n:'Alchemist',rx:/\balchemist(in)?\b/i,st:[10,14,12,18,14,10],hp:16,mana:0,mv:3,min:2,r:[['lederwams',100]],waffen:[['dolch',100]],kram:[],orte:['gildenring','arkanum','hafen'],v:[
+ {k:'FELDMEDIKUS',n:'Feldmedikus',g:35,extra:[['heiltrank',100],['heiltrank',100],['heiltrank',100]],a:[]},
+ {k:'GIFTMISCHER',n:'Giftmischer',g:30,extra:[['giftphiole',100],['giftphiole',100],['heiltrank',100]],a:[]},
+ {k:'BOMBENMEISTER',n:'Bombenmeister',g:20,extra:[['feuerbombe',100],['feuerbombe',100],['rauchbombe',100]],a:[]},
+ {k:'MUTAGENIST',n:'Mutagenist',g:15,extra:[['krafttrank',100],['krafttrank',100],['heiltrank',100]],a:[]}]},
+'NPC-031':{n:'Barde',rx:/\b(?:barde|bardin|barden|minnesängerin|kriegstrommlerin|klagensängerin|närrin)\b/i,st:[10,14,12,14,12,18],hp:15,mana:20,mv:3,min:1,zauber:'CHA',r:[['lederwams',100]],kram:[],orte:['gildenring','gosse','hafen'],v:[
+ {"k":"MINNESAENGER","n":"Minnesänger","g":35,"waffen":[["dolch",100]],"extra":[["laute",100]],"a":["mutlied","erholung"],"passiv":"Harmonische Resonanz"},
+ {"k":"KRIEGSTROMMLER","n":"Kriegstrommler","g":30,"waffen":[["kurzschwert",100]],"extra":[["kriegstrommel",100]],"a":["kriegsmarsch","donnerwirbel"],"passiv":"Blutiger Takt"},
+ {"k":"KLAGENSAENGER","n":"Klagensänger","g":20,"waffen":[["dolch",100]],"extra":[["geige",100]],"a":["totenklage","dissonanz"],"passiv":"Seelenschmerz"},
+ {"k":"NARR","n":"Narr","g":15,"waffen":[["rapier",100]],"extra":[["floete",100]],"a":["trugzwilling","spott","verwirrung"],"passiv":"Letztes Lachen"}]}
 };
