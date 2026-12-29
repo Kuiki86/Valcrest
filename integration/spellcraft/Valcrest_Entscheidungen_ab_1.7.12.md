@@ -2664,3 +2664,19 @@ Tests: `npc-familien.cjs`, `npc-gegner-browser.cjs`, die Verträge unter `integr
 Selbst festgelegt (bitte prüfen): Namen, Nachbarn und Werte der 20 Synergien (höchstens +1W6 einmal im Kampf oder +1 je Runde, wie bei den alten Waffen), welcher Laden was führt und wie viele Stücke (Waffenladen drei, Rüstungsladen und Gosse zwei, Hafen, Hain und Steinbezirk eines), Stufen für Wurfwaffen (1), Parierdolch (2) und Handarmbrust (3). Improvisierte Waffe und Krafttrank gibt es nicht zu kaufen.
 
 Tests: `waffen-handel-browser.cjs`, dazu die Verträge unter `integration/npc-encounter/equipment`.
+
+## 193 · Der Held lernt Techniken seiner Gegner (29.12.2026, Autor 13:00: Aufteilung „passt perfekt“, Zählweise „Gute idee“)
+
+- **Abgeschaut, nach hundertmal Sehen:** Sandwurf, Dreckiger Tritt, Schmutziger Trick, Einschüchtern, Kriegsschrei, Gewandter Rückzug. Trifft der Kniff den Helden selbst, zählt er doppelt. Der Stand steht im Heldenbogen unter „Welt“, etwa „Sandwurf · 37/100 gesehen“.
+- **Beim Lehrmeister, mit Prüfungskampf:** Meisterparade, Ausfallschritt, Doppelfinte, Schildwall, Festnageln, Durchdringender Schuss. Der Lehrmeister ficht mit der Ausrüstung und Kampfweise der Familie, die diese Technik beherrscht. Es ist eine Übung, niemand stirbt.
+- **Mit der Waffenmeisterschaft:** Wuchtschlag, Beinschnitt, Durchbohren, Beinschuss ab „Vertraut“; Blutender Schnitt, Rundschlag, Schnellladen ab „Meisterhaft“.
+- Riposte, Entwaffnen und Rüstungsbrecher bleiben dem Ritter.
+- Technisch eine weitere Kategorie der vorhandenen Waffentechniken (`04n-techniken.js`), keine zweite Regelmaschine. Gespeichert wird nur `h.tech`; alte Spielstände bleiben, wie sie sind.
+
+Selbst festgelegt (bitte prüfen):
+
+- **Orte und Kosten:** Arena am Hafen (fünf Trainingsgebühren), für Knappen auch der Übungsplatz der Silbernen Lanze (kostenlos). Ein Versuch am Tag, er zählt als Training. Voraussetzung ist Rang „Vertraut“ mit der passenden Waffenart und die Mindeststufe der Gegnerfamilie.
+- **Stärke der Prüfer:** 70 % ihrer LP, der Ritter 45 %, die Schützen 120 %. Ein Spielautomat, der nur zuschlägt, besteht damit auf Stufe 5 bis 12 knapp die Hälfte der Nahkampfprüfungen; bei den Schützen fast alle.
+- **Wirkung beim Helden:** Chancen (40 bis 75 %) statt der Proben, die der Held gegen die Gegner würfelt. Pausen von zwei bis vier Zügen nach den Abklingzeiten der Gegner. „Schmutziger Trick“ ist ein Waffenangriff mit 50 % Geblendet, damit er sich vom Sandwurf unterscheidet. „Schnellladen“ sind zwei Schüsse mit je drei Vierteln des Schadens, weil der Held nicht nachladen muss (189). „Durchdringender Schuss“ umgeht die Rüstung und verletzt einen zweiten Gegner.
+
+Test: `techniken-browser.cjs`.

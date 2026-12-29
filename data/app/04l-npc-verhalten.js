@@ -133,11 +133,11 @@ function npcTon(c,e,schuss){const f=npcF(e),v=npcV(e),z=npcZ(e),t=z.ton||{},an=n
  if(z.tarn>c.round&&t.k!=='meuchelstich')o.hit+=2;
  if(v.k==='NULLWAECHTER'&&c.npcNull&&npcInNull(c,e.x,e.y))o.flat+=2;return o}
 /* Die Fähigkeit gilt als eingesetzt, sobald wirklich zugeschlagen oder geschossen wird. */
-function npcTonAn(c,e,nt){const z=npcZ(e);if(z.ton){z.cd[z.ton.k]=c.round+z.ton.cd;if(z.ton.einmal)z.einmal[z.ton.k]=1;clog(`${e.name}: ${z.ton.name}.`);delete z.ton}if(nt.bloss)c.npcBloss={v:nt.bloss,r:c.round};delete z.tarn;c.npcDurch=nt.durch||0;if(npcF(e).n==='Hextech-Schütze')z.hitze=Math.min(100,(z.hitze||0)+(nt.k==='ueberladener_schuss'?40:20))}
+function npcTonAn(c,e,nt){const z=npcZ(e);if(z.ton){z.cd[z.ton.k]=c.round+z.ton.cd;if(z.ton.einmal)z.einmal[z.ton.k]=1;clog(`${e.name}: ${z.ton.name}.`);techGesehen(z.ton.k);delete z.ton}if(nt.bloss)c.npcBloss={v:nt.bloss,r:c.round};delete z.tarn;c.npcDurch=nt.durch||0;if(npcF(e).n==='Hextech-Schütze')z.hitze=Math.min(100,(z.hitze||0)+(nt.k==='ueberladener_schuss'?40:20))}
 function npcTonAus(c){delete c.npcDurch}
 const npcMehr=nt=>(nt.plus?dice(nt.plus[0],nt.plus[1]):0)+(nt.plus2?dice(nt.plus2[0],nt.plus2[1]):0)+nt.flat;
 /* Nach einem Treffer: Waffenverzauberung, Gift, Fähigkeit. got ist der Schaden, der wirklich ankam. */
-function npcNach(c,e,nt,got,fern){if(H().hp<=0||e.hp<=0&&!nt.nach)return;const z=npcZ(e),f=npcF(e);
+function npcNach(c,e,nt,got,fern){if(nt.k&&got>0)techGesehen(nt.k);if(H().hp<=0||e.hp<=0&&!nt.nach)return;const z=npcZ(e),f=npcF(e);
  if(z.klinge>=c.round&&!fern&&got>0){const g=hurtHero(dice(1,6),z.klingeEl,e,true);clog(`${NPC_KLINGE[z.klingeEl]||'Die Klinge'}: ${g} ${EL[z.klingeEl][0]}-Schaden.`)}
  if(H().hp<=0)return;if(z.gift>=c.round&&got>0)npcZustand(e,'poisoned',2);
  if(f.werfer&&fern&&got>0&&npcGearBoltBleedChance(rkTraegt('ruestung'))>0&&npcProz(20))npcZustand(e,'bleeding',2);
@@ -347,7 +347,7 @@ function npcZug(c,e,still){
  const eid=e.npcZiel&&allyAll(c).find(a=>a.id===e.npcZiel&&a.hp>0);if(eid&&allyAdj(eid,e)&&npcNahOk(e)){allyAttacked(c,e,eid,1+rnd(20));return true}
  for(const k of npcKoennen(e)){const K=NPC_K[k];if(!K||z.cd[k]>c.round||K.einmal&&z.einmal[k]||still&&(K.zauber||f.zauber&&!K.schlag)||z.wolf&&!K.schlag)continue;if(K.wenn&&!K.wenn(c,e,z))continue;
   if(K.schlag){const o=K.schlag;if(!npcKannSchlagen(e)||!K.einmal&&npcProz(30)||o.nah&&dHero(e)>1||o.flanke&&!(gFlankHero(e)||blickOffen(e))||o.wurf&&!npcGearThrowPlan(c,e))continue;z.ton={k,name:K.name,cd:K.cd,einmal:K.einmal,...o};return false}
-  const r=K.tu(c,e,z);if(r===undefined)continue;z.cd[k]=c.round+K.cd;if(K.einmal)z.einmal[k]=1;if(r==='zug'||e.hp<=0||H().hp<=0)return true;if(r==='frei')continue;if(typeof r==='object'){z.ton={name:K.name,cd:K.cd,...r,k};return false}}
+  const spur=techSpur(),r=K.tu(c,e,z);if(r===undefined)continue;techGesehen(k,techSpuerbar(spur)?2:1);z.cd[k]=c.round+K.cd;if(K.einmal)z.einmal[k]=1;if(r==='zug'||e.hp<=0||H().hp<=0)return true;if(r==='frei')continue;if(typeof r==='object'){z.ton={name:K.name,cd:K.cd,...r,k};return false}}
  // Magier ohne passenden Zauber: Waffe, notfalls Nahkampf
  return false}
 const npcNahOk=e=>!npcGearRangedWeapon(e)&&!npcGearThrowEquipped(e);
