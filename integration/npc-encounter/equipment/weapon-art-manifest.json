@@ -7,7 +7,7 @@
       "path": "assets/items/npc-equipment/item_holzknueppel.webp",
       "width": 384,
       "height": 384,
-      "sha256": "18da48f49312db1f0c70dab583435167d266a15fedb752d084c5bce03f3d991b"
+      "sha256": "fa6f56e392bee1cd4c370245610ebbfd59bb23f13e5a1c61a433e729999fdc82"
     },
     {
       "id": "improvisierte_waffe",
@@ -21,7 +21,7 @@
       "path": "assets/items/npc-equipment/item_streitkolben.webp",
       "width": 384,
       "height": 384,
-      "sha256": "206bfc75c582afca36dab1ca5542be3040f0ac92b85c249021bba74405997fae"
+      "sha256": "633c7d860fbaa61dc0b2882969f9df98ff351e4cc44aef38050dd2de1460c4fb"
     },
     {
       "id": "wurfmesser",
@@ -35,21 +35,21 @@
       "path": "assets/items/npc-equipment/item_hellebarde.webp",
       "width": 384,
       "height": 384,
-      "sha256": "ec74e88adfee481310eb42202835988a68aec57e59e7db1bdb6637c63d3367fa"
+      "sha256": "ca4605fba952fe1ba38d665a947fda0346af3c87713a0f7152c0f9938140d557"
     },
     {
       "id": "zweihaender",
       "path": "assets/items/npc-equipment/item_zweihaender.webp",
       "width": 384,
       "height": 384,
-      "sha256": "e8f1939a940f4f23f470e34960024b9dcf7d2f2c1e897836f2c2034880d8ce3e"
+      "sha256": "5853bb385a53c6eb382bf73b83a07ead1624a624f97c985e096976fb0c8c308c"
     },
     {
       "id": "lanze",
       "path": "assets/items/npc-equipment/item_lanze.webp",
       "width": 384,
       "height": 384,
-      "sha256": "b2467b371074891bc68a8fa826ebbf064eb0a229320973ec411c8e2b8aee7da6"
+      "sha256": "17b0edf90d5d5e2314976f1292c6db10356a023d6de71c8ab7429c891b2211b5"
     },
     {
       "id": "handarmbrust",
@@ -63,56 +63,56 @@
       "path": "assets/items/npc-equipment/item_zweihandaxt.webp",
       "width": 384,
       "height": 384,
-      "sha256": "6876ee19dd972fa2eae25b31ad7b777e2c964fbdcde7b22ff9e16edc4deb152d"
+      "sha256": "e3406b5a39e9404f8c7335b7717dbde6ecb0dab08d572a0b0022e8e6c392555a"
     },
     {
       "id": "schwerer_knueppel",
       "path": "assets/items/npc-equipment/item_schwerer_knueppel.webp",
       "width": 384,
       "height": 384,
-      "sha256": "f4d405075c52aea346a55d7a0ba26170baecb38d935c75b8306503a4bf1d9b26"
+      "sha256": "da83614301ea58460e819b473e5a5190d67c6cf50c48e727b0eca5497464f805"
     },
     {
       "id": "entersaebel",
       "path": "assets/items/npc-equipment/item_entersaebel.webp",
       "width": 384,
       "height": 384,
-      "sha256": "5368e0b3f153750c9d9d322d96183388451ee19c4a7617e22efb8b968187a48a"
+      "sha256": "27112e23ea10c1af6c90ad84e2c9053570a3fe0a1c83493dc700ed7e72e597ec"
     },
     {
       "id": "langspeer",
       "path": "assets/items/npc-equipment/item_langspeer.webp",
       "width": 384,
       "height": 384,
-      "sha256": "9841adebb1efce5f8110665fcf2957633b7678ab23e5633d2f07d90c57d4b748"
+      "sha256": "f6903baf454d113b21550e85729c12b8ed08987f6ad04371feb6177d1b952e27"
     },
     {
       "id": "pike",
       "path": "assets/items/npc-equipment/item_pike.webp",
       "width": 384,
       "height": 384,
-      "sha256": "dea3ebe3462ae6ba6859f78bf2cd28bf4cad09816a7603b4297f18634f819dcf"
+      "sha256": "26d368960187c14b7ca808b3cf8b5b80019531e9344f3ac14e4dfbc02ddc8c35"
     },
     {
       "id": "kriegsgabel",
       "path": "assets/items/npc-equipment/item_kriegsgabel.webp",
       "width": 384,
       "height": 384,
-      "sha256": "560c5989990324a97eb91899468e3300408a07e2c7e824ef2c600b28e896fa06"
+      "sha256": "5559add0c5b5782d6cfccbef4ff700d3abdaee950db52037d131b5b21c996c06"
     },
     {
       "id": "rapier",
       "path": "assets/items/npc-equipment/item_rapier.webp",
       "width": 384,
       "height": 384,
-      "sha256": "4f4341da35f10d932f1c6c1339fb6c0e176c3677edf26b8e623152a3df707e40"
+      "sha256": "f2da37906f3edd40f5b542eb676c4ab1bb7523ffe0b3d457cc45aed395c4ca1f"
     },
     {
       "id": "saebel",
       "path": "assets/items/npc-equipment/item_saebel.webp",
       "width": 384,
       "height": 384,
-      "sha256": "0dac6a77e7e169c29c2873b3b84b3504d35fd8c4e175b886a34e3a7dcd7cb769"
+      "sha256": "1a03b449133ce291e254dfc279699f0806735533d4ff1012262c81ae58a785bc"
     },
     {
       "id": "parierdolch",
@@ -140,7 +140,7 @@
       "path": "assets/items/npc-equipment/item_schlagring.webp",
       "width": 384,
       "height": 384,
-      "sha256": "4fdf994c28e5c2a7cd085a9541215ce609737b76960d209730c0febaaf88429d"
+      "sha256": "8138f7bfe35317ddca7cec0443ce4eb15fd970b3d5ec05e6e1b88546e9553811"
     }
   ],
   "status": "graphic catalog; no registry or combat activation"

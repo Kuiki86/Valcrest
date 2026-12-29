@@ -48,3 +48,6 @@ Siehe POTION_EXPANSION.md und potion-expansion.json. 19 neue Kandidaten inklusiv
 
 ### Fehlende Waffenmotive ergänzt (29.12.2026)
 Improvisierte Waffe, Handarmbrust, Parierdolch: eigene Originalgrafiken 384×384 WebP. `weapon-art-manifest.json` pinnt alle 20 Waffenkatalog-IDs; `weapon-art.test.cjs` prüft Existenz, eindeutige Hashes, Format und Maße. Ausschließlich Grafikergänzung im laufenden Designstand; keine Registrierung, Werteänderung oder Combat-Freischaltung.
+
+### Autor-Korrektur 29.12.2026: 15 hellgraue Inventargrafiken freigestellt
+Alle ausdrücklich genannten 15 Waffen-/Schildmotive als echte Alpha-WebP 384×384 ersetzt, Formen und Gegenstandsidentität erhalten, dunklere neutrale Metall-/Holzbeleuchtung. `transparent-art-manifest.json` pinnt die 15 Hashes; `weapon-art.test.cjs` prüft Alpha-Flag, Größe und Hash. Keine Änderung der Kampf-/Itemwerte, kein Runtime-Release.
