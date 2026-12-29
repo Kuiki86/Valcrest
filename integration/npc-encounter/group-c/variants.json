@@ -1,0 +1,1018 @@
+{
+  "runtimeReady": false,
+  "tier": "normal",
+  "families": [
+    {
+      "id": "NPC-019",
+      "name": "Nekromant",
+      "stage": "accepted",
+      "level": 1,
+      "hp": 15,
+      "mana": 18,
+      "attributes": {
+        "STR": 8,
+        "GES": 10,
+        "KON": 10,
+        "INT": 16,
+        "WEI": 14,
+        "CHA": 12
+      },
+      "move": 3,
+      "variants": [
+        {
+          "id": "NPC-019-GRABMAGIER",
+          "name": "Grabmagier",
+          "weight": 40
+        },
+        {
+          "id": "NPC-019-KNOCHENRUFER",
+          "name": "Knochenrufer",
+          "weight": 25
+        },
+        {
+          "id": "NPC-019-SEUCHENWIRKER",
+          "name": "Seuchenwirker",
+          "weight": 20
+        },
+        {
+          "id": "NPC-019-LEICHENALCHEMIST",
+          "name": "Leichenalchemist",
+          "weight": 15
+        }
+      ],
+      "weaponPlan": null,
+      "checkCoreIds": [
+        "todesgriff",
+        "seelenfrost",
+        "frostsplitter",
+        "leerenblitz"
+      ],
+      "checkItemIds": [
+        "stab",
+        "zauberstab",
+        "dolch",
+        "manatrank"
+      ]
+    },
+    {
+      "id": "NPC-020",
+      "name": "Kampfmagier",
+      "stage": "accepted",
+      "level": 1,
+      "hp": 22,
+      "mana": 22,
+      "attributes": {
+        "STR": 14,
+        "GES": 12,
+        "KON": 14,
+        "INT": 16,
+        "WEI": 12,
+        "CHA": 10
+      },
+      "move": 3,
+      "variants": [
+        {
+          "id": "NPC-020-FLAMMENKLINGE",
+          "name": "Flammenklinge",
+          "weight": 30
+        },
+        {
+          "id": "NPC-020-FROSTKLINGE",
+          "name": "Frostklinge",
+          "weight": 25
+        },
+        {
+          "id": "NPC-020-STURMKLINGE",
+          "name": "Sturmklinge",
+          "weight": 20
+        },
+        {
+          "id": "NPC-020-ARKANWAECHTER",
+          "name": "Arkanwächter",
+          "weight": 25
+        }
+      ],
+      "weaponPlan": [
+        {
+          "weight": 30,
+          "id": "langschwert"
+        },
+        {
+          "weight": 25,
+          "pending": "Einhandschwert"
+        },
+        {
+          "weight": 15,
+          "id": "streitkolben"
+        },
+        {
+          "weight": 15,
+          "id": "speer"
+        },
+        {
+          "weight": 15,
+          "id": "zauberstab"
+        }
+      ],
+      "checkCoreIds": [
+        "arkanschild",
+        "kraftstoss",
+        "funke",
+        "frostsplitter"
+      ],
+      "checkItemIds": [
+        "langschwert",
+        "streitkolben",
+        "speer",
+        "zauberstab",
+        "gambeson",
+        "manatrank",
+        "heiltrank"
+      ]
+    },
+    {
+      "id": "NPC-021",
+      "name": "Elementarmagier",
+      "stage": "accepted",
+      "level": 1,
+      "hp": 16,
+      "mana": 26,
+      "attributes": {
+        "STR": 8,
+        "GES": 12,
+        "KON": 10,
+        "INT": 18,
+        "WEI": 14,
+        "CHA": 12
+      },
+      "move": 3,
+      "variants": [
+        {
+          "id": "NPC-021-PYROMANT",
+          "name": "Pyromant",
+          "weight": 25
+        },
+        {
+          "id": "NPC-021-KRYOMANT",
+          "name": "Kryomant",
+          "weight": 25
+        },
+        {
+          "id": "NPC-021-BLITZMAGIER",
+          "name": "Blitzmagier",
+          "weight": 20
+        },
+        {
+          "id": "NPC-021-GEOMANT",
+          "name": "Geomant",
+          "weight": 15
+        },
+        {
+          "id": "NPC-021-AEROMANT",
+          "name": "Aeromant",
+          "weight": 15
+        }
+      ],
+      "weaponPlan": [
+        {
+          "weight": 45,
+          "id": "zauberstab"
+        },
+        {
+          "weight": 40,
+          "pending": "Magierstab"
+        },
+        {
+          "weight": 10,
+          "id": "dolch"
+        },
+        {
+          "weight": 5,
+          "unarmed": true
+        }
+      ],
+      "checkCoreIds": [
+        "arkanschild",
+        "funke",
+        "feuerball",
+        "feuersturm",
+        "frostsplitter",
+        "funkenkugel",
+        "hexblitz",
+        "gewitter",
+        "steinhaut",
+        "runenwall",
+        "klingensturm",
+        "sturmruf",
+        "dampfstoss"
+      ],
+      "checkItemIds": [
+        "zauberstab",
+        "dolch",
+        "manatrank",
+        "heiltrank"
+      ]
+    },
+    {
+      "id": "NPC-022",
+      "name": "Illusionist",
+      "stage": "accepted",
+      "level": 1,
+      "hp": 14,
+      "mana": 24,
+      "attributes": {
+        "STR": 8,
+        "GES": 14,
+        "KON": 10,
+        "INT": 16,
+        "WEI": 12,
+        "CHA": 18
+      },
+      "move": 4,
+      "variants": [
+        {
+          "id": "NPC-022-SPIEGELMAGIER",
+          "name": "Spiegelmagier",
+          "weight": 35
+        },
+        {
+          "id": "NPC-022-SCHLEIERWEBER",
+          "name": "Schleierweber",
+          "weight": 30
+        },
+        {
+          "id": "NPC-022-SCHRECKENSWEBER",
+          "name": "Schreckensweber",
+          "weight": 20
+        },
+        {
+          "id": "NPC-022-TRUGARCHITEKT",
+          "name": "Trugarchitekt",
+          "weight": 15
+        }
+      ],
+      "weaponPlan": [
+        {
+          "weight": 45,
+          "id": "zauberstab"
+        },
+        {
+          "weight": 30,
+          "id": "dolch"
+        },
+        {
+          "weight": 15,
+          "pending": "Magierstab"
+        },
+        {
+          "weight": 10,
+          "unarmed": true
+        }
+      ],
+      "checkCoreIds": [
+        "trugbild",
+        "verwirrung"
+      ],
+      "checkItemIds": [
+        "zauberstab",
+        "dolch",
+        "manatrank"
+      ]
+    },
+    {
+      "id": "NPC-023",
+      "name": "Hexenmeister",
+      "stage": "baseOnly",
+      "level": 1,
+      "hp": 18,
+      "mana": 24,
+      "attributes": {
+        "STR": 9,
+        "GES": 10,
+        "KON": 12,
+        "INT": 16,
+        "WEI": 14,
+        "CHA": 16
+      },
+      "move": 3,
+      "variants": [
+        {
+          "id": "NPC-023-FLUCHWIRKER",
+          "name": "Fluchwirker",
+          "weight": 35
+        },
+        {
+          "id": "NPC-023-LEERENPAKTIERER",
+          "name": "Leerenpaktierer",
+          "weight": 30
+        },
+        {
+          "id": "NPC-023-GIFTHEXER",
+          "name": "Gifthexer",
+          "weight": 20
+        },
+        {
+          "id": "NPC-023-RITUALIST",
+          "name": "Ritualist",
+          "weight": 15
+        }
+      ],
+      "weaponPlan": [
+        {
+          "weight": 35,
+          "id": "zauberstab"
+        },
+        {
+          "weight": 30,
+          "pending": "Magierstab"
+        },
+        {
+          "weight": 30,
+          "pending": "Ritualdolch"
+        },
+        {
+          "weight": 5,
+          "unarmed": true
+        }
+      ],
+      "checkCoreIds": [
+        "fluchnadel",
+        "loafluch",
+        "leerenblick",
+        "leerenblitz",
+        "giftklinge"
+      ],
+      "checkItemIds": [
+        "zauberstab",
+        "giftphiole"
+      ]
+    },
+    {
+      "id": "NPC-024",
+      "name": "Runenmagier",
+      "stage": "accepted",
+      "level": 1,
+      "hp": 19,
+      "mana": 24,
+      "attributes": {
+        "STR": 10,
+        "GES": 12,
+        "KON": 12,
+        "INT": 18,
+        "WEI": 16,
+        "CHA": 10
+      },
+      "move": 3,
+      "variants": [
+        {
+          "id": "NPC-024-RUNENWAECHTER",
+          "name": "Runenwächter",
+          "weight": 35
+        },
+        {
+          "id": "NPC-024-RUNENFALLENSTELLER",
+          "name": "Runenfallensteller",
+          "weight": 30
+        },
+        {
+          "id": "NPC-024-ELEMENTARRUNENSCHREIBER",
+          "name": "Elementarrunenschreiber",
+          "weight": 25
+        },
+        {
+          "id": "NPC-024-SIEGELMEISTER",
+          "name": "Siegelmeister",
+          "weight": 10
+        }
+      ],
+      "weaponPlan": [
+        {
+          "weight": 45,
+          "pending": "Magierstab"
+        },
+        {
+          "weight": 30,
+          "id": "zauberstab"
+        },
+        {
+          "weight": 20,
+          "id": "dolch"
+        },
+        {
+          "weight": 5,
+          "unarmed": true
+        }
+      ],
+      "checkCoreIds": [
+        "runenwall"
+      ],
+      "checkItemIds": [
+        "zauberstab",
+        "dolch",
+        "runenstein",
+        "manatrank",
+        "heiltrank"
+      ]
+    },
+    {
+      "id": "NPC-025",
+      "name": "Schamane",
+      "stage": "accepted",
+      "level": 1,
+      "hp": 20,
+      "mana": 24,
+      "attributes": {
+        "STR": 12,
+        "GES": 12,
+        "KON": 14,
+        "INT": 14,
+        "WEI": 18,
+        "CHA": 14
+      },
+      "move": 3,
+      "variants": [
+        {
+          "id": "NPC-025-GEISTERRUFER",
+          "name": "Geisterrufer",
+          "weight": 30,
+          "passive": {
+            "afterProtection": true,
+            "sharePct": 50,
+            "rounding": "floor",
+            "target": "livingOwnedSpiritWithMostHP",
+            "cap": "remainingHP",
+            "returnOverflow": true,
+            "recursive": false
+          }
+        },
+        {
+          "id": "NPC-025-STURMSCHAMANE",
+          "name": "Sturmschamane",
+          "weight": 30,
+          "passive": {
+            "extraTargets": 1,
+            "range": 3,
+            "damagePct": 50,
+            "stunPct": 20,
+            "stunRounds": 1,
+            "repeatStunCheck": false
+          }
+        },
+        {
+          "id": "NPC-025-TOTEMMEISTER",
+          "name": "Totemmeister",
+          "weight": 25,
+          "passive": {
+            "totem": "Sturm",
+            "period": 3,
+            "beforeExpiry": true,
+            "range": 3,
+            "target": "nearestVisibleEnemy",
+            "dice": [
+              2,
+              6
+            ],
+            "element": "blitz"
+          }
+        },
+        {
+          "id": "NPC-025-KRIEGSSCHAMANE",
+          "name": "Kriegsschamane",
+          "weight": 15,
+          "passive": {
+            "extraItems": [
+              {
+                "pending": "Krafttrank",
+                "count": 2
+              }
+            ],
+            "trigger": "successfulNatureCast",
+            "perCast": 1,
+            "cap": 10,
+            "scope": "ownDirectWeaponAndSpellDamage",
+            "until": "combatEnd"
+          }
+        }
+      ],
+      "weaponPlan": [
+        {
+          "weight": 35,
+          "pending": "Holzstab"
+        },
+        {
+          "weight": 30,
+          "pending": "Magierstab"
+        },
+        {
+          "weight": 20,
+          "id": "speer"
+        },
+        {
+          "weight": 15,
+          "pending": "Ritualdolch"
+        }
+      ],
+      "checkCoreIds": [
+        "tiergeist",
+        "sturmruf",
+        "gewitter"
+      ],
+      "checkItemIds": [
+        "speer",
+        "heiltrank",
+        "manatrank"
+      ]
+    },
+    {
+      "id": "NPC-026",
+      "name": "Druide",
+      "stage": "accepted",
+      "level": 1,
+      "hp": 18,
+      "mana": 26,
+      "attributes": {
+        "STR": 10,
+        "GES": 12,
+        "KON": 14,
+        "INT": 14,
+        "WEI": 18,
+        "CHA": 12
+      },
+      "move": 3,
+      "variants": [
+        {
+          "id": "NPC-026-HAINHUETER",
+          "name": "Hainhüter",
+          "weight": 35,
+          "passive": {
+            "core": "natur_heilung",
+            "flatHealing": 2
+          }
+        },
+        {
+          "id": "NPC-026-DORNENWEBER",
+          "name": "Dornenweber",
+          "weight": 30,
+          "passive": {
+            "trigger": "meleeHitTaken",
+            "target": "attacker",
+            "dice": [
+              1,
+              4
+            ],
+            "element": "natur",
+            "perRound": 1
+          }
+        },
+        {
+          "id": "NPC-026-GESTALTWANDLER",
+          "name": "Gestaltwandler",
+          "weight": 20,
+          "passive": {
+            "form": "wolf",
+            "rank": 2,
+            "biteDamageBonus": 1,
+            "canCastInForm": false
+          }
+        },
+        {
+          "id": "NPC-026-SPORENHUETER",
+          "name": "Sporenhüter",
+          "weight": 15,
+          "passive": {
+            "targetStatus": "poisoned",
+            "directNatureBonusPct": 15
+          }
+        }
+      ],
+      "weaponPlan": [
+        {
+          "weight": 45,
+          "id": "stab"
+        },
+        {
+          "weight": 25,
+          "id": "peitsche"
+        },
+        {
+          "weight": 20,
+          "id": "speer"
+        },
+        {
+          "weight": 10,
+          "id": "dolch"
+        }
+      ],
+      "checkCoreIds": [
+        "natur_heilung",
+        "dornen",
+        "giftnebel"
+      ],
+      "checkItemIds": [
+        "stab",
+        "peitsche",
+        "speer",
+        "dolch",
+        "heiltrank",
+        "manatrank"
+      ],
+      "resistancePct": {
+        "natur": 25,
+        "poison": 20
+      },
+      "vulnerabilityPct": {
+        "feuer": 20
+      },
+      "armorPlan": [
+        {
+          "label": "Druidenrobe",
+          "weight": 70
+        },
+        {
+          "label": "Leder",
+          "weight": 30
+        }
+      ],
+      "independentItemPct": {
+        "heiltrank": 20,
+        "manatrank": 15
+      }
+    },
+    {
+      "id": "NPC-027",
+      "name": "Blutmagier",
+      "stage": "accepted",
+      "level": 1,
+      "hp": 21,
+      "mana": 20,
+      "attributes": {
+        "STR": 10,
+        "GES": 12,
+        "KON": 16,
+        "INT": 16,
+        "WEI": 12,
+        "CHA": 14
+      },
+      "move": 3,
+      "resistancePct": {
+        "blut": 25
+      },
+      "vulnerabilityPct": {
+        "licht": 20
+      },
+      "variants": [
+        {
+          "id": "NPC-027-BLUTSAUGER",
+          "name": "Blutsauger",
+          "weight": 35,
+          "passive": {
+            "healOnDirectHpDamage": 2,
+            "perRound": 1
+          }
+        },
+        {
+          "id": "NPC-027-ADERREISSER",
+          "name": "Aderreißer",
+          "weight": 30,
+          "passive": {
+            "targetAlreadyBleeding": true,
+            "directBloodBonusPct": 25
+          }
+        },
+        {
+          "id": "NPC-027-BLUTOPFERER",
+          "name": "Blutopferer",
+          "weight": 20,
+          "passive": {
+            "coreIds": [
+              "blutpakt",
+              "blutdornen"
+            ],
+            "onlyIfInsufficientMana": true,
+            "requiredManaCost": 2,
+            "hpCost": 4,
+            "minHp": 5,
+            "perRound": 1
+          }
+        },
+        {
+          "id": "NPC-027-BLUTWAECHTER",
+          "name": "Blutwächter",
+          "weight": 15,
+          "passive": {
+            "afterSurvivingEnemyHitBelowPct": 50,
+            "shieldDice": [
+              1,
+              6
+            ],
+            "rounds": 2,
+            "perCombat": 1
+          }
+        }
+      ],
+      "weaponPlan": [
+        {
+          "id": "dolch",
+          "weight": 40
+        },
+        {
+          "id": "zauberstab",
+          "weight": 35
+        },
+        {
+          "id": "stab",
+          "weight": 25
+        }
+      ],
+      "armorPlan": [
+        {
+          "id": "robe_blut_n",
+          "weight": 100
+        }
+      ],
+      "independentItemPct": {
+        "heiltrank": 15,
+        "manatrank": 20
+      },
+      "checkCoreIds": [
+        "blutpakt",
+        "blutdornen",
+        "lebensband"
+      ],
+      "checkItemIds": [
+        "dolch",
+        "zauberstab",
+        "stab",
+        "robe_blut_n",
+        "heiltrank",
+        "manatrank"
+      ],
+      "echo": {
+        "id": "blutdurst",
+        "chancePct": 3
+      },
+      "fusionDesign": {
+        "name": "Kochendes Blut",
+        "baseMana": 9,
+        "damage": {
+          "dice": [
+            2,
+            8
+          ],
+          "flat": 4
+        },
+        "movementDelta": -1,
+        "specialTechniqueBlockPct": 10,
+        "runtimeReady": false,
+        "cores": [
+          "blutpakt",
+          "funke"
+        ],
+        "element": "blut",
+        "target": "singleEnemy",
+        "durationTargetTurns": 1,
+        "rollOncePerHitTarget": true,
+        "stacking": "refresh",
+        "availableToAllVariants": true,
+        "blocks": "activeSpecialTechniquesOnly",
+        "nexusResearchPlanned": true,
+        "stage": "accepted"
+      }
+    },
+    {
+      "id": "NPC-028",
+      "name": "Bannmagier",
+      "stage": "accepted",
+      "level": 1,
+      "hp": 17,
+      "mana": 26,
+      "attributes": {
+        "STR": 8,
+        "GES": 12,
+        "KON": 12,
+        "INT": 18,
+        "WEI": 16,
+        "CHA": 12
+      },
+      "move": 3,
+      "resistancePct": {
+        "arkan": 20,
+        "magicalControl": 15
+      },
+      "variants": [
+        {
+          "id": "NPC-028-BANNBRECHER",
+          "name": "Bannbrecher",
+          "weight": 35,
+          "spells": [
+            "arkanschild",
+            "kraftstoss",
+            "pair:004:ERK-01",
+            "pair:004:ERK-02"
+          ],
+          "passive": {
+            "name": "Arkane Rückgewinnung",
+            "manaPerSuccessfulDispel": 2,
+            "maxPerRound": 1
+          },
+          "priority": "Schilde, Schleier und bannbare Verstärkungen entfernen."
+        },
+        {
+          "id": "NPC-028-KONTERMAGIER",
+          "name": "Kontermagier",
+          "weight": 30,
+          "spells": [
+            "arkanschild",
+            "kraftstoss",
+            "pair:004:ERK-01",
+            "pair:004:ERK-02",
+            "pair:011:umlenkfeld"
+          ],
+          "passive": {
+            "name": "Magische Vorahnung",
+            "checkBonus": 2,
+            "reactions": [
+              "pair:004:ERK-02",
+              "pair:011:umlenkfeld"
+            ]
+          },
+          "priority": "Gegen Zauberwirker eine passende Reaktion vorbereiten."
+        },
+        {
+          "id": "NPC-028-SCHILDHUETER",
+          "name": "Schildhüter",
+          "weight": 20,
+          "spells": [
+            "arkanschild",
+            "kraftstoss",
+            "pair:004:ERK-01"
+          ],
+          "passive": {
+            "name": "Verdichteter Äther",
+            "selfCastCore": "arkanschild",
+            "bonusShield": 2
+          },
+          "priority": "Früh schützen und mit Kraftstoß Abstand halten."
+        },
+        {
+          "id": "NPC-028-NULLWAECHTER",
+          "name": "Nullwächter",
+          "weight": 15,
+          "spells": [
+            "arkanschild",
+            "kraftstoss",
+            "pair:004:ERK-01",
+            "004"
+          ],
+          "passive": {
+            "name": "Magische Leere",
+            "ownNullzonePhysicalMeleeDamage": 2
+          },
+          "priority": "An Zauberwirker heranrücken, eigene Magier aussparen, in der Nullzone körperlich angreifen."
+        }
+      ],
+      "specialVariants": [
+        {
+          "id": "NPC-028-INQUISITOR",
+          "name": "Inquisitor",
+          "specialEncounterOnly": true,
+          "spells": [
+            "arkanschild",
+            "kraftstoss",
+            "pair:004:ERK-01",
+            "pair:004:ERK-02",
+            "segensklinge",
+            "heiligeslicht",
+            "heiligfeuer"
+          ],
+          "passive": {
+            "name": "Ketzerjäger",
+            "checkBonus": 2,
+            "reactions": [
+              "pair:004:ERK-02"
+            ],
+            "schools": [
+              "Nekromantie",
+              "Blutmagie",
+              "Eldritch",
+              "Dunkle Künste"
+            ]
+          },
+          "priority": "Bei verbotener Magie Gegenzauber vorbereiten. Im Nahkampf Segensklinge und Schwerttechniken nutzen. Bei Verwundung heilen, auf Distanz Heiliges Feuer erwägen. Normale Aktionskosten und Reaktionsgrenzen einhalten.",
+          "attributes": {
+            "STR": 14
+          },
+          "weaponPlan": [
+            {
+              "id": "langschwert",
+              "weight": 100
+            }
+          ],
+          "preferredDistrict": "tempel",
+          "preferredEncounters": [
+            "Kirchenbegegnung"
+          ],
+          "techniques": [
+            {
+              "name": "Bindender Schnitt",
+              "weaponSignature": "langschwert",
+              "onHitPhysical": 2,
+              "onHitSlowPct": 25
+            },
+            {
+              "name": "Riposte",
+              "id": "w_riposte",
+              "requiresEnemyMiss": true,
+              "hitBonus": 2,
+              "extraPhysical": [
+                1,
+                8
+              ],
+              "cooldown": 1
+            }
+          ],
+          "baseMana": {
+            "segensklinge": 1,
+            "heiligeslicht": 2,
+            "heiligfeuer": 3
+          }
+        }
+      ],
+      "weaponPlan": [
+        {
+          "id": "zauberstab",
+          "weight": 50
+        },
+        {
+          "id": "stab",
+          "weight": 30
+        },
+        {
+          "id": "dolch",
+          "weight": 20
+        }
+      ],
+      "armorPlan": [
+        {
+          "id": "robe_bann_n",
+          "weight": 100
+        }
+      ],
+      "independentItemPct": {
+        "manatrank": 25,
+        "heiltrank": 10
+      },
+      "checkCoreIds": [
+        "arkanschild",
+        "kraftstoss",
+        "segensklinge",
+        "heiligeslicht",
+        "heiligfeuer"
+      ],
+      "checkItemIds": [
+        "zauberstab",
+        "stab",
+        "dolch",
+        "robe_bann_n",
+        "manatrank",
+        "heiltrank",
+        "langschwert"
+      ],
+      "baseMana": {
+        "arkanschild": 2,
+        "kraftstoss": 2,
+        "pair:004:ERK-01": 10,
+        "pair:004:ERK-02": 11,
+        "004": 8,
+        "pair:011:umlenkfeld": 11
+      },
+      "locations": [
+        "Arkanum",
+        "Verbotene Bibliothek",
+        "Magische Gefängnisse",
+        "Gesicherte Archive und Schatzkammern",
+        "Gefangenentransporte",
+        "Magierjägergruppen"
+      ],
+      "loot": {
+        "carriedEquipmentChancePct": 35,
+        "maxEquipment": 1,
+        "money": "Kupfer bis Silber"
+      },
+      "echo": {
+        "id": "arkan_wall",
+        "chancePct": 3
+      }
+    }
+  ],
+  "progression": {
+    "hpPerLevel": 3,
+    "manaPerLevelIfPositive": 2,
+    "autoAttributeGrowth": false
+  },
+  "loot": {
+    "carriedEquipmentChancePct": 35,
+    "maxEquipment": 1,
+    "echoSeparate": true
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "runtimeReady": false,
+  "variants": {
+    "NPC-019-GRABMAGIER": {
+      "familyId": "NPC-019",
+      "portrait": null
+    },
+    "NPC-019-KNOCHENRUFER": {
+      "familyId": "NPC-019",
+      "portrait": null
+    },
+    "NPC-019-SEUCHENWIRKER": {
+      "familyId": "NPC-019",
+      "portrait": null
+    },
+    "NPC-019-LEICHENALCHEMIST": {
+      "familyId": "NPC-019",
+      "portrait": null
+    },
+    "NPC-020-FLAMMENKLINGE": {
+      "familyId": "NPC-020",
+      "portrait": null
+    },
+    "NPC-020-FROSTKLINGE": {
+      "familyId": "NPC-020",
+      "portrait": null
+    },
+    "NPC-020-STURMKLINGE": {
+      "familyId": "NPC-020",
+      "portrait": null
+    },
+    "NPC-020-ARKANWAECHTER": {
+      "familyId": "NPC-020",
+      "portrait": null
+    },
+    "NPC-021-PYROMANT": {
+      "familyId": "NPC-021",
+      "portrait": null
+    },
+    "NPC-021-KRYOMANT": {
+      "familyId": "NPC-021",
+      "portrait": null
+    },
+    "NPC-021-BLITZMAGIER": {
+      "familyId": "NPC-021",
+      "portrait": null
+    },
+    "NPC-021-GEOMANT": {
+      "familyId": "NPC-021",
+      "portrait": null
+    },
+    "NPC-021-AEROMANT": {
+      "familyId": "NPC-021",
+      "portrait": null
+    },
+    "NPC-022-SPIEGELMAGIER": {
+      "familyId": "NPC-022",
+      "portrait": null
+    },
+    "NPC-022-SCHLEIERWEBER": {
+      "familyId": "NPC-022",
+      "portrait": null
+    },
+    "NPC-022-SCHRECKENSWEBER": {
+      "familyId": "NPC-022",
+      "portrait": null
+    },
+    "NPC-022-TRUGARCHITEKT": {
+      "familyId": "NPC-022",
+      "portrait": null
+    },
+    "NPC-023-FLUCHWIRKER": {
+      "familyId": "NPC-023",
+      "portrait": null
+    },
+    "NPC-023-LEERENPAKTIERER": {
+      "familyId": "NPC-023",
+      "portrait": null
+    },
+    "NPC-023-GIFTHEXER": {
+      "familyId": "NPC-023",
+      "portrait": null
+    },
+    "NPC-023-RITUALIST": {
+      "familyId": "NPC-023",
+      "portrait": null
+    },
+    "NPC-024-RUNENWAECHTER": {
+      "familyId": "NPC-024",
+      "portrait": null
+    },
+    "NPC-024-RUNENFALLENSTELLER": {
+      "familyId": "NPC-024",
+      "portrait": null
+    },
+    "NPC-024-ELEMENTARRUNENSCHREIBER": {
+      "familyId": "NPC-024",
+      "portrait": null
+    },
+    "NPC-024-SIEGELMEISTER": {
+      "familyId": "NPC-024",
+      "portrait": null
+    },
+    "NPC-025-GEISTERRUFER": {
+      "familyId": "NPC-025",
+      "portrait": null
+    },
+    "NPC-025-STURMSCHAMANE": {
+      "familyId": "NPC-025",
+      "portrait": null
+    },
+    "NPC-025-TOTEMMEISTER": {
+      "familyId": "NPC-025",
+      "portrait": null
+    },
+    "NPC-025-KRIEGSSCHAMANE": {
+      "familyId": "NPC-025",
+      "portrait": null
+    },
+    "NPC-026-HAINHUETER": {
+      "familyId": "NPC-026",
+      "portrait": null
+    },
+    "NPC-026-DORNENWEBER": {
+      "familyId": "NPC-026",
+      "portrait": null
+    },
+    "NPC-026-GESTALTWANDLER": {
+      "familyId": "NPC-026",
+      "portrait": null
+    },
+    "NPC-026-SPORENHUETER": {
+      "familyId": "NPC-026",
+      "portrait": null
+    },
+    "NPC-027-BLUTSAUGER": {
+      "familyId": "NPC-027",
+      "portrait": null
+    },
+    "NPC-027-ADERREISSER": {
+      "familyId": "NPC-027",
+      "portrait": null
+    },
+    "NPC-027-BLUTOPFERER": {
+      "familyId": "NPC-027",
+      "portrait": null
+    },
+    "NPC-027-BLUTWAECHTER": {
+      "familyId": "NPC-027",
+      "portrait": null
+    },
+    "NPC-028-BANNBRECHER": {
+      "familyId": "NPC-028",
+      "portrait": null
+    },
+    "NPC-028-KONTERMAGIER": {
+      "familyId": "NPC-028",
+      "portrait": null
+    },
+    "NPC-028-SCHILDHUETER": {
+      "familyId": "NPC-028",
+      "portrait": null
+    },
+    "NPC-028-NULLWAECHTER": {
+      "familyId": "NPC-028",
+      "portrait": null
+    },
+    "NPC-028-INQUISITOR": {
+      "familyId": "NPC-028",
+      "portrait": null
+    }
+  }
+}
