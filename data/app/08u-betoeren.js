@@ -6,6 +6,19 @@ const BET='Betören';
 const betHerkunft=()=>H().origin==='gosse'||H().origin==='knappe'&&wmWeg()==='ritter';
 const geuebt=sk=>H().skills.includes(sk)||sk===BET&&betHerkunft();
 
+/* ---- Kleidung: dieselbe Tabelle wie bei der Etikette ---- */
+/** Welcher Anlass gilt, wo der Held gerade ist. Nennt der Spielleiter bei einer Probe einen eigenen (etwa einen Ball), geht der vor. */
+const BET_ANLASS={kronhuegel:'court',hafen:'harbour',arkanum:'academy',tempel:'temple',gildenring:'guild',messing:'guild',steinbezirk:'folk',gosse:'folk',hain:'folk'};
+/** Der Anlass, den der Spielleiter an einer Probe nennt. Er ging bisher beim Einlesen verloren, darum zählte Festkleidung nie. */
+const garAnlass=c=>GARCTX.includes(c?.anlass)?{anlass:c.anlass,pref:clamp(Math.round(num(c.pref)),-1,1)}:{};
+const garCtxAus=c=>c?.anlass?{a:c.anlass,p:c.pref|0,l:S.loc,d:S.day}:null;
+const garMit=(c,f)=>{const alt=U.garCtx;U.garCtx=garCtxAus(c);try{return f()}finally{U.garCtx=alt}};
+const garJetzt=()=>U.garCtx&&U.garCtx.l===S.loc&&U.garCtx.d===S.day?U.garCtx:null;
+const betAnlass=()=>garJetzt()?.a||BET_ANLASS[S.loc];
+/** Sichtbare Festkleidung zählt je nach Anlass von −2 bis +3. Eine Robe im Schleier-Schnitt bringt im 18+-Modus einen Punkt, zusammen höchstens 3. */
+function betKleid(){const a=betAnlass();return Math.min(GARLIM[1],(a?garMod({a,p:garJetzt()?.p|0}):0)+(typeof schnittAn==='function'&&schnittAn(wornArmor())?1:0))}
+const betWert=()=>chkKern(BET,'CHA',false).bonus;
+
 /* ---- Im Gespräch: einmal am Tag je Person ---- */
 const BET_FAMILIE=/\b(mutter|vater|bruder|schwester|tante|onkel|großmutter|großvater|cousin|cousine)\b/i,BET_STRENG=/richter|priester|inquisitor|hohepriester|bischof|abt\b|äbtissin|henker/i;
 /** Nur Erwachsene, nie Familie. Wer als minderjährig gilt, entscheiden die vorhandenen Regeln. */
@@ -23,9 +36,9 @@ function betoeren(){const n=S.talk?.n,v=n&&S.npcs[n];if(!v||!betZiel(n)||v.bday=
 const BET_TASCHE=[0,11,13,15];
 /** 1: abgelenkt, das Opfer bleibt länger arglos. −1: misstrauisch von Anfang an. 0: ohne Ablenkung. */
 function betAblenken(n){if(!U.betTasche)return 0;U.betTasche=0;const r=check(BET,'CHA',BET_TASCHE[n]);S.log.push({who:'roll',text:'Ablenken: '+r.txt,ok:r.ok});return r.ok?1:-1}
-const betTascheKnopf=()=>`<button class="opt${U.betTasche?' on':''}" data-a="betTasche" aria-pressed="${!!U.betTasche}" ${U.betTasche?'style="border-color:var(--gold)"':''}><span><b>${U.betTasche?'✓ ':''}Vorher ablenken (${BET} ${sg(permSk(BET))})</b><br><span class="small mute">Erfolg: ein Viertel länger arglos. Sonst ein Viertel kürzer.</span></span></button>`;
+const betTascheKnopf=()=>`<button class="opt${U.betTasche?' on':''}" data-a="betTasche" aria-pressed="${!!U.betTasche}" ${U.betTasche?'style="border-color:var(--gold)"':''}><span><b>${U.betTasche?'✓ ':''}Vorher ablenken (${BET} ${sg(betWert())})</b><br><span class="small mute">Erfolg: ein Viertel länger arglos. Sonst ein Viertel kürzer.</span></span></button>`;
 
 /* ---- Beim Adel zählt Charme so viel wie ein Argument ---- */
-/** In Kronhügel darf Betören für Überzeugen einspringen, wenn es besser ist; nicht bei Strengen, nicht bei Kindern, nicht im Kampf. */
-function betAdel(){if(S.loc!=='kronhuegel'||S.combat)return false;const n=S.talk?.n;return!n||betZiel(n)&&!BET_STRENG.test(S.npcs[n].role||'')}
+/** In Kronhügel und bei höfischen Anlässen anderswo, etwa einem Ball, darf Betören für Überzeugen einspringen, wenn es besser ist; nicht bei Strengen, nicht bei Kindern, nicht im Kampf. */
+function betAdel(){if(S.combat||betAnlass()!=='court')return false;const n=S.talk?.n;return!n||betZiel(n)&&!BET_STRENG.test(S.npcs[n].role||'')}
 function betBonus(skill,stat,consume,context){if(skill!=='Überzeugen'||stat&&stat!=='CHA'||!betAdel())return null;const a=chkKern(skill,stat,false,context),b=chkKern(BET,'CHA',false,context);return b.bonus>a.bonus?{...chkKern(BET,'CHA',consume,context),betoeren:1}:null}

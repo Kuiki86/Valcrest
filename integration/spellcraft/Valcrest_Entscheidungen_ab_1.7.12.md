@@ -2702,6 +2702,9 @@ Test: `wache-hitze-browser.cjs`.
 - **Taschendiebstahl:** Vorher ablenken ist freiwillig. Gelingt es, bleibt das Opfer ein Viertel länger arglos, sonst ein Viertel kürzer.
 - **Adel:** In Kronhügel springt Betören für Überzeugen ein, wenn es besser ist. Nicht bei Richtern, Priestern und ähnlich Strengen.
 
-Selbst festgelegt (bitte prüfen): alle Zahlen, die Schwierigkeiten (12 bis 17 im Gespräch, +3 bei Strengen; 11, 13, 15 beim Ablenken) und dass das Einspringen beim Adel von selbst geschieht. Noch nicht gebaut: Einfluss der Kleidung und Bälle außerhalb von Kronhügel.
+- **Kleidung** (Autor 15:16: „Ja einfluss der kleidung bitte integrieren“): Sichtbare Festkleidung zählt mit derselben Tabelle wie bei der Etikette, −2 bis +3 je nach Bezirk: Kronhügel Hof, Hafen Hafen, Arkanum Akademie, Kirchenbezirk Tempel, Gildenring und Messingviertel Gilde, sonst Volksfest. Eine Robe im Schleier-Schnitt bringt im 18+-Modus einen Punkt, zusammen höchstens 3. Nennt der Spielleiter einen anderen Anlass, etwa einen Hofball, gilt dieser; dann springt Betören auch außerhalb von Kronhügel ein.
+- **Fehler behoben:** Der Anlass, den der Spielleiter an einer Probe nennt, ging beim Einlesen verloren. Festkleidung hatte deshalb auch bei Etikette nie gewirkt.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen, die Schwierigkeiten (12 bis 17 im Gespräch, +3 bei Strengen; 11, 13, 15 beim Ablenken) und dass das Einspringen beim Adel von selbst geschieht.
 
 Test: `betoeren-browser.cjs`; das Kennungsregister der Fertigkeiten hat einen Eintrag mehr.
