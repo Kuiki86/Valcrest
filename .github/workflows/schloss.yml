@@ -21,6 +21,7 @@ on:
       - 'tests/schneiderin-browser.cjs'
       - 'tests/ui-fein-browser.cjs'
       - 'tests/rucksack-browser.cjs'
+      - 'tests/kurze-texte-browser.cjs'
       - 'data/ui-fein.css'
       - 'data/ui-fein-rucksack.css'
       - 'assets/ui_v3/ruck_armbrust.webp'
@@ -74,6 +75,7 @@ jobs:
           node tests/schneiderin-browser.cjs
           node tests/ui-fein-browser.cjs
           node tests/rucksack-browser.cjs
+          node tests/kurze-texte-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
