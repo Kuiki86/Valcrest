@@ -287,6 +287,8 @@ button.pri:disabled{opacity:.5}
 .hw-ban.cr:hover,.hw-ban.cr:focus-visible{filter:brightness(.9) saturate(.9)}
 .hw-ban.cr.on{filter:drop-shadow(0 0 9px var(--hc)) drop-shadow(0 0 3px #f6dc9a80);transform:scale(1.07)}
 .hw-crest{width:100%;height:auto;display:block;pointer-events:none}
+/* All five banners are in view without scrolling, also on a small phone. */
+#modal.tut .box:has(.hw-row){max-height:min(94dvh,760px)!important}#modal.tut .box:has(.hw-row) .tut-act{padding-top:6px;gap:8px}#modal.tut .tut-body:has(.hw-row)~.tut-act .tut-b.dark{aspect-ratio:auto;min-height:52px;padding-block:8px}.tut-body .hw-row:has(.cr){gap:4px 4px;margin:6px 0}
 .hc-crest{float:right;width:46px;height:auto;margin:-4px 0 4px 8px}
 .tut-b:disabled{filter:grayscale(.7) brightness(.7);cursor:default}
 @media(prefers-reduced-motion:reduce){.hw-ban{transition:none}.hw-ban.on{transform:none}}

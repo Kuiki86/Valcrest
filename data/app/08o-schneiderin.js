@@ -19,7 +19,7 @@ function schnittModal(uid){if(!schnittDa()){toast('Die Schneiderin empfängt nur
  if(!l.length)t+=`<p>„Bring mir eine Magierrobe, die ich noch nicht kenne. Aus Kettenhemden mache ich keinen Samt.“</p>`;
  else if(!it)t+=`<p>Die Kammer hinter dem Maskensaal riecht nach Kerzenwachs und Bügeleisen. „Welche soll es sein?“</p><div class="opts">${l.map(i=>`<button class="opt" data-a="schnittWahl" data-u="${esc(i.uid)}"><span><b>${esc(itemName(i))}</b><br><span class="small mute">${RAR[i.rar][0]}</span></span></button>`).join('')}</div>`;
  else t+=`<p>„Die Runen lasse ich, wo sie sind. Ich ändere nur, was man sieht.“</p><div class="schnitt-paar">${[[0,'Jetzt'],[1,'Schleier-Schnitt']].map(([an,n])=>`<figure><img src="${esc(schnittSeite(it,an)||'')}" alt="${esc(itemName(it))}, ${n}"><figcaption>${n}</figcaption></figure>`).join('')}</div>
-  <p class="small"><b>${esc(itemName(it))}</b>: Werte, Sockel und Zauber bleiben genau gleich. Danach wechselst du im Inventar jederzeit kostenlos zwischen beiden Aussehen.</p>
+  <p class="small" data-kurz><b>${esc(itemName(it))}</b>: Werte, Sockel und Zauber bleiben gleich. Zwischen beiden Aussehen wechselst du im Inventar kostenlos.</p>
   <button class="pri" data-a="schnittNaehen" data-u="${esc(it.uid)}" ${arm?'disabled':''}>Umnähen lassen · ${fm(SCHNITT_PREIS)} · 1 Stunde</button>${arm?`<p class="small mute">Dafür reicht dein Geld nicht.</p>`:''}`;
  modal(t+`<div class="row" style="margin-top:10px">${it&&l.length>1?'<button class="ghost" data-a="schnittWahl" data-u="">Andere Robe</button>':''}<button class="ghost" data-a="close">Schließen</button></div></div>`)}
 function schnittNaehen(uid){if(!schnittDa()||U.busy)return;const it=schnittRoben().find(i=>i.uid===uid);if(!it||H().cu<SCHNITT_PREIS)return;closeModal();

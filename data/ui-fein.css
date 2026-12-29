@@ -223,3 +223,4 @@ html[data-kleid=fein]:not(#x#y#z#w) .tbar2 .tb>.tbimg{width:26px!important;heigh
 html[data-kleid=fein]:not(#x#y#z#w) :not(h2):not(h3)+.vc-mehr:not([open]):has(+p[data-kurz]),html[data-kleid=fein]:not(#x#y#z#w) .vc-mehr:first-child:not([open]):has(+p[data-kurz]){float:right;margin:-12px -10px 0 2px}
 /* two long labels side by side break into two lines instead of running into each other */
 html[data-kleid=fein]:not(#x#y#z#w) .tut-act .tut-b{white-space:normal!important;padding-inline:8px!important;line-height:1.2!important}
+html[data-kleid=fein]:not(#x#y#z#w) #mbox:has(.hw-row) :is(.tut-top,.tut-body,.tut-act){padding-inline:10px!important}html[data-kleid=fein]:not(#x#y#z#w) #mbox:has(.hw-row) .tut-top{padding-top:22px!important}html[data-kleid=fein]:not(#x#y#z#w) #mbox:has(.hw-row) .tut-act{padding-bottom:8px!important}html[data-kleid=fein]:not(#x#y#z#w) #mbox:has(.hw-row) .tut-h{font-size:21px!important}
