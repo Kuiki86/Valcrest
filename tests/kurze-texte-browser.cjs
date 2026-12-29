@@ -5,7 +5,7 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
 (async()=>{for(const name of engines){const b=await pw[name].launch({headless:true});try{for(const kleid of ['','fein']){
  const ctx=await b.newContext({viewport:{width:360,height:740},hasTouch:true,isMobile:true,serviceWorkers:'block'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());await p.addInitScript(k=>localStorage.setItem('vc-kleid',k),kleid);
  await p.goto(url);await p.waitForFunction(()=>typeof U!=='undefined'&&!U.loading&&!U.busy);
- await p.evaluate(()=>{tutOpen=()=>{};recapOpen=()=>{};dm=()=>{};newGame({name:'Rhea',gender:'w',origin:'novize',mature:false,look:1,st:{STR:10,GES:14,KON:12,INT:16,WEI:12,CHA:10},skills:[]});closeModal();S.prolog={phase:'main'};H().level=12;render()});
+ await p.evaluate(()=>{tutOpen=()=>{};hausOpen=()=>{};recapOpen=()=>{};dm=()=>{};newGame({name:'Rhea',gender:'w',origin:'novize',mature:false,look:1,st:{STR:10,GES:14,KON:12,INT:16,WEI:12,CHA:10},skills:[]});closeModal();S.prolog={phase:'main'};H().level=12;render()});
  // the banner window of the first evening: both labels stay inside their buttons
  await p.evaluate(()=>modal(hausModal()));await p.waitForTimeout(250);A.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#mbox .tut-act .tut-b')].filter(b=>b.scrollWidth>b.clientWidth+1).map(b=>b.textContent)),[],kleid+' banner');
  for(const f of ['castModal','lessonModal','profModal','trainModal','templeModal','senchModal']){await p.evaluate(f=>modal(eval(f)()),f);await p.waitForTimeout(120);

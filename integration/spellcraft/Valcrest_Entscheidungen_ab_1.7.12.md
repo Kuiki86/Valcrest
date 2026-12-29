@@ -2647,3 +2647,10 @@ Selbst festgelegt (bitte prüfen):
 Noch nicht gebaut: Überhitzung der Hextech-Pistolen beim Helden, Elementwechsel, Bestechung und Auftragsbriefe der Söldner, Festnahme durch die Wache statt Kampf, Stadtschlüssel, Luchs und Jagdhund, erlernbare Techniken (#457), Kochendes Blut als Forschung des Helden, eigene Bilder je Variante. Neue Waffen gibt es nur als Beute, nicht im Handel.
 
 Tests: `npc-familien.cjs`, `npc-gegner-browser.cjs`, die Verträge unter `integration/npc-encounter`.
+
+## 191 · Antworten zur Roadmap (29.12.2026, Autor 12:18–12:27)
+
+- **Reihenfolge:** Nach den Normalgegnern kommen zuerst die lernbaren Techniken und die Reste der Normalgegner aus 190.
+- **Techniken der Gegner lernen (#457):** Der Held lernt sie beim Lehrmeister mit Prüfung, durch Waffenmeisterschaft oder, bei manchen, nachdem er sie hundertmal beim Gegner gesehen hat. Welche Technik welchen Weg nimmt, legt der Autor nach einem Vorschlag fest.
+- **Echos zu den Lehren der Straße:** „Geteiltes Brot“ und „Notwehr“ kommen, „Rücken an Rücken“ nicht.
+- **18+:** Nur der Knopf „Szene (18+)“ bleibt admin_dev vorbehalten (188). Antworten, Freitext und Menü bleiben für volljährige Spieler, wie sie sind.
