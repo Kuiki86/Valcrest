@@ -45,3 +45,6 @@ Siehe POTION_EXPANSION.md und potion-expansion.json. 19 neue Kandidaten inklusiv
 
 ### Trankgrafiken – gleicher Designstand
 20 eigene 384×384-WebP-Icons (19 geplante IDs plus vorhandener Krafttrank) in assets/items/npc-equipment. `potion-art-manifest.json` pinnt die genaue ID-/SHA256-Zuordnung; der Test prüft Dateiformat, Maße und eindeutige Zuordnung. Grafik-Gate auf Dateiebene erfüllt; Runtime/Renderer, Trankpreise, Rezepte und Freigabe weiterhin offen. Keine Aktivierung neuer Items oder neue Runtime-Welle.
+
+### Fehlende Waffenmotive ergänzt (29.12.2026)
+Improvisierte Waffe, Handarmbrust, Parierdolch: eigene Originalgrafiken 384×384 WebP. `weapon-art-manifest.json` pinnt alle 20 Waffenkatalog-IDs; `weapon-art.test.cjs` prüft Existenz, eindeutige Hashes, Format und Maße. Ausschließlich Grafikergänzung im laufenden Designstand; keine Registrierung, Werteänderung oder Combat-Freischaltung.

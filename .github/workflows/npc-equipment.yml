@@ -40,6 +40,7 @@ jobs:
           node integration/npc-encounter/equipment/validate.cjs
           node integration/npc-encounter/equipment/validate-integration.cjs
           node integration/npc-encounter/equipment/potion-expansion.test.cjs
+          node integration/npc-encounter/equipment/weapon-art.test.cjs
           for test in integration/npc-encounter/equipment/runtime-wave*.test.cjs; do node "$test" || exit 1; done
           node integration/item-expansion/rc11-wave1a.cjs
           node integration/item-expansion/rc11-wave3-combat.cjs
