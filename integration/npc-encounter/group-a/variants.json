@@ -1,0 +1,2260 @@
+{
+  "schemaVersion": 1,
+  "group": "A",
+  "tier": "normal",
+  "status": "design-proposal-with-approved-family-rules",
+  "baseCommit": "55fb539516e39faadb6364981e04fc27afaa0344",
+  "references": {
+    "itemRegistry": "data/app/01-basis.js",
+    "specialArrowRegistry": "integration/squire/jaegerhandwerk.mjs",
+    "hostCombat": "data/app/04-kampf.js",
+    "armorBalance": "data/combat-balance.js",
+    "approvedRules": "APPROVED_DESIGN.md"
+  },
+  "policy": {
+    "variantWeights": "absolute percentages of family; select a variant + weapon row from a single joint distribution",
+    "inheritance": "base attributes/LP/mana/move and approved family rules; armor and conditional gear independently applied unless condition says otherwise",
+    "pending": "not spawnable with proposed substitute without explicit author approval; no missing ID sent to makeItem; keep unavailable weight visible, report effective eligible distribution",
+    "armor": "no fallback without explicit eligibility policy; no double armor RK; null means none",
+    "ammo": [
+      {
+        "for": "kurzbogen or armbrust",
+        "itemId": "pfeile",
+        "note": "existing adjacent ammo item; special arrow stock separate; test crossbow compatibility, no asserted bolts item"
+      },
+      {
+        "for": "pistole",
+        "itemIds": [
+          "kugel_feuer",
+          "kugel_frost",
+          "kugel_blitz",
+          "kugel_schatten"
+        ],
+        "note": "no normal bullet ID confirmed; correct runic ammunition choice and shot quantity provisional; no arrows for firearm"
+      }
+    ],
+    "specialArrowIds": [
+      "gift",
+      "saeure",
+      "fessel",
+      "bann"
+    ],
+    "loot": "only actual carried instance or unconsumed stock, no duplicate, no unique artifact issuance; explicit money/quest/Echo exceptions per family",
+    "sourceOfTruth": "APPROVED_DESIGN.md overrides variant decisions; priority lists reference design labels, not registered callable host IDs; unavailable abilities gated until actor-neutral adapters exist"
+  },
+  "families": [
+    {
+      "id": "NPC-001",
+      "name": "Schläger",
+      "tier": "normal",
+      "baseLevel": 1,
+      "attributes": {
+        "STR": 14,
+        "GES": 10,
+        "KON": 12,
+        "INT": 8,
+        "WEI": 8,
+        "CHA": 8
+      },
+      "hp": 12,
+      "mana": 0,
+      "move": 2,
+      "armor": [
+        {
+          "itemId": null,
+          "weight": 100
+        }
+      ],
+      "conditionalGear": [
+        {
+          "label": "Flasche",
+          "chancePct": 5,
+          "condition": "always",
+          "binding": "pending",
+          "reason": "Einmaliger Eröffnungswurf benötigt Host-Requisit/Verbrauchszustand; kein bestehendes normales Flaschenitem.",
+          "proposedExistingItemId": null
+        }
+      ],
+      "loot": {
+        "money": "Kupfer",
+        "carried": [
+          "weapon",
+          "clothing"
+        ],
+        "other": "Leder/Kleidung/Feldration nur als tatsächlicher Besitz; keine erfundene Waffe."
+      },
+      "variants": [
+        {
+          "name": "Faustschläger",
+          "weapons": [
+            {
+              "label": "Fäuste",
+              "weight": 35,
+              "primaryItemId": null,
+              "hands": 1,
+              "binding": "unarmed"
+            }
+          ],
+          "weight": 35,
+          "tactics": "Rückt auf 1 Feld vor; flankiert; meidet Waffentricks.",
+          "priority": [
+            "wuchtschlag",
+            "schubser",
+            "sandwurf",
+            "einschuechtern"
+          ],
+          "opening": "",
+          "lootDetail": "Keine erfundene Waffe.",
+          "id": "NPC-001-FAUST",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Knüppelschläger",
+          "weapons": [
+            {
+              "label": "Holzknüppel",
+              "weight": 30,
+              "primaryItemId": null,
+              "hands": 1,
+              "binding": "pending",
+              "reason": "Keine reguläre Knüppel-ID im geprüften IT.",
+              "proposedExistingItemId": "stab"
+            }
+          ],
+          "weight": 30,
+          "tactics": "Nutzt Wuchtangriffe, einfache Deckung.",
+          "priority": [
+            "wuchtschlag",
+            "schubser",
+            "sandwurf"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-001-KNUEPPEL",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Gassenstecher",
+          "weapons": [
+            {
+              "label": "Dolch",
+              "weight": 20,
+              "primaryItemId": "dolch",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 20,
+          "tactics": "Nahkampf, flankiert und zieht sich bei Unterlegenheit zurück.",
+          "priority": [
+            "sandwurf",
+            "schubser",
+            "wuchtschlag"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-001-DOLCH",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Improvisationskämpfer",
+          "weapons": [
+            {
+              "label": "Improvisierte Waffe",
+              "weight": 15,
+              "primaryItemId": null,
+              "hands": 1,
+              "binding": "pending",
+              "reason": "Umgebungsrequisit braucht bestätigte Host-Zuordnung.",
+              "proposedExistingItemId": "stab"
+            }
+          ],
+          "weight": 15,
+          "tactics": "Nutzt verfügbare Umgebungsaktion vor normalem Nahkampf.",
+          "priority": [
+            "umgebung",
+            "schubser",
+            "einschuechtern"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-001-IMPRO",
+          "approval": "candidate_variant; family approved"
+        }
+      ],
+      "encounter": [
+        "gosse",
+        "hafen",
+        "tavern",
+        "kampfgrube"
+      ],
+      "extraRules": [
+        "flaschenwurf: 5%; erste Spielerbewegung; einmalig; 50% Fehlwurf; bei Treffer 1W4 physisch; keine Aktion",
+        "Flucht/Kapitulation unter 25% LP",
+        "Attributvariabilität ±2, LP ±10%"
+      ]
+    },
+    {
+      "id": "NPC-002",
+      "name": "Bandit",
+      "tier": "normal",
+      "baseLevel": 1,
+      "attributes": {
+        "STR": 12,
+        "GES": 14,
+        "KON": 12,
+        "INT": 10,
+        "WEI": 10,
+        "CHA": 10
+      },
+      "hp": 14,
+      "mana": 0,
+      "move": 2,
+      "armor": [
+        {
+          "itemId": "lederwams",
+          "weight": 100
+        }
+      ],
+      "conditionalGear": [
+        {
+          "itemId": "holzschild",
+          "chancePct": 20,
+          "condition": "oneHandAndShieldCompatible",
+          "quantity": 1
+        }
+      ],
+      "loot": {
+        "money": "Kupfer/Silber",
+        "carried": [
+          "weapon",
+          "armor",
+          "shield",
+          "ammo"
+        ],
+        "other": "Diebesgut nur persistente Szene/Inventar."
+      },
+      "variants": [
+        {
+          "name": "Wegelagerer",
+          "weapons": [
+            {
+              "label": "Kurzschwert",
+              "weight": 35,
+              "primaryItemId": "kurzschwert",
+              "hands": 1,
+              "binding": "verified"
+            },
+            {
+              "label": "Dolch",
+              "weight": 25,
+              "primaryItemId": "dolch",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 60,
+          "tactics": "Flankiert; Finte vor gezieltem Angriff.",
+          "priority": [
+            "finte",
+            "beinschnitt",
+            "gezielter_hieb",
+            "rueckzug"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-002-KLINGE",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Straßenräuber",
+          "weapons": [
+            {
+              "label": "Axt",
+              "weight": 20,
+              "primaryItemId": "streitaxt",
+              "hands": 1,
+              "binding": "verified"
+            },
+            {
+              "label": "Streitkolben",
+              "weight": 10,
+              "primaryItemId": null,
+              "hands": 1,
+              "binding": "pending",
+              "reason": "Kein regulärer Streitkolben; Kriegshammer hat andere Würfel.",
+              "proposedExistingItemId": "hammer"
+            }
+          ],
+          "weight": 30,
+          "tactics": "Bedrängt Nahziele und nutzt Blendung.",
+          "priority": [
+            "gezielter_hieb",
+            "schmutziger_trick",
+            "beinschnitt"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-002-WUCHT",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Banditenspeer",
+          "weapons": [
+            {
+              "label": "Speer",
+              "weight": 5,
+              "primaryItemId": "speer",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 5,
+          "tactics": "Hält Waffenreichweite; flankiert wenn legal.",
+          "priority": [
+            "gezielter_hieb",
+            "beinschnitt",
+            "rueckzug"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-002-SPEER",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Banditenschütze",
+          "weapons": [
+            {
+              "label": "Kurzbogen",
+              "weight": 5,
+              "primaryItemId": "kurzbogen",
+              "hands": 2,
+              "binding": "verified"
+            }
+          ],
+          "weight": 5,
+          "tactics": "Hält Abstand und freie Schusslinie; keine Nahkampftechnik mit Bogen.",
+          "priority": [
+            "rueckzug",
+            "normaler_fernschuss"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-002-BOGEN",
+          "approval": "candidate_variant; family approved"
+        }
+      ],
+      "encounter": [
+        "gosse",
+        "hafen",
+        "kanalisation",
+        "abgelegene_strasse"
+      ],
+      "extraRules": [
+        "Rudeltaktik +1 Treffer wenn weiterer Bandit am Ziel",
+        "Flucht/Kapitulation unter 30% LP"
+      ]
+    },
+    {
+      "id": "NPC-003",
+      "name": "Dieb",
+      "tier": "normal",
+      "baseLevel": 1,
+      "attributes": {
+        "STR": 8,
+        "GES": 16,
+        "KON": 10,
+        "INT": 12,
+        "WEI": 12,
+        "CHA": 12
+      },
+      "hp": 10,
+      "mana": 0,
+      "move": 3,
+      "armor": [
+        {
+          "itemId": null,
+          "weight": 70
+        },
+        {
+          "itemId": "lederwams",
+          "weight": 30,
+          "proposed": true
+        }
+      ],
+      "conditionalGear": [
+        {
+          "label": "Rauchbombe",
+          "chancePct": 10,
+          "condition": "always",
+          "binding": "pending",
+          "reason": "Kein reguläres Rauchbomben-Item; bestehende Rauchzone nur nach echter Verbrauchsanbindung.",
+          "proposedExistingItemId": null
+        },
+        {
+          "itemId": "dietrich",
+          "chancePct": 25,
+          "condition": "always",
+          "quantity": 1,
+          "proposed": true
+        }
+      ],
+      "loot": {
+        "money": "Kupfer",
+        "carried": [
+          "weapon",
+          "armor",
+          "tools",
+          "unusedConsumables"
+        ],
+        "other": "Gestohlenes Geld bei Sieg zurück; persistentes Diebesgut."
+      },
+      "variants": [
+        {
+          "name": "Taschendieb",
+          "weapons": [
+            {
+              "label": "Dolch",
+              "weight": 60,
+              "primaryItemId": "dolch",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 60,
+          "tactics": "Lenkt ab, stiehlt einmal, flankiert, zieht sich zurück.",
+          "priority": [
+            "taschendiebstahl",
+            "sandwurf",
+            "hinterhaeltiger_stich",
+            "gewandter_rueckzug"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-003-DOLCH",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Gassenläufer",
+          "weapons": [
+            {
+              "label": "Kurzdolch",
+              "weight": 20,
+              "primaryItemId": "dolch",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 20,
+          "tactics": "Nutzt den vorhandenen Rostigen Dolch als kurze Klinge; vermeidet Standkampf.",
+          "priority": [
+            "hinterhaeltiger_stich",
+            "sandwurf",
+            "gewandter_rueckzug"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "mappingNote": "Kurzdolch ist nur Variantenname, kein eigener Def.",
+          "id": "NPC-003-KURZ",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Messerwerfer",
+          "weapons": [
+            {
+              "label": "Wurfmesser",
+              "weight": 10,
+              "primaryItemId": null,
+              "hands": 1,
+              "binding": "pending",
+              "reason": "Keine reguläre Wurfmesser-Definition mit Verbrauch.",
+              "proposedExistingItemId": "dolch"
+            }
+          ],
+          "weight": 10,
+          "tactics": "Hält Abstand, wirft nur wenn Bestand und native Wurfaktion vorliegen.",
+          "priority": [
+            "wurfmesser",
+            "gewandter_rueckzug",
+            "taschendiebstahl"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-003-WURF",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Straßendieb",
+          "weapons": [
+            {
+              "label": "Unbewaffnet",
+              "weight": 10,
+              "primaryItemId": null,
+              "hands": 1,
+              "binding": "unarmed"
+            }
+          ],
+          "weight": 10,
+          "tactics": "Meidet direkte Kämpfe, stiehlt und flieht; keine Stichfähigkeit.",
+          "priority": [
+            "taschendiebstahl",
+            "sandwurf",
+            "gewandter_rueckzug"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-003-UNBEWAFFNET",
+          "approval": "candidate_variant; family approved"
+        }
+      ],
+      "encounter": [
+        "gosse",
+        "gildenring",
+        "hafen",
+        "markt",
+        "tavern"
+      ],
+      "extraRules": [
+        "10% Ausweichen; Flucht unter 40%; Taschendiebstahl einmalig"
+      ]
+    },
+    {
+      "id": "NPC-004",
+      "name": "Stadtwache",
+      "tier": "normal",
+      "baseLevel": 1,
+      "attributes": {
+        "STR": 14,
+        "GES": 12,
+        "KON": 14,
+        "INT": 10,
+        "WEI": 12,
+        "CHA": 12
+      },
+      "hp": 16,
+      "mana": 0,
+      "move": 2,
+      "armor": [
+        {
+          "itemId": "lederwams",
+          "weight": 50
+        },
+        {
+          "itemId": "kettenhemd",
+          "weight": 40
+        },
+        {
+          "itemId": "plattenpanzer",
+          "weight": 10,
+          "availabilityGate": "levelAndDistrict"
+        }
+      ],
+      "conditionalGear": [
+        {
+          "itemId": "holzschild",
+          "chancePct": 60,
+          "condition": "oneHandAndShieldCompatible",
+          "quantity": 1
+        },
+        {
+          "label": "Stadtschlüssel",
+          "chancePct": null,
+          "condition": "authorizedCityLock",
+          "binding": "pending",
+          "reason": "Persistent vom DM vorgeschlagener und vom Host bestätigter Lock-Bezug; keine generische Schlüssel-ID.",
+          "proposedExistingItemId": null
+        }
+      ],
+      "loot": {
+        "money": "Kupfer bis Silber",
+        "carried": [
+          "weapon",
+          "armor",
+          "shield"
+        ],
+        "weaponQuality": "einfach bis gut",
+        "other": "Stadtschlüssel zu Türen/Truhen; keine normale Todesbeute bei Festnahme."
+      },
+      "variants": [
+        {
+          "name": "Stadtstreife",
+          "weapons": [
+            {
+              "label": "Kurzschwert",
+              "weight": 30,
+              "primaryItemId": "kurzschwert",
+              "hands": 1,
+              "binding": "verified"
+            },
+            {
+              "label": "Streitkolben",
+              "weight": 10,
+              "primaryItemId": null,
+              "hands": 1,
+              "binding": "pending",
+              "reason": "Kein regulärer Streitkolben.",
+              "proposedExistingItemId": "hammer"
+            }
+          ],
+          "weight": 40,
+          "tactics": "Hält Verdächtige fest; schützt Unbeteiligte.",
+          "priority": [
+            "festhaltegriff",
+            "entwaffnen",
+            "schildstoss",
+            "wachruf"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-004-STREIFE",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Torwache",
+          "weapons": [
+            {
+              "label": "Speer",
+              "weight": 40,
+              "primaryItemId": "speer",
+              "hands": 1,
+              "binding": "verified"
+            },
+            {
+              "label": "Hellebarde",
+              "weight": 15,
+              "primaryItemId": null,
+              "hands": 2,
+              "binding": "pending",
+              "reason": "Keine reguläre Hellebarde.",
+              "proposedExistingItemId": "speer"
+            }
+          ],
+          "weight": 55,
+          "tactics": "Kontrolliert Engstellen und Wege, setzt Abwehrstoß ein.",
+          "priority": [
+            "abwehrstoss",
+            "festhaltegriff",
+            "wachruf",
+            "waffenparade"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-004-TOR",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Wachschütze",
+          "weapons": [
+            {
+              "label": "Armbrust",
+              "weight": 5,
+              "primaryItemId": "armbrust",
+              "hands": 2,
+              "binding": "verified"
+            }
+          ],
+          "weight": 5,
+          "tactics": "Deckt Stadtstreife aus sicherer Position, verfolgt nur legitim.",
+          "priority": [
+            "normaler_fernschuss",
+            "wachruf"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-004-SCHUETZE",
+          "approval": "candidate_variant; family approved"
+        }
+      ],
+      "encounter": [
+        "stadttor",
+        "markt",
+        "kaserne",
+        "patrouille"
+      ],
+      "extraRules": [
+        "Festnahme, Verbrechen/Ruf/Gefängnis; keine automatische Tötung",
+        "Schildformation +1 RK nicht stapelbar; Disziplin +2"
+      ]
+    },
+    {
+      "id": "NPC-005",
+      "name": "Söldner",
+      "tier": "normal",
+      "baseLevel": 1,
+      "attributes": {
+        "STR": 14,
+        "GES": 14,
+        "KON": 14,
+        "INT": 10,
+        "WEI": 12,
+        "CHA": 10
+      },
+      "hp": 18,
+      "mana": 0,
+      "move": 2,
+      "armor": [
+        {
+          "itemId": "lederwams",
+          "weight": 30
+        },
+        {
+          "itemId": "kettenhemd",
+          "weight": 50
+        },
+        {
+          "itemId": "plattenpanzer",
+          "weight": 20,
+          "availabilityGate": "level"
+        }
+      ],
+      "conditionalGear": [
+        {
+          "itemId": "holzschild",
+          "chancePct": 40,
+          "condition": "oneHandAndShieldCompatible",
+          "quantity": 1
+        },
+        {
+          "itemId": "heiltrank",
+          "chancePct": 15,
+          "condition": "always",
+          "quantity": 1
+        }
+      ],
+      "loot": {
+        "money": "Kupfer/Silber/selten Gold",
+        "carried": [
+          "weapon",
+          "armor",
+          "shield",
+          "unusedConsumables",
+          "ammo"
+        ],
+        "other": "Auftragsbrief/Schlüssel nur persistenter Host-Auftrag."
+      },
+      "variants": [
+        {
+          "name": "Vertragsklinge",
+          "weapons": [
+            {
+              "label": "Langschwert",
+              "weight": 25,
+              "primaryItemId": "langschwert",
+              "hands": 1,
+              "binding": "verified"
+            },
+            {
+              "label": "Kurzschwert",
+              "weight": 15,
+              "primaryItemId": "kurzschwert",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 40,
+          "tactics": "Finte, Konter und Deckung; prüft Auftragsloyalität.",
+          "priority": [
+            "finte",
+            "riposte",
+            "gezielter_angriff",
+            "defensive_haltung"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-005-KLINGE",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Schwerer Söldner",
+          "weapons": [
+            {
+              "label": "Streitaxt",
+              "weight": 20,
+              "primaryItemId": "streitaxt",
+              "hands": 1,
+              "binding": "verified"
+            },
+            {
+              "label": "Kriegshammer",
+              "weight": 15,
+              "primaryItemId": "hammer",
+              "hands": 2,
+              "binding": "verified"
+            },
+            {
+              "label": "Zweihänder",
+              "weight": 10,
+              "primaryItemId": null,
+              "hands": 2,
+              "binding": "pending",
+              "reason": "Kein regulärer Zweihänder.",
+              "proposedExistingItemId": "langschwert"
+            }
+          ],
+          "weight": 45,
+          "tactics": "Nutzt Wucht und Schutzbruch gegen gepanzerte Ziele.",
+          "priority": [
+            "ruestungsbrecher",
+            "wuchtangriff",
+            "defensive_haltung"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-005-WUCHT",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Söldnerspeer",
+          "weapons": [
+            {
+              "label": "Speer",
+              "weight": 10,
+              "primaryItemId": "speer",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 10,
+          "tactics": "Verteidigt Engstellen, nutzt vorhandene Stangentechnik.",
+          "priority": [
+            "gezielter_angriff",
+            "defensive_haltung",
+            "waffentechnik"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-005-SPEER",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Söldnerschütze",
+          "weapons": [
+            {
+              "label": "Armbrust",
+              "weight": 5,
+              "primaryItemId": "armbrust",
+              "hands": 2,
+              "binding": "verified"
+            }
+          ],
+          "weight": 5,
+          "tactics": "Hält Schusslinie und nutzt kompatible Spezialmunition.",
+          "priority": [
+            "spezialmunition",
+            "gezielter_angriff",
+            "normaler_fernschuss"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-005-SCHUETZE",
+          "approval": "candidate_variant; family approved"
+        }
+      ],
+      "encounter": [
+        "gildenring",
+        "hafen",
+        "kronhuegel",
+        "karawane",
+        "anwesen"
+      ],
+      "extraRules": [
+        "+2 Initiative; +2 Furchtwiderstand; Opportunist; Bestechung",
+        "Heiltrank unter 40%; Auftragsbindung"
+      ],
+      "specialAmmo": {
+        "policy": "nativeSpecialArrow",
+        "chancePct": 100,
+        "countRange": [
+          1,
+          3
+        ],
+        "proposed": true
+      }
+    },
+    {
+      "id": "NPC-006",
+      "name": "Ritter",
+      "tier": "normal",
+      "baseLevel": 1,
+      "attributes": {
+        "STR": 16,
+        "GES": 12,
+        "KON": 16,
+        "INT": 10,
+        "WEI": 12,
+        "CHA": 14
+      },
+      "hp": 22,
+      "mana": 0,
+      "move": 2,
+      "armor": [
+        {
+          "itemId": "plattenpanzer",
+          "weight": 70,
+          "availabilityGate": "level"
+        },
+        {
+          "itemId": "kettenhemd",
+          "weight": 30
+        }
+      ],
+      "conditionalGear": [
+        {
+          "itemId": "holzschild",
+          "chancePct": 80,
+          "condition": "oneHandAndShieldCompatible",
+          "quantity": 1
+        },
+        {
+          "itemId": "heiltrank",
+          "chancePct": 25,
+          "condition": "always",
+          "quantity": 1
+        },
+        {
+          "itemId": "wetzstein",
+          "chancePct": 10,
+          "condition": "always",
+          "quantity": 1
+        }
+      ],
+      "loot": {
+        "money": "Silber bis Gold",
+        "carried": [
+          "weapon",
+          "armor",
+          "shield",
+          "unusedConsumables",
+          "tools"
+        ],
+        "weaponQuality": "gut bis selten",
+        "other": "Wappen/Siegelringe/Schlüssel/Befehle/Briefe; keine Todesbeute bei Duell."
+      },
+      "variants": [
+        {
+          "name": "Schildritter",
+          "weapons": [
+            {
+              "label": "Langschwert",
+              "weight": 35,
+              "primaryItemId": "langschwert",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 35,
+          "tactics": "Schützt Verbündete, Schildwall und Parade vor Konter.",
+          "priority": [
+            "schildwall",
+            "meisterparade",
+            "riposte",
+            "zweiter_atem"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-006-SCHILD",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Schwerer Ritter",
+          "weapons": [
+            {
+              "label": "Zweihänder",
+              "weight": 20,
+              "primaryItemId": null,
+              "hands": 2,
+              "binding": "pending",
+              "reason": "Keine reguläre Zweihänder-ID.",
+              "proposedExistingItemId": "langschwert"
+            },
+            {
+              "label": "Kriegshammer",
+              "weight": 15,
+              "primaryItemId": "hammer",
+              "hands": 2,
+              "binding": "verified"
+            }
+          ],
+          "weight": 35,
+          "tactics": "Bricht Schutz und führt kraftvolle Hiebe aus.",
+          "priority": [
+            "ruestungsbrecher",
+            "kraftvoller_hieb",
+            "zweiter_atem"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-006-SCHWER",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Lanzenritter",
+          "weapons": [
+            {
+              "label": "Hellebarde",
+              "weight": 10,
+              "primaryItemId": null,
+              "hands": 2,
+              "binding": "pending",
+              "reason": "Keine reguläre Hellebarde.",
+              "proposedExistingItemId": "speer"
+            },
+            {
+              "label": "Lanze",
+              "weight": 10,
+              "primaryItemId": null,
+              "hands": 2,
+              "binding": "pending",
+              "reason": "Nur besondere IX-F07-Lanze gefunden; nicht als Normalbeute verwenden.",
+              "proposedExistingItemId": "speer"
+            }
+          ],
+          "weight": 20,
+          "tactics": "Reichweitenkontrolle und Sturmangriff, nie legendäre Lanze erzwingen.",
+          "priority": [
+            "sturmangriff",
+            "kraftvoller_hieb",
+            "meisterparade"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-006-LANZE",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Duellritter",
+          "weapons": [
+            {
+              "label": "Streitkolben",
+              "weight": 10,
+              "primaryItemId": null,
+              "hands": 1,
+              "binding": "pending",
+              "reason": "Kein regulärer Streitkolben.",
+              "proposedExistingItemId": "hammer"
+            }
+          ],
+          "weight": 10,
+          "tactics": "Pariert und kontert, akzeptiert Kapitulation je Kodex.",
+          "priority": [
+            "meisterparade",
+            "riposte",
+            "entwaffnen"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-006-DUELL",
+          "approval": "candidate_variant; family approved"
+        }
+      ],
+      "minLevel": 5,
+      "encounter": [
+        "kronhuegel",
+        "stadtmauer",
+        "kaserne",
+        "turnier",
+        "adel"
+      ],
+      "extraRules": [
+        "Vergeltungseid: tödlicher Verursacher höchste Aggro bei überlebenden verbündeten Rittern",
+        "Bis zu drei Waffenfähigkeiten; Zweiter Atem einmalig <30%, 1W10+Level als Aktion"
+      ]
+    },
+    {
+      "id": "NPC-007",
+      "name": "Meuchler",
+      "tier": "normal",
+      "baseLevel": 1,
+      "attributes": {
+        "STR": 10,
+        "GES": 18,
+        "KON": 10,
+        "INT": 14,
+        "WEI": 14,
+        "CHA": 10
+      },
+      "hp": 14,
+      "mana": 0,
+      "move": 3,
+      "armor": [
+        {
+          "itemId": "lederwams",
+          "weight": 70,
+          "proposed": true
+        },
+        {
+          "itemId": "schattenleder",
+          "weight": 30,
+          "proposed": true
+        }
+      ],
+      "conditionalGear": [
+        {
+          "itemId": "giftphiole",
+          "chancePct": 50,
+          "condition": "always",
+          "quantity": 1,
+          "mode": "nativeCoatIfSupported"
+        },
+        {
+          "label": "Rauchbombe",
+          "chancePct": 35,
+          "condition": "always",
+          "binding": "pending",
+          "reason": "Keine reguläre Item-ID für Rauchbombe.",
+          "proposedExistingItemId": null
+        },
+        {
+          "label": "Blendpulver",
+          "chancePct": 20,
+          "condition": "always",
+          "binding": "pending",
+          "reason": "Keine normale Item-ID für Blendpulver.",
+          "proposedExistingItemId": null
+        },
+        {
+          "itemId": "heiltrank",
+          "chancePct": 10,
+          "condition": "always",
+          "quantity": 1
+        }
+      ],
+      "loot": {
+        "money": "Kupfer bis Gold",
+        "carried": [
+          "weapon",
+          "offhand",
+          "armor",
+          "unusedConsumables",
+          "ammo"
+        ],
+        "other": "Auftragsbrief, Versteckschlüssel, Hinweise Stille Klinge."
+      },
+      "variants": [
+        {
+          "name": "Klingenmeuchler",
+          "weapons": [
+            {
+              "label": "Zwei Dolche",
+              "weight": 35,
+              "primaryItemId": "dolch",
+              "hands": 1,
+              "binding": "verified",
+              "offhandItemId": "dolch"
+            },
+            {
+              "label": "Dolch",
+              "weight": 25,
+              "primaryItemId": "dolch",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 60,
+          "tactics": "Tarnung, Rückenangriff und Doppelstich nur mit passenden Waffen.",
+          "priority": [
+            "meuchelstich",
+            "doppelstich",
+            "blutender_schnitt",
+            "schattenrueckzug"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-007-KLINGE",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Giftmeuchler",
+          "weapons": [
+            {
+              "label": "Kurzschwert",
+              "weight": 15,
+              "primaryItemId": "kurzschwert",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 15,
+          "tactics": "Waffengift vorbereiten wenn vorhanden, Zustandsziel.",
+          "priority": [
+            "gift_auftragen",
+            "sehnenschnitt",
+            "blutender_schnitt",
+            "tarnung"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-007-GIFT",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Fernkampfmeuchler",
+          "weapons": [
+            {
+              "label": "Handarmbrust",
+              "weight": 10,
+              "primaryItemId": null,
+              "hands": 2,
+              "binding": "pending",
+              "reason": "Keine reguläre Handarmbrust.",
+              "proposedExistingItemId": "armbrust"
+            }
+          ],
+          "weight": 10,
+          "tactics": "Feuert aus Deckung mit kompatibler Spezialmunition.",
+          "priority": [
+            "spezialmunition",
+            "normaler_fernschuss",
+            "schattenrueckzug"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-007-FERN",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Schleicher",
+          "weapons": [
+            {
+              "label": "Wurfmesser",
+              "weight": 15,
+              "primaryItemId": null,
+              "hands": 1,
+              "binding": "pending",
+              "reason": "Keine reguläre verbrauchbare Wurfmesser-ID.",
+              "proposedExistingItemId": "dolch"
+            }
+          ],
+          "weight": 15,
+          "tactics": "Nutzt Sichtunterbrechung, erneut tarnen; Flucht mit Rauch wenn vorhanden.",
+          "priority": [
+            "tarnung",
+            "rauchbombe",
+            "wurfmesser",
+            "schattenrueckzug"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-007-SCHLEICH",
+          "approval": "candidate_variant; family approved"
+        }
+      ],
+      "minLevel": 4,
+      "encounter": [
+        "gosse",
+        "gildenring",
+        "daecher",
+        "kanalisation",
+        "adel"
+      ],
+      "extraRules": [
+        "Garantierter Krit bei erfolgreichem Nahkampftreffer in Rücken; Trefferprobe bleibt, keine Krit-Multiplikatorstapelung",
+        "Krit 19/20, Ausweichen +15%, Flucht <25%, Meuchelstich einmalig nur unentdeckt"
+      ],
+      "specialAmmo": {
+        "policy": "nativeSpecialArrow",
+        "chancePct": 40,
+        "countRange": [
+          1,
+          3
+        ],
+        "proposedQuantity": true
+      }
+    },
+    {
+      "id": "NPC-008",
+      "name": "Berserker",
+      "tier": "normal",
+      "baseLevel": 1,
+      "attributes": {
+        "STR": 18,
+        "GES": 10,
+        "KON": 16,
+        "INT": 8,
+        "WEI": 8,
+        "CHA": 10
+      },
+      "hp": 24,
+      "mana": 0,
+      "move": 3,
+      "armor": [
+        {
+          "itemId": null,
+          "weight": 45
+        },
+        {
+          "itemId": "lederwams",
+          "weight": 45
+        },
+        {
+          "itemId": "kettenhemd",
+          "weight": 10
+        }
+      ],
+      "conditionalGear": [
+        {
+          "label": "Kraftsteigernder Trank",
+          "chancePct": 10,
+          "condition": "always",
+          "binding": "pending",
+          "reason": "Kein allgemein regulärer Stärke-Trank bestätigt; keine freie Ersatzwirkung.",
+          "proposedExistingItemId": null
+        }
+      ],
+      "loot": {
+        "money": "Kupfer bis Silber",
+        "carried": [
+          "weapon",
+          "offhand",
+          "armor",
+          "unusedConsumables"
+        ],
+        "other": "Abzeichen/Trophäen, evtl. Technikhinweise."
+      },
+      "variants": [
+        {
+          "name": "Axtberserker",
+          "weapons": [
+            {
+              "label": "Zweihandaxt",
+              "weight": 35,
+              "primaryItemId": null,
+              "hands": 2,
+              "binding": "pending",
+              "reason": "Keine separate Zweihandaxt; streitaxt ist vorhandene Axtbasis.",
+              "proposedExistingItemId": "streitaxt"
+            }
+          ],
+          "weight": 35,
+          "tactics": "Blutungen und Flächenangriff, höchste Aggro.",
+          "priority": [
+            "zerreissender_hieb",
+            "wirbelangriff",
+            "sturmangriff"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-008-AXT",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Hammerberserker",
+          "weapons": [
+            {
+              "label": "Zweihammer",
+              "weight": 25,
+              "primaryItemId": "hammer",
+              "hands": 2,
+              "binding": "verified"
+            },
+            {
+              "label": "Schwerer Knüppel",
+              "weight": 10,
+              "primaryItemId": null,
+              "hands": 2,
+              "binding": "pending",
+              "reason": "Keine reguläre schwere Knüppel-ID.",
+              "proposedExistingItemId": "hammer"
+            }
+          ],
+          "weight": 35,
+          "tactics": "Betäuben/erschüttern, hohes Wuchtziel.",
+          "priority": [
+            "erschuetterung",
+            "brutaler_hieb",
+            "kriegsschrei"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-008-HAMMER",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Blutberserker",
+          "weapons": [
+            {
+              "label": "Zweihänder",
+              "weight": 15,
+              "primaryItemId": null,
+              "hands": 2,
+              "binding": "pending",
+              "reason": "Kein regulärer Zweihänder.",
+              "proposedExistingItemId": "langschwert"
+            },
+            {
+              "label": "Zwei Einhandäxte",
+              "weight": 15,
+              "primaryItemId": "streitaxt",
+              "hands": 1,
+              "binding": "verified",
+              "offhandItemId": "streitaxt"
+            }
+          ],
+          "weight": 30,
+          "tactics": "Nutzt Raserei, schnelle Angriffe ohne zusätzliche unbestätigte Aktion.",
+          "priority": [
+            "zerreissender_hieb",
+            "brutaler_hieb",
+            "wirbelangriff"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-008-BLUT",
+          "approval": "candidate_variant; family approved"
+        }
+      ],
+      "minLevel": 4,
+      "encounter": [
+        "kampfgrube",
+        "soeldner",
+        "ork_horde",
+        "kriegskult"
+      ],
+      "extraRules": [
+        "Raserei >75% 0; <=75% +15%; <=50% +30%/-1RK; <=25% +50%/-2RK/+1 Bewegung; ersetzen einander",
+        "Killbonus +15% zwei Runden, nicht stapelbar; 30% Zustandsresistenz Betäubung/Verlangsamung"
+      ]
+    },
+    {
+      "id": "NPC-009",
+      "name": "Pirat",
+      "tier": "normal",
+      "baseLevel": 1,
+      "attributes": {
+        "STR": 12,
+        "GES": 14,
+        "KON": 12,
+        "INT": 10,
+        "WEI": 12,
+        "CHA": 12
+      },
+      "hp": 15,
+      "mana": 0,
+      "move": 3,
+      "armor": [
+        {
+          "itemId": null,
+          "weight": 50,
+          "proposed": true
+        },
+        {
+          "itemId": "lederwams",
+          "weight": 50,
+          "proposed": true
+        }
+      ],
+      "conditionalGear": [
+        {
+          "itemId": "pistole",
+          "chancePct": 15,
+          "condition": "meleePrimary",
+          "quantity": 1,
+          "slot": "backup"
+        },
+        {
+          "label": "Wurfmesser",
+          "chancePct": 20,
+          "condition": "always",
+          "binding": "pending",
+          "reason": "Keine normale Wurfmesser-ID.",
+          "proposedExistingItemId": null
+        },
+        {
+          "label": "Rumflasche",
+          "chancePct": 25,
+          "condition": "always",
+          "binding": "pending",
+          "reason": "Keine reguläre Rum-ID.",
+          "proposedExistingItemId": null
+        },
+        {
+          "label": "Enterhaken",
+          "chancePct": 15,
+          "condition": "always",
+          "binding": "pending",
+          "reason": "Kletterhaken ist Werkzeug, nicht bestätigte Zugwaffe.",
+          "proposedExistingItemId": "kletterhaken"
+        },
+        {
+          "label": "Blendpulver",
+          "chancePct": 15,
+          "condition": "always",
+          "binding": "pending",
+          "reason": "Keine normale Blendpulver-ID.",
+          "proposedExistingItemId": null
+        }
+      ],
+      "loot": {
+        "money": "Kupfer/Silber/gelegentlich Gold",
+        "carried": [
+          "weapon",
+          "backup",
+          "armor",
+          "unusedConsumables",
+          "ammo"
+        ],
+        "other": "Persistente Schlüssel, Frachtpapiere/Schmugglerliste, selten Schatzkarte; Proviant."
+      },
+      "variants": [
+        {
+          "name": "Enterpirat",
+          "weapons": [
+            {
+              "label": "Entersäbel",
+              "weight": 30,
+              "primaryItemId": null,
+              "hands": 1,
+              "binding": "pending",
+              "reason": "Kein regulärer Entersäbel.",
+              "proposedExistingItemId": "kurzschwert"
+            },
+            {
+              "label": "Kurzschwert",
+              "weight": 20,
+              "primaryItemId": "kurzschwert",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 50,
+          "tactics": "Entern/Schubsen an Stegen, nutzt Waffenwechsel.",
+          "priority": [
+            "saebelhieb",
+            "dreckiger_tritt",
+            "pistolenschuss"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-009-ENTER",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Piratenschütze",
+          "weapons": [
+            {
+              "label": "Pistole",
+              "weight": 10,
+              "primaryItemId": "pistole",
+              "hands": 1,
+              "binding": "verified"
+            },
+            {
+              "label": "Armbrust",
+              "weight": 10,
+              "primaryItemId": "armbrust",
+              "hands": 2,
+              "binding": "verified"
+            }
+          ],
+          "weight": 20,
+          "tactics": "Erhöhte Schussposition/kompatible Munition.",
+          "priority": [
+            "spezialmunition",
+            "normaler_fernschuss"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-009-SCHUETZE",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Deckschläger",
+          "weapons": [
+            {
+              "label": "Enteraxt",
+              "weight": 15,
+              "primaryItemId": "streitaxt",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 15,
+          "tactics": "Enteraxt als kosmetische Benennung der vorhandenen Streitaxt; Umgebungsobjekte.",
+          "priority": [
+            "dreckiger_tritt",
+            "saebelhieb",
+            "enterhaken"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "mappingNote": "Kein separater Enteraxt-Def; keine zusätzlichen Waffenwerte.",
+          "id": "NPC-009-DECK",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Seeschurke",
+          "weapons": [
+            {
+              "label": "Dolch",
+              "weight": 15,
+              "primaryItemId": "dolch",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 15,
+          "tactics": "Wurfwaffen wenn verfügbar, Blendung, Flanken.",
+          "priority": [
+            "blendpulver",
+            "wurfmesser",
+            "dreckiger_tritt"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-009-SCHURKE",
+          "approval": "candidate_variant; family approved"
+        }
+      ],
+      "minLevel": 2,
+      "encounter": [
+        "hafen",
+        "schiff",
+        "schmugglerversteck",
+        "piratenlager"
+      ],
+      "extraRules": [
+        "Pistolengruß einmalig bei erster geeigneter sichtbarer Bewegung, geladen, Sichtlinie, Trefferprobe, Munition; danach Nahkampf",
+        "Kapitän lebend +1 RK; Moral sinkt bei Tod; Seefest +2; Schiff/Hafen +1 Angriff"
+      ],
+      "specialAmmo": {
+        "policy": "compatibleArrowOrRunicBullet",
+        "chancePct": 25,
+        "countRange": [
+          1,
+          3
+        ],
+        "proposedQuantity": true
+      }
+    },
+    {
+      "id": "NPC-010",
+      "name": "Paladin",
+      "tier": "normal",
+      "baseLevel": 1,
+      "attributes": {
+        "STR": 14,
+        "GES": 10,
+        "KON": 14,
+        "INT": 10,
+        "WEI": 16,
+        "CHA": 14
+      },
+      "hp": 20,
+      "mana": 12,
+      "move": 2,
+      "armor": [
+        {
+          "itemId": "plattenpanzer",
+          "weight": 60,
+          "availabilityGate": "level"
+        },
+        {
+          "itemId": "kettenhemd",
+          "weight": 40
+        }
+      ],
+      "conditionalGear": [
+        {
+          "itemId": "holzschild",
+          "chancePct": 85,
+          "condition": "oneHandAndShieldCompatible",
+          "quantity": 1
+        },
+        {
+          "itemId": "weihwasser",
+          "chancePct": 50,
+          "condition": "always",
+          "quantity": 1
+        },
+        {
+          "itemId": "symbol",
+          "chancePct": 100,
+          "condition": "always",
+          "quantity": 1,
+          "slot": "focus"
+        },
+        {
+          "itemId": "heiltrank",
+          "chancePct": 20,
+          "condition": "always",
+          "quantity": 1
+        },
+        {
+          "itemId": "manatrank",
+          "chancePct": 15,
+          "condition": "always",
+          "quantity": 1
+        }
+      ],
+      "loot": {
+        "money": "Silber bis Gold",
+        "carried": [
+          "weapon",
+          "armor",
+          "shield",
+          "focus",
+          "unusedConsumables"
+        ],
+        "echo": {
+          "chancePct": 3,
+          "tagAny": [
+            "licht",
+            "heilig"
+          ],
+          "oncePerEnemy": true
+        },
+        "other": "Schriften/Tempelschlüssel und Hinweise bei passender Quest."
+      },
+      "variants": [
+        {
+          "name": "Lichtstreiter",
+          "weapons": [
+            {
+              "label": "Langschwert",
+              "weight": 30,
+              "primaryItemId": "langschwert",
+              "hands": 1,
+              "binding": "verified"
+            },
+            {
+              "label": "Zweihänder",
+              "weight": 15,
+              "primaryItemId": null,
+              "hands": 2,
+              "binding": "pending",
+              "reason": "Kein regulärer Zweihänder.",
+              "proposedExistingItemId": "langschwert"
+            }
+          ],
+          "weight": 45,
+          "tactics": "Lichtoffensive mit Manareserve, schützt bei Bedarf.",
+          "priority": [
+            "segensklinge",
+            "heiligfeuer_if_legal",
+            "waffenparade",
+            "handauflegung"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "spellRoles": [
+            "holyWeapon",
+            "lightDamage",
+            "heal"
+          ],
+          "id": "NPC-010-LICHT",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Tempelwächter",
+          "weapons": [
+            {
+              "label": "Speer",
+              "weight": 10,
+              "primaryItemId": "speer",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 10,
+          "tactics": "Schutz von Zielperson, defensive Reaktionen.",
+          "priority": [
+            "goettlicher_schild",
+            "schutzsegen",
+            "schildstoss",
+            "waffenparade"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "spellRoles": [
+            "shield",
+            "guard",
+            "heal"
+          ],
+          "id": "NPC-010-TEMPEL",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Exorzist",
+          "weapons": [
+            {
+              "label": "Kriegshammer",
+              "weight": 20,
+              "primaryItemId": "hammer",
+              "hands": 2,
+              "binding": "verified"
+            }
+          ],
+          "weight": 20,
+          "tactics": "Bannung geeigneter Übernatürlicher, Reinigung, Lichtschaden.",
+          "priority": [
+            "exorzismus",
+            "reinigung",
+            "heiligfeuer_if_legal"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "spellRoles": [
+            "banish",
+            "cleanse",
+            "lightDamage"
+          ],
+          "id": "NPC-010-EXORZIST",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Heiliger Hüter",
+          "weapons": [
+            {
+              "label": "Streitkolben",
+              "weight": 25,
+              "primaryItemId": null,
+              "hands": 1,
+              "binding": "pending",
+              "reason": "Keine reguläre Streitkolben-ID.",
+              "proposedExistingItemId": "hammer"
+            }
+          ],
+          "weight": 25,
+          "tactics": "Heilt und schützt Verbündete, Mana sparen.",
+          "priority": [
+            "handauflegung",
+            "reinigung",
+            "schutzsegen",
+            "letztes_gebet"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "spellRoles": [
+            "heal",
+            "cleanse",
+            "guard"
+          ],
+          "id": "NPC-010-HUETER",
+          "approval": "candidate_variant; family approved"
+        }
+      ],
+      "minLevel": 5,
+      "encounter": [
+        "tempel",
+        "heiligtum",
+        "kloster",
+        "pilgerweg"
+      ],
+      "extraRules": [
+        "Opferbereitschaft 30%, benachbarter Verbündeter, 50% Schadensübernahme, max 1/Runde, keine Rekursion",
+        "Letztes Gebet 1W8+Level einmalig <25% als Aktion; echte 12 Götter; WEI Zauber"
+      ],
+      "nativeSpellCandidates": {
+        "holyWeapon": {
+          "coreId": "segensklinge",
+          "kind": "coat"
+        },
+        "heal": {
+          "coreId": "heiligeslicht",
+          "kind": "heal"
+        },
+        "lightDamage": {
+          "coreId": "heiligfeuer",
+          "kind": "dmg",
+          "condition": "fusionLegallyAvailable"
+        },
+        "shield": {
+          "coreId": "arkanschild",
+          "kind": "shield",
+          "condition": "candidate arcane shield, divine equivalence not confirmed"
+        },
+        "guard": {
+          "binding": "pending"
+        },
+        "banish": {
+          "binding": "pending"
+        },
+        "cleanse": {
+          "binding": "pending"
+        }
+      }
+    },
+    {
+      "id": "NPC-011",
+      "name": "Speerkämpfer",
+      "tier": "normal",
+      "baseLevel": 1,
+      "attributes": {
+        "STR": 14,
+        "GES": 14,
+        "KON": 12,
+        "INT": 10,
+        "WEI": 12,
+        "CHA": 10
+      },
+      "hp": 16,
+      "mana": 0,
+      "move": 2,
+      "armor": [
+        {
+          "itemId": "lederwams",
+          "weight": 50
+        },
+        {
+          "itemId": "kettenhemd",
+          "weight": 40
+        },
+        {
+          "itemId": "plattenpanzer",
+          "weight": 10,
+          "availabilityGate": "level"
+        }
+      ],
+      "conditionalGear": [
+        {
+          "itemId": "holzschild",
+          "chancePct": 40,
+          "condition": "oneHandAndShieldCompatible",
+          "quantity": 1
+        },
+        {
+          "itemId": "dolch",
+          "chancePct": 20,
+          "condition": "always",
+          "quantity": 1,
+          "slot": "backup"
+        }
+      ],
+      "loot": {
+        "money": "Kupfer bis Silber",
+        "carried": [
+          "weapon",
+          "armor",
+          "shield",
+          "backup",
+          "unusedThrowables"
+        ],
+        "other": "Abzeichen/Befehle/Technikhinweise."
+      },
+      "variants": [
+        {
+          "name": "Schildspeerkämpfer",
+          "weapons": [
+            {
+              "label": "Speer",
+              "weight": 20,
+              "primaryItemId": "speer",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 20,
+          "tactics": "Reichweite und Formation; Schild nur wenn kompatibel.",
+          "priority": [
+            "speerbarriere",
+            "abwehrstoss",
+            "distanzstoss"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-011-SCHILD",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Pikenträger",
+          "weapons": [
+            {
+              "label": "Langspeer",
+              "weight": 25,
+              "primaryItemId": null,
+              "hands": 2,
+              "binding": "pending",
+              "reason": "Keine reguläre Langspeer-ID.",
+              "proposedExistingItemId": "speer"
+            },
+            {
+              "label": "Pike",
+              "weight": 10,
+              "primaryItemId": null,
+              "hands": 2,
+              "binding": "pending",
+              "reason": "Keine reguläre Pike-ID.",
+              "proposedExistingItemId": "speer"
+            }
+          ],
+          "weight": 35,
+          "tactics": "Kontrolliert Engstellen; vorbereitete Barriere.",
+          "priority": [
+            "speerbarriere",
+            "abwehrstoss",
+            "gezielter_stoss"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-011-PIKE",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Hellebardier",
+          "weapons": [
+            {
+              "label": "Hellebarde",
+              "weight": 20,
+              "primaryItemId": null,
+              "hands": 2,
+              "binding": "pending",
+              "reason": "Keine reguläre Hellebarde.",
+              "proposedExistingItemId": "speer"
+            },
+            {
+              "label": "Kriegsgabel",
+              "weight": 5,
+              "primaryItemId": null,
+              "hands": 2,
+              "binding": "pending",
+              "reason": "Keine reguläre Kriegsgabel.",
+              "proposedExistingItemId": "speer"
+            }
+          ],
+          "weight": 25,
+          "tactics": "Rundschlag und Distanzkontrolle nur passend zur Waffe.",
+          "priority": [
+            "rundschlag",
+            "niederringen",
+            "durchbohren"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-011-HELLEBARDE",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Speerwerfer",
+          "weapons": [
+            {
+              "label": "Speer",
+              "weight": 20,
+              "primaryItemId": "speer",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 20,
+          "tactics": "Wurf nur mit tatsächlich vorhandenem Zusatzspeer; anschließend Nahkampf.",
+          "priority": [
+            "speerwurf",
+            "distanzstoss",
+            "gezielter_stoss"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "extraGear": [
+            {
+              "itemId": "speer",
+              "chancePct": 100,
+              "condition": "always",
+              "quantity": 1,
+              "slot": "throwable",
+              "mode": "pendingNativeThrow"
+            }
+          ],
+          "id": "NPC-011-WURF",
+          "approval": "candidate_variant; family approved"
+        }
+      ],
+      "minLevel": 2,
+      "encounter": [
+        "stadtmauer",
+        "kaserne",
+        "stadttor",
+        "karawane",
+        "jagd"
+      ],
+      "extraRules": [
+        "Fester Stand: frontal immun gegen Schubser/Sturmangriff-Verschiebung; Schaden bleibt; Flanke/Rücken +2 Widerstand; bei Entwaffnung/Niederwerfen/Betäubung aus; Magie nach vorhandenen Regeln",
+        "Speerbarriere 1/Runde, +50% bei >=2 Felder Annäherung, Treffer stoppt Bewegung außer geschützt",
+        "Speerwerfer 20% aller Gegner tragen Zusatzspeer: repartitioniert bestätigten Speeranteil 40%"
+      ]
+    },
+    {
+      "id": "NPC-012",
+      "name": "Duellant",
+      "tier": "normal",
+      "baseLevel": 1,
+      "attributes": {
+        "STR": 10,
+        "GES": 18,
+        "KON": 12,
+        "INT": 12,
+        "WEI": 14,
+        "CHA": 14
+      },
+      "hp": 16,
+      "mana": 0,
+      "move": 3,
+      "armor": [
+        {
+          "itemId": null,
+          "weight": 40,
+          "proposed": true
+        },
+        {
+          "itemId": "lederwams",
+          "weight": 50
+        },
+        {
+          "itemId": "kettenhemd",
+          "weight": 10
+        }
+      ],
+      "conditionalGear": [
+        {
+          "label": "Parierdolch",
+          "chancePct": 25,
+          "condition": "compatibleFreeOffhand",
+          "binding": "pending",
+          "reason": "Rostiger Dolch existiert, aber keine reguläre Parierdolch-Def oder automatische Parierwirkung.",
+          "proposedExistingItemId": "dolch"
+        },
+        {
+          "itemId": "holzschild",
+          "chancePct": 20,
+          "condition": "oneHandAndShieldCompatible",
+          "quantity": 1
+        },
+        {
+          "itemId": "heiltrank",
+          "chancePct": 15,
+          "condition": "always",
+          "quantity": 1
+        }
+      ],
+      "loot": {
+        "money": "Silber/gelegentlich Gold",
+        "carried": [
+          "weapon",
+          "offhand",
+          "armor",
+          "shield",
+          "unusedConsumables"
+        ],
+        "other": "Wappen/Siegel/Duellurkunde/Herausforderung/Technikhinweise; nichttödliche Duellregeln."
+      },
+      "variants": [
+        {
+          "name": "Fechtmeister",
+          "weapons": [
+            {
+              "label": "Rapier",
+              "weight": 35,
+              "primaryItemId": null,
+              "hands": 1,
+              "binding": "pending",
+              "reason": "Keine reguläre Rapier-ID.",
+              "proposedExistingItemId": "kurzschwert"
+            }
+          ],
+          "weight": 35,
+          "tactics": "Finte, Präzisionsstich, beobachtet Duellziel.",
+          "priority": [
+            "finte",
+            "praezisionsstich",
+            "riposte",
+            "meisterparade"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-012-FECHT",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Schwertmeister",
+          "weapons": [
+            {
+              "label": "Langschwert",
+              "weight": 25,
+              "primaryItemId": "langschwert",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 25,
+          "tactics": "Kontrollierte Waffenparade und Entwaffnen.",
+          "priority": [
+            "meisterparade",
+            "riposte",
+            "entwaffnen"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-012-SCHWERT",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Klingentänzer",
+          "weapons": [
+            {
+              "label": "Säbel",
+              "weight": 20,
+              "primaryItemId": null,
+              "hands": 1,
+              "binding": "pending",
+              "reason": "Keine reguläre Säbel-ID.",
+              "proposedExistingItemId": "kurzschwert"
+            },
+            {
+              "label": "Kurzschwert",
+              "weight": 15,
+              "primaryItemId": "kurzschwert",
+              "hands": 1,
+              "binding": "verified"
+            }
+          ],
+          "weight": 35,
+          "tactics": "Ausfallschritt und optionaler kostenloser Rückwärtsschritt.",
+          "priority": [
+            "ausfallschritt",
+            "doppelfinte",
+            "praezisionsstich"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-012-TANZ",
+          "approval": "candidate_variant; family approved"
+        },
+        {
+          "name": "Doppelklingenfechter",
+          "weapons": [
+            {
+              "label": "Zwei Dolche",
+              "weight": 5,
+              "primaryItemId": "dolch",
+              "hands": 1,
+              "binding": "verified",
+              "offhandItemId": "dolch"
+            }
+          ],
+          "weight": 5,
+          "tactics": "Schnelle Angriffe und Parierreaktion, kein drittes Handitem.",
+          "priority": [
+            "doppelfinte",
+            "riposte",
+            "finte"
+          ],
+          "opening": "",
+          "lootDetail": "",
+          "id": "NPC-012-DOPPEL",
+          "approval": "candidate_variant; family approved"
+        }
+      ],
+      "minLevel": 4,
+      "encounter": [
+        "kronhuegel",
+        "gildenring",
+        "fechtschule",
+        "turnier",
+        "adel"
+      ],
+      "extraRules": [
+        "Rückwärtsschritt nach jedem zweiten Angriff, 1 legales Feld ohne Gelegenheitsangriff und ohne Aktionskosten; ersetzt CD2; Zählung Doppelfinte/Reaktionen vor Host-Integration klären",
+        "Beobachtung Runde1 0, Runde2 +1 Angriff, Runde3 +1 Angriff/+1 RK, ab Runde4 +2 Angriff/+1 RK; Zielwechsel Reset, Betäubung/Blendung pausiert",
+        "Krit 19/20, Ausweichen +15%, genau 1 benachbarter Feind +1 RK; Konterinstinkt 25%, max1/Runde mit Riposte geteilt"
+      ]
+    }
+  ]
+}

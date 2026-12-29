@@ -1797,6 +1797,9 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 .vk .vk-pic{flex:none;width:58px;height:58px;margin:0}.vk .vk-card .vk-x,.vk .vk-area .vk-x{right:-2px;top:-3px;width:40px;height:40px;margin:0;padding:0;border:0;box-shadow:none;background:none;font-size:19px}
 .vk .vk-act{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:2px 6px;margin-top:6px}.vk .vk-act p{flex:1 1 120px;margin:0}.vk .vk-act p:has(+.vk-b+.vk-b){flex-basis:100%}.vk .vk-rooms{align-items:center;gap:4px 5px;margin:6px 0 0}.vk .vk-now{gap:6px}.vk .vk-now .vk-bang{width:15px;height:15px;font-size:11px}.vk .vk-note{margin:0;font-size:12px}
 @media (prefers-reduced-motion:reduce){.vk-plane.fly{transition:none}}
+/* NPC Encounter: Kampfrunen und Nullzone auf dem Feld */
+.npc-rune,.npc-runenfeld,.npc-null{position:absolute;pointer-events:none;z-index:2}.npc-rune{inset:0;width:100%;height:100%;fill:none;stroke:#fff6df;stroke-width:4;background:radial-gradient(closest-side,currentColor 10%,transparent);filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 5px currentColor)}.npc-runenfeld{inset:0;background:currentColor;opacity:.34}.npc-null{inset:0;background:#d3e2ec;opacity:.24}
+@media(prefers-reduced-motion:no-preference){.npc-rune{animation:npc-rune 1.6s ease-in-out infinite}@keyframes npc-rune{50%{opacity:.55}}}
 </style>
 </head>
 <body>
@@ -1876,6 +1879,10 @@ html body #app .vc-inline-item .row>button:only-child{margin-inline:auto}
 <script src="data/app/04f-spellcraft-auren.js" data-vc-release-source></script>
 <script src="data/app/04g-fusionszauber.js" data-vc-release-source></script>
 <script src="data/app/04h-hinterhalt.js" data-vc-release-source></script>
+<script src="data/app/04i-npc-ausruestung.js" data-vc-release-source></script>
+<script src="data/app/04j-npc-profile.js" data-vc-release-source></script>
+<script src="data/app/04k-npc-familien.js" data-vc-release-source></script>
+<script src="data/app/04l-npc-verhalten.js" data-vc-release-source></script>
 <script src="data/app/05-orte-darstellung.js" data-vc-release-source></script>
 <script src="data/app/06-nebengeschichten-raetsel.js" data-vc-release-source></script>
 <script src="data/app/07-systeme-klang.js" data-vc-release-source></script>

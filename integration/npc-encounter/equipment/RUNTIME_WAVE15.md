@@ -1,0 +1,17 @@
+# Welle 15 – Wurfwaffen und Reserve
+Autor 28.12.2026: „Ja“ zur ersten Option (Held und NPC können werfen und Nahkampf einsetzen, echte Gegenstandsinstanz verlässt Inventar und ist bei Treffer oder Fehlwurf bergbar). Vorgänger 79a9abf71e1abc9e04e73cb13dc68f9e168ed08b: 21/21 GitHub-CI grün. Keine Live-Freigabe.
+
+| ID | Schaden | Attribut | Nahkampf | Wurf | Hände |
+|---|---|---|---:|---:|---:|
+| wurfmesser | 1W4 | GES | 1 | 3 | 1 |
+| wurfaxt | 1W6 | STR | 1 | 3 | 1 |
+| wurfspeer | 1W8 | STR | 2 | 4 | 1 |
+
+- Einmalige Registrierung in IT mit vorhandenen Klinge/Wucht/Stange-Klassen und ursprünglichem Layout, Inventarwert und Tags. Weitere Wirtschafts-/Rezeptwerte bleiben Entwürfe. Drei neue eigenständige WebP 384×384 im selben Assetordner; native Bildzuordnung und Händlergate.
+- Hero: eigene reguläre Aktion „werfen“ in bestehendem Angriffsmenu. Native attack0 (Treffer, Krits, Schutz, Attribute, Status, Effekte); kein separater Schadensresolver. Reichweite und tatsächliche Sichtlinie bis zur anvisierten Zelle werden vor Ausführung geprüft. Bei Treffer, Miss oder Trugbild wird genau das UID-Objekt aus dem Rucksack entfernt. Nahkampf bleibt normale Attacke und behält Gegenstand. Schleichen, Aufladen, Duelle gesperrt. Kein weiterer Wurf desselben Gegenstands durch Folgeangriffe.
+- NPC: Nahkampf bei 1/2 Feldern, ansonsten native Wurfaktion; tatsächliche Würfel statt Legacy-Faust- oder Rollenwürfel. Nach Wurf vorhandene Wurfwaffe bevorzugen; andernfalls echte legale einhändige Nahkampfreserve ziehen (z.B. Schlagring/Dolch). Kein Gratis-Spawn, kein aktualisiertes Varianten-/Reservelotteriegewicht.
+- Persistent: npcGround hält Herkunft, UID, Position, Originaldaten und Runde. Hero kann eigene oder fremde tatsächlich am Boden liegende Waffe aus höchstens 1 Feld mit einer Aktion bergen, nur wenn Feld nicht von anderem Actor besetzt. UI zeigt Position und Icon auch außerhalb Bergereichweite; kein zweiter Gegenstand. Save/Load über bestehendes Encounter-JSON.
+- **Technische Arbeitsentscheidungen zur Abnahme:** Nahkampfreichweite wie native Waffenkategorien; Bergung kostet Aktion; Sieg gibt nicht geborgene eigene Wurfwaffen zurück, fremde Bodenwaffen nur über explizite Bergung vor Kampfende, nicht als zusätzlicher passiver Beutewurf; bei Flucht/Niederlage bleibt liegen, was nicht geborgen wurde. Kein Duellwurf, solange die Regeln des separaten Arena-Moduls offen sind. Kein automatischer Doppelwurf derselben UID durch Folgeangriff; Nahkampf-Echo unverändert. Mehrfachfeldziel: beste legal sichtbare Zelle in Reichweite, bei Gleichstand nächste.
+- Besitzprüfung gegen Heldeninventar, NPC-Ausrüstung und Fallen, verhindern doppelten Claim nach JSON-Roundtrip. Normale 35%-Ausrüstungsbeute bleibt unabhängig; keine automatische NPC-Projektilbeute.
+- Prüfungen: runtime-wave15.test.cjs (93 reale Hostchecks inklusive Treffer/Fehlwurf, Distanz, echter Mauer, Item-UID, Save-Roundtrip, Sieg-Rückgabe, fremde Bergung, Angriffs-Menü und Kampffeld-HTML); runtime-wave3.test.cjs auf tatsächliche Items migriert (84 Checks, alte Wurfmechanik nicht abgeschwächt, neu Nahkampf und Reserve); runtime-wave1 192 Checks, correction.contract 121 Checks. Bestehende CI-Suiten unverändert.
+- Offen: produktiver Spawn und vollständige Gruppe A/B, Browser-Abnahme der neuen Widgets, Erwerbs-/Rezeptgate, restliche 19 gesperrte IDs, Spezialmunition, Arena separat. Kein Merge oder Live ohne Autor.

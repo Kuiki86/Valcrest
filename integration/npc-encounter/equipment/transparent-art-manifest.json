@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "count": 15,
+  "assets": [
+    {
+      "id": "buckler",
+      "path": "assets/items/npc-equipment/item_buckler.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "65dee738590070385171ce381689e397173d7ffaec500fa88fe79dc8f29387b6",
+      "alpha": true
+    },
+    {
+      "id": "entersaebel",
+      "path": "assets/items/npc-equipment/item_entersaebel.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "27112e23ea10c1af6c90ad84e2c9053570a3fe0a1c83493dc700ed7e72e597ec",
+      "alpha": true
+    },
+    {
+      "id": "hellebarde",
+      "path": "assets/items/npc-equipment/item_hellebarde.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "ca4605fba952fe1ba38d665a947fda0346af3c87713a0f7152c0f9938140d557",
+      "alpha": true
+    },
+    {
+      "id": "holzknueppel",
+      "path": "assets/items/npc-equipment/item_holzknueppel.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "fa6f56e392bee1cd4c370245610ebbfd59bb23f13e5a1c61a433e729999fdc82",
+      "alpha": true
+    },
+    {
+      "id": "kriegsgabel",
+      "path": "assets/items/npc-equipment/item_kriegsgabel.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "5559add0c5b5782d6cfccbef4ff700d3abdaee950db52037d131b5b21c996c06",
+      "alpha": true
+    },
+    {
+      "id": "langspeer",
+      "path": "assets/items/npc-equipment/item_langspeer.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "f6903baf454d113b21550e85729c12b8ed08987f6ad04371feb6177d1b952e27",
+      "alpha": true
+    },
+    {
+      "id": "lanze",
+      "path": "assets/items/npc-equipment/item_lanze.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "17b0edf90d5d5e2314976f1292c6db10356a023d6de71c8ab7429c891b2211b5",
+      "alpha": true
+    },
+    {
+      "id": "pike",
+      "path": "assets/items/npc-equipment/item_pike.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "26d368960187c14b7ca808b3cf8b5b80019531e9344f3ac14e4dfbc02ddc8c35",
+      "alpha": true
+    },
+    {
+      "id": "rapier",
+      "path": "assets/items/npc-equipment/item_rapier.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "f2da37906f3edd40f5b542eb676c4ab1bb7523ffe0b3d457cc45aed395c4ca1f",
+      "alpha": true
+    },
+    {
+      "id": "saebel",
+      "path": "assets/items/npc-equipment/item_saebel.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "1a03b449133ce291e254dfc279699f0806735533d4ff1012262c81ae58a785bc",
+      "alpha": true
+    },
+    {
+      "id": "schlagring",
+      "path": "assets/items/npc-equipment/item_schlagring.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "8138f7bfe35317ddca7cec0443ce4eb15fd970b3d5ec05e6e1b88546e9553811",
+      "alpha": true
+    },
+    {
+      "id": "schwerer_knueppel",
+      "path": "assets/items/npc-equipment/item_schwerer_knueppel.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "da83614301ea58460e819b473e5a5190d67c6cf50c48e727b0eca5497464f805",
+      "alpha": true
+    },
+    {
+      "id": "streitkolben",
+      "path": "assets/items/npc-equipment/item_streitkolben.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "633c7d860fbaa61dc0b2882969f9df98ff351e4cc44aef38050dd2de1460c4fb",
+      "alpha": true
+    },
+    {
+      "id": "zweihaender",
+      "path": "assets/items/npc-equipment/item_zweihaender.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "5853bb385a53c6eb382bf73b83a07ead1624a624f97c985e096976fb0c8c308c",
+      "alpha": true
+    },
+    {
+      "id": "zweihandaxt",
+      "path": "assets/items/npc-equipment/item_zweihandaxt.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "e3406b5a39e9404f8c7335b7717dbde6ecb0dab08d572a0b0022e8e6c392555a",
+      "alpha": true
+    }
+  ],
+  "status": "author requested transparent correction; original item types retained, lighting harmonized"
+}

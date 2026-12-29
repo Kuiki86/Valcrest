@@ -1,4 +1,5 @@
 "use strict";
+require('./helpers/treffer.cjs');
 // Vertical Warfare: elevation rules (author decisions 08.12.2026) as module and in the real host combat code.
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const EV=require("../data/combat-elevation.js");

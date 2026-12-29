@@ -50,11 +50,11 @@ function schleichMerkt(c,e){if(e.cond?.stunned||e.cond?.frozen||e.scStasis)retur
 const sg0=n=>(n<0?'−':'+')+Math.abs(n);
 // Wege ohne Bewegungsgrenze; Felder neben Gegnern nur, wenn es keinen anderen Weg gibt
 function schleichWege(fx,fy,paths){const c=C(),best={[gk(fx,fy)]:0},q=[[fx,fy]],nah=(x,y)=>c.en.reduce((s,e)=>{if(e.hp<=0||e.x==null||gDistP(x,y,e)>1)return s;return s+(blickRuecken(e,x,y)?100:300)},0),flug=typeof spellcraftFormFlying==='function'&&spellcraftFormFlying();if(paths)paths[gk(fx,fy)]=[];
- while(q.length){q.sort((a,b)=>best[gk(...a)]-best[gk(...b)]);const[x,y]=q.shift();for(const[a,b]of gNb(x,y)){if(!gFree(a,b,'hero'))continue;const st=flug?{cost:1}:gStepCost([x,y],[a,b]);if(!st)continue;const k=best[gk(x,y)]+st.cost+nah(a,b),z=gk(a,b);if(best[z]!=null&&best[z]<=k)continue;best[z]=k;if(paths)paths[z]=[...paths[gk(x,y)],[a,b]];q.push([a,b])}}
+ while(q.length){q.sort((a,b)=>best[gk(...a)]-best[gk(...b)]);const[x,y]=q.shift();for(const[a,b]of gNb(x,y)){if(!gFree(a,b,'hero')||c.npcTraps?.some(t=>t.state==='armed'&&t.x===a&&t.y===b&&c.npcTrapRevealed?.includes(t.uid)))continue;const st=flug?{cost:1}:gStepCost([x,y],[a,b]);if(!st)continue;const k=best[gk(x,y)]+st.cost+nah(a,b),z=gk(a,b);if(best[z]!=null&&best[z]<=k)continue;best[z]=k;if(paths)paths[z]=[...paths[gk(x,y)],[a,b]];q.push([a,b])}}
  delete best[gk(fx,fy)];return best}
 function schleichGeh(x,y){const c=C(),paths={};schleichWege(...c.g.h,paths);const weg=paths[gk(x,y)];if(!weg?.length)return false;
- for(const zu of weg){const von=c.g.h;c.g.h=[...zu];blickHeld(c,[2*zu[0]-von[0],2*zu[1]-von[1]]);if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',von,c.g.h,1,'hero');
-  if(H().hp<=0)return true;for(const e of alive().filter(e=>gDistP(...c.g.h,e)<=1))if(schleichMerkt(c,e)){schleichBegleiter(c);schleichEnde(c,'bemerkt',e);return true}}
+ for(const zu of weg){if(typeof npcGearTrapBeforeStep==='function'&&npcGearTrapBeforeStep(c,'held',zu))return true;const von=c.g.h;c.g.h=[...zu];blickHeld(c,[2*zu[0]-von[0],2*zu[1]-von[1]]);if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'friendly',von,c.g.h,1,'hero');
+  if(typeof npcGearTrapOnHeroPath==='function')npcGearTrapOnHeroPath(c,[zu]);if(H().hp<=0||c.scRooted>0||c.npcTrapProne)return true;for(const e of alive().filter(e=>gDistP(...c.g.h,e)<=1))if(schleichMerkt(c,e)){schleichBegleiter(c);schleichEnde(c,'bemerkt',e);return true}}
  schleichBegleiter(c);clog(alive().some(e=>dHero(e)<=1)?'Du bist unbemerkt herangeschlichen.':'Du schleichst weiter. Niemand hat dich bemerkt.');return true}
 function schleichBegleiter(c){if(!c.g.cp||cheb(...c.g.h,...c.g.cp)<=1)return;const n=gNb(...c.g.h).filter(([a,b])=>gFree(a,b,'cp')).sort((p,q)=>cheb(...p,...c.g.cp)-cheb(...q,...c.g.cp))[0];if(n)c.g.cp=n}
 /* Der richtige Kampf beginnt. Angriff: Der Schlag ist schon gefallen, jetzt sind die Gegner am Zug.

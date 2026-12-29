@@ -13,13 +13,20 @@ SCHRAEG = {k: -45 for k in '''dolch kurzschwert langschwert streitaxt hammer spe
 IX-F06 IX-F07 IX-F08 IX-F10 ua01 ua02 ua03 ua04 ua06 bp_h05 IX-C13'''.split()}
 SCHRAEG |= {'gewehr': 43, 'IX-F11': 128, 'hammer': -38, 'pistole': 24, 'ua05': 24, 'pfeile': -18, 'bp_h09': -48, 'IX-A07': -40, 'IX-H03': -14, 'decke': 6}
 SPIEGEL = {'peitsche', 'ua07'}
+# Waffen der Ausrüstungswelle (#454): schräg nach oben rechts gemalt, ihre Form liegt quer.
+LIEGEND = {k: 45 for k in '''wurfaxt wurfspeer holzknueppel streitkolben hellebarde zweihaender lanze schwerer_knueppel entersaebel langspeer pike
+kriegsgabel rapier saebel'''.split()} | {'zweihandaxt': -135}
+SCHRAEG |= LIEGEND
 # Feinheiten, die sich nicht messen lassen: Faktor, Versatz x, Versatz y
 FEIN = {'streitaxt': (1, -.47, 0), 'ua02': (1, 0, 0), 'IX-F10': (1.75, 0, 0), 'IX-F11': (1.75, 0, 0), 'IX-F04': (1.4, 0, 0), 'IX-D09': (1.3, 0, 0),
-        'gefaess': (.78, 0, 0), 'IX-C11': (.8, 0, 0), 'bp_h02': (.85, 0, 0), 'umhang': (1.55, 0, 0), 'IX-C20': (1.15, 0, 0), 'IX-C22': (1.15, 0, 0)}
+        'gefaess': (.78, 0, 0), 'IX-C11': (.8, 0, 0), 'bp_h02': (.85, 0, 0), 'umhang': (1.55, 0, 0), 'IX-C20': (1.15, 0, 0), 'IX-C22': (1.15, 0, 0),
+        'zweihandaxt': (.97, 0, -.27), 'buckler': (.76, 0, 0), 'hellebarde': (.88, 0, 0)}
 
 
 def mass(pfad, grad, spiegel):
-    b = cv2.imread(pfad)
+    b = cv2.imread(pfad, cv2.IMREAD_UNCHANGED)
+    if b.shape[2] == 4:  # freigestellt: auf Schwarz legen
+        b = np.where(b[:, :, 3:] > 60, np.maximum(b[:, :, :3], 90), 0).astype(np.uint8)
     b = cv2.resize(b, (256, 256), interpolation=cv2.INTER_AREA)
     if spiegel:
         b = b[:, ::-1]
@@ -44,10 +51,12 @@ for o in json.load(open(sys.argv[1])):
         continue
     k = o['k']; grad = SCHRAEG.get(k, 0); sp = k in SPIEGEL
     bw, bh, cx, cy = mass(o['pic'].split('?')[0], grad, sp)
-    lang = grad == -45 or k in ('gewehr', 'IX-F11')
+    quer = k in LIEGEND; lang = grad == -45 or k in ('gewehr', 'IX-F11')
     # lange Dinge passen ganz hinein, breite dürfen seitlich etwas überstehen: das Bild wirkt sonst verloren
     ueber = 1.0 if lang or len(F) < w * h else 1.3
     s = min(.93 * h / bh * (1 if h >= w else ueber), .93 * w / bw * (ueber if h >= w else 1)) if not lang else min(.95 * h / bh, 1.12 * w / bw)
+    if quer:
+        s = min(.95 * w / bw, (1.12 if h == 1 else .95) * h / bh)
     f, dx, dy = FEIN.get(k, (1, 0, 0)); s *= f
     x = w / 2 - cx * s + dx; y = h / 2 - cy * s + dy
     aus[k] = [grad, round(s, 2), round(x, 2), round(y, 2)] + ([1] if sp else [])

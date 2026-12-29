@@ -1,0 +1,1378 @@
+{
+  "group": "B",
+  "tier": "normal",
+  "sourceMain": "55fb539516e39faadb6364981e04fc27afaa0344",
+  "policy": {
+    "allFamiliesApproved": true,
+    "variantDetailStatus": "Ausgearbeitete Kandidaten; neu gewählte Gewichte, Zuordnung und Mengen ausdrücklich Arbeitsvorschläge",
+    "attributesOrder": [
+      "STR",
+      "GES",
+      "KON",
+      "INT",
+      "WEI",
+      "CHA"
+    ],
+    "specialArrowIds": [
+      "gift",
+      "saeure",
+      "fessel",
+      "bann"
+    ],
+    "ordinaryAmmoId": "pfeile",
+    "globalRK": "floor((GES-10)/2) + legitime Boni + floor(Level/5), Limit 13+floor(Level/3), Überschuss Schutz; keine Rüstungs-RK; Migration erst Trefferparität prüfen",
+    "variantWeights": "absolute family percentages; primary rows sum to variant weight"
+  },
+  "families": [
+    {
+      "id": "NPC-013",
+      "name": "Bogenschütze",
+      "stats": [
+        10,
+        16,
+        12,
+        10,
+        14,
+        10
+      ],
+      "lp": 14,
+      "mana": 0,
+      "rk": 3,
+      "move": 3,
+      "minLevel": 1,
+      "armor": [
+        {
+          "id": null,
+          "weight": 35
+        },
+        {
+          "id": "flickenwams",
+          "weight": 20
+        },
+        {
+          "id": "lederwams",
+          "weight": 45
+        }
+      ],
+      "reserve": [
+        {
+          "id": "dolch",
+          "weight": 40
+        },
+        {
+          "id": "kurzschwert",
+          "weight": 15
+        },
+        {
+          "id": null,
+          "weight": 45
+        }
+      ],
+      "reservePolicy": "exklusive Zweitwaffe vorgeschlagen",
+      "gear": [
+        {
+          "id": "heiltrank",
+          "chance": 10
+        }
+      ],
+      "ammo": {
+        "ordinary": "pfeile",
+        "specialChance": 15,
+        "range": [
+          1,
+          3
+        ],
+        "distribution": "levelgerecht, Gleichverteilung nur Vorschlag"
+      },
+      "abilities": [
+        {
+          "name": "Gezielter Schuss",
+          "effect": "+2 Treffer",
+          "cd": 3
+        },
+        {
+          "name": "Durchdringender Schuss",
+          "effect": "ignoriert 1 Schutzpunkt",
+          "cd": 4
+        },
+        {
+          "name": "Doppelschuss",
+          "effect": "2×75%, zwei Pfeile",
+          "cd": 4
+        },
+        {
+          "name": "Beinschuss",
+          "effect": "Schaden, slow 2R",
+          "cd": 4
+        },
+        {
+          "name": "Rückzugsschritt",
+          "effect": "1 Feld ohne Gelegenheitsangriff",
+          "cd": 3
+        },
+        {
+          "name": "Deckungsschuss",
+          "effect": "vorbereiteter Reaktionsangriff in überwachten Bereich",
+          "cd": 4
+        },
+        {
+          "name": "Spezialpfeil",
+          "effect": "native Munition",
+          "cd": "Verbrauch"
+        }
+      ],
+      "passives": [
+        "Wahrnehmung +2",
+        "Höhenvorteil +1 Angriff sofern nicht doppelt",
+        "Ruhige Hand +1 Treffer ohne Bewegung",
+        "Nahkampfschwäche -2 Bogenangriff bei benachbartem Feind",
+        "Flucht <25% LP"
+      ],
+      "variants": [
+        {
+          "id": "MILIZ",
+          "name": "Milizbogenschütze",
+          "weight": 35,
+          "primary": [
+            {
+              "id": "kurzbogen",
+              "weight": 35
+            }
+          ],
+          "priority": [
+            "Deckungsschuss",
+            "Gezielter Schuss"
+          ],
+          "tactics": "Hinter Verbündeten; einfache Ausrüstung"
+        },
+        {
+          "id": "SPAEHER",
+          "name": "Späher",
+          "weight": 25,
+          "primary": [
+            {
+              "id": "kurzbogen",
+              "weight": 25
+            }
+          ],
+          "priority": [
+            "Beinschuss",
+            "Rückzugsschritt",
+            "Gezielter Schuss"
+          ],
+          "tactics": "Deckung und Distanz"
+        },
+        {
+          "id": "KRIEG",
+          "name": "Kriegsbogenschütze",
+          "weight": 25,
+          "primary": [
+            {
+              "id": "kurzbogen",
+              "weight": 25
+            }
+          ],
+          "priority": [
+            "Durchdringender Schuss",
+            "Doppelschuss"
+          ],
+          "tactics": "Diszipliniert, priorisiert Rüstung"
+        },
+        {
+          "id": "HECKE",
+          "name": "Heckenschütze",
+          "weight": 15,
+          "primary": [
+            {
+              "id": "kurzbogen",
+              "weight": 15
+            }
+          ],
+          "priority": [
+            "Deckungsschuss",
+            "Gezielter Schuss"
+          ],
+          "tactics": "Verdeckt, erhöht, verwundbare Ziele"
+        }
+      ],
+      "ai": "Abstand, Höhe/Deckung, hinter Nahkämpfern, Aggro, Beinschuss, Reservewaffe, Flucht/Aufgabe bei fehlender Verteidigung",
+      "encounters": "Mauern, Türme, Banditenlager, Dächer, Wälder, Karawanen, Söldner, Ritter/Speerkämpfer, Hinterhalt",
+      "loot": "Kupfer–Silber, getragene Waffen/Rüstung, Restmunition/-trank, ggf. Bogen-Technik"
+    },
+    {
+      "id": "NPC-014",
+      "name": "Armbrustschütze",
+      "stats": [
+        12,
+        14,
+        14,
+        12,
+        12,
+        10
+      ],
+      "lp": 16,
+      "mana": 0,
+      "rk": 2,
+      "move": 2,
+      "minLevel": 2,
+      "armor": [
+        {
+          "id": null,
+          "weight": 15
+        },
+        {
+          "id": "flickenwams",
+          "weight": 20
+        },
+        {
+          "id": "lederwams",
+          "weight": 45
+        },
+        {
+          "id": "kettenhemd",
+          "weight": 20
+        }
+      ],
+      "reserve": [
+        {
+          "id": "dolch",
+          "weight": 40
+        },
+        {
+          "id": "kurzschwert",
+          "weight": 20
+        },
+        {
+          "id": null,
+          "weight": 40
+        }
+      ],
+      "reservePolicy": "exklusiv vorgeschlagen",
+      "gear": [
+        {
+          "id": "heiltrank",
+          "chance": 15
+        }
+      ],
+      "ammo": {
+        "ordinary": "pfeile",
+        "compatibility": "Bolzenadapter offen",
+        "specialChance": 25,
+        "range": [
+          1,
+          3
+        ]
+      },
+      "reload": {
+        "initialLoaded": true,
+        "actionCost": 1,
+        "moveAllowed": true,
+        "reactionUnloads": true,
+        "quickReloadCd": 4,
+        "requiresStock": true
+      },
+      "bleed": {
+        "trigger": "successful physical crossbow hit with positive damage",
+        "duration": 2,
+        "unarmored": 30,
+        "cloth": 30,
+        "leather": 20,
+        "otherNonmetal": 20,
+        "chain": 0,
+        "plate": 0
+      },
+      "abilities": [
+        {
+          "name": "Präzisionsschuss",
+          "effect": "+3 Treffer",
+          "cd": 3
+        },
+        {
+          "name": "Panzerbrecher",
+          "effect": "insgesamt 2 Schutzpunkte ignorieren",
+          "cd": 4
+        },
+        {
+          "name": "Schwerer Bolzen",
+          "effect": "+1W6 physisch",
+          "cd": 4
+        },
+        {
+          "name": "Festnageln",
+          "effect": "Schaden und 1R Bewegungsunfähigkeit bei Zustandsprobe",
+          "cd": 5
+        },
+        {
+          "name": "Schnellladen",
+          "effect": "kostenfrei",
+          "cd": 4
+        },
+        {
+          "name": "Abwehrschuss",
+          "effect": "vorbereitete Reaktion",
+          "cd": 3
+        },
+        {
+          "name": "Spezialbolzen",
+          "effect": "native kompatible Munition",
+          "cd": "Verbrauch"
+        }
+      ],
+      "passives": [
+        "Stabiler Stand +1 Angriff ohne Bewegung (nicht doppelt)",
+        "1 Schutzpunkt ignorieren regulär",
+        "Geduldiger Schütze",
+        "Nahkampfschwäche -2 gegen benachbarte Gegner",
+        "Flucht <25%",
+        "Durchschlagende Bolzen: bestätigte Blutungsregeln"
+      ],
+      "variants": [
+        {
+          "id": "WACHE",
+          "name": "Wacharmbrustschütze",
+          "weight": 35,
+          "primary": [
+            {
+              "id": "armbrust",
+              "weight": 35
+            }
+          ],
+          "priority": [
+            "Abwehrschuss",
+            "Präzisionsschuss"
+          ],
+          "tactics": "Engstelle verteidigen"
+        },
+        {
+          "id": "SOELDNER",
+          "name": "Söldnerarmbrustschütze",
+          "weight": 30,
+          "primary": [
+            {
+              "id": "armbrust",
+              "weight": 30
+            }
+          ],
+          "priority": [
+            "Panzerbrecher",
+            "Schnellladen"
+          ],
+          "tactics": "Schwere Rüstung priorisieren"
+        },
+        {
+          "id": "HINTERHALT",
+          "name": "Hinterhaltschütze",
+          "weight": 20,
+          "primary": [
+            {
+              "id": "armbrust",
+              "weight": 20
+            }
+          ],
+          "priority": [
+            "Festnageln",
+            "Spezialbolzen"
+          ],
+          "tactics": "Verdeckte Stellung und Kontrolle"
+        },
+        {
+          "id": "SCHWER",
+          "name": "Schwerer Armbrustschütze",
+          "weight": 15,
+          "primary": [
+            {
+              "id": "armbrust",
+              "weight": 15
+            }
+          ],
+          "priority": [
+            "Schwerer Bolzen",
+            "Panzerbrecher"
+          ],
+          "tactics": "Stand halten, widerstandsfähige Ziele"
+        }
+      ],
+      "ai": "Deckung, Rüstung/Aggro, Verbündete zur Absicherung beim Laden, Verlangsamung, Nahkampfwechsel, Flucht/Aufgabe",
+      "encounters": "Befestigungen, Söldnerlager, Festungen, Belagerung, Banditen, Karawane, Schildwachen/Speerkämpfer",
+      "loot": "Kupfer–Silber, getragene Waffen/Rüstung, Restmunition/-tränke, Befehle/Technik"
+    },
+    {
+      "id": "NPC-015",
+      "name": "Jäger",
+      "stats": [
+        12,
+        16,
+        14,
+        12,
+        16,
+        10
+      ],
+      "lp": 18,
+      "mana": 0,
+      "rk": 3,
+      "move": 3,
+      "minLevel": 3,
+      "armor": [
+        {
+          "id": null,
+          "weight": 15
+        },
+        {
+          "id": "flickenwams",
+          "weight": 20
+        },
+        {
+          "id": "lederwams",
+          "weight": 65
+        }
+      ],
+      "reserve": [
+        {
+          "id": "dolch",
+          "weight": 75
+        },
+        {
+          "id": null,
+          "weight": 25
+        }
+      ],
+      "gear": [
+        {
+          "id": null,
+          "chance": 40,
+          "pending": "Jagdfalle"
+        },
+        {
+          "id": "heiltrank",
+          "chance": 25
+        },
+        {
+          "id": "giftphiole",
+          "chance": 15
+        }
+      ],
+      "ammo": {
+        "ordinary": "pfeile",
+        "specialChance": 70,
+        "range": [
+          1,
+          4
+        ],
+        "types": [
+          {
+            "id": "gift",
+            "weight": 40
+          },
+          {
+            "id": "saeure",
+            "weight": 25
+          },
+          {
+            "id": "fessel",
+            "weight": 25
+          },
+          {
+            "id": "bann",
+            "weight": 10
+          }
+        ]
+      },
+      "companion": {
+        "overallChance": 25,
+        "types": [
+          {
+            "id": "wolf",
+            "weight": 40
+          },
+          {
+            "id": null,
+            "weight": 35,
+            "pending": "Jagdhund",
+            "alternate": null
+          },
+          {
+            "id": "falke",
+            "weight": 15
+          },
+          {
+            "id": null,
+            "weight": 10,
+            "pending": "Luchs",
+            "alternate": null
+          }
+        ],
+        "bindings": "wolf/falke native species only; NPC owner/death/falcon targetability not confirmed"
+      },
+      "abilities": [
+        {
+          "name": "Markierte Beute",
+          "effect": "+2 Angriff gegen markiert 3R",
+          "cd": 5
+        },
+        {
+          "name": "Gezielter Schuss",
+          "effect": "+2 Treffer",
+          "cd": 3
+        },
+        {
+          "name": "Jagdschuss",
+          "effect": "+1W6 gegen Markierung",
+          "cd": 3
+        },
+        {
+          "name": "Beinschuss",
+          "effect": "slow 2R",
+          "cd": 4
+        },
+        {
+          "name": "Fallenlegen",
+          "effect": "aus Vorrat",
+          "cd": "Verbrauch"
+        },
+        {
+          "name": "Mehrfachschuss",
+          "effect": "2×75%, zwei Pfeile",
+          "cd": 4
+        },
+        {
+          "name": "Tarnung",
+          "effect": "Deckung/Vegetation",
+          "cd": 4
+        },
+        {
+          "name": "Tierbefehl",
+          "effect": "Zielzuweisung",
+          "cd": 2
+        },
+        {
+          "name": "Spezialpfeil",
+          "effect": "native Wirkung",
+          "cd": "Verbrauch"
+        }
+      ],
+      "passives": [
+        "Fährtenlesen +3 Wahrnehmung gegen versteckt",
+        "Wildniskenner gewöhnliches Unterholz ohne Malus",
+        "Jagdinstinkt +2 Initiative",
+        "Großwild +15% Schaden mehrfeldrig",
+        "Geschulte Sinne +2 Widerstand gegen Hinterhalt",
+        "Flucht <25%"
+      ],
+      "variants": [
+        {
+          "id": "WALD",
+          "name": "Waldjäger",
+          "weight": 35,
+          "primary": [
+            {
+              "id": "kurzbogen",
+              "weight": 35
+            }
+          ],
+          "priority": [
+            "Tarnung",
+            "Beinschuss",
+            "Markierte Beute"
+          ],
+          "tactics": "Vegetation und Hinterhalt",
+          "companionChance": 10
+        },
+        {
+          "id": "GROSSWILD",
+          "name": "Großwildjäger",
+          "weight": 25,
+          "primary": [
+            {
+              "id": "armbrust",
+              "weight": 15
+            },
+            {
+              "id": "speer",
+              "weight": 10
+            }
+          ],
+          "priority": [
+            "Markierte Beute",
+            "Jagdschuss"
+          ],
+          "tactics": "Große Ziele; Nahkampfspeer ohne Bogenschüsse",
+          "companionChance": 10
+        },
+        {
+          "id": "WILDERER",
+          "name": "Wilderer",
+          "weight": 25,
+          "primary": [
+            {
+              "id": "kurzbogen",
+              "weight": 25
+            }
+          ],
+          "priority": [
+            "Fallenlegen",
+            "Spezialpfeil",
+            "Tarnung"
+          ],
+          "tactics": "Gift und Flucht",
+          "companionChance": 16
+        },
+        {
+          "id": "TIER",
+          "name": "Tierführer",
+          "weight": 15,
+          "primary": [
+            {
+              "id": "kurzbogen",
+              "weight": 15
+            }
+          ],
+          "priority": [
+            "Tierbefehl",
+            "Markierte Beute"
+          ],
+          "tactics": "Begleiter flankiert",
+          "companionChance": 100
+        }
+      ],
+      "ai": "Fährten, Deckung, markieren, Fallen, Spezialmunition zielgerecht, Tier flankt/verfolgt, Rückzug",
+      "encounters": "Wald, Gebirge, Jagdrevier/Hütte, Wildererlager, Expedition, Jagdtrupp, Monsterjagd/Kopfgeld; nicht automatisch feindlich",
+      "loot": "Kupfer–Silber, getragene Jagdwaffen/Rüstung, Restmunition, Heiltrank, Fallen, Leder/Felle/Kräuter, Trophäen, Technik/Rezepte"
+    },
+    {
+      "id": "NPC-016",
+      "name": "Hextech-Schütze",
+      "stats": [
+        10,
+        16,
+        12,
+        16,
+        12,
+        10
+      ],
+      "lp": 16,
+      "mana": 0,
+      "rk": 3,
+      "move": 2,
+      "minLevel": 5,
+      "armor": [
+        {
+          "id": null,
+          "weight": 20
+        },
+        {
+          "id": "flickenwams",
+          "weight": 20
+        },
+        {
+          "id": "lederwams",
+          "weight": 50
+        },
+        {
+          "id": "kettenhemd",
+          "weight": 10
+        }
+      ],
+      "reserve": [
+        {
+          "id": "dolch",
+          "weight": 30
+        },
+        {
+          "id": "kurzschwert",
+          "weight": 20
+        },
+        {
+          "id": null,
+          "weight": 50
+        }
+      ],
+      "reservePolicy": "exklusiv vorgeschlagen",
+      "gear": [
+        {
+          "id": "pistole",
+          "chance": 10,
+          "slot": "secondaryFirearm",
+          "requiresLegalHands": true
+        },
+        {
+          "id": "giftphiole",
+          "chance": 10
+        },
+        {
+          "id": "heiltrank",
+          "chance": 15
+        }
+      ],
+      "hextech": {
+        "candidateIds": [
+          "zahnrad",
+          "reihenkristall"
+        ],
+        "chance": 30,
+        "countRange": [
+          1,
+          2
+        ],
+        "proposed": true,
+        "rule": "nur existierende zulässige Hextech-Module, Layout-/Boni-Prädikate nativer Engine; kein Gratisbonus, keine Quest/Unique-Items"
+      },
+      "ammo": {
+        "specialChance": 100,
+        "range": [
+          3,
+          6
+        ],
+        "proposedQuantity": true,
+        "types": [
+          {
+            "id": "kugel_feuer",
+            "weight": 30
+          },
+          {
+            "id": "kugel_frost",
+            "weight": 30
+          },
+          {
+            "id": "kugel_blitz",
+            "weight": 25
+          },
+          {
+            "id": "kugel_schatten",
+            "weight": 15
+          }
+        ],
+        "mode": "Variante bestimmt Primärelement; zweites Element nur nach Freigabe"
+      },
+      "heat": {
+        "initial": 0,
+        "normal": 20,
+        "overload": 40,
+        "coolAction": 40,
+        "roundCooling": 15,
+        "thresholds": [
+          {
+            "from": 50,
+            "to": 74,
+            "hit": -1
+          },
+          {
+            "from": 75,
+            "to": 99,
+            "hit": -2
+          },
+          {
+            "from": 100,
+            "to": 100,
+            "blocked": true
+          }
+        ],
+        "perWeapon": true,
+        "playerAlso": true
+      },
+      "abilities": [
+        {
+          "name": "Präzisionsschuss",
+          "effect": "+2 Treffer",
+          "cd": 3
+        },
+        {
+          "name": "Überladener Schuss",
+          "effect": "+50% Elementarschaden, +40 Hitze",
+          "cd": 4
+        },
+        {
+          "name": "Runensalve",
+          "effect": "2 geladene Pistolen, 2×75%",
+          "cd": 4
+        },
+        {
+          "name": "Schnellladen",
+          "effect": "kostenfrei eine Pistole",
+          "cd": 3
+        },
+        {
+          "name": "Elementwechsel",
+          "effect": "geladene Munitionsart wechseln",
+          "cd": 2
+        },
+        {
+          "name": "Störschuss",
+          "effect": "Konzentrationsunterbrechung möglich",
+          "cd": 4
+        },
+        {
+          "name": "Kühlung",
+          "effect": "-40 Hitze",
+          "cd": "Aktion"
+        }
+      ],
+      "passives": [
+        "Runenkenntnis bekannte Schwächen",
+        "Mechanica +2 Probe",
+        "Ruhige Hand +1 Angriff ohne Bewegung, nicht doppelt",
+        "Magiejäger",
+        "Nahkampfschwäche -2 benachbart",
+        "Flucht <25%"
+      ],
+      "variants": [
+        {
+          "id": "PYRO",
+          "name": "Pyroschütze",
+          "weight": 30,
+          "primary": [
+            {
+              "id": "pistole",
+              "weight": 30
+            }
+          ],
+          "priority": [
+            "Überladener Schuss",
+            "Präzisionsschuss"
+          ],
+          "tactics": "Feuer, offensiv",
+          "ammoId": "kugel_feuer"
+        },
+        {
+          "id": "KRYO",
+          "name": "Kryoschütze",
+          "weight": 30,
+          "primary": [
+            {
+              "id": "pistole",
+              "weight": 30
+            }
+          ],
+          "priority": [
+            "Präzisionsschuss",
+            "Elementwechsel"
+          ],
+          "tactics": "Frost/Distanz",
+          "ammoId": "kugel_frost"
+        },
+        {
+          "id": "VOLT",
+          "name": "Voltaischer Schütze",
+          "weight": 25,
+          "primary": [
+            {
+              "id": "pistole",
+              "weight": 25
+            }
+          ],
+          "priority": [
+            "Störschuss",
+            "Überladener Schuss"
+          ],
+          "tactics": "Blitz, leitende Ziele/Konstrukte",
+          "ammoId": "kugel_blitz"
+        },
+        {
+          "id": "SCHATTEN",
+          "name": "Schattenschütze",
+          "weight": 15,
+          "primary": [
+            {
+              "id": "pistole",
+              "weight": 15
+            }
+          ],
+          "priority": [
+            "Präzisionsschuss",
+            "Runensalve"
+          ],
+          "tactics": "Schatten, Deckung/Hinterhalt",
+          "ammoId": "kugel_schatten"
+        }
+      ],
+      "ai": "bekannte Schwächen, Hitze, konzentrierende Magier, Deckung, Nachladen/Kühlen, Konstrukte, Reserve/Flucht",
+      "encounters": "Arkanum, Mechanica, Gildenring, Söldner, Forschung, Schmuggler, Labore, Konstrukte/Kampfmagier",
+      "loot": "Silber–Gold, getragene Pistolen/Module/Rüstung, Restmunition, Runenmaterial/Metall, Baupläne/Meisterschaft; 3% passendes vorhandenes Echo",
+      "echoChance": 3
+    },
+    {
+      "id": "NPC-017",
+      "name": "Fallensteller",
+      "stats": [
+        10,
+        16,
+        12,
+        16,
+        14,
+        10
+      ],
+      "lp": 14,
+      "mana": 0,
+      "rk": 3,
+      "move": 3,
+      "minLevel": 3,
+      "armor": [
+        {
+          "id": null,
+          "weight": 25
+        },
+        {
+          "id": "flickenwams",
+          "weight": 25
+        },
+        {
+          "id": "lederwams",
+          "weight": 50
+        }
+      ],
+      "reserve": [
+        {
+          "id": null,
+          "weight": 100
+        }
+      ],
+      "gear": [
+        {
+          "id": "dietrich",
+          "chance": 30
+        },
+        {
+          "id": "giftphiole",
+          "chance": 20
+        },
+        {
+          "id": null,
+          "chance": 15,
+          "pending": "Rauchbombe"
+        },
+        {
+          "id": "heiltrank",
+          "chance": 15
+        }
+      ],
+      "ammo": {
+        "ordinary": "pfeile",
+        "specialChance": 25,
+        "range": [
+          1,
+          3
+        ],
+        "proposedQuantity": true
+      },
+      "traps": {
+        "range": [
+          2,
+          4
+        ],
+        "preparedRange": [
+          1,
+          2
+        ],
+        "types": [
+          {
+            "label": "Eisenfalle",
+            "weight": 30,
+            "effect": "1W6 physisch, 1R Bewegungsunfähigkeit"
+          },
+          {
+            "label": "Schlingenfalle",
+            "weight": 25,
+            "effect": "slow 2R, Niederwerfen-Probe"
+          },
+          {
+            "label": "Giftfalle",
+            "weight": 15,
+            "effect": "1W4 physisch, poison 3R"
+          },
+          {
+            "label": "Blendfalle",
+            "weight": 10,
+            "effect": "blind 1R, kein Schaden"
+          },
+          {
+            "label": "Brandfalle",
+            "weight": 10,
+            "effect": "1W6 Feuer, mögliche Verbrennung"
+          },
+          {
+            "label": "Netzfalle",
+            "weight": 10,
+            "effect": "kleines Gebiet festsetzen, kein Schaden"
+          }
+        ],
+        "binding": "pending profiles, wild-hunting trap intent only"
+      },
+      "abilities": [
+        {
+          "name": "Falle platzieren",
+          "effect": "Vorrat, legales Feld",
+          "cd": "Verbrauch"
+        },
+        {
+          "name": "Schnellplatzierung",
+          "effect": "eine Falle kostenfrei",
+          "cd": 4
+        },
+        {
+          "name": "Fernzünder",
+          "effect": "geeignete eigene Falle",
+          "cd": 3
+        },
+        {
+          "name": "Ablenkung",
+          "effect": "Aufmerksamkeit umlenken",
+          "cd": 4
+        },
+        {
+          "name": "Stolperangriff",
+          "effect": "Schaden, mögliches Niederwerfen",
+          "cd": 3
+        },
+        {
+          "name": "Gezielter Schuss",
+          "effect": "+2 Treffer",
+          "cd": 3
+        },
+        {
+          "name": "Gewandter Rückzug",
+          "effect": "bis 2 Felder ohne Gelegenheitsangriff",
+          "cd": 3
+        },
+        {
+          "name": "Fallenentschärfung",
+          "effect": "entdeckte gegnerische Falle",
+          "cd": 2
+        }
+      ],
+      "passives": [
+        "Fallenkenntnis +3 Erkennung/Entschärfen",
+        "Verdeckte Mechanismen -2 auf Erkennung eigener Fallen",
+        "Opportunist +2 Angriff gegen festgesetzt/niedergeworfen",
+        "Taktischer Rückzug",
+        "Flucht <30%",
+        "begrenzter Vorrat"
+      ],
+      "variants": [
+        {
+          "id": "WILD",
+          "name": "Wildnisfallensteller",
+          "weight": 35,
+          "primary": [
+            {
+              "id": "kurzbogen",
+              "weight": 30
+            },
+            {
+              "id": "dolch",
+              "weight": 5
+            }
+          ],
+          "priority": [
+            "Falle platzieren",
+            "Gewandter Rückzug"
+          ],
+          "tactics": "Eisen/Schlinge/Netz, natürliche Engstellen"
+        },
+        {
+          "id": "SABOT",
+          "name": "Saboteur",
+          "weight": 30,
+          "primary": [
+            {
+              "id": "armbrust",
+              "weight": 20
+            },
+            {
+              "id": "kurzschwert",
+              "weight": 10
+            }
+          ],
+          "priority": [
+            "Fernzünder",
+            "Schnellplatzierung",
+            "Ablenkung"
+          ],
+          "tactics": "Brand/Blend, Gebäude"
+        },
+        {
+          "id": "GIFT",
+          "name": "Giftfallensteller",
+          "weight": 20,
+          "primary": [
+            {
+              "id": "dolch",
+              "weight": 20
+            }
+          ],
+          "priority": [
+            "Falle platzieren",
+            "Stolperangriff"
+          ],
+          "tactics": "Gift und Schwächung"
+        },
+        {
+          "id": "MECH",
+          "name": "Mechanischer Fallensteller",
+          "weight": 15,
+          "primary": [
+            {
+              "id": "armbrust",
+              "weight": 15
+            }
+          ],
+          "priority": [
+            "Fallenentschärfung",
+            "Fernzünder"
+          ],
+          "tactics": "komplexe Fallen, optionale Hextech-Module",
+          "hextechCandidateIds": [
+            "zahnrad",
+            "reihenkristall"
+          ],
+          "hextechChance": 20,
+          "proposed": true
+        }
+      ],
+      "ai": "Kontrolle, Flanken/Rückzug, eigene Fallen meiden, festgesetzte Ziele, mit Bogen/Speer kooperieren, Resistenz, Flucht",
+      "encounters": "Wald, Kanalisation, Ruinen, Schmuggler, Banditen, Werkstätten, vorbereiteter Hinterhalt mit Jäger/Meuchler",
+      "loot": "Kupfer–Silber, getragene Waffen/Rüstung, unbenutzte Fallen, Bauteile/Alchemie, Dietriche/Verbrauch, Baupläne, ggf. Hextech"
+    },
+    {
+      "id": "NPC-018",
+      "name": "Wurfwaffenkämpfer",
+      "stats": [
+        14,
+        16,
+        12,
+        10,
+        12,
+        10
+      ],
+      "lp": 16,
+      "mana": 0,
+      "rk": 3,
+      "move": 3,
+      "minLevel": 2,
+      "armor": [
+        {
+          "id": null,
+          "weight": 20
+        },
+        {
+          "id": "flickenwams",
+          "weight": 25
+        },
+        {
+          "id": "lederwams",
+          "weight": 45
+        },
+        {
+          "id": "kettenhemd",
+          "weight": 10
+        }
+      ],
+      "reserve": [
+        {
+          "id": "dolch",
+          "weight": 30
+        },
+        {
+          "id": null,
+          "weight": 60,
+          "pending": "Schlagring",
+          "alternate": null
+        },
+        {
+          "id": null,
+          "weight": 10
+        }
+      ],
+      "reservePolicy": "exakt exklusiv, Nutzeränderung ersetzt alte Dolch/Kurzschwert-Verteilung",
+      "gear": [
+        {
+          "id": "giftphiole",
+          "chance": 20
+        },
+        {
+          "id": "feuerbombe",
+          "chance": 15
+        },
+        {
+          "id": "heiltrank",
+          "chance": 15
+        }
+      ],
+      "throwing": {
+        "openingChance": 25,
+        "openingMax": 1,
+        "bleedChance": 20,
+        "bleedDuration": 2,
+        "bleedTargets": "ungeschützt/nichtmetallisch, Treffer mit Messer/Axt",
+        "recoverablePhysical": true
+      },
+      "abilities": [
+        {
+          "name": "Präzisionswurf",
+          "effect": "+2 Treffer",
+          "cd": 3
+        },
+        {
+          "name": "Doppelwurf",
+          "effect": "2 leichte Wurfwaffen je 75%",
+          "cd": 4
+        },
+        {
+          "name": "Durchdringender Wurf",
+          "effect": "1 Schutzpunkt ignorieren",
+          "cd": 4
+        },
+        {
+          "name": "Beintreffer",
+          "effect": "slow 2R und Schaden",
+          "cd": 4
+        },
+        {
+          "name": "Blutender Treffer",
+          "effect": "Schaden, Blutung 2R",
+          "cd": 4
+        },
+        {
+          "name": "Rückzugswurf",
+          "effect": "Angriff +1 Feld Rückzug ohne Gelegenheitsangriff",
+          "cd": 3
+        },
+        {
+          "name": "Schnellziehen",
+          "effect": "kostenfreier Wechsel Reserve",
+          "cd": 3
+        },
+        {
+          "name": "Alchemistischer Wurf",
+          "effect": "native Itemwirkung",
+          "cd": "Verbrauch"
+        }
+      ],
+      "passives": [
+        "Geübter Werfer +1 Angriff",
+        "Bewegung allein kein zusätzlicher Malus",
+        "Schnellzugriff gemäß Aktion",
+        "Blutende Klingen",
+        "Eröffnungswurf 25%, erster sichtbarer Eintritt in Reichweite, einmal/Encounter, Verbrauch",
+        "Flucht <25%"
+      ],
+      "variants": [
+        {
+          "id": "MESSER",
+          "name": "Messerwerfer",
+          "weight": 40,
+          "primary": [
+            {
+              "id": null,
+              "weight": 40,
+              "pending": "Wurfmesser",
+              "alternate": "dolch"
+            }
+          ],
+          "priority": [
+            "Doppelwurf",
+            "Blutender Treffer",
+            "Rückzugswurf"
+          ],
+          "tactics": "flankieren und bewegen",
+          "stock": [
+            3,
+            6
+          ],
+          "dice": [
+            1,
+            4
+          ],
+          "stat": "GES",
+          "reach": 3
+        },
+        {
+          "id": "SPEER",
+          "name": "Speerwerfer",
+          "weight": 30,
+          "primary": [
+            {
+              "id": null,
+              "weight": 30,
+              "pending": "Wurfspeer",
+              "alternate": "speer"
+            }
+          ],
+          "priority": [
+            "Präzisionswurf",
+            "Durchdringender Wurf"
+          ],
+          "tactics": "Distanz/Einzelziel",
+          "stock": [
+            2,
+            4
+          ],
+          "dice": [
+            1,
+            8
+          ],
+          "stat": "STR",
+          "reach": 4
+        },
+        {
+          "id": "AXT",
+          "name": "Axtwerfer",
+          "weight": 20,
+          "primary": [
+            {
+              "id": null,
+              "weight": 20,
+              "pending": "Wurfaxt",
+              "alternate": "streitaxt"
+            }
+          ],
+          "priority": [
+            "Durchdringender Wurf",
+            "Beintreffer"
+          ],
+          "tactics": "Wucht, anschließend Nahkampf",
+          "stock": [
+            2,
+            3
+          ],
+          "dice": [
+            1,
+            6
+          ],
+          "stat": "STR",
+          "reach": 3
+        },
+        {
+          "id": "ALCHEM",
+          "name": "Kampfalchemist",
+          "weight": 10,
+          "primary": [
+            {
+              "id": "feuerbombe",
+              "weight": 4
+            },
+            {
+              "id": "giftphiole",
+              "weight": 4
+            },
+            {
+              "id": "weihwasser",
+              "weight": 2
+            }
+          ],
+          "priority": [
+            "Alchemistischer Wurf",
+            "Rückzugswurf"
+          ],
+          "tactics": "Elemente/Status, keine Zauber",
+          "stock": [
+            2,
+            3
+          ],
+          "proposedMix": true
+        }
+      ],
+      "ai": "mittlere Distanz, Bewegung/Deckung, Resistenzen, Bestand, wieder aufnehmen, keine unnötigen friendly-fire-Flächen, Reserve",
+      "encounters": "Arena, Banditen, Hafen/Gosse, Schiffe, Söldner/Barbaren, Alchemiewerkstatt, Berserker/Banditen/Fallensteller",
+      "loot": "Kupfer–Silber, getragene/wiederauffindbare Wurfwaffen, Reserve/Rüstung, ungebrauchte Alchemie, Materialien, Technik"
+    }
+  ]
+}

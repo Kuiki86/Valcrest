@@ -1,0 +1,881 @@
+{
+  "schema": 1,
+  "status": "approved-effect-concept_only",
+  "baseHead": "dd06c7f9b65a80bf601b8a53dc24f0afa46d95b9",
+  "newEntries": [
+    {
+      "id": "grmanatrank",
+      "name": "Großer Manatrank",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 3,
+      "priceV": 24,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "kraeuter": 2,
+          "ess_arkan": 2
+        }
+      },
+      "effect": {
+        "kind": "mana",
+        "amount": 10
+      },
+      "anchor": "IT.use.mana / useItem",
+      "rule": "Sofort, begrenzt auf maxMana; NPC eigenes Mana; reguläre Aktion.",
+      "art": "Große rundbauchige blaue Phiole, Silberverschluss",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_grmanatrank.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "caf37c4d7ce444618a7857100feeb9c97191e1602fa19a4829368dcc08d0e057",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "regenerationstrank",
+      "name": "Regenerationstrank",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 3,
+      "priceV": 22,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "blutkraut": 2,
+          "ess_natur": 1
+        }
+      },
+      "effect": {
+        "kind": "healTick",
+        "amount": 2,
+        "rounds": 4
+      },
+      "anchor": "healHero / NPC-Heilung / native Rundenticks",
+      "rule": "Am Beginn der nächsten vier eigenen Züge, maximal 8 LP; nicht stapelbar.",
+      "art": "Grüne Phiole mit goldener Wurzel",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_regenerationstrank.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "d0ad0b0933189359c2975739d27e89dd726e91dc76ee39e5a76204d605af100a",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "gegengift",
+      "name": "Gegengift",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 2,
+      "priceV": 14,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "kraeuter": 2,
+          "ess_natur": 1
+        }
+      },
+      "effect": {
+        "kind": "clearStatus",
+        "status": "poisoned"
+      },
+      "anchor": "heroCond / bestehender Status-Lifecycle",
+      "rule": "Entfernt bestehendes poisoned; kein Schutz gegen erneute Vergiftung; keine anderen Zustände.",
+      "art": "Bernsteinfarbene Flasche, heller Korken",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_gegengift.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "08f9a9231afcd2c0d21aab0550ca69b9144c23ea1e530e9548b5f09e7cc4769b",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "konzentrationstrank",
+      "name": "Konzentrationstrank",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 3,
+      "priceV": 23,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "kraeuter": 1,
+          "ess_arkan": 1
+        }
+      },
+      "effect": {
+        "kind": "magicCheck",
+        "bonus": 2,
+        "rounds": 3
+      },
+      "anchor": "chkBonus / actor-neutral magische Proben",
+      "rule": "+2 auf ausdrücklich magische Proben, keine zusätzliche Treffer-/Schadenskomponente; 3 eigene Folgerunden.",
+      "art": "Violette hohe Phiole mit konzentrischen Ringen",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_konzentrationstrank.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "ff01053d77916c8bb12036748f7eb268b82aa66448548b87db50b922462dff5a",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "arkanelixier",
+      "name": "Arkanelixier",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 4,
+      "priceV": 35,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "ess_arkan": 2,
+          "staub": 1
+        }
+      },
+      "effect": {
+        "kind": "spellDamagePct",
+        "pct": 15,
+        "rounds": 3
+      },
+      "anchor": "M().elPctAll / Spellcraft damage path",
+      "rule": "Nur Zauberschaden, nicht zusätzliche Element-/Waffenprocs; 3 eigene Folgerunden, einmal verrechnen.",
+      "art": "Dunkelviolettes Elixier mit Silberstern",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_arkanelixier.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "40c41c61d66331924d64567ca5064155e3a81989a2f338e8c9ffccfe06829761",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "hasttrank",
+      "name": "Hasttrank",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 3,
+      "priceV": 22,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "kraeuter": 1,
+          "ess_wind": 1
+        }
+      },
+      "effect": {
+        "kind": "movement",
+        "bonus": 2,
+        "rounds": 3
+      },
+      "anchor": "gHeroMove / gReach / NPC movement",
+      "rule": "+2 Bewegungsfelder pro eigenem Folgerundenzug, keine Zusatzaktion, kein Teleport.",
+      "art": "Schmale türkisfarbene Flasche mit Windspirale",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_hasttrank.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "337fefb60a527285b4783c7158ce30397021290bbcab6723d9bc784ca7144c70",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "schutztrank",
+      "name": "Schutztrank",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 3,
+      "priceV": 26,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "ess_erde": 1,
+          "kraeuter": 2
+        }
+      },
+      "effect": {
+        "kind": "physicalGuardPct",
+        "pct": 20,
+        "rounds": 3
+      },
+      "anchor": "schutzPunkte / schutzProzent / defenseDamage",
+      "rule": "+20 Prozentpunkte in der vorhandenen physischen Schutzrechnung, vorhandene Obergrenze; keine RK, kein Extraschild.",
+      "art": "Dicke graue Glasflasche, Metallschildsymbol",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_schutztrank.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "a666f985c378918cbe9645975f955d4323bb74e9809a427b91d4272c079fd41d",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "unsichtbarkeitstrank",
+      "name": "Unsichtbarkeitstrank",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 5,
+      "priceV": 45,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "nachtkraut": 2,
+          "ess_schatten": 2
+        }
+      },
+      "effect": {
+        "kind": "veil",
+        "rank": 2
+      },
+      "anchor": "Spellcraft V-024 / veil lifecycle",
+      "rule": "Bestehender Schleier Rang II und native Dauer/Aktionsauflösung, kein kostenloser Doppelgänger; Nullzone beachten.",
+      "art": "Durchsichtige Phiole mit silbernem Nebel",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_unsichtbarkeitstrank.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "3dca0e2c916f0d13ec7f86b01b7984f1d70662cb3a2ee2965b00070ba147e766",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "widerstandstrank_feuer",
+      "name": "Widerstandstrank: Feuer",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 3,
+      "priceV": 26,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "kraeuter": 1,
+          "ess_feuer": 1
+        }
+      },
+      "effect": {
+        "kind": "elementResistance",
+        "element": "feuer",
+        "pct": 25,
+        "rounds": 3
+      },
+      "anchor": "native Elementresistenz / hitEnemy / hurtHero",
+      "rule": "+25 Prozentpunkte Widerstand gegen genau Feuer, native Grenzen, 3 eigene Folgerunden; nur ein Widerstandstrank aktiv.",
+      "art": "Kleine facettierte Flasche, eindeutige Feuer-Farbe und Elementzeichen",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_widerstandstrank_feuer.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "4953e6057cd9c1f0cc96b0e0905db3efd76d375890b6b53f0dba08c6f9104e15",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "widerstandstrank_frost",
+      "name": "Widerstandstrank: Frost",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 3,
+      "priceV": 26,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "kraeuter": 1,
+          "ess_frost": 1
+        }
+      },
+      "effect": {
+        "kind": "elementResistance",
+        "element": "frost",
+        "pct": 25,
+        "rounds": 3
+      },
+      "anchor": "native Elementresistenz / hitEnemy / hurtHero",
+      "rule": "+25 Prozentpunkte Widerstand gegen genau Frost, native Grenzen, 3 eigene Folgerunden; nur ein Widerstandstrank aktiv.",
+      "art": "Kleine facettierte Flasche, eindeutige Frost-Farbe und Elementzeichen",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_widerstandstrank_frost.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "72b43178635dfa25861899e698376d127da9dd6152ef8970893838ed072412f3",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "widerstandstrank_blitz",
+      "name": "Widerstandstrank: Blitz",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 3,
+      "priceV": 26,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "kraeuter": 1,
+          "ess_blitz": 1
+        }
+      },
+      "effect": {
+        "kind": "elementResistance",
+        "element": "blitz",
+        "pct": 25,
+        "rounds": 3
+      },
+      "anchor": "native Elementresistenz / hitEnemy / hurtHero",
+      "rule": "+25 Prozentpunkte Widerstand gegen genau Blitz, native Grenzen, 3 eigene Folgerunden; nur ein Widerstandstrank aktiv.",
+      "art": "Kleine facettierte Flasche, eindeutige Blitz-Farbe und Elementzeichen",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_widerstandstrank_blitz.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "54787c2bbd01ea84322dcc5dbbf0ae33f40c6ae572d008d8d458bc48b2ff6f2a",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "widerstandstrank_erde",
+      "name": "Widerstandstrank: Erde",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 3,
+      "priceV": 26,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "kraeuter": 1,
+          "ess_erde": 1
+        }
+      },
+      "effect": {
+        "kind": "elementResistance",
+        "element": "erde",
+        "pct": 25,
+        "rounds": 3
+      },
+      "anchor": "native Elementresistenz / hitEnemy / hurtHero",
+      "rule": "+25 Prozentpunkte Widerstand gegen genau Erde, native Grenzen, 3 eigene Folgerunden; nur ein Widerstandstrank aktiv.",
+      "art": "Kleine facettierte Flasche, eindeutige Erde-Farbe und Elementzeichen",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_widerstandstrank_erde.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "dcc114cb7074fb512c5d02176f665ca540a45c8f6288f9fe571c8440d85bfd3f",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "widerstandstrank_wind",
+      "name": "Widerstandstrank: Wind",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 3,
+      "priceV": 26,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "kraeuter": 1,
+          "ess_wind": 1
+        }
+      },
+      "effect": {
+        "kind": "elementResistance",
+        "element": "wind",
+        "pct": 25,
+        "rounds": 3
+      },
+      "anchor": "native Elementresistenz / hitEnemy / hurtHero",
+      "rule": "+25 Prozentpunkte Widerstand gegen genau Wind, native Grenzen, 3 eigene Folgerunden; nur ein Widerstandstrank aktiv.",
+      "art": "Kleine facettierte Flasche, eindeutige Wind-Farbe und Elementzeichen",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_widerstandstrank_wind.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "d2e249a9cd167cbbeccd69bd7973d06cf2668f22121ef84ed639b9d4f485f333",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "widerstandstrank_natur",
+      "name": "Widerstandstrank: Natur",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 3,
+      "priceV": 26,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "kraeuter": 1,
+          "ess_natur": 1
+        }
+      },
+      "effect": {
+        "kind": "elementResistance",
+        "element": "natur",
+        "pct": 25,
+        "rounds": 3
+      },
+      "anchor": "native Elementresistenz / hitEnemy / hurtHero",
+      "rule": "+25 Prozentpunkte Widerstand gegen genau Natur, native Grenzen, 3 eigene Folgerunden; nur ein Widerstandstrank aktiv.",
+      "art": "Kleine facettierte Flasche, eindeutige Natur-Farbe und Elementzeichen",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_widerstandstrank_natur.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "7e6c782f3dbcc3813e341e664cb2edffca1671e3192b3c8337be1d2b930a3b8e",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "widerstandstrank_licht",
+      "name": "Widerstandstrank: Licht",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 3,
+      "priceV": 26,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "kraeuter": 1,
+          "ess_licht": 1
+        }
+      },
+      "effect": {
+        "kind": "elementResistance",
+        "element": "licht",
+        "pct": 25,
+        "rounds": 3
+      },
+      "anchor": "native Elementresistenz / hitEnemy / hurtHero",
+      "rule": "+25 Prozentpunkte Widerstand gegen genau Licht, native Grenzen, 3 eigene Folgerunden; nur ein Widerstandstrank aktiv.",
+      "art": "Kleine facettierte Flasche, eindeutige Licht-Farbe und Elementzeichen",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_widerstandstrank_licht.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "df41bc9a7efc6624bd2f16695fb67e1daa80a004c7407f68f624c3e963c9127a",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "widerstandstrank_schatten",
+      "name": "Widerstandstrank: Schatten",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 3,
+      "priceV": 26,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "kraeuter": 1,
+          "ess_schatten": 1
+        }
+      },
+      "effect": {
+        "kind": "elementResistance",
+        "element": "schatten",
+        "pct": 25,
+        "rounds": 3
+      },
+      "anchor": "native Elementresistenz / hitEnemy / hurtHero",
+      "rule": "+25 Prozentpunkte Widerstand gegen genau Schatten, native Grenzen, 3 eigene Folgerunden; nur ein Widerstandstrank aktiv.",
+      "art": "Kleine facettierte Flasche, eindeutige Schatten-Farbe und Elementzeichen",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_widerstandstrank_schatten.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "17f119a3a57c9850ba95b8b7af0853df777291f1b24a58c2660349e508ad47b3",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "widerstandstrank_blut",
+      "name": "Widerstandstrank: Blut",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 3,
+      "priceV": 26,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "kraeuter": 1,
+          "ess_blut": 1
+        }
+      },
+      "effect": {
+        "kind": "elementResistance",
+        "element": "blut",
+        "pct": 25,
+        "rounds": 3
+      },
+      "anchor": "native Elementresistenz / hitEnemy / hurtHero",
+      "rule": "+25 Prozentpunkte Widerstand gegen genau Blut, native Grenzen, 3 eigene Folgerunden; nur ein Widerstandstrank aktiv.",
+      "art": "Kleine facettierte Flasche, eindeutige Blut-Farbe und Elementzeichen",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_widerstandstrank_blut.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "33ec42068a08448848443dea1c0e2b6d6abc0280ac1af2639feaf792c115240b",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "widerstandstrank_leere",
+      "name": "Widerstandstrank: Leere",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 3,
+      "priceV": 26,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "kraeuter": 1,
+          "ess_leere": 1
+        }
+      },
+      "effect": {
+        "kind": "elementResistance",
+        "element": "leere",
+        "pct": 25,
+        "rounds": 3
+      },
+      "anchor": "native Elementresistenz / hitEnemy / hurtHero",
+      "rule": "+25 Prozentpunkte Widerstand gegen genau Leere, native Grenzen, 3 eigene Folgerunden; nur ein Widerstandstrank aktiv.",
+      "art": "Kleine facettierte Flasche, eindeutige Leere-Farbe und Elementzeichen",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_widerstandstrank_leere.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "0b4f01045f71e4f945f0f49156ff69543bc1b7a10c7501bd158aed62bc57dec8",
+        "status": "generated_draft"
+      }
+    },
+    {
+      "id": "widerstandstrank_arkan",
+      "name": "Widerstandstrank: Arkan",
+      "shape": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "Trank"
+      ],
+      "minCraftLevel": 3,
+      "priceV": 26,
+      "recipe": {
+        "profession": "Alchemist",
+        "materials": {
+          "glas": 1,
+          "kraeuter": 1,
+          "ess_arkan": 1
+        }
+      },
+      "effect": {
+        "kind": "elementResistance",
+        "element": "arkan",
+        "pct": 25,
+        "rounds": 3
+      },
+      "anchor": "native Elementresistenz / hitEnemy / hurtHero",
+      "rule": "+25 Prozentpunkte Widerstand gegen genau Arkan, native Grenzen, 3 eigene Folgerunden; nur ein Widerstandstrank aktiv.",
+      "art": "Kleine facettierte Flasche, eindeutige Arkan-Farbe und Elementzeichen",
+      "release": {
+        "registered": false,
+        "shop": false,
+        "craft": false,
+        "npcLoot": false
+      },
+      "asset": {
+        "path": "assets/items/npc-equipment/item_widerstandstrank_arkan.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "0db985490468a083f77628abf9a700ee2caefa4682ad4a1fb63fca1f28bc4ee0",
+        "status": "generated_draft"
+      }
+    }
+  ],
+  "reuse": [
+    {
+      "id": "krafttrank",
+      "rule": "Vorhandenen #454-Eintrag wiederverwenden, +2 STR für 3 Runden; keine zweite ID.",
+      "status": "existing_catalog_pending_runtime",
+      "asset": {
+        "path": "assets/items/npc-equipment/item_krafttrank.webp",
+        "width": 384,
+        "height": 384,
+        "sha256": "cf511bbd5551b035379a7f959712559045cb1b267e89c277faf15341e6dd21c8",
+        "status": "generated_draft"
+      }
+    }
+  ],
+  "shared": {
+    "activation": "regularAction",
+    "buffStacking": "same kind refresh duration, never additive; different kinds may coexist within existing caps",
+    "duration": "3 eigene Folgerunden, sofern nicht anders angegeben",
+    "save": "actor-owned instance and remaining rounds; consume exact uid once",
+    "loot": "normal 35% rule; no separate drop for ordinary potions",
+    "availability": "no new item in shops, crafting or loot before real graphics, native tests and author approval",
+    "designOpen": [
+      "Preise",
+      "Rezepte",
+      "Rundendauern wo nicht explizit bestätigt",
+      "Seltenheit",
+      "Grafiken",
+      "native Anbindung und NPC-Zuordnung"
+    ]
+  }
+}

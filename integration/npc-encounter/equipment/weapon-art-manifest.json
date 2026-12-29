@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "count": 20,
+  "assets": [
+    {
+      "id": "holzknueppel",
+      "path": "assets/items/npc-equipment/item_holzknueppel.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "fa6f56e392bee1cd4c370245610ebbfd59bb23f13e5a1c61a433e729999fdc82"
+    },
+    {
+      "id": "improvisierte_waffe",
+      "path": "assets/items/npc-equipment/item_improvisierte_waffe.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "11b7212add0a3a583bf1c5887264b3b67ba9326cf5e17c31bb6850530227d736"
+    },
+    {
+      "id": "streitkolben",
+      "path": "assets/items/npc-equipment/item_streitkolben.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "633c7d860fbaa61dc0b2882969f9df98ff351e4cc44aef38050dd2de1460c4fb"
+    },
+    {
+      "id": "wurfmesser",
+      "path": "assets/items/npc-equipment/item_wurfmesser.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "fac3308ae19f2ec036a4209dbbbb9e0516074b63f25ce19bd95ddf02042714b6"
+    },
+    {
+      "id": "hellebarde",
+      "path": "assets/items/npc-equipment/item_hellebarde.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "ca4605fba952fe1ba38d665a947fda0346af3c87713a0f7152c0f9938140d557"
+    },
+    {
+      "id": "zweihaender",
+      "path": "assets/items/npc-equipment/item_zweihaender.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "5853bb385a53c6eb382bf73b83a07ead1624a624f97c985e096976fb0c8c308c"
+    },
+    {
+      "id": "lanze",
+      "path": "assets/items/npc-equipment/item_lanze.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "17b0edf90d5d5e2314976f1292c6db10356a023d6de71c8ab7429c891b2211b5"
+    },
+    {
+      "id": "handarmbrust",
+      "path": "assets/items/npc-equipment/item_handarmbrust.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "8068f124ead0b20150865f3b3c9021cf3f4f5e752370ed76f8bd64dc6b7217c2"
+    },
+    {
+      "id": "zweihandaxt",
+      "path": "assets/items/npc-equipment/item_zweihandaxt.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "e3406b5a39e9404f8c7335b7717dbde6ecb0dab08d572a0b0022e8e6c392555a"
+    },
+    {
+      "id": "schwerer_knueppel",
+      "path": "assets/items/npc-equipment/item_schwerer_knueppel.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "da83614301ea58460e819b473e5a5190d67c6cf50c48e727b0eca5497464f805"
+    },
+    {
+      "id": "entersaebel",
+      "path": "assets/items/npc-equipment/item_entersaebel.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "27112e23ea10c1af6c90ad84e2c9053570a3fe0a1c83493dc700ed7e72e597ec"
+    },
+    {
+      "id": "langspeer",
+      "path": "assets/items/npc-equipment/item_langspeer.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "f6903baf454d113b21550e85729c12b8ed08987f6ad04371feb6177d1b952e27"
+    },
+    {
+      "id": "pike",
+      "path": "assets/items/npc-equipment/item_pike.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "26d368960187c14b7ca808b3cf8b5b80019531e9344f3ac14e4dfbc02ddc8c35"
+    },
+    {
+      "id": "kriegsgabel",
+      "path": "assets/items/npc-equipment/item_kriegsgabel.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "5559add0c5b5782d6cfccbef4ff700d3abdaee950db52037d131b5b21c996c06"
+    },
+    {
+      "id": "rapier",
+      "path": "assets/items/npc-equipment/item_rapier.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "f2da37906f3edd40f5b542eb676c4ab1bb7523ffe0b3d457cc45aed395c4ca1f"
+    },
+    {
+      "id": "saebel",
+      "path": "assets/items/npc-equipment/item_saebel.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "1a03b449133ce291e254dfc279699f0806735533d4ff1012262c81ae58a785bc"
+    },
+    {
+      "id": "parierdolch",
+      "path": "assets/items/npc-equipment/item_parierdolch.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "16a2ec333aff17e2313587cd0d167346581d750cf51d0a6d983e3ae4d72c4cfc"
+    },
+    {
+      "id": "wurfspeer",
+      "path": "assets/items/npc-equipment/item_wurfspeer.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "43cfebde3d08d3bbb36e54fef20b43c638d62fc6b8c8fd5643668b054f6f7594"
+    },
+    {
+      "id": "wurfaxt",
+      "path": "assets/items/npc-equipment/item_wurfaxt.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "ff89d5ad1fcdfccebb1f0d98478365fd814349d27c7c484c36a985511cf7c472"
+    },
+    {
+      "id": "schlagring",
+      "path": "assets/items/npc-equipment/item_schlagring.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "8138f7bfe35317ddca7cec0443ce4eb15fd970b3d5ec05e6e1b88546e9553811"
+    }
+  ],
+  "status": "graphic catalog; no registry or combat activation"
+}

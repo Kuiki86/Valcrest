@@ -1,0 +1,901 @@
+{
+  "version": 1,
+  "scope": "fortlaufender NPC-Ausrüstungskatalog; Runtime-Status separat in runtime-wave1.json und Wellenverträgen",
+  "sourceMain": "55fb539516e39faadb6364981e04fc27afaa0344",
+  "sourcePRs": [
+    452,
+    453
+  ],
+  "items": [
+    {
+      "id": "holzknueppel",
+      "name": "Holzknüppel",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        6
+      ],
+      "stat": "STR",
+      "hands": 1,
+      "reach": 1,
+      "tag": "Wucht",
+      "footprint": [
+        2,
+        1
+      ],
+      "value": 5,
+      "minLevel": 1,
+      "source": [
+        "NPC-001"
+      ],
+      "visual": "Holz, grob geschnitzt",
+      "combat": "Wucht-Technik; normaler Nahkampf",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "improvisierte_waffe",
+      "name": "Improvisierte Waffe",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        4
+      ],
+      "stat": "STR",
+      "hands": 1,
+      "reach": 1,
+      "tag": "Wucht",
+      "footprint": [
+        2,
+        1
+      ],
+      "value": 1,
+      "minLevel": 1,
+      "source": [
+        "NPC-001"
+      ],
+      "visual": "Schlichtes Bruchholz oder Alltagsobjekt",
+      "combat": "Nur tatsächlich vorhandenes Objekt; kein Gratis-Spawn; allgemeiner Nahkampf",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "streitkolben",
+      "name": "Streitkolben",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        8
+      ],
+      "stat": "STR",
+      "hands": 1,
+      "reach": 1,
+      "tag": "Wucht",
+      "footprint": [
+        2,
+        1
+      ],
+      "value": 16,
+      "minLevel": 2,
+      "source": [
+        "NPC-002",
+        "NPC-004",
+        "NPC-006",
+        "NPC-010"
+      ],
+      "visual": "Metallkopf auf Holzgriff",
+      "combat": "Wucht, Rüstungsbrecher nur als Fähigkeit",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "wurfmesser",
+      "name": "Wurfmesser",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        4
+      ],
+      "stat": "GES",
+      "hands": 1,
+      "reach": 3,
+      "tag": "Klinge",
+      "footprint": [
+        1,
+        1
+      ],
+      "value": 5,
+      "minLevel": 2,
+      "source": [
+        "NPC-003",
+        "NPC-007",
+        "NPC-009",
+        "NPC-018"
+      ],
+      "visual": "Schmale Wurfklinge",
+      "combat": "Physischer Wurf, Transfer Boden/Inventar; Nahkampf nur wenn legal",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": true,
+      "runtimeStatus": "implemented_in_draft_wave15",
+      "approvedCombat": "Autor 28.12.2026: Held und NPC können werfen und im Nahkampf einsetzen; echte Instanz bergen",
+      "meleeReach": 1,
+      "throwReach": 3
+    },
+    {
+      "id": "hellebarde",
+      "name": "Hellebarde",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        10
+      ],
+      "stat": "STR",
+      "hands": 2,
+      "reach": 2,
+      "tag": "Stange",
+      "footprint": [
+        4,
+        1
+      ],
+      "value": 24,
+      "minLevel": 3,
+      "source": [
+        "NPC-004",
+        "NPC-006",
+        "NPC-011"
+      ],
+      "visual": "Stangenwaffe mit Axtblatt",
+      "combat": "Stangen-Technik, Abwehrstoß; zwei Hände",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "zweihaender",
+      "name": "Zweihänder",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        2,
+        6
+      ],
+      "stat": "STR",
+      "hands": 2,
+      "reach": 1,
+      "tag": "Klinge",
+      "footprint": [
+        4,
+        1
+      ],
+      "value": 32,
+      "minLevel": 4,
+      "source": [
+        "NPC-005",
+        "NPC-006",
+        "NPC-008",
+        "NPC-010"
+      ],
+      "visual": "Lange breite Klinge",
+      "combat": "Klingen-Technik, kein Schild",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "lanze",
+      "name": "Lanze",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        10
+      ],
+      "stat": "STR",
+      "hands": 2,
+      "reach": 2,
+      "tag": "Stange",
+      "footprint": [
+        4,
+        1
+      ],
+      "value": 22,
+      "minLevel": 5,
+      "source": [
+        "NPC-006"
+      ],
+      "visual": "Schlichte Lanze ohne magische Verzierungen",
+      "combat": "Stangen-Technik; Reiterbonus nicht automatisch; keine legendäre IX-F07",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "handarmbrust",
+      "name": "Handarmbrust",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        6
+      ],
+      "stat": "GES",
+      "hands": 1,
+      "reach": 4,
+      "tag": "Fernwaffe",
+      "footprint": [
+        2,
+        2
+      ],
+      "value": 24,
+      "minLevel": 4,
+      "source": [
+        "NPC-007"
+      ],
+      "visual": "Kompakte Armbrust",
+      "combat": "Standard Bolzenadapter; Ladezustand, legitime Nachladeaktion",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "zweihandaxt",
+      "name": "Zweihandaxt",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        2,
+        6
+      ],
+      "stat": "STR",
+      "hands": 2,
+      "reach": 1,
+      "tag": "Axt",
+      "footprint": [
+        3,
+        2
+      ],
+      "value": 29,
+      "minLevel": 4,
+      "source": [
+        "NPC-008"
+      ],
+      "visual": "Breite schwere Axt",
+      "combat": "Axt-Techniken; kein zusätzlicher Raserei-Multiplikator",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "schwerer_knueppel",
+      "name": "Schwerer Knüppel",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        10
+      ],
+      "stat": "STR",
+      "hands": 2,
+      "reach": 1,
+      "tag": "Wucht",
+      "footprint": [
+        3,
+        1
+      ],
+      "value": 10,
+      "minLevel": 3,
+      "source": [
+        "NPC-008"
+      ],
+      "visual": "Massives unmagisches Holz",
+      "combat": "Wucht-Technik; keine zusätzlichen Gratis-Stuns",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "entersaebel",
+      "name": "Entersäbel",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        6
+      ],
+      "stat": "fin",
+      "hands": 1,
+      "reach": 1,
+      "tag": "Klinge",
+      "footprint": [
+        3,
+        1
+      ],
+      "value": 15,
+      "minLevel": 2,
+      "source": [
+        "NPC-009"
+      ],
+      "visual": "Kurze gebogene Schiffsklinge",
+      "combat": "Klingen-Technik; keine pauschalen Schiffsboni am Item",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "langspeer",
+      "name": "Langspeer",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        8
+      ],
+      "stat": "STR",
+      "hands": 2,
+      "reach": 2,
+      "tag": "Stange",
+      "footprint": [
+        4,
+        1
+      ],
+      "value": 13,
+      "minLevel": 2,
+      "source": [
+        "NPC-011"
+      ],
+      "visual": "Längerer Schaft",
+      "combat": "Stangen-Technik; Frontbarriere nur NPC-Fähigkeit",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "pike",
+      "name": "Pike",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        8
+      ],
+      "stat": "STR",
+      "hands": 2,
+      "reach": 2,
+      "tag": "Stange",
+      "footprint": [
+        4,
+        1
+      ],
+      "value": 16,
+      "minLevel": 3,
+      "source": [
+        "NPC-011"
+      ],
+      "visual": "Sehr lange schmale Stangenwaffe",
+      "combat": "Stangen-Technik; keine automatische Zusatzreichweite über Feldregel hinaus",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "kriegsgabel",
+      "name": "Kriegsgabel",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        8
+      ],
+      "stat": "STR",
+      "hands": 2,
+      "reach": 2,
+      "tag": "Stange",
+      "footprint": [
+        4,
+        1
+      ],
+      "value": 14,
+      "minLevel": 2,
+      "source": [
+        "NPC-011"
+      ],
+      "visual": "Metallgabel auf Schaft",
+      "combat": "Stangen-Technik; keine kostenlose Festsetzung",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "rapier",
+      "name": "Rapier",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        8
+      ],
+      "stat": "fin",
+      "hands": 1,
+      "reach": 1,
+      "tag": "Klinge",
+      "footprint": [
+        3,
+        1
+      ],
+      "value": 24,
+      "minLevel": 4,
+      "source": [
+        "NPC-012"
+      ],
+      "visual": "Schmale elegante Klinge mit Korb",
+      "combat": "Klingen-Technik, Parade nur über Aktion/Reaction",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "saebel",
+      "name": "Säbel",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        8
+      ],
+      "stat": "fin",
+      "hands": 1,
+      "reach": 1,
+      "tag": "Klinge",
+      "footprint": [
+        3,
+        1
+      ],
+      "value": 21,
+      "minLevel": 4,
+      "source": [
+        "NPC-012"
+      ],
+      "visual": "Gebogene Klinge mit Bügel",
+      "combat": "Klingen-Technik; keine automatische Blutung",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "parierdolch",
+      "name": "Parierdolch",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        4
+      ],
+      "stat": "fin",
+      "hands": 1,
+      "reach": 1,
+      "tag": "Klinge",
+      "footprint": [
+        2,
+        1
+      ],
+      "value": 12,
+      "minLevel": 4,
+      "source": [
+        "NPC-012"
+      ],
+      "visual": "Dolch mit ausgeprägter Parierstange",
+      "combat": "Offhand legal; vorhandene Parade-Reaktion; keine pauschale RK",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "wurfspeer",
+      "name": "Wurfspeer",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        8
+      ],
+      "stat": "STR",
+      "hands": 1,
+      "reach": 4,
+      "tag": "Stange",
+      "footprint": [
+        3,
+        1
+      ],
+      "value": 8,
+      "minLevel": 2,
+      "source": [
+        "NPC-011",
+        "NPC-015",
+        "NPC-018"
+      ],
+      "visual": "Leichter kurzer Speer",
+      "combat": "Physischer Wurf; Bodeninstance, kein Ammo-Duplikat",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": true,
+      "runtimeStatus": "implemented_in_draft_wave15",
+      "approvedCombat": "Autor 28.12.2026: Held und NPC können werfen und im Nahkampf einsetzen; echte Instanz bergen",
+      "meleeReach": 2,
+      "throwReach": 4
+    },
+    {
+      "id": "wurfaxt",
+      "name": "Wurfaxt",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        6
+      ],
+      "stat": "STR",
+      "hands": 1,
+      "reach": 3,
+      "tag": "Axt",
+      "footprint": [
+        2,
+        1
+      ],
+      "value": 10,
+      "minLevel": 2,
+      "source": [
+        "NPC-018"
+      ],
+      "visual": "Kompakte Axt",
+      "combat": "Physischer Wurf; Bodeninstance; Blutung nur bestätigtes NPC-Profil",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": true,
+      "runtimeStatus": "implemented_in_draft_wave15",
+      "approvedCombat": "Autor 28.12.2026: Held und NPC können werfen und im Nahkampf einsetzen; echte Instanz bergen",
+      "meleeReach": 1,
+      "throwReach": 3
+    },
+    {
+      "id": "schlagring",
+      "name": "Schlagring",
+      "kind": "waffe",
+      "status": "proposed",
+      "dice": [
+        1,
+        4
+      ],
+      "stat": "STR",
+      "hands": 1,
+      "reach": 1,
+      "tag": "Wucht",
+      "footprint": [
+        1,
+        1
+      ],
+      "value": 6,
+      "minLevel": 2,
+      "source": [
+        "NPC-018"
+      ],
+      "visual": "Metallener Handschmuck mit Kampfsilhouette",
+      "combat": "Nahkampf-Wucht; Reserve exklusiv 60%; eigene Waffe, keine Addition zu Faustschaden",
+      "quality": "native legal tier/quality only",
+      "binding": "native item definition + actor-neutral action contract pending",
+      "recoverable": false
+    },
+    {
+      "id": "buckler",
+      "name": "Kleiner Schild (Buckler)",
+      "kind": "schild",
+      "status": "proposed",
+      "rk": 1,
+      "schutz": 0,
+      "hands": 1,
+      "footprint": [
+        1,
+        2
+      ],
+      "value": 9,
+      "minLevel": 4,
+      "source": [
+        "NPC-012"
+      ],
+      "visual": "Kleiner runder Metallschild",
+      "combat": "Nur legitimer Schild-RK; keine zweite RK für Rüstung; Paraden/Aggro über native Engine."
+    },
+    {
+      "id": "gambeson",
+      "name": "Verstärkte Kleidung (Gambeson)",
+      "kind": "ruestung",
+      "status": "reuse_candidate",
+      "schutz": 2,
+      "rk": 0,
+      "source": [
+        "NPC-012"
+      ],
+      "visual": "Gesteppte Kleidung, nichtmetallisch",
+      "combat": "Existierende IT gambeson bevorzugt nach Abnahme. Keine neue ID; Abgleich 40% Duellant."
+    },
+    {
+      "id": "flasche",
+      "name": "Flasche",
+      "kind": "verbrauch",
+      "status": "proposed",
+      "footprint": [
+        1,
+        1
+      ],
+      "value": 1,
+      "minLevel": 1,
+      "source": [
+        "NPC-001"
+      ],
+      "visual": "Schlichte gebrauchte Glasflasche",
+      "combat": "Nur einmaliger NPC-Eröffnungswurf 5% Besitz, 50% grundsätzlicher Fehlwurf, 1W4 physisch, Verbrauch; keine neue globale Fähigkeit ohne Abnahme."
+    },
+    {
+      "id": "rauchbombe",
+      "name": "Rauchbombe",
+      "kind": "verbrauch",
+      "status": "proposed",
+      "footprint": [
+        1,
+        1
+      ],
+      "value": 12,
+      "minLevel": 2,
+      "source": [
+        "NPC-003",
+        "NPC-007",
+        "NPC-017"
+      ],
+      "visual": "Fantasy-Verbrauchsitem mit grauer Rauchsilhouette",
+      "combat": "Native temporäre Rauchzone/Sicht, Dauer/Radius offen; item verbrauchen, keine zweite Wetter-Engine."
+    },
+    {
+      "id": "blendpulver",
+      "name": "Blendpulver",
+      "kind": "verbrauch",
+      "status": "proposed",
+      "footprint": [
+        1,
+        1
+      ],
+      "value": 8,
+      "minLevel": 2,
+      "source": [
+        "NPC-007",
+        "NPC-009"
+      ],
+      "visual": "Kleiner versiegelter Beutel",
+      "combat": "Bestehende Blendung 1R bei legalem Effekt und Zustandsprobe; Verbrauch."
+    },
+    {
+      "id": "rumflasche",
+      "name": "Rumflasche",
+      "kind": "verbrauch",
+      "status": "proposed",
+      "footprint": [
+        1,
+        1
+      ],
+      "value": 6,
+      "minLevel": 2,
+      "source": [
+        "NPC-009"
+      ],
+      "visual": "Braune Flasche mit Schiffssiegel",
+      "combat": "Pirat: +2 Waffenschaden/-1 RK 3R, einmal; vorhandene Buff-/RK-Lifecycle, keine Stapelung."
+    },
+    {
+      "id": "krafttrank",
+      "name": "Kraftsteigernder Trank",
+      "kind": "verbrauch",
+      "status": "proposed",
+      "footprint": [
+        1,
+        1
+      ],
+      "value": 18,
+      "minLevel": 4,
+      "source": [
+        "NPC-008"
+      ],
+      "visual": "Rotes Trankfläschchen",
+      "combat": "Vorschlag +2 STR für 3R, reguläre Aktion; keine autonome Rasereistapelung; Werte zur Abnahme."
+    },
+    {
+      "id": "enterhaken",
+      "name": "Enterhaken",
+      "kind": "werkzeug",
+      "status": "proposed",
+      "footprint": [
+        2,
+        2
+      ],
+      "value": 12,
+      "minLevel": 2,
+      "source": [
+        "NPC-009"
+      ],
+      "visual": "Schiffshaken mit Seilsymbol",
+      "combat": "Native legaler Zug 1 Feld/CD4; nicht kletterhaken gleichsetzen; Immunität, Sicht und Aktion beachten."
+    },
+    {
+      "id": "bolzen",
+      "name": "Armbrustbolzen",
+      "kind": "munition",
+      "status": "proposed",
+      "footprint": [
+        1,
+        2
+      ],
+      "value": 4,
+      "minLevel": 1,
+      "source": [
+        "NPC-014",
+        "NPC-015",
+        "NPC-017"
+      ],
+      "visual": "Köcher kurzer Bolzen",
+      "combat": "Native getrennte Stock-/Kompatibilitätsprüfung; geladene Instanz, Nachladen; genaue Stückmenge offen, pfeile nicht still umwidmen."
+    },
+    {
+      "id": "pistolenkugel",
+      "name": "Normale Pistolenkugel",
+      "kind": "munition",
+      "status": "decision_required",
+      "source": [
+        "NPC-009",
+        "NPC-016"
+      ],
+      "visual": "Neutrales Fantasy-Munitionssymbol",
+      "combat": "Nur Konzept; reguläre physische Kugel nicht nachgewiesen; keine Runenkugel automatisch ersetzen. Physisches statt Elementarprofil zur Abnahme."
+    },
+    {
+      "id": "eisenfalle",
+      "name": "Eisenfalle",
+      "kind": "falle",
+      "status": "proposed",
+      "weight": 30,
+      "footprint": [
+        2,
+        1
+      ],
+      "value": 10,
+      "minLevel": 3,
+      "source": [
+        "NPC-015",
+        "NPC-017"
+      ],
+      "visual": "Eigenständiges Fantasy-Inventarsymbol – Eisenfalle",
+      "combat": "1W6 physisch, 1R Bewegungsunfähigkeit; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung."
+    },
+    {
+      "id": "schlingenfalle",
+      "name": "Schlingenfalle",
+      "kind": "falle",
+      "status": "proposed",
+      "weight": 25,
+      "footprint": [
+        2,
+        1
+      ],
+      "value": 10,
+      "minLevel": 3,
+      "source": [
+        "NPC-015",
+        "NPC-017"
+      ],
+      "visual": "Eigenständiges Fantasy-Inventarsymbol – Schlingenfalle",
+      "combat": "Slow 2R, Niederwerfen-Probe; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung."
+    },
+    {
+      "id": "giftfalle",
+      "name": "Giftfalle",
+      "kind": "falle",
+      "status": "proposed",
+      "weight": 15,
+      "footprint": [
+        2,
+        1
+      ],
+      "value": 10,
+      "minLevel": 3,
+      "source": [
+        "NPC-015",
+        "NPC-017"
+      ],
+      "visual": "Eigenständiges Fantasy-Inventarsymbol – Giftfalle",
+      "combat": "1W4 physisch, Vergiftung 3R; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung."
+    },
+    {
+      "id": "blendfalle",
+      "name": "Blendfalle",
+      "kind": "falle",
+      "status": "proposed",
+      "weight": 10,
+      "footprint": [
+        2,
+        1
+      ],
+      "value": 10,
+      "minLevel": 3,
+      "source": [
+        "NPC-015",
+        "NPC-017"
+      ],
+      "visual": "Eigenständiges Fantasy-Inventarsymbol – Blendfalle",
+      "combat": "Blendung 1R, kein Schaden; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung."
+    },
+    {
+      "id": "brandfalle",
+      "name": "Brandfalle",
+      "kind": "falle",
+      "status": "proposed",
+      "weight": 10,
+      "footprint": [
+        2,
+        1
+      ],
+      "value": 10,
+      "minLevel": 3,
+      "source": [
+        "NPC-015",
+        "NPC-017"
+      ],
+      "visual": "Eigenständiges Fantasy-Inventarsymbol – Brandfalle",
+      "combat": "1W6 Feuer, mögliche Verbrennung; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung."
+    },
+    {
+      "id": "netzfalle",
+      "name": "Netzfalle",
+      "kind": "falle",
+      "status": "proposed",
+      "weight": 10,
+      "footprint": [
+        2,
+        1
+      ],
+      "value": 10,
+      "minLevel": 3,
+      "source": [
+        "NPC-015",
+        "NPC-017"
+      ],
+      "visual": "Eigenständiges Fantasy-Inventarsymbol – Netzfalle",
+      "combat": "kleines Gebiet festsetzen, kein Schaden; vorhandene Wild-Hunting-Trigger-Intent, persistenter Zustand und Zustandsprüfung; keine kostenlose Erzeugung."
+    },
+    {
+      "id": "stadt_schluessel",
+      "name": "Stadtschlüssel",
+      "kind": "quest_link",
+      "status": "decision_required",
+      "source": [
+        "NPC-004"
+      ],
+      "visual": "Generisches Schlüsselsymbol",
+      "combat": "Kein neues universelles Öffnungsitem. DM autorisierte Bindung an konkretes legitimes Schloss, Lock-and-Seal-Host, persistent; kein zufälliger Questkey."
+    },
+    {
+      "id": "armbrust_autolader",
+      "name": "Armbrust-Autolader",
+      "kind": "werkzeug",
+      "status": "decision_required",
+      "source": [
+        "NPC-014"
+      ],
+      "visual": "Kompaktes mechanisches Bolzenmagazin aus dunklem Stahl, Messing und Leder; drei erkennbare Bolzenkanäle, keine Leuchteffekte.",
+      "combat": "Bestätigt: NPC drei vorhandene Bolzen pro Ladung. Keine Helden-Nachladeaktion; Spielerwirkung offen. Sehr selten als Vorschlag."
+    }
+  ]
+}

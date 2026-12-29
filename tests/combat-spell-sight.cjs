@@ -1,4 +1,5 @@
 "use strict";
+require('./helpers/treffer.cjs');
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const host=require('./helpers/game-source.cjs').html();
 const {nativeWriters}=require('./helpers/native-writers.cjs');

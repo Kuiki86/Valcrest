@@ -1,3 +1,4 @@
+require('./helpers/treffer.cjs');
 const {ids:approvedReleaseIds}=require('./rc11-release-fixtures.cjs');
 const fs = require('node:fs');
 const {nativeWriters}=require('./helpers/native-writers.cjs');

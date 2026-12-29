@@ -1,0 +1,24 @@
+name: NPC Gruppe A contracts
+on:
+  pull_request:
+    paths:
+      - 'integration/npc-encounter/group-a/**'
+      - 'data/app/**'
+      - 'integration/npc-encounter/group-b/**'
+      - 'integration/squire/jaegerhandwerk.mjs'
+      - '.github/workflows/npc-group-a.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  group-a-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node integration/npc-encounter/group-a/validate.cjs
+          node integration/npc-encounter/group-b/validate.cjs
+          for t in equipment-gate profile-gate profile-attack hit-routing level-weapon-plan npc-combat; do node "integration/npc-encounter/group-a/native-$t.test.cjs" "$GITHUB_WORKSPACE" || exit 1; done

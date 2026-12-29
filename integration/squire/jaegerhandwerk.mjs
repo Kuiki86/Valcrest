@@ -61,3 +61,6 @@ export function schnitze(o,k,mats){const s=koecher(o);if(!own(PFEILE,k)||s[k]+JE
 /** The arrow is spent with the shot; its effect belongs to the hit alone. */
 export function schuss(o,k,e){const s=koecher(o);if(!own(PFEILE,k)||!s[k])return null;const p=PFEILE[k],r=specialArrow(beleg(e.id,{weaponUid:e.waffe,ammoUid:e.munition||'koecher',targetId:e.ziel,projectileId:'pfeil:'+e.id,weaponClass:'fern',ammoCompatible:true,ammoUseConfirmed:true,attackCommitted:true,hitConfirmed:e.getroffen===true,profileConfirmed:true,element:'phys',profile:p.profil,nativeEffectConfirmed:true,effectRef:p.wirkung,...(k==='saeure'?{defenseKind:'armor',defenseId:e.ziel}:{})}));
  return r?{next:{...s,[k]:s[k]-1},wirkung:r.kind==='native-projectile-effect'?r.effectRef:null}:null}
+
+// NPC combat host owns placement, target eligibility and one-time receipt.
+export function kampfFallenTrigger(event){return hunting(event)}

@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "format": "WebP",
+  "source": "Two original generated contact sheets, visually verified, individual crops",
+  "count": 20,
+  "assets": [
+    {
+      "id": "grmanatrank",
+      "path": "assets/items/npc-equipment/item_grmanatrank.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "caf37c4d7ce444618a7857100feeb9c97191e1602fa19a4829368dcc08d0e057",
+      "status": "generated_draft"
+    },
+    {
+      "id": "regenerationstrank",
+      "path": "assets/items/npc-equipment/item_regenerationstrank.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "d0ad0b0933189359c2975739d27e89dd726e91dc76ee39e5a76204d605af100a",
+      "status": "generated_draft"
+    },
+    {
+      "id": "gegengift",
+      "path": "assets/items/npc-equipment/item_gegengift.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "08f9a9231afcd2c0d21aab0550ca69b9144c23ea1e530e9548b5f09e7cc4769b",
+      "status": "generated_draft"
+    },
+    {
+      "id": "konzentrationstrank",
+      "path": "assets/items/npc-equipment/item_konzentrationstrank.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "ff01053d77916c8bb12036748f7eb268b82aa66448548b87db50b922462dff5a",
+      "status": "generated_draft"
+    },
+    {
+      "id": "arkanelixier",
+      "path": "assets/items/npc-equipment/item_arkanelixier.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "40c41c61d66331924d64567ca5064155e3a81989a2f338e8c9ffccfe06829761",
+      "status": "generated_draft"
+    },
+    {
+      "id": "hasttrank",
+      "path": "assets/items/npc-equipment/item_hasttrank.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "337fefb60a527285b4783c7158ce30397021290bbcab6723d9bc784ca7144c70",
+      "status": "generated_draft"
+    },
+    {
+      "id": "schutztrank",
+      "path": "assets/items/npc-equipment/item_schutztrank.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "a666f985c378918cbe9645975f955d4323bb74e9809a427b91d4272c079fd41d",
+      "status": "generated_draft"
+    },
+    {
+      "id": "unsichtbarkeitstrank",
+      "path": "assets/items/npc-equipment/item_unsichtbarkeitstrank.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "3dca0e2c916f0d13ec7f86b01b7984f1d70662cb3a2ee2965b00070ba147e766",
+      "status": "generated_draft"
+    },
+    {
+      "id": "widerstandstrank_feuer",
+      "path": "assets/items/npc-equipment/item_widerstandstrank_feuer.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "4953e6057cd9c1f0cc96b0e0905db3efd76d375890b6b53f0dba08c6f9104e15",
+      "status": "generated_draft"
+    },
+    {
+      "id": "widerstandstrank_frost",
+      "path": "assets/items/npc-equipment/item_widerstandstrank_frost.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "72b43178635dfa25861899e698376d127da9dd6152ef8970893838ed072412f3",
+      "status": "generated_draft"
+    },
+    {
+      "id": "widerstandstrank_blitz",
+      "path": "assets/items/npc-equipment/item_widerstandstrank_blitz.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "54787c2bbd01ea84322dcc5dbbf0ae33f40c6ae572d008d8d458bc48b2ff6f2a",
+      "status": "generated_draft"
+    },
+    {
+      "id": "widerstandstrank_erde",
+      "path": "assets/items/npc-equipment/item_widerstandstrank_erde.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "dcc114cb7074fb512c5d02176f665ca540a45c8f6288f9fe571c8440d85bfd3f",
+      "status": "generated_draft"
+    },
+    {
+      "id": "widerstandstrank_wind",
+      "path": "assets/items/npc-equipment/item_widerstandstrank_wind.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "d2e249a9cd167cbbeccd69bd7973d06cf2668f22121ef84ed639b9d4f485f333",
+      "status": "generated_draft"
+    },
+    {
+      "id": "widerstandstrank_natur",
+      "path": "assets/items/npc-equipment/item_widerstandstrank_natur.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "7e6c782f3dbcc3813e341e664cb2edffca1671e3192b3c8337be1d2b930a3b8e",
+      "status": "generated_draft"
+    },
+    {
+      "id": "widerstandstrank_licht",
+      "path": "assets/items/npc-equipment/item_widerstandstrank_licht.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "df41bc9a7efc6624bd2f16695fb67e1daa80a004c7407f68f624c3e963c9127a",
+      "status": "generated_draft"
+    },
+    {
+      "id": "widerstandstrank_schatten",
+      "path": "assets/items/npc-equipment/item_widerstandstrank_schatten.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "17f119a3a57c9850ba95b8b7af0853df777291f1b24a58c2660349e508ad47b3",
+      "status": "generated_draft"
+    },
+    {
+      "id": "widerstandstrank_blut",
+      "path": "assets/items/npc-equipment/item_widerstandstrank_blut.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "33ec42068a08448848443dea1c0e2b6d6abc0280ac1af2639feaf792c115240b",
+      "status": "generated_draft"
+    },
+    {
+      "id": "widerstandstrank_leere",
+      "path": "assets/items/npc-equipment/item_widerstandstrank_leere.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "0b4f01045f71e4f945f0f49156ff69543bc1b7a10c7501bd158aed62bc57dec8",
+      "status": "generated_draft"
+    },
+    {
+      "id": "widerstandstrank_arkan",
+      "path": "assets/items/npc-equipment/item_widerstandstrank_arkan.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "0db985490468a083f77628abf9a700ee2caefa4682ad4a1fb63fca1f28bc4ee0",
+      "status": "generated_draft"
+    },
+    {
+      "id": "krafttrank",
+      "path": "assets/items/npc-equipment/item_krafttrank.webp",
+      "width": 384,
+      "height": 384,
+      "sha256": "cf511bbd5551b035379a7f959712559045cb1b267e89c277faf15341e6dd21c8",
+      "status": "generated_draft"
+    }
+  ]
+}

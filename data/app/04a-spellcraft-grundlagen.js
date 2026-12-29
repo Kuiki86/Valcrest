@@ -145,8 +145,8 @@ function spellcraftStructureCast(e,cost,choice){
  if(sp.effect==='shield'){const sh=c.spellcraftShield,cap=sh&&spellcraftCombatEngines().shield.make(sh.spellId,sh.rank,'cap').points;if(!sh||sh.points>=cap){clog(e.name+': Kein beschädigter Elementschild.');return false}if(!payCost({mana:cost,hpCost:0},null))return false;const b=sh.points;sh.points=Math.min(cap,sh.points+2*e.rank);clog(`${e.name}: Dein Elementschild erholt sich um ${sh.points-b} Punkte (${sh.points}/${cap}).`);return true}
  if(typeof choice==='string'&&choice.startsWith('item:')&&sp.core==='016'&&(sp.effect==='repair'||sp.armour)){const it=spellcraftRepairItems().find(i=>'item:'+i.uid===choice);if(!it){clog(e.name+': Nichts zu reparieren.');return false}if(!payCost({mana:cost,hpCost:0},null))return false;spellcraftRepairItem(it,q,(sp.bonus||0)*e.rank,e.name);return true}
  if(typeof choice==='string'&&choice.startsWith('enemy:')){const t=spellcraftDisEnemyTargets(e,c).find(x=>'enemy:'+x.id===choice);if(!t){clog(e.name+': Kein Gegner in Reichweite und Sicht.');return false}if(!payCost({mana:cost,hpCost:0},null))return false;spellcraftVeilBreak();
-  const h=H(),r=1+rnd(20),bonus=md(rc11EffectiveStat(h,'INT'))+prof(),ac=Math.ceil(t.ac/2);if(r!==20&&(r===1||r+bonus<ac)){clog(`${e.name}: Der Strahl verfehlt ${t.name} (${r}+${bonus} gegen halbe RK ${ac}).`);return true}
-  clog(`${e.name}: Der Strahl trifft ${t.name} (${r}+${bonus} gegen halbe RK ${ac}).`);hitEnemy(t,dice(q.dice,q.sides),'arkan',{src:e.name});return true}
+  const h=H(),r=1+rnd(20),bonus=md(rc11EffectiveStat(h,'INT'))+prof(),check=attackTargetCheck(t,r,r+bonus,{divisor:2});if(!check.hit){clog(`${e.name}: Der Strahl verfehlt ${t.name} (${check.total} gegen halbe RK ${check.ac}).`);return true}
+  clog(`${e.name}: Der Strahl trifft ${t.name} (${check.total} gegen halbe RK ${check.ac}).`);hitEnemy(t,dice(q.dice,q.sides),'arkan',{src:e.name});return true}
  const o=typeof choice==='string'&&spellcraftStructureTargets(e,c).find(v=>v.instanceId===choice);
  if(!o){clog(e.name+': Kein erreichbares, zulässiges Strukturobjekt.');return false}
  if(H().mana<cost){clog('Nicht genug Mana.');return false}
@@ -664,8 +664,8 @@ function spellcraftFormCamo(c){const f=c?.spellcraftForm;if(!f||f.effect!=='shad
 function spellcraftFormAttack(){const c=C(),h=H(),t=target(),p=spellcraftFormProfile();if(!c||!t||!p)return false;spellcraftVeilBreak();
  if(dHero(t)>1){clog(`${t.name} ist ${dHero(t)} Felder entfernt – als ${SPELLCRAFT_FORM_NAMES[c.spellcraftForm.form]} musst du direkt heran.`);return false}
  const n=1+rnd(20),tot=n+Math.max(md(rc11EffectiveStat(h,'STR')),md(rc11EffectiveStat(h,'GES')))+prof(),nm=SPELLCRAFT_FORM_NAMES[c.spellcraftForm.form];
- if(n===20||(n!==1&&tot>=t.ac)){const before=t.hp;hitEnemy(t,dice(p.dice*(n===20?2:1),p.sides),'phys',{src:nm+(n===20?' (kritisch)':'')});clog(`${nm} trifft ${t.name}${n===20?' kritisch':''}: ${before-Math.max(0,t.hp)} Schaden.${t.hp<=0?' '+t.name+' fällt!':''}`);spellcraftLightContact(t)}
- else clog(`${nm}: Angriff verfehlt (${tot} gegen RK ${t.ac}).`);return true}
+ const check=attackTargetCheck(t,n,tot);if(check.hit){const before=t.hp;hitEnemy(t,dice(p.dice*(n===20?2:1),p.sides),'phys',{src:nm+(n===20?' (kritisch)':'')});clog(`${nm} trifft ${t.name}${n===20?' kritisch':''}: ${before-Math.max(0,t.hp)} Schaden.${t.hp<=0?' '+t.name+' fällt!':''}`);spellcraftLightContact(t)}
+ else clog(`${nm}: Angriff verfehlt (${check.total} gegen RK ${check.ac}).`);return true}
 // Actions an animal form cannot take (transformation_engine.policy).
 const SPELLCRAFT_FORM_BLOCKED=new Set(['cmdPick','atk','fist','wmT','castPick','castNow','castCharge','charge','unleash','rc11PrismCast','chainCast','soundPick','personalCast','personalPick','formPick','useC','rc11Discharge','rc11Artifact','rc11ChronometricUse','gbarrel','parley','rc39Pause','ability']);
 // Decision 66 (author): pure stances stay usable in animal form.

@@ -1,0 +1,53 @@
+{
+  "registered": [
+    "holzknueppel",
+    "streitkolben",
+    "hellebarde",
+    "zweihaender",
+    "lanze",
+    "zweihandaxt",
+    "schwerer_knueppel",
+    "entersaebel",
+    "langspeer",
+    "pike",
+    "kriegsgabel",
+    "rapier",
+    "saebel",
+    "schlagring",
+    "buckler",
+    "wurfmesser",
+    "wurfaxt",
+    "wurfspeer"
+  ],
+  "recipes": [
+    "npc-equip-gambeson"
+  ],
+  "shops": {
+    "waffen": [],
+    "ruestung": []
+  },
+  "blocked": [
+    "improvisierte_waffe",
+    "handarmbrust",
+    "parierdolch",
+    "flasche",
+    "rauchbombe",
+    "blendpulver",
+    "rumflasche",
+    "krafttrank",
+    "enterhaken",
+    "bolzen",
+    "pistolenkugel",
+    "eisenfalle",
+    "schlingenfalle",
+    "giftfalle",
+    "blendfalle",
+    "brandfalle",
+    "netzfalle",
+    "stadt_schluessel",
+    "armbrust_autolader"
+  ],
+  "existingReuse": [
+    "gambeson"
+  ]
+}

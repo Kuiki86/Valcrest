@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "scope": "Normal NPC",
+  "fallback": "family portrait; ambiguous names require stable familyId; then existing generic renderer",
+  "ambiguousNames": [
+    "Messerwerfer",
+    "Speerwerfer"
+  ],
+  "families": [
+    {
+      "familyId": "NPC-001",
+      "name": "Schläger",
+      "asset": "img/gegner_typ_schlaeger.webp",
+      "key": "typ_schlaeger",
+      "newAsset": false,
+      "nameAliases": [
+        "Schläger",
+        "Faustschläger",
+        "Knüppelschläger",
+        "Gassenstecher",
+        "Improvisationskämpfer"
+      ],
+      "variants": [
+        {
+          "id": "NPC-001-FAUST",
+          "sourceVariantId": "NPC-001-FAUST",
+          "name": "Faustschläger",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-001-KNUEPPEL",
+          "sourceVariantId": "NPC-001-KNUEPPEL",
+          "name": "Knüppelschläger",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-001-DOLCH",
+          "sourceVariantId": "NPC-001-DOLCH",
+          "name": "Gassenstecher",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-001-IMPRO",
+          "sourceVariantId": "NPC-001-IMPRO",
+          "name": "Improvisationskämpfer",
+          "portrait": "family"
+        }
+      ]
+    },
+    {
+      "familyId": "NPC-002",
+      "name": "Bandit",
+      "asset": "img/gegner_typ_bandit.webp",
+      "key": "typ_bandit",
+      "newAsset": true,
+      "nameAliases": [
+        "Bandit",
+        "Wegelagerer",
+        "Straßenräuber",
+        "Banditenspeer",
+        "Banditenschütze"
+      ],
+      "variants": [
+        {
+          "id": "NPC-002-KLINGE",
+          "sourceVariantId": "NPC-002-KLINGE",
+          "name": "Wegelagerer",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-002-WUCHT",
+          "sourceVariantId": "NPC-002-WUCHT",
+          "name": "Straßenräuber",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-002-SPEER",
+          "sourceVariantId": "NPC-002-SPEER",
+          "name": "Banditenspeer",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-002-BOGEN",
+          "sourceVariantId": "NPC-002-BOGEN",
+          "name": "Banditenschütze",
+          "portrait": "family"
+        }
+      ]
+    },
+    {
+      "familyId": "NPC-003",
+      "name": "Dieb",
+      "asset": "img/gegner_typ_dieb.webp",
+      "key": "typ_dieb",
+      "newAsset": false,
+      "nameAliases": [
+        "Dieb",
+        "Taschendieb",
+        "Gassenläufer",
+        "Straßendieb"
+      ],
+      "variants": [
+        {
+          "id": "NPC-003-DOLCH",
+          "sourceVariantId": "NPC-003-DOLCH",
+          "name": "Taschendieb",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-003-KURZ",
+          "sourceVariantId": "NPC-003-KURZ",
+          "name": "Gassenläufer",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-003-WURF",
+          "sourceVariantId": "NPC-003-WURF",
+          "name": "Messerwerfer",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-003-UNBEWAFFNET",
+          "sourceVariantId": "NPC-003-UNBEWAFFNET",
+          "name": "Straßendieb",
+          "portrait": "family"
+        }
+      ]
+    },
+    {
+      "familyId": "NPC-004",
+      "name": "Stadtwache",
+      "asset": "img/gegner_typ_wache.webp",
+      "key": "typ_wache",
+      "newAsset": false,
+      "nameAliases": [
+        "Stadtwache",
+        "Stadtstreife",
+        "Torwache",
+        "Wachschütze"
+      ],
+      "variants": [
+        {
+          "id": "NPC-004-STREIFE",
+          "sourceVariantId": "NPC-004-STREIFE",
+          "name": "Stadtstreife",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-004-TOR",
+          "sourceVariantId": "NPC-004-TOR",
+          "name": "Torwache",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-004-SCHUETZE",
+          "sourceVariantId": "NPC-004-SCHUETZE",
+          "name": "Wachschütze",
+          "portrait": "family"
+        }
+      ]
+    },
+    {
+      "familyId": "NPC-005",
+      "name": "Söldner",
+      "asset": "img/gegner_typ_soeldner.webp",
+      "key": "typ_soeldner",
+      "newAsset": false,
+      "nameAliases": [
+        "Söldner",
+        "Vertragsklinge",
+        "Schwerer Söldner",
+        "Söldnerspeer",
+        "Söldnerschütze"
+      ],
+      "variants": [
+        {
+          "id": "NPC-005-KLINGE",
+          "sourceVariantId": "NPC-005-KLINGE",
+          "name": "Vertragsklinge",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-005-WUCHT",
+          "sourceVariantId": "NPC-005-WUCHT",
+          "name": "Schwerer Söldner",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-005-SPEER",
+          "sourceVariantId": "NPC-005-SPEER",
+          "name": "Söldnerspeer",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-005-SCHUETZE",
+          "sourceVariantId": "NPC-005-SCHUETZE",
+          "name": "Söldnerschütze",
+          "portrait": "family"
+        }
+      ]
+    },
+    {
+      "familyId": "NPC-006",
+      "name": "Ritter",
+      "asset": "img/gegner_typ_ritter.webp",
+      "key": "typ_ritter",
+      "newAsset": true,
+      "nameAliases": [
+        "Ritter",
+        "Schildritter",
+        "Schwerer Ritter",
+        "Lanzenritter",
+        "Duellritter"
+      ],
+      "variants": [
+        {
+          "id": "NPC-006-SCHILD",
+          "sourceVariantId": "NPC-006-SCHILD",
+          "name": "Schildritter",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-006-SCHWER",
+          "sourceVariantId": "NPC-006-SCHWER",
+          "name": "Schwerer Ritter",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-006-LANZE",
+          "sourceVariantId": "NPC-006-LANZE",
+          "name": "Lanzenritter",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-006-DUELL",
+          "sourceVariantId": "NPC-006-DUELL",
+          "name": "Duellritter",
+          "portrait": "family"
+        }
+      ]
+    },
+    {
+      "familyId": "NPC-007",
+      "name": "Meuchler",
+      "asset": "img/gegner_typ_meuchler.webp",
+      "key": "typ_meuchler",
+      "newAsset": false,
+      "nameAliases": [
+        "Meuchler",
+        "Klingenmeuchler",
+        "Giftmeuchler",
+        "Fernkampfmeuchler",
+        "Schleicher"
+      ],
+      "variants": [
+        {
+          "id": "NPC-007-KLINGE",
+          "sourceVariantId": "NPC-007-KLINGE",
+          "name": "Klingenmeuchler",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-007-GIFT",
+          "sourceVariantId": "NPC-007-GIFT",
+          "name": "Giftmeuchler",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-007-FERN",
+          "sourceVariantId": "NPC-007-FERN",
+          "name": "Fernkampfmeuchler",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-007-SCHLEICH",
+          "sourceVariantId": "NPC-007-SCHLEICH",
+          "name": "Schleicher",
+          "portrait": "family"
+        }
+      ]
+    },
+    {
+      "familyId": "NPC-008",
+      "name": "Berserker",
+      "asset": "img/gegner_typ_berserker.webp",
+      "key": "typ_berserker",
+      "newAsset": true,
+      "nameAliases": [
+        "Berserker",
+        "Axtberserker",
+        "Hammerberserker",
+        "Blutberserker"
+      ],
+      "variants": [
+        {
+          "id": "NPC-008-AXT",
+          "sourceVariantId": "NPC-008-AXT",
+          "name": "Axtberserker",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-008-HAMMER",
+          "sourceVariantId": "NPC-008-HAMMER",
+          "name": "Hammerberserker",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-008-BLUT",
+          "sourceVariantId": "NPC-008-BLUT",
+          "name": "Blutberserker",
+          "portrait": "family"
+        }
+      ]
+    },
+    {
+      "familyId": "NPC-009",
+      "name": "Pirat",
+      "asset": "img/gegner_typ_pirat.webp",
+      "key": "typ_pirat",
+      "newAsset": false,
+      "nameAliases": [
+        "Pirat",
+        "Enterpirat",
+        "Piratenschütze",
+        "Deckschläger",
+        "Seeschurke"
+      ],
+      "variants": [
+        {
+          "id": "NPC-009-ENTER",
+          "sourceVariantId": "NPC-009-ENTER",
+          "name": "Enterpirat",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-009-SCHUETZE",
+          "sourceVariantId": "NPC-009-SCHUETZE",
+          "name": "Piratenschütze",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-009-DECK",
+          "sourceVariantId": "NPC-009-DECK",
+          "name": "Deckschläger",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-009-SCHURKE",
+          "sourceVariantId": "NPC-009-SCHURKE",
+          "name": "Seeschurke",
+          "portrait": "family"
+        }
+      ]
+    },
+    {
+      "familyId": "NPC-010",
+      "name": "Paladin",
+      "asset": "img/gegner_typ_paladin.webp",
+      "key": "typ_paladin",
+      "newAsset": true,
+      "nameAliases": [
+        "Paladin",
+        "Lichtstreiter",
+        "Tempelwächter",
+        "Exorzist",
+        "Heiliger Hüter"
+      ],
+      "variants": [
+        {
+          "id": "NPC-010-LICHT",
+          "sourceVariantId": "NPC-010-LICHT",
+          "name": "Lichtstreiter",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-010-TEMPEL",
+          "sourceVariantId": "NPC-010-TEMPEL",
+          "name": "Tempelwächter",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-010-EXORZIST",
+          "sourceVariantId": "NPC-010-EXORZIST",
+          "name": "Exorzist",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-010-HUETER",
+          "sourceVariantId": "NPC-010-HUETER",
+          "name": "Heiliger Hüter",
+          "portrait": "family"
+        }
+      ]
+    },
+    {
+      "familyId": "NPC-011",
+      "name": "Speerkämpfer",
+      "asset": "img/gegner_typ_speerkaempfer.webp",
+      "key": "typ_speerkaempfer",
+      "newAsset": true,
+      "nameAliases": [
+        "Speerkämpfer",
+        "Schildspeerkämpfer",
+        "Pikenträger",
+        "Hellebardier"
+      ],
+      "variants": [
+        {
+          "id": "NPC-011-SCHILD",
+          "sourceVariantId": "NPC-011-SCHILD",
+          "name": "Schildspeerkämpfer",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-011-PIKE",
+          "sourceVariantId": "NPC-011-PIKE",
+          "name": "Pikenträger",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-011-HELLEBARDE",
+          "sourceVariantId": "NPC-011-HELLEBARDE",
+          "name": "Hellebardier",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-011-WURF",
+          "sourceVariantId": "NPC-011-WURF",
+          "name": "Speerwerfer",
+          "portrait": "family"
+        }
+      ]
+    },
+    {
+      "familyId": "NPC-012",
+      "name": "Duellant",
+      "asset": "img/gegner_typ_duellant.webp",
+      "key": "typ_duellant",
+      "newAsset": true,
+      "nameAliases": [
+        "Duellant",
+        "Fechtmeister",
+        "Schwertmeister",
+        "Klingentänzer",
+        "Doppelklingenfechter"
+      ],
+      "variants": [
+        {
+          "id": "NPC-012-FECHT",
+          "sourceVariantId": "NPC-012-FECHT",
+          "name": "Fechtmeister",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-012-SCHWERT",
+          "sourceVariantId": "NPC-012-SCHWERT",
+          "name": "Schwertmeister",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-012-TANZ",
+          "sourceVariantId": "NPC-012-TANZ",
+          "name": "Klingentänzer",
+          "portrait": "family"
+        },
+        {
+          "id": "NPC-012-DOPPEL",
+          "sourceVariantId": "NPC-012-DOPPEL",
+          "name": "Doppelklingenfechter",
+          "portrait": "family"
+        }
+      ]
+    }
+  ]
+}
