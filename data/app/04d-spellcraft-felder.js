@@ -20,7 +20,7 @@ const SPELLCRAFT_FIELDS=Object.freeze({
  'pair:hexblitz:kraftzug':{type:'polarity',label:'Polaritätsfeld: zieht Metall an oder stößt es ab',quotes:[5,5,5,5]},
  'pair:G-034:arkanschild':{type:'silence',label:'Stillefeld: erstickt Schall und gegnerische Zauber',quotes:[5,5,5,5]},
  'pair:ERK-02:G-034':{type:'echo',label:'Echolot: ortet Gegner und ihre Schleier',quotes:[6,6,6,5]},
- 'pair:G-034:kraftstoss':{type:'boom',label:'Sonic Boom: Druckwelle im Kegel',quotes:[5,5,5,5]},
+ 'pair:G-034:kraftstoss':{type:'boom',label:'Sonic Boom: Schallschaden im Kegel, ignoriert magische Schilde, physische Resistenz wirkt',quotes:[5,5,5,5]},
  'pair:arkanschild:runenwall':{type:'barrier',label:'Arkane Barriere: Wand aus Kraft',quotes:[4,4,4,4]}});
 const SPELLCRAFT_FIELD_DIRS=Object.freeze({east:[1,0],west:[-1,0],north:[0,-1],south:[0,1]});
 const SPELLCRAFT_FIELD_NAMES={gravity:'Gravitationsfeld',polarity:'Polaritätsfeld',silence:'Stillefeld',barrier:'Arkane Barriere'};
@@ -72,7 +72,7 @@ function spellcraftFieldCast(discoveryId,e,cost,choice){const c=C(),type=spellcr
   const o={x:c.g.h[0],y:c.g.h[1]};
   if(type==='echo'){const hits=alive().filter(t=>cheb(o.x,o.y,t.x,t.y)<=q.range&&spellcraftSoundPropagation(c,o,{x:t.x,y:t.y}).strength>0);for(const t of hits){t.scInsight??={};t.scInsight.veil=true;clog(`${e.name}: ${t.name} auf Feld ${t.x+1}/${t.y+1} – ${spellcraftVeilText(t)}.`)}if(!hits.length)clog(e.name+': Kein Echo im Umkreis.');return true}
   spellcraftVeilBreak();const hit=spellcraftBoomTargets(e,c,choice),n=dice(q.dice,6);clog(`${e.name}: Eine Druckwelle rast ${({east:'nach rechts',west:'nach links',north:'nach oben',south:'nach unten'})[choice]} (${hit.length} ${hit.length===1?'Ziel':'Ziele'}).`);
-  for(const t of hit){const heard=spellcraftSoundPropagation(c,o,{x:t.x,y:t.y}).strength>0;hitEnemy(t,n,'phys',{src:e.name});if(t.hp<=0)continue;if(t.tier!=='boss')gPush(t,q.push,e.name);if(t.hp<=0||!heard||!spellcraftEnemyHears(t))continue;
+  for(const t of hit){const heard=spellcraftSoundPropagation(c,o,{x:t.x,y:t.y}).strength>0;hitEnemy(t,n,'schall',{src:e.name});if(t.hp<=0)continue;if(t.tier!=='boss')gPush(t,q.push,e.name);if(t.hp<=0||!heard||!spellcraftEnemyHears(t))continue;
    const res=spellcraftImpulseResists(t,e.rank);if(res.resisted)clog(`${t.name} bleibt bei Sinnen (${res.txt}).`);else{t.scDisorient=q.rounds;clog(`${t.name} ist desorientiert: −2 auf Angriffe, ${q.rounds} ${q.rounds===1?'Runde':'Runden'} (${res.txt}).`)}}
   return true}
  if(spellcraftFieldBusy(c)){clog('Du hältst bereits eine Konzentrationswirkung.');return false}

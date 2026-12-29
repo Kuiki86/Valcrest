@@ -10,7 +10,7 @@ const ID={'Holzknüppel':'holzknueppel','Improvisierte Waffe':'improvisierte_waf
 const id=x=>{if(x===undefined)return null;if(x===null||!(x in ID)&&/^[a-z_0-9]+$/.test(x))return x;A.ok(x in ID,'unbekannte Bezeichnung '+x);return ID[x]};
 const zus=L=>{const o={};for(const [k,w] of L)o[k]=(o[k]||0)+w;return o};
 let n=0;const gl=(a,b,t)=>{A.deepEqual(a,b,t);n++};
-A.equal(Object.keys(F).length,30);
+A.equal(Object.keys(F).length,31);
 // A
 for(const f of lies('a').families){const q=F[f.id];gl(q.n,f.name,f.id);gl(q.st,['STR','GES','KON','INT','WEI','CHA'].map(k=>f.attributes[k]),f.id+' Attribute');gl([q.hp,q.mana,q.mv,q.min],[f.hp,f.mana,f.move,f.minLevel??1],f.id+' Grundwerte');
  // „Verstärkte Kleidung“ des Duellanten ist der vorhandene Gambeson (Übergabe #454).
@@ -38,4 +38,8 @@ for(const f of lies('c').families){const q=F[f.id];gl(q.n,f.name,f.id);gl(q.st,[
  if(f.weaponPlan)gl(zus(q.waffen),zus(f.weaponPlan.map(w=>[w.unarmed?null:w.id??id(w.pending),w.weight])),f.id+' Waffen');gl(q.waffen.reduce((a,w)=>a+w[1],0),100);
  if(f.independentItemPct)gl(Object.fromEntries(q.kram.filter(k=>/trank$/.test(k[0]))),f.independentItemPct,f.id+' Tränke')}
 const inq=F['NPC-028'].v.find(v=>v.k==='INQUISITOR');gl([inq.str,inq.waffen,inq.ketzer],[14,[['langschwert',100]],2],'Inquisitor');
-console.log('npc-familien: 30 Familien, '+Object.values(F).reduce((a,f)=>a+f.v.length,0)+' Varianten, '+n+' Vergleiche mit den Entwürfen');
+const barde=lies('f'),bard=F[barde.id];
+gl(bard.v,barde.variants,'Bardenvarianten');gl(bard.st,barde.stats,'Attribute');
+gl([bard.hp,bard.mana,bard.mv],[barde.hp,barde.mana,barde.move],'Grundwerte Barde');
+gl(bard.v.reduce((s,v)=>s+v.g,0),100,'Gewichte Barde');
+console.log('npc-familien: 31 Familien, '+Object.values(F).reduce((a,f)=>a+f.v.length,0)+' Varianten, '+n+' Vergleiche mit den Entwürfen');

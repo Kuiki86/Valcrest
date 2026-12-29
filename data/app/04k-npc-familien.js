@@ -155,5 +155,10 @@ const NPC_FAM={
  {k:'FELDMEDIKUS',n:'Feldmedikus',g:35,extra:[['heiltrank',100],['heiltrank',100],['heiltrank',100]],a:[]},
  {k:'GIFTMISCHER',n:'Giftmischer',g:30,extra:[['giftphiole',100],['giftphiole',100],['heiltrank',100]],a:[]},
  {k:'BOMBENMEISTER',n:'Bombenmeister',g:20,extra:[['feuerbombe',100],['feuerbombe',100],['rauchbombe',100]],a:[]},
- {k:'MUTAGENIST',n:'Mutagenist',g:15,extra:[['krafttrank',100],['krafttrank',100],['heiltrank',100]],a:[]}]}
+ {k:'MUTAGENIST',n:'Mutagenist',g:15,extra:[['krafttrank',100],['krafttrank',100],['heiltrank',100]],a:[]}]},
+'NPC-031':{n:'Barde',rx:/\b(?:barde|bardin|barden|minnesängerin|kriegstrommlerin|klagensängerin|närrin)\b/i,st:[10,14,12,14,12,18],hp:15,mana:20,mv:3,min:1,zauber:'CHA',r:[['lederwams',100]],kram:[],orte:['gildenring','gosse','hafen'],v:[
+ {"k":"MINNESAENGER","n":"Minnesänger","g":35,"waffen":[["dolch",100]],"extra":[["laute",100]],"a":["mutlied","erholung"],"passiv":"Harmonische Resonanz"},
+ {"k":"KRIEGSTROMMLER","n":"Kriegstrommler","g":30,"waffen":[["kurzschwert",100]],"extra":[["kriegstrommel",100]],"a":["kriegsmarsch","donnerwirbel"],"passiv":"Blutiger Takt"},
+ {"k":"KLAGENSAENGER","n":"Klagensänger","g":20,"waffen":[["dolch",100]],"extra":[["geige",100]],"a":["totenklage","dissonanz"],"passiv":"Seelenschmerz"},
+ {"k":"NARR","n":"Narr","g":15,"waffen":[["rapier",100]],"extra":[["floete",100]],"a":["trugzwilling","spott","verwirrung"],"passiv":"Letztes Lachen"}]}
 };

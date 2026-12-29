@@ -1,0 +1,105 @@
+{
+  "id": "NPC-031",
+  "hp": 15,
+  "mana": 20,
+  "move": 3,
+  "stats": [
+    10,
+    14,
+    12,
+    14,
+    12,
+    18
+  ],
+  "variants": [
+    {
+      "k": "MINNESAENGER",
+      "n": "Minnesänger",
+      "g": 35,
+      "waffen": [
+        [
+          "dolch",
+          100
+        ]
+      ],
+      "extra": [
+        [
+          "laute",
+          100
+        ]
+      ],
+      "a": [
+        "mutlied",
+        "erholung"
+      ],
+      "passiv": "Harmonische Resonanz"
+    },
+    {
+      "k": "KRIEGSTROMMLER",
+      "n": "Kriegstrommler",
+      "g": 30,
+      "waffen": [
+        [
+          "kurzschwert",
+          100
+        ]
+      ],
+      "extra": [
+        [
+          "kriegstrommel",
+          100
+        ]
+      ],
+      "a": [
+        "kriegsmarsch",
+        "donnerwirbel"
+      ],
+      "passiv": "Blutiger Takt"
+    },
+    {
+      "k": "KLAGENSAENGER",
+      "n": "Klagensänger",
+      "g": 20,
+      "waffen": [
+        [
+          "dolch",
+          100
+        ]
+      ],
+      "extra": [
+        [
+          "geige",
+          100
+        ]
+      ],
+      "a": [
+        "totenklage",
+        "dissonanz"
+      ],
+      "passiv": "Seelenschmerz"
+    },
+    {
+      "k": "NARR",
+      "n": "Narr",
+      "g": 15,
+      "waffen": [
+        [
+          "rapier",
+          100
+        ]
+      ],
+      "extra": [
+        [
+          "floete",
+          100
+        ]
+      ],
+      "a": [
+        "trugzwilling",
+        "spott",
+        "verwirrung"
+      ],
+      "passiv": "Letztes Lachen"
+    }
+  ]
+}

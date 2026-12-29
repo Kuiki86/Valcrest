@@ -1143,7 +1143,10 @@ GTYPES.splice(6,0,["typ_schlaeger", /^(?:Schläger|Faustschläger|Knüppelschlä
 // Gegner mit mehreren Bildern: [für Frauen, für Männer] als Bildnummern. In einer Gruppe wechseln sie sich ab; womit ein Kampf beginnt, hängt am ersten Gegner.
 const FOEFRAU=/(er|at|it|eb|st)in\b|hexe\b|frau\b|vampirin\b/i,FOEWAHL={typ_dieb:[[1],[2]],typ_wache:[[1],[1,2]],typ_soeldner:[[2,5],[1,3,4]],typ_magier:[[2],[1,3]],typ_schlaeger:[[1],[1,2]],typ_meuchler:[[1],[1,2,3,4]],typ_vampir:[[1],[1,2]],typ_untoter:[[2,3,4],[2,3,4]]};
 function foeGesicht(k,n,e){const w=FOEWAHL[k],b='gegner_'+k;if(!w||/skelett/i.test(n))return imgUrl(b);const l=w[FOEFRAU.test(n)?0:1],en=(S.combat?.en||[]).filter(x=>x.name===e.name),h=[...String(en[0]?.id??'')].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0),z=l[(h+Math.max(0,en.indexOf(e)))%l.length];return z>1&&imgUrl(b+'_'+z)||imgUrl(b)}
-function foeImg(e){const n=String(e.name||'');if(e.krampus&&IMGS.has('exp_com_001'))return imgUrl('exp_com_001');if(e.sh&&IMGS.has('exp_com_002'))return imgUrl(/werwolf/i.test(n)||(S.exp&&S.exp.sh&&S.exp.sh.form==='werwolf')?'exp_com_003':'exp_com_002');if(e.tier==='normal'&&!e.boss&&e.npcProfile?.familyId==='NPC-030'&&typeof npcV==='function'){
+function foeImg(e){const n=String(e.name||'');if(e.krampus&&IMGS.has('exp_com_001'))return imgUrl('exp_com_001');if(e.sh&&IMGS.has('exp_com_002'))return imgUrl(/werwolf/i.test(n)||(S.exp&&S.exp.sh&&S.exp.sh.form==='werwolf')?'exp_com_003':'exp_com_002');if(e.tier==='normal'&&!e.boss&&e.npcProfile?.familyId==='NPC-031'&&typeof npcV==='function'){
+ const v=npcV(e),p=e.npcZ?.portrait;
+ if(v&&v.k===e.npcProfile.variante&&['m1','m2','w1','w2'].includes(p))return 'img/npc/031/'+v.k.toLowerCase()+'_'+p+'.webp';
+ }if(e.tier==='normal'&&!e.boss&&e.npcProfile?.familyId==='NPC-030'&&typeof npcV==='function'){
  const v=npcV(e),z=e.npcZ;
  if(v&&v.k===e.npcProfile.variante&&['m1','m2','w1','w2'].includes(z?.portrait)){
   const art=v.k==='GIFTMISCHER'&&z.infiziert?'infiziert':v.k==='BOMBENMEISTER'&&z.fanatisch?'fanatisch':v.k.toLowerCase();

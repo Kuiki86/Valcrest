@@ -2,6 +2,10 @@
  * Daten: 04k-npc-familien.js · Ausrüstung, Munition, Fallen, Beute: 04i · Rüstungsklasse und Schutz: 04j.
  * Alles, was ein Gegner tut, läuft über die vorhandenen Wege für Treffer, Schaden, Zustände und Bewegung. Zustand je Gegner in e.npcZ (reines JSON). */
 Object.assign(IT,{
+ floete:{n:'Flöte',ab:'Flö',k:'werkzeug',sh:[[0,0],[0,1]],tags:['Werkzeug','Instrument'],v:15,img:'floete'},
+ geige:{n:'Geige',ab:'Gei',k:'werkzeug',sh:[[0,0],[0,1]],tags:['Werkzeug','Instrument'],v:15,img:'geige'},
+ kriegstrommel:{n:'Kriegstrommel',ab:'Kri',k:'werkzeug',sh:[[0,0],[0,1]],tags:['Werkzeug','Instrument'],v:15,img:'kriegstrommel'},
+ laute:{n:'Laute',ab:'Lau',k:'werkzeug',sh:[[0,0],[0,1]],tags:['Werkzeug','Instrument'],v:15,img:'laute'},
  improvisierte_waffe:{n:'Improvisierte Waffe',ab:'Imp',k:'waffe',sh:[[0,0],[1,0]],tags:['Wucht'],v:1,dice:[1,4],st:'STR',ico:'hammer',img:'hammer',npcEquipment:{hands:1,reach:1}},
  parierdolch:{n:'Parierdolch',ab:'Par',k:'waffe',sh:[[0,0],[1,0]],tags:['Klinge','Metall'],v:12,dice:[1,4],st:'fin',stars:[{c:[-1,0],tag:'Klinge',b:{dmg:1},d:'Klinge links neben dem Gegenstand: +1 Waffenschaden'}],ico:'dolch',img:'dolch',npcEquipment:{hands:1,reach:1}},
  handarmbrust:{n:'Handarmbrust',ab:'Han',k:'waffe',sh:[[0,0],[1,0],[0,1]],tags:['Fernwaffe'],v:24,dice:[1,6],st:'GES',ammo:1,ico:'armbrust',img:'armbrust',npcEquipment:{hands:1,reach:4}},
@@ -62,7 +66,8 @@ function npcAuftritt(e,o={}){
  const ok=npcProfileInit(e,{familyId:id,variantId:id+'-'+v.k,name,level:e.L,attributes:Object.fromEntries(['STR','GES','KON','INT','WEI','CHA'].map((k,i)=>[k,st[i]])),hp,mana,move:f.mv,unarmed:!slots.main},gear);
  if(!ok){e.role=alt.role;return false}
  e.npcProfile.variante=v.k;e.npcProfile.manaMax=mana;e.role=null;e.npcZ={cd:{},r:0,einmal:{}};
- npcFanatisch(e);npcInfiziert(e);if(id==='NPC-029'||id==='NPC-030')e.npcZ.portrait=['m1','m2','w1','w2'][rnd(4)];
+ if(id==='NPC-003'&&v.a.includes('taschendiebstahl'))e.npcZ.handReserve=5;
+ npcFanatisch(e);npcInfiziert(e);npcBardenPraefixe(e);if(id==='NPC-029'||id==='NPC-030'||id==='NPC-031')e.npcZ.portrait=['m1','m2','w1','w2'][rnd(4)];
  if(f.fest)e.res={...(e.res||{}),...f.fest};if(id==='NPC-021'){e.res={...(e.res||{}),[v.el]:30,[v.gegen]:-20}}
  if(items.some(x=>x.npcArrow||Object.hasOwn(NPC_TRAP_PROFILES,x.def))&&typeof jagdLaden==='function')void jagdLaden();
  return true}
@@ -100,7 +105,7 @@ function npcAuftritte(c,liste){
 const npcMod=(e,k)=>md(e.npcProfile.attributes[k]);
 const npcSG=(e,k)=>8+combatProficiency(e.L)+npcMod(e,k);
 /* Widerstandsprobe des Helden ohne Nebenwirkungen auf Relikte oder Talente. */
-function npcProbe(stat,sg){const h=H(),n=1+rnd(20),b=md(rc11EffectiveStat(h,stat))+Math.floor(prof()/2),ok=n===20||(n!==1&&n+b>=sg);return{ok,t:`${STL[stat]||stat} ${n+b} gegen ${sg}`}}
+function npcProbe(stat,sg,abzug=0){const h=H(),n=1+rnd(20),b=md(rc11EffectiveStat(h,stat))+Math.floor(prof()/2)-abzug,ok=n===20||(n!==1&&n+b>=sg);return{ok,t:`${STL[stat]||stat} ${n+b} gegen ${sg}`}}
 const npcAktiv=e=>e.hp>0&&!e.fled&&!e.yielded;
 const npcFreunde=e=>C().en.filter(x=>x!==e&&npcAktiv(x)&&!x.npcTotem);
 const npcHat=(e,def)=>e.npcGear?.items.find(i=>i.def===def&&i.dur!==0)||null;
@@ -119,7 +124,7 @@ function npcSchildAuf(e,z,n,was){z.shield=(z.shield||0)+n;npcSag(C(),e,was,'bloc
 /* ---- Zustände, die der Held von Gegnern bekommt: geblendet schlechterer von zwei Würfen, verängstigt −2 auf Angriffe, markiert −2 auf die eigene RK ---- */
 const NPC_HELD_ZUSTAND=['blinded','feared','marked','cursed'];
 function npcHeldWurf(n,r1,r2){return H().hc?.blinded?Math.min(n,r1,r2):n}
-const npcHeldAbzug=()=>(H().hc?.feared?2:0)+(C()?.npcHandlos>=C()?.round?4:0);
+const npcHeldAbzug=()=>(C()?.npcSpottBis>=C()?.round?2:0)+(C()?.npcDissonanzBis>=C()?.round?2:0)+(H().hc?.feared?2:0)+(C()?.npcHandlos>=C()?.round?4:0);
 const npcHeldBloss=c=>(H().hc?.marked?2:0)+(c.npcBloss?.r===c.round?c.npcBloss.v:0);
 function npcHeldTick(c){for(const k of NPC_HELD_ZUSTAND)if(H().hc?.[k]>0){const n=H().hc[k]-1;if(n>0)spellcraftHeroStatusWrite(k,'set',n);else spellcraftHeroStatusWrite(k,'clear')}
  if(c.krafttrank&&c.krafttrank<=c.round)delete c.krafttrank;if(c.rum&&c.rum<=c.round)delete c.rum}
@@ -131,7 +136,9 @@ function npcRk(e){const f=npcF(e),c=C();if(!f||!c)return 0;const z=npcZ(e);let v
  if(f.n==='Duellant'){if((z.duell||0)>=3)v++;v++}
  if(f.n==='Speerkämpfer'&&c.g&&dHero(e)===2)v++;return v}
 const npcSchildAn=e=>{const o=e.npcGear?.items.find(i=>i.uid===e.npcGear.slots.off);return !!o&&IT[o.def]?.k==='schild'};
-function npcWeicht(e){const f=npcF(e);if(!f?.weich||e.cond.stunned||e.cond.frozen||e.scRooted||!npcProz(f.weich))return false;clog(`${e.name} weicht aus.`);return true}
+function npcWeicht(e){const f=npcF(e);if(e.variantId==='NPC-031-NARR'&&!e.cond.stunned&&!e.cond.frozen&&!e.scRooted&&npcProz(20)){
+  npcNarrenbild(C(),e);clog('Letztes Lachen: Der Narr weicht aus und hinterlässt ein Trugbild.');return true}
+ if(!f?.weich||e.cond.stunned||e.cond.frozen||e.scRooted||!npcProz(f.weich))return false;clog(`${e.name} weicht aus.`);return true}
 /* Schaden an einem profilierten Gegner, nach dem Schutz: Schildwall, Geisterschild, Opferbereitschaft. */
 function npcSchadenRein(e,n){const c=C(),z=npcZ(e);if(!c||n<=1)return n;if(z.wall>=c.round){n=Math.ceil(n/2);clog(`${e.name} fängt die Hälfte hinter dem Schild ab.`)}
  const v=npcV(e);if(v.geistschild){const g=c.en.filter(x=>x.hp>0&&x.npcHerr===e.id).sort((a,b)=>b.hp-a.hp)[0];if(g){const t=Math.min(g.hp,Math.floor(n/2));if(t){g.hp-=t;n-=t;clog(`${g.name} nimmt ${t} Schaden auf sich.${g.hp<=0?' '+g.name+' vergeht.':''}`)}}}
@@ -139,7 +146,7 @@ function npcSchadenRein(e,n){const c=C(),z=npcZ(e);if(!c||n<=1)return n;if(z.wal
  if(p){npcZ(p).opferR=c.round;const t=Math.min(p.hp,Math.floor(n/2));if(t){p.hp-=t;n-=t;clog(`Opferbereitschaft: ${p.name} stellt sich vor ${e.name} und nimmt ${t} Schaden.${p.hp<=0?' '+p.name+' fällt!':''}`)}}
  return n}
 /* ---- Waffenangriff: feste Vorteile der Familie und die gewählte Fähigkeit ---- */
-function npcTon(c,e,schuss){const f=npcF(e),v=npcV(e),z=npcZ(e),t=z.ton||{},an=npcFreunde(e).filter(x=>dHero(x)<=1),o={k:t.k,name:t.name,hit:t.hit||0,mul:t.mul||1,plus:t.plus||null,flat:0,n:t.n||1,krit:f.krit||20,sicher:false,durch:(t.durch||0),bloss:t.bloss||0,nach:t.nach||null};
+function npcTon(c,e,schuss){const f=npcF(e),v=npcV(e),z=npcZ(e),t=z.ton||{},an=npcFreunde(e).filter(x=>dHero(x)<=1),o={k:t.k,name:t.name,hit:(t.hit||0)+(e.marschBis>=c.round?2:0),mul:t.mul||1,plus:t.plus||null,flat:e.taktBis>=c.round?2:0,n:t.n||1,krit:f.krit||20,sicher:false,durch:(t.durch||0),bloss:t.bloss||0,nach:t.nach||null};
  if(f.n==='Bandit'&&an.some(x=>npcF(x)===f))o.hit++;
  if(f.n==='Speerkämpfer'&&npcFreunde(e).some(x=>npcF(x)===f&&gDistP(x.x,x.y,e)<=1))o.hit++;
  if(f.n==='Pirat'&&S.loc==='hafen')o.hit++;if(f.werfer&&schuss)o.hit++;
@@ -150,7 +157,7 @@ function npcTon(c,e,schuss){const f=npcF(e),v=npcV(e),z=npcZ(e),t=z.ton||{},an=n
  if(z.kraft>=c.round)o.flat++,o.hit++;if(v.stapel)o.flat+=z.stapel||0;
  if(f.n==='Meuchler'&&!schuss&&!e.ranged){if(t.k!=='meuchelstich'&&(gFlankHero(e)||blickOffen(e)))o.plus2=[1,4];if(typeof heldHinten==='function'&&heldHinten(c,e))o.sicher=true}
  if(z.tarn>c.round&&t.k!=='meuchelstich')o.hit+=2;
- if(v.k==='NULLWAECHTER'&&c.npcNull&&npcInNull(c,e.x,e.y))o.flat+=2;return o}
+ if(v.k==='NULLWAECHTER'&&c.npcNull&&npcInNull(c,e.x,e.y))o.flat+=2;o.mul*=npcSeelenschmerz(e);return o}
 /* Die Fähigkeit gilt als eingesetzt, sobald wirklich zugeschlagen oder geschossen wird. */
 function npcTonAn(c,e,nt){const z=npcZ(e);if(z.ton){z.cd[z.ton.k]=c.round+z.ton.cd;if(z.ton.einmal)z.einmal[z.ton.k]=1;clog(`${e.name}: ${z.ton.name}.`);techGesehen(z.ton.k);delete z.ton}if(nt.bloss)c.npcBloss={v:nt.bloss,r:c.round};delete z.tarn;c.npcDurch=nt.durch||0;if(npcF(e).n==='Hextech-Schütze')z.hitze=Math.min(100,(z.hitze||0)+(nt.k==='ueberladener_schuss'?40:20))}
 function npcTonAus(c){delete c.npcDurch}
@@ -290,7 +297,38 @@ function npcTotemZug(c,e){const h=c.en.find(x=>x.id===e.npcHerr);e.npcZaehl=(e.n
 function npcRunenTakt(c){if(!c.npcRunen?.length)return;const alle=c.npcRunen;c.npcRunen=[];for(const r of alle){if(r.r>=c.round){c.npcRunen.push(r);continue}const e=c.en.find(x=>x.id===r.von);if(!e||e.hp<=0)continue;if(cheb(r.x,r.y,...c.g.h)<=1){const p=npcProbe('GES',r.sg),n=dice(2,6)+Math.floor(e.L/3),g=hurtHero(p.ok?Math.ceil(n/2):n,r.el,e);clog(`Die Rune bricht auf: ${g} ${EL[r.el][0]}-Schaden (${p.t}).`)}else clog('Eine Rune bricht auf, du stehst nicht mehr dort.');if(H().hp<=0)return}}
 /* ---- Fähigkeiten: undefined = passt gerade nicht, 'zug' = Zug verbraucht, 'frei' = danach wird noch angegriffen, Objekt = Angriff mit Zusatz ---- */
 const npcS=(name,cd,o)=>({name,cd,schlag:o});
+// Schall ist ein Schadenstyp. Normale akustische Signale bleiben folgenlos.
+function npcSchallAktion(name,mana,radius){
+ return {name,cd:1,zauber:true,el:'schall',tu(c,e){
+  if(e.familyId!=='NPC-031'||!c.g||!npcManaDa(e,mana)||!npcMusikOffen(c,e))return;
+  const [x,y]=c.g.h,quelle={x:e.x,y:e.y};
+  const staerke=(x,y)=>spellcraftSoundPropagation(c,quelle,{x,y}).strength;
+  const laut=radius&&cheb(e.x,e.y,x,y)>radius?0:staerke(x,y);
+  const ziele=radius?allyAll(c).filter(a=>a.hp>0&&cheb(e.x,e.y,a.x,a.y)<=radius)
+   .map(a=>[a,staerke(a.x,a.y)]).filter(([,s])=>s>0):[];
+  if(!(laut>0)&&!ziele.length)return;
+  e.npcProfile.mana-=mana;
+  if(npcZauberStoert(c,e,name))return 'zug';
+  const wurf=dice(2,6),betrag=s=>Math.max(1,Math.round(wurf*s/100));
+  const n=laut>0?hurtHero(Math.round(betrag(laut)*npcSeelenschmerz(e)),'schall',e):0;
+  gCombat2EnemyHighlight(c,e,n>0?'hit':'blocked','power','schall',name);
+  clog(`${e.name} spielt ${name} – ${n} Schallschaden.`);
+  if(n>0){
+   npcMelodieTreffer(e);
+   if(!radius){c.npcDissonanzBis=c.round+2;clog('Dissonanz: −2 auf Angriff für zwei Runden.')}
+  }
+  for(const [a,s] of ziele)allyHurt(c,a,betrag(s),'schall',e);
+  return 'zug';
+ }};
+}
 const NPC_K={
+ erholung:npcLied('Lied der Erholung',5,3),
+ mutlied:npcLied('Lied des Mutes',3,1),
+ kriegsmarsch:npcLied('Kriegsmarsch',6,2),
+ totenklage:npcLied('Totenklage',5,3),
+ spott:npcLied('Spott',0,2),
+ donnerwirbel:npcSchallAktion('Donnerwirbel',5,2),
+ dissonanz:npcSchallAktion('Dissonanz',4,0),
  wuchtschlag:npcS('Wuchtschlag',3,{mul:1.5}),wuchtangriff:npcS('Wuchtangriff',3,{mul:1.5}),schubser:npcS('Schubser',2,{nach:'stoss',nah:1}),gezielter_hieb:npcS('Gezielter Hieb',3,{hit:2}),gezielter_angriff:npcS('Gezielter Angriff',3,{hit:2}),gezielter_stoss:npcS('Gezielter Stoß',3,{hit:2}),
  finte:npcS('Finte',4,{bloss:2}),beinschnitt:npcS('Beinschnitt',4,{nach:'langsam'}),sehnenschnitt:npcS('Sehnenschnitt',4,{nach:'langsam'}),hinterhaeltiger_stich:npcS('Hinterhältiger Stich',3,{plus:[1,4],flanke:1}),
  entwaffnen:npcS('Entwaffnen',5,{nach:'entwaffnet',nah:1}),ruestungsbrecher:npcS('Rüstungsbrecher',5,{nach:'rost1'}),ruestungsbrecher_ritter:npcS('Rüstungsbrecher',5,{nach:'rost2'}),kraftvoller_hieb:npcS('Kraftvoller Hieb',4,{plus:[1,8]}),brutaler_hieb:npcS('Brutaler Hieb',3,{plus:[1,8]}),
@@ -305,7 +343,7 @@ const NPC_K={
  einschuechtern:{name:'Einschüchtern',cd:5,tu:(c,e)=>npcFurcht(c,e,'Einschüchtern',2)},kriegsschrei:{name:'Kriegsschrei',cd:5,tu:(c,e)=>npcFurcht(c,e,'Kriegsschrei',3)},
  umgebung:{name:'Wurf mit dem Nächstbesten',cd:3,tu:(c,e)=>{if(dHero(e)<2||dHero(e)>3||gCombat2Line(e,c.g.h)?.blocked)return;npcSchlag(c,e,{name:'wirft, was gerade daliegt',fern:1,dice:[1,4],db:npcMod(e,'STR')});return'zug'}},
  rueckzug:{name:'Rückzugsschritt',cd:3,tu:(c,e)=>npcAbsetzen(e,1,npcGearRangedWeapon(e)?1:.5)},gewandter_rueckzug:{name:'Gewandter Rückzug',cd:3,tu:(c,e)=>npcAbsetzen(e,2,.5)},schattenrueckzug:{name:'Schattenrückzug',cd:4,tu:(c,e)=>npcAbsetzen(e,3,.6)},
- taschendiebstahl:{name:'Taschendiebstahl',cd:99,einmal:1,tu:(c,e,z)=>{if(dHero(e)>1||H().cu<20||!npcRuhig(c))return;const p=npcProbe('WEI',npcSG(e,'GES'));if(p.ok)clog(`Du merkst, wie ${e.name} nach deinem Beutel greift (${p.t}).`);else{const n=Math.min(H().cu,Math.max(10,Math.min(50*e.L,Math.round(H().cu*.1))));H().cu-=n;z.beute=(z.beute||0)+n;clog(`${e.name} stiehlt dir ${fm(n)}. Besiege ihn, bevor er entkommt.`)}return'zug'}},
+ taschendiebstahl:{name:'Taschendiebstahl',cd:99,einmal:1,tu:(c,e,z)=>{if(z.einmal?.taschendiebstahl||(dHero(e)>1&&!npcHandNah(c,e))||H().cu<20||!npcRuhig(c))return;const p=npcDiebesprobe(e);if(p.ok)clog(`Du merkst, wie ${e.name} nach deinem Beutel greift (${p.t}).`);else{const n=Math.min(H().cu,Math.max(10,Math.min(50*e.L,Math.round(H().cu*.1))));H().cu-=n;z.beute=(z.beute||0)+n;clog(`${e.name} stiehlt dir ${fm(n)}. Besiege ihn, bevor er entkommt.`)}return'zug'}},
  wachruf:{name:'Wachruf',cd:99,einmal:1,tu:(c,e)=>{if(e.L<3||e.hp>e.max*.6||c.npcWachruf||c.en.filter(npcAktiv).length>=3)return;c.npcWachruf=1;const x=mkEnemy({name:'Stadtwache',tier:'normal',element:'phys',level:e.L}),z=[];for(let i=0;i<gW();i++)for(let j=0;j<gH();j++)if(gFree(i,j)&&cheb(i,j,...c.g.h)>1)z.push([i,j]);if(!z.length)return;[x.x,x.y]=pick(z);x.sz=1;x.role=null;c.en.push(x);gCombat2EnemyHighlight(c,e,'reinforce',null,'phys','Wachruf',x.name);clog(`${e.name} ruft die Wache. Eine weitere Stadtwache kommt dazu!`);return'zug'}},
  festhaltegriff:{name:'Festhaltegriff',cd:4,tu:(c,e)=>{if(dHero(e)>1||c.scRooted>0||!npcRuhig(c)||npcProz(40))return;const p=npcProbe('STR',npcSG(e,'STR'));npcSag(c,e,'Festhaltegriff');if(p.ok)clog(`Du schüttelst ${e.name}s Griff ab (${p.t}).`);else{clog(`${e.name} packt dich (${p.t}).`);npcGearTrapRoot(c)}return'zug'}},
  schildstoss:{name:'Schildstoß',cd:3,tu:(c,e)=>{if(dHero(e)>1||!npcSchildAn(e)||npcProz(40))return;npcSchlag(c,e,{name:'Schildstoß',dice:[1,4],nach:'stoss'});return'zug'}},
@@ -369,7 +407,7 @@ function npcBann(c,e,m,name){const ziel=c.shield>0?'schild':c.buff?.r>0?'staerku
  if(ziel==='schild'){spellcraftShieldConsume(c,c.shield);clog('Dein Schild zerfällt.')}else if(ziel==='staerkung'){c.buff.r=0;clog('Deine Stärkung erlischt.')}else if(ziel==='schleier'){delete c.scVeil;clog('Dein Schleier zerreißt.')}else{c.decoy=0;clog('Deine Trugbilder vergehen.')}
  const v=npcV(e),z=npcZ(e);if(v.rueck&&z.rueckR!==c.round){z.rueckR=c.round;e.npcProfile.mana=Math.min(e.npcProfile.manaMax,e.npcProfile.mana+v.rueck);clog(`${e.name} gewinnt ${v.rueck} Mana zurück.`)}return'zug'}
 /* ---- Der Zug ---- */
-const npcSchritt=e=>{const f=npcF(e);if(!f)return e.cond.slowed||e.cond.chilled?1:2;let n=f.mv+(f.n==='Berserker'&&e.hp<=e.max*.25?1:0)+(npcZ(e).wolf?1:0);if(e.cond.slowed||e.cond.chilled)n--;return Math.max(1,n)};
+const npcSchritt=e=>{const f=npcF(e);if(!f)return e.cond.slowed||e.cond.chilled?1:2;let n=f.mv+(e.marschBis>=C().round?1:0)+(f.n==='Berserker'&&e.hp<=e.max*.25?1:0)+(npcZ(e).wolf?1:0);if(e.cond.slowed||e.cond.chilled)n--;return Math.max(1,n)};
 /* Wie viele Fähigkeiten jemand beherrscht: eine auf Stufe 1, je zwei Stufen eine mehr. Zauberkundige kennen ihr ganzes Fach. */
 const npcKoennen=e=>{const f=npcF(e),v=npcV(e),frei=v.a.filter(k=>['zweiter_atem','letztes_gebet','rum','krafttrank','rauchbombe','blendpulver','wachruf','taschendiebstahl','untote_erheben'].includes(k)),rest=v.a.filter(k=>!frei.includes(k));return f.zauber||f.fallen||f.pfeile?v.a:[...frei,...rest.slice(0,1+Math.floor(e.L/2))]};
 function npcEnde(c,e,f){const z=npcZ(e),p=e.hp/e.max*100;if(!f.flucht||p>=f.flucht||z.mut===c.round)return false;z.mut=c.round;
@@ -386,8 +424,10 @@ function npcZug(c,e,still){
  if(f.n==='Duellant'&&!e.cond.blinded)z.duell=(z.duell||0)+1;if(f.n==='Hextech-Schütze')z.hitze=Math.max(0,(z.hitze||0)-15);
  if(f.n==='Berserker'&&(c.npcGefallen||0)>(z.gesehen||0)){z.gesehen=c.npcGefallen;z.rausch=c.round+2;clog(`${e.name} gerät in Kampfrausch!`)}
  npcSpezialVorn(e);
+ if(e.familyId==='NPC-031')return npcBardenZug(c,e,z,v,still);
  if(e.familyId==='NPC-030')return npcAlchemie(c,e,z,v);
  if(f.werfer)npcNachziehen(e);if(npcEnde(c,e,f))return true;if(!npcAktiv(e))return true;if(npcTrank(c,e))return true;
+ if(e.familyId==='NPC-003'&&!still&&dHero(e)>1&&npcHandRufen(c,e))return true;
  if(f.n==='Hextech-Schütze'&&z.hitze>=80){z.hitze=Math.max(0,z.hitze-40);clog(`${e.name} kühlt die Pistole.`);return true}
  if(f.ueberladung&&e.hp<e.max*.25&&!z.einmal.ueber){z.einmal.ueber=1;z.ueber=c.round+2;clog(`${e.name} überlädt sich mit ${EL[v.el][0]}: zwei Runden lang stärkere, teurere Zauber.`)}
  if(z.wolf){e.dmg=[1,6];e.db=1+Math.max(npcMod(e,'STR'),2);e.ranged=false}
@@ -411,7 +451,7 @@ function npcSpezialVorn(e){const s=e.npcGear;if(!s)return;const da=i=>i.npcArrow
 function npcGefallen(c,e,taeter){if(!c)return;const f=npcF(e);if(f?.n==='Ritter'&&taeter?.id)for(const x of c.en)if(x!==e&&npcAktiv(x)&&npcF(x)===f){x.npcZiel=taeter.id;clog(`${x.name} schwört Vergeltung an ${taeter.name}.`)}
  const z=e.npcZ;if(z?.beute&&!e.fled){H().cu+=z.beute;clog(`Du nimmst dir dein Geld zurück: ${fm(z.beute)}.`);z.beute=0}}
 /* Zu Beginn der Gegnerphase: Zustände des Helden, Runen, gerufene Helfer. */
-function npcPhase(c){npcHeldTick(c);npcRunenTakt(c);npcDienerTakt(c);for(const e of c.en){if(e.npcProfile&&e.hp<=0&&!e.npcAbgerechnet){e.npcAbgerechnet=1;npcGefallen(c,e,e.npcTaeter)}if(e.npcProfile&&e.hp>0){const v=npcV(e),z=npcZ(e);if(v.blutwall&&!z.einmal.blutwall&&e.hp<e.max*.5){z.einmal.blutwall=1;npcSchildAuf(e,e,dice(1,6),'Blutwall')}}}}
+function npcPhase(c){npcHeldTick(c);npcBardenTakt(c);npcRunenTakt(c);npcDienerTakt(c);for(const e of c.en){if(e.npcProfile&&e.hp<=0&&!e.npcAbgerechnet){e.npcAbgerechnet=1;npcGefallen(c,e,e.npcTaeter)}if(e.npcProfile&&e.hp>0){const v=npcV(e),z=npcZ(e);if(v.blutwall&&!z.einmal.blutwall&&e.hp<e.max*.5){z.einmal.blutwall=1;npcSchildAuf(e,e,dice(1,6),'Blutwall')}}}}
 /* Falke 27 von 100 wie abgenommen; Jagdhund und Luchs teilen sich den Rest mit dem Wolf. */
 const NPC_TIERE=[{n:'Jagdfalke',wen:'einen Jagdfalken',g:27,hp:L=>4+L,dmg:[1,4],db:()=>0},{n:'Jagdwolf',wen:'einen Jagdwolf',g:28,hp:L=>5+2*L,dmg:[1,6],db:L=>Math.floor(L/3)},{n:'Jagdhund',wen:'einen Jagdhund',g:30,hp:L=>6+2*L,dmg:[1,4],db:L=>Math.floor(L/3)},{n:'Luchs',wen:'einen Luchs',g:15,hp:L=>4+2*L,dmg:[1,6],db:L=>1+Math.floor(L/4)}];
 /* Tier des Jägers und vorbereitete Fallen stehen schon da, wenn der Kampf beginnt. */
@@ -424,7 +464,7 @@ function npcHinweisDM(){const L=H()?.level||1,l=Object.values(NPC_FAM).filter(f=
 /* Fester Stand der Speerkämpfer: von vorn nicht zu verschieben, Flanke und Rücken mit Widerstand; Zauber der Kraft wirken wie gewohnt. */
 function npcStandfest(c,t,src){const f=npcF(t);if(!f||f.n!=='Speerkämpfer'||t.cond.stunned||t.cond.frozen||t.hp<=0||U.e2src?.kind==='spell')return false;const m=blickMitte(t),[hx,hy]=c.g.h,v=blickOk(t.f)?((hx-m[0])*t.f[0]+(hy-m[1])*t.f[1]):1;if(v>0||npcProz(10)){clog(`${t.name} steht fest und lässt sich nicht verschieben.`);return true}return false}
 /* Für Analyse und Gegenzauber des Helden: welche Zauber dieser Gegner beherrscht. */
-function npcZauberListe(e){const v=npcV(e);if(!v||!npcF(e).zauber)return[];return v.a.filter(k=>e.familyId==='NPC-029'?!!npcKern(k):npcKern(k)||!NPC_K[k]?.schlag&&!['riposte','waffenparade','schildstoss','rauchbombe','letztes_gebet','krafttrank'].includes(k)).map(k=>({id:'npc-'+k,name:npcKern(k)?.n||NPC_K[k]?.name||k,element:npcKern(k)?.el||v.el||'arkan'}))}
+function npcZauberListe(e){const v=npcV(e);if(!v||!npcF(e).zauber)return[];return v.a.filter(k=>e.familyId==='NPC-029'?!!npcKern(k):npcKern(k)||!NPC_K[k]?.schlag&&!['riposte','waffenparade','schildstoss','rauchbombe','letztes_gebet','krafttrank'].includes(k)).map(k=>({id:'npc-'+k,name:npcKern(k)?.n||NPC_K[k]?.name||k,element:NPC_K[k]?.el||npcKern(k)?.el||v.el||'arkan'}))}
 /* Was man einem Gegner ansieht: Art, Waffe, Schild, Rüstung und Haltung. Keine Zahlen. */
 function npcChips(e){const f=npcF(e);if(!f)return'';const v=npcV(e),s=e.npcGear,z=npcZ(e),r=C().round,g=k=>{const i=s.items.find(i=>i.uid===s.slots[k]);return i?IT[i.def].n:''};const h=[z.par?'in Parade':'',z.wehr?'in Deckung':'',z.wall>=r?'Schildwall':'',z.tarn>r?'im Schatten':'',z.klinge>=r?NPC_KLINGE[z.klingeEl]:'',z.wolf?'Wolfsgestalt':'',e.shield>0?'Schild '+e.shield:''].filter(Boolean);
  return`<span class="chip">${esc([v.n,z.wolf?'':g('main')||'unbewaffnet',g('off'),g('armor')].filter(Boolean).join(' · '))}</span>${h.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}`}
@@ -434,7 +474,7 @@ function npcAbsicht(e){if(e.cond.stunned||e.cond.frozen)return'';const f=npcF(e)
 function npcFeld(c,x,y){let o='';for(const q of c.npcRunen||[]){if(cheb(x,y,q.x,q.y)>1)continue;const f=EL[q.el][1];o+=q.x===x&&q.y===y?`<svg class="npc-rune" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="color:${f}"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="31" stroke-dasharray="3 6"/><path d="M50 16 79 67H21ZM50 84 21 33h58Z"/><circle cx="50" cy="50" r="6"/></svg>`:`<span class="npc-runenfeld" aria-hidden="true" style="color:${f}"></span>`}
  if(npcInNull(c,x,y))o+='<span class="npc-null" aria-hidden="true"></span>';return o}
 /* Kurzbeschreibung für die Gegneranzeige. */
-function npcZeile(e){const f=npcF(e);if(!f)return'';const v=npcV(e),s=e.npcGear,w=s.items.find(i=>i.uid===s.slots.main),o=s.items.find(i=>i.uid===s.slots.off),r=s.items.find(i=>i.uid===s.slots.armor),q=npcProfileDefense(e);return[v.n,e.familyId==='NPC-030'?s.items.filter(it=>IT[it.def]?.k==='trank').length+' Vorräte':'',w?IT[w.def].n:'unbewaffnet',o?IT[o.def].n:'',r?IT[r.def].n:'',`RK ${e.ac+npcRk(e)}`,q?.percent?`Schutz ${q.percent} %`:'' ].filter(Boolean).join(' · ')}
+function npcZeile(e){const f=npcF(e);if(!f)return'';const v=npcV(e),s=e.npcGear,w=s.items.find(i=>i.uid===s.slots.main),o=s.items.find(i=>i.uid===s.slots.off),r=s.items.find(i=>i.uid===s.slots.armor),q=npcProfileDefense(e);return[v.n,...(e.familyId==='NPC-031'?[IT[v.extra[0][0]].n,v.passiv,e.npcZ.diebisch?'diebisch':'',e.npcZ.romantisch?'romantisch':'']:[]),e.familyId==='NPC-030'?s.items.filter(it=>IT[it.def]?.k==='trank').length+' Vorräte':'',w?IT[w.def].n:'unbewaffnet',o?IT[o.def].n:'',r?IT[r.def].n:'',`RK ${e.ac+npcRk(e)}`,q?.percent?`Schutz ${q.percent} %`:'' ].filter(Boolean).join(' · ')}
 
 // NPC-030 – Gefahrenanzeige und Schaden verwenden dieselben Felder.
 function npcFanatisch(e){
@@ -469,6 +509,7 @@ function npcExplosion(c,e){
 }
 function npcTodesprobe(c){
  if(!c?.g)return;
+ for(const s of c.en)if(s.npcHand006&&s.hp>0&&!c.en.some(x=>x.id===s.npcHerr&&npcAktiv(x))){s.hp=0;s.fled=1}
  for(;;){
   const e=c.en.find(x=>x.hp<=0&&x.npcZ?.fanatisch&&!x.npcZ.erledigt&&!x.fled&&!x.yielded);
   if(!e)return;
@@ -582,4 +623,114 @@ function npcAlchemie(c,e,z,v){
   }else if(allyHurt(c,a,schaden,w.el,{name:IT[it.def].n})&&w.cond&&!rettung)allyCond(c,a,w.cond,3);
  }
  return true;
+}
+
+function npcBardenPraefixe(e){
+ if(e.familyId!=='NPC-031')return;
+ const z=npcZ(e);
+ z.diebisch??=npcProz(15);
+ z.romantisch??=npcProz(15);
+}
+function npcMelodieTreffer(e){
+ if(e.familyId!=='NPC-031'||!e.npcZ?.romantisch)return;
+ const z=e.npcZ;
+ if(z.melodie>=5)return;
+ z.melodie=(z.melodie||0)+1;
+ const c=C();if(c?.rc11Initiative)c.rc11Initiative.own--;
+ clog('Betörende Melodie: −1 Initiative ('+z.melodie+'/5).');
+}
+function npcDiebesprobe(e){
+ const z=e.npcZ;
+ const abzug=e.familyId==='NPC-031'&&z?.diebisch&&z.romantisch&&Number.isInteger(z.melodie)
+  ?Math.max(0,Math.min(5,z.melodie)):0;
+ return npcProbe('WEI',npcSG(e,'GES'),abzug);
+}
+
+// Gruppe F. Quellen und Laufzeiten bleiben im serialisierbaren Kampfzustand.
+const npcSeelenschmerz=e=>e.variantId==='NPC-031-KLAGENSAENGER'&&H().hc?.feared?1.2:1;
+const npcMusikOffen=(c,e)=>npcAktiv(e)&&!e.cond.stunned&&!e.cond.frozen&&spellcraftSoundMedium(c)&&
+ !spellcraftSilenced(e)&&!spellcraftInNullzone(e)&&!npcInNull(c,e.x,e.y);
+const npcHoerer=(c,e)=>npcFreunde(e).filter(x=>!x.npcHand006&&gDistP(x.x,x.y,e)<=3&&spellcraftSoundPropagation(c,e,x).strength>0);
+function npcLied(name,mana,cd){
+ return {name,cd,zauber:1,el:'schall',tu(c,e,z){
+  if(e.familyId!=='NPC-031'||!npcManaDa(e,mana)||!npcMusikOffen(c,e))return;
+  const gruppe=npcHoerer(c,e),offensiv=name==='Totenklage'||name==='Spott';
+  if(offensiv&&(dHero(e)>3||!spellcraftSoundPropagation(c,e,{x:c.g.h[0],y:c.g.h[1]}).strength))return;
+  if(name==='Lied des Mutes'&&!gruppe.some(x=>x.cond.feared))return;
+  if(name==='Lied der Erholung'&&(z.lied||!gruppe.some(x=>x.hp<x.max)))return;
+  if(name==='Kriegsmarsch'&&!gruppe.length)return;
+  e.npcProfile.mana-=mana;
+  if(npcZauberStoert(c,e,name))return 'zug';
+  clog(e.name+' spielt '+name+'.');
+  if(name==='Lied des Mutes')for(const x of gruppe){if(x.cond.feared)spellcraftEnemyWrite(x,'feared','clear')}
+  if(name==='Lied der Erholung'){z.lied=3;npcErholung(c,e)}
+  if(name==='Kriegsmarsch')for(const x of gruppe)x.marschBis=c.round+1;
+  if(name==='Totenklage'){
+   if(npcProz(30)&&npcZustand(e,'feared',2))npcMelodieTreffer(e);
+   for(const a of allyAll(c))if(a.hp>0&&gDistP(a.x,a.y,e)<=3&&spellcraftSoundPropagation(c,e,a).strength&&npcProz(30))allyCond(c,a,'feared',2);
+  }
+  if(name==='Spott'){c.npcSpottBis=c.round+1;npcMelodieTreffer(e);clog('Spott: −2 auf deinen nächsten Zug (Angriff).')}
+  return 'zug';
+ }};
+}
+function npcErholung(c,e){
+ const z=e.npcZ;
+ if(!npcMusikOffen(c,e)||!npcHat(e,'laute')){delete z.lied;clog('Das Lied der Erholung verstummt.');return}
+ for(const x of npcHoerer(c,e))if(x.hp<x.max){npcHeile(e,x,dice(1,4),'Lied der Erholung');npcSchildAuf(e,x,2,'Harmonische Resonanz')}
+ if(--z.lied<=0)delete z.lied;
+}
+function npcBardenTakt(c){
+ for(const e of c.en){
+  if(e.familyId!=='NPC-031'||!npcAktiv(e))continue;
+  const z=e.npcZ;
+  if(z.lied&&z.liedR!==c.round){z.liedR=c.round;npcErholung(c,e)}
+  if(e.variantId!=='NPC-031-KRIEGSTROMMLER')continue;
+  const tote=c.en.filter(x=>x!==e&&x.hp<=0&&!x.fled&&!x.yielded&&!x.summon).map(x=>x.id);
+  if(tote.some(id=>!z.gefallen?.includes(id))){
+   for(const x of npcFreunde(e))x.taktBis=c.round+1;
+   clog('Blutiger Takt: Die übrigen Verbündeten verursachen zwei Runden lang +2 Schaden.');
+  }
+  z.gefallen=tote;
+ }
+}
+function npcNarrenbild(c,e){
+ e.veil={type:'illusion',level:1};npcZ(e).trug=c.round+3;
+}
+const npcDarfHand=e=>e.familyId==='NPC-003'&&npcV(e)?.a.includes('taschendiebstahl')||e.familyId==='NPC-031'&&e.npcZ?.diebisch;
+const npcHandNah=(c,e)=>npcDarfHand(e)&&c.en.some(x=>x.npcHand006&&x.npcHerr===e.id&&npcAktiv(x)&&dHero(x)<=1&&!spellcraftInNullzone(x));
+function npcHandZug(c,s,still){
+ const e=c.en.find(x=>x.id===s.npcHerr&&npcAktiv(x));
+ if(!e||!npcDarfHand(e)){s.hp=0;s.fled=1;return}
+ if(still||spellcraftInNullzone(s))return;
+ if(dHero(s)>1)gMoveEnemyToward(s,npcHandRegel().movement,1);
+ if(dHero(s)<=1&&!e.npcZ.einmal.taschendiebstahl&&NPC_K.taschendiebstahl.tu(c,e,e.npcZ)){
+  e.npcZ.einmal.taschendiebstahl=1;s.hp=0;s.fled=1;
+ }
+}
+const npcHandRegel=()=>spellcraftCombatEngines().constructs.cores['006'].rules[0];
+function npcHandRufen(c,e){
+ const kosten=spellcraftCombatEngines().constructs.cores['006'].mana;
+ const dieb=e.familyId==='NPC-003';
+ if(!npcDarfHand(e)||!npcAktiv(e)||spellcraftSilenced(e)||npcInNull(c,e.x,e.y)||
+    (dieb?!(e.npcZ.handReserve>=kosten):!npcManaDa(e,kosten))||e.npcZ.hand||e.npcZ.einmal.taschendiebstahl||H().cu<20||dHero(e)>npcHandRegel().range)return false;
+ const s=npcRufe(c,e,{name:'Ätherische Hand',hp:npcHandRegel().hp,el:'arkan'});
+ if(!s)return false;
+ if(dieb)e.npcZ.handReserve-=kosten;else e.npcProfile.mana-=kosten;
+ e.npcZ.hand=s.id;s.npcHand006=true;s.construct=true;s.bis=c.round+npcHandRegel().duration;
+ clog(e.name+' beschwört die Ätherische Hand (006).');return true;
+}
+const NPC_KOMPLIMENTE=['Für dieses Lächeln vergesse ich sogar den Refrain.','Wie elegant du dich bewegst! Tanz doch mit mir.','Dein Blick trifft besser als jeder Pfeil.','Darf ich dir nach dem Kampf ein Lied widmen?','Du bringst mein Herz aus dem Takt.','Du hast wirklich Stil. Sogar mit gezogener Klinge.'];
+function npcBardenZug(c,e,z,v,still){
+ if(z.romantisch)clog(e.name+' sagt: „'+NPC_KOMPLIMENTE[(z.r-1)%NPC_KOMPLIMENTE.length]+'“');
+ if(still||!npcAktiv(e)||spellcraftInNullzone(e)||npcInNull(c,e.x,e.y))return false;
+ if(npcHandRufen(c,e))return true;
+ if(z.diebisch&&!c.en.some(x=>x.npcHerr===e.id&&x.npcHand006&&npcAktiv(x))&&!z.einmal.taschendiebstahl&&dHero(e)<=1&&NPC_K.taschendiebstahl.tu(c,e,z)){z.einmal.taschendiebstahl=1;return true}
+ if(!npcHat(e,v.extra[0][0]))return false;
+ for(const k of v.a){
+  const a=NPC_K[k];if(z.cd[k]>c.round)continue;
+  const result=a.tu(c,e,z);if(result!=='zug')continue;
+  if(z.lied)z.liedR=c.round;
+  z.cd[k]=c.round+Math.max(1,a.cd);return true;
+ }
+ return false;
 }
