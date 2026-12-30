@@ -31,7 +31,7 @@ export function mountSicherung(root,{saat=v=>'x'+v,stufe,held={},andere={},frau=
  const TUT={ruetteln:'Du rüttelst daran …',seil:'Du legst das Seil herum …',polster:'Du kriechst zur Kante und legst die Jacke unter …',selbst:'Du bindest dich an den Eisenring im Dach …',fehl:'Daneben. Du ziehst das Seil wieder ein …'};
  function melde(){for(const e of g.neu.splice(0)){if(e.art==='tut'){sage(TUT[e.was]);ton(e.was==='ruetteln'?'ruetteln':e.was==='seil'?'seil':'schritt')}
   else if(e.art==='fertig'){if(e.was==='ruetteln')sage(HALT[g.plaetze[g.wahl]].r);else if(e.was==='seil')sage('Das Seil liegt '+umd(g.seil.n)+'-mal herum.');else if(e.was==='polster')sage(g.blech?'Die Jacke liegt über dem Blech. Das Seil läuft weich darüber.':'Die Jacke liegt auf der Kante.');else if(e.was==='selbst')sage('Jetzt hält dich ein eigenes Seil.');else if(e.was==='fehl')sage('Noch einmal. Wirf, wenn die Schlinge genau über '+wer.ihm+' ist.')}
-  else if(e.art==='wurf'){sage(Q.sack?'Lass die Schlinge schwingen und wirf, wenn sie genau über dem Haken ist.':'Lass die Schlinge schwingen und wirf, wenn sie genau über '+wer.ihm+' ist.');ton('schritt')}
+  else if(e.art==='wurf'){sage(Q.sack?'Wirf, wenn die Schlinge genau über dem Haken ist.':'Wirf, wenn die Schlinge genau über '+wer.ihm+' ist.');ton('schritt')}
   else if(e.art==='daneben')ton('daneben'),sage(TUT.fehl);else if(e.art==='gefangen'){ton('gefangen');sage(klemmt(g)?'Zu viel Reibung. Es rührt sich nichts.':'Loslassen gibt Seil, Festhalten bremst. Langsam, vor allem kurz vor dem Boden.')}
   else if(e.art==='locker'){ton('seil');sage(klemmt(g)?'Immer noch zu viel.':'Jetzt läuft es. Loslassen gibt Seil, Festhalten bremst.')}
   else if(e.art==='ende')schluss(e.grund)}}
