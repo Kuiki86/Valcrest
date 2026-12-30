@@ -3051,3 +3051,13 @@ Test: `karte-erkundung-admin-browser` (320 × 568, Handy hoch und quer, iPad que
 Selbst festgelegt (bitte prüfen): alle Werte der drei Dämonen, ihre 25 % Anfälligkeit für Licht, ab Stufe 4, das Tor hält drei Runden, Betäubung, Einfrieren, Stille und Nullzone brechen das Ritual.
 
 Tests: `npc-gruppe-g.cjs`, `npc-gegner-browser.cjs`.
+
+## 223 · Kultist, Hextech-Psycho, Mönch, Nonne und Feldscher (NPC-033 bis 037, 30.12.2026, Autor 14:52: „Ja“)
+
+Die Kernideen sind vom Autor freigegeben, die Regeln stehen in `integration/npc-encounter/group-g/CLAUDE_START.md`. Jeder der fünf zeigt an, was er vorhat, und lässt sich durch einen gezielten Treffer oder durch Abstand stören.
+
+Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; Gesang +2 Schaden und drei Runden Pause nach dem Bruch; Entladung 3W6 und Verlust eines Viertels der LP; Steinhaltung 40 %; Gebete zu 3 Mana; ein Verwundeter hält beim Feldscher still. Die Nonne zählt in Gruppen einfach, damit sie mit einem Gefährten auftritt. Mitläufer der neuen Familien zeigen ein Bild ihrer Familie.
+
+Gemessen mit 150 Kämpfen je Paarung auf Stufe 5 und 10 und einem einfachen Helden: einzeln 86 bis 100 % Siege, im Paar 81 bis 100 %. Zum Vergleich: zwei Schläger 87 und 100 %.
+
+Tests: `npc-gruppe-g.cjs`, `npc-gegner-browser.cjs`.

@@ -574,6 +574,7 @@ function enemyTurn(){const c=C(),h=H();spellcraftTurnPreflight(c);combatRun('ene
   npcGearTrapQuickTurn(c,e);
   if(e.npcHand006){npcHandZug(c,e,scSil);continue}
   if(e.npcDaemon&&npcDaemonZug(c,e,scSil))continue;
+  if(e.npcPflege&&npcRuht(c,e))continue;
   if((e.npcProfile||e.npcTotem)&&typeof npcZug==='function'&&npcZug(c,e,scSil))continue;
   if(!e.npcProfile&&!scSil&&!npcGearThrowEquipped(e)&&!npcGearRangedWeapon(e)&&!e.npcThrowAwaitingWeapon&&e.npcConsumableIntent===undefined&&e.npcTrapIntent===undefined&&roleAct(e))continue;
   if(c.traps.length&&c.traps[0].raw){spellcraftDeferredPreflight(c.traps[0]);const tr=c.traps.shift();clog(`Falle! ${tr.raw.name} schnappt zu.`);hitEnemy(e,dice(tr.raw.d[0],tr.raw.d[1]),tr.raw.el,{src:tr.raw.name});if(e.hp<=0)continue}
