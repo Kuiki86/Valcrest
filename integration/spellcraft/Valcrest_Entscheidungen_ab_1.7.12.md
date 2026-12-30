@@ -3061,3 +3061,15 @@ Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; Gesang +2 Schade
 Gemessen mit 150 Kämpfen je Paarung auf Stufe 5 und 10 und einem einfachen Helden: einzeln 86 bis 100 % Siege, im Paar 81 bis 100 %. Zum Vergleich: zwei Schläger 87 und 100 %.
 
 Tests: `npc-gruppe-g.cjs`, `npc-gegner-browser.cjs`.
+
+## 224 · Geistermedium, Zeitwirker, Gravitationswirker, Schmuggler und Matrose (NPC-038, 040 bis 043, 30.12.2026, Autor 15:38: „Ja“)
+
+Die Kernideen sind vom Autor freigegeben, die Regeln stehen in `integration/npc-encounter/group-g/CLAUDE_START.md` und `group-h/CLAUDE_START.md`. Der Traumweber (039) ist zurückgestellt.
+
+Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; Geist +2 Schaden, Licht vertreibt ihn für drei Runden; Zeitschlag 3W6 ohne Wurf; Aufprall 2W6; welche Ware ein Schmuggler trägt und dass man sie nach dem Sieg sicher bekommt.
+
+Nebenbei behoben: Sind alle Gegner geflohen, steht in der Geschichte nicht mehr „Sieg über die Gegner“, sondern „Alle Gegner sind entkommen“. Auch der Dungeonmaster erfährt es so.
+
+Gemessen mit 150 Kämpfen je Paarung und einem einfachen Helden: einzeln 93 bis 100 % Siege. Das Medium zählt in Gruppen wie andere Zauberkundige doppelt, damit es nicht neben zu starken Wirten auftritt.
+
+Tests: `npc-gruppe-g.cjs`, `npc-gruppe-h.cjs`, `npc-gegner-browser.cjs`.

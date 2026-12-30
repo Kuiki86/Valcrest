@@ -31,7 +31,22 @@ Object.assign(NPC_FAM,{
  {k:'WUNDARZT',n:'Wundarzt',g:35,heilt:[2,8],a:['blutender_schnitt']},
  {k:'SCHIENEN',n:'Schienenleger',g:25,heilt:[1,8],schient:1,a:['schubser']},
  {k:'AMPUTATION',n:'Amputationschirurg',g:20,heilt:[1,8],sofort:1,a:['zerreissender_hieb']},
- {k:'SEUCHEN',n:'Seuchenarzt',g:20,heilt:[2,6],a:['seuchendunst','blutender_schnitt']}]}
+ {k:'SEUCHEN',n:'Seuchenarzt',g:20,heilt:[2,6],a:['seuchendunst','blutender_schnitt']}]},
+'NPC-038':{n:'Geistermedium',rx:/geistermedium|spiritist/i,st:[8,12,10,12,16,14],hp:14,mana:16,mv:3,min:3,zauber:'WEI',r:[[null,60],['flickenwams',40]],waffen:[['stab',60],['dolch',40]],kram:[['manatrank',15]],flucht:25,fest:{schatten:15,licht:-15},echo:['schatten'],orte:['tiefe','gosse','hain'],v:[
+ {k:'AHNEN',n:'Ahnenmund',g:35,naehrt:4,a:['fluchnadel']},
+ {k:'SPUK',n:'Spukleiter',g:30,schreckt:1,a:['fluchnadel']},
+ {k:'TOTEN',n:'Totenlauscher',g:20,tote:3,a:['fluchnadel']},
+ {k:'ANKER',n:'Seelenanker',g:15,anker:1,a:['fluchnadel']}]},
+'NPC-040':{n:'Zeitwirker',rx:/zeitwirker|chronomant|zeitmagier/i,st:[8,14,10,18,14,10],hp:14,mana:24,mv:3,min:4,zauber:'INT',r:[['*robe',100]],robe:'robe_chrono_n',waffen:[['zauberstab',60],['dolch',40]],kram:[['manatrank',20]],flucht:20,fest:{arkan:15},echo:['arkan'],orte:['arkanum','messing'],v:[
+ {k:'TAKT',n:'Taktbrecher',g:35,bremst:1,a:['zeitschlag','arkanschild']},
+ {k:'NACHHALL',n:'Nachhallrufer',g:30,hallt:1,a:['zeitschlag','arkanschild']},
+ {k:'SANDUHR',n:'Sanduhrträger',g:20,a:['sanduhr','zeitschlag','arkanschild']},
+ {k:'AUGENBLICK',n:'Augenblickdieb',g:15,stiehlt:1,a:['zeitschlag','arkanschild']}]},
+'NPC-041':{n:'Gravitationswirker',rx:/gravitationswirker|schwerkraftmagier/i,st:[10,10,14,18,14,10],hp:16,mana:24,mv:2,min:5,zauber:'INT',r:[['*robe',100]],robe:'robe_runen_n',waffen:[['stab',60],['zauberstab',40]],kram:[['manatrank',20]],flucht:15,fest:{arkan:15},echo:['arkan','erde'],orte:['arkanum','messing'],v:[
+ {k:'SCHWER',n:'Schweremacher',g:35,bremst:1,a:['abstoss','sog','arkanschild']},
+ {k:'SCHWEBER',n:'Schweber',g:30,weich:20,a:['abstoss','sog','arkanschild']},
+ {k:'IMPULS',n:'Impulslenker',g:20,schub:3,a:['abstoss','sog','arkanschild']},
+ {k:'FALL',n:'Fallmeister',g:15,wirft:1,a:['abstoss','sog','arkanschild']}]}
 });
 /* Gerufene Dämonen: unheilig (Weihwasser und Licht wirken stärker), keine Beute, keine Erfahrung, höchstens einer je Beschwörer. */
 const NPC_DAEMONEN={
@@ -80,8 +95,8 @@ const npcNeuesBild=id=>/^NPC-0(?:3[2-9]|[4-7]\d|80)$/.test(id||'');
 /* Mitläufer ohne eigene Ausrüstung zeigen ein festes Bild ihrer Familie. */
 function npcMitlaeuferBild(e){if(e.summon||!e.name)return null;const q=npcFamilieZu(e.name);if(!q||!npcNeuesBild(q.id))return null;const h=[...String(e.id)].reduce((a,x)=>(a*31+x.charCodeAt(0))>>>0,7),v=q.v||q.f.v[h%q.f.v.length];return`img/npc/${q.id.slice(4)}/${NPC_BILDNAME(v.n)}_${FOEFRAU.test(e.name)||h%7<3?'w1':'m1'}.webp`}
 function npcBild(e){if(e.npcDaemon&&NPC_DAEMONEN[e.npcDaemon])return`img/npc/070/${e.npcDaemon}_${e.npcPortrait==='w1'?'w1':'m1'}.webp`;if(e.tier!=='normal'||e.boss||e.mon||e.sh||e.krampus)return null;if(!e.npcProfile)return npcMitlaeuferBild(e);const id=e.npcProfile.familyId;if(!npcNeuesBild(id)||!NPC_FAM[id])return null;const v=npcV(e),p=e.npcZ?.portrait;return v&&v.k===e.npcProfile.variante&&['m1','w1'].includes(p)?`img/npc/${id.slice(4)}/${NPC_BILDNAME(v.n)}_${p}.webp`:null}
-/* Feldzeichen: Bannkreis, Tor und die Felder einer angekündigten Entladung. */
-function npcKreisZeichen(c,x,y){for(const e of c.en){const z=e.npcZ;if(!z||!npcAktiv(e))continue;if(z.entl&&gDistP(x,y,e)<=npcEntRadius(e))return`<span class="npc-runenfeld npc-entladung" aria-hidden="true" style="color:${EL.blitz[1]};opacity:.5"></span>`;if(e.familyId!=='NPC-032')continue;const b=z.bund?.wo;
+/* Feldzeichen: Zeitschlag, Bannkreis, Tor und die Felder einer angekündigten Entladung. */
+function npcKreisZeichen(c,x,y){if(c.npcZeit?.some(q=>npcZeitFeld(q,x,y)))return`<span class="npc-runenfeld npc-zeitfeld" aria-hidden="true" style="color:${EL.arkan[1]};opacity:.5"></span>`;for(const e of c.en){const z=e.npcZ;if(!z||!npcAktiv(e))continue;if(z.entl&&gDistP(x,y,e)<=npcEntRadius(e))return`<span class="npc-runenfeld npc-entladung" aria-hidden="true" style="color:${EL.blitz[1]};opacity:.5"></span>`;if(e.familyId!=='NPC-032')continue;const b=z.bund?.wo;
  if(b&&b[0]===x&&b[1]===y)return'<svg class="npc-rune" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="color:#ff6a3c"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="33" stroke-dasharray="7 5"/><path d="M50 17 78 66H22Z"/><path d="M50 30v26M38 48h24"/></svg>';
  if(z.tor&&z.tor.x===x&&z.tor.y===y)return'<svg class="npc-rune" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="color:#e2365f"><ellipse cx="50" cy="50" rx="30" ry="44"/><ellipse cx="50" cy="50" rx="20" ry="34" stroke-dasharray="4 7"/><path d="M50 22c14 12-14 20 0 32s-10 14 0 24"/></svg>'}return''}
 
@@ -155,8 +170,47 @@ function npcFeldscherTakt(c){for(const e of c.en)if(e.familyId==='NPC-037'){cons
 /* Wer versorgt wird, hält still. */
 function npcRuht(c,s){const e=c.en.find(x=>x.id===s.npcPflege&&npcAktiv(x));if(!e||npcZ(e).pflege?.id!==s.id){delete s.npcPflege;return false}clog(`${s.name} hält still und lässt sich versorgen.`);return true}
 /* ============ Anschlüsse der Gruppe ============ */
-const NPC_EIGEN={'NPC-032':npcBundZug,'NPC-033':npcKultZug,'NPC-034':npcPsychoZug,'NPC-035':npcMoenchZug,'NPC-036':npcNonneZug,'NPC-037':npcFeldscherZug};
-function npcEigenTakt(c){if(!c?.g)return;npcDaemonenTakt(c);npcKultTakt(c);npcFeldscherTakt(c)}
-function npcEigenTon(f,v,z,o,schuss){if(z.segen)o.flat+=2;if(f.n==='Hextech-Psycho')o.flat+=z.ladung||0;if(f.n==='Mönch'&&!schuss&&v.waffen[0][0]===null)o.plus2=[1,4]}
-const npcEigenChips=(c,e,z)=>[z.tor?'hält ein Tor offen':'',z.segen?'vom Gesang berauscht':'',z.ladung?`Ladung ${z.ladung} von ${NPC_LADUNG}`:'',z.haltung?NPC_HALTUNG[z.haltung]:'',z.gebet?(z.gebet==='heilung'?'als Nächstes: Heilgebet':'als Nächstes: Schutzgebet'):'',e.familyId==='NPC-032'&&npcDaemonVon(c,e)?'hält einen Dämon':''];
-const npcEigenAbsicht=(c,e,z)=>z.bund?'✦ beschwört':z.entl?'⚠ entlädt sich':z.matt?'erschöpft':c.npcGesang?.von.includes(e.id)?'♪ singt':z.pflege?'✚ versorgt':'';
+/* ============ NPC-038 Geistermedium: ein Geist sucht Wirte ============
+ * Der Geist fährt in einen Verbündeten: +2 Schaden. Fällt der Wirt, wechselt er in den nächsten in der Nähe. Licht treibt ihn aus, der Tod des Mediums ebenso, außer beim Seelenanker. Ohne Gefährten nimmt das Medium ihn selbst auf. */
+const npcGeistWirt=(c,e)=>c.en.find(x=>x.npcGeist===e.id&&npcAktiv(x));
+function npcGeistRein(c,e,x){const v=npcV(e),p=2+(v.tote?Math.min(v.tote,c.en.filter(q=>q.hp<=0&&!q.fled&&!q.summon).length):0);x.npcGeist=e.id;x.npcGeistP=p;if(!x.npcProfile)x.db=(x.db||0)+p;npcZ(e).geist=x.id;npcSag(c,x,'Besessen','blocked');
+ clog(x===e?`${e.name} nimmt den Geist in sich selbst auf.`:`Ein Geist fährt in ${x.name}: +${p} Schaden.`);
+ if(v.anker)npcSchildAuf(e,x,dice(1,6)+Math.floor(e.L/3),'Seelenanker');
+ if(v.schreckt&&dHero(x)<=3&&!H().hc?.feared){const q=npcProbe('WEI',npcSG(e,'WEI')-2);if(q.ok)clog(`Du hältst dem Spuk stand (${q.t}).`);else npcZustand(e,'feared',2)}}
+function npcGeistRaus(x){if(!x.npcProfile&&x.npcGeistP)x.db-=x.npcGeistP;delete x.npcGeist;delete x.npcGeistP}
+const npcGeistTauglich=(c,e,x)=>npcAktiv(x)&&!x.npcGeist&&!x.summon&&!x.undead&&!x.construct&&!x.npcTotem;
+function npcMediumZug(c,e){const z=npcZ(e);if(z.geist||z.cd.geist>c.round||spellcraftSilenced(e)||!npcManaDa(e,4))return false;const x=npcFreunde(e).filter(q=>npcGeistTauglich(c,e,q)&&gDistP(q.x,q.y,e)<=5).sort((a,b)=>b.hp-a.hp)[0]||(!npcFreunde(e).length&&!e.npcGeist?e:null);if(!x)return false;
+ e.npcProfile.mana-=4;clog(`✦ ${e.name} ruft einen Geist.`);if(!npcZauberStoert(c,e,'Geisterruf'))npcGeistRein(c,e,x);else z.cd.geist=c.round+2;return true}
+function npcMediumTakt(c){for(const e of c.en){if(e.familyId!=='NPC-038'||!e.npcZ)continue;const z=e.npcZ,v=npcV(e),x=npcGeistWirt(c,e);
+ if(!npcAktiv(e)){if(x&&!(v.anker&&!e.fled&&!e.yielded)){npcGeistRaus(x);clog(`Der Geist verlässt ${x.name} und verweht.`)}continue}
+ if(x){if(v.naehrt&&x.hp<x.max){const a=x.hp;x.hp=Math.min(x.max,x.hp+dice(1,v.naehrt));clog(`Der Ahne nährt ${x.name}: +${x.hp-a} LP.`)}continue}
+ if(!z.geist)continue;const alt=c.en.find(q=>q.id===z.geist);if(alt)npcGeistRaus(alt);z.geist=null;const n=alt&&npcFreunde(e).filter(q=>npcGeistTauglich(c,e,q)&&gDistP(q.x,q.y,alt)<=4).sort((a,b)=>gDistP(a.x,a.y,alt)-gDistP(b.x,b.y,alt))[0];
+ if(n){clog(`Der Geist verlässt ${alt.name}.`);npcGeistRein(c,e,n)}else{z.cd.geist=c.round+2;clog('Der Geist findet keinen neuen Wirt und verweht.')}}}
+/* Licht treibt den Geist aus dem Wirt, den es trifft. */
+function npcGeistLicht(x,el){if(el!=='licht'||!x.npcGeist)return;const e=C()?.en.find(q=>q.id===x.npcGeist);npcGeistRaus(x);if(e?.npcZ){e.npcZ.geist=null;e.npcZ.cd.geist=C().round+3}clog(`Das Licht treibt den Geist aus ${x.name}.`)}
+/* ============ NPC-040 Zeitwirker: verzögerte Schläge ============
+ * Der Zeitschlag markiert das Feld des Helden und die vier Felder daneben. Er trifft erst zu Beginn der nächsten Gegnerphase, ohne Wurf und ohne Probe: Weggehen genügt. */
+const npcZeitFeld=(q,x,y)=>Math.abs(x-q.x)+Math.abs(y-q.y)<=1;
+function npcZeitTakt(c){if(!c.npcZeit?.length)return;const alle=c.npcZeit;c.npcZeit=[];for(const q of alle){if(q.r>=c.round){c.npcZeit.push(q);continue}const e=c.en.find(x=>x.id===q.von);if(!e||e.hp<=0)continue;const v=npcV(e);
+  if(npcZeitFeld(q,...c.g.h)){const g=hurtHero(q.n,'arkan',e);gCombat2EnemyHighlight(c,e,g>0?'hit':'blocked','power','arkan','Zeitschlag');clog(`Der Zeitschlag holt dich ein: ${g} Arkan-Schaden.`);if(H().hp<=0)return;if(g>0&&v.bremst)npcZustand(e,'slowed',1);if(g>0&&v.stiehlt){c.npcTechnikSperre=c.round+1;clog('Dir fehlt ein Augenblick: Waffentechniken sind bis zum Ende deines nächsten Zuges gesperrt.')}}else clog('Der Zeitschlag trifft den leeren Boden.');
+  for(const a of [...allyAll(c)])if(a.hp>0&&npcZeitFeld(q,a.x,a.y))allyHurt(c,a,q.n,'arkan',{name:'Zeitschlag'});
+  if(v.hallt&&!q.hall){c.npcZeit.push({...q,r:c.round,n:Math.max(1,Math.ceil(q.n/2)),hall:1});clog('Der Schlag hallt nach. Dieselben Felder werden noch einmal getroffen.')}}}
+/* ============ NPC-041 Gravitationswirker: Zug und Schub ============ */
+function npcSchwerkraft(c,e,name,zug){const v=npcV(e),d=dHero(e),weit=zug?2:v.schub||2;if(gCombat2Line(e,c.g.h)?.blocked||!npcRuhig(c)||!npcManaDa(e,3))return;e.npcProfile.mana-=3;clog(`✦ ${e.name} wirkt ${name}.`);if(npcZauberStoert(c,e,name))return'zug';
+ const p=npcProbe('STR',npcSG(e,'INT')),n=dice(1,8)+Math.floor(e.L/3),g=hurtHero(p.ok?Math.ceil(n/2):n,'arkan',e);gCombat2EnemyHighlight(c,e,g>0?'hit':'blocked','power','arkan',name);clog(`${name}: ${g} Arkan-Schaden (${p.t}).`);if(H().hp<=0)return'zug';
+ let rest=p.ok?1:weit;while(rest>0&&!(zug&&dHero(e)<=1)&&npcStossHeld(e,zug))rest--;
+ if(!zug&&rest>0&&H().hp>0){const a=hurtHero(dice(2,6),'phys',e);clog(`Du prallst gegen ein Hindernis: ${a} Schaden.`);if(H().hp>0&&v.wirft)NPC_NACH.liegt(c,e)}
+ if(H().hp>0&&v.bremst&&!p.ok)npcZustand(e,'slowed',1);return'zug'}
+Object.assign(NPC_K,{
+ zeitschlag:{name:'Zeitschlag',cd:1,zauber:1,el:'arkan',tu:(c,e)=>{if(dHero(e)>5||!npcRuhig(c)||gCombat2Line(e,c.g.h)?.blocked||!npcManaDa(e,4))return;e.npcProfile.mana-=4;clog(`✦ ${e.name} wirkt Zeitschlag.`);if(npcZauberStoert(c,e,'Zeitschlag'))return'zug';(c.npcZeit??=[]).push({x:c.g.h[0],y:c.g.h[1],r:c.round,von:e.id,n:dice(3,6)+Math.floor(e.L/2)});npcSag(c,e,'Zeitschlag','blocked');clog('Unter dir beginnt der Boden zu ticken. Geh von den leuchtenden Feldern.');return'zug'}},
+ sanduhr:{name:'Sanduhr',cd:99,einmal:1,zauber:1,el:'arkan',tu:(c,e,z)=>{const alt=Math.max(0,...(z.sand||[]));if(e.hp>e.max*.4||alt<=e.hp)return;clog(`✦ ${e.name} dreht die Sanduhr um.`);if(npcZauberStoert(c,e,'Sanduhr'))return'zug';npcHeile(e,e,alt-e.hp,'Zurückgedrehte Zeit');return'zug'}},
+ sog:{name:'Sog',cd:2,zauber:1,el:'arkan',tu:(c,e)=>dHero(e)>=3&&dHero(e)<=5?npcSchwerkraft(c,e,'Sog',true):undefined},
+ abstoss:{name:'Abstoß',cd:2,zauber:1,el:'arkan',tu:(c,e)=>dHero(e)<=2?npcSchwerkraft(c,e,'Abstoß',false):undefined}
+});
+/* Der Sanduhrträger merkt sich seine LP der letzten beiden Züge. */
+function npcZeitZug(c,e){const z=npcZ(e);if(npcV(e).k==='SANDUHR')z.sand=[...(z.sand||[]),e.hp].slice(-3);return false}
+const NPC_EIGEN={'NPC-032':npcBundZug,'NPC-033':npcKultZug,'NPC-034':npcPsychoZug,'NPC-035':npcMoenchZug,'NPC-036':npcNonneZug,'NPC-037':npcFeldscherZug,'NPC-038':npcMediumZug,'NPC-040':npcZeitZug};
+function npcEigenTakt(c){if(!c?.g)return;npcDaemonenTakt(c);npcKultTakt(c);npcFeldscherTakt(c);npcMediumTakt(c);npcZeitTakt(c)}
+function npcEigenTon(f,v,z,o,schuss,e){if(z.segen)o.flat+=2;if(e.npcGeist)o.flat+=e.npcGeistP||2;if(f.n==='Hextech-Psycho')o.flat+=z.ladung||0;if(f.n==='Mönch'&&!schuss&&v.waffen[0][0]===null)o.plus2=[1,4]}
+const npcEigenChips=(c,e,z)=>[e.npcGeist?'besessen':'',z.tor?'hält ein Tor offen':'',z.segen?'vom Gesang berauscht':'',z.ladung?`Ladung ${z.ladung} von ${NPC_LADUNG}`:'',z.haltung?NPC_HALTUNG[z.haltung]:'',z.gebet?(z.gebet==='heilung'?'als Nächstes: Heilgebet':'als Nächstes: Schutzgebet'):'',e.familyId==='NPC-032'&&npcDaemonVon(c,e)?'hält einen Dämon':''];
+const npcEigenAbsicht=(c,e,z)=>z.bund?'✦ beschwört':z.entl?'⚠ entlädt sich':z.matt?'erschöpft':c.npcGesang?.von.includes(e.id)?'♪ singt':z.pflege?'✚ versorgt':z.lauf&&z.ware?'⚠ flieht mit der Ware':'';

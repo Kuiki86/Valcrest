@@ -1,7 +1,7 @@
 'use strict';
 // Gruppe G (ab NPC-032): Werte wie im Entwurf, alle Porträts vorhanden, der Dämonenbeschwörer hält seine Regeln ein.
 const A=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path');
-const host=require('./helpers/host.cjs'),g=host.load(['C','H','NPC_FAM','NPC_K','NPC_BILDNAME','NPC_DAEMONEN','npcZug','npcPhase','npcZ','npcV','npcDaemonZug','npcDaemonVon','npcTorTritt','npcFeld','npcAuftritt','npcGearValid','npcFamilieZu','npcViertel','npcSchritt','npcGearClaimVictory','npcIstKult','npcEntladung','npcRuht','npcSchadenRein','npcHeldTrifft','npcEigenChips','npcAbsicht','npcGewicht','npcTon','npcStarr','mkEnemy','foeImg','startCombat','newGame','enemyTurn']);
+const host=require('./helpers/host.cjs'),g=host.load(['C','H','NPC_FAM','NPC_K','NPC_BILDNAME','NPC_DAEMONEN','npcZug','npcPhase','npcZ','npcV','npcDaemonZug','npcDaemonVon','npcTorTritt','npcFeld','npcAuftritt','npcGearValid','npcFamilieZu','npcViertel','npcSchritt','npcGearClaimVictory','npcIstKult','npcEntladung','npcRuht','npcSchadenRein','npcHeldTrifft','npcEigenChips','hitEnemy','npcGeistWirt','rc11ForcedHeroMove','npcAbsicht','npcGewicht','npcTon','npcStarr','mkEnemy','foeImg','startCombat','newGame','enemyTurn']);
 host.combat(g);
 const G=require('../integration/npc-encounter/group-g/variants.json'),pics=require('../integration/npc-encounter/group-g/portrait-manifest.json'),wurzel=path.join(__dirname,'..'),plain=x=>JSON.parse(JSON.stringify(x));
 A.equal(Object.keys(pics).length,392);for(const [f,h] of Object.entries(pics))A.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(wurzel,f))).digest('hex'),h,f);
@@ -90,4 +90,24 @@ for(const [n,f,v] of [['Kultist','Kultist',null],['Eine Kultistin','Kultist',nul
  g.math.random=zufall;for(const n of ['Kultist','Nonne','Wundarzt','Mönch','Kultistin']){const m=g.mkEnemy({name:n,tier:'normal',level:5}),b=g.foeImg(m);A.ok(pics[b],n);A.equal(g.foeImg(m),b);if(n==='Kultistin')A.match(b,/_w1/);if(n==='Wundarzt')A.match(b,/wundarzt/)}
  A.ok(!pics[g.foeImg(g.mkEnemy({name:'Bandit',tier:'normal',level:5}))]);A.equal(g.npcGewicht(g.NPC_FAM['NPC-036'],12),1);A.equal(g.npcGewicht(g.NPC_FAM['NPC-032'],12),3);
 }
-console.log('PASS Gruppe G · '+G.families.length+' Familien, 392 Porträts, Dämonenbeschwörer, Kultist, Psycho, Mönch, Nonne, Feldscher');
+{ // Geistermedium: der Geist stärkt einen Wirt, wechselt bei dessen Tod, Licht und der Tod des Mediums vertreiben ihn
+ const [c,e,z]=auf('AHNEN',5,'NPC-038'),a=dazu('NPC-001','FAUST',5,5),b=dazu('NPC-001','DOLCH',5,3);b.hp=6;g.npcPhase(c);const m=e.npcProfile.mana;A.equal(zug(e),true);A.equal(e.npcProfile.mana,m-4);A.equal(a.npcGeist,e.id);const mit=g.npcTon(c,a,null).flat;A.ok(g.npcEigenChips(c,a,g.npcZ(a)).includes('besessen'));
+ a.hp-=5;const h=a.hp;nr();A.ok(a.hp>h,'der Ahne nährt den Wirt');a.hp=0;nr();A.equal(b.npcGeist,e.id);A.ok(!a.npcGeist);A.equal(g.npcTon(c,b,null).flat>=2,true);A.ok(mit>=2);
+ g.hitEnemy(b,1,'phys',{});A.ok(b.npcGeist);b.hp=9;g.hitEnemy(b,1,'licht',{});A.ok(!b.npcGeist);A.equal(z.geist,null);nr();A.equal(z.cd.geist>c.round,true);
+ for(const [v,bleibt] of [['SPUK',false],['ANKER',true]]){const [c1,e1]=auf(v,5,'NPC-038'),w=dazu('NPC-001','FAUST',5,5);g.npcPhase(c1);zug(e1);A.ok(w.npcGeist);A.equal(w.shield>0,bleibt);e1.hp=0;nr();A.equal(!!w.npcGeist,bleibt,v)}
+ const [c2,e2]=auf('TOTEN',5,'NPC-038'),w2=dazu('NPC-001','FAUST',5,5),t2=dazu('NPC-001','FAUST',5,3);t2.hp=0;g.npcPhase(c2);zug(e2);A.equal(w2.npcGeistP,3);
+ const [c3,e3]=auf('AHNEN',5,'NPC-038');g.npcPhase(c3);zug(e3);A.equal(e3.npcGeist,e3.id,'allein nimmt es ihn selbst auf');
+ const [c4,e4]=auf('AHNEN',5,'NPC-038'),m4=(g.math.random=zufall,g.mkEnemy)({name:'Bandit',tier:'normal',level:5});Object.assign(m4,{x:5,y:5,sz:1});c4.en.push(m4);g.math.random=()=>.5;const db=m4.db;g.npcPhase(c4);zug(e4);A.equal(m4.db,db+2);e4.hp=0;nr();A.equal(m4.db,db);
+}
+{ // Zeitwirker: markiert, trifft erst in der nächsten Gegnerphase, Weggehen genügt
+ for(const weg of [false,true]){const [c,e]=auf('TAKT',5,'NPC-040');c.g.h=[2,2];const hp=g.H().hp;g.npcPhase(c);A.equal(zug(e),true);A.equal(g.H().hp,hp);A.match(g.npcFeld(c,2,3),/npc-zeitfeld/);A.equal(g.npcFeld(c,3,3),'');if(weg)c.g.h=[3,3];nr();A.equal(g.H().hp<hp,!weg);A.equal((c.npcZeit||[]).length,0);A.equal(!!g.H().hc.slowed,!weg)}
+ const [c,e]=auf('NACHHALL',5,'NPC-040');c.g.h=[2,2];g.npcPhase(c);zug(e);nr();const hp=g.H().hp;A.equal(c.npcZeit.length,1);nr();A.ok(g.H().hp<hp);A.equal(c.npcZeit.length,0);
+ const [c1,e1]=auf('AUGENBLICK',5,'NPC-040');g.npcPhase(c1);zug(e1);nr();A.ok(c1.npcTechnikSperre>c1.round);
+ const [c2,e2,z2]=auf('SANDUHR',5,'NPC-040');g.npcPhase(c2);c2.g.h=[0,0];zug(e2);nr();zug(e2);const voll=e2.max;e2.hp=4;nr();zug(e2);A.equal(e2.hp,voll);e2.hp=4;nr();zug(e2);A.equal(e2.hp,4,'nur einmal')
+}
+{ // Gravitationswirker: zieht heran, stößt weg, an der Wand gibt es Schaden obendrauf
+ const [c,e]=auf('SCHWEBER',5,'NPC-041');g.math.random=()=>.05;c.g.h=[0,4];let hp=g.H().hp;g.npcPhase(c);A.equal(zug(e),true);A.ok(g.H().hp<hp);A.deepEqual(plain(c.g.h),[2,4]);
+ const [c1,e1]=auf('SCHWEBER',5,'NPC-041');g.math.random=()=>.05;c1.g.h=[3,4];g.npcPhase(c1);zug(e1);A.deepEqual(plain(c1.g.h),[1,4]);
+ const lauf=v=>{const [c2,e2]=auf(v,5,'NPC-041');g.math.random=()=>.05;e2.x=1;e2.y=4;c2.g.h=[0,4];const vor=g.H().hp;g.npcPhase(c2);zug(e2);return[vor-g.H().hp,!!c2.npcTrapProne]};const [n,liegt]=lauf('FALL');A.ok(n>=4);A.equal(liegt,true);A.equal(lauf('SCHWEBER')[1],false);
+}
+console.log('PASS Gruppe G · '+G.families.length+' Familien, 392 Porträts, Dämonenbeschwörer, Kultist, Psycho, Mönch, Nonne, Feldscher, Medium, Zeitwirker, Gravitationswirker');
