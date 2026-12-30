@@ -220,7 +220,13 @@ renderSpecialEdition(editionId, state, textStore) -> BookPages
 
 ## Beispieltexte der ersten Sonderausgaben
 
-Die folgenden Zusatztexte sind kanonische Ansatztexte für die Erweiterung und zeigen, dass jede Ausgabe neue Buchprosa erhält. Sie ersetzen nicht die Pflichtsektionen aus dem Textvertrag; vor Veröffentlichung werden sie zu vollständigen Textpaketen ausgebaut.
+Die folgenden Zusatztexte zeigen Ton und erzählerische Richtung. Vollständige Textentwürfe mit allen Pflichtsektionen liegen zusätzlich unter `docs/books/special-editions/`:
+
+- `01_Die_siebte_Glocke.md` — Echo-ID `seherblick`
+- `02_Das_Fenster_ohne_Wappen.md` — Echo-ID `inst_nachforschung`
+- `03_Die_Sternenkarte_mit_fehlendem_Punkt.md` — Echo-ID `runengedaechtnis`
+- `07_Die_Karte_die_bei_Ebbe_endet.md` — Echo-ID `schatzsinn`
+- `10_Die_Schicht_unter_der_Schicht.md` — Echo-ID `inst_geschichte`
 
 ### I – Die siebte Glocke
 
@@ -262,7 +268,7 @@ Die folgenden Zusatztexte sind kanonische Ansatztexte für die Erweiterung und z
 
 **Fundszene:** *Hinter der schmalen Rückwand liegen keine verlorenen Bücher, sondern ihre Schatten: Einbandabdrücke im Staub, leere Bänder, ein Abdruck von Tinte, die nie trocknete. In der Mitte steht eine Schale aus schwarzem Glas. Das Echo darin ist leise, doch es macht die Stille schwerer. Neben der Schale hat jemand geschrieben: „Was ausgelöscht wurde, ist nicht immer vernichtet. Manches wartet nur auf eine richtige Frage.“*
 
-Diese Beispielabschnitte sind ausdrücklich Zusatzprosa zur normalen Reiseführung. Die vollständigen Editionsseiten müssen anschließend pro Band mit Hinweisen, zwei Hilfestufen, Fehlversuch, vollständiger Auflösung, Echo-Text und Schlussnotiz ergänzt werden.
+Diese Beispielabschnitte sind ausdrücklich Zusatzprosa zur normalen Reiseführung. Die fünf verlinkten Entwürfe enthalten je eine Titelseite, Fundnotiz, zwei Hinweise, Rätsel und Lösung, zwei Hilfestufen, Fehlversuch, Fundszene, konkreten Text zur bestehenden Echobelohnung und Schlussnotiz. Sie sind eigenständige Beilagen und verändern die Grundbände nicht.
 
 ## Anzeigen im Bücherregal und in der Welt
 
