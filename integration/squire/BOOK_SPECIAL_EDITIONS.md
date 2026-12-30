@@ -60,3 +60,7 @@ Der wiederverwendbare Anker `ark-forbidden-library` ist an den kanonischen Ort `
 - Freigeschaltet sind die Belohnungsarten `echo` (genau eines) und `material` (`{ "kind": "material", "id": "glas", "count": 3 }`, höchstens 5 je Material; Vergabe über `addMat`). Beides zusammen in einer Ausgabe geht nicht. Skills bleiben an eine praktische Prüfung gebunden (`docs/buecher/INTEGRATIONSREGELN.md`).
 - Wer das Echo schon trägt oder im Seelenbuch hat, findet die Abschrift nicht.
 - Eine weitere Echo-Ausgabe braucht nur Einträge in `special-editions.json`; `scenePattern` des Fundorts wird mit dem Ort der Szene verglichen.
+
+## Beilagen mit Rätsel
+
+Ein Eintrag in `editions` mit `raetsel` ist eine Beilage: eigener Text (`file`, `titel`) statt des Bandtextes. `raetsel` hat die Form eines Eintrags der Rätselbibliothek (`i`, `b`, `d`, `n`, `st`) und wird beim Laden in `PZD.k` eingetragen; `falsch` ist die Antwort auf den ersten Fehlversuch. Nach der Lösung erscheint `loesung`, dann `afterword`. Mit `zielId` erscheint `afterword` erst an diesem zweiten Ort, `spur` nennt ihn. `entdeckt` schaltet einen geheimen Ort auf der Karte frei, `ab18` verlangt den Erwachsenenmodus. Die fünf vorhandenen Einträge schreibt `tools/wege/beilagen.py`; Test: `tests/beilagen-browser.cjs`.

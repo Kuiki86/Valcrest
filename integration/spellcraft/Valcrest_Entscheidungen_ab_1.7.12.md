@@ -2624,6 +2624,35 @@ Bisher gab es sechs alte Abschriften, alle mit einem Echo. Dazu kommen:
 
 Auswahl, Orte, Mengen und Nachworte sind selbst festgelegt (bitte prüfen). Prüfung: `tests/sonderausgaben-browser.cjs`.
 
+## 233 · Reiseführer, Gildenbücher und Tierzeichnungen (30.12.2026, Autor 18:58: „Kannst du die buch pr's von chatty ins spiel integrieren“)
+
+- **Nur Inhalte übernommen.** Aus #489, #503 und #514 kommen Texte und Bilder. Der dortige zweite Buchleser (`10-bibliotheca-runtime.js`) bleibt draußen: Er startet wegen eines Syntaxfehlers nicht und würde neben dem vorhandenen Regal laufen.
+- **Zwölf Bände, zusammen jetzt 60.** „Wege und Orte Valcrestis“ I bis X und „Gilden, Handwerk und Handel Valcrestis“ I und II, je an einem passenden Ort (`DM_FUNDORTE.md`).
+- **Bilder am Eintrag.** Die Sammeltafeln sind in 100 Einzelbilder geschnitten. Die Tafeln III bis IX waren beschädigt und sind wiederhergestellt. Schrottkathedrale (V) und Jahrmarktplatz (VI) haben auf den Tafeln kein Bild; je eine Unterrichtsszene passte zu keinem Eintrag und fehlt.
+- **Texte bereinigt.** Redaktionelle Notizen, technische Bezeichnungen und die Namen der Geheimrezepte sind heraus.
+- **Karte.** Ein gelesener Reiseführer macht seine Orte als Hörensagen bekannt. Geheime Orte und solche, die erst ein Questabschnitt verrät, bleiben ausgenommen.
+- **Samtener Schleier.** Der Eintrag erscheint nur im Erwachsenenmodus; der Ort bleibt geheim.
+- **Titelseiten.** Die 41 Kohlezeichnungen aus #489 stehen auf den Titelseiten der Bände, denen sie zugeordnet waren. Bestiarium II bis VIII haben keine.
+- **Offen.** Der vorgeschlagene Hafenpreis und „Gassenwissen +1“ für Band I sind nicht eingebaut; Letzteres widerspricht der Regel, dass Lesen keinen Skill gibt. Die fünf Sonderausgaben mit Rätsel: siehe 234.
+
+## 234 · Fünf Beilagen mit Rätsel (30.12.2026, Autor 19:47: „dann die Rätsel einbauen, haben wir in der story nicht schon Rätselmodule“)
+
+Die Entwürfe aus #503 sind eingebaut, ohne neue Rätselmechanik: Sie laufen im zentralen Rätselfenster der Nebengeschichten (Reihenfolge, Folge, Lösungswort), mit denselben Hinweisen, Proben und EP.
+
+| Beilage | Fundort | Abschluss | Echo |
+|---|---|---|---|
+| Die siebte Glocke (I) | Bibliothek der Glaubenslehren (KIR-023) | Der Samtene Schleier (KIR-002) | Legende: Seherblick |
+| Das Fenster ohne Wappen (II) | Königliches Museum (KRH-050) | ebenda | Instinkt: Nachforschung |
+| Die Sternenkarte mit fehlendem Punkt (III) | Turmbibliothek (ARK-013) | ebenda | Runengedächtnis |
+| Die Karte, die bei Ebbe endet (VII) | Kartenhaus der Kapitäne (HAF-034) | Taverne zum Ertrunkenen König (HAF-035) | Schatzsinn |
+| Die Schicht unter der Schicht (X) | Archiv der Alten (TIE-030) | ebenda | Instinkt: Geschichte |
+
+- **Ablauf:** gewöhnlichen Band lesen (nennt das Gerücht), Beilage am Fundort suchen, lesen, Rätsel lösen. Erst dann öffnet sich das letzte Kapitel, bei zwei Beilagen nur am zweiten Ort. Zu Ende gelesen gibt es das Echo, genau einmal.
+- **Kein „Umweg“** im Fenster, dafür nennt der dritte Hinweis wie immer die Lösung. Niemand bleibt hängen.
+- **Die siebte Glocke** gibt es nur im Erwachsenenmodus. Die Lösung setzt den Samtenen Schleier auf die Karte, gewährt aber keinen Zutritt.
+- **Texte:** aus den Entwürfen; Spielbegriffe und Wirkungszahlen sind nach dem Konzept der alten Abschriften erzählt statt genannt. Für die Schicht unter der Schicht fehlten die vier letzten Zeilen, aus denen das Lösungswort entsteht; sie sind neu geschrieben.
+
+
 ## 185 · Die Lehren der Straße, Schritt 4: Nicht zwei fallen (27.12.2026, Vorschlag 27.12., Autor 11:31: „Ja“)
 
 - **Spiel:** Jemand hängt an der Dachkante. Wer hinrennt und zupackt, hängt daneben. Der Held baut eine Sicherung: etwas suchen, das hält, das Seil herumlegen, eine Blechkante mit der Jacke polstern, sich selbst am Eisenring anbinden, die Schlinge im richtigen Augenblick werfen und das Seil langsam durch die Hände laufen lassen.
@@ -3061,7 +3090,7 @@ Selbst festgelegt (bitte prüfen): alle Anteile. Gegner zählen höchstens zwei 
 
 Test: `magier-lauf-browser.cjs`.
 
-## 230 · Akt 3 ab Stufe 10, Bonus je Etappe (30.12.2026, Autor 18:58: „Vll auf 10 setzen, kleiner Boni für einen meilenstein in der Quest“)
+## 233 · Akt 3 ab Stufe 10, Bonus je Etappe (30.12.2026, Autor 18:58: „Vll auf 10 setzen, kleiner Boni für einen meilenstein in der Quest“)
 
 - **Akt 3** beginnt für alle drei Herkünfte ab Stufe 10 statt 15. Nebengeschichten und Ereignisse folgen derselben Grenze.
 - **Etappen:** Jede geschaffte Stufe einer Nebengeschichte und jeder Fortschritt in einem Auftrag geben 2 % der laufenden Stufe (Stufe 2: 21 EP, Stufe 5: 109, Stufe 10: 379).
