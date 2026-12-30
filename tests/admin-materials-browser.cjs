@@ -28,7 +28,7 @@ const all50=async page=>A.ok(Object.values(await stock(page)).every(n=>n===50));
     await all50(page);
     await page.evaluate(async()=>{H().mats.kraeuter=17;H().mats.staub=63;save();render();await flush()});
     await page.reload();await resume(page);A.equal((await stock(page)).kraeuter,17);A.equal((await stock(page)).staub,63);
-    await page.locator(button).click();await page.waitForFunction(()=>!saving&&!dirty);await all50(page);
+    await page.evaluate(()=>{if(!document.querySelector('[data-a="devMaterialsReset"]').offsetParent)document.querySelector('.hdr-tog').click()});/* the fine dress keeps the header folded */await page.locator(button).click();await page.waitForFunction(()=>!saving&&!dirty);await all50(page);
     await page.reload();await resume(page);await all50(page);
    }
    A.deepEqual(errors,[]);await ctx.close();
