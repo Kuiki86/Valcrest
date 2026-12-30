@@ -113,7 +113,8 @@ const pzDiffMode=()=>(S.settings||{}).pzDiff||'auto';
 const PZSK=['Nachforschung','Nachforschung','Arkanes Wissen','Arkanes Wissen','Arkanes Wissen','Überleben','Geschichte','Wahrnehmung','Wahrnehmung','Natur','Arkanes Wissen','Nachforschung','Einblick','Wahrnehmung','Einblick'];
 const PZIC=['⚖','⚙','ᚱ','⚗','✶','⌖','✎','☀','♪','❦','⚡','⌕','☍','⬚','⚭'];
 const PZAS=['EVIDENCE_BOARD','GEAR_PANEL','RUNE_RING','BALANCE','TIMELINE','MAP_OVERLAY','EVIDENCE_BOARD','MIRROR_GRID','TONE_SEQUENCE','ENERGY_NETWORK','ENERGY_NETWORK','EVIDENCE_BOARD','EVIDENCE_BOARD','ROOM_GRID','TIMELINE'];
-const TUTPZ=[['P017','P019','P024','P050','P021'],['P010','P016','P057','P062','P012','P023'],['P017','P020','P018','C05']];
+/* Runentest: Zeichen und Muster, dann Naturgesetze, zuletzt eine selbst gelegte Runenfolge. */
+const TUTPZ=[['P017','P019','P024','P050','P021'],['P010','P009','P012','P015','P016','P057','P059','P062'],['P017','P020']];
 function PZS(){if(!S.pz)S.pz={i:{},h:[],c:[],u:{},n:0,ok:0,um:0};return S.pz}
 function pzNorm(s){s=String(s??'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[–—]/g,'-');return s.replace(/[^a-z0-9,+|\- ]/g,' ').replace(/\s+/g,' ').trim().replace(/ ?([,+|]) ?/g,'$1')}
 function pzKey(st){return a=>{if(a==null)return'';a=String(a);if(st.u==='subset')return a.split('+').map(pzNorm).sort().join('+');if(st.u==='text'||st.u==='coord')return pzNorm(a).replace(/ /g,'');return pzNorm(a)}}
@@ -150,7 +151,7 @@ function pzPick(ctx){const Z=PZS();let bases=[...(ctx.mech||[])].filter(b=>PZBY[
  if(!bases.length){const q=(SQS().foc&&PZD.q[SQS().foc])||[];bases=q.length?q:Object.keys(PZD.b)}
  const tg=ctx.d||pzTarget(ctx.tut);
  let pool=[];for(const b of bases)for(const id of PZBY[b]||[])pool.push(PZX[id]);
- if(tg>=3)for(const c of PZD.c)if(c.m.some(m=>bases.includes(m))&&!pool.includes(c))pool.push(c);
+ if(tg>=3&&!ctx.tut)for(const c of PZD.c)if(c.m.some(m=>bases.includes(m))&&!pool.includes(c))pool.push(c);
  const recentB=Z.h.slice(-12),recentC=Z.c.slice(-3);
  const tiers=[v=>!Z.u[v.i]&&!recentB.includes(pzBase(v))&&!recentC.includes(pzCatOf(v)),v=>!Z.u[v.i]&&!recentB.includes(pzBase(v)),v=>!Z.u[v.i],v=>true];
  for(const ok of tiers){const c=pool.filter(ok);if(!c.length)continue;const best=Math.min(...c.map(v=>Math.abs(v.d-tg)));const top=c.filter(v=>Math.abs(v.d-tg)===best);for(const v of shuffle(top))if(pzValid(v))return v}
