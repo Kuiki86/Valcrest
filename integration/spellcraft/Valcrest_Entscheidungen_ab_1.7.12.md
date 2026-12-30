@@ -2589,7 +2589,7 @@ Test: `daecher.test.mjs`, `daecher-browser.cjs`.
 
 - **Herbarium I und VI:** Alle 32 Pflanzen haben eine Tafel des Autors statt der historischen Zeichnung von Wikimedia Commons. Sie liegen im Spiel (`assets/herbarium/`). Texte und Reihenfolge der Bände sind unverändert.
 - **Sechs weitere Bilder** zeigen Saatgut, Glutkraut, Blutkraut, Nachtkraut, Giftkraut und Dämmerblüte. Sie stehen in keinem Band und ersetzen die einfarbigen Symbole bei Materialien, Experimenten und im Hexengarten.
-- **Offen:** Die Bände II bis V und VII bis X zeigen weiter die historischen Tafeln, bis der Autor eigene liefert.
+- **Bände II bis V und VII bis X** (29.12.2026, Autor 23:35): Die übrigen 128 Tafeln sind ebenfalls da. Damit ist das ganze Herbarium gemalt und lädt nichts mehr von Wikimedia Commons. Die Bilder des Bestiariums sind davon nicht berührt.
 
 Werkzeug: `tools/herbarium/schneiden.py`. Prüfung: `tests/herbarium-browser.cjs`.
 
@@ -2930,3 +2930,18 @@ Tests: `pwa-force-browser.cjs`, dazu unverändert `pwa-update-browser.cjs` und `
 - Die Regeln für Minderjährige sind unverändert.
 
 Tests: `fsk-einschalten-browser.cjs`, dazu unverändert `fsk-ai-horde.cjs`, `fsk-ai-horde-browser.cjs`, `fsk18-szenenmodell.cjs`.
+
+## 214 · Funde aus dem Magier-Testlauf (29.12.2026, Fehlerbehebung, keine neue Regel)
+
+Grundlage: 20 Züge als Novize im echten Spiel, vom Autor zur Behebung freigegeben.
+
+- **Nach Kämpfen bleibt die Geschichte erhalten.** Bisher übernahm das Spiel nur Text und Optionen. Jetzt bleiben auch Ort, Anwesende, Erinnerung, feste Fakten und Notizen zu Figuren, dazu die Proben an den Optionen. Beute, Geld, Erfahrung, Lebenspunkte, Mana, Zeit, Ortswechsel, Aufträge und neue Kämpfe entscheidet dabei weiter nur das Spiel.
+- **Der Rivale zählt.** Ein gewonnener oder verlorener Kampf gegen ihn steht sofort in der Bilanz. Meldet der Dungeonmaster dasselbe Ergebnis am selben Tag noch einmal, zählt es nicht doppelt.
+- **Schlafen per Option:** „Ich lege mich schlafen“ lässt die Nacht vergehen, wenn der Schlafplatz passt. Nur eindeutige Sätze zählen, „Ich tue so, als ob ich schlafe“ nicht.
+- **Zusagen:** „Ich nehme die Wette an“ und „Ich nehme die Herausforderung an“ gelten als Ja.
+- **Zauber als Option** kosten dasselbe wie über „Zaubern“ und „Enthüllen“. Das gilt für Optionen ohne Probe.
+- **Warten auf den Dungeonmaster:** Schließt sich vorher ein Fenster, holt es nicht mehr die alte Leseposition zurück.
+
+Selbst festgelegt (bitte prüfen): Nach einem Kampf ändert sich eine Beziehung höchstens um 5. Aufgeben und bewusstlos werden zählen als Niederlage gegen den Rivalen, Flucht und Verhandeln zählen nicht.
+
+Test: `kampfabschluss-geschichte-browser.cjs`.
