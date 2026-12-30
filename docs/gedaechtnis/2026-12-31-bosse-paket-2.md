@@ -1,6 +1,6 @@
 # Bosse, Paket 2
 
-**Gebaut:** Neun Bosse mit den vom Autor gewählten Mechaniken: Baronin, Vollendeter, Rattenfänger, Kopfloser Reiter, Nachtfürst, Wächter von Niewinter, General, Wurzelkönig, Glockenzehrer. Fast alle haben einen friedlichen Weg. Entscheidung 241.
+**Gebaut:** Neun Bosse mit den vom Autor gewählten Mechaniken: Baronin, Vollendeter, Rattenfänger, Kopfloser Reiter, Nachtfürst, Wächter von Niewinter, General, Wurzelkönig, Glockenzehrer. Fast alle haben einen friedlichen Weg. Entscheidung 242.
 
 **Wo:** `data/app/04x-bosse-nacht.js`, `data/app/04y-bosse-tiefe.js`, Hinweise an den Spielleiter in `04w` (`bossEreignisDM`, `bossFinaleDM`), Bestiarium über `MON_BOSS` in `bestFight`. Regeln und Messwerte in `integration/npc-encounter/bosse/PAKET-2.md`, Test `boss-paket-zwei`.
 
