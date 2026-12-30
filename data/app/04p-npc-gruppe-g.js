@@ -6,7 +6,32 @@ Object.assign(NPC_FAM,{
  {k:'IMPMEISTER',n:'Impmeister',g:35,daemon:'glutimp',ruf:3,a:['daemonenruf','funke','fluchnadel']},
  {k:'HOELLENBINDER',n:'Höllenbinder',g:30,daemon:'kettenknecht',ruf:6,a:['daemonenruf','fluchnadel','funke']},
  {k:'PAKTOPFERER',n:'Paktopferer',g:20,daemon:'aschefresser',ruf:6,blutruf:20,a:['daemonenopfer','daemonenruf','fluchnadel']},
- {k:'PORTALKNECHT',n:'Portalknecht',g:15,daemon:'glutimp',ruf:6,tor:3,a:['daemonenruf','funke','fluchnadel']}]}
+ {k:'PORTALKNECHT',n:'Portalknecht',g:15,daemon:'glutimp',ruf:6,tor:3,a:['daemonenruf','funke','fluchnadel']}]},
+'NPC-033':{n:'Kultist',rx:/kultist|kultistin|sektier/i,st:[10,10,12,12,14,14],hp:14,mana:0,mv:2,min:1,r:[[null,40],['flickenwams',40],['lederwams',20]],kram:[],flucht:10,fest:{schatten:10},echo:['schatten'],orte:['gosse','tiefe'],v:[
+ {k:'AKOLYTH',n:'Messingseelen-Akolyth',g:30,fest:{phys:15},waffen:[['streitkolben',60],['dolch',40]],a:['gezielter_angriff','waffenparade']},
+ {k:'OPFERTRAEGER',n:'Opferträger',g:30,waffen:[['dolch',100]],a:['opfergabe','blutender_schnitt']},
+ {k:'MASKENPREDIGER',n:'Maskenprediger',g:20,prediger:1,waffen:[['stab',60],['dolch',40]],a:['einschuechtern','gezielter_angriff']},
+ {k:'SEKTENWAECHTER',n:'Sektenwächter',g:20,waechter:1,schild:60,waffen:[['speer',50],['streitkolben',50]],a:['schildstoss','defensive_haltung']}]},
+'NPC-034':{n:'Hextech-Psycho',rx:/psycho|kristallwahn/i,st:[16,12,16,12,8,8],hp:20,mana:0,mv:3,min:3,r:[[null,50],['lederwams',50]],kram:[],flucht:0,fest:{blitz:30},echo:['blitz'],orte:['messing','gosse','tiefe'],v:[
+ {k:'KRISTALLRASER',n:'Kristallraser',g:35,waffen:[['streitaxt',50],['schwerer_knueppel',50]],a:['wuchtschlag','kraftvoller_hieb']},
+ {k:'FUNKENWERFER',n:'Funkenwerfer',g:30,waffen:[['holzknueppel',100]],a:['funkenwurf','schubser']},
+ {k:'SPLITTERFRESSER',n:'Splitterfresser',g:20,waffen:[['schlagring',50],['dolch',50]],a:['splitterfressen','brutaler_hieb']},
+ {k:'UEBERLADENER',n:'Überladener',g:15,ladung:2,radius:2,wucht:4,waffen:[['schlagring',100]],a:['wuchtschlag']}]},
+'NPC-035':{n:'Mönch',rx:/\bmönch/i,st:[14,16,14,10,16,10],hp:16,mana:0,mv:3,min:2,r:[[null,100]],kram:[],flucht:10,echo:['licht'],orte:['tempel','steinbezirk','hain'],v:[
+ {k:'FAUST',n:'Faustmönch',g:35,waffen:[[null,100]],a:['doppelstich','schubser']},
+ {k:'STAB',n:'Stabmönch',g:30,waffen:[['stab',100]],a:['stolperangriff','distanzstoss']},
+ {k:'ATEM',n:'Atemmeister',g:20,waffen:[[null,100]],a:['atemschoepfen','schubser']},
+ {k:'SCHWEIGE',n:'Schweigebruder',g:15,waffen:[['stab',50],[null,50]],a:['schweigegriff','gezielter_angriff']}]},
+'NPC-036':{n:'Nonne',rx:/\bnonne|ordensschwester|\bschwester der zwölf/i,st:[8,10,12,12,18,14],hp:14,mana:12,mv:3,min:1,gew:1,zauber:'WEI',r:[[null,100]],waffen:[[null,60],['stab',40]],kram:[['symbol',40]],flucht:35,fest:{licht:15},echoId:'heilhand',orte:['tempel'],v:[
+ {k:'HOSPIZ',n:'Hospizschwester',g:35,mild:2,a:[]},
+ {k:'BUSS',n:'Bußschwester',g:25,busse:2,a:[]},
+ {k:'GLOCKEN',n:'Glockenschwester',g:20,alle:1,a:[]},
+ {k:'ORDEN',n:'Ordensschwester',g:20,reinigt:1,a:[]}]},
+'NPC-037':{n:'Feldscher',rx:/feldscher|wundarzt|wundärztin|seuchenarzt|seuchenärztin/i,st:[12,12,12,14,14,10],hp:14,mana:0,mv:3,min:2,r:[[null,30],['flickenwams',40],['lederwams',30]],waffen:[['dolch',100]],kram:[['heiltrank',40]],flucht:25,orte:['steinbezirk','hafen','tempel'],v:[
+ {k:'WUNDARZT',n:'Wundarzt',g:35,heilt:[2,8],a:['blutender_schnitt']},
+ {k:'SCHIENEN',n:'Schienenleger',g:25,heilt:[1,8],schient:1,a:['schubser']},
+ {k:'AMPUTATION',n:'Amputationschirurg',g:20,heilt:[1,8],sofort:1,a:['zerreissender_hieb']},
+ {k:'SEUCHEN',n:'Seuchenarzt',g:20,heilt:[2,6],a:['seuchendunst','blutender_schnitt']}]}
 });
 /* Gerufene Dämonen: unheilig (Weihwasser und Licht wirken stärker), keine Beute, keine Erfahrung, höchstens einer je Beschwörer. */
 const NPC_DAEMONEN={
@@ -23,7 +48,7 @@ Object.assign(NPC_K,{
  /* Der Kreis kostet den ganzen Zug und ist sichtbar. Der Dämon kommt frühestens im nächsten Zug des Beschwörers. */
  daemonenruf:{name:'Dämon beschwören',cd:3,zauber:1,el:'schatten',tu:(c,e,z)=>{const v=npcV(e);if(z.bund||z.tor||npcDaemonVon(c,e)||c.en.filter(npcAktiv).length>=6)return;const lp=v.blutruf?Math.ceil(e.max*v.blutruf/100):0,blut=lp&&e.hp>lp+npcViertel(e);if(!blut&&!npcManaDa(e,v.ruf))return;const wo=npcKreisFeld(c,e);if(!wo)return;
   if(blut){e.hp-=lp;clog(`${e.name} schneidet sich in die Hand und zahlt mit ${lp} eigenen LP.`)}else e.npcProfile.mana-=v.ruf;
-  clog(`✦ ${e.name} wirkt Dämon beschwören.`);if(npcZauberStoert(c,e,'Dämon beschwören'))return'zug';z.bund={wo,r:c.round};z.lpAlt=e.hp;npcSag(c,e,'Beschwörung','power');clog(`${e.name} zieht einen Bannkreis. Noch kannst du das Ritual brechen.`);return'zug'}},
+  clog(`✦ ${e.name} wirkt Dämon beschwören.`);if(npcZauberStoert(c,e,'Dämon beschwören'))return'zug';z.bund={wo,r:c.round};z.lpAlt=e.hp;npcSag(c,e,'Beschwörung','blocked');clog(`${e.name} zieht einen Bannkreis. Noch kannst du das Ritual brechen.`);return'zug'}},
  /* Der Paktopferer gibt seinen Dämon her und heilt sich um die Hälfte von dessen LP. */
  daemonenopfer:{name:'Dämon opfern',cd:2,zauber:1,el:'schatten',tu:(c,e)=>{const s=e.hp<=e.max/2&&npcDaemonVon(c,e);if(!s)return;const n=Math.ceil(s.hp/2);s.hp=0;s.fled=1;clog(`${e.name} opfert den ${s.name}.`);npcHeile(e,e,n,'Opfer');return'zug'}}
 });
@@ -32,7 +57,7 @@ function npcDaemonenTakt(c){if(!c?.g)return;for(const e of c.en){if(e.familyId!=
  const starr=!!(e.cond.stunned||e.cond.frozen),hart=starr||z.lpAlt!=null&&z.lpAlt-e.hp>=npcViertel(e),s=npcDaemonVon(c,e);z.lpAlt=e.hp;
  if(z.bund&&(hart||npcInNull(c,e.x,e.y)||spellcraftSilenced(e))){delete z.bund;npcSag(c,e,'Ritual gebrochen','blocked');clog(`Der Bannkreis erlischt: ${e.name}s Ritual ist gebrochen.`)}
  else if(s&&hart&&s.npcFrei==null){s.npcZoegert=c.round;clog(`${e.name} wankt, die Bindung an den ${s.name} lockert sich.`)}
- npcTorTritt(c)}}
+ }npcTorTritt(c)}
 /* Wer auf das Tor tritt, schließt es. Der letzte Dämon daraus zögert einen Zug. */
 function npcTorTritt(c){if(!c?.g)return;for(const e of c.en){const t=e.npcZ?.tor;if(!t||t.x!==c.g.h[0]||t.y!==c.g.h[1])continue;delete e.npcZ.tor;clog('Du trittst in das Tor und reißt es zu. Es schließt sich.');const s=npcDaemonVon(c,e);if(s)s.npcZoegert=Math.max(s.npcZoegert||0,c.round)}}
 /* Im eigenen Zug: Das fertige Ritual bringt den Dämon oder öffnet das Tor, ein offenes Tor bringt den nächsten. */
@@ -52,8 +77,86 @@ function npcDaemonFrei(c,s,h){if(!s.npcDaemon||!h||h.hp>0||h.fled||h.yielded)ret
 /* Porträts der Familien ab NPC-032: img/npc/<Nummer>/<variante>_m1|w1.webp */
 const NPC_BILDNAME=n=>n.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'_');
 const npcNeuesBild=id=>/^NPC-0(?:3[2-9]|[4-7]\d|80)$/.test(id||'');
-function npcBild(e){if(e.npcDaemon&&NPC_DAEMONEN[e.npcDaemon])return`img/npc/070/${e.npcDaemon}_${e.npcPortrait==='w1'?'w1':'m1'}.webp`;const id=e.npcProfile?.familyId;if(e.tier!=='normal'||e.boss||!npcNeuesBild(id)||!NPC_FAM[id])return null;const v=npcV(e),p=e.npcZ?.portrait;return v&&v.k===e.npcProfile.variante&&['m1','w1'].includes(p)?`img/npc/${id.slice(4)}/${NPC_BILDNAME(v.n)}_${p}.webp`:null}
-/* Feldzeichen: Bannkreis und Tor. */
-function npcKreisZeichen(c,x,y){for(const e of c.en){const z=e.npcZ;if(e.familyId!=='NPC-032'||!z||!npcAktiv(e))continue;const b=z.bund?.wo;
+/* Mitläufer ohne eigene Ausrüstung zeigen ein festes Bild ihrer Familie. */
+function npcMitlaeuferBild(e){if(e.summon||!e.name)return null;const q=npcFamilieZu(e.name);if(!q||!npcNeuesBild(q.id))return null;const h=[...String(e.id)].reduce((a,x)=>(a*31+x.charCodeAt(0))>>>0,7),v=q.v||q.f.v[h%q.f.v.length];return`img/npc/${q.id.slice(4)}/${NPC_BILDNAME(v.n)}_${FOEFRAU.test(e.name)||h%7<3?'w1':'m1'}.webp`}
+function npcBild(e){if(e.npcDaemon&&NPC_DAEMONEN[e.npcDaemon])return`img/npc/070/${e.npcDaemon}_${e.npcPortrait==='w1'?'w1':'m1'}.webp`;if(e.tier!=='normal'||e.boss||e.mon||e.sh||e.krampus)return null;if(!e.npcProfile)return npcMitlaeuferBild(e);const id=e.npcProfile.familyId;if(!npcNeuesBild(id)||!NPC_FAM[id])return null;const v=npcV(e),p=e.npcZ?.portrait;return v&&v.k===e.npcProfile.variante&&['m1','w1'].includes(p)?`img/npc/${id.slice(4)}/${NPC_BILDNAME(v.n)}_${p}.webp`:null}
+/* Feldzeichen: Bannkreis, Tor und die Felder einer angekündigten Entladung. */
+function npcKreisZeichen(c,x,y){for(const e of c.en){const z=e.npcZ;if(!z||!npcAktiv(e))continue;if(z.entl&&gDistP(x,y,e)<=npcEntRadius(e))return`<span class="npc-runenfeld npc-entladung" aria-hidden="true" style="color:${EL.blitz[1]};opacity:.5"></span>`;if(e.familyId!=='NPC-032')continue;const b=z.bund?.wo;
  if(b&&b[0]===x&&b[1]===y)return'<svg class="npc-rune" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="color:#ff6a3c"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="33" stroke-dasharray="7 5"/><path d="M50 17 78 66H22Z"/><path d="M50 30v26M38 48h24"/></svg>';
  if(z.tor&&z.tor.x===x&&z.tor.y===y)return'<svg class="npc-rune" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="color:#e2365f"><ellipse cx="50" cy="50" rx="30" ry="44"/><ellipse cx="50" cy="50" rx="20" ry="34" stroke-dasharray="4 7"/><path d="M50 22c14 12-14 20 0 32s-10 14 0 24"/></svg>'}return''}
+
+/* ============ NPC-033 Kultist: der Gesang ============
+ * Stehen mindestens zwei Kultisten im Kampf (dem Maskenprediger reicht jeder Gefährte), stimmt einer den Gesang an. Sänger tun sonst nichts.
+ * Nach zwei Runden stärkt er alle Kultisten bis zum Ende. Ein Treffer auf einen Sänger bricht ihn, neben einem Sektenwächter erst ein Viertel der LP. */
+const npcIstKult=x=>x.familyId==='NPC-033'||!x.npcProfile&&!x.summon&&!x.mon&&!x.boss&&npcFamilieZu(x.name)?.id==='NPC-033';
+const npcVerlust=e=>{const z=npcZ(e),n=z.lpAlt==null?0:z.lpAlt-e.hp;z.lpAlt=e.hp;return n};
+const npcStarr=e=>!!(e.cond.stunned||e.cond.frozen);
+function npcKultZug(c,e){const v=npcV(e);if(v.waechter||c.npcGesangAus||spellcraftSilenced(e))return false;const g=c.npcGesang;
+ if(g){if(!g.von.includes(e.id)){g.von.push(e.id);clog(`${e.name} stimmt in den Gesang ein.`)}else clog(`${e.name} singt weiter.`);return true}
+ if(c.npcGesangSperre>c.round)return false;const n=c.en.filter(x=>x!==e&&npcAktiv(x)&&(v.prediger?!x.npcTotem:npcIstKult(x))).length;if(!n)return false;
+ c.npcGesang={r:c.round,von:[e.id]};npcSag(c,e,'Gesang','blocked');clog(`${e.name} beginnt einen Gesang. Triff einen Sänger, bevor er vollendet ist.`);return true}
+function npcKultTakt(c){const g=c.npcGesang;for(const e of c.en)if(e.familyId==='NPC-033'){const n=npcVerlust(e);if(!g||!g.von.includes(e.id)||g.bruch)continue;
+  const schutz=c.en.some(w=>w!==e&&npcAktiv(w)&&npcV(w)?.waechter&&w.familyId==='NPC-033'&&gDistP(w.x,w.y,e)<=1);if(!npcAktiv(e)||npcStarr(e)||spellcraftSilenced(e)||n>=(schutz?npcViertel(e):1))g.bruch=e.name}
+ if(!g)return;if(g.bruch){delete c.npcGesang;c.npcGesangSperre=c.round+3;clog(`${g.bruch} verstummt. Der Gesang ist gebrochen.`);return}
+ if(c.round>=g.r+2){delete c.npcGesang;c.npcGesangAus=1;for(const x of c.en)if(npcAktiv(x)&&npcIstKult(x)){if(x.npcProfile)npcZ(x).segen=1;else x.db=(x.db||0)+2}clog('Der Gesang ist vollendet. Die Kultisten sind wie im Rausch: +2 Schaden bis zum Ende.')}}
+Object.assign(NPC_K,{
+ opfergabe:{name:'Opfergabe',cd:3,tu:(c,e,z)=>{const t=npcFreunde(e).filter(x=>npcIstKult(x)&&x.hp<x.max*.6&&gDistP(x.x,x.y,e)<=4).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];if(!t||e.hp<=e.max*.5)return;e.hp-=3;z.lpAlt=e.hp;clog(`${e.name} gibt 3 LP für ${t.name}.`);npcHeile(e,t,dice(1,8)+e.L,'Opfergabe');return'zug'}},
+/* NPC-034 Hextech-Psycho */
+ funkenwurf:{name:'Funkenwurf',cd:2,tu:(c,e)=>{const d=dHero(e);if(d<2||d>4||!npcRuhig(c)||gCombat2Line(e,c.g.h)?.blocked)return;npcSchlag(c,e,{name:'Funkenwurf',fern:1,dice:[1,6],el:'blitz'});return'zug'}},
+ splitterfressen:{name:'Splitter fressen',cd:4,tu:(c,e,z)=>{if(e.hp>e.max*.6||z.ladung>=NPC_LADUNG)return;z.ladung++;clog(`${e.name} zerbeißt einen Kristallsplitter.`);npcHeile(e,e,dice(1,8)+e.L,'Splitter');return'zug'}},
+/* NPC-035 Mönch */
+ atemschoepfen:{name:'Atem schöpfen',cd:3,tu:(c,e,z)=>{if(z.haltung!=='stein'||e.hp>e.max*.7)return;npcHeile(e,e,dice(1,6)+Math.ceil(e.L/2),'Atem');return'zug'}},
+ schweigegriff:{...npcS('Schweigegriff',3,{nach:'stoerung',nah:1}),wenn:()=>H().mana>0},
+/* NPC-037 Feldscher */
+ seuchendunst:{name:'Seuchendunst',cd:4,tu:(c,e)=>{if(dHero(e)>2||H().hc?.poisoned||!npcRuhig(c))return;const p=npcProbe('KON',npcSG(e,'INT')-1);npcSag(c,e,'Seuchendunst');if(p.ok)clog(`Du hältst im Dunst den Atem an (${p.t}).`);else{npcZustand(e,'poisoned',2);clog(`Der Dunst aus ${e.name}s Räucherfass brennt in deiner Lunge (${p.t}).`)}return'zug'}}
+});
+/* ============ NPC-034 Hextech-Psycho: Ladung ============
+ * Jeder eigene Zug bringt eine Ladung, jede Ladung +1 Schaden. Bei vier kündigt er die Entladung an und bleibt stehen; in seinem nächsten Zug trifft sie alle Felder ringsum. Danach ist er einen Zug lang erschöpft. */
+const NPC_LADUNG=4,npcEntRadius=e=>npcV(e)?.radius||1;
+function npcPsychoZug(c,e){const z=npcZ(e),v=npcV(e);if(z.ladung==null)z.ladung=v.ladung||0;
+ if(z.matt){delete z.matt;clog(`${e.name} ringt nach Luft und setzt aus.`);return true}
+ if(z.entl){delete z.entl;z.ladung=0;z.matt=1;npcEntladung(c,e);return true}
+ z.ladung=Math.min(NPC_LADUNG,z.ladung+1);if(z.ladung<NPC_LADUNG)return false;z.entl=c.round+1;npcSag(c,e,'Überladung','blocked');clog(`⚠ ${e.name} überlädt sich! Im nächsten Zug entlädt er sich auf alle leuchtenden Felder.`);return true}
+function npcEntladung(c,e){const R=npcEntRadius(e),n=dice(npcV(e).wucht||3,6)+Math.floor(e.L/2);clog(`${e.name} entlädt sich!`);
+ if(dHero(e)<=R){const p=npcProbe('GES',npcSG(e,'KON')),g=hurtHero(p.ok?Math.ceil(n/2):n,'blitz',e);gCombat2EnemyHighlight(c,e,g>0?'hit':'blocked','power','blitz','Entladung');clog(`Die Entladung trifft dich: ${g} ${EL.blitz[0]}-Schaden (${p.t}).`)}else clog('Du stehst weit genug weg.');
+ for(const a of [...allyAll(c)])if(a.hp>0&&gDistP(a.x,a.y,e)<=R)allyHurt(c,a,Math.ceil(n/2),'blitz',{name:'Entladung'});
+ for(const t of [...c.en])if(t!==e&&npcAktiv(t)&&gDistP(t.x,t.y,e)<=R)hitEnemy(t,Math.ceil(n/2),'blitz',{src:e.name});
+ e.hp=Math.max(1,e.hp-npcViertel(e))}
+/* ============ NPC-035 Mönch: zwei Haltungen ============
+ * Alle zwei eigenen Züge wechselt er sichtbar. Stein: 40 % weniger Schaden. Welle: Wer ihn im Nahkampf trifft, bekommt einmal je Runde einen halben Gegenschlag. */
+const NPC_HALTUNG={stein:'Steinhaltung',welle:'Wellenhaltung'};
+function npcMoenchZug(c,e){const z=npcZ(e);z.hz=(z.hz||0)+1;if(!z.haltung)z.haltung=rnd(2)?'stein':'welle';else if(z.hz%2)z.haltung=z.haltung==='stein'?'welle':'stein';else return false;
+ clog(`${e.name} geht in die ${NPC_HALTUNG[z.haltung]}: ${z.haltung==='stein'?'Schläge prallen an ihm ab.':'Er lauert auf deinen Schlag.'}`);return false}
+function npcMoenchKonter(c,e){const z=npcZ(e);if(e.familyId!=='NPC-035'||z.haltung!=='welle'||z.wellR===c.round)return;z.wellR=c.round;npcSchlag(c,e,{name:'Wellenschlag',mul:.5})}
+/* ============ NPC-036 Nonne: Schutz oder Heilung ============
+ * Je Zug ein Gebet für 3 Mana, abwechselnd Schutz und Heilung, nie beides. Was als Nächstes kommt, steht an ihr. */
+const NPC_GEBET=3;
+function npcNonneZug(c,e){const z=npcZ(e),v=npcV(e);z.gebet??='schutz';if(spellcraftSilenced(e)||!npcManaDa(e,NPC_GEBET))return false;const nah=npcFreunde(e).filter(x=>!x.undead&&!x.npcDaemon&&gDistP(x.x,x.y,e)<=4);
+ if(!nah.length&&(e.hp>=e.max||z.r%2))return false;const kreis=nah.length?nah:[e],wund=kreis.filter(x=>x.hp<x.max).sort((a,b)=>a.hp/a.max-b.hp/b.max),bloss=kreis.filter(x=>!(x.shield>0)).sort((a,b)=>dHero(a)-dHero(b));
+ let art=z.gebet;if(art==='heilung'&&!wund.length)art='schutz';if(art==='schutz'&&!bloss.length)art='heilung';let ziele=art==='heilung'?wund:bloss;if(!ziele.length)return false;ziele=v.alle?ziele.slice(0,3):ziele.slice(0,1);
+ if(dHero(e)<=1&&!e.scRooted&&!e.heldBy&&npcProz(60)&&npcWeg(e,1))clog(`${e.name} weicht zurück.`);
+ e.npcProfile.mana-=NPC_GEBET;z.gebet=art==='heilung'?'schutz':'heilung';clog(`✦ ${e.name} betet: ${art==='heilung'?'Heilgebet':'Schutzgebet'}.`);if(npcZauberStoert(c,e,'Gebet'))return true;
+ const mal=v.alle?.5:v.busse?1.5:1;if(v.busse&&e.hp>v.busse){e.hp-=v.busse;clog(`${e.name} nimmt den Schmerz auf sich (${v.busse} LP).`)}
+ for(const x of ziele){if(v.reinigt)for(const k of ['burning','poisoned','bleeding','feared','slowed','chilled'])if(x.cond[k])spellcraftEnemyWrite(x,k,'clear');
+  if(art==='heilung')npcHeile(e,x,Math.max(1,Math.round((dice(1,8)+(v.mild||0)+Math.floor(e.L/3))*mal)),'Heilgebet');else npcSchildAuf(e,x,Math.max(1,Math.round((dice(1,6)+Math.floor(e.L/3))*mal)),'Schutzgebet')}
+ return true}
+/* ============ NPC-037 Feldscher: Versorgung über zwei Runden ============
+ * Er geht zum Verwundeten, der Verwundete hält still. Bekommt der Feldscher vorher Schaden, ist die Versorgung abgebrochen. Der Amputationschirurg braucht keine Zeit, heilt aber weniger. */
+function npcZuFreund(s,t,mv){let d=gDistP(s.x,s.y,t);const d0=d;for(let i=mv;i>0&&d>1&&!s.scRooted&&!s.heldBy;i--){const p=gNb(s.x,s.y).filter(q=>gFree(...q)&&gDistP(...q,t)<d).sort((a,b)=>gDistP(...a,t)-gDistP(...b,t))[0];if(!p)break;[s.x,s.y]=p;d=gDistP(s.x,s.y,t)}return d<d0}
+const npcPatient=(c,e)=>c.en.find(x=>x.id===npcZ(e).pflege?.id&&npcAktiv(x));
+function npcFeldscherZug(c,e){const z=npcZ(e),v=npcV(e);
+ if(z.pflege){const t=npcPatient(c,e);delete z.pflege;if(t){delete t.npcPflege;npcVersorgt(e,t,v)}else return false;return true}
+ if(z.cd.pflege>c.round)return false;const t=npcFreunde(e).filter(x=>!x.summon&&!x.undead&&!x.construct&&!x.npcPflege&&x.hp<=x.max*.6).sort((a,b)=>gDistP(a.x,a.y,e)-gDistP(b.x,b.y,e))[0];if(!t)return false;
+ if(gDistP(t.x,t.y,e)>1){const ging=npcZuFreund(e,t,npcSchritt(e));if(gDistP(t.x,t.y,e)>1){if(!ging)return false;clog(`${e.name} eilt zu ${t.name}.`);return true}}
+ z.cd.pflege=c.round+3;if(v.sofort){clog(`${e.name} macht kurzen Prozess mit der Wunde.`);npcVersorgt(e,t,v);return true}
+ z.pflege={id:t.id,r:c.round};t.npcPflege=e.id;clog(`${e.name} versorgt ${t.name}. Triff ihn, bevor er fertig ist.`);return true}
+function npcVersorgt(e,t,v){npcHeile(e,t,dice(...v.heilt)+e.L,'Versorgung');if(v.schient){npcSchildAuf(e,t,dice(1,6)+Math.ceil(e.L/2),'Schiene');for(const k of ['slowed','chilled'])if(t.cond[k])spellcraftEnemyWrite(t,k,'clear')}if(v.k==='SEUCHEN'&&t.cond.poisoned)spellcraftEnemyWrite(t,'poisoned','clear')}
+function npcFeldscherTakt(c){for(const e of c.en)if(e.familyId==='NPC-037'){const n=npcVerlust(e),z=npcZ(e);if(!z.pflege)continue;if(npcAktiv(e)&&!npcStarr(e)&&n<=0&&npcPatient(c,e))continue;const t=c.en.find(x=>x.id===z.pflege.id);if(t)delete t.npcPflege;delete z.pflege;if(npcAktiv(e))clog(`${e.name} lässt die Binden fallen, die Versorgung ist abgebrochen.`)}}
+/* Wer versorgt wird, hält still. */
+function npcRuht(c,s){const e=c.en.find(x=>x.id===s.npcPflege&&npcAktiv(x));if(!e||npcZ(e).pflege?.id!==s.id){delete s.npcPflege;return false}clog(`${s.name} hält still und lässt sich versorgen.`);return true}
+/* ============ Anschlüsse der Gruppe ============ */
+const NPC_EIGEN={'NPC-032':npcBundZug,'NPC-033':npcKultZug,'NPC-034':npcPsychoZug,'NPC-035':npcMoenchZug,'NPC-036':npcNonneZug,'NPC-037':npcFeldscherZug};
+function npcEigenTakt(c){if(!c?.g)return;npcDaemonenTakt(c);npcKultTakt(c);npcFeldscherTakt(c)}
+function npcEigenTon(f,v,z,o,schuss){if(z.segen)o.flat+=2;if(f.n==='Hextech-Psycho')o.flat+=z.ladung||0;if(f.n==='Mönch'&&!schuss&&v.waffen[0][0]===null)o.plus2=[1,4]}
+const npcEigenChips=(c,e,z)=>[z.tor?'hält ein Tor offen':'',z.segen?'vom Gesang berauscht':'',z.ladung?`Ladung ${z.ladung} von ${NPC_LADUNG}`:'',z.haltung?NPC_HALTUNG[z.haltung]:'',z.gebet?(z.gebet==='heilung'?'als Nächstes: Heilgebet':'als Nächstes: Schutzgebet'):'',e.familyId==='NPC-032'&&npcDaemonVon(c,e)?'hält einen Dämon':''];
+const npcEigenAbsicht=(c,e,z)=>z.bund?'✦ beschwört':z.entl?'⚠ entlädt sich':z.matt?'erschöpft':c.npcGesang?.von.includes(e.id)?'♪ singt':z.pflege?'✚ versorgt':'';
