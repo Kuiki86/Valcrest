@@ -31,6 +31,8 @@ const FENSTER=[['Unterricht','lessonModal()'],['Coup',"(U.hp={target:'',diff:2,a
   await p.evaluate(()=>{closeModal();U.view='story';startCombat([{name:'Wächter',tier:'normal',element:'phys',level:3}]);render()});await pruef('fight');
   for(const m of ['','atk','zau','item','tak']){await p.evaluate(m=>{U.cmenu=m;render()},m);const k=await p.evaluate(()=>[[...document.querySelectorAll('.bt-cmd,.bt-item,.bt-back,.bt-spd,.gb-info')].filter(e=>e.getBoundingClientRect().height<43.5).map(e=>e.className),[...document.querySelectorAll('.bt-hp em')].map(e=>e.textContent).join(),/#|rgb\(184, 50, 60\)/.test(getComputedStyle(document.querySelector('.bt-hp i')).backgroundImage),document.documentElement.scrollWidth-innerWidth<=1]);A.deepEqual(k,[[],'LP,Mana,LP',true,true],'fight '+m)}
   await p.evaluate(()=>{S.combat=null;U.cmenu='';render()})}
+ // the name of the place sits at the foot of its picture and never fades with it
+ if(kleid)A.deepEqual(await p.evaluate(()=>{const b=document.querySelector('.banner'),r=b.getBoundingClientRect(),q=b.querySelector('span').getBoundingClientRect();return[r.bottom-q.bottom>=0&&r.bottom-q.bottom<12,getComputedStyle(b).maskImage]}),[true,'none']);
  // the round buttons stand beside the map, once, and still work after a redraw
  await p.evaluate(()=>{S.wx='klar';U.view='map';render();render()});await p.waitForFunction(()=>document.querySelector('.vk-lv .vk-zoom'));
  const k=await p.evaluate(()=>{const z=document.querySelectorAll('.vk-zoom'),a=z[0].getBoundingClientRect(),v=document.querySelector('.vk-view').getBoundingClientRect();return[z.length,a.bottom<=v.top||a.top>=v.bottom,document.documentElement.scrollWidth-innerWidth]});A.equal(k[0],1);A.equal(k[1],true);A.ok(k[2]<=1);

@@ -76,7 +76,10 @@ html[data-kleid=fein]:not(#x#y#z#w) nav.tabs button.on::before{content:""!import
 /* story: the page of a book */
 html[data-kleid=fein]:not(#x#y#z#w) .story{background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;padding:6px 4px!important}
 html[data-kleid=fein]:not(#x#y#z#w) .story::before,html[data-kleid=fein]:not(#x#y#z#w) .story::after{display:none!important}
-html[data-kleid=fein]:not(#x#y#z#w) .banner{border:0!important;border-image:none!important;border-radius:0!important;box-shadow:none!important;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);margin:0 -12px 4px!important}
+html[data-kleid=fein]:not(#x#y#z#w) .banner{border:0!important;border-image:none!important;border-radius:0!important;box-shadow:none!important;position:relative;isolation:isolate;background-size:0 0!important;background-repeat:no-repeat!important;margin:0 -12px 4px!important}
+/* only the picture fades, never the name of the place */
+html[data-kleid=fein]:not(#x#y#z#w) .banner::before{content:""!important;display:block!important;position:absolute;inset:0;z-index:-1;border:0!important;background-image:inherit;background-position:inherit;background-size:cover;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+html[data-kleid=fein]:not(#x#y#z#w) .banner .vc-scene-image{-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
 html[data-kleid=fein]:not(#x#y#z#w) .compose textarea,html[data-kleid=fein]:not(#x#y#z#w) :is(input,select,textarea){border:0!important;border-bottom:1px solid var(--linie2)!important;border-radius:0!important;background:#0b2328b0!important;box-shadow:none!important}
 /* explanations wait behind a small i */
 html[data-kleid=fein]:not(#x#y#z#w) .vc-mehr{margin:0 0 6px}
@@ -240,7 +243,7 @@ html[data-kleid=fein]:not(#x#y#z#w) :is(.story,.chap,.book,.licht-wort,.pakt-bla
 html[data-kleid=fein]:not(#x#y#z#w) :is(.tut-prog,.tut-p,.tut-op,.tut-syn,.tut-lab,.pz-meta,.pz-task,.pz-o,.pz-seq,.pz-h,.pz-msg,.hw-ban,.rc-ch,.rc-sub,.rc-list li,.rc-q figcaption,.vk-fl,.vk-fname,.vk-m span,.vk-bang,.vk-zoom>div,.gb-zoombtn,.nest-kopf em,.folio-reader .folio-controls,.bt-cmd){font-family:var(--f-text)!important}
 html[data-kleid=fein]:not(#x#y#z#w) :is(.tut-p,.pz-task,.rc-list li){font-size:15px!important;line-height:1.5!important}
 html[data-kleid=fein]:not(#x#y#z#w) .vk-m span{font-size:10.5px!important;letter-spacing:-.01em}
-html[data-kleid=fein]:not(#x#y#z#w) .banner span{font-size:22px!important;letter-spacing:.03em;color:#f0ddb0!important;text-shadow:0 1px 3px #000c,0 0 12px #0009!important;bottom:27px!important}
+html[data-kleid=fein]:not(#x#y#z#w) .banner span{font-size:22px!important;letter-spacing:.03em;color:#f0ddb0!important;text-shadow:0 1px 3px #000c,0 0 12px #0009!important;position:relative;bottom:-6px!important}
 /* two ranks of buttons: the rich setting belongs to what is chosen or comes first, every other one is a thin gold thread */
 html[data-kleid=fein]:not(#x#y#z#w) :is(button.sm,button.btn,.btn,.pick button,.bt-cmd,.bt-flee,.bt-back,.bt-spd,.bt-item,:where(main.wrap button:not([class]),#mbox button:not([class]))):not(.opt):not(.vc-mx):not(.tut-x):not(.pri):not(.gold):not(.on):not(.tb):not(.cell):not([aria-pressed="true"]):not(.hdr-home){border:1px solid transparent!important;border-image:var(--schlicht) 34 fill/10px/4px stretch!important;border-radius:6px!important;background:#07191d!important;color:#e4e4d8!important;box-shadow:none!important;text-shadow:none!important}
 html[data-kleid=fein]:not(#x#y#z#w) main.wrap button.row{border-image:var(--schlicht) 34 fill/10px/4px stretch!important;border-radius:6px!important}
