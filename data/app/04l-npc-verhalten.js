@@ -141,7 +141,8 @@ function npcWeicht(e){const f=npcF(e);if(e.variantId==='NPC-031-NARR'&&!e.cond.s
   npcNarrenbild(C(),e);clog('Letztes Lachen: Der Narr weicht aus und hinterlässt ein Trugbild.');return true}
  const weich=f?.weich||npcV(e)?.weich;if(!weich||e.cond.stunned||e.cond.frozen||e.scRooted||!npcProz(weich))return false;clog(`${e.name} weicht aus.`);return true}
 /* Schaden an einem profilierten Gegner, nach dem Schutz: Schildwall, Geisterschild, Opferbereitschaft. */
-function npcSchadenRein(e,n){const c=C(),z=npcZ(e);if(!c||n<=1)return n;if(z.wall>=c.round){n=Math.ceil(n/2);clog(`${e.name} fängt die Hälfte hinter dem Schild ab.`)}
+function npcSchadenRein(e,n,el){const c=C(),z=npcZ(e);if(!c||n<=1)return n;if(z.wall>=c.round){n=Math.ceil(n/2);clog(`${e.name} fängt die Hälfte hinter dem Schild ab.`)}
+ n=npcSchadenJ(c,e,z,n,el);
  if(z.haltung==='stein'){n=Math.max(1,Math.ceil(n*.6));clog(`Steinhaltung: ${e.name} steckt den Schlag weg.`)}
  const v=npcV(e);if(v.geistschild){const g=c.en.filter(x=>x.hp>0&&x.npcHerr===e.id).sort((a,b)=>b.hp-a.hp)[0];if(g){const t=Math.min(g.hp,Math.floor(n/2));if(t){g.hp-=t;n-=t;clog(`${g.name} nimmt ${t} Schaden auf sich.${g.hp<=0?' '+g.name+' vergeht.':''}`)}}}
  const p=c.en.find(x=>x!==e&&npcAktiv(x)&&npcF(x)?.n==='Paladin'&&!x.cond.stunned&&!x.cond.frozen&&gDistP(x.x,x.y,e)<=1&&npcZ(x).opferR!==c.round&&npcProz(30));
@@ -202,7 +203,7 @@ function npcHeldTrifft(c,e){const f=npcF(e);if(!f)return;const z=npcZ(e),v=npcV(
  if(f.konterstoss&&z.stossR!==c.round&&npcProz(f.konterstoss)&&npcManaDa(e,2)&&!npcZauberStoert(c,e,'Kraftstoß')){z.stossR=c.round;e.npcProfile.mana-=2;const g=hurtHero(dice(2,6),'arkan',e);clog(`${e.name}: magischer Konter, ${g} Arkan-Schaden.`);if(H().hp>0)npcStossHeld(e)}}
 /* Trugbilder mit Rückschlag: wer das Doppel eines Illusionisten zerschlägt, zahlt dafür. */
 function npcTrugSchmerz(e){const c=C();if(!npcF(e)?.schmerz||H().hp<=0)return;const g=hurtHero(dice(1,4)+1,'arkan',e);clog(`Mentaler Schmerz: Das Trugbild zerspringt in deinem Kopf, ${g} Arkan-Schaden.`)}
-function npcHeldBewegt(c,von,weg){if(!c||c.duel||H().hp<=0)return;npcTorTritt(c);npcMinenTritt(c,weg);if(H().hp<=0)return;for(const e of c.en){const f=npcF(e);if(!f||!npcAktiv(e)||e.cond.stunned||e.cond.frozen||e.heldBy||!npcRuhig(c))continue;const z=npcZ(e),v=npcV(e),vor=gDistP(von[0],von[1],e),jetzt=dHero(e);
+function npcHeldBewegt(c,von,weg){if(!c||c.duel||H().hp<=0)return;npcTorTritt(c);npcMinenTritt(c,weg);if(weg?.length)npcVerstoss('schritt');if(H().hp<=0)return;for(const e of c.en){const f=npcF(e);if(!f||!npcAktiv(e)||e.cond.stunned||e.cond.frozen||e.heldBy||!npcRuhig(c))continue;const z=npcZ(e),v=npcV(e),vor=gDistP(von[0],von[1],e),jetzt=dHero(e);
   if(e.npcZ.pistole===undefined&&f.n==='Pirat'&&npcPistolengruss(c,e))continue;
   if(f.eroeffnung&&!z.einmal.eroeffnung&&npcGearThrowEquipped(e)&&jetzt>1){const p=npcGearThrowPlan(c,e);if(p){z.einmal.eroeffnung=1;if(npcProz(f.eroeffnung)&&npcGearThrowCommit(c,e,p)){npcSchlag(c,e,{name:'Eröffnungswurf',fern:1,dice:p.dice});npcNachziehen(e)}continue}}
   const R=npcReach(e);
@@ -282,7 +283,7 @@ const npcHeilt=(c,e,k)=>{if(e.familyId==='NPC-029')return npcPriesterHeilung(c,e
 /* Nullzone des Nullwächters: 3×3 Felder um den Zielort, drei Runden, auch für seine eigenen Zauber. */
 const npcInNull=(c,x,y)=>!!c?.npcNull&&c.npcNull.bis>=c.round&&cheb(x,y,...c.npcNull.m)<=1;
 /* Gegenzauber gegen den Helden: Bannmagier (jede Magie) und Kampfmagier (nur ihr Gegenelement). Höchstens ein Versuch je Runde und Kampf-Runde. */
-function npcGegenzauber(c,sp,co){if(!c||c.duel||!co)return false;if(npcInNull(c,...c.g.h)){clog('Die Nullzone schluckt deinen Zauber.');return true}if(c.npcKonterR===c.round)return false;
+function npcGegenzauber(c,sp,co){if(c)npcVerstoss('zauber');if(!c||c.duel||!co)return false;if(npcInNull(c,...c.g.h)){clog('Die Nullzone schluckt deinen Zauber.');return true}if(c.npcKonterR===c.round)return false;
  for(const e of c.en){const f=npcF(e),v=npcV(e);if(!f||!npcAktiv(e)||e.cond.stunned||e.cond.frozen||e.cond.blinded||npcZ(e).konterR===c.round)continue;const bann=v.gegen0!=null,klinge=(v.konter||[]).includes(co.el);if(!bann&&!klinge)continue;const m=bann?11:4;
   if(!npcManaDa(e,m)||dHero(e)>4||gCombat2Line(e,c.g.h)?.blocked)continue;if(typeof spellcraftInNullzone==='function'&&spellcraftInNullzone(e))continue;
   npcZ(e).konterR=c.round;c.npcKonterR=c.round;e.npcProfile.mana-=m;const n=1+rnd(20),b=combatProficiency(e.L)+npcMod(e,'INT')+(v.gegen0||0)+(v.ketzer&&FORB.includes(co.sc)?v.ketzer:0),sg=13+Math.floor(H().level/3)+Math.max(0,castMod());
@@ -410,7 +411,7 @@ function npcBann(c,e,m,name){const ziel=c.shield>0?'schild':c.buff?.r>0?'staerku
  if(ziel==='schild'){spellcraftShieldConsume(c,c.shield);clog('Dein Schild zerfällt.')}else if(ziel==='staerkung'){c.buff.r=0;clog('Deine Stärkung erlischt.')}else if(ziel==='schleier'){delete c.scVeil;clog('Dein Schleier zerreißt.')}else{c.decoy=0;clog('Deine Trugbilder vergehen.')}
  const v=npcV(e),z=npcZ(e);if(v.rueck&&z.rueckR!==c.round){z.rueckR=c.round;e.npcProfile.mana=Math.min(e.npcProfile.manaMax,e.npcProfile.mana+v.rueck);clog(`${e.name} gewinnt ${v.rueck} Mana zurück.`)}return'zug'}
 /* ---- Der Zug ---- */
-const npcSchritt=e=>{const f=npcF(e);if(!f)return e.cond.slowed||e.cond.chilled?1:e.npcMv||2;let n=f.mv+(e.marschBis>=C().round?1:0)+(f.n==='Berserker'&&e.hp<=e.max*.25?1:0)+(npcZ(e).wolf?1:0);if(e.cond.slowed||e.cond.chilled)n--;return Math.max(1,n)};
+const npcSchritt=e=>{const f=npcF(e);if(!f)return e.cond.slowed||e.cond.chilled?1:e.npcMv||2;let n=f.mv+(e.marschBis>=C().round?1:0)+(npcZ(e).wild?1:0)+(f.n==='Berserker'&&e.hp<=e.max*.25?1:0)+(npcZ(e).wolf?1:0);if(e.cond.slowed||e.cond.chilled)n--;return Math.max(1,n)};
 /* Wie viele Fähigkeiten jemand beherrscht: eine auf Stufe 1, je zwei Stufen eine mehr. Zauberkundige kennen ihr ganzes Fach. */
 const npcKoennen=e=>{const f=npcF(e),v=npcV(e),frei=v.a.filter(k=>['zweiter_atem','letztes_gebet','rum','krafttrank','rauchbombe','blendpulver','wachruf','taschendiebstahl','untote_erheben'].includes(k)),rest=v.a.filter(k=>!frei.includes(k));return f.zauber||f.fallen||f.pfeile?v.a:[...frei,...rest.slice(0,1+Math.floor(e.L/2))]};
 function npcEnde(c,e,f){const z=npcZ(e),p=e.hp/e.max*100;if(!f.flucht||p>=f.flucht||z.mut===c.round)return false;z.mut=c.round;

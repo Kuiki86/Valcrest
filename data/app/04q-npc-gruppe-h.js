@@ -55,7 +55,7 @@ Object.assign(NPC_FAM,{
 /* ============ NPC-042 Schmuggler: Flucht mit der Ware ============
  * Ab der dritten Runde oder unter 60 % LP schultert er die Kiste und läuft zum Rand des Feldes. Steht er dort und du nicht neben ihm, ist er in seinem nächsten Zug weg. Besiegst du ihn oder gibt er auf, gehört dir die Ware. */
 const NPC_WARE=[['rumflasche',30],['heiltrank',20],['manatrank',15],['giftphiole',15],['krafttrank',10],['runenstein',10]];
-function npcEigenStart(e,v){const id=e.familyId;if(id==='NPC-042'||id==='NPC-045'&&v.ware)e.npcZ.ware=Array.from({length:v.ware||1},()=>npcWahl(NPC_WARE)[0]);if(v.kasse)e.npcZ.kasse=30+20*e.L}
+function npcEigenStart(e,v){const id=e.familyId;if(id==='NPC-042'||id==='NPC-045'&&v.ware)e.npcZ.ware=Array.from({length:v.ware||1},()=>npcWahl(NPC_WARE)[0]);if(id==='NPC-066'&&v.ware)e.npcZ.ware=[npcWahl(NPC_WARE)[0]];if(v.kasse)e.npcZ.kasse=30+20*e.L;if(id==='NPC-062')e.undead=true;if(id==='NPC-067'||id==='NPC-062')e.darkvision=true}
 function npcWareAb(c,e){const w=e.npcZ?.ware;if(!w?.length)return;delete e.npcZ.ware;if(e.fled||U.sim)return;for(const k of w){const it=makeItem(k);S.inv.items.push(it);autoPlace(it)}U.mc=null;const t=w.map(k=>IT[k].n).join(' und ');clog(`In der Kiste: ${t}. Sie gehört dir.`);toast('Schmuggelware: '+t)}
 const npcAmRand=e=>e.x===0||e.y===0||e.x===gW()-1||e.y===gH()-1;
 /* Lauf zum Rand, gemeinsam für Schmuggler und Spion. los: Beginnt er zu laufen? T: Meldungen. */
@@ -145,11 +145,13 @@ function npcBodenTakt(c){if(!c.npcBoden?.length)return;
  for(const q of npcFelder(c,'brand')){if(q.r>=c.round)continue;if(q.x===c.g.h[0]&&q.y===c.g.h[1]){const g=hurtHero(dice(1,6),'feuer');clog(`Du stehst im Feuer: ${g} Feuer-Schaden.`);if(H().hp<=0)return}for(const t of [...c.en])if(npcAktiv(t)&&t.familyId!=='NPC-051'&&eCells(t).some(([x,y])=>x===q.x&&y===q.y))hitEnemy(t,dice(1,6),'feuer',{src:'Brennendes Öl'})}
  c.npcBoden=c.npcBoden.filter(q=>q.bis>c.round)}
 /* Der Weg des Helden führt nie durch eine Mine, nur ein bewusst gewähltes Ziel kann auf ihr liegen. */
-const npcMineAuf=(x,y)=>!!C()?.npcBoden?.some(q=>q.art==='mine'&&q.x===x&&q.y===y);
+const npcMineAuf=(x,y)=>!!C()?.npcBoden?.some(q=>['mine','draht'].includes(q.art)&&q.x===x&&q.y===y);
 /* Wer auf eine Mine tritt, auch im Vorbeigehen, löst sie aus. */
-function npcMinenTritt(c,weg){if(!c?.npcBoden?.length)return;const w=[...(weg||[]),c.g.h];for(const q of npcFelder(c,'mine'))if(w.some(p=>p&&p[0]===q.x&&p[1]===q.y)){c.npcBoden=c.npcBoden.filter(z=>z!==q);const g=hurtHero(dice(3,6),'feuer',c.en.find(x=>x.id===q.von));clog(`Du trittst auf eine Mine: ${g} Feuer-Schaden!`);if(H().hp<=0)return}}
+function npcMinenTritt(c,weg){if(!c?.npcBoden?.length)return;const w=[...(weg||[]),c.g.h];for(const q of npcFelder(c,'draht'))if(w.some(p=>p&&p[0]===q.x&&p[1]===q.y)){c.npcBoden=c.npcBoden.filter(z=>z!==q);clog('Du verfängst dich in einem Stolperdraht.');npcGearTrapRoot(c)}
+ for(const q of npcFelder(c,'mine'))if(w.some(p=>p&&p[0]===q.x&&p[1]===q.y)){c.npcBoden=c.npcBoden.filter(z=>z!==q);const g=hurtHero(dice(3,6),'feuer',c.en.find(x=>x.id===q.von));clog(`Du trittst auf eine Mine: ${g} Feuer-Schaden!`);if(H().hp<=0)return}}
 function npcBodenZeichen(c,x,y){const q=c.npcBoden?.find(q=>q.x===x&&q.y===y);const l=npcFelder(c,'lunte').some(q=>cheb(q.x,q.y,x,y)<=1);if(!q&&!l)return'';const z=(f,s,o)=>`<span class="npc-runenfeld npc-boden" data-art="${s}" aria-hidden="true" style="color:${f};opacity:${o}"></span>`;
  let o=l?z('#e2563a','lunte',.35):'';if(q?.art==='oel')o+=z('#1d1712','oel',.7);if(q?.art==='brand')o+=z('#ff7a2a','brand',.65);
+ if(q?.art==='flut')o+=z('#3f86c9','flut',.32);if(q?.art==='draht')o+='<svg class="npc-rune" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="color:#d8d2b8"><path d="M14 60 86 40M14 48 86 60"/><circle cx="14" cy="54" r="6"/><circle cx="86" cy="50" r="6"/></svg>';
  if(q?.art==='mine'||q?.art==='lunte')o+=`<svg class="npc-rune" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="color:#ff8a3c">${q.art==='mine'?'<circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="7"/><path d="M50 12v14M50 74v14M12 50h14M74 50h14"/>':'<rect x="32" y="34" width="36" height="42" rx="8"/><path d="M50 34c0-14 14-8 14-20M32 48h36M32 62h36"/>'}</svg>`;return o}
 /* ============ NPC-050 Tierbändiger: Tier und Befehl ============ */
 const NPC_TIERART={hund:{n:'Kampfhund',wen:'einen Kampfhund',b:'050/tier_hund.webp',hp:L=>6+2*L,dmg:[1,6],mv:3,nach:'langsam',p:30},falke:{n:'Jagdfalke',wen:'einen Jagdfalken',b:'050/tier_falke.webp',hp:L=>4+L,dmg:[1,4],mv:5,nach:'geblendet',p:25},

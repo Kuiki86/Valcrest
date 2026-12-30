@@ -3130,3 +3130,11 @@ Die Kernideen sind vom Autor freigegeben, die Regeln und alle zwanzig Varianten 
 Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; ein Befehl kommt höchstens alle vier Runden; Banner haben 8 + Stufe LP und wirken zwei Felder weit; das Essen heilt bis zu drei Verwundete; der herbeigerufene Soldat hat 60 % der üblichen LP und gibt weder Erfahrung noch Beute.
 
 Tests: `npc-gruppe-i.cjs`, `npc-gegner-browser.cjs`.
+
+## 228 · Rebell bis Meervolk (NPC-059 bis 068, 30.12.2026, Autor 17:55: „Ja“)
+
+Die Kernideen sind vom Autor freigegeben, die Regeln und alle vierzig Varianten stehen in `integration/npc-encounter/group-i/CLAUDE_START.md` und `group-j/CLAUDE_START.md`.
+
+Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; Vampire gelten als untot; Verstoß gegen ein Verbot 1W8 + halbe Stufe Licht-Schaden; Ansturm 2W6, mit Lanze 3W6; Schlag des Ogers 3W6; die Flut bleibt vier Runden. Der Barrikadenläufer erscheint nur mit dem Männerbild, weil die Frau auf dem anderen Bild sehr jung wirkt.
+
+Tests: `npc-gruppe-j.cjs`, `npc-gegner-browser.cjs`.
