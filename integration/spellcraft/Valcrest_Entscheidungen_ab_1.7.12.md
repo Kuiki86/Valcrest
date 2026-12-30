@@ -3087,6 +3087,6 @@ Tests: `npc-gruppe-g.cjs`, `npc-gegner-browser.cjs`.
 - **Aushang:** Bezirke stehen richtig im Satz („in der Tiefe“, „zum Hafen“).
 - **Talente** zeigen ihre Wirkung. Ein Tipp öffnet ein Fenster, erst „Lernen“ kostet den Punkt.
 
-Selbst festgelegt (bitte prüfen): alle Anteile. Gegner zählen höchstens zwei Stufen über dem Helden. Ohne zusätzliche EP: gescheiterte, verpasste, abgelehnte oder geflohene Ereignisse und Aufträge, die in derselben Antwort entstehen und enden.
+Selbst festgelegt (bitte prüfen): alle Anteile. Gegner zählen höchstens zwei Stufen über dem Helden. Wer in die Flucht geschlagen wird, zählt halb (vorher gar nicht). Ohne zusätzliche EP: gescheiterte, verpasste, abgelehnte oder geflohene Ereignisse und Aufträge, die in derselben Antwort entstehen und enden.
 
 Test: `magier-lauf-browser.cjs`.
