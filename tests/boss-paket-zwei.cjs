@@ -40,7 +40,7 @@ const phase=(e,f)=>{e.hp=Math.floor(e.max*f)};
  b.reihe=c.round;A.ok(treff(e,10)<=4);delete b.reihe;c.g.h=[1,4];g.bossTat('garde');g.bossTat('garde');A.equal(g.bossLeute(c,e).length,0);A.match(g.bossKnoepfe(c),/Kapitulation/);wurf(.95);g.bossRede();sieg();chronik('Der General hat kapituliert.');
  [c,e,b]=auf('General der Verschwörer');garde(1);b.befehl='salve';b.droht={art:'salve',z:[[2,4]],r:c.round-1};wurf(.05);zug(e);A.ok(hp()<400)}
 { // Wurzelkönig: Anker heilen, Feuer hilft und erzürnt, Holzfäller helfen, Frieden
- g.S().combat=null;g.H().hp=9999;g.startCombat([{name:'Wurzelkönig',tier:'boss',level:10}]);{const c=g.C(),e=c.en.find(x=>x.boss==='wurzel');A.equal(g.bossDinge(c,e,'anker').length,3);A.equal(e.bz.schalter.length,2)}
+ g.S().combat=null;g.H().hp=9999;g.startCombat([{name:'Wurzelkönig',tier:'boss',level:10}]);{const c=g.C(),e=c.en.find(x=>x.boss==='wurzel');A.equal(g.bossDinge(c,e,'anker').length,3);for(const q of g.bossDinge(c,e))A.ok(fs.existsSync(path.join(__dirname,'..',g.foeImg(q))));A.equal(e.bz.schalter.length,2)}
  let[c,e,b]=auf('Wurzelkönig');const anker=()=>{const s={...e,id:'a'+c.en.length,name:'Wurzelanker',tier:'normal',boss:null,bz:null,bossVon:e.id,bossDing:1,bossArt:'anker',summon:1,x:0,y:0,sz:1,hp:30,max:30,cond:{}};c.en.push(s);return s};const s=anker();b.cd.stoss=99;e.hp-=20;let l=e.hp;wurf(.05);zug(e);A.ok(e.hp>l);A.equal(treff(s,5,'feuer')>=10,true);A.equal(b.wut,1);b.helfer=1;l=s.hp;nr();zug(e);A.ok(s.hp<l);s.hp=0;l=e.hp;nr();zug(e);A.equal(e.hp,l);
  b.p=2;b.helfer=2;A.match(g.bossKnoepfe(c),/beruhigen/);c.g.h=[2,4];wurf(.95);A.equal(g.bossRede(),true);sieg();chronik('Der Wurzelkönig ist zur Ruhe gekommen.')}
 { // Glockenzehrer: laut nährt, leise schwächt, richtige Reihenfolge zerreißt ihn fast

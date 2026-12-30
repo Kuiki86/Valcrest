@@ -70,7 +70,7 @@ BOSSNEU.general={teile:[.6,.3],mensch:1,db:.15,namen:['','Die Befehlskette','Die
 /* ============ Der Wurzelkönig: Anker, Holzfäller, Frieden ============ */
 const wurzelFreund=()=>istJaeger()||S.spells?.some(s=>CORES[s.core]?.el==='natur');
 BOSSNEU.wurzel={teile:[.65,.3],dmg:[1,8],db:.6,namen:['','Der Wald rückt näher','Der Zorn der Wurzeln','Das alte Herz'],schalterSt:['STR','GES'],schalterHilfe:3,
- beginn:(c,e,b)=>{for(const[x,y]of bossRandplaetze(c,e,3))bossStell(c,e,'Wurzelanker',x,y,5+Math.floor(e.L*.9),{bossArt:'anker',bossBild:'img/gegner_erde.webp',npcAbgang:'verdorrt'});
+ beginn:(c,e,b)=>{for(const[x,y]of bossRandplaetze(c,e,3))bossStell(c,e,'Wurzelanker',x,y,5+Math.floor(e.L*.9),{bossArt:'anker',bossBild:'img/haus_wurzel.webp',npcAbgang:'verdorrt'});
   const f=[];for(let x=0;x<gW();x++)for(let y=0;y<gH();y++)if(gFree(x,y)&&cheb(x,y,...c.g.h)>1)f.push([x,y,Math.random()]);f.sort((a,q)=>a[2]-q[2]);b.schalter=f.slice(0,2).map(([x,y])=>({k:'mann',n:'Holzfäller in den Wurzeln',tun:'Den Holzfäller befreien',x,y}));clog('Drei Wurzelanker graben sich in den Boden. Zwischen den Wurzeln stöhnt jemand: Die verschwundenen Holzfäller leben!')},
  wechsel:(c,e,b)=>{clog(b.p===2?'Der Boden hebt sich. Aus der Krone rieseln Blätter wie Asche.':'Unter der Rinde schimmert etwas Altes. Es zittert. Vielleicht hört es jetzt zu.');return false},
  zug:(c,e,b)=>{const an=bossDinge(c,e,'anker');
