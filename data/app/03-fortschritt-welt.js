@@ -1493,7 +1493,7 @@ function weihAct(){if(!WEIH||U.busy||S.combat)return;const w=WEIH.weihe(weihLage
  if(r.status!=='ok')return;U.mc=null;advMin(w.minuten);toast('+'+w.n+' Weihwasser');save();render()}
 const weihHeiss=()=>{const t='Das Glas wird glühend heiß in deiner Hand. Solange das Licht dir nicht antwortet, kannst du es nicht benutzen.';S.combat?clog(t):toast(t)};
 function weihWurf(it,d){const c=C(),t=target(),h=H();if(!WEIH){void weihEnsure();clog('Du nestelst am Verschluss. Versuch es gleich noch einmal.');return false}if(!t)return false;if(weihStumm()){weihHeiss();return false}
- const tot=isUndead(t),daemon=!tot&&(!!t.npcDaemon||!t.npcProfile&&WEIH.DAEMON.test(t.name));fxOpen('w:weihwasser',{ids:[t.id],el:'licht',tot:tot||daemon?1:0});
+ const tot=isUndead(t),daemon=!tot&&(!!t.npcDaemon||!!t.demon||!t.npcProfile&&WEIH.DAEMON.test(t.name));fxOpen('w:weihwasser',{ids:[t.id],el:'licht',tot:tot||daemon?1:0});
  if(!tot&&!daemon){spellcraftEnemyWrite(t,'wet','max',2);clog(`Weihwasser: Auf ${t.name} ist es nur Wasser. ${t.name} ist nass.`);return true}
  const p=tot?WEIH.createHolyWaterPlanner(WEIH.REGEL).plan({verified:true,consumed:false,eventId:'weih-'+c.round+'-'+it.uid,itemUid:it.uid,targetId:t.id,consecrated:true,impactConfirmed:true,itemUseConfirmed:true,undead:true,defenseId:t.id,...WEIH.abwehr(t.res)}):null,w=d.use.throw.d;
  hitEnemy(t,Math.round(heiligHeilung(dice(w[0],w[1])+Math.floor(h.level/2))*(1+M().throwPct/100)),'licht',{src:d.n});if(t.hp<=0)return true;

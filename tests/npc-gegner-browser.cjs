@@ -1,5 +1,5 @@
 'use strict';
-// Normalgegner aus 67 Familien im echten Spiel: Auftritt, Ausrüstung, Fähigkeiten, Zustände des Helden, Gruppenmaß, Speichern, Beute.
+// Normalgegner aus 80 Familien im echten Spiel: Auftritt, Ausrüstung, Fähigkeiten, Zustände des Helden, Gruppenmaß, Speichern, Beute.
 const A=require('node:assert/strict'),pw=require('playwright');
 const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Boolean);
 (async()=>{for(const name of engines){const b=await pw[name].launch({headless:true});try{
@@ -15,7 +15,7 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
    const s=JSON.stringify(e);if(JSON.stringify(JSON.parse(s))!==s)out.fehler.push(id+v.k+' nicht speicherbar');
    for(let k=0;k<12&&S.combat;k++){H().hp=maxHp();const c=C();c.rb={};enemyTurn();if(!S.combat||!alive().length)break;c.round++;if(k===4){S.combat=JSON.parse(JSON.stringify(S.combat));U.mc=null}if(k%3===1&&c.g){const z=Object.keys(gReach(...c.g.h,2,'hero'))[0];if(z)gHeroMove(...z.split(',').map(Number),true)}if(k%2&&target())attack(weaponsInBag()[0])}
   }catch(x){out.fehler.push(id+' '+v.k+' '+String(x.stack).slice(0,260))}}S.combat=null;return out});
- A.deepEqual(alle.fehler,[]);A.equal(alle.n,268*4);
+ A.deepEqual(alle.fehler,[]);A.equal(alle.n,320*4);
  // Namen des Spielleiters finden ihre Familie; Bosse, Untote und unbekannte Namen bleiben, wie sie sind
  A.deepEqual(await p.evaluate(()=>['Schläger','Zwei finstere Banditen','Taschendiebin','Stadtwache','Hafenpirat','Pyromant','Inquisitor Malven','Kopfgeldjäger','Untoter Ritter','Wolf','Mira'].map(n=>npcFamilieZu(n)?.f.n??null)),['Schläger','Bandit','Dieb','Stadtwache','Pirat','Elementarmagier','Bannmagier','Kopfgeldjäger',null,null,null]);
  // unter der Mindeststufe und außerhalb der Erzählung treten keine ausgebildeten Gegner auf
@@ -97,15 +97,23 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
    NPC_K.daemonenruf.tu(c,e,npcZ(e));render();kreis+=document.querySelectorAll('.npc-rune').length;c.round++;npcBundZug(c,e);render();tor+=document.querySelectorAll('.npc-rune').length;const s=npcDaemonVon(c,e);await lade(foeImg(s));
    if(v.k==='IMPMEISTER'){const wurf=t=>{c.target=t.id;const hp=t.hp;t.hp=t.max=99;const it=makeItem('weihwasser');weihWurf(it,IT.weihwasser);return[t.hp<99,!!t.cond.burning]};licht=[wurf(s),wurf(e)]}S.combat=null}
   return[urls.size>=11,kreis,tor,licht]}),[true,4,1,[[true,true],[false,false]]]);
- // NPC-033 bis 068: beide Porträts je Variante, beim Evakuierer nur eines
- A.equal(await p.evaluate(async()=>{const urls=new Set();for(const id of Object.keys(NPC_FAM).filter(k=>k>'NPC-032'))for(const v of NPC_FAM[id].v){const e=auf(6,id,v.k);C().target=e.id;U.view='story';for(const s of ['m1','w1']){e.npcZ.portrait=s;render();const u=foeImg(e),im=new Image();im.src=u;await im.decode();if(im.naturalWidth!==384||!document.querySelector('.bt-foe').outerHTML.includes(u))throw Error(u);urls.add(u)}}S.combat=null;return urls.size}),278);
+ // NPC-033 bis 080: beide Porträts je Variante, beim Evakuierer nur eines
+ A.equal(await p.evaluate(async()=>{const urls=new Set();for(const id of Object.keys(NPC_FAM).filter(k=>k>'NPC-032'))for(const v of NPC_FAM[id].v){const e=auf(6,id,v.k);C().target=e.id;U.view='story';for(const s of ['m1','w1']){e.npcZ.portrait=s;render();const u=foeImg(e),im=new Image();im.src=u;await im.decode();if(im.naturalWidth!==384||!document.querySelector('.bt-foe').outerHTML.includes(u))throw Error(u);urls.add(u)}}S.combat=null;return urls.size}),382);
  // Kriegsrichter: Das Verbot greift bei echtem Angriff, echtem Zauber und echtem Schritt, sonst nicht
  A.deepEqual(await p.evaluate(()=>{const lauf=(art,tu,x=3)=>{const e=auf(6,'NPC-061','URTEIL'),c=C();c.g.t={};c.g.h=[2,2];e.x=x;e.y=2;e.hp=e.max=300;H().hp=maxHp();H().mana=50;c.npcVerbot={art,von:e.id,bis:c.round+1};const f=wuerfel(.6),hp=H().hp;try{tu(c,e)}finally{f()}const r=[H().hp<hp,!c.npcVerbot];S.combat=null;return r};
   const hieb=()=>attack(weaponsInBag()[0]),schritt=()=>gHeroMove(1,2,true);return[lauf('waffe',hieb),lauf('schritt',hieb),lauf('schritt',schritt,4),lauf('waffe',schritt,4)]}),[[true,true],[false,false],[true,true],[false,false]]);
  // Oger, Reiter, Dunkelheit und Flut sind auf dem Feld zu sehen
  A.deepEqual(await p.evaluate(()=>{const r=[];for(const [id,k,tu] of [['NPC-066','KEULE',(c,e)=>{e.npcZ.schlag={x:c.g.h[0],y:c.g.h[1],weit:1}}],['NPC-060','LEICHT',(c,e)=>{e.npcZ.bahn=fusWeg([e.x,e.y],[...c.g.h],2)}],['NPC-067','LICHT',(c,e)=>NPC_K.licht_loeschen.tu(c,e,e.npcZ)],['NPC-068','GEZEITEN',(c,e)=>npcFeldLege(c,e,'flut',[[e.x,e.y]],4)]]){const e=auf(6,id,k),c=C();tu(c,e);c.target=e.id;U.view='story';render();r.push(document.querySelectorAll('.npc-wucht').length>0||!!c.lighting?.dark||/npc-flut|flut/.test(document.querySelector('.gb-scroll,.gb-wrap,.gb')?.outerHTML||document.body.innerHTML));S.combat=null}return r}),[true,true,true,true]);
+ // Dämon: Der Knopf „Pakt annehmen“ nennt den Preis, heilt und endet ohne Sieg, wenn er sein Teil holt
+ await p.evaluate(()=>{const e=auf(6,'NPC-070','KETTE');H().hp=20;npcPhase(C());npcZug(C(),e,false);C().round++;C().target=e.id;U.view='story';U.cmenu='tak';render()});
+ A.match(await p.textContent('[data-a=npcPakt]'),/Pakt annehmen.*Blut/s);await p.click('[data-a=npcPakt]');await p.waitForFunction(()=>!U.busy&&!U.play&&C()?.en[0].npcZ.pakt);
+ A.deepEqual(await p.evaluate(()=>{const h0=H().hp;let n=0;while(S.combat&&n++<9){enemyTurn();if(endCheck())break;S.combat.round++}return[h0>20,H().hp<h0,H().hp>0,!S.combat,S.log.slice(-8).some(x=>/Sieg über/.test(x.text||'')),S.log.some(x=>/Pakt ist erfüllt/.test(x.text||''))]}),[true,true,true,true,false,true]);
+ // Gestaltwechsler und Schleim mitten im Kampf: speichern, laden und im echten Ablauf zu Ende bringen
+ A.deepEqual(await p.evaluate(()=>{const r=[];for(const [id,k] of [['NPC-069','DOPPEL'],['NPC-080','GALLERT'],['NPC-072','GRAB'],['NPC-075','EIDLOS']]){auf(6,id,k);let n=0;while(S.combat&&n++<60){H().hp=maxHp();H().hc={};enemyTurn();if(endCheck())break;S.combat=JSON.parse(JSON.stringify(S.combat));U.mc=null;const c=C();c.round++;const t=alive().sort((a,b)=>dHero(a)-dHero(b))[0];U.view='story';c.target=t.id;render();hitEnemy(t,12,'phys',{});if(endCheck())break}r.push(!S.combat);S.combat=null}return r}),[true,true,true,true]);
+ // Traumweber: Der Schlaf kostet im echten Ablauf genau einen Zug, danach ist der Held wach
+ A.deepEqual(await p.evaluate(()=>{const e=auf(6,'NPC-039','SCHLAF'),c=C();e.hp=e.max=300;c.npcMuede={von:e.id,r:c.round-1,lp:e.hp};H().hp=maxHp();const f=wuerfel(.01);let r0=c.round;try{enemyTurn();heroTurnStart()}finally{f()}const r=[c.round-r0,!!H().hc.stunned,!!c.npcSchlaf,c.log.some(x=>/Du schläfst und verlierst/.test(x.t||x.text||x))];S.combat=null;return r}),[2,false,false,true]);
  // Geldeintreiber: Der Knopf „Zahlen“ steht oben unter Taktik, kostet genau die Forderung und beendet den Kampf ohne Sieg
  await p.evaluate(()=>{const e=auf(6,'NPC-047','PFAND');H().cu=1000;npcPhase(C());npcZug(C(),e,false);C().round++;C().target=e.id;U.view='story';U.cmenu='tak';render()});
  await p.click('[data-a=npcZahlen]');await p.waitForFunction(()=>!S.combat&&!U.busy&&!U.play);
  A.deepEqual(await p.evaluate(()=>[H().cu,S.log.some(x=>/Du hast bezahlt/.test(x.text||'')),S.log.slice(-6).some(x=>/Sieg über/.test(x.text||''))]),[850,true,false]);
- A.deepEqual(err,[]);console.log(name+': 67 Familien, 268 Varianten im echten Kampf geprüft')}finally{await b.close()}}})().catch(e=>{console.error(e);process.exit(1)});
+ A.deepEqual(err,[]);console.log(name+': 80 Familien, 320 Varianten im echten Kampf geprüft')}finally{await b.close()}}})().catch(e=>{console.error(e);process.exit(1)});
