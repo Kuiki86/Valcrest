@@ -37,7 +37,7 @@ function sqReward(r,ch,src){if(!r)return;const h=H();
  if(r.core&&!h.cores.includes(r.core)){h.cores.push(r.core);ch.push(['Neuer Zauberkern',1])}
  if(r.i&&IT[r.i[0]]){const[b,rar,t,fx,lore]=r.i;const it=makeItem(b,rar||1);it.title=t;if(fx)it.qfx=fx;if(lore)it.lore=lore;S.inv.items.push(it);autoPlace(it);ch.push(['Erhalten: „'+t+'“',1])}}
 function sqFinish(id,key,ch){const q=SQ[id],x=sqQ(id);if(!q||!x||x.ph==='ende')return false;const e=q.en.find(z=>z.k===key);if(!e||(e.rom&&!S.mature))return false;
- x.ph='ende';x.end=key;x.td=S.day;if(e.v&&q.v){x.v=x.v||sqVarInit(q);Object.assign(x.v,e.v)}sqWs(e.w);sqNpcSet(e.npc);if(!x.rw){x.rw=1;sqReward(e.r,ch,q.n);try{rc11QuestOffer(id,key,ch)}catch(_){}}
+ x.ph='ende';x.end=key;x.td=S.day;if(e.v&&q.v){x.v=x.v||sqVarInit(q);Object.assign(x.v,e.v)}sqWs(e.w);sqNpcSet(e.npc);if(!x.rw){x.rw=1;sqReward(e.r&&e.r.xp?{...e.r,xp:Math.max(e.r.xp,Math.round(epTeil(EPW.neben)*e.r.xp/Math.max(...q.en.map(z=>z.r&&z.r.xp||0))))}:e.r,ch,q.n);try{rc11QuestOffer(id,key,ch)}catch(_){}}
  const Q=(S.quests||[]).find(z=>z.id==='sq_'+id);if(Q){Q.done=true;Q.goal=e.n+': '+e.f}
  ch.push([q.n+' – '+e.n,1]);S.memory.push(`Tag ${S.day}: Nebengeschichte „${q.n}“ endete: ${e.n}.`);const Z=SQS();if(Z.foc===id){Z.foc=null;Z.heat=0}return true}
 function sqAbort(id,ch){const q=SQ[id],x=sqQ(id);if(!q||!x||x.ph!=='aktiv')return;x.ph='abgebrochen';x.td=S.day;if(q.x&&q.x.f){sqWs(q.x.w);sqNpcSet(q.x.npc)}const Q=(S.quests||[]).find(z=>z.id==='sq_'+id);if(Q){Q.done=true;Q.goal='Abgebrochen. '+(q.x&&q.x.f||'')}ch.push([q.n+': abgebrochen',0]);const Z=SQS();if(Z.foc===id){Z.foc=null;Z.heat=0}}
