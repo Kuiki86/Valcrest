@@ -1,5 +1,5 @@
 'use strict';
-// Normalgegner aus 31 Familien im echten Spiel: Auftritt, Ausrüstung, Fähigkeiten, Zustände des Helden, Gruppenmaß, Speichern, Beute.
+// Normalgegner aus 32 Familien im echten Spiel: Auftritt, Ausrüstung, Fähigkeiten, Zustände des Helden, Gruppenmaß, Speichern, Beute.
 const A=require('node:assert/strict'),pw=require('playwright');
 const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Boolean);
 (async()=>{for(const name of engines){const b=await pw[name].launch({headless:true});try{
@@ -15,7 +15,7 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
    const s=JSON.stringify(e);if(JSON.stringify(JSON.parse(s))!==s)out.fehler.push(id+v.k+' nicht speicherbar');
    for(let k=0;k<12&&S.combat;k++){H().hp=maxHp();const c=C();c.rb={};enemyTurn();if(!S.combat||!alive().length)break;c.round++;if(k===4){S.combat=JSON.parse(JSON.stringify(S.combat));U.mc=null}if(k%3===1&&c.g){const z=Object.keys(gReach(...c.g.h,2,'hero'))[0];if(z)gHeroMove(...z.split(',').map(Number),true)}if(k%2&&target())attack(weaponsInBag()[0])}
   }catch(x){out.fehler.push(id+' '+v.k+' '+String(x.stack).slice(0,260))}}S.combat=null;return out});
- A.deepEqual(alle.fehler,[]);A.equal(alle.n,124*4);
+ A.deepEqual(alle.fehler,[]);A.equal(alle.n,128*4);
  // Namen des Spielleiters finden ihre Familie; Bosse, Untote und unbekannte Namen bleiben, wie sie sind
  A.deepEqual(await p.evaluate(()=>['Schläger','Zwei finstere Banditen','Taschendiebin','Stadtwache','Hafenpirat','Pyromant','Inquisitor Malven','Kopfgeldjäger','Untoter Ritter','Wolf','Mira'].map(n=>npcFamilieZu(n)?.f.n??null)),['Schläger','Bandit','Dieb','Stadtwache','Pirat','Elementarmagier','Bannmagier',null,null,null,null]);
  // unter der Mindeststufe und außerhalb der Erzählung treten keine ausgebildeten Gegner auf
@@ -91,4 +91,10 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
   }
   return urls.size;
  }),20);
- A.deepEqual(err,[]);console.log(name+': 31 Familien, 124 Varianten im echten Kampf geprüft')}finally{await b.close()}}})().catch(e=>{console.error(e);process.exit(1)});
+ // Gruppe G: zwei Porträts je Variante, der gerufene Dämon mit eigenem Bild, Bannkreis und Tor auf dem Feld, Weihwasser trifft nur den Dämon
+ A.deepEqual(await p.evaluate(async()=>{await weihEnsure();const urls=new Set(),lade=async u=>{const im=new Image();im.src=u;await im.decode();if(im.naturalWidth!==384||im.naturalHeight!==384)throw Error(u);urls.add(u)};let kreis=0,tor=0,licht=[];
+  for(const v of NPC_FAM['NPC-032'].v){const e=auf(6,'NPC-032',v.k),c=C();e.y=1;c.target=e.id;U.view='story';for(const s of ['m1','w1']){e.npcZ.portrait=s;render();const u=foeImg(e);await lade(u);if(!document.querySelector('.bt-foe').outerHTML.includes(u))throw Error(u)}
+   NPC_K.daemonenruf.tu(c,e,npcZ(e));render();kreis+=document.querySelectorAll('.npc-rune').length;c.round++;npcBundZug(c,e);render();tor+=document.querySelectorAll('.npc-rune').length;const s=npcDaemonVon(c,e);await lade(foeImg(s));
+   if(v.k==='IMPMEISTER'){const wurf=t=>{c.target=t.id;const hp=t.hp;t.hp=t.max=99;const it=makeItem('weihwasser');weihWurf(it,IT.weihwasser);return[t.hp<99,!!t.cond.burning]};licht=[wurf(s),wurf(e)]}S.combat=null}
+  return[urls.size>=11,kreis,tor,licht]}),[true,4,1,[[true,true],[false,false]]]);
+ A.deepEqual(err,[]);console.log(name+': 32 Familien, 128 Varianten im echten Kampf geprüft')}finally{await b.close()}}})().catch(e=>{console.error(e);process.exit(1)});

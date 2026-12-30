@@ -5,9 +5,7 @@ on:
       - 'data/app/**'
       - 'data/combat-balance.js'
       - 'integration/npc-encounter/**'
-      - 'img/npc/029/**'
-      - 'img/npc/030/**'
-      - 'img/npc/031/**'
+      - 'img/npc/**'
       - 'img/item_*.webp'
       - 'img/item_rauchbombe.webp'
       - 'index.html'
@@ -52,6 +50,7 @@ jobs:
           node tests/npc-schall.cjs
           node tests/npc-barde-synergie.cjs
           node tests/npc-barde.cjs
+          node tests/npc-gruppe-g.cjs
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: |
           for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; done
