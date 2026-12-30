@@ -1,5 +1,5 @@
 /* ============ Fortschritt ============ */
-function gainXP(n,ch,quiet=false){const h=H();n=Math.round(n*(1+M().xpPct/100));h.xp+=n;ch&&ch.push(['+'+n+' EP',1]);while(h.xp>=xpNeed(h.level)){h.xp-=xpNeed(h.level);h.level++;const L=h.level;if(L%2===0)h.pend.attr++;if(L%4===0)h.pend.core++;if(L===2)h.pend.path=1;if(L===5)h.pend.sub=1;h.hp=maxHp();h.mana=maxMana();ch&&ch.push(['Stufe '+L+'!',1]);if(!quiet){toast('Stufenaufstieg: Stufe '+L);sfx('level')}}}
+function gainXP(n,ch,quiet=false){const h=H();n=Math.round(n*(1+M().xpPct/100));h.xp+=n;ch&&ch.push(['+'+n+' EP',1]);while(h.xp>=xpNeed(h.level)){h.xp-=xpNeed(h.level);h.level++;const L=h.level;pendSync(h);if(L%5===0)h.pend.attr++;if(L%2===0)h.pend.tal++;if(L%4===0)h.pend.core++;if(L===2)h.pend.path=1;if(L===5)h.pend.sub=1;h.hp=maxHp();h.mana=maxMana();ch&&ch.push(['Stufe '+L+'!',1]);if(!quiet){toast('Stufenaufstieg: Stufe '+L);sfx('level')}}}
 // Synchronous native staging for the trusted research workshop. No iframe,
 // extra save slot, localStorage, transaction, timer, or alternate XP formula.
 // Only the existing resource writers are exposed. A throw always restores S.

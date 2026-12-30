@@ -14,7 +14,7 @@ const out='test-results/admin-stufe/',ENG=(process.env.VC_ENGINES||'chromium,web
  const echt=await p.evaluate(()=>{while(H().level<13)gainXP(xpNeed(H().level)-H().xp,null,true);return{l:H().level,pend:{...H().pend},hp:maxHp()}});
  await held('admin_dev');await p.evaluate(()=>{H().xp=7;render()});A.deepEqual([await p.evaluate(()=>devOffers().some(x=>/Stufe wählen/.test(x)))],[true]);
  await p.evaluate(()=>devStufe());const breit=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,[...document.querySelectorAll('#mbox button')].filter(b=>b.offsetParent&&b.getBoundingClientRect().height<40).length]);A.ok(breit[0]<=1&&!breit[1],label+breit);await p.screenshot({path:out+label+'-1-wahl.png'});
- await tap('[data-a="devStufe"][data-v="2"]');{const x=await h();A.deepEqual([x.l,x.xp,x.pend.path,x.pend.attr,x.hp],[2,7,1,1,true])}A.equal(await p.evaluate(()=>U.view+U.htab),'herowerte');await p.screenshot({path:out+label+'-2-held.png'});
+ await tap('[data-a="devStufe"][data-v="2"]');{const x=await h();A.deepEqual([x.l,x.xp,x.pend.path,x.pend.attr,x.pend.tal,x.hp],[2,7,1,0,1,true])}A.equal(await p.evaluate(()=>U.view+U.htab),'herowerte');await p.screenshot({path:out+label+'-2-held.png'});
  for(const w of ['','1','2','31','3.5']){await p.evaluate(()=>devStufe());await p.fill('#devStufeZiel',w);await tap('[data-a="devStufe"][data-v="ziel"]');A.equal((await h()).l,2,'refused: '+w)}
  await p.fill('#devStufeZiel','13');await tap('[data-a="devStufe"][data-v="ziel"]');{const x=await h();A.equal(x.l,13);A.deepEqual(x.pend,echt.pend);A.equal(await p.evaluate(()=>maxHp()),echt.hp)}
  // never down, never in a fight
@@ -22,6 +22,6 @@ const out='test-results/admin-stufe/',ENG=(process.env.VC_ENGINES||'chromium,web
  // it survives saving, and the top is the top
  await p.evaluate(async()=>{save();await flush()});await p.waitForFunction(()=>!saving&&!dirty);A.equal(await p.evaluate(()=>{devStufeAuf(99);return H().level}),30);A.equal(await p.evaluate(()=>/data-v="ziel"/.test(devStufeModal())),false);
  // the test tasks climb the same way
- await held('admin_dev');A.deepEqual(await p.evaluate(()=>{lampeTest();return[H().level,H().pend.attr,H().pend.core,H().pend.sub]}),[8,4,2,1]);
- await held('admin_dev');A.deepEqual(await p.evaluate(()=>{const v=H().st[O().cast];vertragTest();return[H().level,H().pend.attr,H().pend.core,H().pend.sub,H().st[O().cast]-v,H().cores.includes('todesgriff'),subName()]}),[14,7,3,0,1,true,'Eldritch-Paktierer']);
+ await held('admin_dev');A.deepEqual(await p.evaluate(()=>{lampeTest();return[H().level,H().pend.attr,H().pend.tal,H().pend.core,H().pend.sub]}),[8,1,4,2,1]);
+ await held('admin_dev');A.deepEqual(await p.evaluate(()=>{const v=H().st[O().cast];vertragTest();return[H().level,H().pend.attr,H().pend.tal,H().pend.core,H().pend.sub,H().st[O().cast]-v,H().cores.includes('todesgriff'),subName()]}),[14,2,7,3,0,1,true,'Eldritch-Paktierer']);
  A.deepEqual(errors,[]);await ctx.close();console.log('PASS Stufe für admin_dev '+label)}}finally{await b.close()}}})().catch(e=>{console.error(e);process.exit(1)});

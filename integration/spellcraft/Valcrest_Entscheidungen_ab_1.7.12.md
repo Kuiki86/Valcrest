@@ -2957,3 +2957,24 @@ Test: `kampfabschluss-geschichte-browser.cjs`.
 Auslegungen von ChatGPT, bitte prüfen: `integration/npc-encounter/group-d|e|f/CLAUDE_START.md`, vor allem Spott (−2 auf Angriff für einen Zug), die Ätherische Hand für Diebe und Gossenkinder und die Instrumente als Beute (Wert 15).
 
 Tests: `npc-familien`, `npc-alchemist`, `npc-fanatisch`, `npc-infiziert`, `npc-schall`, `npc-barde`, `npc-barde-synergie`, `npc-gegner-browser`.
+
+## 217 · Niedrigere Startwerte, Attributpunkt alle 5 Stufen (30.12.2026, Autor 07:00: „alles niedriger ansetzen und alle 5 level nen attributspunkt verteilen“, 07:16: „Ja“)
+
+- **Startwerte:** Jede Herkunft ist passend vorbelegt, Hauptwert 15 nach dem Bonus. 16 statt 27 Punkte, vor dem Bonus höchstens 13 statt 15. Eigene Änderungen bleiben beim Wechsel der Herkunft erhalten, „Empfohlene Werte“ stellt den Vorschlag wieder her.
+- **Stufenaufstieg:** ein Attributpunkt auf Stufe 5, 10, 15 und so weiter. Talentpunkte gibt es getrennt, weiter alle 2 Stufen. Bisher zahlte derselbe Punkt beides.
+- **Bestehende Helden** behalten ihre Werte. Ihre offenen Punkte gelten weiter wahlweise für Attribut oder Talent.
+- **Unverändert:** +1 auf den Zauberwert durch die Subklasse sowie die Boni aus Berufen und Bindungen.
+
+Simulierte Siege in Prozent (1.000 Kämpfe je Feld, gleiche Stufe, einfache Ausrüstung passend zur Stufe, Hauptwert gesteigert, ohne Talente, Echos, Tränke und Begleiter). Vorher heißt: 27 Punkte gut verteilt, alle Punkte im Hauptwert.
+
+| Stufe | Gossenkind Elite | Boss | Knappe Elite | Boss | Magier Elite | Boss |
+|---|---|---|---|---|---|---|
+| 1 | 91 → 81 | 29 → 11 | 87 → 76 | 38 → 22 | 93 → 90 | 63 → 54 |
+| 5 | 99 → 96 | 44 → 19 | 100 → 98 | 79 → 55 | 98 → 96 | 78 → 59 |
+| 10 | 100 → 90 | 76 → 17 | 99 → 93 | 89 → 40 | 98 → 89 | 66 → 42 |
+| 15 | 99 → 91 | 84 → 30 | 100 → 96 | 88 → 41 | 98 → 89 | 72 → 34 |
+| 20 | 100 → 96 | 98 → 61 | 100 → 100 | 100 → 91 | 99 → 98 | 97 → 79 |
+
+Gegen einen oder zwei normale Gegner bleiben alle über 90 %.
+
+Test: `startwerte-browser.cjs`.
