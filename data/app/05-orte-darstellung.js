@@ -717,14 +717,16 @@ function spkHits(p,names){const bare=spkBare(p),hits=[];
  for(const [n,keys] of names)for(const k of keys){let i=bare.indexOf(k);while(i>=0){if(!/\p{L}/u.test(bare[i-1]||' ')&&!/\p{L}/u.test(bare[i+k.length]||' ')&&!spkWort(bare,i,n,k))hits.push([i,n]);i=bare.indexOf(k,i+1)}}
  return hits.sort((a,b)=>a[0]-b[0])}
 const spkPasst=(n,er)=>{const g=S.npcs?.[n]?.g;return!g||g===(er?'m':'w')};
-/* Wen „er“ oder „sie“ meint: die letzte passende Figur davor. Sätze, die selbst mit Er/Sie beginnen, nennen darin andere („Er sieht Aurel“). */
-function spkBezug(bare,hits,bis,er){let best=null;for(const [i,n] of hits){if(i>=bis||!spkPasst(n,er))continue;const satz=bare.slice(0,i).split(/[.!?…:\u0002]\s*/).pop();if(new RegExp('^\\s*'+(er?'Er':'Sie')+'\\s').test(satz))continue;best=n}return best}
+/* Wen „er“ oder „sie“ meint: die letzte passende Figur davor. Steht er/sie im selben Satz schon davor, nennt der Satz jemand anderen („Er sieht Aurel“, „stellt er sich neben Edwin“). */
+function spkBezug(bare,hits,bis,er){let best=null;for(const [i,n] of hits){if(i>=bis||!spkPasst(n,er))continue;const satz=bare.slice(0,i).split(/[.!?…:\u0002]\s*/).pop();if(new RegExp('(^|\\s)('+(er?'Er|er':'Sie|sie')+')\\s').test(satz))continue;best=n}return best}
+/* „Ein Junge steht auf“: Der Absatz führt selbst jemanden ohne Namen ein, dann gilt nicht der Name aus dem Absatz davor. */
+const SPK_FREMD=/(?<!\p{L})eine?n? (?:\p{Ll}+ )*(?:Junge|Mädchen|Mann|Frau|Kind|Alte[rs]?|Fremde[rs]?|Händler(?:in)?|Wächter(?:in)?|Wache|Diener(?:in)?|Schüler(?:in)?|Lehrling|Gestalt|Stimme|Kapuze|Reiter(?:in)?|Büttel|Matrose|Bettler(?:in)?|Magd|Knecht|Priester(?:in)?|Mönch|Nonne|Soldat(?:in)?|Ritter(?:in)?)(?!\p{L})/iu;
 /* Sprecher der ersten Rede im Absatz, die nicht vom Helden kommt. Belege der Reihe nach: Redebegleitsatz („…“, sagt Selene), Satz davor, Satz danach. Ist der Sprecher ausdrücklich jemand anderes, bleibt der Absatz ohne Gesicht. */
 function spkOf(p,names,prev){const bare=spkBare(p),hits=spkHits(p,names),Q=[...bare.matchAll(/\u0002+/g)];if(!Q.length)return null;
  const vor=er=>{if(!prev)return null;const l=[...new Set(spkHits(prev,names).map(h=>h[1]))].filter(n=>spkPasst(n,er));return l.length===1?l[0]:null};
  for(const q of Q){const a=q.index,e=a+q[0].length,nach=bare.slice(e),satz=nach.match(/^[^.!?…\u0002]*/)[0],bg=satz.match(/^\s*,?\s*(\p{Ll}+)\s+(?:sich\s+|dir\s+|euch\s+)?(\p{L}+)/u);
   if(bg){if(/^(du|ihr)$/.test(bg[2]))continue;
-   if(/^(er|sie)$/.test(bg[2])){const er=bg[2]==='er';return spkBezug(bare,hits,a,er)||(hits.some(h=>h[0]<a&&spkPasst(h[1],er))?null:vor(er))}
+   if(/^(er|sie)$/.test(bg[2])){const er=bg[2]==='er';return spkBezug(bare,hits,a,er)||(hits.some(h=>h[0]<a&&spkPasst(h[1],er))||SPK_FREMD.test(bare.slice(0,a))?null:vor(er))}
    const h=hits.find(x=>x[0]>=e&&x[0]<e+satz.length);
    if(/^(der|die|das|ein|eine|jemand|niemand|jeder|alle)$/.test(bg[2])){const w=h&&bare.slice(e,h[0]).slice(satz.indexOf(bg[2])+bg[2].length).trim();return h&&w.split(/\s+/).filter(Boolean).length<=1&&!/\b(zu|an|neben|hinter|vor)$/.test(w)?h[1]:null}
    if(h)return h[1]}
