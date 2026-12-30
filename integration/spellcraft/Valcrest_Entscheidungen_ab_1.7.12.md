@@ -3140,10 +3140,18 @@ Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; ein Befehl kommt
 
 Tests: `npc-gruppe-i.cjs`, `npc-gegner-browser.cjs`.
 
-## 228 · Rebell bis Meervolk (NPC-059 bis 068, 30.12.2026, Autor 17:55: „Ja“)
+## 229 · Rebell bis Meervolk (NPC-059 bis 068, 30.12.2026, Autor 17:55: „Ja“)
 
 Die Kernideen sind vom Autor freigegeben, die Regeln und alle vierzig Varianten stehen in `integration/npc-encounter/group-i/CLAUDE_START.md` und `group-j/CLAUDE_START.md`.
 
 Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; Vampire gelten als untot; Verstoß gegen ein Verbot 1W8 + halbe Stufe Licht-Schaden; Ansturm 2W6, mit Lanze 3W6; Schlag des Ogers 3W6; die Flut bleibt vier Runden. Der Barrikadenläufer erscheint nur mit dem Männerbild, weil die Frau auf dem anderen Bild sehr jung wirkt.
 
 Tests: `npc-gruppe-j.cjs`, `npc-gegner-browser.cjs`.
+
+## 230 · Gestaltwechsler bis Schleim (NPC-069 bis 080 ohne 071, 30.12.2026, Autor 18:29: „Ja“)
+
+Die Kernideen sind vom Autor freigegeben, die Regeln und alle vierundvierzig Varianten stehen in `integration/npc-encounter/group-k/CLAUDE_START.md`. Untote und Konstrukte des Spielleiters bekommen damit erstmals eigene Profile; ein „Untoter Ritter“ bleibt wie bisher.
+
+Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; die Preise des Pakts; Knochenhaufen 20 %, Wiederkehr 50 und 60 %; Geister nehmen körperlos ein Viertel Waffenschaden; Schleime teilen sich höchstens zweimal. Gerufene Ratten, Spinnlinge und Brocken geben weder Erfahrung noch Beute.
+
+Tests: `npc-gruppe-k.cjs`, `npc-gegner-browser.cjs`.

@@ -56,7 +56,7 @@ Object.assign(NPC_FAM,{
  * Der Aufbau kostet einen Zug, höchstens ein Gerät zugleich und zwei je Kampf. Es lässt sich zerstören und verstummt mit seinem Erbauer. */
 const NPC_GERAETE={geschuetz:{n:'Hextech-Geschütz',was:'ein Hextech-Geschütz',b:'052/geraet_geschuetz.webp',hp:L=>10+L},drohne:{n:'Messingdrohne',was:'eine Messingdrohne',b:'052/geraet_drohne.webp',hp:L=>5+L,mv:4},spule:{n:'Blitzspule',was:'eine Blitzspule',b:'052/geraet_spule.webp',hp:L=>8+L}};
 const npcGeraetVon=(c,e)=>c.en.find(x=>x.npcGeraet&&x.npcHerr===e.id&&x.hp>0);
-function npcGeraetZug(c,s){if(s.npcBanner)return true;const d=dHero(s),blind=!npcRuhig(c)||gCombat2Line(s,c.g.h)?.blocked;
+function npcGeraetZug(c,s){if(s.npcBanner||s.npcGeraet==='anker')return true;if(s.npcGeraet==='gelege')return npcGelegeZug(c,s);const d=dHero(s),blind=!npcRuhig(c)||gCombat2Line(s,c.g.h)?.blocked;
  if(s.npcGeraet==='geschuetz'){if(d>5||blind){clog(`${s.name} schwenkt und sucht ein Ziel.`);return true}npcSchlag(c,s,{name:'Hextech-Schuss',fern:1,dice:[1,6],el:'blitz'});return true}
  if(s.npcGeraet==='drohne'){if(d>2&&!s.scRooted&&!s.heldBy)gMoveEnemyToward(s,NPC_GERAETE.drohne.mv,2);if(dHero(s)<=2&&!blind)npcSchlag(c,s,{name:'Funkenstoß',fern:1,dice:[1,6],el:'blitz'});else clog(`${s.name} schwirrt näher.`);return true}
  if(!s.npcLaedt){s.npcLaedt=c.round;clog(`${s.name} lädt sich knisternd auf. Bleib von den leuchtenden Feldern weg.`);return true}
