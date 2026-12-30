@@ -1779,7 +1779,7 @@ function combatPanel(){const c=C(),h=H(),m=M(),P=U.play;gEnsure();const t=target
  <div class="bt-stage" ${bg}>${btBoard(c,t,P)}
  <div class="bt-plates"><span class="bt-plate me"><span class="bt-nm"><b>${esc(h.name)}</b></span><span class="bt-lv">St. ${h.level}</span>
  <span class="bt-hp"><em>LP</em><span class="bt-bar"><i id="btHp" style="width:${hpc*100}%;background:${hpCol(hpc)}"></i></span></span><span class="bt-num" id="btHpN">${hp}/${mh}</span>
- <span class="bt-hp"><em>MP</em><span class="bt-bar"><i id="btMp" style="width:${clamp(mp/mm,0,1)*100}%;background:linear-gradient(90deg,#3f7fe0,#7fb6ff)"></i></span></span><span class="bt-num" id="btMpN">${mp}/${maxMana()}</span></span>${tp||'<span></span>'}</div>
+ <span class="bt-hp"><em>Mana</em><span class="bt-bar"><i id="btMp" style="width:${clamp(mp/mm,0,1)*100}%;background:linear-gradient(90deg,#3f7fe0,#7fb6ff)"></i></span></span><span class="bt-num" id="btMpN">${mp}/${maxMana()}</span></span>${tp||'<span></span>'}</div>
  <div class="bt-fx" id="btFx" aria-hidden="true"></div></div>
  ${P?'':`<div class="bt-menu">${U.busy?'<p class="bt-hint">Der Dungeonmaster bewertet deine Aktion …</p>':schleichLeiste(c)+btMenu(c,h,m,t)}</div>`}
  ${!P&&!U.busy&&!c.charging?(c.npcTraps||[]).filter(q=>npcGearTrapCanDisarm(c,q)).map(q=>`<button class="bt-item" data-a="npcTrapDisarm" data-id="${esc(q.uid)}"><span>${esc(IT[q.def].n)} entschärfen</span><span class="bt-cost">Aktion</span></button>`).join(''):''}

@@ -1167,7 +1167,7 @@ function foeGesicht(k,n,e){const w=FOEWAHL[k],b='gegner_'+k;if(!w||/skelett/i.te
 const RX_TIER=/(ratten?|wolf|wölfe|warge?|hunde?|köter|spinnen?|bär|bären|eber|keiler|luchs|luchse|schlangen?|vipern?|krokodile?|fledermaus|fledermäuse|käfer|skorpione?|raubkatzen?|raubtiere?|wildkatzen?|bestien?)(?!\p{L})/iu,RX_TIER_NICHT=/kupferratte|werwolf|werwölf|bande|fänger|könig|königin|reiter|treiber|führer|zähmer|jäger|bändiger|mensch/i;
 const foeTier=e=>{const n=String(e?.name||'');return RX_TIER.test(n)&&!RX_TIER_NICHT.test(n)&&e.tier!=='boss'&&!e.npcProfile&&!e.npcZ&&!Object.hasOwn(S.npcs||{},n)};
 function foeMensch(e){const n=cmName(String(e?.name||''));return n&&!e.summon&&!e.undead&&!e.construct&&(mitschueler(n)||S?.rival?.name===n)?portraitUrl(n):null}
-function foeImg(e){const n=String(e.name||'');if(e.krampus&&IMGS.has('exp_com_001'))return imgUrl('exp_com_001');if(e.sh&&IMGS.has('exp_com_002'))return imgUrl(/werwolf/i.test(n)||(S.exp&&S.exp.sh&&S.exp.sh.form==='werwolf')?'exp_com_003':'exp_com_002');if(e.tier==='normal'&&!e.boss&&e.npcProfile?.familyId==='NPC-031'&&typeof npcV==='function'){
+function foeImg(e){const n=String(e.name||''),neu=typeof npcBild==='function'&&npcBild(e);if(neu)return neu;if(e.krampus&&IMGS.has('exp_com_001'))return imgUrl('exp_com_001');if(e.sh&&IMGS.has('exp_com_002'))return imgUrl(/werwolf/i.test(n)||(S.exp&&S.exp.sh&&S.exp.sh.form==='werwolf')?'exp_com_003':'exp_com_002');if(e.tier==='normal'&&!e.boss&&e.npcProfile?.familyId==='NPC-031'&&typeof npcV==='function'){
  const v=npcV(e),p=e.npcZ?.portrait;
  if(v&&v.k===e.npcProfile.variante&&['m1','m2','w1','w2'].includes(p))return 'img/npc/031/'+v.k.toLowerCase()+'_'+p+'.webp';
  }if(e.tier==='normal'&&!e.boss&&e.npcProfile?.familyId==='NPC-030'&&typeof npcV==='function'){
@@ -1490,7 +1490,7 @@ function weihAct(){if(!WEIH||U.busy||S.combat)return;const w=WEIH.weihe(weihLage
  if(r.status!=='ok')return;U.mc=null;advMin(w.minuten);toast('+'+w.n+' Weihwasser');save();render()}
 const weihHeiss=()=>{const t='Das Glas wird glühend heiß in deiner Hand. Solange das Licht dir nicht antwortet, kannst du es nicht benutzen.';S.combat?clog(t):toast(t)};
 function weihWurf(it,d){const c=C(),t=target(),h=H();if(!WEIH){void weihEnsure();clog('Du nestelst am Verschluss. Versuch es gleich noch einmal.');return false}if(!t)return false;if(weihStumm()){weihHeiss();return false}
- const tot=isUndead(t),daemon=!tot&&WEIH.DAEMON.test(t.name);fxOpen('w:weihwasser',{ids:[t.id],el:'licht',tot:tot||daemon?1:0});
+ const tot=isUndead(t),daemon=!tot&&(!!t.npcDaemon||!t.npcProfile&&WEIH.DAEMON.test(t.name));fxOpen('w:weihwasser',{ids:[t.id],el:'licht',tot:tot||daemon?1:0});
  if(!tot&&!daemon){spellcraftEnemyWrite(t,'wet','max',2);clog(`Weihwasser: Auf ${t.name} ist es nur Wasser. ${t.name} ist nass.`);return true}
  const p=tot?WEIH.createHolyWaterPlanner(WEIH.REGEL).plan({verified:true,consumed:false,eventId:'weih-'+c.round+'-'+it.uid,itemUid:it.uid,targetId:t.id,consecrated:true,impactConfirmed:true,itemUseConfirmed:true,undead:true,defenseId:t.id,...WEIH.abwehr(t.res)}):null,w=d.use.throw.d;
  hitEnemy(t,Math.round(heiligHeilung(dice(w[0],w[1])+Math.floor(h.level/2))*(1+M().throwPct/100)),'licht',{src:d.n});if(t.hp<=0)return true;

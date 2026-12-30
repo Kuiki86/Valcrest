@@ -1,0 +1,84 @@
+{
+ "group": "G",
+ "tier": "normal",
+ "status": "Vorschlag vom 30.12.2026, Bilder vom Autor",
+ "families": [
+  {
+   "id": "NPC-032",
+   "name": "Dämonenbeschwörer",
+   "minLevel": 4,
+   "hp": 16,
+   "mana": 22,
+   "move": 3,
+   "attributes": {
+    "STR": 8,
+    "GES": 10,
+    "KON": 12,
+    "INT": 16,
+    "WEI": 10,
+    "CHA": 16
+   },
+   "resist": {
+    "feuer": 15,
+    "schatten": 15,
+    "licht": -25
+   },
+   "weapons": [
+    [
+     "dolch",
+     45
+    ],
+    [
+     "zauberstab",
+     35
+    ],
+    [
+     "stab",
+     20
+    ]
+   ],
+   "carry": [
+    [
+     "manatrank",
+     20
+    ]
+   ],
+   "places": [
+    "tiefe",
+    "gosse"
+   ],
+   "variants": [
+    {
+     "key": "IMPMEISTER",
+     "name": "Impmeister",
+     "weight": 35,
+     "demon": "glutimp",
+     "mana": 3
+    },
+    {
+     "key": "HOELLENBINDER",
+     "name": "Höllenbinder",
+     "weight": 30,
+     "demon": "kettenknecht",
+     "mana": 6
+    },
+    {
+     "key": "PAKTOPFERER",
+     "name": "Paktopferer",
+     "weight": 20,
+     "demon": "aschefresser",
+     "mana": 6,
+     "hpPct": 20
+    },
+    {
+     "key": "PORTALKNECHT",
+     "name": "Portalknecht",
+     "weight": 15,
+     "demon": "glutimp",
+     "mana": 6,
+     "gateRounds": 3
+    }
+   ]
+  }
+ ]
+}

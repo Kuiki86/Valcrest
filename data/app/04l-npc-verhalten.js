@@ -67,7 +67,7 @@ function npcAuftritt(e,o={}){
  if(!ok){e.role=alt.role;return false}
  e.npcProfile.variante=v.k;e.npcProfile.manaMax=mana;e.role=null;e.npcZ={cd:{},r:0,einmal:{}};
  if(id==='NPC-003'&&v.a.includes('taschendiebstahl'))e.npcZ.handReserve=5;
- npcFanatisch(e);npcInfiziert(e);npcBardenPraefixe(e);if(id==='NPC-029'||id==='NPC-030'||id==='NPC-031')e.npcZ.portrait=['m1','m2','w1','w2'][rnd(4)];
+ npcFanatisch(e);npcInfiziert(e);npcBardenPraefixe(e);if(id==='NPC-029'||id==='NPC-030'||id==='NPC-031')e.npcZ.portrait=['m1','m2','w1','w2'][rnd(4)];else if(npcNeuesBild(id))e.npcZ.portrait=FOEFRAU.test(name)?'w1':['m1','w1'][rnd(2)];
  if(f.fest)e.res={...(e.res||{}),...f.fest};if(id==='NPC-021'){e.res={...(e.res||{}),[v.el]:30,[v.gegen]:-20}}
  if(items.some(x=>x.npcArrow||Object.hasOwn(NPC_TRAP_PROFILES,x.def))&&typeof jagdLaden==='function')void jagdLaden();
  return true}
@@ -199,7 +199,7 @@ function npcHeldTrifft(c,e){const f=npcF(e);if(!f)return;const z=npcZ(e),v=npcV(
  if(f.konterstoss&&z.stossR!==c.round&&npcProz(f.konterstoss)&&npcManaDa(e,2)&&!npcZauberStoert(c,e,'Kraftstoß')){z.stossR=c.round;e.npcProfile.mana-=2;const g=hurtHero(dice(2,6),'arkan',e);clog(`${e.name}: magischer Konter, ${g} Arkan-Schaden.`);if(H().hp>0)npcStossHeld(e)}}
 /* Trugbilder mit Rückschlag: wer das Doppel eines Illusionisten zerschlägt, zahlt dafür. */
 function npcTrugSchmerz(e){const c=C();if(!npcF(e)?.schmerz||H().hp<=0)return;const g=hurtHero(dice(1,4)+1,'arkan',e);clog(`Mentaler Schmerz: Das Trugbild zerspringt in deinem Kopf, ${g} Arkan-Schaden.`)}
-function npcHeldBewegt(c,von){if(!c||c.duel||H().hp<=0)return;for(const e of c.en){const f=npcF(e);if(!f||!npcAktiv(e)||e.cond.stunned||e.cond.frozen||e.heldBy||!npcRuhig(c))continue;const z=npcZ(e),v=npcV(e),vor=gDistP(von[0],von[1],e),jetzt=dHero(e);
+function npcHeldBewegt(c,von){if(!c||c.duel||H().hp<=0)return;npcTorTritt(c);for(const e of c.en){const f=npcF(e);if(!f||!npcAktiv(e)||e.cond.stunned||e.cond.frozen||e.heldBy||!npcRuhig(c))continue;const z=npcZ(e),v=npcV(e),vor=gDistP(von[0],von[1],e),jetzt=dHero(e);
   if(e.npcZ.pistole===undefined&&f.n==='Pirat'&&npcPistolengruss(c,e))continue;
   if(f.eroeffnung&&!z.einmal.eroeffnung&&npcGearThrowEquipped(e)&&jetzt>1){const p=npcGearThrowPlan(c,e);if(p){z.einmal.eroeffnung=1;if(npcProz(f.eroeffnung)&&npcGearThrowCommit(c,e,p)){npcSchlag(c,e,{name:'Eröffnungswurf',fern:1,dice:p.dice});npcNachziehen(e)}continue}}
   const R=npcReach(e);
@@ -289,7 +289,7 @@ function npcGegenzauber(c,sp,co){if(!c||c.duel||!co)return false;if(npcInNull(c,
 function npcRufe(c,e,o){if(c.en.filter(npcAktiv).length>=6||c.en.some(x=>x.npcHerr===e.id&&x.hp>0))return null;const s=mkEnemy({name:o.name,tier:'normal',element:o.el||'phys',level:Math.max(1,e.L),untot:!!o.untot,fernkampf:!!o.fern});
  s.max=s.hp=Math.max(1,o.hp);s.role=null;s.summon=1;s.npcHerr=e.id;if(o.dmg)s.dmg=o.dmg;if(o.db!=null)s.db=o.db;if(o.totem){s.npcTotem=o.totem;s.bis=c.round+3}
  const z=[];for(let x=0;x<gW();x++)for(let y=0;y<gH();y++)if(gFree(x,y)&&gDistP(x,y,e)<=2)z.push([x,y]);if(!z.length)return null;const p=o.wo&&gFree(...o.wo)?o.wo:pick(z);s.x=p[0];s.y=p[1];s.sz=1;c.en.push(s);gCombat2EnemyHighlight(c,e,'reinforce','power',s.el,'Beschwörung',s.name);return s}
-function npcDienerTakt(c){for(const s of c.en)if(s.npcHerr&&s.hp>0){const h=c.en.find(x=>x.id===s.npcHerr);if(!h||h.hp<=0||s.bis&&s.bis<=c.round){s.hp=0;s.fled=1;clog(`${s.name} vergeht.`)}}}
+function npcDienerTakt(c){for(const s of c.en)if(s.npcHerr&&s.hp>0){const h=c.en.find(x=>x.id===s.npcHerr);if(npcDaemonFrei(c,s,h))continue;if(!h||h.hp<=0||s.bis&&s.bis<=c.round){s.hp=0;s.fled=1;clog(`${s.name} vergeht.`)}}}
 function npcTotemZug(c,e){const h=c.en.find(x=>x.id===e.npcHerr);e.npcZaehl=(e.npcZaehl||0)+1;
  if(e.npcTotem==='leben'){const z=c.en.filter(x=>x!==e&&npcAktiv(x)&&x.hp<x.max&&gDistP(x.x,x.y,e)<=2);for(const x of z)x.hp=Math.min(x.max,x.hp+dice(1,4));if(z.length)clog(`${e.name} stärkt ${z.map(x=>x.name).join(', ')}.`)}
  if(e.npcTotem==='sturm'&&e.npcZaehl%3===0&&dHero(e)<=3&&!gCombat2Line(e,c.g.h)?.blocked){const g=hurtHero(dice(2,6),'blitz',e);clog(`${e.name} entlädt sich: ${g} Blitz-Schaden.`)}return true}
@@ -407,7 +407,7 @@ function npcBann(c,e,m,name){const ziel=c.shield>0?'schild':c.buff?.r>0?'staerku
  if(ziel==='schild'){spellcraftShieldConsume(c,c.shield);clog('Dein Schild zerfällt.')}else if(ziel==='staerkung'){c.buff.r=0;clog('Deine Stärkung erlischt.')}else if(ziel==='schleier'){delete c.scVeil;clog('Dein Schleier zerreißt.')}else{c.decoy=0;clog('Deine Trugbilder vergehen.')}
  const v=npcV(e),z=npcZ(e);if(v.rueck&&z.rueckR!==c.round){z.rueckR=c.round;e.npcProfile.mana=Math.min(e.npcProfile.manaMax,e.npcProfile.mana+v.rueck);clog(`${e.name} gewinnt ${v.rueck} Mana zurück.`)}return'zug'}
 /* ---- Der Zug ---- */
-const npcSchritt=e=>{const f=npcF(e);if(!f)return e.cond.slowed||e.cond.chilled?1:2;let n=f.mv+(e.marschBis>=C().round?1:0)+(f.n==='Berserker'&&e.hp<=e.max*.25?1:0)+(npcZ(e).wolf?1:0);if(e.cond.slowed||e.cond.chilled)n--;return Math.max(1,n)};
+const npcSchritt=e=>{const f=npcF(e);if(!f)return e.cond.slowed||e.cond.chilled?1:e.npcMv||2;let n=f.mv+(e.marschBis>=C().round?1:0)+(f.n==='Berserker'&&e.hp<=e.max*.25?1:0)+(npcZ(e).wolf?1:0);if(e.cond.slowed||e.cond.chilled)n--;return Math.max(1,n)};
 /* Wie viele Fähigkeiten jemand beherrscht: eine auf Stufe 1, je zwei Stufen eine mehr. Zauberkundige kennen ihr ganzes Fach. */
 const npcKoennen=e=>{const f=npcF(e),v=npcV(e),frei=v.a.filter(k=>['zweiter_atem','letztes_gebet','rum','krafttrank','rauchbombe','blendpulver','wachruf','taschendiebstahl','untote_erheben'].includes(k)),rest=v.a.filter(k=>!frei.includes(k));return f.zauber||f.fallen||f.pfeile?v.a:[...frei,...rest.slice(0,1+Math.floor(e.L/2))]};
 function npcEnde(c,e,f){const z=npcZ(e),p=e.hp/e.max*100;if(!f.flucht||p>=f.flucht||z.mut===c.round)return false;z.mut=c.round;
@@ -426,6 +426,7 @@ function npcZug(c,e,still){
  npcSpezialVorn(e);
  if(e.familyId==='NPC-031')return npcBardenZug(c,e,z,v,still);
  if(e.familyId==='NPC-030')return npcAlchemie(c,e,z,v);
+ if(e.familyId==='NPC-032')npcBundZug(c,e);
  if(f.werfer)npcNachziehen(e);if(npcEnde(c,e,f))return true;if(!npcAktiv(e))return true;if(npcTrank(c,e))return true;
  if(e.familyId==='NPC-003'&&!still&&dHero(e)>1&&npcHandRufen(c,e))return true;
  if(f.n==='Hextech-Schütze'&&z.hitze>=80){z.hitze=Math.max(0,z.hitze-40);clog(`${e.name} kühlt die Pistole.`);return true}
@@ -451,27 +452,29 @@ function npcSpezialVorn(e){const s=e.npcGear;if(!s)return;const da=i=>i.npcArrow
 function npcGefallen(c,e,taeter){if(!c)return;const f=npcF(e);if(f?.n==='Ritter'&&taeter?.id)for(const x of c.en)if(x!==e&&npcAktiv(x)&&npcF(x)===f){x.npcZiel=taeter.id;clog(`${x.name} schwört Vergeltung an ${taeter.name}.`)}
  const z=e.npcZ;if(z?.beute&&!e.fled){H().cu+=z.beute;clog(`Du nimmst dir dein Geld zurück: ${fm(z.beute)}.`);z.beute=0}}
 /* Zu Beginn der Gegnerphase: Zustände des Helden, Runen, gerufene Helfer. */
-function npcPhase(c){npcHeldTick(c);npcBardenTakt(c);npcRunenTakt(c);npcDienerTakt(c);for(const e of c.en){if(e.npcProfile&&e.hp<=0&&!e.npcAbgerechnet){e.npcAbgerechnet=1;npcGefallen(c,e,e.npcTaeter)}if(e.npcProfile&&e.hp>0){const v=npcV(e),z=npcZ(e);if(v.blutwall&&!z.einmal.blutwall&&e.hp<e.max*.5){z.einmal.blutwall=1;npcSchildAuf(e,e,dice(1,6),'Blutwall')}}}}
+function npcPhase(c){npcHeldTick(c);npcBardenTakt(c);npcRunenTakt(c);npcDaemonenTakt(c);npcDienerTakt(c);for(const e of c.en){if(e.npcProfile&&e.hp<=0&&!e.npcAbgerechnet){e.npcAbgerechnet=1;npcGefallen(c,e,e.npcTaeter)}if(e.npcProfile&&e.hp>0){const v=npcV(e),z=npcZ(e);if(v.blutwall&&!z.einmal.blutwall&&e.hp<e.max*.5){z.einmal.blutwall=1;npcSchildAuf(e,e,dice(1,6),'Blutwall')}}}}
 /* Falke 27 von 100 wie abgenommen; Jagdhund und Luchs teilen sich den Rest mit dem Wolf. */
 const NPC_TIERE=[{n:'Jagdfalke',wen:'einen Jagdfalken',g:27,hp:L=>4+L,dmg:[1,4],db:()=>0},{n:'Jagdwolf',wen:'einen Jagdwolf',g:28,hp:L=>5+2*L,dmg:[1,6],db:L=>Math.floor(L/3)},{n:'Jagdhund',wen:'einen Jagdhund',g:30,hp:L=>6+2*L,dmg:[1,4],db:L=>Math.floor(L/3)},{n:'Luchs',wen:'einen Luchs',g:15,hp:L=>4+2*L,dmg:[1,6],db:L=>1+Math.floor(L/4)}];
 /* Tier des Jägers und vorbereitete Fallen stehen schon da, wenn der Kampf beginnt. */
 function npcAufstellung(c){for(const e of [...c.en]){const f=npcF(e),v=npcV(e);if(!f||e.x==null)continue;if(v.tier&&npcProz(v.tier)){const T=npcWahl(NPC_TIERE.map(t=>[t,t.g]))[0],s=npcRufe(c,e,{name:T.n,el:'phys',hp:T.hp(e.L),dmg:T.dmg,db:T.db(e.L)});if(s)clog(`${e.name} hat ${T.wen} dabei.`)}}}
 /* Echo der Familie: drei Prozent, nur vorhandene Echos mit passender Art, höchstens eines. */
 function npcEcho(c,e){const f=npcF(e);if(!f||!(f.echo||f.echoId)||U.echoOffer||!npcProz(3*M().echo))return;const frei=k=>ECHO[k]&&!ECHO_VERBORGEN.includes(k)&&!echoOwned(k);const L=f.echoId&&frei(f.echoId)?[f.echoId]:f.echo?Object.keys(ECHO).filter(k=>frei(k)&&ECHO[k][4]!=='L'&&f.echo.some(t=>JSON.stringify(ECHO[k][2]||{}).includes('"'+t+'"')||(ECHO[k][3]||[]).includes(t))):[];if(L.length)offerEcho(pick(L),e.name)}
+/* Mehr als acht Bezeichnungen: jeden Tag ein anderer Ausschnitt, damit alle Familien einmal an die Reihe kommen. */
+const npcAuswahlTag=l=>{if(l.length<=8)return l;const s=((Math.max(1,Math.floor(S.day||1))-1)*3)%l.length;return[...l.slice(s),...l.slice(0,s)].slice(0,8)};
 /* Für den Spielleiter: welche Leute hier gewöhnlich Ärger machen. Nur die Bezeichnungen, keine Werte. */
 function npcHinweisDM(){const L=H()?.level||1,l=Object.values(NPC_FAM).filter(f=>f.orte.includes(S.loc)&&f.min<=L+1).map(f=>f.n);if(l.includes('Alchemist')){l.splice(l.indexOf('Alchemist'),1);l.unshift('Alchemist')}
- if(S.loc==='tempel'&&L>=NPC_FAM['NPC-028'].min)l.push('Exorzist der Zwölf');return l.length?` Gewöhnliche Gegner hier heißen z. B. ${l.slice(0,8).join(', ')}; nimm für Menschen ohne eigenen Namen genau solche Bezeichnungen (tier normal), dann bringen sie passende Ausrüstung und Kampfweise mit.${S.loc==='tempel'&&L>=NPC_FAM['NPC-028'].min?' Nur für einen ausdrücklich vorgesehenen Sondereinsatz als einzigen Gegner „Kirchliches Einsatzkommando“ angeben.':''}`:''}
+ if(S.loc==='tempel'&&L>=NPC_FAM['NPC-028'].min)l.push('Exorzist der Zwölf');return l.length?` Gewöhnliche Gegner hier heißen z. B. ${npcAuswahlTag(l).join(', ')}; nimm für Menschen ohne eigenen Namen genau solche Bezeichnungen (tier normal), dann bringen sie passende Ausrüstung und Kampfweise mit.${S.loc==='tempel'&&L>=NPC_FAM['NPC-028'].min?' Nur für einen ausdrücklich vorgesehenen Sondereinsatz als einzigen Gegner „Kirchliches Einsatzkommando“ angeben.':''}`:''}
 /* Fester Stand der Speerkämpfer: von vorn nicht zu verschieben, Flanke und Rücken mit Widerstand; Zauber der Kraft wirken wie gewohnt. */
 function npcStandfest(c,t,src){const f=npcF(t);if(!f||f.n!=='Speerkämpfer'||t.cond.stunned||t.cond.frozen||t.hp<=0||U.e2src?.kind==='spell')return false;const m=blickMitte(t),[hx,hy]=c.g.h,v=blickOk(t.f)?((hx-m[0])*t.f[0]+(hy-m[1])*t.f[1]):1;if(v>0||npcProz(10)){clog(`${t.name} steht fest und lässt sich nicht verschieben.`);return true}return false}
 /* Für Analyse und Gegenzauber des Helden: welche Zauber dieser Gegner beherrscht. */
 function npcZauberListe(e){const v=npcV(e);if(!v||!npcF(e).zauber)return[];return v.a.filter(k=>e.familyId==='NPC-029'?!!npcKern(k):npcKern(k)||!NPC_K[k]?.schlag&&!['riposte','waffenparade','schildstoss','rauchbombe','letztes_gebet','krafttrank'].includes(k)).map(k=>({id:'npc-'+k,name:npcKern(k)?.n||NPC_K[k]?.name||k,element:NPC_K[k]?.el||npcKern(k)?.el||v.el||'arkan'}))}
 /* Was man einem Gegner ansieht: Art, Waffe, Schild, Rüstung und Haltung. Keine Zahlen. */
-function npcChips(e){const f=npcF(e);if(!f)return'';const v=npcV(e),s=e.npcGear,z=npcZ(e),r=C().round,g=k=>{const i=s.items.find(i=>i.uid===s.slots[k]);return i?IT[i.def].n:''};const h=[z.par?'in Parade':'',z.wehr?'in Deckung':'',z.wall>=r?'Schildwall':'',z.tarn>r?'im Schatten':'',z.klinge>=r?NPC_KLINGE[z.klingeEl]:'',z.wolf?'Wolfsgestalt':'',e.shield>0?'Schild '+e.shield:''].filter(Boolean);
+function npcChips(e){const f=npcF(e);if(!f)return'';const v=npcV(e),s=e.npcGear,z=npcZ(e),r=C().round,g=k=>{const i=s.items.find(i=>i.uid===s.slots[k]);return i?IT[i.def].n:''};const h=[z.par?'in Parade':'',z.wehr?'in Deckung':'',z.wall>=r?'Schildwall':'',z.tarn>r?'im Schatten':'',z.klinge>=r?NPC_KLINGE[z.klingeEl]:'',z.wolf?'Wolfsgestalt':'',z.bund?'zieht einen Bannkreis':'',z.tor?'hält ein Tor offen':'',e.shield>0?'Schild '+e.shield:''].filter(Boolean);
  return`<span class="chip">${esc([v.n,z.wolf?'':g('main')||'unbewaffnet',g('off'),g('armor')].filter(Boolean).join(' · '))}</span>${h.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}`}
 /* Absicht: Zauberkundige und Schützen rücken nicht vor. */
 function npcAbsicht(e){if(e.cond.stunned||e.cond.frozen)return'';const f=npcF(e);if(!f)return'';if(npcGearRangedWeapon(e))return'<span class="chip" title="Absicht">➶ schießt</span>';if(f.zauber&&!['Paladin','Kampfmagier'].includes(f.n)&&!npcZ(e).wolf&&npcManaDa(e,2))return'<span class="chip" title="Absicht">✦ zaubert</span>';return''}
 /* Feldzeichen: Kampfrune (Ring im Farbton des Elements, drei mal drei Felder) und Nullzone. */
-function npcFeld(c,x,y){let o='';for(const q of c.npcRunen||[]){if(cheb(x,y,q.x,q.y)>1)continue;const f=EL[q.el][1];o+=q.x===x&&q.y===y?`<svg class="npc-rune" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="color:${f}"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="31" stroke-dasharray="3 6"/><path d="M50 16 79 67H21ZM50 84 21 33h58Z"/><circle cx="50" cy="50" r="6"/></svg>`:`<span class="npc-runenfeld" aria-hidden="true" style="color:${f}"></span>`}
+function npcFeld(c,x,y){let o=npcKreisZeichen(c,x,y);for(const q of c.npcRunen||[]){if(cheb(x,y,q.x,q.y)>1)continue;const f=EL[q.el][1];o+=q.x===x&&q.y===y?`<svg class="npc-rune" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="color:${f}"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="31" stroke-dasharray="3 6"/><path d="M50 16 79 67H21ZM50 84 21 33h58Z"/><circle cx="50" cy="50" r="6"/></svg>`:`<span class="npc-runenfeld" aria-hidden="true" style="color:${f}"></span>`}
  if(npcInNull(c,x,y))o+='<span class="npc-null" aria-hidden="true"></span>';return o}
 /* Kurzbeschreibung für die Gegneranzeige. */
 function npcZeile(e){const f=npcF(e);if(!f)return'';const v=npcV(e),s=e.npcGear,w=s.items.find(i=>i.uid===s.slots.main),o=s.items.find(i=>i.uid===s.slots.off),r=s.items.find(i=>i.uid===s.slots.armor),q=npcProfileDefense(e);return[v.n,...(e.familyId==='NPC-031'?[IT[v.extra[0][0]].n,v.passiv,e.npcZ.diebisch?'diebisch':'',e.npcZ.romantisch?'romantisch':'']:[]),e.familyId==='NPC-030'?s.items.filter(it=>IT[it.def]?.k==='trank').length+' Vorräte':'',w?IT[w.def].n:'unbewaffnet',o?IT[o.def].n:'',r?IT[r.def].n:'',`RK ${e.ac+npcRk(e)}`,q?.percent?`Schutz ${q.percent} %`:'' ].filter(Boolean).join(' · ')}
