@@ -25,7 +25,7 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    r=await page.evaluate(()=>({p:GA().prog.federgriff,f:S.flags.gaSchule,min:S.min,sent:sent.length,again:taschePuppeOffen()}));assert.deepEqual(r,{p:1,f:1,min:690,sent:1,again:false});
    // the city: the offer, the choice with the skills, one try a day, loot becomes copper
    await page.evaluate(()=>{S.min=600;U.view='story';render()});assert.match(await page.evaluate(()=>gasseOffers().join('')),/Taschendiebstahl am Lumpenmarkt/);
-   await page.evaluate(()=>modal(tascheWahlModal()));assert.match(await page.locator('#mbox').innerText(),/Fingerfertigkeit: greift \d+ % schneller · Heimlichkeit: bleibt \d+ % länger/);
+   await page.evaluate(()=>modal(tascheWahlModal()));assert.match(await page.locator('#mbox').textContent(),/Fingerfertigkeit: greift \d+ % schneller · Heimlichkeit: bleibt \d+ % länger/);
    const cu=await page.evaluate(()=>H().cu);await page.locator('[data-a="tascheGriff"][data-v="1"]').click();r=await spiele(9);assert.equal(r.status,'fertig');assert(r.geholt>=1);assert.match(r.text,/Unbemerkt/);
    r=await page.evaluate(cu=>({plus:H().cu-cu,soll:tascheSpiel.runde.geholt.reduce((s,i)=>s+tascheSpiel.runde.p.plaetze[i].wert,0),offen:tascheOffen(),wanted:S.wanted||0}),cu);assert(r.plus>0);assert.equal(r.plus,r.soll);assert.equal(r.offen,false);assert.equal(r.wanted,0);
    await page.locator('[data-vta="zurueck"]').click();
