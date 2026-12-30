@@ -23,6 +23,7 @@ on:
       - 'tests/daecher-browser.cjs'
       - 'tests/sicherung-browser.cjs'
       - 'tests/admin-stufe-browser.cjs'
+      - 'tests/startwerte-browser.cjs'
       - 'tests/schneiderin-browser.cjs'
       - 'tests/ui-fein-browser.cjs'
       - 'tests/rucksack-browser.cjs'
@@ -81,7 +82,7 @@ jobs:
             spiele: schloss:chromium siebte-lampe vertrag strasse nest
           - name: "Street, shadows, roofs and tidy screens"
             bilder: strasse
-            spiele: luege lehren lehren-rest kommt schatten daecher sicherung admin-stufe schneiderin ui-fein rucksack kurze-texte spiele-kleid
+            spiele: luege lehren lehren-rest kommt schatten daecher sicherung admin-stufe startwerte schneiderin ui-fein rucksack kurze-texte spiele-kleid
     steps:
       - uses: actions/checkout@v4
         with:
@@ -122,5 +123,6 @@ jobs:
             test-results/daecher
             test-results/sicherung
             test-results/admin-stufe
+            test-results/startwerte
             test-results/schneiderin
             test-results/rucksack
