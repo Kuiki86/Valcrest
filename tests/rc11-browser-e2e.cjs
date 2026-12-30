@@ -48,10 +48,9 @@ const html=host.replace(end,'\n'+bridge+'\n'+end);
   console.log('PASS click purchase debit stock and inventory');
 
   assert.equal(await page.evaluate(()=>window.__vcTest.showInventory()),true,'purchased item could not be placed');
-  const inventoryImage=page.locator('.vc-item-icon[src*="item-ix-a12.webp"]');
+  const inventoryImage=page.locator(':is(.vc-item-icon[src*="item-ix-a12.webp"],.ruck-gitter image[href*="item-ix-a12.webp"])');
   await inventoryImage.first().waitFor();
-  await inventoryImage.first().evaluate(el=>el.decode());
-  assert.ok(await inventoryImage.first().evaluate(el=>el.complete&&el.naturalWidth>0));
+  assert.ok(await inventoryImage.first().evaluate(async el=>{const i=new Image();i.src=el.src||el.getAttribute('href');await i.decode();return i.naturalWidth>0}));
   console.log('PASS purchased item has visible loaded image in inventory grid');
   const saved=await page.evaluate(()=>window.__vcTest.save());
   assert.ok(JSON.parse(saved).inv.items.some(x=>x.def==='IX-A12'));

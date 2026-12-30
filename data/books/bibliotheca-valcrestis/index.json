@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "status": "published",
-  "count": 60,
+  "count": 64,
   "books": [
     {
       "id": "book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",
@@ -452,6 +452,34 @@
       "series": "gilden-handwerk-valcrestis",
       "file": "texts/gilden-handwerk-valcrestis/02_Zeichen_der_Meister.md",
       "pageCount": 10
+    },
+    {
+      "id": "book-gilden-handwerk-valcrestis.03-die-waage-am-gildenring",
+      "title": "Gilden, Handwerk und Handel III – Die Waage am Gildenring",
+      "series": "gilden-handwerk-valcrestis",
+      "file": "texts/gilden-handwerk-valcrestis/03_Die_Waage_am_Gildenring.md",
+      "pageCount": 11
+    },
+    {
+      "id": "book-gilden-handwerk-valcrestis.04-auftrag-rezept-und-meisterstueck",
+      "title": "Gilden, Handwerk und Handel IV – Auftrag, Rezept und Meisterstück",
+      "series": "gilden-handwerk-valcrestis",
+      "file": "texts/gilden-handwerk-valcrestis/04_Auftrag_Rezept_und_Meisterstueck.md",
+      "pageCount": 11
+    },
+    {
+      "id": "book-gilden-handwerk-valcrestis.05-was-stadt-und-land-hergeben",
+      "title": "Gilden, Handwerk und Handel V – Was Stadt und Land hergeben",
+      "series": "gilden-handwerk-valcrestis",
+      "file": "texts/gilden-handwerk-valcrestis/05_Was_Stadt_und_Land_hergeben.md",
+      "pageCount": 11
+    },
+    {
+      "id": "book-gilden-handwerk-valcrestis.06-essenz-tinte-und-zahnrad",
+      "title": "Gilden, Handwerk und Handel VI – Essenz, Tinte und Zahnrad",
+      "series": "gilden-handwerk-valcrestis",
+      "file": "texts/gilden-handwerk-valcrestis/06_Essenz_Tinte_und_Zahnrad.md",
+      "pageCount": 11
     }
   ]
 }

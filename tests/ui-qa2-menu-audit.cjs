@@ -12,8 +12,10 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  try{
- for(const [width,height] of sizes){
+ // The fine dress is the standard and is checked in every size; the old one stays a choice, with its picture skins.
+ for(const [width,height,alt] of [...sizes,[390,844,1],[1280,800,1]]){
   const ctx=await browser.newContext({viewport:{width,height},serviceWorkers:'block'});
+  if(alt)await ctx.addInitScript(()=>localStorage.setItem('vc-kleid',''));
   const page=await ctx.newPage();const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await ctx.route('**/index.html',r=>r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html}));
@@ -22,6 +24,7 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   const check=async(name,selector,asset)=>{
    const el=page.locator(selector).first();await el.waitFor({state:'visible'});
    const bg=await el.evaluate(e=>getComputedStyle(e).backgroundImage);
+   if(!alt){assert.equal(await page.evaluate(()=>document.documentElement.dataset.kleid),'fein');assert(asset==='divider_crystal.webp'||!/button_(send|primary|secondary)/.test(bg),name+' still wears the old skin: '+bg);await page.screenshot({path:out+'/'+width+'x'+height+'-'+name+'.png',animations:'disabled',timeout:20000});console.log('PASS',width,height,name);return}
    const assetPath=asset==='inventory_slot_empty.webp'?'assets/ui_v2/'+asset:asset==='button_send.webp'?'assets/ui_v2/imported/qa3/button_send.webp':'assets/ui_v2/imported/filigran-qa2/'+asset;
    assert(bg.includes(assetPath),name+' missing expected skin: '+bg);
    const loaded=await page.evaluate(async assetPath=>{const im=new Image();im.src=assetPath;await im.decode();return im.naturalWidth>0},assetPath);
@@ -32,7 +35,7 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   // Decision 141: ordinary and chosen buttons are plain; the ornate frame belongs to the main action.
   const plain=async(name,selector)=>{
    const el=page.locator(selector).first();await el.waitFor({state:'visible'});
-   const bg=await el.evaluate(e=>getComputedStyle(e).backgroundImage);assert.match(bg,/^linear-gradient\([^;]*\)$/,name+' is not plain: '+bg);assert(!bg.includes('url('),name);
+   const bg=await el.evaluate(e=>getComputedStyle(e).backgroundImage);assert.match(bg,/^(none|linear-gradient\([^;]*\))$/,name+' is not plain: '+bg);assert(!bg.includes('url('),name);
    await page.screenshot({path:out+'/'+width+'x'+height+'-'+name+'.png',animations:'disabled',timeout:20000});console.log('PASS',width,height,name);
   };
   await check('title','.vc-rule','divider_crystal.webp');
@@ -45,7 +48,7 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
   console.log('PASS three bag capacity and max slots',width,height);
   await check('send','.compose button[data-a="free"]','button_send.webp');
   await check('story-action','.vc-action-group button.tb','button_secondary.webp');
-  assert.equal(await page.locator('.compose button[data-a="free"]').evaluate(e=>getComputedStyle(e).borderTopWidth),'0px');
+  if(alt)assert.equal(await page.locator('.compose button[data-a="free"]').evaluate(e=>getComputedStyle(e).borderTopWidth),'0px');
   for(const view of ['story','map','inv','spells','craft','hero','book']){
    await page.evaluate(v=>window.__qa2.view(v),view);
    await check(view,'nav.tabs',width>=900?'rail_v_repeat.webp':'rail_h_repeat.webp');
@@ -61,7 +64,7 @@ const out='qa2-menu-screenshots';fs.mkdirSync(out,{recursive:true});
    else throw Error('missing hero tab '+tab);
   }
   await page.evaluate(()=>window.__qa2.hero('figur'));
-  await check('character-frame','.vc-panel-ornaments i','outer_corner.webp');
+  if(alt)await check('character-frame','.vc-panel-ornaments i','outer_corner.webp');
   // Exercise the real rotation control CSS in both aria-pressed states, independent of available character assets.
   const rotation=await page.evaluate(()=>{const stage=document.querySelector('.figstage');if(!stage)throw Error('missing figure stage');const b=document.createElement('button');b.className='figturn';b.dataset.a='figBack';stage.append(b);try{return [false,true].map(active=>{b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));const c=getComputedStyle(b);return {image:c.backgroundImage,radius:c.borderTopLeftRadius,border:c.borderTopWidth,width:c.width,height:c.height,shadow:c.boxShadow}})}finally{b.remove()}});
   assert.deepEqual(rotation[0],rotation[1],'rotation icon skin changes when active');

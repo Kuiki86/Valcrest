@@ -1811,7 +1811,7 @@ const VC_FOLIO_SERIES_SKIN=Object.freeze(Object.fromEntries(Object.entries({
  'herbarium-valcrestis':'05 16 12 07 11 13 04 10 14 03',
  'bestiarium-valcrestis':'16 12 07 04 08 13 10 03',
  'wege-und-orte-valcrestis':'02 09 01 06 07 08 13 05 11 15',
- 'gilden-handwerk-valcrestis':'06 07',
+ 'gilden-handwerk-valcrestis':'06 07 03 08 05 13',
  'verbotene-folianten':'10 14 13 15 11 09'
 }).map(([k,v])=>[k,Object.freeze(v.split(' ').map(n=>'folio-'+n))])));
 function vcFolioSkinId(id){
@@ -2125,7 +2125,11 @@ const LIB_BOOKS=Object.freeze([
  {id:"book-wege-und-orte-valcrestis.09-gosse",s:'wege-und-orte-valcrestis',n:'IX',t:"Gosse",f:"texts/wege-und-orte-valcrestis/09_Gosse.md",p:[['gosse',/schreiberwerkstatt/]]},
  {id:"book-wege-und-orte-valcrestis.10-tiefe",s:'wege-und-orte-valcrestis',n:'X',t:"Tiefe",f:"texts/wege-und-orte-valcrestis/10_Tiefe.md",p:[['tiefe',/archiv der alten/]]},
  {id:"book-gilden-handwerk-valcrestis.01-die-gilden-valcrestis",s:'gilden-handwerk-valcrestis',n:'I',t:"Die Gilden Valcrestis",f:"texts/gilden-handwerk-valcrestis/01_Die_Gilden_Valcrestis.md",p:[['gildenring',/haus der kartografen/]]},
- {id:"book-gilden-handwerk-valcrestis.02-zeichen-der-meister",s:'gilden-handwerk-valcrestis',n:'II',t:"Zeichen der Meister",f:"texts/gilden-handwerk-valcrestis/02_Zeichen_der_Meister.md",p:[['messing',/druckerei/]]}
+ {id:"book-gilden-handwerk-valcrestis.02-zeichen-der-meister",s:'gilden-handwerk-valcrestis',n:'II',t:"Zeichen der Meister",f:"texts/gilden-handwerk-valcrestis/02_Zeichen_der_Meister.md",p:[['messing',/druckerei/]]},
+ {id:"book-gilden-handwerk-valcrestis.03-die-waage-am-gildenring",s:'gilden-handwerk-valcrestis',n:'III',t:"Die Waage am Gildenring",f:"texts/gilden-handwerk-valcrestis/03_Die_Waage_am_Gildenring.md",p:[['gildenring',/handelsbörse/]]},
+ {id:"book-gilden-handwerk-valcrestis.04-auftrag-rezept-und-meisterstueck",s:'gilden-handwerk-valcrestis',n:'IV',t:"Auftrag, Rezept und Meisterstück",f:"texts/gilden-handwerk-valcrestis/04_Auftrag_Rezept_und_Meisterstueck.md",p:[['gildenring',/halle der meisterstücke/]]},
+ {id:"book-gilden-handwerk-valcrestis.05-was-stadt-und-land-hergeben",s:'gilden-handwerk-valcrestis',n:'V',t:"Was Stadt und Land hergeben",f:"texts/gilden-handwerk-valcrestis/05_Was_Stadt_und_Land_hergeben.md",p:[['gildenring',/karawanenhof/]]},
+ {id:"book-gilden-handwerk-valcrestis.06-essenz-tinte-und-zahnrad",s:'gilden-handwerk-valcrestis',n:'VI',t:"Essenz, Tinte und Zahnrad",f:"texts/gilden-handwerk-valcrestis/06_Essenz_Tinte_und_Zahnrad.md",p:[['gildenring',/halle der berufsausbildung/]]}
 ]);
 const LIB_BY=Object.freeze(Object.fromEntries(LIB_BOOKS.map(b=>[b.id,b])));
 // Special editions (special-editions.json): the same text as the ordinary volume, found at one

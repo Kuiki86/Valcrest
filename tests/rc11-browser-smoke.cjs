@@ -112,8 +112,8 @@ const {chromium}=require('playwright');
    // Resolve the current node inside one browser-side operation; retain the exact image assertion.
    const slotStyle=async(x,y,expected)=>{
      const selector='.vc-inventory-layout .bag .cell[data-x="'+x+'"][data-y="'+y+'"]';
-     await page.waitForFunction(({selector,source})=>{const e=document.querySelector(selector);return e?.isConnected&&e.getBoundingClientRect().width>0&&getComputedStyle(e).backgroundImage.includes(source);},{selector,source:expected},{timeout:5000});
-     const value=await page.evaluate(selector=>{const e=document.querySelector(selector);if(!e?.isConnected)return null;return getComputedStyle(e).backgroundImage;},selector);
+     await page.waitForFunction(({selector,source})=>{const e=document.querySelector(selector);return e?.isConnected&&e.getBoundingClientRect().width>0&&(getComputedStyle(e).backgroundImage+getComputedStyle(e,'::before').backgroundImage).includes(source);},{selector,source:expected},{timeout:5000});
+     const value=await page.evaluate(selector=>{const e=document.querySelector(selector);if(!e?.isConnected)return null;return getComputedStyle(e).backgroundImage+getComputedStyle(e,'::before').backgroundImage;},selector);// the fine dress draws the slot on the cell's ::before
      assert.ok(value&&value.includes(expected),'Current connected slot must show '+expected);
      return value;
    };
@@ -128,10 +128,10 @@ const {chromium}=require('playwright');
    assert.equal(placed.placed,true);assert.ok(placed.bonus>=2);
    await page.locator('[data-a="vcClearSelection"]').click();
    assert.equal(await page.locator('.vc-synergy-target').count(),0);
-   assert.ok(await page.locator('.bag .st.on').count()>0);
+   assert.ok(await page.locator('.bag :is(.st.on,.ruck-stern:not(.ziel))').count()>0);
    // Rotate the actual two-cell blade through its inline item action, then verify placement.
    await cell(2,1).click();
-   await page.locator('.vc-selection-actions .vc-inline-item [data-a="rot"]').click();
+   await page.locator(':is(.vc-selection-actions .vc-inline-item,#ruckLeiste) [data-a="rot"]').click();
    const rotated=await page.evaluate(()=>window.__vcTest.feedbackState());
    assert.equal(rotated.rot,1);
    const modalClose=page.locator('#mbox [data-a="close"]').first();
@@ -143,7 +143,7 @@ const {chromium}=require('playwright');
    await page.evaluate(()=>window.__vcTest.feedbackLarge());
    assert.ok(await page.locator('.vc-place-blocked').count()>0);
    const blockedCell=page.locator('.vc-place-blocked').first();
-   assert.equal(await blockedCell.locator('.vc-block-mark').count(),1);
+   assert.ok(await blockedCell.evaluate(e=>e.querySelectorAll('.vc-block-mark').length===1||getComputedStyle(e,'::before').backgroundImage.includes('slot_blocked')),'a blocked cell shows its mark');
    await blockedCell.click();
    assert.deepEqual(errors,[]);
    console.log('PASS actual inventory selection, synergy artwork decode, placement bonus, clear selection and blocked feedback '+JSON.stringify(viewport));

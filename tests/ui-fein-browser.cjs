@@ -1,5 +1,5 @@
 'use strict';
-// The fine dress is a preview: off by default, chosen per device. With it come gestures; vibration follows the sounds wherever the device can.
+// The fine dress is the standard, the old one is kept by whoever chooses it, per device. With it come gestures; vibration follows the sounds wherever the device can.
 const A=require('node:assert/strict'),pw=require('playwright');
 const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Boolean);
 (async()=>{for(const name of engines){const b=await pw[name].launch({headless:true});try{
@@ -8,11 +8,15 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
  await p.goto(url);await p.waitForFunction(()=>typeof U!=='undefined'&&!U.loading&&!U.busy);
  await p.evaluate(()=>{tutOpen=()=>{};recapOpen=()=>{};dm=()=>{};newGame({name:'admin_dev',gender:'w',origin:'gosse',mature:false,look:1,st:{STR:14,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[]});closeModal();S.prolog={phase:'main'};U.view='story';render();
   window.wisch=(x,y,x2,y2,z)=>{const e=z||document.elementFromPoint(x,y),t=(X,Y)=>[{identifier:1,target:e,clientX:X,clientY:Y}],f=(n,X,Y,aus)=>{const v=new Event(n,{bubbles:true,cancelable:true});Object.assign(v,{touches:aus?[]:t(X,Y),changedTouches:t(X,Y)});e.dispatchEvent(v)};f('touchstart',x,y);f('touchmove',(x+x2)/2,(y+y2)/2);f('touchend',x2,y2,true)}});
- // nothing changes for anybody who did not choose it
- A.equal(await p.evaluate(()=>document.documentElement.dataset.kleid),undefined);await p.evaluate(()=>wisch(300,500,120,505));A.equal(await p.evaluate(()=>U.view),'story');
+ // everybody wears it, also with an old save, and it is on before the first picture is drawn; nothing is stored for that
+ A.deepEqual(await p.evaluate(()=>[document.documentElement.dataset.kleid,localStorage.getItem('vc-kleid'),[...document.querySelectorAll('head link[id^=vcFein]')].length,document.querySelector('head').innerHTML.includes('/*KLEID*/')]),['fein',null,3,true]);
+ // the old dress is one choice away and stays after a reload
+ await p.evaluate(()=>{U.og={Ansicht:1};U.view='hero';U.htab='opt';render()});await p.locator('[data-a="kleidWahl"][data-v="alt"]').click();A.deepEqual(await p.evaluate(()=>[document.documentElement.dataset.kleid,localStorage.getItem('vc-kleid')]),[undefined,'']);
+ {const q=await ctx.newPage();await q.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());await q.goto(url);await q.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);A.equal(await q.evaluate(()=>document.documentElement.dataset.kleid),undefined);await q.close()}
+ await p.evaluate(()=>{U.view='story';render()});await p.evaluate(()=>wisch(300,500,120,505));A.equal(await p.evaluate(()=>U.view),'story');
  A.equal(await p.evaluate(()=>{modal(casinoModal());const n=document.querySelectorAll('.vc-mehr').length;closeModal();return n}),0);
  // chosen in the options, kept on this device
- await p.evaluate(()=>{U.view='hero';U.htab='opt';render()});await p.locator('[data-a="kleidWahl"]').click();A.equal(await p.evaluate(()=>[document.documentElement.dataset.kleid,localStorage.getItem('vc-kleid')].join()),'fein,fein');await p.waitForFunction(()=>getComputedStyle(document.querySelector('nav.tabs')).borderRadius==='0px');
+ await p.evaluate(()=>{U.view='hero';U.htab='opt';render()});await p.locator('[data-a="kleidWahl"][data-v="fein"]').click();A.equal(await p.evaluate(()=>[document.documentElement.dataset.kleid,localStorage.getItem('vc-kleid')].join()),'fein,fein');await p.waitForFunction(()=>getComputedStyle(document.querySelector('nav.tabs')).borderRadius==='0px');
  // swipe through the tabs, never past the ends, never from the edge, never on a drawing
  await p.evaluate(()=>{U.view='story';render();scrollTo(0,0)});const v=()=>p.evaluate(()=>U.view);const w=(...a)=>p.evaluate(a=>wisch(...a,document.querySelector('main.wrap h1,main.wrap .banner,main.wrap')),a);
  await w(300,500,120,505);A.equal(await v(),'map');await w(120,500,300,505);A.equal(await v(),'story');await w(120,500,300,505);A.equal(await v(),'story');await w(10,500,200,505);A.equal(await v(),'story');await w(300,500,250,700);A.equal(await v(),'story');
