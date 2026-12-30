@@ -6,6 +6,8 @@
 
 **Fallen:** Unterwegs ist `S.loc` gleich `fern`. `DIST.fern` ist absichtlich nicht aufzählbar, damit Karte und Aushang es nicht als Stadtteil sehen. Neue Wendepunkte außerhalb der Stadt gehören in `BEAT_FERN`.
 
+**Nebenbei behoben (80 Züge mit Tarin):** Nach dem Tod wurde nicht mehr gespeichert, weil `respawn` die Revision zurückdrehte; sie läuft jetzt nie zurück. Im Todesfenster neu geladen: Das Fenster kommt wieder (`case 'continue'`). Test: `rc11-edgecases-browser`.
+
 **Selbst festgelegt (bitte prüfen):** Reisezeiten, Rückkehrorte, ein Stein je Reise, Überfälle unterwegs wie in Hafen, Gosse und Tiefe höchstens einmal am Tag.
 
 **Offen:**

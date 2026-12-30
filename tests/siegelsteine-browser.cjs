@@ -20,6 +20,8 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',out='test-
  // 2: Der Erzähler kennt die Regeln
  const pr=await p.evaluate(async M=>{neu();await waehle('Ich breche nach Niewinter auf.');const ohne=prompts.at(-1),loc=S.loc;await stein([M]);await waehle('Ich sehe mich um.');const mit=prompts.at(-1);return{ohne,mit,loc}},M);
  A.equal(pr.loc,'arkanum');A.match(pr.ohne,/STADTGRENZE \(verbindlich\).*nur mit einem Siegelstein.*Rektorin Maelis Sternwart.*König Theoderan III\..*Der Held hat keinen/);A.match(pr.ohne,/"siegelstein":\{"ziel"/);A.match(pr.mit,/Der Held hat: Niewinter \(Schiff, von Rektorin Maelis Sternwart\)/);
+ const zuFuss=await p.evaluate(async()=>{neu();await waehle('Ich gehe zu Fuß aus der Stadt.',{loc:'fern',szene:{ort:'Straße nach Niewinter',anwesend:[],lage:''}});return[S.loc,S.scene.ort,S.log.at(-1).chips.map(c=>c[0]).filter(c=>/Stadtgrenze/.test(c)).length]});
+ A.equal(zuFuss[0],'arkanum');A.doesNotMatch(zuFuss[1],/Niewinter/);A.equal(zuFuss[2],1);
  // 3: Hinreise, unterwegs, Ankunft, Heimreise
  const re=await p.evaluate(async M=>{neu();await stein([M]);const r={},sicht=()=>{U.view='story';render();return[...document.querySelectorAll('[data-a]')].map(x=>x.dataset.a)};
   await waehle('Ich frage, ob ich nach Niewinter reisen darf.');r.frage=S.loc;

@@ -36,7 +36,9 @@ function reiseSauber(){if(!S)return;if(S.reise&&S.loc!=='fern'){const x=questDin
 function reiseAnwenden(a,j,ch){reiseSauber();const r=reiseVon(a),x=r&&questDinge().find(x=>x.id===(r.id||S.reise?.id)),T=x&&SIEGEL.tr[x.tr];
  if(r&&T&&(r.typ==='hin'?S.loc!=='fern'&&x.st==='offen':S.loc==='fern')){const hin=r.typ==='hin';npcChangeDistrict(hin?'fern':T[0]);S.safe=false;S.scene=null;S.veil=null;if(T[1])advMin(T[1]*60);
   x.st=hin?'unterwegs':'benutzt';S.reise=hin?{id:x.id,ziel:x.ziel,tr:x.tr,seit:S.day,da:false}:null;ch.push([hin?'Aufbruch: '+x.ziel+' ('+x.tr+')':'Zurück in Valcrest: '+DIST[T[0]].n,1]);S.memory.push(`Tag ${S.day}: `+(hin?`Aufbruch ${T[2]} nach ${x.ziel}.`:`Rückkehr aus ${x.ziel}.`));if(j)j.loc=null;return true}
- if(S.loc==='fern'&&j?.loc){dmGuardLog('ort','Heimkehr ohne Heimreise verhindert');j.loc=null}return false}
+ if(S.loc==='fern'&&j?.loc){dmGuardLog('ort','Heimkehr ohne Heimreise verhindert');j.loc=null}
+ if(S.loc!=='fern'&&j?.loc==='fern'){dmGuardLog('ort','Aufbruch ohne Siegelstein verhindert');j.loc=null;if(j.szene)j.szene.ort=S.scene?.ort||DIST[S.loc].n;ch.push(['Stadtgrenze: Reisen braucht einen Siegelstein',0])}
+ return false}
 /* Angekommen ist, wer laut Szene am Ziel steht, nicht „auf dem Weg nach“ dort. */
 function reiseStand(){const r=S.reise,o=String(S.scene?.ort||'').toLowerCase(),z=r?.ziel.toLowerCase();if(r&&!r.da&&S.scene?.loc==='fern'&&o.includes(z)&&!new RegExp('(nach|richtung|vor) (der |dem |den )?'+z.replace(/[^\p{L} -]/gu,'.'),'u').test(o))r.da=true}
 
