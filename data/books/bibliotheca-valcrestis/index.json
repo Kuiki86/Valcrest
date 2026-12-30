@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "status": "published",
-  "count": 55,
+  "count": 57,
   "books": [
     {
       "id": "book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",
@@ -467,6 +467,20 @@
       "title": "Auftrag, Rezept und Meisterstück – Von der Werkbank bis zur Übergabe",
       "series": "gilden-handwerk-valcrestis",
       "file": "texts/gilden-handwerk-valcrestis/04_Auftrag_Rezept_und_Meisterstueck.md",
+      "pageCount": 11
+    },
+    {
+      "id": "book-gilden-handwerk-valcrestis.05-was-stadt-und-land-hergeben",
+      "title": "Was Stadt und Land hergeben – Rohstoffe, Sammelgebiete und Herkunft",
+      "series": "gilden-handwerk-valcrestis",
+      "file": "texts/gilden-handwerk-valcrestis/05_Was_Stadt_und_Land_hergeben.md",
+      "pageCount": 11
+    },
+    {
+      "id": "book-gilden-handwerk-valcrestis.06-essenz-tinte-und-zahnrad",
+      "title": "Essenz, Tinte und Zahnrad – Besondere Werkstoffe und ihre Wege durch die Handwerkskunst",
+      "series": "gilden-handwerk-valcrestis",
+      "file": "texts/gilden-handwerk-valcrestis/06_Essenz_Tinte_und_Zahnrad.md",
       "pageCount": 11
     }
   ]
