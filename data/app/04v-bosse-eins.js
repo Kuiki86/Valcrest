@@ -13,8 +13,9 @@ const bossKreuz=(x,y)=>[[x,y],[x+1,y],[x-1,y],[x,y+1],[x,y-1]].filter(p=>inG(...
 const bossIn=(z,x,y)=>z.some(p=>p[0]===x&&p[1]===y);
 function bossDroht(c,e,art,z,name,text){bossZ(e).droht={art,z,r:c.round};npcSag(c,e,name,'blocked');clog('⚠ '+text)}
 /* Angesagter Flächentreffer: halber Schaden bei gelungener Probe. Rückgabe: Der Held wurde voll getroffen. */
-function bossBereich(c,e,z,o){let voll=false;
- if(bossIn(z,...c.g.h)){const p=npcProbe('GES',bossSG(e)),n=dice(...o.d)+Math.floor(e.L/2)+(o.plus||0),g=hurtHero(p.ok?Math.ceil(n/2):n,o.el,e);gCombat2EnemyHighlight(c,e,g>0?'hit':'blocked','power',o.el,o.name);clog(`${o.name} trifft dich: ${g} ${EL[o.el][0]}-Schaden (${p.t}).`);voll=!p.ok&&g>0&&H().hp>0}else clog(o.leer||`${o.name} geht ins Leere.`);
+function bossBereich(c,e,z,o){let voll=false;const drin=bossIn(z,...c.g.h);
+ if(drin&&rolleWeicht(c,e,o.name));
+ else if(drin){const p=npcProbe('GES',bossSG(e)),n=dice(...o.d)+Math.floor(e.L/2)+(o.plus||0),g=hurtHero(p.ok?Math.ceil(n/2):n,o.el,e);gCombat2EnemyHighlight(c,e,g>0?'hit':'blocked','power',o.el,o.name);clog(`${o.name} trifft dich: ${g} ${EL[o.el][0]}-Schaden (${p.t}).`);voll=!p.ok&&g>0&&H().hp>0}else clog(o.leer||`${o.name} geht ins Leere.`);
  for(const a of [...allyAll(c)])if(a.hp>0&&bossIn(z,a.x,a.y))allyHurt(c,a,dice(2,6),o.el,{name:e.name});
  if(o.eigene)for(const s of c.en.filter(x=>x!==e&&npcAktiv(x)&&eCells(x).some(p=>bossIn(z,...p))))hitEnemy(s,dice(2,6)+Math.floor(e.L/2),o.el,{src:o.name});
  return voll}
