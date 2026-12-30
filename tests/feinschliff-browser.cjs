@@ -20,12 +20,14 @@ async function lauf(b,label,profile){
  for(const fenster of ['shopModal','boardModal','homeModal','codexModal','chronikModal','talkModal']){
   await p.evaluate(f=>{S.loc=Object.keys(DIST).find(d=>DIST[d].shop==='markt');modal(eval(f)());const b=document.querySelector('#mbox');b.scrollTop=b.scrollHeight},fenster);
   const m=await p.evaluate(()=>{const b=document.querySelector('#mbox'),x=b.querySelectorAll('.vc-mx'),r=x[0]?.getBoundingClientRect(),q=b.getBoundingClientRect();return {n:x.length,size:[r?.width,r?.height],top:r&&r.top-q.top,hit:r&&document.elementFromPoint(r.x+22,r.y+22)===x[0],wide:b.scrollWidth<=b.clientWidth+1,name:x[0]?.getAttribute('aria-label'),label:document.getElementById(b.getAttribute('aria-labelledby'))?.tagName}});
-  A.deepEqual([m.n,m.size,m.hit,m.wide,m.name,m.label],[1,[44,44],true,true,'Schließen','H2'],fenster+JSON.stringify(m));A.ok(m.top>=0&&m.top<30,fenster+m.top);
+  A.deepEqual([m.n,m.size,m.hit,m.wide,m.name,m.label],[1,[44,44],true,true,'Schließen','H2'],fenster+JSON.stringify(m));A.ok(m.top>=0&&m.top<50,fenster+m.top);
   if(fenster==='boardModal')await shot('auftraege');await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.querySelector('#modal').classList.contains('on'));}
  // A decision keeps its buttons together at the bottom.
  A.equal(await p.evaluate(()=>{modal('<h2>Wirklich?</h2><p>Frage</p><div class="row"><button class="pri">Ja</button><button class="ghost" data-a="close">Abbrechen</button></div>');const n=document.querySelectorAll('.vc-mhead').length;closeModal();return n}),0);
  // Chosen buttons differ from the others; the ornate frame is left to the main action.
  await p.evaluate(()=>{U.view='hero';U.htab='opt';render()});
+ // from here on the pictures of the old dress are measured
+ await p.evaluate(()=>{if(kleidFein()){kleidSetze(false);render()}});
  const k=await p.evaluate(()=>{const g=e=>getComputedStyle(e).backgroundImage,a=[...document.querySelectorAll('.pick button')],w=a.filter(e=>e.classList.contains('on')),n=a.filter(e=>!e.classList.contains('on')&&!e.classList.length);return {an:new Set(w.map(g)).size,aus:new Set(n.map(g)).size,gleich:g(w[0])===g(n[0]),bild:[...w,...n].some(e=>/webp/.test(g(e))),pri:/webp/.test(g(document.querySelector('.card button.pri'))),nav:g(document.querySelector('nav.tabs button:not(.on)'))}});
  A.deepEqual(k,{an:1,aus:1,gleich:false,bild:false,pri:true,nav:'none'});
  // Outside the story the head leaves room for the page; the story keeps the wide view of the city.

@@ -1,6 +1,6 @@
 /* ============ Fortschritt ============ */
 /* EP als Anteil der Stufe (Entscheidung 228): Kämpfe, Aufträge und Ereignisse zählen auf jeder Stufe gleich viel; die alten festen Werte bleiben die Untergrenze. */
-const EPW={gegner:.05,duell:.03,quest:.12,neben:.25,ereignis:.2,auftrag:.1,wende:.1,turnier:.15};
+const EPW={gegner:.05,duell:.03,quest:.12,neben:.25,ereignis:.2,auftrag:.1,wende:.1,turnier:.15,etappe:.02};
 const epTeil=(p,L=H().level)=>Math.round(xpNeed(Math.max(1,L))*p);
 const epGegner=e=>Math.round(Math.max(15+e.L*5,epTeil(EPW.gegner,Math.min(e.L,H().level+2)))*({normal:1,elite:4,boss:12}[e.tier]||1));
 const epDuell=(win,sieg=20,sonst=8)=>win?Math.max(sieg,epTeil(EPW.duell)):Math.max(sonst,epTeil(EPW.duell/3));
@@ -936,7 +936,7 @@ function figurView(){const h=H(),g=bodyG(),bare=U.figBare;const a=wornArmor();co
 
 /* ============ Nebenhandlungen und Begegnungen ============ */
 /* Akt der Welt: Die Hauptgeschichte öffnet ihn; wer ihr weit voraus ist, bekommt ihn wie bisher über die Stufe. */
-const actNo=()=>{const a=STY().arc,L=H().level;return Math.max(L>=15?3:L>=8?2:1,(a.n||0)>0?3:Math.min(3,(a.act||0)+1))};
+const actNo=()=>{const a=STY().arc,L=H().level;return Math.max(L>=10?3:L>=8?2:1,(a.n||0)>0?3:Math.min(3,(a.act||0)+1))};
 const realHalloween=()=>{const d=new Date();return(d.getMonth()===9&&d.getDate()===31)||(d.getMonth()===10&&d.getDate()===1)};
 const nightHour=(a,b)=>{const m=Math.round(S.min??420)%1440;return m>=a*60&&m<b*60};
 const crimeWord=()=>S.mature?'Vergewaltiger':'Männer, die sich an Schutzlosen schwer vergangen haben';
