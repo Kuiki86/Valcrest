@@ -3222,3 +3222,14 @@ Tests: `boss-blob.cjs`, `npc-gegner-browser.cjs`.
 ## 240 · Reisezeiten und verfallende Nebengeschichten bleiben (30.12.2026, Autor 23:50: „Alles gut so“)
 
 Antwort auf zwei Rückfragen zu Entscheidung 235: Die Reisezeiten mit Siegelstein bleiben wie gebaut. Nicht begonnene Nebengeschichten verfallen weiter beim Aktwechsel.
+
+## 241 · Bosse überspringen keine Phase, Spaltung kostet Mana (31.12.2026, Autor 00:10: „Beide fragen mit ja beantworten“)
+
+- **Bosse:** Ein Treffer reicht höchstens knapp unter die nächste Phasengrenze. Dann hält der Boss bis zum Ende der Runde stand, und jede Grenze zählt nur einmal. Gewöhnliche Bosse halten bei der Hälfte (Raserei), der Blob bei 65 und 30 %. Bosse mit eigenen Abschnitten bringen ihre Grenzen über `teile` mit.
+- **Rune Spaltung** kostet 1 Mana. Der Text nennt jetzt, dass gegen einen einzelnen Gegner nur zwei Geschosse treffen.
+
+Gemessen mit einem Magier (Funke als Strahl, Spaltung, Verstärkung +2, je 30 Kämpfe): Der Blob hält auf Stufe 5, 7 und 10 jetzt 4 bis 5 statt 2 bis 3 Runden und zeigt immer alle drei Phasen. Der Magier gewinnt weiter 97 bis 100 %.
+
+Selbst festgelegt (bitte prüfen): 1 Mana (wie die Rune Weite) und der Halt bis zum Ende der Runde.
+
+Tests: `boss-blob.cjs`.

@@ -8,7 +8,6 @@
 
 **Magierlauf (Züge 271 bis 350, Stufe 7 bis 13, Erzähler von Claude gespielt):** Funke als Strahl mit Spaltung und Verstärkung +2 kostet 4 Mana und zeigt ~71 Schaden (vorher ~21). Der Blob auf Stufe 7 (70 LP) fiel in 2 Runden, die Phasen 2 und 3 wurden übersprungen. Ein Boss auf Stufe 12 (109 LP) hielt 3 Runden und gab 17.737 EP.
 
-**Offen:**
+**Danach entschieden (241):** Bosse halten an jeder Phasengrenze (`bossGrenzen`, `bossHaelt` in 04, Test `boss-blob`), die Rune Spaltung kostet 1 Mana. Neue Bosse mit `teile` (PR #526) werden automatisch erfasst.
 
-- [ ] Autor fragen: Sollen Bosse mit Phasen an jeder Phasengrenze kurz stehen bleiben, damit keine Phase ausfällt?
-- [ ] Autor fragen: Ist die Rune Spaltung ohne Manakosten so gewollt? Gegen ein einzelnes Ziel treffen nur 2 statt 3 Geschosse, die Anzeige rechnet mit 3.
+**Offen:** nichts.
