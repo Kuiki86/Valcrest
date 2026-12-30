@@ -1,6 +1,6 @@
 # Bosse, Paket 2: Auswahl des Autors (30.12.2026, 23:04, 23:09 und 23:48)
 
-Noch nicht gebaut. Bis dahin bleiben diese Bosse, wie sie sind.
+Gebaut am 31.12.2026, Regeln weiter unten.
 
 | Boss | Gewählt |
 |---|---|
@@ -15,3 +15,35 @@ Noch nicht gebaut. Bis dahin bleiben diese Bosse, wie sie sind.
 | Der Glockenzehrer | A Die Stille (laute Angriffe stärken ihn, leise schwächen ihn) · B Die Resonanz (kleine Glocken in richtiger Reihenfolge) |
 
 Baronin: Wer den Sarg öffnet, statt ihn zu zerstören, kann sie erlösen (Autor 23:48: „ja“). Beim General hat der Autor den Vorschlag A und B bejaht, bei Wurzelkönig und Glockenzehrer die Wahl freigestellt („wie du meinst“). Der Reiter schont Unschuldige; beim Rattenfänger sind Kinder nie Ziel von Gewalt.
+
+## Regeln, wie gebaut (31.12.2026)
+
+`data/app/04x-bosse-nacht.js` (Baronin bis Nachtfürst) und `data/app/04y-bosse-tiefe.js` (Wächter bis Glockenzehrer), Test `boss-paket-zwei`. Für alle gilt die Technik aus Paket 1. Neu: Wer nach einer Ansage danebensteht, bekommt trotzdem einen leichteren Hieb. S = Stufe.
+
+| Boss | Erster Abschnitt | Zweiter Abschnitt (ab 65 %) | Letzter Abschnitt (ab 30 %) | Friedliches Ende |
+|---|---|---|---|---|
+| **Baronin** | Drei gebannte Gäste. Steht einer neben ihr, nimmt sie 60 % weniger Schaden; er wird nie verletzt. Wachrütteln: Weisheit oder Charisma. Biss 2W8 + S/2 heilt sie. | Nebel: 70 % weniger Schaden, außer der Held steht an einem der zwei Spiegel oder trifft mit Licht. Fledermäuse 2W6 auf vier Felder. | Sarg (halbe Grund-LP). Solange er steht, steht sie mit 24 % der LP wieder auf, jedes Mal schwächer. | Sarg öffnen: `erloest` |
+| **Vollendeter** | Ziel frei wählbar: Hammerarm, Auge, Herz. Arm und Auge haben je ein Fünftel seiner LP und fehlen ihm danach. Das Herz liegt nur beim dritten Schlag offen (80 % mehr, sonst 60 % weniger Schaden). Danach Dampfstoß 2W6. | wie zuvor | Herz schon beim zweiten Schlag offen | über die Geschichte (`befreit`) |
+| **Rattenfänger** | Lockruf (Halt am Rand oder Hindernis), Schriller Ton 2W8 (Reihe verlassen), Rattenreigen (nicht stehen bleiben), je zwei Runden | dazu Tamberlin rufen: Der Dämon verliert einen Zug, alle drei Runden möglich | nach zwei gelungenen Rufen wirft Tamberlin die Flöte weg | Tamberlin lebt, Ereignis `gebannt` |
+| **Kopfloser Reiter** | zu Pferd halber Schaden. Sturmritt 3W8 auf eine Reihe. Zweimal ins Leere oder einmal gegen ein Hindernis: Er stürzt, liegt eine Runde, 40 % mehr Schaden. | zu Fuß, Richtschwert auch geworfen | Urteil 3W8 | Name bekannt: hält ihn eine Runde an; dazu die Wahrheit: `wahrheit` |
+| **Nachtfürst** | 30 % zäher bis zum Morgen (sechs Runden). Nachtschritt dorthin, wo der Held steht, 2W8 mit Heilung. | Kelch unter 60 % LP: heilt den Helden um 35 %, stärkt ihn um 15 %, zwei Runden länger Nacht | nach Sonnenaufgang 7 % LP je Runde, 30 % mehr Schaden, schwächere Hiebe | ziehen lassen: `widerstanden` |
+| **Wächter von Niewinter** | dreht sich ein Achtel je Runde. Hinter ihm 40 % mehr Schaden und keine Hiebe. Steinfaust 3W8 nach vorn. | Trümmerwurf 2W8, Blöcke bleiben als Deckung | wie zuvor | Losung hält ihn an, dann zwei Nischen reparieren |
+| **General** | drei Leibgardisten. Befehle: stürmen, Reihe schließen (65 % weniger Schaden), Salve 2W6. Ins Wort fallen kostet keine Runde, einmal je Befehl; dann setzt die Garde aus. | Gardisten einzeln überzeugen, jeder Versuch leichter | 15 % härter | Kapitulation, auch sobald die Garde fort ist |
+| **Wurzelkönig** (MON-02) | drei Anker heilen ihn. Zwei Holzfäller befreien: Sie hacken mit. Feuer trifft Anker doppelt, macht ihn aber je Treffer 15 % härter (bis dreimal). | Wurzelstoß 2W8 auf fünf Felder | wie zuvor | beruhigen; leichter mit Holzfällern, Naturzauber oder als Jäger, schwerer nach Feuer |
+| **Glockenzehrer** (MON-10) | Zauber, Schusswaffen und Schall sind laut: 35 % weniger Schaden, er wird 10 % stärker (bis fünfmal). Leise Treffer 10 % mehr. Schallringe 2W8 mit Lücken. | wie zuvor | wie zuvor | keines; drei kleine Glocken in der gesummten Reihenfolge kosten ihn 30 % der LP und einen Zug |
+
+Wurzelkönig und Glockenzehrer kommen über das Bestiarium und sind dort jetzt Bosse. Gerüchte über den Wurzelkönig gibt es in der Hainmauer statt im Messingviertel.
+
+## Gemessen (31.12.2026, je 100 Kämpfe, Stufe 8 und 12, Testheld nur mit Langschwert)
+
+| Boss | achtet nicht | achtet | gerüstet | friedlicher Weg |
+|---|---|---|---|---|
+| Baronin | 0 % (ohne den Sarg geht es nicht) | 60–78 % | 98 % | 85–90 % |
+| Vollendeter | 52–59 % | 95–97 % | 100 % | – |
+| Rattenfänger | 13–35 % | 85–87 % | 100 % | 44–57 % |
+| Reiter | 25–35 % | 86–88 % | 100 % | sofort, wenn die Wahrheit bekannt ist |
+| Nachtfürst | 45–52 % | 96–99 % | 100 % | 93–100 % |
+| Wächter | 46–64 % | 89–90 % | 100 % | 82–86 % |
+| General | 7–36 % | 53–64 % | 100 % | 99–100 % |
+| Wurzelkönig | 0–4 % | 43–46 % | 99–100 % | 94–96 % |
+| Glockenzehrer | 44–47 % | 43–44 % | 95–97 % | Glocken: 50–57 % |

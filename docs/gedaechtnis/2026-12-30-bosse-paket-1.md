@@ -10,4 +10,4 @@
 
 **Offen:**
 - [ ] Eigene Bilder für Rattenkönig, Corvus, Hedda, Balthas, Odilia, Kern und den Professor zu Fuß (bis dahin Platzhalter)
-- [ ] Paket 2 nach der Auswahl des Autors bauen
+- [x] Paket 2 nach der Auswahl des Autors bauen

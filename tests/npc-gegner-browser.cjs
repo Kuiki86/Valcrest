@@ -125,7 +125,15 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
  await boss('Käpt’n Eisenbart Vorn',.2,"b.p=3;c.g.h=[2,4];e.x=2;e.y=2");A.match((await p.locator('.bt-plate').allTextContents()).join(' '),/Die Sturmflagge/);await p.click('[data-a=bossRede]');await ende();
  await boss('Herzog Corvus Morvaine',.5,"b.p=2;c.g.h=[2,4];e.x=2;e.y=2;b.cd={};bossNeuZug(c,e);c.round++");A.ok(await p.locator('.npc-wucht').count()>=8);await p.click('[data-a=hausBlick]');A.equal(await p.locator('[data-a=hausBlick]').count(),1);A.equal(await p.evaluate(()=>bossIm(C()).bz.droht.z.length),5);
  await boss('Fürst Balthas Drakemoor',.5,"e.x=2;e.y=1;c.g.h=[2,4];bossNeuZug(c,e)");await p.click('[data-a=hausSold]');A.equal(await p.evaluate(()=>bossLeute(C(),bossIm(C())).length),0);
- await boss('Kern der Anlage',.9,"const s=b.schalter.find(s=>s.k==='schild');for(const t of b.schalter)if(t!==s)t.aus=1;delete c.g.t[s.x+','+s.y];c.g.h=[s.x,s.y]",{erledigt:['rinnen']});await p.click('[data-a=bossSchalten]');await ende();await p.evaluate(()=>{Math.random=window.__wurf});
+ await boss('Kern der Anlage',.9,"const s=b.schalter.find(s=>s.k==='schild');for(const t of b.schalter)if(t!==s)t.aus=1;delete c.g.t[s.x+','+s.y];c.g.h=[s.x,s.y]",{erledigt:['rinnen']});await p.click('[data-a=bossSchalten]');await ende();
+ // Bosse, Paket 2: freie Knöpfe kosten keine Runde, friedliche Wege beenden den Kampf, Dinge auf dem Feld sind angreifbar
+ const runde=()=>p.evaluate(()=>C().round),tat=k=>p.click(`[data-a=bossTat][data-v=${k}]`);
+ await boss('Der Vollendete',.9,"");let r0=await runde();await tat('herz');A.equal(await runde(),r0);A.match((await p.locator('.bt-plate').allTextContents()).join(' '),/Ziel: Herz/);
+ await boss('General der Verschwörer',.9,"b.cd={};c.g.h=[2,4];bossNeuZug(c,e);b.droht.r=c.round");r0=await runde();await tat('ruf');A.equal(await runde(),r0);A.equal(await p.evaluate(()=>!!bossIm(C()).bz.droht),false);
+ await boss('Kopfloser Reiter',.9,"e.erledigt=['name','wahrheit'];c.g.h=[2,4];e.x=2;e.y=1");await tat('name');await ende();
+ await boss('Baronin Ysmeralda Nachtweih',.2,"b.p=2;c.g.h=[2,4];bossNeuZug(c,e);const s=bossDinge(c,e,'sarg')[0];s.x=1;s.y=4;delete c.g.t['1,4']");A.ok((await p.locator('.bt-tok').count())>=3);await tat('sarg');await ende();
+ await boss('Glockenzehrer',.9,"const s=b.schalter[0];b.folge=[s.k,...GLOCKEN.filter(k=>k!==s.k)];delete c.g.t[s.x+','+s.y];c.g.h=[s.x,s.y]");await p.click('[data-a=bossSchalten]');await ruhe();A.equal(await p.evaluate(()=>!S.combat||bossIm(C()).bz.schritt),1);
+ await p.evaluate(()=>{Math.random=window.__wurf});
  // Geldeintreiber: Der Knopf „Zahlen“ steht oben unter Taktik, kostet genau die Forderung und beendet den Kampf ohne Sieg
  await p.evaluate(()=>{const e=auf(6,'NPC-047','PFAND');H().cu=1000;npcPhase(C());npcZug(C(),e,false);C().round++;C().target=e.id;U.view='story';U.cmenu='tak';render()});
  await p.click('[data-a=npcZahlen]');await p.waitForFunction(()=>!S.combat&&!U.busy&&!U.play);

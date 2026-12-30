@@ -3226,3 +3226,11 @@ Eisenbart, Kurbelkopf, Gorrak, Stille Klinge, Rattenkönig, Oberhaupt des Versch
 Selbst festgelegt (bitte prüfen): alle Zahlen und Kampftexte; Gefolge hat die halbe Stufe, trifft halb so hart und flieht ohne Anführer; Auszahlen der Söldner 120 Kupfer je Stufe; gelungene Schalter kosten Mech und Kern einen Zug; Platzhalterbilder.
 
 Tests: `boss-paket-eins.cjs`, `boss-paket-finale.cjs`, `npc-gegner-browser.cjs`.
+
+## 241 · Bosse, Paket 2: neun Bosse mit gewählten Mechaniken (30.12.2026, Autor 23:04, 23:09 und 23:48)
+
+Auswahl des Autors: Baronin Ball, Spiegel und Sarg (öffnen erlöst: „ja“); Vollendeter Körperteile und Takt; Rattenfänger Melodien und Tamberlin; Reiter Ross und Name; Nachtfürst Versuchung und Morgengrauen; Wächter Nischen, toter Winkel und Losung; General Befehle und Loyalität. Beim Wurzelkönig (Anker, Holzfäller, Frieden) und beim Glockenzehrer (Stille, Resonanz) hat er die Wahl freigestellt: „wie du meinst“. Regeln und Messwerte in `integration/npc-encounter/bosse/PAKET-2.md`.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen und Kampftexte; Kampfwerte für den Wächter von Niewinter gelten nur für diesen Kampf; Wurzelkönig in der Hainmauer; Platzhalterbilder.
+
+Tests: `boss-paket-zwei.cjs`, `npc-gegner-browser.cjs`.
