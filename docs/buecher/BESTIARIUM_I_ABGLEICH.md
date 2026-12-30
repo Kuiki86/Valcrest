@@ -36,3 +36,7 @@ Tiere in der Beobachtungsübung: Hirsch, Wolf, Wildschwein, Fuchs, Hase, Igel, E
 | 7 | Nebenquest „Der silberne Wanderer“, Forschung „Das Geweih der Sterne“, „Spuren der Nacht“ | Quest-Ausarbeitung |
 
 Die Punkte 1 bis 4 berühren den Jägerteil, der beim anderen Agenten liegt.
+
+## Bände II bis VIII (30.12.2026)
+
+Eingebaut ist auch hier nur die Standardausgabe zum Lesen. Keines der 112 weiteren Wesen steht als Kreatur, Material, Echo oder Talent im Spiel. Die Hinweise der Lieferung zu Fundzeichen, Begegnung, Beute, Echo und Talent stehen im Wortlaut in `BESTIARIUM_SPIELLEITUNG.md` und warten auf Freigabe.
