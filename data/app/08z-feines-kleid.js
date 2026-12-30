@@ -3,9 +3,9 @@
  * Android ja, iPhone und iPad nein (Safari kennt sie nicht). Wahl je Gerät in localStorage, nicht im Spielstand. */
 const kleidLies=(k,d)=>{try{return localStorage.getItem('vc-'+k)??d}catch(e){return d}},kleidMerk=(k,v)=>{try{localStorage.setItem('vc-'+k,v)}catch(e){}};
 const kleidFein=()=>document.documentElement?.dataset?.kleid==='fein',ruhigeSicht=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
-function kleidSetze(an){const d=document.documentElement;if(!d?.dataset)return;if(an){for(const [id,f] of [['vcFein','ui-fein'],['vcFeinRuck','ui-fein-rucksack']])if(!document.getElementById(id)){const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href='data/'+f+'.css';document.head.append(l)}d.dataset.kleid='fein'}else delete d.dataset.kleid;kleidMerk('kleid',an?'fein':'')}
+function kleidSetze(an){const d=document.documentElement;if(!d?.dataset)return;if(an){for(const [id,f] of [['vcFein','ui-fein'],['vcFeinRuck','ui-fein-rucksack'],['vcFeinSpiel','ui-fein-spiele']])if(!document.getElementById(id)){const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href='data/'+f+'.css';document.head.append(l)}d.dataset.kleid='fein'}else delete d.dataset.kleid;kleidMerk('kleid',an?'fein':'')}
 /* Vibration: kurze, unterscheidbare Muster in Millisekunden. */
-const FUEHL={tipp:8,wahl:12,rast:5,fest:18,kreis:30,miss:[12,40,12],hit:22,crit:[18,30,55],hurt:[45,30,25],win:[20,60,20,60,70],level:[15,50,15,50,15,50,60],spell:[8,20,14,20,22],coin:[6,30,6],offen:[20,40,60],los:[10,20,30]};
+const FUEHL={puls:[7,110,5],tipp:8,wahl:12,rast:5,fest:18,kreis:30,miss:[12,40,12],hit:22,crit:[18,30,55],hurt:[45,30,25],win:[20,60,20,60,70],level:[15,50,15,50,15,50,60],spell:[8,20,14,20,22],coin:[6,30,6],offen:[20,40,60],los:[10,20,30]};
 const fuehlKann=()=>typeof navigator!=='undefined'&&typeof navigator.vibrate==='function'&&matchMedia('(pointer:coarse)').matches,fuehlAn=()=>kleidLies('fuehl','1')==='1';
 function fuehl(art){if(!fuehlAn()||!fuehlKann())return false;try{return navigator.vibrate(typeof art==='string'?FUEHL[art]||0:art)}catch(e){return false}}
 globalThis.vcFuehl=fuehl;
@@ -16,7 +16,9 @@ globalThis.vcSpuere=g=>{clearInterval(spuerUhr);if(!fuehlKann())return;const L=[
 /* Jedes Geräusch bekommt sein Muster, so fühlen sich Kampf und Minispiele an, wie sie klingen. */
 {const um=(T,M)=>{for(const [k,a] of Object.entries(M))if(typeof T[k]==='function'){const f=T[k];T[k]=(...x)=>{fuehl(a);return f(...x)}}};
  um(SFX,{hit:'hit',crit:'crit',miss:'miss',coin:'coin',level:'level',spell:'spell',hurt:'hurt',win:'win'});
- um(TASCHE_TON,{auf:'fest',tasten:'rast',geholt:'fest',ausrede:'miss',fertig:'win',erwischt:'hurt'});
+ um(TASCHE_TON,{herz:'puls',auf:'fest',tasten:'rast',geholt:'fest',ausrede:'miss',fertig:'win',erwischt:'hurt'});
+ um(SCHATTEN_TON,{stein:'rast',stutzt:'miss',entdeckt:'hurt',fertig:'win',verloren:'hurt'});um(DACH_TON,{sprung:'rast',rolle:'wahl',daneben:'miss',landen:'fest',sturz:'hurt',bruch:'hit',wind:'miss',fertig:'win',verloren:'hurt'});
+ um(SEIL_TON,{seil:'rast',daneben:'miss',gefangen:'fest',rutschen:'miss',bruch:'hit',riss:'hit',sturz:'hurt',fertig:'win',verloren:'hurt'});
  um(ROLLE_TON,{rolle:'wahl',stoss:'miss',schuss:'rast',magie:'rast',treffer:'hurt',splitter:'hit',fertig:'win',verloren:'hurt'})}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest?.('button,[data-a],summary');if(b&&!b.disabled&&e.pointerType!=='mouse')fuehl('tipp')},{capture:true,passive:true});
 /* Gerät ohne Vibration: Treffer rucken sichtbar. */

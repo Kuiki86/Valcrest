@@ -1,6 +1,7 @@
 // View of the Lock & Seal Engine (decision 147): a side cut through the lock, and the rune circles of a seal.
 // Everything on the canvas shows the real state of the round in schloss.mjs; nothing here decides anything.
 import {TAU,ROEM,MECH,MAGIE,FEDERN,KREISE,runde,weiter,druecke,loslassen,teil,fortschritt,imSpalt,runeAn,zielAn,winkel,sprung,waechterAn,steinFarbe,FARB_FRIST,schlickAn,SCHLICK,lauererAn,LAUERER,wandAn,streifeAn,zeitlupe,abbruch,LABYRINTH,TOR_VORHER,WAECHTER} from './schloss.mjs';
+import {herz} from '../spiele/gefuehl.mjs';
 // the lock always has five chambers; locks with fewer pins have blind inserts in the others
 const KAMMERN=[[],[2],[1,3],[1,2,3],[0,1,3,4],[0,1,2,3,4]];
 // where circle i (and its inner track or lane) is drawn once the rings have settled
@@ -297,9 +298,9 @@ export function mountSchloss(root,{p,titel='Schloss',spruch='',hilfe=0,fort=null
   if(g.lupe>0&&!ende){// time is stretched: a cool veil and a clock around the rim that runs out
    const u=Math.min(1,g.lupe/(zeit?.dauer||6));c.save();c.setTransform(k,0,0,k,0,0);c.globalCompositeOperation='screen';c.fillStyle='#16307a';c.globalAlpha=.34;c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';c.globalAlpha=.9;c.strokeStyle='#cfe0ff';c.lineWidth=5;c.lineCap='round';c.beginPath();c.roundRect(5,5,W-10,H-10,14);c.setLineDash([(4*W-66)*u,9999]);c.stroke();c.restore()}
   if(pause){c.save();c.setTransform(k,0,0,k,0,0);c.fillStyle='#0a0705c8';c.fillRect(0,0,W,H);c.fillStyle='#f6e7c4';c.textAlign='center';c.font='700 34px Georgia,serif';c.fillText('Pause',M,M-6);c.font='18px system-ui,sans-serif';c.fillText('Tippen zum Weiterspielen',M,M+28);c.restore()}}
- function tick(ts){if(!root.isConnected||!aktiv()){dispose();return}const dt=letzte?Math.min(.1,(ts-letzte)/1000):0;letzte=ts;if(!pause){zeigeZeit();t+=dt;if(ende)offenT+=dt;blitz=Math.max(0,blitz-dt*2.2);ruettel=Math.max(0,ruettel-dt*3);
+ const schlag=herz(ton);function tick(ts){if(!root.isConnected||!aktiv()){dispose();return}const dt=letzte?Math.min(.1,(ts-letzte)/1000):0;letzte=ts;if(!pause){zeigeZeit();t+=dt;if(ende)offenT+=dt;blitz=Math.max(0,blitz-dt*2.2);ruettel=Math.max(0,ruettel-dt*3);
    if(!ende&&teil(g)==='kreise'&&tasten.size){const q=p.kreise[g.kreis],hoch=tasten.has('ArrowUp'),tief=tasten.has('ArrowDown'),frei=q.art!=='sphaere'&&q.art!=='waechter'&&q.art!=='labyrinth',s=(tasten.has('ArrowRight')||frei&&tief?1:0)-(tasten.has('ArrowLeft')||frei&&hoch?1:0);if(q.art==='sphaere'&&(hoch||tief))bahn=tief?1:0;if(q.art==='waechter'){aus=hoch;zu=s||hoch||tief?g.k.a+q.dreh*(s?.3:0):null}else if(q.art==='labyrinth'){bahn=g.k.bahn+(tief?1:hoch?-1:0);zu=s||hoch||tief?g.k.a+s*.3:null}else zu=s?g.k.a+s*.045*dt*60:null}
-   weiter(g,dt,{zu,aus,bahn,farbe});rattere();if(g.neu.length)ereignisse()}male(dt);frame=win.requestAnimationFrame(tick)}
+   weiter(g,dt,{zu,aus,bahn,farbe});rattere();if(g.neu.length)ereignisse();schlag(!ende&&teil(g)==='kreise'&&g.k?.je&&!g.k.drin?(.35-g.k.siegel)/.35:0,dt)}male(dt);frame=win.requestAnimationFrame(tick)}
  const ort=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]},lass=()=>{if(g.halte>=0){loslassen(g);ereignisse()}},hebeAn=i=>{if(druecke(g,i)){wahl=i;gelesenStift=i;erklaere();ton('klick')}};
  // the finger's angle moves the crystal, its distance from the middle picks the track or a bay
  const farbeWeiter=()=>{const q=p.kreise[g.kreis];if(ende||teil(g)!=='kreise'||!q?.farben)return false;farbe=(farbe+1)%q.farben.zahl;ton('klick');return true};
