@@ -3731,6 +3731,106 @@
             "text": "## Schlusswort – Der Name bleibt am Werk\n\nEin Auftrag endet mit der Übergabe. Das Handwerk endet dort nicht. Jedes gelieferte Stück trägt die Entscheidung, welche Materialien verwendet wurden, wie viel Zeit man eingesetzt hat und ob der Meister den letzten Blick darauf geworfen hat.\n\nDas Rezept macht eine Arbeit wiederholbar. Der Auftrag macht sie notwendig. Das Meisterstück macht sie erinnerbar.\n\nWenn diese drei Dinge zusammenkommen, ist das Werk nicht bloß fertig. Es ist bereit, Valcrest zu verlassen."
           }
         ]
+      },
+      {
+        "id": "book-gilden-handwerk-valcrestis.05-was-stadt-und-land-hergeben",
+        "name": "Was Stadt und Land hergeben – Rohstoffe, Sammelgebiete und Herkunft",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Was Stadt und Land hergeben\n*Rohstoffe, Sammelgebiete und Herkunft*"
+          },
+          {
+            "id": "p02",
+            "text": "## Titelseite\n\n### Ein Verzeichnis für Sammler, Fuhrleute und Werkstätten\n\n*Zusammengestellt von Jora Pell, Schreiberin im Karawanenhof.*\n\nEin Rohstoff ist erst dann eine Ware, wenn jemand ihn findet, trägt und an einen Ort bringt, an dem er gebraucht wird. Dieses Buch verzeichnet die Grundstoffe, die in Valcrest gesammelt werden können, und die Bezirke, in denen die städtischen Sammellisten sie führen.\n\nEs verspricht weder eine sichere Fundstelle noch eine bestimmte Menge. Die Listen benennen, was zu einem Gebiet gehört. Wer daraus eine Route machen will, braucht Augen, Zeit und Platz im Gepäck."
+          },
+          {
+            "id": "p03",
+            "text": "## Vorwort – Die Karte beginnt am Lager\n\nAm Karawanenhof sieht man Rohstoffe nicht als abstrakte Symbole. Man sieht Säcke, Kisten, Bündel und Ladungen, deren Herkunft auf dem Begleitzettel stehen sollte. Holz aus dem Hafen ist nicht dasselbe wie Holz, das jemand im Hain gesammelt hat, auch wenn beides im Vorrat denselben Namen trägt.\n\nDie Sammelgebiete des Spiels sind Bezirke: Tempel, Hain, Tiefe, Messing, Gosse und Hafen. Ihre Tabellen führen Materialarten, keine erfundenen Einzelpflanzen oder Minen. Ein gefundener Stoff kann anschließend in Werkstatt, Handel oder Auftrag eingehen. Bevor du losgehst, überlege deshalb, was deine Berufe tatsächlich verarbeiten.\n\nDer Kräuterkundige gewinnt durch seine Berufsausbildung mehr Ertrag beim Sammeln; der Kartograf kann Karten anfertigen und erhält einen zusätzlichen Fund. Diese Vorteile machen den Blick auf die Karte wertvoll. Sie sagen jedoch nicht voraus, welches einzelne Material bei einem bestimmten Sammelversuch auftaucht."
+          },
+          {
+            "id": "p04",
+            "text": "## Sechs Bezirke, sechs Sammellisten\n\nIm Tempel führt die Sammelliste Kräuter und Saatgut. Im Hain stehen Kräuter, Holz und Saatgut. In der Tiefe sind Eisenerz, Edelsteine und Hextech-Feinteile verzeichnet. Der Messingbezirk führt Hextech-Feinteile und Erz.\n\nIn der Gosse kann man Stoff, Leder und Kräuter finden. Im Hafen sind Holz, Stoff und Leder eingetragen. Das sind die tatsächlichen Materialgruppen, die den Gebieten zugeordnet sind. Eine Liste ist kein Versprechen, dass jeder Gang einen Fund ergibt.\n\nDie Aufteilung hat einen praktischen Sinn. Wer Zutaten für Alchemie und Kochen sucht, schaut auf Hain, Tempel und Gosse. Wer Metall und technische Teile braucht, orientiert sich an Tiefe und Messing. Wer textile oder lederne Grundstoffe sucht, vergleicht Gosse und Hafen."
+          },
+          {
+            "id": "p05",
+            "text": "## Kräuter und Saatgut\n\nKräuter stehen in den Sammellisten von Tempel, Hain und Gosse. Saatgut ist dem Tempel und dem Hain zugeordnet. Damit führen die beiden Bezirke am Rand kultivierter und geweihter Flächen ein anderes Angebot als die geschäftige Gosse.\n\nIm allgemeinen Materialverzeichnis gibt es außerdem besondere Kräuter: Glutkraut, Blutkraut, Nachtkraut, Giftkraut und Dämmerblüte. Sie sind eigenständige Materialeinträge. Aus dem Namen allein lässt sich keine Wirkung ableiten; entscheidend sind die Rezepte, die sie verlangen, und die Regeln des Gegenstands, der daraus entsteht.\n\nWer Kräuter sammelt, sollte sie nach Materialart sortieren und nicht nur nach Farbe oder Geruch. Ein Alchemist, ein Koch und ein Kräuterkundiger können dieselbe Grundkategorie brauchen, doch ihre bekannten Rezepte sind verschieden. Saatgut ist zudem ein eigener Vorrat und kein Ersatz für bereits gesammelte Kräuter."
+          },
+          {
+            "id": "p06",
+            "text": "## Holz – leicht zu übersehen, schwer zu ersetzen\n\nHolz ist in Hain und Hafen auf der Sammelliste. In der Materialübersicht hat es einen eigenen Eintrag. Es wirkt unscheinbar neben Essenzen und Edelsteinen, doch ein Handwerker, der nur seltene Zutaten hortet, kann an einem gewöhnlichen Grundstoff scheitern.\n\nDer Hain und der Hafen verlangen unterschiedliche Wege. Im Hain liegt Holz neben Kräutern und Saatgut; am Hafen neben Stoff und Leder. Wer mehrere Berufe versorgt, kann eine Route daher nach benötigten Kategorien planen, statt wahllos durch die Stadt zu gehen.\n\nEin Vorrat sollte nach dem Einsammeln geprüft werden. Der Name „Holz“ fasst den Bestand im Spiel zusammen; er erzählt nicht von einer bestimmten Baumart oder Qualität. Solche Unterschiede darf ein Tagebuch ausschmücken, aber sie verändern nicht automatisch die Materialmenge."
+          },
+          {
+            "id": "p07",
+            "text": "## Erz und Edelsteine\n\nDie Tiefe führt Eisenerz und Edelsteine. Auch der Messingbezirk listet Erz, dort zusammen mit Hextech-Feinteilen. Das macht beide Gegenden für Metallarbeit interessant, doch nur die Tiefe führt in der Sammelliste auch Edelsteine.\n\nDas Materialverzeichnis unterscheidet Eisenerz und Edelstein klar. Ein Juwelier nutzt Edelsteine für Schmuck und Foki; Schmiedearbeit beginnt mit Metall und kann weitere Zutaten verlangen. Wer einen Auftrag annimmt, sollte den Namen der Zutat im Rezept abgleichen, statt eine ähnlich aussehende Ware für austauschbar zu halten.\n\nBei Edelsteinen ist Geduld Teil des Handwerks. Der Grundstoff kann für einen Ring, einen Fokus, ein Amulett oder ein Seelengefäß gebraucht werden. Ein Stein, der heute verkauft wird, fehlt morgen vielleicht bei einem Experiment."
+          },
+          {
+            "id": "p08",
+            "text": "## Stoff und Leder\n\nStoff und Leder stehen sowohl in der Gosse als auch im Hafen. Beide Materialien sind dadurch an Bezirke gebunden, die sich im Charakter stark unterscheiden: Hinterhöfe und Werkwege auf der einen, Lager, Schiffe und Anlieferung auf der anderen Seite.\n\nDie Schneiderkunst verwendet Stoffe und Lederwaren für verschiedene Arbeiten. Schneider fertigen unter anderem Leder, Stoff, Umhänge, Roben und Rucksäcke; die Meisterwege Gewandmeister und Lederkünstler vertiefen unterschiedliche Teile dieses Handwerks. Die Sammelliste benennt jedoch nur Stoff und Leder, nicht jede spätere Ausführung wie Seide, Samt oder Brokat.\n\nIm erweiterten Materialverzeichnis erscheinen solche feineren Stoffnamen als eigene Materialien. Verwechsle sie nicht mit dem Sammelbegriff „Stoff & Garn“. Eine Werkstatt darf aus einer Grundkategorie viele Waren machen, aber die Materialien bleiben im Rezept getrennt."
+          },
+          {
+            "id": "p09",
+            "text": "## Hextech-Feinteile\n\nHextech-Feinteile sind in Messing und Tiefe eingetragen. Sie bilden den technischen Grundstoff für Arbeit an Schusswaffen, Munition und Zahnradkernen. Dafür ist der Hextech-Feinmechaniker zuständig; sein Beruf ist an den Messingbezirk gebunden.\n\nDie Nähe zwischen Materialfund und Werkstatt macht Messing zu einem sinnvollen Ausgangspunkt für technische Arbeit. Die Tiefe eröffnet eine zweite Sammelroute, auf der zusätzlich Erz und Edelsteine gelistet sind. Das kann für eine Gruppe nützlich sein, die nicht nur eine einzelne Rezeptur verfolgt.\n\nFeinteile sind keine fertige Waffe. Sie müssen in eine passende Rezeptur eingehen und mit den weiteren geforderten Bestandteilen zusammengebracht werden. Wer sie verkauft, sollte zuerst prüfen, ob ein Auftrag, eine bekannte Rezeptur oder ein Experiment davon abhängt."
+          },
+          {
+            "id": "p10",
+            "text": "## Die Route planen, nicht den Fund erfinden\n\nEine brauchbare Sammelroute folgt den Materialgruppen. Für Kräuter und Saatgut bieten Tempel und Hain Überschneidungen; der Hain verbindet Kräuter mit Holz. Die Tiefe verbindet Erz, Edelsteine und Feinteile. Messing bringt Feinteile mit Erz zusammen. Gosse und Hafen teilen Stoff und Leder, wobei der Hafen auch Holz führt.\n\nDiese Überschneidungen helfen bei der Planung, aber sie sind keine Zusage über Dauer, Menge oder Zufallsergebnis. Notiere, welches Material du brauchst, wo es auf der Liste steht und wie viel davon dein Vorhaben verlangt. Der Kartograf kann den Weg unterstützen, der Kräuterkundige den Sammelertrag; keiner von beiden macht eine unpassende Materialliste passend."
+          },
+          {
+            "id": "p11",
+            "text": "## Schlusswort – Herkunft ist der erste Arbeitsschritt\n\nDie Werkstatt sieht am Ende einen Vorrat. Der Sammler erinnert sich an den Weg dorthin. Ein gutes Handwerksbuch bewahrt beides: den Namen des Materials und die Kenntnis, wo seine Kategorie in Valcrest geführt wird.\n\nAm Karawanenhof wird jede Ladung zum Teil einer neuen Route. Bevor du aufbrichst, prüfe die Liste. Wenn du zurückkehrst, prüfe den Vorrat. Und wenn du etwas findest, das nicht in diesem Buch steht, notiere es als Beobachtung, nicht als neue Spielregel."
+          }
+        ]
+      },
+      {
+        "id": "book-gilden-handwerk-valcrestis.06-essenz-tinte-und-zahnrad",
+        "name": "Essenz, Tinte und Zahnrad – Besondere Werkstoffe und ihre Wege durch die Handwerkskunst",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Essenz, Tinte und Zahnrad\n*Besondere Werkstoffe und ihre Wege durch die Handwerkskunst*"
+          },
+          {
+            "id": "p02",
+            "text": "## Titelseite\n\n### Ein Werkstattregister für Stoffe mit mehr als einem Zweck\n\n*Nach den Lehrtafeln der Halle der Berufsausbildung im Gildenring.*\n\nManche Materialien werden gesammelt, andere gekauft, wieder andere erst durch einen Versuch verständlich. Dieses Register führt die besonderen Stoffe des Valcrester Handwerks zusammen: magische Essenzen, Runentinte, Arkankristalle, Seelensplitter, Glas und die feineren Zutaten der Werkstätten.\n\nEs erklärt, wo solche Stoffe in bekannten Rezepturen auftauchen und was beim Experiment verbraucht wird. Es erklärt nicht, dass eine Zutat allein eine bestimmte Kraft verleiht. Die Wirkung gehört zum fertigen Rezept."
+          },
+          {
+            "id": "p03",
+            "text": "## Vorwort – Ein Name ist noch keine Wirkung\n\nIm Materialverzeichnis haben Arkanstaub, Runentinte und Seelensplitter eigene Namen. Dazu kommen Essenzen für Feuer, Frost, Blitz, Erde, Wind, Natur, Licht, Schatten, Blut, Leere und Arkanes. Bindungsessenz und Arkankristall stehen ebenfalls als eigene Materialien darin.\n\nEin Name kann einen Handwerker auf eine Vermutung bringen. Er beweist aber keine Wirkung. Erst ein tatsächlich bekanntes Rezept oder ein erfolgreicher Versuch zeigt, wie ein Bestandteil im Spiel verwendet wird. Darum unterscheidet dieses Buch zwischen Materialbestand, Experiment und fertigem Gegenstand.\n\nDie Halle der Berufsausbildung ist ein passender Ort, um diese Unterscheidung zu lernen. Dort beginnt die Arbeit nicht mit dem Mischen, sondern mit der Frage, welche berufliche Werkstatt und welche Stufe für den Versuch zuständig sind."
+          },
+          {
+            "id": "p04",
+            "text": "## Drei Arten besonderer Zutaten\n\nArkanstaub, Runentinte und Seelensplitter sind Grundstoffe mit eigenen Materialeinträgen. Ihre Bedeutung ist nicht austauschbar: Tinte kann in einer runenkundigen Arbeit auftauchen, ein Splitter in einer anspruchsvollen Metall- oder Hextech-Rezeptur, und Staub kann bei einer Schneiderarbeit verlangt sein.\n\nDie Elementessenzen tragen ihren Bereich im Namen. Feuer, Frost, Blitz, Erde, Wind, Natur, Licht, Schatten, Blut, Leere und Arkanes sind als getrennte Materialschlüssel geführt. Bindungsessenz und Arkankristall ergänzen den Bestand. Daneben existieren Glas und feinere Stoffe wie Leinen, Samt, Seide, Brokat, Goldfaden und Ziermetall.\n\nDiese Einteilung ist für die Werkbank wichtiger als ein allgemeiner Ausdruck wie „magischer Staub“. Wenn ein Rezept Runentinte verlangt, ersetzt eine beliebige Essenz sie nicht. Wenn es eine bestimmte Essenz nennt, genügt nicht irgendeine andere Farbe im Vorrat."
+          },
+          {
+            "id": "p05",
+            "text": "## Metall nimmt Eigenschaften nur im Rezept an\n\nDie geheimen Schmiederezepte zeigen, wie Grundmetall und Essenz zusammenwirken. Die Glutstahl-Klinge verlangt Eisenerz und Feueressenz; der Donnerhammer Erz und Blitzessenz; der Reifpanzer Erz, Frostessenz und Seelensplitter. Die eingetragenen Berufsstufen sind drei, vier und fünf.\n\nDas sind keine allgemeinen Regeln, dass jeder Gegenstand mit Feueressenz zu Glutstahl wird. Es sind konkrete Rezepturen. Das Ergebnis, seine Eigenschaften und die benötigten Mengen gehören jeweils zum Rezept und seiner Berufsstufe.\n\nEin Schmied, der solche Arbeiten sucht, sollte zuerst seine Rezeptliste und seinen Vorrat nebeneinanderlegen. Ein Splitter, der für den Reifpanzer zurückgelegt wurde, ist nicht mehr frei für einen Versuch, der ihn ebenfalls verbrauchen könnte."
+          },
+          {
+            "id": "p06",
+            "text": "## Kräuter, Licht und Schatten in der Alchemie\n\nDie alchemistischen Geheimrezepte ordnen Kräuter mit unterschiedlichen Essenzen zusammen. Sonnentau-Elixier nutzt Kräuter und Lichtessenz und ist ab Berufsstufe zwei gelistet. Die Drachenatem-Phiole verbindet Kräuter mit Feueressenz ab Stufe drei. Witwenkuss verwendet Kräuter, Schatten- und Naturessenz ab Stufe vier.\n\nDer Kräuterkundige kennt den Waldmeister-Trank als eigene Entdeckung ab Stufe zwei; das Rezept verlangt Kräuter. Der Koch findet die Sturmbrühe mit Kräutern und Windessenz, ebenfalls ab Stufe zwei. Diese Beispiele zeigen, dass dieselbe Grundkategorie in verschiedenen Berufen auftauchen kann, ohne dass Berufe dieselbe Arbeit verrichten.\n\nTränke, Bomben und Gifte gehören zur Alchemie; Kräuterverarbeitung und Sammelertrag zum Kräuterkundigen; Mahlzeiten mit Boni bis zum nächsten Schlaf zum Koch. Wer Zutaten sortiert, sollte also nicht nur nach Pflanzennamen, sondern auch nach dem zuständigen Beruf ordnen."
+          },
+          {
+            "id": "p07",
+            "text": "## Edelstein, Runentinte und Arkanes\n\nDer Sternring verbindet Edelsteine mit arkaner Essenz und ist ein Geheimrezept des Juweliers ab Stufe vier. Der Resonanzstein gehört zum Runenschreiber ab Stufe drei und verlangt Edelstein, Runentinte und arkaner Essenz.\n\nHier wird sichtbar, weshalb ein Edelstein nicht nur Schmuckbestand sein muss. Er kann in eine Rezeptur eingehen, deren zweite und dritte Zutat den Zweck des fertigen Werkes bestimmen. Der Juwelier fertigt Ringe, Foki, Amulette und Seelengefäße; der Runenschreiber entwirft Runensteine und arbeitet mit Runentinte.\n\nEin Materialeintrag allein sagt nicht, welche Verzauberung später entsteht. Die bekannte Rezeptur tut das. Bei einem neuen Versuch muss die Werkstatt erst herausfinden, ob eine passende verborgene Formel existiert."
+          },
+          {
+            "id": "p08",
+            "text": "## Hextech: Feinteile und Elementladung\n\nDer Hextech-Feinmechaniker verarbeitet Schusswaffen, Munition, Zahnradkerne und Feuerwaffen. Die Plasmakugeln sind als Geheimrezept ab Stufe drei geführt: Hextech-Feinteile, Blitzessenz und Feueressenz gehören dazu. Der Sturmrevolver liegt ab Stufe sechs und verlangt mehr Feinteile, einen Seelensplitter und Blitzessenz.\n\nFeinteile ersetzen weder Erz noch einen Splitter, wenn die Rezeptur beides nennt. Eine technische Werkstatt prüft Mengen und Materialarten genau. So vermeidet sie, einen seltenen Vorrat aufzubrauchen und am Ende nur eine unvollständige Mischung zu besitzen.\n\nDie Nähe von Hextech-Werkstätten und Zahnradbörse im Messingbezirk macht diesen Bezirk zum sichtbaren Zentrum des technischen Handels. Die Sammelliste des Messingbezirks führt Feinteile und Erz; eine fertige Spezialrezeptur kann weitere Bestandteile verlangen."
+          },
+          {
+            "id": "p09",
+            "text": "## Stoff, Leder und der Staub des Nähkastens\n\nAuch Schneiderarbeiten nutzen besondere Zutaten. Der Nachtschattenmantel verbindet Stoff mit Schattenessenz und ist ab Berufsstufe drei als Geheimrezept geführt. Das Nähen von Gürteltaschen nutzt Leder, Stoff und Arkanstaub ab Stufe zwei.\n\nDiese Rezepte stehen neben den allgemeinen Arbeiten des Schneiders: Leder, Stoff, Umhänge, Roben und Rucksäcke. Die Meisterwege Gewandmeister und Lederkünstler lenken die Spezialisierung, doch sie ändern nicht automatisch die Zutaten eines Rezepts.\n\nFeinere Stoffe wie Samt, Seide, Brokat oder Goldfaden sind eigene Einträge im erweiterten Materialvorrat. Sie sind nicht bloß andere Namen für gewöhnliches Stoff & Garn. Wenn eine spätere Rezeptur einen davon verlangt, muss genau dieser Bestand vorhanden sein."
+          },
+          {
+            "id": "p10",
+            "text": "## Experimentieren heißt verbrauchen\n\nEin Experiment wählt zwei oder drei verschiedene Materialien. Von jedem gewählten Stoff wird eine Einheit verbraucht; der Versuch dauert sechzig Minuten. Eine passende geheime Rezeptur kann entdeckt werden, wenn der richtige Beruf gewählt ist und die nötige Übung erreicht wurde.\n\nDie Materialkombination, die das Entdeckungssystem prüft, ist nicht dasselbe wie die Menge der fertigen Rezeptur. Eine spätere Herstellung kann mehrere Einheiten einer Zutat verlangen, obwohl beim Entdeckungsversuch je Stoff nur eine Einheit eingesetzt wird. Wer diese beiden Schritte verwechselt, rechnet seinen Vorrat falsch.\n\nIst die Mischung passend, aber die Berufsstufe zu niedrig, gibt es einen Hinweis auf die fehlende Erfahrung. Ist die Kombination unpassend, entsteht nichts Brauchbares. Notiere jeden Versuch mit Beruf, Materialien und Ergebnis. Ein sauberes Protokoll spart mehr als eine volle Kiste vergessener Zutaten."
+          },
+          {
+            "id": "p11",
+            "text": "## Schlusswort – Das Werk kennt seine Bestandteile\n\nBesondere Materialien erzählen von der Arbeit, die sie ermöglichen. Doch erst die Werkstatt ordnet sie: Metall und Essenz werden zu einer bestimmten Klinge, Edelstein und Tinte zu einem bestimmten Zeichen, Feinteil und Ladung zu einer technischen Entdeckung.\n\nLerne die Materialnamen. Prüfe Rezept und Stufe. Trenne Versuch von Herstellung. Und schreibe erst dann „fertig“ an den Rand, wenn der Gegenstand wirklich aus der Werkstatt kommt."
+          }
+        ]
       }
     ],
     "editions": []
