@@ -19,14 +19,14 @@ const HB=n=>'book-herbarium-valcrestis.0'+n;
   for(const id of ids){
    await page.evaluate(id=>{U.view='story';render();return libOpen(id)},id);
    await page.waitForFunction(()=>document.querySelector('[data-folio-reader]')?.dataset.folioReady==='1',undefined,{timeout:20000});
-   const r=await page.evaluate(()=>{const src=document.querySelector('#book');return{chapters:U.book.manuscript.chapters.map(c=>c.title),figs:src.querySelectorAll('figure.book-plate').length,raw:/!\[|\]\(|wikimedia|\|---/.test(src.textContent),notes:/Entwurf|Spielkatalog|Forschungsstand|im Spiel|fiktiv|Brausystem|Platzhalter/i.test(src.textContent),facts:src.querySelectorAll('.book-fact').length}});
+   const r=await page.evaluate(()=>{const src=document.querySelector('#book');return{chapters:U.book.manuscript.chapters.map(c=>c.title),figs:src.querySelectorAll('figure.book-plate.gemalt').length,raw:/!\[|\]\(|wikimedia|\|---/.test(src.textContent),notes:/Entwurf|Spielkatalog|Forschungsstand|im Spiel|fiktiv|Brausystem|Platzhalter/i.test(src.textContent),facts:src.querySelectorAll('.book-fact').length}});
    assert.equal(r.chapters.filter(t=>/^\d\d – /.test(t)).length,16,id+JSON.stringify(r.chapters));assert.equal(r.figs,16);assert.equal(r.raw,false,'no raw markdown');assert.equal(r.notes,false,'no editorial notes');assert(r.facts>=16*6);
    // Turn every page: each plate appears exactly once and lies fully inside its page.
    let seen=0;const total=await page.evaluate(()=>+document.querySelector('[data-folio-reader]').dataset.folioPages);
    await page.emulateMedia({reducedMotion:'reduce'});
    for(let k=0;k<total;k++){
-    await page.waitForFunction(()=>[...document.querySelectorAll('.folio-field:not(.folio-measure):not([hidden]) figure img')].every(i=>i.complete&&i.naturalWidth));
-    const f=await page.evaluate(()=>[...document.querySelectorAll('.folio-field:not(.folio-measure):not([hidden]) figure')].map(e=>{const a=e.getBoundingClientRect(),b=e.closest('.folio-flow').getBoundingClientRect(),i=e.querySelector('img').getBoundingClientRect();return a.bottom<=b.bottom+1&&a.top>=b.top-1&&i.width>30&&i.height>60?'ok':JSON.stringify([a.top,a.bottom,b.top,b.bottom,i.width,i.height])}));
+    await page.waitForFunction(()=>[...document.querySelectorAll('.folio-field:not(.folio-measure):not([hidden]) figure.gemalt img')].every(i=>i.complete&&i.naturalWidth));
+    const f=await page.evaluate(()=>[...document.querySelectorAll('.folio-field:not(.folio-measure):not([hidden]) figure.gemalt')].map(e=>{const a=e.getBoundingClientRect(),b=e.closest('.folio-flow').getBoundingClientRect(),i=e.querySelector('img').getBoundingClientRect();return a.bottom<=b.bottom+1&&a.top>=b.top-1&&i.width>30&&i.height>60?'ok':JSON.stringify([a.top,a.bottom,b.top,b.bottom,i.width,i.height])}));
     seen+=f.length;assert(f.every(x=>x==='ok'),id+' plate cut off, page '+k+' '+f);
     if(process.env.SHOT&&f.length&&seen<3)await page.waitForTimeout(400),await page.screenshot({path:process.env.SHOT+'-'+viewport.width+'-'+id.match(/\d\d/)[0]+'.png'});
     if(await page.locator('[data-folio-nav="next"]').isDisabled())break;await page.locator('[data-folio-nav="next"]').click();
