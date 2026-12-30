@@ -598,11 +598,13 @@ const vcHomeHere=()=>S.loc===homeLoc()&&(!vcPlace()?S.safe===true:/\b(eigene[snr
 const vcSaalHier=()=>S.loc===O()?.home,vcFremdesHaus=t=>S.hero?.origin==='novize'&&Object.entries(AHOUSES).some(([k,x])=>k!==ACAD()?.house&&t.includes(x[0].replace('Haus ','').toLowerCase()));
 const vcEigenerSaal=()=>vcSaalHier()&&/schlafsaal|novizenturm/.test(vcPlace())&&!/\b(vor|flur|gang|treppe)\b/.test(vcPlace())&&!vcFremdesHaus(vcPlace());
 const vcSleepPlace=()=>vcHomeHere()?'home':vcEigenerSaal()?'provided':S.safe&&/zimmer|kammer|camp|lagerplatz|schlafstelle|schlafplatz|bett|liege|verschlag|schlafsaal/.test(vcPlace())?'provided':null;
-/* „Ich gehe zum Schlafsaal und lege mich schlafen“: Es zählt das Ziel, nicht der Ort, an dem der Held gerade steht. Nur im eigenen Bezirk und nicht aus einer Zelle. */
+/* „Ich gehe zum Schlafsaal und lege mich schlafen“: Es zählt das Ziel, nicht der Ort, an dem der Held gerade steht. Aus einem anderen Bezirk, wenn er sein Zuhause oder den Bezirk nennt; der Heimweg zählt als Reise. Nicht aus einer Zelle. */
 function vcSchlafZiel(text){const t=String(text||'').toLowerCase();if(S.combat||S.heist?.on||/kerker|verlies|gefängnis|zelle|arrest/.test(vcPlace())||vcFremdesHaus(t))return'';
- const saal=/schlafsaal|novizenturm/.test(t),heim=/\b(nach hause|heim)\b|(^|[^\p{L}])(mein|unser)\p{L}* (zimmer|kammer|bett|haus|quartier|unterkunft|verschlag|anwesen)(?!\p{L})/u.test(t)||/\b(ins|zu) bett\b/.test(t);
- if(vcSaalHier()&&saal)return S.hero?.origin==='novize'&&AHOUSES[ACAD()?.house]?'Schlafsaal des Hauses '+AHOUSES[ACAD().house][0].replace('Haus ',''):'Schlafsaal';
- if(S.loc===homeLoc()&&heim)return HOME().lv?HOMES[HOME().lv][1]:O().homeN;return''}
+ const saal=/schlafsaal|novizenturm/.test(t),h=O()?.home,z=homeLoc(),da=k=>S.loc===k||t.includes(DIST[k].n.toLowerCase());
+ // „Bett“ und „mein Zimmer“ können auswärts eine Herberge meinen: nur im eigenen Bezirk zählen sie als Zuhause.
+ const heim=/\b(nach hause|heim)\b|(^|[^\p{L}])(mein|unser)\p{L}* (haus|anwesen)(?!\p{L})/u.test(t)||(S.loc===h||S.loc===z)&&(/(^|[^\p{L}])(mein|unser)\p{L}* (zimmer|kammer|bett|quartier|unterkunft|verschlag)(?!\p{L})/u.test(t)||/\b(ins|zu) bett\b/.test(t));
+ if(saal&&(da(h)||z===h)||z===h&&S.hero?.origin==='novize'&&(heim||S.loc!==h&&da(h)))return[h,S.hero?.origin==='novize'&&AHOUSES[ACAD()?.house]?'Schlafsaal des Hauses '+AHOUSES[ACAD().house][0].replace('Haus ',''):'Schlafsaal'];
+ if(heim||S.loc!==z&&da(z))return[z,HOME().lv?HOMES[HOME().lv][1]:O().homeN];return''}
 const canSleep=()=>!S.combat&&!S.heist?.on&&!!vcSleepPlace();
 const vcHeistHere=()=>!S.combat&&!S.heist?.on&&(vcHomeHere()||/kneipe|taverne|schankraum|wirtshaus|gasthaus|steinkrug/.test(vcPlace())&&!/vor |straße|strasse|platz|gasse/.test(vcPlace()));
 // The existing district workshop registry is the authority for proper place

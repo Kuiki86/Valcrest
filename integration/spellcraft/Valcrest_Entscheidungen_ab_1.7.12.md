@@ -3068,11 +3068,13 @@ Tests: `npc-gruppe-g.cjs`, `npc-gegner-browser.cjs`.
 | Wendepunkt der Hauptgeschichte | 10 % | 105 (50) | 544 (80) | 1.893 (130) |
 | Turniersieg | 15 % | 157 (150) | 815 (150) | 2.839 (150) |
 
-- **Schlafen:** „Ich gehe zum Schlafsaal und lege mich schlafen“ gilt vom ganzen eigenen Bezirk aus; der Held wacht dort auf. Der eigene Schlafsaal ist immer ein Schlafplatz, auch ohne Meldung des Erzählers. Nicht aus einer Zelle, nicht im Saal eines anderen Hauses.
+- **Schlafen:** „Ich gehe zum Schlafsaal und lege mich schlafen“ gilt vom ganzen eigenen Bezirk aus; der Held wacht dort auf. Aus anderen Bezirken gilt es, wenn er sein Zuhause oder den Bezirk nennt („zurück ins Arkanum“); der Heimweg kostet die übliche Reisezeit. Der eigene Schlafsaal ist immer ein Schlafplatz, auch ohne Meldung des Erzählers. Nicht aus einer Zelle, nicht im Saal eines anderen Hauses.
 - **Gesicht zur Rede:** Es zählt, wer laut Text spricht („…“, sagt Vela), auch bei „er“ und „sie“. Spricht jemand Unbekanntes oder der Held, bleibt der Absatz ohne Gesicht. „Ein Funke“ oder der Zauber Funke meinen nicht mehr Joran Funke.
 - **Erste Begegnung:** Notiz und Erinnerung bleiben auch bei Figuren erhalten, die in dieser Antwort erst dazukommen. Früheres Wissen bekommen weiterhin nur Anwesende.
 - **Gekauftes** liegt gleich im Rucksack. Ohne Platz sagt das Spiel, dass es auf dem Boden liegt.
 - **Tiere** (Ratten, Wölfe, Spinnen …) tragen kein Geld und als normale Gegner keine Ausrüstung. Material und EP bleiben.
+- **Kampf bei Aufträgen:** Wer Schutz, Jagd oder ein Kopfgeld vom Aushang angenommen hat und am Ort ist, kann dort angegriffen werden, höchstens zweimal je Auftrag. Verhindert das Spiel sonst einen Kampf ohne Anlass, bietet es „Ich greife an“, „Ich weiche zurück“ und „Ich rede mit ihnen“ an, statt ohne Auswahl stehen zu bleiben.
+- **Aushang:** Bezirke stehen richtig im Satz („in der Tiefe“, „zum Hafen“).
 - **Talente** zeigen ihre Wirkung. Ein Tipp öffnet ein Fenster, erst „Lernen“ kostet den Punkt.
 
 Selbst festgelegt (bitte prüfen): alle Anteile. Gegner zählen höchstens zwei Stufen über dem Helden. Ohne zusätzliche EP: gescheiterte, verpasste, abgelehnte oder geflohene Ereignisse und Aufträge, die in derselben Antwort entstehen und enden.
