@@ -2,7 +2,7 @@
  * Das Schleichspiel zur Lektion bei Krähe Lin. Regeln in data/schatten/schatten.mjs, Ansicht in data/schatten/schatten-ansicht.mjs.
  * Eine geschaffte Lektion zählt genau wie die gewürfelte: Zeit, Grenze (eine Lektion am Tag), Fortschritt und EP bleiben gleich. */
 const SCHATTEN_LIN=['„Licht ist lauter als jeder Schritt. Bleib dort, wo keiner hinsieht.“','„Mach die Augen zu und hör hin. Der Schmied da drüben hilft dir, wenn du ihn lässt.“','„Oben liegt eine Frau mit Fieber. Das hier ist keine Übung mehr.“'];
-const SCHATTEN_TON={schritt_stroh:l=>noise(.05,.03+.02*l,900),schritt_stein:l=>noise(.045,.03+.03*l,1500),schritt_holz:l=>{noise(.05,.03+.025*l,420);if(l>2)tone(190,.09,'triangle',.03,0,.7)},schritt_schutt:l=>noise(.09,.04+.025*l,2300),hammer:()=>{noise(.06,.13,2600);tone(660,.16,'triangle',.05,0,.8)},stein:()=>{noise(.05,.25,1900);noise(.04,.16,2400)},stutzt:()=>tone(330,.16,'triangle',.07,0,1.25),entdeckt:()=>{tone(220,.3,'square',.07,0,1.5);noise(.12,.2,500)},fertig:()=>[523,659,784].forEach((f,i)=>tone(f,.25,'triangle',.09,i*.07)),verloren:()=>tone(220,.4,'triangle',.08,0,.6)};
+const SCHATTEN_TON={herz:()=>TASCHE_TON.herz(),schritt_stroh:l=>noise(.05,.03+.02*l,900),schritt_stein:l=>noise(.045,.03+.03*l,1500),schritt_holz:l=>{noise(.05,.03+.025*l,420);if(l>2)tone(190,.09,'triangle',.03,0,.7)},schritt_schutt:l=>noise(.09,.04+.025*l,2300),hammer:()=>{noise(.06,.13,2600);tone(660,.16,'triangle',.05,0,.8)},stein:()=>{noise(.05,.25,1900);noise(.04,.16,2400)},stutzt:()=>tone(330,.16,'triangle',.07,0,1.25),entdeckt:()=>{tone(220,.3,'square',.07,0,1.5);noise(.12,.2,500)},fertig:()=>[523,659,784].forEach((f,i)=>tone(f,.25,'triangle',.09,i*.07)),verloren:()=>tone(220,.4,'triangle',.08,0,.6)};
 const schattenOffen=()=>gosseL()&&S.loc==='gosse'&&!S.combat&&!S.flags.gaSchule&&!GA().tricks.schatten;
 const schattenStufe=()=>Math.max(1,Math.min(3,(GA().prog.schatten||0)+1)),schattenId=n=>'schatten:'+(S.persist?.run_id||'')+':'+n;
 function schattenSchule(){if(!gosseL()||S.loc!=='gosse')return'';const roem=['I','II','III'];
@@ -11,7 +11,7 @@ function schattenSchule(){if(!gosseL()||S.loc!=='gosse')return'';const roem=['I'
 let schattenSpiel=null;
 async function schattenOeffne(stufe,id,mache){
  if(U.busy||S.combat)return;const owner=S,slot=U.slot||1;schattenSpiel?.dispose();schattenSpiel=null;
- modal('<h2>Schattengang</h2><div data-schatten><p>Wird geladen …</p></div>');
+ modal('<h2>Schattengang</h2><div data-schatten><p>Wird geladen …</p></div><button data-a="close">Schließen</button>');
  const root=$('#mbox').querySelector('[data-schatten]'),da=()=>owner===S&&slot===(U.slot||1)&&root.isConnected&&$('#modal').classList.contains('on');
  try{const [rules,view]=await Promise.all(['schatten.mjs','schatten-ansicht.mjs'].map(n=>import(new URL('data/schatten/'+n,document.baseURI).href)));if(!da())return;
   schattenSpiel=view.mountSchatten(root,{id,stufe,held:rolleFigur().bild,waechter:['arch_wache_m','arch_wache_w','arch_wache_m_2'].map(imgUrl).filter(Boolean),spruch:'Krähe Lin: '+SCHATTEN_LIN[stufe-1],base:new URL('assets/',document.baseURI).href,ton:(n,l)=>{try{SCHATTEN_TON[n]?.(l)}catch(e){}},aktiv:da,...mache(rules,{owner,slot,da})});

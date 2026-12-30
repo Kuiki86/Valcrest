@@ -2,7 +2,7 @@
  * Das Geschicklichkeitsspiel zur Lektion „Dachläufer“ bei Krähe Lin. Regeln in data/daecher/daecher.mjs, Ansicht in data/daecher/daecher-ansicht.mjs.
  * Eine geschaffte Lektion zählt genau wie die gewürfelte: Zeit, Grenze (eine Lektion am Tag), Fortschritt und EP bleiben gleich. */
 const DACH_LIN=['„Holz redet mit dir, bevor es bricht. Du musst nur hinsehen.“','„Wer groß steht, fällt groß. Kommt der Wind, dann mach dich klein.“','„Von hier bis zum Hafen, und kein Fuß auf die Straße. Ich warte drüben.“'];
-const DACH_TON={schritt:()=>{noise(.05,.07,480);tone(170,.07,'triangle',.025,0,.8)},leine:()=>tone(150,.12,'triangle',.03,0,1.3),tippen:()=>tone(520,.05,'triangle',.05),sprung:()=>noise(.18,.09,900),rolle:()=>{noise(.1,.1,500);tone(440,.12,'triangle',.06,.05,1.4)},daneben:()=>tone(240,.1,'triangle',.05),landen:()=>noise(.08,.12,380),sturz:()=>{tone(400,.45,'triangle',.08,0,.4);noise(.12,.16,500)},bruch:()=>{noise(.09,.32,1500);noise(.16,.2,520);tone(130,.3,'square',.05,0,.5)},wind:()=>noise(1,.1,700),fertig:()=>[523,659,784].forEach((f,i)=>tone(f,.25,'triangle',.09,i*.07)),verloren:()=>tone(220,.4,'triangle',.08,0,.6)};
+const DACH_TON={herz:()=>TASCHE_TON.herz(),schritt:()=>{noise(.05,.07,480);tone(170,.07,'triangle',.025,0,.8)},leine:()=>tone(150,.12,'triangle',.03,0,1.3),tippen:()=>tone(520,.05,'triangle',.05),sprung:()=>noise(.18,.09,900),rolle:()=>{noise(.1,.1,500);tone(440,.12,'triangle',.06,.05,1.4)},daneben:()=>tone(240,.1,'triangle',.05),landen:()=>noise(.08,.12,380),sturz:()=>{tone(400,.45,'triangle',.08,0,.4);noise(.12,.16,500)},bruch:()=>{noise(.09,.32,1500);noise(.16,.2,520);tone(130,.3,'square',.05,0,.5)},wind:()=>noise(1,.1,700),fertig:()=>[523,659,784].forEach((f,i)=>tone(f,.25,'triangle',.09,i*.07)),verloren:()=>tone(220,.4,'triangle',.08,0,.6)};
 const dachOffen=()=>gosseL()&&S.loc==='gosse'&&!S.combat&&!S.flags.gaSchule&&!GA().tricks.dachlauf;
 const dachStufe=()=>Math.max(1,Math.min(3,(GA().prog.dachlauf||0)+1)),dachId=n=>'dach:'+(S.persist?.run_id||'')+':'+n+':'+S.day;
 function dachSchule(){if(!gosseL()||S.loc!=='gosse')return'';const roem=['I','II','III'];
@@ -11,7 +11,7 @@ function dachSchule(){if(!gosseL()||S.loc!=='gosse')return'';const roem=['I','II
 let dachSpiel=null;
 async function dachOeffne(stufe,id,mache){
  if(U.busy||S.combat)return;const owner=S,slot=U.slot||1;dachSpiel?.dispose();dachSpiel=null;
- modal('<h2>Über die Dächer</h2><div data-daecher><p>Wird geladen …</p></div>');
+ modal('<h2>Über die Dächer</h2><div data-daecher><p>Wird geladen …</p></div><button data-a="close">Schließen</button>');
  const root=$('#mbox').querySelector('[data-daecher]'),da=()=>owner===S&&slot===(U.slot||1)&&root.isConnected&&$('#modal').classList.contains('on');
  try{const [rules,view]=await Promise.all(['daecher.mjs','daecher-ansicht.mjs'].map(n=>import(new URL('data/daecher/'+n,document.baseURI).href)));if(!da())return;
   dachSpiel=view.mountDaecher(root,{id,stufe,held:rolleFigur(),spruch:'Krähe Lin: '+DACH_LIN[stufe-1],base:new URL('assets/',document.baseURI).href,ton:n=>{try{DACH_TON[n]?.()}catch(e){}},aktiv:da,...mache(rules,{owner,slot,da})});

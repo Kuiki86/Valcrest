@@ -17,6 +17,8 @@ globalThis.vcSpuere=g=>{clearInterval(spuerUhr);if(!fuehlKann())return;const L=[
 {const um=(T,M)=>{for(const [k,a] of Object.entries(M))if(typeof T[k]==='function'){const f=T[k];T[k]=(...x)=>{fuehl(a);return f(...x)}}};
  um(SFX,{hit:'hit',crit:'crit',miss:'miss',coin:'coin',level:'level',spell:'spell',hurt:'hurt',win:'win'});
  um(TASCHE_TON,{herz:'puls',auf:'fest',tasten:'rast',geholt:'fest',ausrede:'miss',fertig:'win',erwischt:'hurt'});
+ um(SCHATTEN_TON,{stein:'rast',stutzt:'miss',entdeckt:'hurt',fertig:'win',verloren:'hurt'});um(DACH_TON,{sprung:'rast',rolle:'wahl',daneben:'miss',landen:'fest',sturz:'hurt',bruch:'hit',wind:'miss',fertig:'win',verloren:'hurt'});
+ um(SEIL_TON,{seil:'rast',daneben:'miss',gefangen:'fest',rutschen:'miss',bruch:'hit',riss:'hit',sturz:'hurt',fertig:'win',verloren:'hurt'});
  um(ROLLE_TON,{rolle:'wahl',stoss:'miss',schuss:'rast',magie:'rast',treffer:'hurt',splitter:'hit',fertig:'win',verloren:'hurt'})}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest?.('button,[data-a],summary');if(b&&!b.disabled&&e.pointerType!=='mouse')fuehl('tipp')},{capture:true,passive:true});
 /* Gerät ohne Vibration: Treffer rucken sichtbar. */
