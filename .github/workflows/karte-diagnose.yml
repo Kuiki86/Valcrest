@@ -16,7 +16,8 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.58.2 && npx playwright install --with-deps chromium
       - run: |
           git worktree add /tmp/haupt origin/main; ln -s "$PWD/node_modules" /tmp/haupt/node_modules
-          for d in "$PWD" /tmp/haupt; do for i in 1 2 3; do
-            (cd $d; exec python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/server.log 2>&1) & s=$!; sleep 2
-            echo "=== $d $i"; (cd $d; NODE_OPTIONS="--require $GITHUB_WORKSPACE/tests/diag.cjs" node tests/freitext-schlaf-browser.cjs 2>&1 | cut -c1-400 || true); grep -nE '"GET /(index|\?|[^ ]*vc_reload)' /tmp/server.log || true; kill $s; sleep 1
-          done; done
+          for d in "$PWD" /tmp/haupt; do
+            (cd $d; exec python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/server.log 2>&1) & s=$!; sleep 2; ok=0; rot=0
+            for i in $(seq 1 25); do (cd $d; DEBUG=pw:protocol node tests/freitext-schlaf-browser.cjs >/tmp/o.txt 2>&1) && ok=$((ok+1)) || { rot=$((rot+1)); grep -aoE '"error":\{[^}]*\}' /tmp/o.txt | sort | uniq -c; }; done
+            echo "=== $d ok $ok rot $rot"; kill $s; sleep 1
+          done
