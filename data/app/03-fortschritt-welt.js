@@ -850,6 +850,11 @@ const echoLv=e=>{const x=((H().echoXp)||{})[e]||0;return x>=40?3:x>=12?2:1};
 const echoProg=e=>{const x=((H().echoXp)||{})[e]||0,l=echoLv(e);return l>=3?'voll erwacht':`${x}/${l===1?12:40} Siege bis Stufe ${l===1?'II':'III'}`};
 const SEAS=[['Frühling',{natur:10,wind:5}],['Sommer',{feuer:10,licht:5}],['Herbst',{schatten:10,blut:5}],['Winter',{frost:15,feuer:-5}]];
 const WX={klar:['Klar','☀️',{licht:10}],bewoelkt:['Bewölkt','☁️',{}],regen:['Regen','🌧️',{blitz:20,feuer:-15}],gewitter:['Gewitter','⛈️',{blitz:35,wind:10}],nebel:['Nebel','🌫️',{schatten:20,licht:-10}],schnee:['Schnee','❄️',{frost:25,feuer:-10}],hitze:['Hitze','🔥',{feuer:25,frost:-20}],sturm:['Sturm','🌪️',{wind:30}]};
+/* Drawn weather signs in the gold of the frames; a clear sky shows the moon from 20 to 6 o'clock. */
+const WXB={klar:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',mond:'<path d="M19.5 14.6A8.2 8.2 0 0 1 9.4 4.5a8.2 8.2 0 1 0 10.1 10.1z"/><path d="M16.5 4.2v3.4M14.8 5.9h3.4"/>',
+ bewoelkt:'<path d="M7 18.5a4 4 0 0 1-.4-8 5.6 5.6 0 0 1 10.8-.9 4.5 4.5 0 0 1-.4 8.9z"/>',regen:'<path d="M7 14.5a4 4 0 0 1-.4-8A5.6 5.6 0 0 1 17.400 5.600a4.500 4.500 0 0 1-.4 8.900zM8.500 17.500l-1 3M12.500 17.500l-1 3M16.500 17.500l-1 3"/>',gewitter:'<path d="M7 14.500a4 4 0 0 1-.4-8A5.600 5.600 0 0 1 17.400 5.600a4.500 4.500 0 0 1-.4 8.900M12.800 11l-3 5h4l-2.500 5"/>',
+ nebel:'<path d="M4 8h11M18 8h2M3 12h3M9 12h12M5 16h10M18 16h1"/>',schnee:'<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500"/>',hitze:'<path d="M12 21a6 6 0 0 1-6-6c0-4 3.500-5.500 4-11 3 1.500 4.500 4 4.500 6.500 1-.5 1.500-1.500 1.500-2.500 1.500 2 2 4 2 7a6 6 0 0 1-6 6z"/>',sturm:'<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7a2.300 2.300 0 1 1-2.300 2.300"/>',tiefe:'<path d="M3 20c0-9 4-15 9-15s9 6 9 15zM8.500 20c0-5 1.500-8 3.500-8s3.500 3 3.500 8"/>'};
+function wxBild(){const h=Math.floor(S.min/60)%24,k=S.loc==='tiefe'?'tiefe':WX[S.wx]?S.wx:'klar';return`<svg class="vc-wx" viewBox="0 0 24 24" aria-hidden="true">${WXB[k==='klar'&&(h<6||h>=20)?'mond':k]}</svg>`}
 const WXP=[{klar:3,regen:4,bewoelkt:3,nebel:2,gewitter:2,sturm:1},{klar:5,hitze:4,gewitter:2,bewoelkt:2},{regen:4,nebel:4,sturm:3,bewoelkt:3,klar:1},{schnee:5,nebel:2,sturm:2,klar:2,bewoelkt:2}];
 const season=()=>Math.floor((Math.floor((S.day-1)/30)%12)/3);
 function wxRoll(){const w=WXP[season()];let t=Object.values(w).reduce((a,b)=>a+b,0)*Math.random();for(const k in w){t-=w[k];if(t<=0)return k}return'klar'}
@@ -857,7 +862,7 @@ function wxPct(){const o={};if(!S||S.loc==='tiefe')return o;const add=x=>{for(co
 const wxMul=el=>1+((wxPct()[el]||0)/200);
 const wxTxt=()=>S.loc==='tiefe'?'unter der Erde spürt man kein Wetter':`${(WX[S.wx]||WX.klar)[0]}, ${SEAS[season()][0]}`;
 const wxEff=()=>Object.entries(wxPct()).filter(([,v])=>v).map(([k,v])=>`${EL[k][0]} ${v>0?'+':''}${v} %`).join(', ');
-function wxCard(){return`<div class="card"><h3>${S.loc==='tiefe'?'🕳':(WX[S.wx]||WX.klar)[1]} Wetter und Jahreszeit</h3><p class="small" style="margin:0">${esc(wxTxt())}.${wxEff()?' Elementschaden (für dich, Gegner halb so stark): '+wxEff()+'.':''}</p></div>`}
+function wxCard(){return`<div class="card"><h3>${wxBild()} Wetter und Jahreszeit</h3><p class="small" style="margin:0">${esc(wxTxt())}.${wxEff()?' Elementschaden (für dich, Gegner halb so stark): '+wxEff()+'.':''}</p></div>`}
 
 /* ============ Geheime Verzauberungen ============ */
 const SENCH={

@@ -73,7 +73,8 @@ const $=s=>root.document?.querySelector(s);
 const low=()=>size&&high?Math.min(1,high/(size*RATIO)):1;
 const hold=(v,win,len)=>len<=win?(win-len)/2:Math.min(0,Math.max(win-len,v));
 function clamp(){st.k=Math.max(low(),st.k);st.x=hold(st.x,size,size*st.k);st.y=hold(st.y,high,size*st.k*RATIO)}
-function mount(){const v=$('[data-vk-view]');if(!v)return;const old=size;size=v.clientWidth||old||360;high=v.clientHeight||size*RATIO;if(old&&old!==size){st.x*=size/old;st.y*=size/old}build();paint();card()}
+/* Die runden Knöpfe stehen in der Zeile über der Karte und verdecken keine Namen mehr (Autor 30.12.2026). */
+function mount(){const v=$('[data-vk-view]');if(!v)return;const Z=v.querySelector('.vk-zoom'),L=$('.vk-lv');if(Z&&L){L.querySelector('.vk-zoom')?.remove();L.append(Z)}const old=size;size=v.clientWidth||old||360;high=v.clientHeight||size*RATIO;if(old&&old!==size){st.x*=size/old;st.y*=size/old}build();paint();card()}
 /* Marker nach Vorrang; beim Setzen gewinnt der wichtigere Ort, wenn sich zwei überdecken. */
 function build(){const box=$('[data-vk-marks]');if(!box)return;const db=P(),all=list();marks=[];let h='';
  if(surface())for(const[k,d]of Object.entries(db.DISTRICTS))if(k!=='tiefe'){const e=events('d',k);h+='<div role="button" tabindex="0" class="vk-dist'+(st.facts?.district===k?' vk-hero':'')+'" data-vk="district" data-v="'+k+'"'+(e.length?' title="'+esc(say(e))+'" aria-label="'+esc(db.pick(d.n)+': '+say(e))+'"':'')+'>'+esc(db.pick(d.n))+(e.length?'<b class="vk-bang" aria-hidden="true">!</b>':'')+'</div>'}
@@ -143,20 +144,20 @@ function select(id,go){const r=P().get(id);if(!r)return;st.sel=id;st.dist='';
 function open(map,f=0){st.map=map;st.f=f;st.sel=st.dist='';st.kind='';st.k=0;st.x=st.y=0;refresh()}
 const now=e=>e.length?'<p class="vk-now small"><b class="vk-bang" aria-hidden="true">!</b>'+esc(say(e))+'</p>':'';
 const act=(facts,knobs)=>facts||knobs?'<div class="vk-act"><p class="small mute">'+esc(facts)+'</p>'+knobs+'</div>':'';
-/* Das Fenster zum Ort liegt als Popup direkt an ihm (Autor 30.12.2026) und bleibt ganz im Bild: zwischen Kopfleiste und unterer Leiste, neben den Zoomknöpfen.
+/* Das Fenster zum Ort liegt als Popup direkt an ihm (Autor 30.12.2026) und bleibt ganz im Bild: zwischen Kopfleiste und unterer Leiste. Ist die Karte schmal (Handy quer), darf es seitlich über sie hinausragen.
    Es steht über dem Ort, sonst darunter; ohne Punkt auf der Karte (die Tiefe) oben links. */
 function anchor(){const db=P(),u=size/1000*st.k,own=me().find(p=>p.m===st.map&&p.f===st.f);let p=null,r=db.get(st.sel);
  if(r){for(let i=0;i<4&&r&&!p;i++){p=spots(r).slice().sort((a,b)=>Math.hypot(st.x+a.x*u-size/2,st.y+a.y*u-high/2)-Math.hypot(st.x+b.x*u-size/2,st.y+b.y*u-high/2))[0];r=db.get(r.in)}}
  else if(surface())p=db.DISTRICTS[st.dist];
  if(!p||p.x===undefined)return null;const mine=own&&Math.abs(own.x-p.x)<1&&Math.abs(own.y-p.y)<1;return{x:st.x+p.x*u,y:st.y+p.y*u,up:mine?50:st.sel?20:22,dn:st.sel&&!st.map?32:22}}
 function place(){const c=$('[data-vk-card]'),b=c?.querySelector('.vk-card'),V=$('[data-vk-view]');if(!b||!V)return;
- const v=V.getBoundingClientRect(),H=$('.hdr')?.getBoundingClientRect(),N=$('nav.tabs')?.getBoundingClientRect(),vh=root.innerHeight,lim=(n,a,z)=>Math.max(a,Math.min(n,z));
+ const v=V.getBoundingClientRect(),W=V.offsetParent?.clientWidth||v.width,dx=V.offsetLeft,H=$('.hdr')?.getBoundingClientRect(),N=$('nav.tabs')?.getBoundingClientRect(),vh=root.innerHeight,lim=(n,a,z)=>Math.max(a,Math.min(n,z));
  let lo=Math.max(0,H?.bottom||0)+6,hi=(N&&N.top>vh/2?N.top:vh)-6;if(Math.min(hi,v.bottom)-Math.max(lo,v.top)<40){lo=v.top+4;hi=v.bottom-4}   // Karte weggescrollt: das Popup geht mit
- b.style.width=Math.min(300,v.width-62)+'px';b.style.maxHeight=Math.max(80,hi-lo)+'px';
- const w=b.offsetWidth,h=b.offsetHeight,a=anchor(),tip=c.querySelector('.vk-tip'),l=Math.max(lo,v.top+4),z=Math.min(hi,v.bottom-4),fit=(y,p,q)=>y>=p&&y+h<=q;let x=6,y=l,side='';
- if(a){const ax=lim(a.x,10,v.width-10),ay=v.top+lim(a.y,0,v.height),over=ay-a.up-h,under=ay+a.dn;side=fit(over,l,z)?'o':fit(under,l,z)?'u':fit(over,lo,hi)?'o':fit(under,lo,hi)?'u':ay-lo>hi-ay?'o':'u';
-  x=lim(ax-w/2,6,Math.max(6,v.width-w-50));const want=side==='o'?over:under;y=want;if(ax<x+12||ax>x+w-12)side='';tip.style.left=(ax-x)+'px'}
- const y2=lim(y,lo,Math.max(lo,hi-h));if(Math.abs(y2-y)>1)side='';c.dataset.side=side;c.style.setProperty('--ph',h+'px');c.style.transform='translate('+x.toFixed(1)+'px,'+(y2-v.top).toFixed(1)+'px)'}
+ b.style.width=Math.min(300,W-12)+'px';b.style.maxHeight=Math.max(80,hi-lo)+'px';
+ const w=b.offsetWidth,h=b.offsetHeight,a=anchor(),tip=c.querySelector('.vk-tip'),l=Math.max(lo,v.top+4),z=Math.min(hi,v.bottom-4),fit=(y,p,q)=>y>=p&&y+h<=q;let x=dx+6,y=l,side='';
+ if(a){const ax=dx+lim(a.x,10,v.width-10),ay=v.top+lim(a.y,0,v.height),over=ay-a.up-h,under=ay+a.dn;side=fit(over,l,z)?'o':fit(under,l,z)?'u':fit(over,lo,hi)?'o':fit(under,lo,hi)?'u':ay-lo>hi-ay?'o':'u';
+  x=lim(ax-w/2,6,Math.max(6,W-w-6));const want=side==='o'?over:under;y=want;if(ax<x+12||ax>x+w-12)side='';tip.style.left=(ax-x)+'px'}
+ const y2=lim(y,lo,Math.max(lo,hi-h));if(Math.abs(y2-y)>1)side='';c.dataset.side=side;c.style.setProperty('--ph',h+'px');c.style.transform='translate('+x.toFixed(1)+'px,'+(y2-v.top+V.offsetTop).toFixed(1)+'px)'}
 /* Karte des Stadtteils; unter der Stadt öffnet sich dort die Tiefe, damit man auch sie als Ziel wählen kann. */
 function area(){const k=st.dist,D=k&&P().DISTRICTS[k],i=D&&st.opt.info?.(k);if(!i)return'';const db=P(),here=st.facts?.district===k,m=st.opt.travel?.(k),e=events('d',k);
  const facts=[i.known===1?T('count1'):i.known?T('count',{n:i.known}):'',...i.more,here?T('youhere'):''].filter(Boolean).join(' · ');

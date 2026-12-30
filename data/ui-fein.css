@@ -189,7 +189,7 @@ html[data-kleid=fein]:not(#x#y#z#w) header.hdr{top:0!important;background:#081a1
 html[data-kleid=fein]:not(#x#y#z#w) .hdr-tog .hdr-n{top:-2px!important;right:2px!important}
 html[data-kleid=fein]:not(#x#y#z#w) .htabs{z-index:2!important;background:none!important}
 /* the title stays on top while a window scrolls: solid below the crown, then a soft edge */
-html[data-kleid=fein]:not(#x#y#z#w) #mbox .vc-mhead{background:var(--krone) center 1px/98px auto no-repeat,linear-gradient(#0e2930 82%,#0e293000)!important;top:calc(var(--mp)*-1 - 8px)!important;margin:-12px -8px 6px!important;padding:26px 8px 12px!important;z-index:7!important}
+html[data-kleid=fein]:not(#x#y#z#w) #mbox .vc-mhead{background:var(--krone) center 3px/98px auto no-repeat,linear-gradient(#0e2930 82%,#0e293000)!important;top:-24px!important;margin:-14px -8px 6px!important;padding:28px 8px 12px!important;z-index:7!important}
 html[data-kleid=fein]:not(#x#y#z#w) #modal #mbox:has(.vc-mhead):not(:has(.tut-x)){background:linear-gradient(170deg,#0f2b31f7,#081a1efa) border-box!important}
 /* start page: the golden plate keeps its look, around it only a fine line that follows its cut corners at a small, even distance */
 html[data-kleid=fein]:not(#x#y#z#w) button.vc-gold.vc-bev:not(.opt):not(.vc-mx):not(.tut-x):not(.cell){--e:15px;--d:1.25px;position:relative;border:0!important;border-image:none!important;background:none!important;border-radius:0!important;padding:5px!important;margin:16px 0 0!important;clip-path:none!important;min-height:58px;filter:none}
@@ -224,3 +224,11 @@ html[data-kleid=fein]:not(#x#y#z#w) :not(h2):not(h3)+.vc-mehr:not([open]):has(+p
 /* two long labels side by side break into two lines instead of running into each other */
 html[data-kleid=fein]:not(#x#y#z#w) .tut-act .tut-b{white-space:normal!important;padding-inline:8px!important;line-height:1.2!important}
 html[data-kleid=fein]:not(#x#y#z#w) #mbox:has(.hw-row) :is(.tut-top,.tut-body,.tut-act){padding-inline:10px!important}html[data-kleid=fein]:not(#x#y#z#w) #mbox:has(.hw-row) .tut-top{padding-top:22px!important}html[data-kleid=fein]:not(#x#y#z#w) #mbox:has(.hw-row) .tut-act{padding-bottom:8px!important}html[data-kleid=fein]:not(#x#y#z#w) #mbox:has(.hw-row) .tut-h{font-size:21px!important}
+/* windows without an X: the title stays as well, the text slides away beneath the crown */
+html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut) #mbox:not(:has(.vc-mhead)):not(:has(.tut-top))>h2:first-child{position:sticky;top:-24px;z-index:7;margin:-14px -8px 6px!important;padding:34px 8px 12px!important;background:var(--krone) center 3px/98px auto no-repeat,linear-gradient(#0e2930 84%,#0e293000)!important}
+html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut) #mbox:not(:has(.vc-mhead)):not(:has(.tut-top)):has(>h2:first-child){background:linear-gradient(170deg,#0f2b31f7,#081a1efa) border-box!important}
+html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut) #mbox:not(:has(.vc-mhead))>h2:first-child+.vc-mehr:not([open]){position:sticky;top:4px;z-index:8}
+html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut) #mbox:not(:has(.vc-mhead))>h2:first-child+.vc-mehr[open]>summary{position:sticky;top:4px;z-index:8}
+html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut) #mbox:not(:has(.vc-mhead))>h2:first-child+.vc-mehr>summary{margin-top:-52px}
+/* a long button breaks its line instead of leaving the window */
+html[data-kleid=fein]:not(#x#y#z#w) #mbox button.sm{white-space:normal!important}

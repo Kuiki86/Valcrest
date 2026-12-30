@@ -3035,8 +3035,8 @@ Test: `magier-restpunkte-browser.cjs`.
 ## 220 · Stadtkarte: Fenster zum Ort als Popup (30.12.2026, Autor 10:41: „an der stelle als popup aber immer voll sichtbar im display“)
 
 - Das Fenster mit „Hingehen“, „Umsehen“ und „Zum Stadtteil“ liegt nicht mehr unter der Karte, sondern mit einer kleinen Spitze direkt am angetippten Ort: darüber, sonst darunter.
-- Es bleibt immer ganz im Bild, zwischen Kopfleiste und unterer Leiste und neben den Zoomknöpfen. Beim Schieben, Zoomen und Scrollen wandert es mit; ist es für den Bildschirm zu hoch, scrollt sein Inhalt.
+- Es bleibt immer ganz im Bild, zwischen Kopfleiste und unterer Leiste. Beim Schieben, Zoomen und Scrollen wandert es mit; ist es für den Bildschirm zu hoch, scrollt sein Inhalt.
 - Es schließt mit dem Kreuz, einem Tipp auf eine freie Stelle der Karte oder Escape.
 - Unter der Stadt öffnet sich das Fenster der Tiefe beim Wechsel auf die Ebene; ein weiterer Tipp auf denselben Ebenenknopf schließt und öffnet es.
 
-Test: `karte-erkundung-admin-browser` (320 × 568, Handy und iPad quer, drei Scrollstellungen).
+Test: `karte-erkundung-admin-browser` (320 × 568, Handy hoch und quer, iPad quer, drei Scrollstellungen).
