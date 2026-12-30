@@ -3031,3 +3031,14 @@ Test: `startwerte-browser.cjs`.
 Selbst festgelegt (bitte prüfen): ob ein Kampf als Duell gilt, entscheiden Wörter wie „Duell“ oder „Zweikampf“ in der Handlung, ein Ort wie der Duellsaal oder der Duellbeginn im Erzähltext; dazu muss es genau ein bekannter Gegner sein. In einem Duell zählen Aufgeben und Flucht als Niederlage.
 
 Test: `magier-restpunkte-browser.cjs`.
+
+## 222 · Dämonenbeschwörer (NPC-032) und die Bilder für NPC-032 bis 080 (30.12.2026, Autor 13:52: „Hier chattys liste“, 14:38: „Bilder für alle“)
+
+- **Dämonenbeschwörer** mit Impmeister, Höllenbinder, Paktopferer und Portalknecht, Regeln in `integration/npc-encounter/group-g/CLAUDE_START.md`. Kern: Der Bannkreis ist einen Zug lang sichtbar und lässt sich brechen, der Dämon hängt an seinem Beschwörer und fällt nach dessen Tod eine Runde lang über den Nächsten her.
+- **392 Porträts** des Autors liegen zugeschnitten bereit. Zu sehen sind sie erst, wenn die Familie gebaut ist.
+- **Hinweis für den Spielleiter:** Gibt es in einem Bezirk mehr als acht Gegnerarten, nennt das Spiel jeden Tag einen anderen Ausschnitt. Vorher kamen die hinteren nie an die Reihe.
+- **Weihwasser** trifft gerufene Dämonen am Merkmal statt am Namen. Ein Mensch, der nur „Dämon“ im Namen trägt, wird davon bloß nass.
+
+Selbst festgelegt (bitte prüfen): alle Werte der drei Dämonen, ihre 25 % Anfälligkeit für Licht, ab Stufe 4, das Tor hält drei Runden, Betäubung, Einfrieren, Stille und Nullzone brechen das Ritual.
+
+Tests: `npc-gruppe-g.cjs`, `npc-gegner-browser.cjs`.
