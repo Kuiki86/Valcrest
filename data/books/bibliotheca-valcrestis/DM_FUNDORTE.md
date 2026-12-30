@@ -98,6 +98,25 @@ Vierzehn seltene Exemplare: Liber Prohibitus III im Verbotenen Bücherturm, Chro
 
 Weitere Ausgaben und Belohnungen sind nur vorgeschlagen (`docs/buecher/BESTIARIUM_I_ABGLEICH.md`), ebenso alle Hinweise in `docs/buecher/BESTIARIUM_SPIELLEITUNG.md`.
 
+## Wege und Orte Valcrestis, Gilden, Handwerk und Handel Valcrestis
+
+Reiseführer von Jorven Trittmaß und Gildenbücher von Oren Vell. Lesen gibt nichts außer Hörensagen auf der Karte.
+
+| Band | Fundort |
+|---|---|
+| Wege und Orte I – Das Kirchenviertel | Kirchenbezirk, Haus der Abschriften; Kirchenbezirk, Pilgerherberge |
+| Wege und Orte II – Kronhügel | Kronhügel, Königliches Museum |
+| Wege und Orte III – Arkanum | Arkanum, Turmbibliothek |
+| Wege und Orte IV – Gildenring; Gilden I – Die Gilden Valcrestis | Gildenring, Haus der Kartografen |
+| Wege und Orte V – Messingviertel; Gilden II – Zeichen der Meister | Messingviertel, Druckerei der Kronstädter Zeitung |
+| Wege und Orte VI – Steinbezirk | Steinbezirk, Öffentliche Bibliothek |
+| Wege und Orte VII – Hafenviertel | Hafen, Kartenhaus der Kapitäne |
+| Wege und Orte VIII – Hain | Hain, Haus der Wildhüter |
+| Wege und Orte IX – Gosse | Gosse, Schreiberwerkstatt |
+| Wege und Orte X – Tiefe | Die Tiefe, Archiv der Alten |
+
+Der Eintrag zum Samtenen Schleier in Band I erscheint nur im Erwachsenenmodus. Der Ort bleibt auch dann geheim und kommt durch das Lesen nicht auf die Karte.
+
 ## Stadtteil-Bibliotheken, Schulen und Archive
 
 Einzelne Bände stehen zusätzlich in den Bibliotheken, Schulen und Archiven der Stadtteile. Sucht die Figur dort, bietet das Spiel höchstens drei davon an; bei der nächsten Suche kommen andere.

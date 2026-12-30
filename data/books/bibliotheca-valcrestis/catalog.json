@@ -3594,6 +3594,738 @@
           }
         ],
         "secrets": []
+      },
+      {
+        "id": "book-wege-und-orte-valcrestis.01-kirchenviertel",
+        "name": "Wege und Orte Valcrestis I – Das Kirchenviertel",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Wege und Orte Valcrestis I – Das Kirchenviertel\n\n*Heilige Hallen, dünne Wände*\n\n*Ein handlicher Führer für Pilger, Bittsteller, Händler und alle, die wissen möchten, wo man in Valcrest beten, essen, übernachten oder besser nicht zu viele Fragen stellen sollte.*\n\n**Zusammengestellt von:** Jorven Trittmaß, Reiseberichterstatter\n**Bewertung:** fünf Sterne, wobei ein Stern bedeutet: „Ich bin noch am selben Tag gegangen.“\n**Randnotiz des Verfassers:** Die Bewertungen beruhen auf eigenen Besuchen, ehrlichen Gesprächen und gelegentlich darauf, dass mir jemand die Tür vor der Nase geschlossen hat."
+          },
+          {
+            "id": "p02",
+            "text": "## Vorwort: Ein Viertel mit zwei Eingängen\n\nDas Kirchenviertel empfängt seine Besucher mit offenen Türen. Manche führen in Tempel, Hospitäler und Herbergen. Andere führen zu einer langen Schlange, einem kurzen Gebet oder einem Schreiber, der erklärt, dass das Formular für die Bitte um ein Formular im Senat ausliegt.\n\nWer hierherkommt, findet Trost, Versorgung und erstaunlich viele Vorschriften darüber, wie man Trost korrekt beantragt. Die Gassen sind tagsüber belebt; Glocken, Karren und Pilger bestimmen den Takt. Nach Sonnenuntergang wird es stiller, aber nie ganz ruhig. Hinter Steinmauern wird gelesen, verhandelt, gepflegt und manchmal ein Geheimnis besser bewahrt als ein Heiligtum.\n\nDie folgenden Bewertungen sind keine göttlichen Urteile. Sie sind die Meinung eines Reisenden, der einmal in einer Sakristei eingeschlafen ist und dafür am Morgen mit einer Decke, einem Becher Brühe und einer Belehrung über angemessene Schlafplätze geweckt wurde."
+          },
+          {
+            "id": "p03",
+            "text": "## 1. Badehaus der Pilger\n\n![Badehaus der Pilger](assets/wege/01_01.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin warmer Ort für müde Füße und staubige Umhänge. Das Wasser ist sauber, die Becken sind gut gepflegt, und niemand fragt, ob die Reise aus religiösen oder rein orthopädischen Gründen unternommen wurde.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Der fünfte wäre für ein Becken, in dem man auch seine Stiefel vergessen darf.“\n\n**Hinweis:** Zu den Andachtszeiten ist es voller. Wer Ruhe sucht, kommt früh."
+          },
+          {
+            "id": "p04",
+            "text": "## 2. Hospital der Zwölf\n\n![Hospital der Zwölf](assets/wege/01_02.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nDas Hospital ist hell, ordentlich und von Menschen geführt, die auch dann noch freundlich bleiben, wenn man zum dritten Mal fragt, ob die Bandage wirklich sitzen muss. Die Heiler arbeiten sorgfältig; Angehörige finden klare Auskunft und meist einen Platz zum Warten.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich kam mit einem gebrochenen Arm und ging mit einem geheilten Arm und einer Liste, was ich künftig nicht mehr tun soll.“\n\n**Hinweis:** Spenden werden angenommen, aber niemand sollte glauben, ein voller Geldbeutel mache eine Verletzung interessanter."
+          },
+          {
+            "id": "p05",
+            "text": "## 3. Hilfsstation\n\n![Hilfsstation](assets/wege/01_03.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEine kleine, geschäftige Anlaufstelle für Menschen, die gerade nicht wissen, wohin sie als Nächstes sollen. Die Auskünfte sind praktisch und die Suppe überraschend kräftig. Bei großem Andrang wird die Reihenfolge offenbar nach einem geheimen System vergeben, das nur die Suppe kennt.\n\n**Kommentar aus dem Gästebuch:** „Gute Hilfe, gute Brühe. Ich stand eine Stunde an und bekam am Ende trotzdem zuerst einen Löffel.“"
+          },
+          {
+            "id": "p06",
+            "text": "## 4. Pilgerherberge\n\n![Pilgerherberge](assets/wege/01_04.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEinfache Betten, saubere Decken und ein gemeinsamer Speiseraum, in dem Fremde spätestens beim zweiten Krug Wasser über ihre Heimat sprechen. Es ist kein Gasthof für Anspruchsvolle, aber ein guter Ort, um Geld und Kräfte zu sparen.\n\n**Kommentar aus dem Gästebuch:** „Die Matratze war hart. Der Pilger neben mir schnarchte härter. Wir haben uns am Morgen gegenseitig vergeben.“\n\n**Hinweis:** Für die ruhigsten Schlafplätze früh anfragen."
+          },
+          {
+            "id": "p07",
+            "text": "## 5. Hospiz der Barmherzigen\n\n![Hospiz der Barmherzigen](assets/wege/01_05.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEin stilles Haus, das Kranke, Erschöpfte und Reisende aufnimmt, wenn sie dringend Hilfe brauchen. Die Menschen dort sprechen leise und handeln schnell. Wer hier übernachtet, sollte nicht erwarten, wie ein zahlender Gast behandelt zu werden: Man wird oft besser behandelt.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich wollte nur eine Nacht bleiben. Am Morgen hatte ich wieder Hoffnung und ein Frühstück für unterwegs.“"
+          },
+          {
+            "id": "p08",
+            "text": "## 6. Armenspeisung\n\n![Armenspeisung](assets/wege/01_06.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nNahrhaft, großzügig und ohne unnötige Fragen. Die Mahlzeiten wechseln mit den Spenden und der Jahreszeit. Ein Reisender mit feinem Gaumen mag die Gewürze vermissen; ein Reisender mit leerem Magen wird sie rasch vergessen.\n\n**Kommentar aus dem Gästebuch:** „Die Suppe ist heiß, die Portion groß und der Koch merkt, wenn man heimlich versucht, sich ein zweites Brot einzustecken.“"
+          },
+          {
+            "id": "p09",
+            "text": "## 7. Bibliothek der Glaubenslehren\n\n![Bibliothek der Glaubenslehren](assets/wege/01_07.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin stiller Lesesaal mit theologischen Werken, Chroniken und genug Randbemerkungen, um eine zweite Bibliothek darin zu vermuten. Die Aufsicht hilft bei der Suche, sofern man den gesuchten Titel halbwegs richtig ausspricht.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Ich suchte ein Buch über Geduld. Die Ausleihe ließ mich warten, bis ich die Lektion verstanden hatte.“\n\n**Hinweis:** Leise sprechen. Die Bibliothekarin hört selbst ein Flüstern, das noch überlegt, ob es flüstern möchte."
+          },
+          {
+            "id": "p10",
+            "text": "## 8. Klosterschule\n\n![Klosterschule](assets/wege/01_08.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin lebendiger Ort, an dem Lesen, Schreiben und die großen Fragen des Glaubens gelehrt werden. Die Schülerinnen und Schüler sind neugierig, die Lehrkräfte ausdauernd und die Pausenglocke das beliebteste Instrument des Viertels.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Die Kinder stellten bessere Fragen als der Senat. Der Senat hatte allerdings mehr Papier.“"
+          },
+          {
+            "id": "p11",
+            "text": "## 9. Klosterbrauerei\n\n![Klosterbrauerei](assets/wege/01_09.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin würziges, dunkles Bier und ein Schankraum, in dem selbst schweigsame Pilger irgendwann eine Geschichte erzählen. Die Brauerei arbeitet sorgfältig; die Stärke des Hauses liegt eher im Geschmack als in der Menge.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Das Bier war hervorragend. Ich habe danach eine Stunde lang sehr überzeugend über Fasslagerung gesprochen.“\n\n**Hinweis:** Wer am nächsten Morgen beten möchte, sollte sich an die kleine Schale halten."
+          },
+          {
+            "id": "p12",
+            "text": "## 10. Weinhaus am Senat\n\n![Weinhaus am Senat](assets/wege/01_10.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★☆☆**\n\nGute Weine, gepflegte Tische und eine Kundschaft, die gern so tut, als sei jedes Gespräch zufällig anwesend. Man zahlt auch für die Aussicht auf wichtige Leute, selbst wenn diese gerade über Wein reden, als hätten sie ihn erfunden.\n\n**Kommentar aus dem Gästebuch:** „Drei Sterne. Der Wein war besser als die Debatte am Nebentisch. Das ist keine hohe Hürde.“"
+          },
+          {
+            "id": "p13",
+            "text": "## 11. Haus der Abschriften\n\n![Haus der Abschriften](assets/wege/01_11.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nSchreiber fertigen hier Abschriften, Briefe und sauber gesetzte Urkunden an. Die Arbeit ist genau und die Tinte hält. Wer mit einem wichtigen Dokument kommt, sollte vorher überlegen, wie man den eigenen Namen schreibt.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Mein Brief kam fehlerfrei an. Leider auch bei der Person, an die ich ihn ausdrücklich nicht schicken wollte.“"
+          },
+          {
+            "id": "p14",
+            "text": "## Ein Rundgang für einen langen Tag\n\nBeginne am Badehaus, wenn die Reise noch an den Stiefeln klebt. Gehe danach zum Hospital und zur Hilfsstation. Zur Mittagszeit liegt die Armenspeisung nahe. Am Nachmittag lohnen sich Bibliothek und Klosterschule. Wer den Tag mit einer ordentlichen Mahlzeit beenden möchte, kann die Klosterbrauerei wählen; wer lieber Gespräche sammelt, nimmt das Weinhaus am Senat.\n\nDie Pilgerherberge und das Hospiz sind keine Sehenswürdigkeiten, sondern Orte, die man hoffentlich nicht dringend braucht und im nötigen Augenblick froh ist zu finden."
+          },
+          {
+            "id": "p15",
+            "text": "## Das Urteil des Reisenden\n\nDas Kirchenviertel ist zugleich Zuflucht, Arbeitsplatz, Schule und Bühne. Hier findet man Hilfe, wenn man sie braucht, und Regeln, wenn man glaubte, gerade keine zu brauchen. Es ist ein gutes Viertel für den Tag. Für die Nacht ist es ein gutes Viertel für alle, die wissen, welche Türen öffentlich sind.\n\n**Gesamtwertung: ★★★★☆**\n\n*„Ein Ort, an dem man seine Seele ordnen kann. Für die Stiefel gibt es das Badehaus.“*"
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-wege-und-orte-valcrestis.02-kronhuegel",
+        "name": "Wege und Orte Valcrestis II – Kronhügel",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Wege und Orte Valcrestis II – Kronhügel\n\n*Gold, Wappen und höfliche Umwege*\n\n*Ein Reiseband von Jorven Trittmaß über den Kronhügel: mit ehrlichen Sternen, knappen Wegtipps und Kommentaren aus einem Gästebuch, dessen Schreiber offenbar alle noch leben.*"
+          },
+          {
+            "id": "p02",
+            "text": "## Ein Wort vorweg\n\nDer Kronhügel ist ein Viertel, in dem selbst ein Spaziergang manchmal wie eine Audienz beginnt. Zwischen Toren, Gärten und hohen Fassaden wird viel bewundert und noch mehr so getan, als habe man schon immer gewusst, wo man hinmuss.\n\n**Bewertungsskala:** ★★★★★ ausgezeichnet · ★★★★☆ empfehlenswert · ★★★☆☆ brauchbar, aber mit Eigenheiten · ★★☆☆☆ nur mit gutem Grund · ★☆☆☆☆ einmal genügt."
+          },
+          {
+            "id": "p03",
+            "text": "## 1. Schloss Valcrest\n\n![Schloss Valcrest](assets/wege/02_01.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nDie mächtige Silhouette ist schon von weitem eindrucksvoll; im Inneren führen lange Gänge zu Sälen, deren Namen man besser vor dem Besuch übt.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich habe das Schloss gesehen. Das Schloss hat mich vermutlich auch gesehen.“"
+          },
+          {
+            "id": "p04",
+            "text": "## 2. Königstor\n\n![Königstor](assets/wege/02_02.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin würdiger Eingang zum Bezirk, an dem Wachen, Kutschen und Besucher in einem erstaunlich höflichen Durcheinander aneinander vorbeikommen.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Das Tor war offen. Die Schlange davor war es nicht.“"
+          },
+          {
+            "id": "p05",
+            "text": "## 3. Theater der Krone\n\n![Theater der Krone](assets/wege/02_03.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nPrunkvolle Aufführungen, gute Sicht und ein Publikum, das selbst beim Husten klingt, als gehöre es zur Besetzung.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Der Vorhang fiel. Drei Adlige standen auf, als wäre das ebenfalls Teil des Stücks.“"
+          },
+          {
+            "id": "p06",
+            "text": "## 4. Turnierplatz\n\n![Turnierplatz](assets/wege/02_04.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin weiter Platz für Wettkämpfe und öffentliche Schaustücke. Bei großen Veranstaltungen ist die Stimmung ausgezeichnet und der Rückweg eine Prüfung der Geduld.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Die Ritter waren schnell. Der Würstchenstand war schneller ausverkauft.“"
+          },
+          {
+            "id": "p07",
+            "text": "## 5. Königliches Museum\n\n![Königliches Museum](assets/wege/02_05.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nKronen, Karten und alte Siegel liegen hier so sorgfältig ausgestellt, dass sogar ein staubiges Schwert plötzlich nach Staatsangelegenheit aussieht.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich kam wegen einer Rüstung und blieb wegen der Geschichten daneben.“"
+          },
+          {
+            "id": "p08",
+            "text": "## 6. Weinstube Zur Silbernen Lanze\n\n![Weinstube Zur Silbernen Lanze](assets/wege/02_06.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin gepflegter Ausschank mit ruhigen Tischen und einem Publikum, das jede Anekdote mit einem passenden Wappen zu versehen weiß.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Der Wein war gut. Der Stammbaum am Nebentisch war länger.“"
+          },
+          {
+            "id": "p09",
+            "text": "## 7. Königliche Stallungen\n\n![Königliche Stallungen](assets/wege/02_07.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nSaubere Stände und gut versorgte Tiere. Die Stallmeister kennen jedes Pferd beim Namen und manchen Besucher nur am Geräusch seiner Stiefel.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Das Pferd war freundlicher als sein Besitzer.“"
+          },
+          {
+            "id": "p10",
+            "text": "## 8. Aussichtspunkt der Krone\n\n![Aussichtspunkt der Krone](assets/wege/02_08.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nVon hier wirkt Valcrest beinahe übersichtlich. Die Aussicht ist besonders schön, wenn der Wind die Stadtglocken heraufträgt.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Zum ersten Mal verstand ich, warum die Karte so viele Falten hat.“"
+          },
+          {
+            "id": "p11",
+            "text": "## 9. Rosengarten\n\n![Rosengarten](assets/wege/02_09.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nGepflegte Wege und duftende Beete bieten eine seltene Pause vom höfischen Betrieb. Die Bänke sind begehrt, vor allem von Menschen, die so tun, als warteten sie nicht.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Die Rosen waren wunderschön. Der Gärtner bemerkte mein Pflücken sofort.“"
+          },
+          {
+            "id": "p12",
+            "text": "## 10. Pavillon der Masken\n\n![Pavillon der Masken](assets/wege/02_10.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★☆☆**\n\nEin eleganter Ort für Empfänge und stille Gespräche. Wer gern weiß, mit wem er spricht, sollte auf die Stimme achten und nicht auf das Gesicht.\n\n**Kommentar aus dem Gästebuch:** „Drei Sterne. Ich erkannte niemanden. Offenbar war ich der einzige.“"
+          },
+          {
+            "id": "p13",
+            "text": "## Ein Rundgang für einen Tag\n\nBeginne am Schloss Valcrest und lass dir Zeit für die Wege dazwischen. Am Vormittag lohnen sich die stilleren Orte; am Nachmittag sind die geschäftigen Häuser am lebendigsten. Hebe dir den Pavillon der Masken für den Schluss auf, wenn die Füße noch mitspielen."
+          },
+          {
+            "id": "p14",
+            "text": "## Das Urteil des Reisenden\n\nDer Kronhügel ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Menschen und nicht nur auf die Fassaden achtet, findet hier mehr als die zehn Einträge dieses Bandes.\n\n**Gesamtwertung: ★★★★☆**\n\n*„Gute Orte erkennt man daran, dass man später noch weiß, wer einem dort geholfen hat.“*"
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-wege-und-orte-valcrestis.03-arkanum",
+        "name": "Wege und Orte Valcrestis III – Arkanum",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Wege und Orte Valcrestis III – Arkanum\n\n*Zwischen Sternwarte und Zauberkessel*\n\n*Ein Reiseband von Jorven Trittmaß über das Arkanum: mit ehrlichen Sternen, knappen Wegtipps und Kommentaren aus einem Gästebuch, dessen Schreiber offenbar alle noch leben.*"
+          },
+          {
+            "id": "p02",
+            "text": "## Ein Wort vorweg\n\nIm Arkanum stehen Türen offen, hinter denen die Wirklichkeit manchmal kurz um Erlaubnis bittet. Es riecht nach Papier, Kreide und dem gelegentlichen Versuch, einen Kessel nicht überkochen zu lassen.\n\n**Bewertungsskala:** ★★★★★ ausgezeichnet · ★★★★☆ empfehlenswert · ★★★☆☆ brauchbar, aber mit Eigenheiten · ★★☆☆☆ nur mit gutem Grund · ★☆☆☆☆ einmal genügt."
+          },
+          {
+            "id": "p03",
+            "text": "## 1. See der sieben Siegel\n\n![See der sieben Siegel](assets/wege/03_01.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nRuhiges Wasser und sieben alte Zeichen machen den See zu einem der stillsten Orte der Akademie. Wer lange hinsieht, sollte trotzdem nicht jede Spiegelung für eine Einladung halten.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Das Wasser war still. Mein Notizbuch danach nicht mehr.“"
+          },
+          {
+            "id": "p04",
+            "text": "## 2. Magierakademie\n\n![Magierakademie](assets/wege/03_02.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nDie Akademie ist ein eigener Kosmos aus Hörsälen, Höfen und hastig getragenen Büchern. Ein guter Ort zum Lernen, sofern man den richtigen Eingang findet.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich kam zu spät und lernte trotzdem etwas: Der Stundenplan ist ein Gegner.“"
+          },
+          {
+            "id": "p05",
+            "text": "## 3. Turmbibliothek\n\n![Turmbibliothek](assets/wege/03_03.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nHohe Regale und ein weiter Blick über die Stadt belohnen jeden, der den Aufstieg nicht unterschätzt. Die Bücher sind leichter zu finden als der Rückweg zur Treppe.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich suchte ein schmales Buch und fand drei Stockwerke.“"
+          },
+          {
+            "id": "p06",
+            "text": "## 4. Nachtbibliothek\n\n![Nachtbibliothek](assets/wege/03_04.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nBei gedämpftem Licht wirken selbst nüchterne Forschungsberichte geheimnisvoll. Die Ruhe ist vorbildlich, wenn man nicht gerade selbst das Rascheln verursacht.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Ich flüsterte so leise, dass sogar mein Gedanke mich bat aufzuhören.“"
+          },
+          {
+            "id": "p07",
+            "text": "## 5. Übungsarena\n\n![Übungsarena](assets/wege/03_05.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin großzügiger Platz für kontrollierte Übungen. Die Schutzlinien sind beruhigend; die Warnschilder sind es noch mehr.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Die Übung war sicher. Meine Frisur hat eine andere Meinung.“"
+          },
+          {
+            "id": "p08",
+            "text": "## 6. Duellhof\n\n![Duellhof](assets/wege/03_06.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nHier treffen Können, Stolz und genaue Regeln aufeinander. Zuschauer bleiben am besten hinter den Markierungen, auch wenn sie glauben, die Markierungen seien bloße Vorschläge.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Das Duell dauerte kurz. Die Diskussion über den Punktestand dauerte länger.“"
+          },
+          {
+            "id": "p09",
+            "text": "## 7. Sternwarte\n\n![Sternwarte](assets/wege/03_07.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEin klarer Himmel macht die Sternwarte zum stillen Höhepunkt des Viertels. Selbst wer keine Sternbilder kennt, geht mit dem Gefühl fort, dass die Nacht größer ist als vorher.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich kam wegen der Sterne und vergaß einmal, auf die Uhr zu sehen.“"
+          },
+          {
+            "id": "p10",
+            "text": "## 8. Arcane Nexus\n\n![Arcane Nexus](assets/wege/03_08.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin faszinierender Forschungsort, an dem Zeichen, Tafeln und Verbindungen mit großer Sorgfalt untersucht werden. Besucher sollten Fragen stellen, aber keine Ergebnisse berühren.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Ich verstand nicht alles. Das Gerät offenbar auch nicht, denn es summte nachdenklich.“"
+          },
+          {
+            "id": "p11",
+            "text": "## 9. Mensa der fünf Häuser\n\n![Mensa der fünf Häuser](assets/wege/03_09.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nGute Portionen und eine lebendige Mischung aus Akademiehäusern. Gespräche wechseln hier schneller das Thema als die Schüsseln den Tisch.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Das Essen war solide. Die Debatte um die letzte Pastete war episch.“"
+          },
+          {
+            "id": "p12",
+            "text": "## 10. Schenke Zum Tintenfass\n\n![Schenke Zum Tintenfass](assets/wege/03_10.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★☆☆**\n\nEine praktische Einkehr nahe der Akademie. Die Getränke sind ordentlich und die Gäste tragen meist mehr Papier als Gepäck.\n\n**Kommentar aus dem Gästebuch:** „Drei Sterne. Der Schankraum war voll. Ich bekam trotzdem einen Platz neben einem Stapel Hausarbeiten.“"
+          },
+          {
+            "id": "p13",
+            "text": "## Ein Rundgang für einen Tag\n\nBeginne am See der sieben Siegel und lass dir Zeit für die Wege dazwischen. Am Vormittag lohnen sich die stilleren Orte; am Nachmittag sind die geschäftigen Häuser am lebendigsten. Hebe dir die Schenke Zum Tintenfass für den Schluss auf, wenn die Füße noch mitspielen."
+          },
+          {
+            "id": "p14",
+            "text": "## Das Urteil des Reisenden\n\nDas Arkanum ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Menschen und nicht nur auf die Fassaden achtet, findet hier mehr als die zehn Einträge dieses Bandes.\n\n**Gesamtwertung: ★★★★☆**\n\n*„Gute Orte erkennt man daran, dass man später noch weiß, wer einem dort geholfen hat.“*"
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-wege-und-orte-valcrestis.04-gildenring",
+        "name": "Wege und Orte Valcrestis IV – Gildenring",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Wege und Orte Valcrestis IV – Gildenring\n\n*Marktpreise, Meisterstücke und Handschlag*\n\n*Ein Reiseband von Jorven Trittmaß über den Gildenring: mit ehrlichen Sternen, knappen Wegtipps und Kommentaren aus einem Gästebuch, dessen Schreiber offenbar alle noch leben.*"
+          },
+          {
+            "id": "p02",
+            "text": "## Ein Wort vorweg\n\nIm Gildenring hat fast alles einen Preis, eine Zuständigkeit oder ein Formular. Am schönsten ist der Bezirk, wenn man Zeit zum Schlendern hat und nicht gerade herausfinden muss, welche Gilde für verlorene Gildenschlüssel zuständig ist.\n\n**Bewertungsskala:** ★★★★★ ausgezeichnet · ★★★★☆ empfehlenswert · ★★★☆☆ brauchbar, aber mit Eigenheiten · ★★☆☆☆ nur mit gutem Grund · ★☆☆☆☆ einmal genügt."
+          },
+          {
+            "id": "p03",
+            "text": "## 1. Großer Platz des Handels\n\n![Großer Platz des Handels](assets/wege/04_01.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEin geschäftiger Mittelpunkt, an dem Waren aus vielen Ländern und Meinungen aus noch mehr Ländern zusammenkommen. Am Rand lässt sich gut beobachten, wie Preise entstehen.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich wollte nur eine Schnur kaufen und kam mit drei Angeboten, zwei Ratschlägen und keinem Geld.“"
+          },
+          {
+            "id": "p04",
+            "text": "## 2. Händlergilde\n\n![Händlergilde](assets/wege/04_02.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nHier werden Lieferungen, Verträge und lange Erinnerungen an offene Rechnungen verwaltet. Die Mitarbeitenden sind sachkundig und stellen präzise Fragen.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Mein Antrag war vollständig. Man sagte mir, er sei vollständig falsch.“"
+          },
+          {
+            "id": "p05",
+            "text": "## 3. Abenteurergilde\n\n![Abenteurergilde](assets/wege/04_03.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEin guter Anlaufpunkt für Reisende, die Arbeit, Ausrüstung oder eine glaubwürdige Geschichte suchen. Das Schwarze Brett ist voller Versprechen, deren Kleingedrucktes man lesen sollte.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich fand einen Auftrag und drei Menschen, die ihn schon einmal versucht hatten.“"
+          },
+          {
+            "id": "p06",
+            "text": "## 4. Alchemistengilde\n\n![Alchemistengilde](assets/wege/04_04.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nGläser, Mörser und vorsichtige Hinweise prägen diesen Bezirksteil. Der Duft ist unverwechselbar und bleibt länger an einem als die Erinnerung an den Einkauf.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Die Salbe half. Mein Mantel riecht noch immer nach dem Experiment daneben.“"
+          },
+          {
+            "id": "p07",
+            "text": "## 5. Schmiedegilde\n\n![Schmiedegilde](assets/wege/04_05.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nHämmer, Werkbänke und erfahrene Hände machen die Schmiedegilde zu einem der eindrucksvollsten Orte des Ringes. Vor einem Auftrag lohnt es sich, die gewünschte Klinge genau zu beschreiben.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich bat um etwas Leichtes. Der Schmied fragte: leicht zu tragen oder leicht zu erklären?“"
+          },
+          {
+            "id": "p08",
+            "text": "## 6. Große Handelsbörse\n\n![Große Handelsbörse](assets/wege/04_06.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin präziser Ort für große Geschäfte und kleine Nerven. Wer nicht handeln möchte, kann hier immerhin beobachten, wie Menschen mit ernster Miene über Säcke und Zahlen sprechen.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Ich verstand den Handel nicht, aber alle wirkten, als hätte ich gerade zugestimmt.“"
+          },
+          {
+            "id": "p09",
+            "text": "## 7. Gasse der Buchhändler\n\n![Gasse der Buchhändler](assets/wege/04_07.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nGebrauchte Chroniken, neue Lehrwerke und seltene Titel stehen dicht nebeneinander. Ein Besuch von fünf Minuten wird leicht zu einer Stunde, wenn man „nur kurz blättert“.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich kaufte kein Buch. Ich trug am Ende vier nach draußen.“"
+          },
+          {
+            "id": "p10",
+            "text": "## 8. Auktionshaus der Kuriositäten\n\n![Auktionshaus der Kuriositäten](assets/wege/04_08.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin guter Ort für überraschende Funde und überraschend selbstbewusste Beschreibungen. Die Gegenstände sind interessant; die Gebote manchmal noch interessanter.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Das Stück war selten. Der Preis war einzigartig.“"
+          },
+          {
+            "id": "p11",
+            "text": "## 9. Gasthaus zur Goldenen Waage\n\n![Gasthaus zur Goldenen Waage](assets/wege/04_09.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nSolide Küche und viele Gesprächspartner, die behaupten, nur wegen des Essens hier zu sein. Die Tagesgerichte sind verlässlicher als die Tischgeschichten.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Das Brot war frisch. Die Geschichte vom Drachen wurde zum dritten Mal erzählt.“"
+          },
+          {
+            "id": "p12",
+            "text": "## 10. Haus der Kartografen\n\n![Haus der Kartografen](assets/wege/04_10.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nKartenmacher und Vermesser bewahren hier Wissen über Wege, Grenzen und die Stellen, an denen ältere Karten optimistisch werden. Ein stiller Ort für große Entdeckungen.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich fand meine Straße. Sie lag genau dort, wo die Karte sagte.“"
+          },
+          {
+            "id": "p13",
+            "text": "## Ein Rundgang für einen Tag\n\nBeginne am Großen Platz des Handels und lass dir Zeit für die Wege dazwischen. Am Vormittag lohnen sich die stilleren Orte; am Nachmittag sind die geschäftigen Häuser am lebendigsten. Hebe dir das Haus der Kartografen für den Schluss auf, wenn die Füße noch mitspielen."
+          },
+          {
+            "id": "p14",
+            "text": "## Das Urteil des Reisenden\n\nDer Gildenring ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Menschen und nicht nur auf die Fassaden achtet, findet hier mehr als die zehn Einträge dieses Bandes.\n\n**Gesamtwertung: ★★★★☆**\n\n*„Gute Orte erkennt man daran, dass man später noch weiß, wer einem dort geholfen hat.“*"
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-wege-und-orte-valcrestis.05-messing",
+        "name": "Wege und Orte Valcrestis V – Messingviertel",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Wege und Orte Valcrestis V – Messingviertel\n\n*Zahnräder, Rauch und gute Arbeit*\n\n*Ein Reiseband von Jorven Trittmaß über das Messingviertel: mit ehrlichen Sternen, knappen Wegtipps und Kommentaren aus einem Gästebuch, dessen Schreiber offenbar alle noch leben.*"
+          },
+          {
+            "id": "p02",
+            "text": "## Ein Wort vorweg\n\nDas Messingviertel schläft selten. Räder drehen, Hämmer fallen, Druckpressen rattern und irgendwo erklärt jemand, dass dieses Geräusch völlig normal sei. Es ist ein Ort der Erfindung und der Menschen, die sie reparieren.\n\n**Bewertungsskala:** ★★★★★ ausgezeichnet · ★★★★☆ empfehlenswert · ★★★☆☆ brauchbar, aber mit Eigenheiten · ★★☆☆☆ nur mit gutem Grund · ★☆☆☆☆ einmal genügt."
+          },
+          {
+            "id": "p03",
+            "text": "## 1. Zahnradbörse\n\n![Zahnradbörse](assets/wege/05_01.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nAn der Börse wechseln Zahnräder, Werkteile und Fachmeinungen rasch den Besitzer. Die Preise sind transparent, sofern man die Maßeinheiten versteht.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich kaufte ein Zahnrad und bekam gratis eine Vorlesung über dessen Großvater.“"
+          },
+          {
+            "id": "p04",
+            "text": "## 2. Branns Esse\n\n![Branns Esse](assets/wege/05_02.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nDas Schmiedefeuer ist heiß, die Arbeit präzise und die Werkstatt gut organisiert. Besucher sollten Abstand halten und Werkstücke nicht mit bloßen Händen prüfen.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ein Hufeisen wurde schneller fertig als mein Versuch, nicht im Weg zu stehen.“"
+          },
+          {
+            "id": "p05",
+            "text": "## 3. Hextech-Werkstätten\n\n![Hextech-Werkstätten](assets/wege/05_03.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nHier treffen Handwerk und Magie auf eine Weise zusammen, die selbst erfahrene Reisende staunen lässt. Die Werkstätten wirken geordnet, bis ein Prototyp beschließt, anders zu sein.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Der Apparat funktionierte. Nur die Tür musste danach gesucht werden.“"
+          },
+          {
+            "id": "p06",
+            "text": "## 4. Druckerei der Kronstädter Zeitung\n\n![Druckerei der Kronstädter Zeitung](assets/wege/05_04.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nSchnelle Pressen und geschickte Setzer machen die Druckerei zu einem lebhaften Ort. Fehler werden hier meist entdeckt, bevor sie in hundert Exemplaren auftauchen.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Meine Anzeige war pünktlich. Die Schreibweise meines Namens war es nicht.“"
+          },
+          {
+            "id": "p07",
+            "text": "## 5. Schusswaffenmanufakturen\n\n![Schusswaffenmanufakturen](assets/wege/05_05.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nFachkundige Arbeit und sorgfältige Sicherheitsregeln prägen die Manufakturen. Wer nur schauen möchte, sollte deutlich sagen, dass die Hände in den Taschen bleiben.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Die Führung war lehrreich. Der Meister bemerkte, dass ich jedes Schild gelesen hatte.“"
+          },
+          {
+            "id": "p08",
+            "text": "## 6. Unfallstation der Messinggilde\n\n![Unfallstation der Messinggilde](assets/wege/05_06.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEine wichtige Anlaufstelle mit klaren Abläufen und erfahrenem Personal. Hier wird wenig gefragt, wie der Unfall hätte vermieden werden können, bis die Behandlung abgeschlossen ist.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Sie versorgten meine Hand und gaben mir danach genau einen Blick.“"
+          },
+          {
+            "id": "p09",
+            "text": "## 7. Werkstatt der Prothesenmacher\n\n![Werkstatt der Prothesenmacher](assets/wege/05_07.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nSorgfältige Anpassungen und geduldige Beratung machen diesen Ort bemerkenswert. Die Arbeit ist technisch anspruchsvoll und zugleich sehr persönlich.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Die neue Hand passte sofort. Meine alte Handschrift blieb leider.“"
+          },
+          {
+            "id": "p10",
+            "text": "## 8. Haus der Erfinder\n\n![Haus der Erfinder](assets/wege/05_08.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nSkizzen, Modelle und kühne Ideen füllen die Räume. Manche Erfindung wirkt fertig; manche wirkt, als sei sie gerade erst mit ihrem Erfinder einig geworden.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Ich sah eine Maschine, die Kaffee kochte. Sie wollte zuerst meinen Namen wissen.“"
+          },
+          {
+            "id": "p11",
+            "text": "## 9. Gilde der Uhrmacher\n\n![Gilde der Uhrmacher](assets/wege/05_09.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEin ruhigeres Haus als die großen Werkstätten, doch jedes Ticken erinnert daran, wie viel Können in kleinen Rädern steckt. Die Meister nehmen sich Zeit, wenn man selbst welche mitbringt.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Meine Uhr ging wieder. Ich ging danach trotzdem zu spät.“"
+          },
+          {
+            "id": "p12",
+            "text": "## 10. Schrottkathedrale\n\n**★★★★☆**\n\nEin eindrucksvoller Ort, an dem ausgediente Maschinen zu einem monumentalen Zeugnis vergangener Arbeit werden. Die Stille zwischen den Metallbögen ist beinahe heilig.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Die Kathedrale war wunderschön. Ein loses Rohr klang wie ein sehr müder Chor.“"
+          },
+          {
+            "id": "p13",
+            "text": "## Ein Rundgang für einen Tag\n\nBeginne an der Zahnradbörse und lass dir Zeit für die Wege dazwischen. Am Vormittag lohnen sich die stilleren Orte; am Nachmittag sind die geschäftigen Häuser am lebendigsten. Hebe dir die Schrottkathedrale für den Schluss auf, wenn die Füße noch mitspielen."
+          },
+          {
+            "id": "p14",
+            "text": "## Das Urteil des Reisenden\n\nDas Messingviertel ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Menschen und nicht nur auf die Fassaden achtet, findet hier mehr als die zehn Einträge dieses Bandes.\n\n**Gesamtwertung: ★★★★☆**\n\n*„Gute Orte erkennt man daran, dass man später noch weiß, wer einem dort geholfen hat.“*"
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-wege-und-orte-valcrestis.06-steinbezirk",
+        "name": "Wege und Orte Valcrestis VI – Steinbezirk",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Wege und Orte Valcrestis VI – Steinbezirk\n\n*Der Alltag hat vier Brunnen*\n\n*Ein Reiseband von Jorven Trittmaß über den Steinbezirk: mit ehrlichen Sternen, knappen Wegtipps und Kommentaren aus einem Gästebuch, dessen Schreiber offenbar alle noch leben.*"
+          },
+          {
+            "id": "p02",
+            "text": "## Ein Wort vorweg\n\nIm Steinbezirk wohnen, arbeiten und streiten die meisten Menschen der Stadt. Hier findet man frisches Brot, einen Hufschmied und fast immer jemanden, der weiß, welcher Brunnen gerade gereinigt wird.\n\n**Bewertungsskala:** ★★★★★ ausgezeichnet · ★★★★☆ empfehlenswert · ★★★☆☆ brauchbar, aber mit Eigenheiten · ★★☆☆☆ nur mit gutem Grund · ★☆☆☆☆ einmal genügt."
+          },
+          {
+            "id": "p03",
+            "text": "## 1. Gasthaus zum Steinkrug\n\n![Gasthaus zum Steinkrug](assets/wege/06_01.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEin verlässliches Haus mit kräftigem Essen und einem warmen Schankraum. Die Gäste sind bunt gemischt und die Bänke schon vor dem Abend gut besetzt.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich bat um einen ruhigen Tisch. Man setzte mich zu einem Barden.“"
+          },
+          {
+            "id": "p04",
+            "text": "## 2. Wochenmarkt\n\n![Wochenmarkt](assets/wege/06_02.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nDer Markt bietet Gemüse, Stoffe, Werkzeuge und Neuigkeiten. Wer geschickt einkauft, spart Münzen; wer gut zuhört, spart einen zweiten Weg.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich kam wegen Äpfeln und ging mit einem Rezept, einer Adresse und Äpfeln.“"
+          },
+          {
+            "id": "p05",
+            "text": "## 3. Bäckerviertel\n\n![Bäckerviertel](assets/wege/06_03.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nDer Duft ist überzeugend genug, um Reisende von der Hauptstraße abzubringen. Die besten Laibe sind früh ausverkauft, während die Ausreden der Spätaufsteher den ganzen Tag frisch bleiben.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Das Brot war warm. Meine Entscheidung, noch eines mitzunehmen, war wärmer.“"
+          },
+          {
+            "id": "p06",
+            "text": "## 4. Handwerkerhöfe\n\n![Handwerkerhöfe](assets/wege/06_04.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nMehrere Werkstätten liegen hier dicht beieinander. Man kann Reparaturen erledigen, ohne die halbe Stadt zu durchqueren, solange man die richtige Tür erkennt.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Drei Handwerker halfen mir. Der vierte half mir zu verstehen, warum ich den ersten gebraucht hatte.“"
+          },
+          {
+            "id": "p07",
+            "text": "## 5. Alte Stadtmühle\n\n![Alte Stadtmühle](assets/wege/06_05.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin kräftiges Rad und erfahrene Müller halten die Arbeit am Laufen. Das Gebäude ist ein Stück Stadtgeschichte, das noch immer Mehl statt Eintrittskarten produziert.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Das Mehl war fein. Der Mühlstaub fand jede Falte meines Mantels.“"
+          },
+          {
+            "id": "p08",
+            "text": "## 6. Apotheke am Vierbrunnenplatz\n\n![Apotheke am Vierbrunnenplatz](assets/wege/06_06.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nGut sortierte Heilmittel und klare Auskünfte machen die Apotheke zu einer geschätzten Adresse. Wer seine Beschwerden präzise beschreibt, bekommt meist auch eine präzise Antwort.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich sagte ‚ein wenig müde‘. Man gab mir Kräuter und einen freien Abend.“"
+          },
+          {
+            "id": "p09",
+            "text": "## 7. Haus der Hebammen\n\n![Haus der Hebammen](assets/wege/06_07.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEin sorgsam geführtes Haus, das Familien mit Erfahrung und ruhiger Hand begleitet. Die Atmosphäre ist warm und praktisch zugleich.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Niemand versprach Wunder. Alle wussten genau, was zu tun war.“"
+          },
+          {
+            "id": "p10",
+            "text": "## 8. Badehaus zum warmen Stein\n\n![Badehaus zum warmen Stein](assets/wege/06_08.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nWarme Becken und einfache Ruheplätze machen das Badehaus zu einer beliebten Pause. Zu Stoßzeiten sollte man mit Gesprächen über Rücken, Wetter und schlechte Stiefel rechnen.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Das Wasser war warm. Die Ratschläge über meinen Rücken waren wärmer.“"
+          },
+          {
+            "id": "p11",
+            "text": "## 9. Öffentliche Bibliothek\n\n![Öffentliche Bibliothek](assets/wege/06_09.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEin nützlicher Lesesaal für Bürger, Lehrlinge und jeden, der eine Frage lieber nachschlägt als laut zu stellen. Die Ordnung ist erstaunlich gut, solange man das Buch zurückbringt.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich lieh ein Buch über Stadtgeschichte und lernte, wer meine Bank gestiftet hatte.“"
+          },
+          {
+            "id": "p12",
+            "text": "## 10. Jahrmarktplatz\n\n**★★★★☆**\n\nWenn der Jahrmarkt kommt, füllen Musik, Stände und Vorführungen den Platz. Ohne Fest ist er groß genug, um zu vergessen, wie viele Menschen sich später darauf drängen.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Die Vorstellung war kurz. Die Suche nach meinem Stand dauerte den ganzen Nachmittag.“"
+          },
+          {
+            "id": "p13",
+            "text": "## Ein Rundgang für einen Tag\n\nBeginne am Gasthaus zum Steinkrug und lass dir Zeit für die Wege dazwischen. Am Vormittag lohnen sich die stilleren Orte; am Nachmittag sind die geschäftigen Häuser am lebendigsten. Hebe dir den Jahrmarktplatz für den Schluss auf, wenn die Füße noch mitspielen."
+          },
+          {
+            "id": "p14",
+            "text": "## Das Urteil des Reisenden\n\nDer Steinbezirk ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Menschen und nicht nur auf die Fassaden achtet, findet hier mehr als die zehn Einträge dieses Bandes.\n\n**Gesamtwertung: ★★★★☆**\n\n*„Gute Orte erkennt man daran, dass man später noch weiß, wer einem dort geholfen hat.“*"
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-wege-und-orte-valcrestis.07-hafen",
+        "name": "Wege und Orte Valcrestis VII – Hafenviertel",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Wege und Orte Valcrestis VII – Hafenviertel\n\n*Salz, Seile und Gerüchte*\n\n*Ein Reiseband von Jorven Trittmaß über das Hafenviertel: mit ehrlichen Sternen, knappen Wegtipps und Kommentaren aus einem Gästebuch, dessen Schreiber offenbar alle noch leben.*"
+          },
+          {
+            "id": "p02",
+            "text": "## Ein Wort vorweg\n\nIm Hafen kommt fast alles an: Schiffe, Waren, Menschen und Geschichten, die auf dem Weg hierher schon zweimal den Namen gewechselt haben. Der Wind ist frisch, die Wege sind geschäftig und die Abfahrtszeiten eher Vorschläge.\n\n**Bewertungsskala:** ★★★★★ ausgezeichnet · ★★★★☆ empfehlenswert · ★★★☆☆ brauchbar, aber mit Eigenheiten · ★★☆☆☆ nur mit gutem Grund · ★☆☆☆☆ einmal genügt."
+          },
+          {
+            "id": "p03",
+            "text": "## 1. Hafendocks\n\n![Hafendocks](assets/wege/07_01.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nDie Docks sind das geschäftige Herz des Hafens. Kräne, Taue und Rufe verbinden hier viele kleine Handgriffe zu einer beeindruckenden Bewegung.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ein Schiff legte an, drei Karren fuhren los und ich stand plötzlich im Weg.“"
+          },
+          {
+            "id": "p04",
+            "text": "## 2. Fischmarkt\n\n![Fischmarkt](assets/wege/07_02.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nFrischer Fang, laute Händler und ein Geruch, der sich nicht um die Meinung von Besuchern kümmert. Früh kommen lohnt sich, besonders wenn man Auswahl statt Ausrede möchte.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Der Fisch war frisch. Mein Mantel roch bis zum Abend nach dem Beweis.“"
+          },
+          {
+            "id": "p05",
+            "text": "## 3. Gewürzmarkt\n\n![Gewürzmarkt](assets/wege/07_03.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nFarben und Aromen aus vielen Ländern liegen dicht beieinander. Händler erzählen gern, woher ihre Ware kommt; manche Geschichten sind fast so scharf wie der Pfeffer.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich kaufte eine Prise. Der Verkäufer erklärte mir eine Weltreise.“"
+          },
+          {
+            "id": "p06",
+            "text": "## 4. Werft der drei Masten\n\n![Werft der drei Masten](assets/wege/07_04.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nHier wachsen Schiffe aus Holz, Eisen und Geduld. Die Werft ist besonders eindrucksvoll, wenn man die Größe eines neuen Rumpfes neben einem gewöhnlichen Menschen sieht.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Das Schiff war noch nicht fertig und hatte schon mehr Platz als mein Haus.“"
+          },
+          {
+            "id": "p07",
+            "text": "## 5. Haus der Schiffbrüchigen\n\n![Haus der Schiffbrüchigen](assets/wege/07_05.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEin warmer Ort für Menschen, die das Meer anders zurückgebracht hat, als es sie nahm. Die Hilfe ist still, verlässlich und frei von großen Reden.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich kam, um zu spenden. Ich ging mit dem Gefühl, selbst etwas bekommen zu haben.“"
+          },
+          {
+            "id": "p08",
+            "text": "## 6. Wundarzt am Kai\n\n![Wundarzt am Kai](assets/wege/07_06.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEine praktische Adresse für Verletzungen, die auf See oder beim Tragen schwerer Kisten entstehen. Der Wundarzt arbeitet schnell und fragt erst danach, ob man die Kiste wirklich allein tragen wollte.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Die Naht war sauber. Der Vortrag über Hebetechnik auch.“"
+          },
+          {
+            "id": "p09",
+            "text": "## 7. Badehaus der Gezeiten\n\n![Badehaus der Gezeiten](assets/wege/07_07.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin salziger, belebender Ort für Seeleute und Reisende. Das Wasser ist angenehm, auch wenn die Gespräche manchmal nach Sturm klingen.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Ich entspannte mich. Bis jemand die Dünung mit den Beckenwellen verglich.“"
+          },
+          {
+            "id": "p10",
+            "text": "## 8. Arena\n\n![Arena](assets/wege/07_08.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nDie Hafenarena zieht ein aufmerksames Publikum an. Die Kämpfe sind laut, die Regeln deutlich angeschlagen und die Zuschauer überraschend gute Kenner der Ausrüstung.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Ich jubelte für den Falschen und bekam danach eine sehr gründliche Erklärung.“"
+          },
+          {
+            "id": "p11",
+            "text": "## 9. Alter Leuchtturm\n\n![Alter Leuchtturm](assets/wege/07_09.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEin stiller Aussichtspunkt über den Docks und dem offenen Wasser. Der Weg hinauf ist lang, doch die Aussicht macht es schwer, sich über die Stufen zu beschweren.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Oben war es windig. Meine Karte flog schneller als mein Mut.“"
+          },
+          {
+            "id": "p12",
+            "text": "## 10. Kartenhaus der Kapitäne\n\n![Kartenhaus der Kapitäne](assets/wege/07_10.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nSeekarten, Küstenlinien und Logbücher erzählen von Orten, die viele nie betreten werden. Die Kapitäne dort korrigieren großzügig, wenn man das Meer „eine große Straße“ nennt.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich fragte nach dem kürzesten Weg. Man antwortete: ‚Für welches Wetter?‘“"
+          },
+          {
+            "id": "p13",
+            "text": "## Ein Rundgang für einen Tag\n\nBeginne an den Hafendocks und lass dir Zeit für die Wege dazwischen. Am Vormittag lohnen sich die stilleren Orte; am Nachmittag sind die geschäftigen Häuser am lebendigsten. Hebe dir das Kartenhaus der Kapitäne für den Schluss auf, wenn die Füße noch mitspielen."
+          },
+          {
+            "id": "p14",
+            "text": "## Das Urteil des Reisenden\n\nDas Hafenviertel ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Menschen und nicht nur auf die Fassaden achtet, findet hier mehr als die zehn Einträge dieses Bandes.\n\n**Gesamtwertung: ★★★★☆**\n\n*„Gute Orte erkennt man daran, dass man später noch weiß, wer einem dort geholfen hat.“*"
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-wege-und-orte-valcrestis.08-hain",
+        "name": "Wege und Orte Valcrestis VIII – Hain",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Wege und Orte Valcrestis VIII – Hain\n\n*Pfade zwischen Wurzeln und alten Schwüren*\n\n*Ein Reiseband von Jorven Trittmaß über den Hain: mit ehrlichen Sternen, knappen Wegtipps und Kommentaren aus einem Gästebuch, dessen Schreiber offenbar alle noch leben.*"
+          },
+          {
+            "id": "p02",
+            "text": "## Ein Wort vorweg\n\nDer Hain beginnt dort, wo die Stadt leiser wird. Wege winden sich zwischen Wurzeln, Gärten und alten Zeichen; selbst die Vögel scheinen zu wissen, wann ein Besucher besser stehen bleibt.\n\n**Bewertungsskala:** ★★★★★ ausgezeichnet · ★★★★☆ empfehlenswert · ★★★☆☆ brauchbar, aber mit Eigenheiten · ★★☆☆☆ nur mit gutem Grund · ★☆☆☆☆ einmal genügt."
+          },
+          {
+            "id": "p03",
+            "text": "## 1. Hainpforte\n\n![Hainpforte](assets/wege/08_01.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin freundlicher Übergang zwischen Stadt und Grün. Wer hier eine Karte zückt, erhält oft einen Wegweiser und manchmal einen Hinweis, dass der Pfad selbst schon deutlich genug sei.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Ich nahm den linken Weg. Der rechte war offenbar für Leute mit besserem Orientierungssinn.“"
+          },
+          {
+            "id": "p04",
+            "text": "## 2. Heiliger Hain\n\n![Heiliger Hain](assets/wege/08_02.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nAlte Bäume und stille Lichtungen geben diesem Ort eine besondere Ruhe. Besucher sollten langsam gehen und nichts mitnehmen, was nicht ausdrücklich angeboten wird.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich setzte mich unter einen Baum und hörte endlich auf, meinen nächsten Schritt zu planen.“"
+          },
+          {
+            "id": "p05",
+            "text": "## 3. Druidenkreis\n\n![Druidenkreis](assets/wege/08_03.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nDer Kreis ist ein Ort des Austauschs mit der Natur und der Gemeinschaft. Die Gespräche wirken schlicht, bis man bemerkt, wie lange alle schon über dieselbe Wurzel nachdenken.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Die Antwort kam spät. Die Frage war inzwischen besser geworden.“"
+          },
+          {
+            "id": "p06",
+            "text": "## 4. Baum der ersten Wurzeln\n\n![Baum der ersten Wurzeln](assets/wege/08_04.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEin eindrucksvoller alter Baum, dessen Wurzeln sich wie ein eigenes Wegenetz durch die Erde ziehen. Er ist ein guter Ort zum Innehalten und ein schlechter Ort für hastige Abkürzungen.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich ging um den Stamm herum und kam mit weniger Eile zurück.“"
+          },
+          {
+            "id": "p07",
+            "text": "## 5. Bienenhain\n\n![Bienenhain](assets/wege/08_05.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nSummende Arbeit und blühende Bäume machen den Bienenhain lebendig. Wer ruhig bleibt, kann die Tiere beobachten; wer nach ihnen schlägt, lernt rasch, dass sie besser organisiert sind.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Der Honig war wunderbar. Die Bienen hielten meine Begeisterung für verdächtig.“"
+          },
+          {
+            "id": "p08",
+            "text": "## 6. Garten der Jahreszeiten\n\n![Garten der Jahreszeiten](assets/wege/08_06.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEin sorgfältig gestalteter Garten, dessen Beete und Farben den Lauf des Jahres sichtbar machen. Es lohnt sich, mehr als einmal zu kommen.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich war im Frühling hier und beschloss, den Sommer ebenfalls zu prüfen.“"
+          },
+          {
+            "id": "p09",
+            "text": "## 7. Mondlichtteich\n\n![Mondlichtteich](assets/wege/08_07.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nBei Abendlicht spiegelt der Teich Himmel und Zweige fast vollkommen. Tagsüber ist er freundlich; in der Dämmerung wird er zu einem Ort, an dem man automatisch leiser spricht.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Ich wollte ein Bild machen. Das Bild wollte lieber Wasser bleiben.“"
+          },
+          {
+            "id": "p10",
+            "text": "## 8. Wildtierzuflucht\n\n![Wildtierzuflucht](assets/wege/08_08.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEin geschützter Ort für verletzte und heimische Tiere. Die Wildhüter erklären geduldig, warum Abstand ebenfalls eine Form der Fürsorge ist.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich sah ein scheues Tier. Es sah mich nicht als Sehenswürdigkeit an.“"
+          },
+          {
+            "id": "p11",
+            "text": "## 9. Hütte der Kräuterfrau\n\n![Hütte der Kräuterfrau](assets/wege/08_09.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEine kleine, gut geführte Anlaufstelle mit Kräutern, Rat und einem Geruch, der sich nicht entscheiden kann, ob er nach Tee oder Wetter riecht.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Die Mischung half. Welche davon, verriet die Kräuterfrau nicht.“"
+          },
+          {
+            "id": "p12",
+            "text": "## 10. Waldschmiede\n\n![Waldschmiede](assets/wege/08_10.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nDie Schmiede fügt sich in den Hain ein, ohne ihre Arbeit zu verstecken. Holz, Metall und ruhige Handgriffe bestimmen den Klang.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Der Schmied reparierte mein Werkzeug und bat mich, es künftig nicht als Hebel zu benutzen.“"
+          },
+          {
+            "id": "p13",
+            "text": "## Ein Rundgang für einen Tag\n\nBeginne an der Hainpforte und lass dir Zeit für die Wege dazwischen. Am Vormittag lohnen sich die stilleren Orte; am Nachmittag sind die geschäftigen Häuser am lebendigsten. Hebe dir die Waldschmiede für den Schluss auf, wenn die Füße noch mitspielen."
+          },
+          {
+            "id": "p14",
+            "text": "## Das Urteil des Reisenden\n\nDer Hain ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Menschen und nicht nur auf die Fassaden achtet, findet hier mehr als die zehn Einträge dieses Bandes.\n\n**Gesamtwertung: ★★★★☆**\n\n*„Gute Orte erkennt man daran, dass man später noch weiß, wer einem dort geholfen hat.“*"
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-wege-und-orte-valcrestis.09-gosse",
+        "name": "Wege und Orte Valcrestis IX – Gosse",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Wege und Orte Valcrestis IX – Gosse\n\n*Dächer, Brücken und Überleben*\n\n*Ein Reiseband von Jorven Trittmaß über die Gosse: mit ehrlichen Sternen, knappen Wegtipps und Kommentaren aus einem Gästebuch, dessen Schreiber offenbar alle noch leben.*"
+          },
+          {
+            "id": "p02",
+            "text": "## Ein Wort vorweg\n\nDie Gosse ist kein Viertel, das sich auf den ersten Blick erklären lässt. Wege liegen übereinander, Türen tragen keine Schilder und ein guter Rat ist manchmal mehr wert als ein voller Geldbeutel. Dieser Band beschreibt öffentliche Orte und lässt geheime Zufluchten geheim.\n\n**Bewertungsskala:** ★★★★★ ausgezeichnet · ★★★★☆ empfehlenswert · ★★★☆☆ brauchbar, aber mit Eigenheiten · ★★☆☆☆ nur mit gutem Grund · ★☆☆☆☆ einmal genügt."
+          },
+          {
+            "id": "p03",
+            "text": "## 1. Kupferbrücke\n\n![Kupferbrücke](assets/wege/09_01.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nDie Brücke verbindet wichtige Wege und bietet einen guten Blick auf den Verkehr unter ihr. Wer stehen bleibt, sollte darauf achten, dass andere auch noch vorbei müssen.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Gute Aussicht. Drei Leute erklärten mir, ich stünde auf ihrer Seite.“"
+          },
+          {
+            "id": "p04",
+            "text": "## 2. Brückenmarkt\n\n![Brückenmarkt](assets/wege/09_02.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEin lebendiger Markt mit Waren, die anderswo schwer zu finden sind. Händler kennen ihre Kundschaft und bemerken sofort, wenn man nur so tut, als würde man nicht handeln.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich feilschte gut. Der Händler gratulierte mir und nahm trotzdem mehr ein.“"
+          },
+          {
+            "id": "p05",
+            "text": "## 3. Suppenküche der alten Marga\n\n![Suppenküche der alten Marga](assets/wege/09_03.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nWarme Mahlzeiten und ein klarer Blick auf die Bedürfnisse des Viertels machen diesen Ort besonders. Wer helfen möchte, sollte zuerst fragen, was gebraucht wird.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Die Suppe war gut. Marga bemerkte, dass ich zuerst die Schüssel und dann den Raum sah.“"
+          },
+          {
+            "id": "p06",
+            "text": "## 4. Mitternachtsküche\n\n![Mitternachtsküche](assets/wege/09_04.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nWenn andere Küchen schließen, wird hier noch gekocht. Die Auswahl ist klein, die Portionen sind großzügig und die Gäste haben oft sehr lange Tage hinter sich.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Das Essen kam um Mitternacht. Mein Hunger hatte seit zehn Uhr gewartet.“"
+          },
+          {
+            "id": "p07",
+            "text": "## 5. Taverne zur Lahmen Ratte\n\n![Taverne zur Lahmen Ratte](assets/wege/09_05.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin raues, lebendiges Gasthaus, in dem man besser zuhört, bevor man den eigenen Reiseplan erzählt. Die Küche ist einfach und die Geschichten sind selten kurz.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Ich bestellte ein Getränk und bekam eine Warnung vor zwei Straßen.“"
+          },
+          {
+            "id": "p08",
+            "text": "## 6. Heilerstube ohne Namen\n\n![Heilerstube ohne Namen](assets/wege/09_06.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEine kleine Heilerstube, die gerade deshalb geschätzt wird, weil sie sich nicht mit einem großen Schild wichtig machen muss. Die Versorgung ist aufmerksam, die Fragen bleiben knapp.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Man heilte meinen Schnitt und fragte nicht, warum ich den Namen der Straße nicht sagen wollte.“"
+          },
+          {
+            "id": "p09",
+            "text": "## 7. Schreiberwerkstatt\n\n![Schreiberwerkstatt](assets/wege/09_07.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nBriefe, Quittungen und Abschriften werden hier mit ruhiger Hand gefertigt. Gute Schreiber wissen, dass ein kurzer Satz manchmal die längste Reise macht.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Meine Botschaft war klar. Der Empfänger war es danach auch.“"
+          },
+          {
+            "id": "p10",
+            "text": "## 8. Altes Waschhaus\n\n![Altes Waschhaus](assets/wege/09_08.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★☆☆**\n\nEin schlichtes Waschhaus, das dem Viertel einen wichtigen Dienst leistet. Es ist kein Ort für Luxus, aber ein guter Ort, um Ruß und einen langen Tag loszuwerden.\n\n**Kommentar aus dem Gästebuch:** „Drei Sterne. Meine Kleidung war sauber. Ich selbst roch danach nach Seife und Nachbarschaft.“"
+          },
+          {
+            "id": "p11",
+            "text": "## 9. Gassenarena\n\n![Gassenarena](assets/wege/09_09.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin enger, leidenschaftlicher Schauplatz für Wettkämpfe und Mutproben. Wer nur zusieht, sollte den Unterschied zwischen Jubel und Herausforderung kennen.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Ich klatschte. Der Kämpfer klatschte zurück. Ich setzte mich.“"
+          },
+          {
+            "id": "p12",
+            "text": "## 10. Dachbrücken\n\n![Dachbrücken](assets/wege/09_10.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nDie erhöhten Wege zeigen eine andere Seite der Gosse. Sie sind nützlich, aber nichts für Menschen, die bei jedem Schritt auf ihre Füße schauen müssen.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Die Aussicht war frei. Meine Hände hielten sich trotzdem fest.“"
+          },
+          {
+            "id": "p13",
+            "text": "## Ein Rundgang für einen Tag\n\nBeginne an der Kupferbrücke und lass dir Zeit für die Wege dazwischen. Am Vormittag lohnen sich die stilleren Orte; am Nachmittag sind die geschäftigen Häuser am lebendigsten. Hebe dir die Dachbrücken für den Schluss auf, wenn die Füße noch mitspielen."
+          },
+          {
+            "id": "p14",
+            "text": "## Das Urteil des Reisenden\n\nDie Gosse ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Menschen und nicht nur auf die Fassaden achtet, findet hier mehr als die zehn Einträge dieses Bandes.\n\n**Gesamtwertung: ★★★★☆**\n\n*„Gute Orte erkennt man daran, dass man später noch weiß, wer einem dort geholfen hat.“*"
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-wege-und-orte-valcrestis.10-tiefe",
+        "name": "Wege und Orte Valcrestis X – Tiefe",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Wege und Orte Valcrestis X – Tiefe\n\n*Unter Valcrest, wo die Wege erinnern*\n\n*Ein Reiseband von Jorven Trittmaß über die Tiefe: mit ehrlichen Sternen, knappen Wegtipps und Kommentaren aus einem Gästebuch, dessen Schreiber offenbar alle noch leben.*"
+          },
+          {
+            "id": "p02",
+            "text": "## Ein Wort vorweg\n\nUnter der Stadt ist die Geschichte nicht ordentlich in Regalen abgelegt. Sie liegt in Fundamenten, Wasserläufen und Gängen, die älter sind als die Namen darüber. Dieser Führer empfiehlt Vorsicht und behauptet ausdrücklich nicht, dass jeder sichtbare Weg ein sicherer sei.\n\n**Bewertungsskala:** ★★★★★ ausgezeichnet · ★★★★☆ empfehlenswert · ★★★☆☆ brauchbar, aber mit Eigenheiten · ★★☆☆☆ nur mit gutem Grund · ★☆☆☆☆ einmal genügt."
+          },
+          {
+            "id": "p03",
+            "text": "## 1. Kanalisation\n\n![Kanalisation](assets/wege/10_01.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★☆☆**\n\nEin notwendiger Teil der Stadt, der Reisenden vor allem zeigt, wie wertvoll trockene Stiefel sind. Nur mit Grund, Licht und Begleitung hinabsteigen.\n\n**Kommentar aus dem Gästebuch:** „Drei Sterne. Der Weg war gut markiert. Meine Nase wollte trotzdem umkehren.“"
+          },
+          {
+            "id": "p04",
+            "text": "## 2. Katakomben\n\n![Katakomben](assets/wege/10_02.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nSteinerne Gänge und Grabkammern tragen die Spuren vieler Generationen. Der Ort verdient Respekt und eine zuverlässige Lichtquelle.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Die Stille war beeindruckend. Mein Schrittgeräusch war es ebenfalls.“"
+          },
+          {
+            "id": "p05",
+            "text": "## 3. Ruinen der Alten\n\n![Ruinen der Alten](assets/wege/10_03.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nDie alten Mauern lassen erahnen, wie groß und fremd das frühere Kronstadt gewesen sein muss. Wer hier forscht, sollte nichts bewegen, bevor er weiß, was es trägt.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich fand eine Wand. Sie schien mehr über die Stadt zu wissen als ich.“"
+          },
+          {
+            "id": "p06",
+            "text": "## 4. Alte Straßen unter der Stadt\n\n![Alte Straßen unter der Stadt](assets/wege/10_04.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nEin unterirdisches Wegenetz, dessen Verlauf auf alten Karten nur teilweise erfasst ist. Es ist faszinierend, aber kein Ort für spontane Abzweigungen.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Die Straße war gerade. Die Karte war es nicht.“"
+          },
+          {
+            "id": "p07",
+            "text": "## 5. Große Zisterne\n\n![Große Zisterne](assets/wege/10_05.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nDas gewaltige Wasserbauwerk zeigt, wie früh die Stadt lernte, für ihre Bewohner zu planen. Hall und Feuchtigkeit machen jedes Gespräch zu einer öffentlichen Ansprache.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Ich flüsterte. Die Zisterne antwortete in voller Lautstärke.“"
+          },
+          {
+            "id": "p08",
+            "text": "## 6. Vergessener Bahnsteig\n\n![Vergessener Bahnsteig](assets/wege/10_06.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★☆☆**\n\nEin Relikt alter Transportwege, still und von Staub bedeckt. Die Ankunft weiterer Wagen ist nicht bestätigt; wer wartet, sollte einen guten Grund mitbringen.\n\n**Kommentar aus dem Gästebuch:** „Drei Sterne. Der Bahnsteig war leer. Der Fahrplan noch leerer.“"
+          },
+          {
+            "id": "p09",
+            "text": "## 7. Schwarzer See\n\n![Schwarzer See](assets/wege/10_07.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★☆**\n\nDunkles Wasser liegt in einer tiefen Kammer, die Licht nur ungern zurückgibt. Vom Ufer aus betrachten, nicht betreten.\n\n**Kommentar aus dem Gästebuch:** „Vier Sterne. Die Oberfläche war ruhig. Meine Neugier war es nicht.“"
+          },
+          {
+            "id": "p10",
+            "text": "## 8. Unterirdischer Pilzwald\n\n![Unterirdischer Pilzwald](assets/wege/10_08.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEin feuchtes, ungewöhnliches Ökosystem wächst unter den Straßen. Nur kundige Führer sollten bestimmen, was essbar, heilend oder schlicht gefährlich ist.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Die Pilze waren wunderschön. Ich kostete keinen davon.“"
+          },
+          {
+            "id": "p11",
+            "text": "## 9. Archiv der Alten\n\n![Archiv der Alten](assets/wege/10_09.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nFragmente, Tafeln und Aufzeichnungen bewahren hier Hinweise auf die frühe Stadt. Das Archiv belohnt Geduld und bestraft ungefragtes Anfassen.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Ich las eine Inschrift. Sie las mich vermutlich ebenfalls.“"
+          },
+          {
+            "id": "p12",
+            "text": "## 10. Das Herz unter der Stadt\n\n![Das Herz unter der Stadt](assets/wege/10_10.webp \"Aquarell aus dem Reisejournal\")\n\n**★★★★★**\n\nEin außergewöhnlicher Ort, der wie ein Mittelpunkt wirkt und doch mehr Fragen als Antworten bereithält. Reisende sollten die Führungen und Sperren genau beachten.\n\n**Kommentar aus dem Gästebuch:** „Fünf Sterne. Der Ort war still. Ich hatte das Gefühl, er hörte trotzdem zu.“"
+          },
+          {
+            "id": "p13",
+            "text": "## Ein Rundgang für einen Tag\n\nBeginne in der Kanalisation und lass dir Zeit für die Wege dazwischen. Am Vormittag lohnen sich die stilleren Orte; am Nachmittag sind die geschäftigen Häuser am lebendigsten. Hebe dir das Herz unter der Stadt für den Schluss auf, wenn die Füße noch mitspielen."
+          },
+          {
+            "id": "p14",
+            "text": "## Das Urteil des Reisenden\n\nDie Tiefe ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Menschen und nicht nur auf die Fassaden achtet, findet hier mehr als die zehn Einträge dieses Bandes.\n\n**Gesamtwertung: ★★★★☆**\n\n*„Gute Orte erkennt man daran, dass man später noch weiß, wer einem dort geholfen hat.“*"
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-gilden-handwerk-valcrestis.01-die-gilden-valcrestis",
+        "name": "Gilden, Handwerk und Handel I – Die Gilden Valcrestis",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Die Gilden Valcrestis\n\n*Rang, Ruf und Zugehörigkeit*\n\n*Ein Wegweiser durch die Bünde, Ämter und Gemeinschaften der Stadt. Verfasst von Oren Vell, freiem Schreiber im Gildenring.*"
+          },
+          {
+            "id": "p02",
+            "text": "## Für jene, die Anschluss suchen – und für jene, die nur wissen wollen, wer am Tisch sitzt\n\nMan nennt in Valcrest vieles eine Gilde. Manches ist eine Handwerksgemeinschaft, manches ein Orden, manches eine politische Institution und manches ein Bund, der die Bezeichnung „Verein“ vermutlich als Beleidigung auffassen würde. Dieses Buch verspricht keine Aufnahme und verkauft keinen Rang. Es erklärt, wie Ruf in der Stadt sichtbar wird, warum Zugehörigkeit selten nur ein Abzeichen ist und weshalb man zuerst zuhören sollte, bevor man fragt, ob es einen Mitgliedsausweis gibt."
+          },
+          {
+            "id": "p03",
+            "text": "## Vorwort – Zwei Türen und ein Formular\n\nWer in Valcrest aufwächst, lernt früh, dass man eine Stadt nicht nur nach Bezirken durchquert. Man bewegt sich auch durch Kreise von Vertrauen. Eine Wache erkennt die Lanze am Mantel, eine Händlerin merkt sich, wer eine Rechnung begleicht, und ein Magister hört an der ersten Frage, ob man wirklich etwas lernen oder nur beeindrucken möchte.\n\nDie großen Gemeinschaften Valcrestis verleihen Zugehörigkeit nicht nach derselben Regel. Einige nehmen Prüfungen ab, andere achten auf Dienste, Ruf oder verlässliche Arbeit. Manche bieten Schutz, Wissen oder Einfluss. Keine davon ersetzt den eigenen Verstand. Wer einen Rang trägt, wird eher erkannt – auch dann, wenn er lieber unerkannt geblieben wäre.\n\nDie folgenden Angaben beruhen auf öffentlich bekannten Rangtiteln und den Vorteilen, die mit wachsendem Ruf verbunden sind. Über interne Abstimmungen, geheime Rituale und die Frage, wer wem zuerst geschrieben hat, schweigen die Gemeinschaften unterschiedlich überzeugend."
+          },
+          {
+            "id": "p04",
+            "text": "## Wie Ruf zu Rang wird\n\nDie Schreiber der Stadt zählen Ruf in Punkten und kennen vier Schwellen: **10, 30, 60 und 85**. Mit jeder erreichten Schwelle steigt man einen Rang auf und erhält einen dauerhaften Vorteil. Die Schwellen sind für alle Gemeinschaften gleich; die Titel und Vorteile unterscheiden sich.\n\nRuf ist keine Münze, die man einfach am Schalter abgibt. Er entsteht aus Handlungen, Verlässlichkeit und den Folgen, die man hinterlässt. Ein Titel kann Türen öffnen, aber er nimmt einem nicht die Entscheidung ab, hindurchzugehen. Wer den Rang „Meister“ trägt, muss deshalb nicht jedes Werkstück meistern. Und ein „Hofrat“ kann im Gespräch noch immer eine Frage stellen, auf die niemand eine gute Antwort hat."
+          },
+          {
+            "id": "p05",
+            "text": "## Die Krone und der Senat\n\nDie **Krone** ordnet ihre Nähe in vier höfische Stufen: **Bittsteller, Höfling, Kronvertrauter, Hofrat**. Der Weg beginnt mit einer Bitte und endet mit einem Titel, den man besser nicht leichtfertig auf eine Einladungskarte druckt. Höfische Manieren und überzeugende Rede sind dort ebenso nützlich wie ein gutes Gedächtnis. Höherer Ruf bringt weitere dauerhafte Vorteile, darunter bessere Verhandlungsmöglichkeiten und größere Einkünfte.\n\nDer **Senat** führt eine andere Liste: **Antragsteller, Klient, Vertrauter, Senator ehrenhalber**. Schon die erste Stufe klingt, als müsse man ein Formular mitbringen. Das ist nicht ganz falsch. Wer im Senat gehört werden will, sollte wissen, was er beantragt, wem es nützt und wer die Kosten trägt. Etikette und Überzeugen zählen; später kann politisches Vertrauen Fahndungsdruck mindern oder den Umgang mit Vermögen erleichtern."
+          },
+          {
+            "id": "p06",
+            "text": "## Die Akademie und der Kult der Tiefe\n\nIn der **Akademie** heißen die Ränge **Hörer, Adept, Magister, Erzmagister**. Der Titel „Hörer“ ist wörtlich zu nehmen: Wer schon vor dem Ende der Vorlesung erklärt, alles verstanden zu haben, wird Gelegenheit erhalten, es zu beweisen. Akademischer Ruf bringt Vorteile rund um arkanes Wissen, Mana und Zauberschaden; hohe Ränge können zusätzliche Möglichkeiten in der Zauberkunde eröffnen.\n\nDer **Kult der Tiefe** verwendet die Stufen **Lauscher, Eingeweihter, Träumer, Stimme des Schläfers**. Seine Sprache ist absichtlich weniger eindeutig. Ein Lauscher hört zu; ein Eingeweihter kennt mehr als die Einladung; ein Träumer muss erklären, weshalb er nachts in einer Höhle war. Ruf in diesem Bund ist mit Einblick und der Leere verbunden. Außenstehenden ist geraten, Fragen zu stellen, aber nicht jede Antwort für eine Wegbeschreibung zu halten."
+          },
+          {
+            "id": "p07",
+            "text": "## Die Silberne Lanze und die Schattenhand\n\nBei der **Silbernen Lanze** steigt man vom **Knappen** über **Lanzenträger** und **Ritter** bis zum **Banneret** auf. Die Titel verlangen Haltung, Dienst und die Bereitschaft, im falschen Augenblick nicht davonzulaufen. Die Vorteile passen dazu: Athletik, Widerstandsfähigkeit und Kampfkraft wachsen mit dem Ruf. Ein Banneret, der seinen Schild im Quartier vergisst, bleibt trotzdem ein Banneret – allerdings einer, über den die Kameraden noch lange sprechen.\n\nDie **Schattenhand** führt vom **Laufburschen** über **Finger** und **Schatten** zum **Meisterdieb**. Ihre Mitglieder würden den Bund vermutlich nicht in ein öffentliches Buch eintragen lassen. Trotzdem sind die Titel bekannt. Gassenwissen und Fingerfertigkeit gehören zum Weg; später können sich Fahndung und Beutefunde verändern. Der Rang beweist nicht, dass man stehlen kann. Er beweist zunächst, dass man gelernt hat, wann man besser nicht darüber redet."
+          },
+          {
+            "id": "p08",
+            "text": "## Händlerbund und Messinggilde\n\nIm **Händlerbund** beginnt man als **Kunde**, wird **Partner**, dann **Teilhaber** und schließlich **Handelsherr**. Die Namen sind eine kleine Lektion darin, wie Handel Vertrauen in Zahlen übersetzt. Ruf verbessert die Bedingungen beim Kauf und Verkauf; gute Preise sind jedoch kein Ersatz für die Frage, ob man die Ware überhaupt braucht.\n\nDie **Messinggilde** kennt **Lehrling, Geselle, Meister und Großmeister**. Hier zählt, was die Werkstatt verlässt und ob es am nächsten Morgen noch funktioniert. Nachforschung und technische Fertigkeit sind gefragt; mit höherem Rang kommen Vorteile für Wurfwaffen, Initiative und Blitzwirkung hinzu. Die Messinggilde betrachtet ein klapperndes Gerät nicht als Fehler, solange es exakt nach Plan klappert. Ihre Pläne sind allerdings nicht immer dieselben wie die der Akademie."
+          },
+          {
+            "id": "p09",
+            "text": "## Druidenkreis, Kirche und Bürgerschaft\n\nDer **Druidenkreis** nennt seine Ränge **Gast, Hüter, Eichensprecher, Erzdruide**. Naturkunde, Sammeln und Regeneration stehen nah beieinander. Ein Gast darf zuhören; ein Hüter übernimmt Verantwortung; ein Eichensprecher sollte nicht erwarten, dass jeder Baum sofort antwortet.\n\nDie **Kirche der Zwölf** führt von **Gläubiger** zu **Laienbruder**, **Diakon** und **Prälat**. Ihr Ruf verbindet Religion, Heilung und Schutz. Die **Bürgerschaft** dagegen beginnt beim **Nachbarn**, führt über **Bürger** und **Ratsmann** bis zum **Volkshelden**. Das ist die Gemeinschaft, die am deutlichsten daran erinnert, dass eine Stadt nicht nur aus Titeln besteht. Gassenwissen, Lohn und die Fähigkeit, sich Gehör zu verschaffen, können mit dem Ruf wachsen. Ein Volksheld, der den Nachbarn nicht grüßt, hat den Titel womöglich schneller erhalten als verstanden."
+          },
+          {
+            "id": "p10",
+            "text": "## Welcher Bund passt zu wem?\n\nWer Schutz sucht, kann bei der Silbernen Lanze oder der Kirche beginnen. Wer Wissen sucht, findet unterschiedliche Antworten in Akademie, Kult der Tiefe, Kirche und Druidenkreis. Wer Waren herstellen oder verkaufen will, begegnet Messinggilde und Händlerbund. Wer über Gesetze, Amt und öffentliche Entscheidungen sprechen möchte, kommt an Krone, Senat und Bürgerschaft nicht vorbei. Die Schattenhand bietet eine andere Art von Zugehörigkeit – und vermutlich keine Broschüre am Eingang.\n\nNiemand muss sich auf eine einzige Gemeinschaft reduzieren. Doch jeder Bund merkt, wenn man seine Pflichten nur dann wichtig findet, wenn gerade ein Vorteil winkt. Ruf ist die Erinnerung einer Gemeinschaft an dein Verhalten. Darum ist er wertvoller als ein Titel auf Pergament und schwerer zu fälschen als ein Siegel."
+          },
+          {
+            "id": "p11",
+            "text": "## Schlusswort – Der Rang bleibt, die Entscheidung auch\n\nDie Stadt kennt elf große Wege der Zugehörigkeit, aber keinen einzigen Weg, der für alle richtig wäre. Aufstieg beginnt bei Ruf 10 und führt über 30 und 60 bis 85. Was man aus den vier Stufen macht, hängt nicht vom Namen des Ranges ab, sondern davon, was man danach tut.\n\nIm Gildenring hängt über einem Schreibtisch ein Satz, den niemand unterschrieben hat: „Ein Abzeichen zeigt, woher du kommst. Die nächste Handlung zeigt, wer du bist.“ Der Schreiber des Hauses behauptet, er habe ihn selbst formuliert. Die Hausmeisterin sagt, der Satz sei schon dort gewesen, bevor der Schreibtisch geliefert wurde. Beide besitzen Ruf. Keiner besitzt den Beweis."
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-gilden-handwerk-valcrestis.02-zeichen-der-meister",
+        "name": "Gilden, Handwerk und Handel II – Zeichen der Meister",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Zeichen der Meister\n\n*Handwerk, Lehrjahre und Werkstätten*\n\n*Ein praktischer Führer zu den Berufen Valcrestis. Verfasst von Oren Vell, freiem Schreiber im Gildenring.*"
+          },
+          {
+            "id": "p02",
+            "text": "## Was Hände lernen, was Werkzeuge verraten\n\nIn Valcrest wird ein Beruf nicht allein durch den Namen auf einer Tür bestimmt. Eine Werkstatt braucht Platz, Materialien, Übung und jemanden, der den Unterschied zwischen „fertig“ und „fertig genug“ kennt. Dieser Band stellt elf erlernbare Berufe vor, nennt ihre bestehenden Werkstattbezirke und erklärt, welche Fertigkeit sie verlangen. Er verspricht keine kostenlose Meisterschaft und ersetzt kein Rezeptbuch. Er soll dabei helfen, den richtigen Arbeitstisch zu finden, bevor man mit dem falschen Werkzeug sehr überzeugend herumsteht."
+          },
+          {
+            "id": "p03",
+            "text": "## Vorwort – Die Werkstatt beginnt vor dem Hammer\n\nHandwerk ist in Valcrest mehr als das Herstellen eines Gegenstands. Man muss den Beruf am passenden Ort ausüben, Materialien verwalten, Rezepte entdecken und entscheiden, ob ein Werkstück den eigenen Ansprüchen genügt. Die Werkstatt ist zugleich Arbeitsplatz und Prüfung: Ein Schmied lernt, wie Metall reagiert; ein Runenschreiber, wann ein Zeichen aufhören muss; ein Koch, dass „noch eine Prise“ keine Maßeinheit ist.\n\nDie Stadt kennt elf Berufe. Jeder hat seine Bezirke, eine Begabung, auf die er sich stützt, und eine Fertigkeit, die er schult. Mit wachsender Übung steigt man in seinem Beruf auf, und am Ende stehen zwei Meisterwege zur Wahl. Die kleinen Anekdoten stammen aus den Werkstätten – oder aus Gesprächen mit Leuten, die behaupten, dort gearbeitet zu haben."
+          },
+          {
+            "id": "p04",
+            "text": "## Metall und Stoff\n\n### Schmied\n\nSchmiede arbeiten im **Gildenring** und am **Kronhügel**. Der Beruf stützt sich auf **Stärke** und **Athletik**. Waffen, Schilde und Metallrüstung werden geschmiedet und verfeinert. Wer eine Klinge für bloßes Eisen hält, übersieht, dass Form, Balance und Griff zusammengehören. Die zwei Meisterwege heißen **Waffenschmied** und **Rüstungsschmied**: der eine für Waffen, der andere für Rüstung und Schilde.\n\n### Schneider\n\nSchneider findet man im **Hafenviertel**, im **Gildenring** und im **Steinbezirk**. **Geschick** und **Fingerfertigkeit** helfen beim Arbeiten mit Leder, Stoff, Umhängen, Roben und Rucksäcken. Die Spezialisierungen **Gewandmeister** und **Lederkünstler** führen in unterschiedliche Richtungen: zum sorgfältig gearbeiteten Gewand oder zum belastbaren Lederstück. Ein guter Schnitt soll sitzen. Ein guter Rucksack soll außerdem nicht nach zwei Straßen beschließen, dass er lieber allein weiterreist."
+          },
+          {
+            "id": "p05",
+            "text": "## Tränke, Kräuter und Runen\n\n### Alchemist und Kräuterkundiger\n\nDer **Alchemist** arbeitet im **Gildenring** oder im **Arkanum**. **Intelligenz** und **Medizin** bilden die Grundlage für Tränke, Bomben und Gifte. Als Meisterwege stehen **Tränkemeister** und **Sprengmeister** zur Wahl. Die Rezepte reichen von heilenden Mischungen bis zu sorgfältig verschlossenen Phialen. Eine Beschriftung mit „nicht schütteln“ wird in dieser Werkstatt als Arbeitsanweisung behandelt, nicht als Herausforderung.\n\nDer **Kräuterkundige** arbeitet im **Hain** und im **Kirchenviertel**. Für ihn zählen **Weisheit** und **Natur**. Kräuter werden erkannt, gesammelt und verarbeitet; mehr Ertrag beim Sammeln gehört ebenfalls zu den Möglichkeiten des Berufs. **Heilkundiger** und **Giftmischer** sind die Meisterwege. Ein und dieselbe Pflanze kann in zwei Händen verschieden enden – weshalb die Kräuterkundigen ihre Körbe beschriften und ihre Lehrlinge anweisen, nicht aus Neugier zu kosten.\n\n### Runenschreiber\n\nRunenschreiber arbeiten im **Arkanum** und im **Messingviertel**. **Intelligenz** und **Arkanes Wissen** bestimmen den Beruf. Sie fertigen Runentinte und Runensteine und entwerfen neue Runen. Die Wege **Siegelmeister** und **Runenweber** unterscheiden sich darin, ob ein Zeichen vor allem schützt und ordnet oder in Gegenständen neue Möglichkeiten eröffnet. Ein klarer Randvermerk verhindert hier mehr Missverständnisse als ein besonders schönes Siegel."
+          },
+          {
+            "id": "p06",
+            "text": "## Edelsteine und Hextech\n\n### Juwelier\n\nJuweliere arbeiten am **Kronhügel** und im **Gildenring**. Der Beruf verbindet **Charisma** mit **Nachforschung**: Nicht jedes glänzende Stück ist wertvoll, und nicht jeder wertvolle Stein möchte sofort in einen Ring. Die Meisterwege heißen **Edelsteinschleifer** und **Goldschmied**. Juweliere fertigen Ringe, Foki, Amulette und Seelengefäße. Beim Schleifen zählt Genauigkeit; beim Goldschmieden auch die Frage, ob ein Schmuckstück für den Alltag oder für einen Ball gedacht ist, bei dem niemand tanzt.\n\n### Hextech-Feinmechaniker\n\nDer **Hextech-Feinmechaniker** arbeitet im **Messingviertel**. **Intelligenz** und **Nachforschung** stehen im Mittelpunkt. Zu seinem Gebiet gehören Schusswaffen, Munition, Zahnradkerne und die Verfeinerung von Feuerwaffen. Die Spezialisierungen **Büchsenmacher** und **Konstrukteur** teilen sich die Arbeit zwischen Schussgerät und Mechanismen. Hier ist ein sauberer Schaltplan ein Sicherheitsmerkmal. Die Werkmeisterin Tilde soll einmal gesagt haben: „Wenn es knallt, schreib auf, was davor geklappert hat.“ Die Werkstatt führt das Zitat bis heute als Warnung."
+          },
+          {
+            "id": "p07",
+            "text": "## Küche, Bühne und Handel\n\n### Koch\n\nKöche arbeiten im **Hafenviertel**, in der **Gosse** und im **Steinbezirk**. **Konstitution** und **Überleben** helfen, aus Vorräten Mahlzeiten zu machen, die bis zum nächsten Schlaf nützlich bleiben. **Festkoch** und **Feldkoch** sind die Meisterwege. Eine gute Küche braucht keine seltenen Zutaten, sondern eine Person, die weiß, welche davon noch gut sind. In der Gosse wird deshalb zuerst gerochen und dann gefragt, wer die Kiste beschriftet hat.\n\n### Barde\n\nBarden treten im **Hafenviertel**, am **Kronhügel** und im **Steinbezirk** auf. **Charisma** und **Auftreten** gehören zum Beruf. Auftritte können Gold, Ruf und Gerüchte einbringen. Die Spezialisierungen **Skalde** und **Spielmann** setzen unterschiedliche Schwerpunkte: große Geschichten und einschüchternde Refrains auf der einen, verlässliche Auftritte und lebendiges Publikum auf der anderen Seite. Ein Barde, der nur für die Bühne übt, wird irgendwann lernen, dass auch ein leerer Schankraum ein Publikum ist – nur eines, das selten applaudiert.\n\n### Händler\n\nHändler arbeiten im **Hafenviertel**, im **Gildenring** und im **Steinbezirk**. **Charisma** und **Überzeugen** helfen beim Handel. Jede Berufsstufe verbessert die Preise: beim Kauf um drei Prozent und beim Verkauf um fünf Prozent. Der **Großhändler** verfolgt bessere Konditionen; der **Schmuggler** kennt Täuschung und den Umgang mit Fahndung. Wer Waren anbietet, sollte Menge, Qualität und Herkunft kennen. Wer nur den Preis kennt, verhandelt zwar laut, aber nicht lange."
+          },
+          {
+            "id": "p08",
+            "text": "## Karten und Wege\n\n### Kartograf\n\nKartografen arbeiten im **Gildenring** und im **Arkanum**. **Weisheit** und **Wahrnehmung** sind die passenden Grundlagen. Sie zeichnen Karten und können beim Sammeln einen zusätzlichen Fund erzielen. **Pfadfinder** und **Schatzsucher** sind die beiden Meisterwege: kürzere Wege und sichere Bewegung auf der einen Seite, zusätzliche Funde und Juwelen auf der anderen. Eine Karte soll die Welt nicht ersetzen. Sie soll verhindern, dass man dieselbe Gasse dreimal betritt und beim vierten Mal behauptet, es sei Absicht gewesen."
+          },
+          {
+            "id": "p09",
+            "text": "## Rezepte, Qualität und Geheimnisse\n\nEinige Rezepte sind offen bekannt; andere werden beim Experimentieren entdeckt. In der Werkstatt wählt man dafür zwei bis drei verschiedene Materialien. Je Material wird eines verbraucht, und der Versuch dauert sechzig Minuten. Passt eine Mischung zu einem Geheimrezept und reicht die Berufsstufe, wird das Rezept entdeckt. Ein Versuch kann auch zeigen, dass man die richtige Idee, aber noch nicht die nötige Übung hatte. Das ist kein Erfolg – aber es ist ein besserer Hinweis als eine leere Schublade.\n\nFragt man nach den verborgenen Rezepten, werden die Meister einsilbig. Es gibt sie, sagen sie, und dann räumen sie auffällig lange den Tisch auf. Ein Rezept allein macht noch kein Meisterstück: Materialwahl, passende Werkstatt und Übung gehören ebenfalls dazu."
+          },
+          {
+            "id": "p10",
+            "text": "## Schlusswort – Ein Zeichen ist erst der Anfang\n\nDie elf Berufe verteilen sich über Valcrest, aber keiner ist an einen einzigen Arbeitstisch gebunden, wenn seine Werkstatt an mehreren Orten verzeichnet ist. Schmiede und Schneider arbeiten mit Material, Alchemisten und Kräuterkundige mit dessen Wirkung, Runenschreiber und Juweliere mit Form und Bedeutung. Feinmechaniker verbinden Teile, Köche und Barden versorgen Körper und Gemüt, Händler bringen Dinge in Bewegung, Kartografen halten Wege fest.\n\nDie Meisterzeichen am Eingang zeigen, wer hier arbeitet. Sie sagen nicht, wie sorgfältig die Person zuhört, ob sie eine Frage beantwortet oder ob sie das Rezept rechtzeitig wieder an seinen Platz legt. Darüber entscheidet kein Abzeichen. Darüber entscheidet die nächste Arbeit."
+          }
+        ],
+        "secrets": []
       }
     ],
     "editions": []

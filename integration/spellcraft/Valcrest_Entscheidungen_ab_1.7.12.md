@@ -2624,6 +2624,17 @@ Bisher gab es sechs alte Abschriften, alle mit einem Echo. Dazu kommen:
 
 Auswahl, Orte, Mengen und Nachworte sind selbst festgelegt (bitte prüfen). Prüfung: `tests/sonderausgaben-browser.cjs`.
 
+## 229 · Reiseführer, Gildenbücher und Tierzeichnungen (30.12.2026, Autor 18:58: „Kannst du die buch pr's von chatty ins spiel integrieren“)
+
+- **Nur Inhalte übernommen.** Aus #489, #503 und #514 kommen Texte und Bilder. Der dortige zweite Buchleser (`10-bibliotheca-runtime.js`) bleibt draußen: Er startet wegen eines Syntaxfehlers nicht und würde neben dem vorhandenen Regal laufen.
+- **Zwölf Bände, zusammen jetzt 60.** „Wege und Orte Valcrestis“ I bis X und „Gilden, Handwerk und Handel Valcrestis“ I und II, je an einem passenden Ort (`DM_FUNDORTE.md`).
+- **Bilder am Eintrag.** Die Sammeltafeln sind in 100 Einzelbilder geschnitten. Die Tafeln III bis IX waren beschädigt und sind wiederhergestellt. Schrottkathedrale (V) und Jahrmarktplatz (VI) haben auf den Tafeln kein Bild; je eine Unterrichtsszene passte zu keinem Eintrag und fehlt.
+- **Texte bereinigt.** Redaktionelle Notizen, technische Bezeichnungen und die Namen der Geheimrezepte sind heraus.
+- **Karte.** Ein gelesener Reiseführer macht seine Orte als Hörensagen bekannt. Geheime Orte und solche, die erst ein Questabschnitt verrät, bleiben ausgenommen.
+- **Samtener Schleier.** Der Eintrag erscheint nur im Erwachsenenmodus; der Ort bleibt geheim.
+- **Titelseiten.** Die 41 Kohlezeichnungen aus #489 stehen auf den Titelseiten der Bände, denen sie zugeordnet waren. Bestiarium II bis VIII haben keine.
+- **Offen.** Fünf Sonderausgaben mit Rätsel und Echo liegen als Entwurf in `docs/buecher/entwuerfe-reisefuehrer/`. Der vorgeschlagene Hafenpreis und „Gassenwissen +1“ für Band I sind nicht eingebaut; Letzteres widerspricht der Regel, dass Lesen keinen Skill gibt.
+
 ## 185 · Die Lehren der Straße, Schritt 4: Nicht zwei fallen (27.12.2026, Vorschlag 27.12., Autor 11:31: „Ja“)
 
 - **Spiel:** Jemand hängt an der Dachkante. Wer hinrennt und zupackt, hängt daneben. Der Held baut eine Sicherung: etwas suchen, das hält, das Seil herumlegen, eine Blechkante mit der Jacke polstern, sich selbst am Eisenring anbinden, die Schlinge im richtigen Augenblick werfen und das Seil langsam durch die Hände laufen lassen.

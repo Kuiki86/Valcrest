@@ -1768,8 +1768,8 @@ function manuscriptChapterHtml(c){
   if(/^> /.test(block))return '<blockquote>'+manuscriptInline(block.replace(/^> /gm,''))+'</blockquote>';
   if(/^1\. /.test(block)&&block.split('\n').every(l=>/^\d+\. /.test(l)))return '<ol>'+block.split('\n').map(l=>'<li>'+manuscriptInline(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
   // Plate in a book: ![name](URL "caption"), painted by the author.
-  const plate=block.match(/^!\[([^\]\n]*)\]\((assets\/(?:herbarium|bestiarium)\/\d\d_\d\d\.webp) "([^"\n]*)"\)$/);
-  if(plate)return '<figure class="book-plate gemalt"><img src="'+esc(plate[2])+'" alt="'+esc(plate[1])+'" loading="lazy" decoding="async"><figcaption>'+esc(plate[3])+'</figcaption></figure>';
+  const plate=block.match(/^!\[([^\]\n]*)\]\((assets\/(?:herbarium|bestiarium|wege)\/\d\d_\d\d\.webp) "([^"\n]*)"\)$/);
+  if(plate)return '<figure class="book-plate gemalt'+(plate[2].startsWith('assets/wege/01_')?' breit':'')+'"><img src="'+esc(plate[2])+'" alt="'+esc(plate[1])+'" loading="lazy" decoding="async"><figcaption>'+esc(plate[3])+'</figcaption></figure>';
   // Fact lists ("**Licht:** Sonne" lines or a two-column table): one line per fact.
   const lines=block.split('\n').map(l=>l.trim());
   const facts=lines.length>2&&/^\|[-| ]+\|$/.test(lines[1])&&lines.every(l=>/^\|.*\|$/.test(l))?lines.slice(2).map(l=>{const c=l.slice(1,-1).split('|').map(x=>x.trim());return '**'+c[0]+':** '+c.slice(1).join(' · ')}):lines.length>1&&lines.every(l=>/^\*\*[^*]+:\*\* /.test(l))?lines:null;
@@ -1809,6 +1809,8 @@ const VC_FOLIO_SERIES_SKIN=Object.freeze(Object.fromEntries(Object.entries({
  'chronica-obscura':'12 15 11 03 06 16 14 13 07 01',
  'herbarium-valcrestis':'05 16 12 07 11 13 04 10 14 03',
  'bestiarium-valcrestis':'16 12 07 04 08 13 10 03',
+ 'wege-und-orte-valcrestis':'02 09 01 06 07 08 13 05 11 15',
+ 'gilden-handwerk-valcrestis':'06 07',
  'verbotene-folianten':'10 14 13 15 11 09'
 }).map(([k,v])=>[k,Object.freeze(v.split(' ').map(n=>'folio-'+n))])));
 function vcFolioSkinId(id){
@@ -1839,7 +1841,7 @@ function vcFolioBlocks(source,plateHeight){
     for(const li of node.children){const p=vcFolioEl('p','folio-list-item');p.dataset.number=String(n++);p.append(...Array.from(li.childNodes,x=>x.cloneNode(true)));blocks.push(p)}
    }else{const copy=node.cloneNode(true);
     // A fixed plate height keeps the pagination independent of image loading.
-    if(node.tagName==='FIGURE')copy.querySelector('img').style.height=plateHeight+'px';
+    if(node.tagName==='FIGURE')copy.querySelector('img').style.height=Math.floor(plateHeight*(node.classList.contains('breit')?.58:1))+'px';
     blocks.push(copy)}
   }
   return {id:section.dataset.manuscriptChapter,blocks:blocks.filter(n=>n.textContent.trim())};
@@ -1891,6 +1893,11 @@ function vcFolioPaginate(source,manuscript,probe){
  // Title page, then an understated, actual paginated table of contents.
  const cover=[vcFolioEl('h1','folio-title',manuscript.title),vcFolioEl('p','folio-subtitle',manuscript.subtitle??'Die Lehren der zwölf Götter'),...(manuscript.notes??['Redaktionelle Vorschau · Kapitel II–XIII · Kanon nicht freigegeben']).map(t=>vcFolioEl('p','folio-editorial',t))];
  if(!check(cover))throw Error('FOLIO_COVER_TOO_SMALL');
+ // Animal drawing of the volume: only as large as the page has room for, otherwise left out.
+ if(manuscript.tier)for(const part of [.5,.42,.34,.27]){
+  const fig=vcFolioEl('figure','book-plate tier'),img=vcFolioEl('img');img.src=manuscript.tier;img.alt='Kohlezeichnung eines Tieres';img.style.height=Math.floor(probe.clientHeight*part)+'px';fig.append(img);
+  if(check([...cover,fig])){cover.push(fig);break}
+ }
  const titlePage={kind:'cover',nodes:cover,anchor:{kind:'cover'}};
  function makeToc(frontCount){
   const out=[];let nodes=[],first=0,last=0;
@@ -2051,7 +2058,7 @@ function vcFolioMount(q){
    placement shows at most three covers; reading is neutral: no EP, spell, quest or
    research unlock. Placements are matched on the district and the scene place. */
 const LIB_BASE='data/books/bibliotheca-valcrestis/';
-const LIB_SERIES=Object.freeze({'chronica-magorum':{n:'Chronica Magorum',bg:'#1c2b4f',fg:'#e0bd63',sig:'✦'},'liber-prohibitus':{n:'Liber Prohibitus',bg:'#2b0c12',fg:'#c8414a',sig:'✕'},'chronica-obscura':{n:'Chronica Obscura',bg:'#1d2e26',fg:'#b8955c',sig:'☾'},'herbarium-valcrestis':{n:'Herbarium Valcrestis',bg:'#344b35',fg:'#cdb47c',sig:'❦'},'bestiarium-valcrestis':{n:'Bestiarium Valcrestis',bg:'#354332',fg:'#d8c395',sig:'♞'},'verbotene-folianten':{n:'Verbotene Folianten',bg:'#1b1420',fg:'#b59ad6',sig:'◈'}});
+const LIB_SERIES=Object.freeze({'chronica-magorum':{n:'Chronica Magorum',bg:'#1c2b4f',fg:'#e0bd63',sig:'✦'},'liber-prohibitus':{n:'Liber Prohibitus',bg:'#2b0c12',fg:'#c8414a',sig:'✕'},'chronica-obscura':{n:'Chronica Obscura',bg:'#1d2e26',fg:'#b8955c',sig:'☾'},'herbarium-valcrestis':{n:'Herbarium Valcrestis',bg:'#344b35',fg:'#cdb47c',sig:'❦'},'bestiarium-valcrestis':{n:'Bestiarium Valcrestis',bg:'#354332',fg:'#d8c395',sig:'♞'},'wege-und-orte-valcrestis':{n:'Wege und Orte Valcrestis',bg:'#5a3a22',fg:'#e2c78f',sig:'✧'},'gilden-handwerk-valcrestis':{n:'Gilden, Handwerk und Handel Valcrestis',c:'Gilden_und_Handwerk',bg:'#23384a',fg:'#d9c08a',sig:'⚒'},'verbotene-folianten':{n:'Verbotene Folianten',bg:'#1b1420',fg:'#b59ad6',sig:'◈'}});
 // Open shelves of the academy library; the forbidden tower and sealed stock are excluded.
 const LIB_ARK_SHELF=['arkanum',/^(?!.*(verboten|bücherturm|versiegelt)).*(bibliothek|lesesaal|archivstelle)/];
 // Alchemy kitchens and sick rooms exist in several districts ('*' = every district).
@@ -2105,7 +2112,19 @@ const LIB_BOOKS=Object.freeze([
  {id:"book-bestiarium-valcrestis.05-monstra-camporum-et-arenarum",s:'bestiarium-valcrestis',n:'V',t:"Monstra Camporum et Arenarum",f:"texts/bestiarium-valcrestis/05_Monstra_Camporum_et_Arenarum.md",p:[['gildenring',/buchhändler/],['hafen',/haus der entdecker/]]},
  {id:"book-bestiarium-valcrestis.06-fauna-arcana-et-mirabilia",s:'bestiarium-valcrestis',n:'VI',t:"Fauna Arcana et Mirabilia",f:"texts/bestiarium-valcrestis/06_Fauna_Arcana_et_Mirabilia.md",p:[['gildenring',/buchhändler/],['arkanum',/menagerie/]]},
  {id:"book-bestiarium-valcrestis.07-constructa-mortui-et-chimaerae",s:'bestiarium-valcrestis',n:'VII',t:"Constructa, Mortui et Chimaerae",f:"texts/bestiarium-valcrestis/07_Constructa_Mortui_et_Chimaerae.md",p:[['gildenring',/buchhändler/],['gildenring',/gildenmuseum/]]},
- {id:"book-bestiarium-valcrestis.08-fabulae-relicta-et-bestiae-incognitae",s:'bestiarium-valcrestis',n:'VIII',t:"Fabulae, Relicta et Bestiae Incognitae",f:"texts/bestiarium-valcrestis/08_Fabulae_Relicta_et_Bestiae_Incognitae.md",p:[['gildenring',/buchhändler/],['gildenring',/kuriosität/],['kronhuegel',/museum/]]}
+ {id:"book-bestiarium-valcrestis.08-fabulae-relicta-et-bestiae-incognitae",s:'bestiarium-valcrestis',n:'VIII',t:"Fabulae, Relicta et Bestiae Incognitae",f:"texts/bestiarium-valcrestis/08_Fabulae_Relicta_et_Bestiae_Incognitae.md",p:[['gildenring',/buchhändler/],['gildenring',/kuriosität/],['kronhuegel',/museum/]]},
+ {id:"book-wege-und-orte-valcrestis.01-kirchenviertel",s:'wege-und-orte-valcrestis',n:'I',t:"Das Kirchenviertel",f:"texts/wege-und-orte-valcrestis/01_kirchenviertel.md",p:[['tempel',/haus der abschriften|pilgerherberge/]]},
+ {id:"book-wege-und-orte-valcrestis.02-kronhuegel",s:'wege-und-orte-valcrestis',n:'II',t:"Kronhügel",f:"texts/wege-und-orte-valcrestis/02_Kronhuegel.md",p:[['kronhuegel',/königliches museum/]]},
+ {id:"book-wege-und-orte-valcrestis.03-arkanum",s:'wege-und-orte-valcrestis',n:'III',t:"Arkanum",f:"texts/wege-und-orte-valcrestis/03_Arkanum.md",p:[['arkanum',/turmbibliothek/]]},
+ {id:"book-wege-und-orte-valcrestis.04-gildenring",s:'wege-und-orte-valcrestis',n:'IV',t:"Gildenring",f:"texts/wege-und-orte-valcrestis/04_Gildenring.md",p:[['gildenring',/haus der kartografen/]]},
+ {id:"book-wege-und-orte-valcrestis.05-messing",s:'wege-und-orte-valcrestis',n:'V',t:"Messingviertel",f:"texts/wege-und-orte-valcrestis/05_Messing.md",p:[['messing',/druckerei/]]},
+ {id:"book-wege-und-orte-valcrestis.06-steinbezirk",s:'wege-und-orte-valcrestis',n:'VI',t:"Steinbezirk",f:"texts/wege-und-orte-valcrestis/06_Steinbezirk.md",p:[['steinbezirk',/öffentliche bibliothek/]]},
+ {id:"book-wege-und-orte-valcrestis.07-hafen",s:'wege-und-orte-valcrestis',n:'VII',t:"Hafenviertel",f:"texts/wege-und-orte-valcrestis/07_Hafenviertel.md",p:[['hafen',/kartenhaus/]]},
+ {id:"book-wege-und-orte-valcrestis.08-hain",s:'wege-und-orte-valcrestis',n:'VIII',t:"Hain",f:"texts/wege-und-orte-valcrestis/08_Hain.md",p:[['hain',/haus der wildhüter/]]},
+ {id:"book-wege-und-orte-valcrestis.09-gosse",s:'wege-und-orte-valcrestis',n:'IX',t:"Gosse",f:"texts/wege-und-orte-valcrestis/09_Gosse.md",p:[['gosse',/schreiberwerkstatt/]]},
+ {id:"book-wege-und-orte-valcrestis.10-tiefe",s:'wege-und-orte-valcrestis',n:'X',t:"Tiefe",f:"texts/wege-und-orte-valcrestis/10_Tiefe.md",p:[['tiefe',/archiv der alten/]]},
+ {id:"book-gilden-handwerk-valcrestis.01-die-gilden-valcrestis",s:'gilden-handwerk-valcrestis',n:'I',t:"Die Gilden Valcrestis",f:"texts/gilden-handwerk-valcrestis/01_Die_Gilden_Valcrestis.md",p:[['gildenring',/haus der kartografen/]]},
+ {id:"book-gilden-handwerk-valcrestis.02-zeichen-der-meister",s:'gilden-handwerk-valcrestis',n:'II',t:"Zeichen der Meister",f:"texts/gilden-handwerk-valcrestis/02_Zeichen_der_Meister.md",p:[['messing',/druckerei/]]}
 ]);
 const LIB_BY=Object.freeze(Object.fromEntries(LIB_BOOKS.map(b=>[b.id,b])));
 // Special editions (special-editions.json): the same text as the ordinary volume, found at one
@@ -2149,13 +2168,17 @@ function libDM(a){return libFundDM(a)+folPrompt()+(typeof vertragDM==='function'
 function libFundDM(a){try{const ids=libFind(a);if(!ids.length)return'';return '\n\nBÜCHERFUND (vom Spiel festgelegt): Sucht die Figur hier, findet sie genau diese Bücher: '+ids.map(id=>{const b=libGet(id);return (b.ed?'eine seltene alte Abschrift von ':'')+'„'+b.t+'“ ('+LIB_SERIES[b.s].n+')'}).join(', ')+'. Erwähne den Fund kurz. Erfinde keine weiteren Titel, keinen Inhalt und keine Belohnung; das Spiel zeigt die Bücher selbst zum Lesen an.'}catch(_){return''}}
 function libRecord(e,a,ch){const ids=libFind(a);if(!ids.length||!e)return;e.books=ids;S.libSeen=S.libSeen||{};for(const id of ids)S.libSeen[id]=(S.libSeen[id]||0)+1;ch.push(['Bücher entdeckt: '+ids.length,1])}
 // Pictogram covers by the author (assets/ui_v2/book-covers/<Reihe>_<Band>.svg).
-function libCoverSrc(b){return 'assets/ui_v2/book-covers/'+LIB_SERIES[b.s].n.replace(' ','_')+'_'+b.n+'.svg'}
+function libCoverSrc(b){return 'assets/ui_v2/book-covers/'+(LIB_SERIES[b.s].c||LIB_SERIES[b.s].n.replace(/ /g,'_'))+'_'+b.n+'.svg'}
 function libCoversHtml(ids){if(!libEditions&&ids?.some(id=>!LIB_BY[id]&&!FOL_BY[id]))void libEditionsLoad();const list=(ids||[]).filter(libGet).slice(0,3);if(!list.length)return'';return '<div class="libshelf" role="list" aria-label="Gefundene Bücher">'+list.map(id=>{const b=libGet(id),s=LIB_SERIES[b.s],read=b.ed?libEdDone(b):S.libRead?.[id];return '<button type="button" role="listitem" class="libcover'+(b.ed?' rare':'')+(read?' read':'')+'" data-a="libOpen" data-v="'+esc(id)+'" aria-label="Buch öffnen: '+esc(b.t)+(b.ed?', alte Abschrift':'')+' ('+esc(s.n)+', Band '+esc(b.n)+')"><img src="'+esc(libCoverSrc(b))+'" alt="" width="84" height="116" decoding="async"><span class="lc-t">'+esc(b.t)+'</span>'+(read?'<span class="lc-read">gelesen</span>':b.ed?'<span class="lc-read lc-rare">alte Abschrift</span>':'')+'</button>'}).join('')+'</div>'}
 function libAllowed(){return U.screen==='game'&&!!S&&!S.combat&&!S.suspendedCombat&&!U.busy&&!U.play&&!S.rc11Narrative?.vision}
 function vcBookCurrent(q){if(!q)return false;if(q.kind==='admin-manuscript')return devManuscriptCurrent(q);return q.kind==='library'&&U.book===q&&U.view==='book'&&q.owner===S&&libAllowed()}
 // Chapters are "##"; the Obscura volumes have a single "##" volume line and "###" chapters.
 // Text before the first chapter (subtitle, author, volume line)
 // belongs on the title page.
+// Passages between these marks are for adult readers only (author's rule for the Velvet Veil).
+function libText(text){return S?.mature===true?text.replace(/^<!--\/?18-->\n?/gm,''):text.replace(/^<!--18-->[\s\S]*?^<!--\/18-->\n?/gm,'')}
+// Charcoal animal by the author on the title page of the first 41 volumes.
+function libTier(b){const i=['I','II','III','IV','V','VI','VII','VIII','IX','X'].indexOf(b.n);return !b.fol&&(/^(chronica-magorum|liber-prohibitus|chronica-obscura|herbarium-valcrestis)$/.test(b.s)?i>=0:b.s==='bestiarium-valcrestis'&&i===0)?'assets/buchtiere/'+b.s+'_'+b.n+'.webp':''}
 function libParse(text,title=''){
  const lines=text.replace(/^\uFEFF/,'').replace(/\r/g,'').split('\n'),n=rx=>lines.filter(l=>rx.test(l)).length,lvl=n(/^### /)>1&&n(/^## /)<4?'### ':'## ';
  const out=[],front=[];let cur=null;
@@ -2172,11 +2195,11 @@ async function libOpen(id){
  try{
   let text;if(b.fol)text=await folText(id);else{const [r]=await Promise.all([fetch(new URL(LIB_BASE+b.f,document.baseURI)),libEditionsLoad()]);if(!r.ok)throw Error('LIB_HTTP');text=await r.text()}
   if(!/^\uFEFF?# /.test(text))throw Error('LIB_CONTENT');
-  const {front,chapters}=libParse(text,b.t);if(!chapters.length)throw Error('LIB_EMPTY');
+  const {front,chapters}=libParse(libText(text),b.t);if(!chapters.length)throw Error('LIB_EMPTY');
   if(b.ed?.afterword)chapters.push({id:'nachwort',title:b.ed.afterword.title,text:'# '+b.ed.afterword.title+'\n'+b.ed.afterword.text}); // only in the old copy
   if(!vcBookCurrent(q))return;
-  q.manuscript={id:b.id,title:b.t,front,chapters,subtitle:LIB_SERIES[b.s].n+' · Band '+b.n+(b.ed?' · Alte Abschrift':''),notes:front.split(/\n\s*\n|\n/).map(t=>t.replace(/[*_]/g,'').trim()).filter(Boolean).slice(0,4)};q.loading=false;
-  if(!b.ed&&!S.libRead?.[id]){S.libRead={...(S.libRead||{}),[id]:S.day};const vor=S.mapDiscovery||{};geoRevealSync();if(Object.keys(S.mapDiscovery||{}).some(k=>k.startsWith('TIE-')&&!vor[k]))toast('Das Buch erzählt von einem Ort unter der Stadt. Sieh auf deine Karte.');save()}
+  q.manuscript={id:b.id,title:b.t,tier:libTier(b),front,chapters,subtitle:LIB_SERIES[b.s].n+' · Band '+b.n+(b.ed?' · Alte Abschrift':''),notes:front.split(/\n\s*\n|\n/).map(t=>t.replace(/[*_]/g,'').trim()).filter(Boolean).slice(0,4)};q.loading=false;
+  if(!b.ed&&!S.libRead?.[id]){S.libRead={...(S.libRead||{}),[id]:S.day};const vor=S.mapDiscovery||{};geoRevealSync();if(Object.keys(S.mapDiscovery||{}).some(k=>!vor[k]))toast(b.s==='wege-und-orte-valcrestis'?'Der Reiseführer nennt Orte, die du noch nicht kennst. Sieh auf deine Karte.':'Das Buch erzählt von einem Ort unter der Stadt. Sieh auf deine Karte.');save()}
   render();
  }catch(e){if(vcBookCurrent(q)){q.loading=false;q.error=true;render()}}
 }
@@ -2187,7 +2210,7 @@ function libView(q){
  if(q.loading)return back+'<p role="status">„'+esc(b.t)+'“ wird geladen …</p>';
  if(q.error||!q.manuscript)return back+'<p role="alert">Das Buch konnte nicht geladen werden.</p><button data-a="libOpen" data-v="'+esc(b.id)+'">Erneut versuchen</button>';
  const m=q.manuscript;
- const source='<article id="book" class="book" data-manuscript="'+esc(m.id)+'"><section class="bcover"><h1>'+esc(m.title)+'</h1><p class="bsub">'+esc(s.n)+' · Band '+esc(b.n)+'</p>'+(m.front?manuscriptChapterHtml({text:'# \n'+m.front}):'')+'</section><section class="btoc"><h2>Inhalt</h2>'+m.chapters.map(c=>'<p><button class="ghost sm" style="white-space:normal;text-align:left" data-a="bookChapter" data-v="'+esc(c.id)+'">'+esc(c.title)+'</button></p>').join('')+'</section>'+m.chapters.map(c=>'<section class="bchap" id="manuscript-'+esc(c.id)+'" data-manuscript-chapter="'+esc(c.id)+'"><h2 tabindex="-1">'+esc(c.title)+'</h2>'+manuscriptChapterHtml(c)+'</section>').join('')+'</article>';
+ const source='<article id="book" class="book" data-manuscript="'+esc(m.id)+'"><section class="bcover"><h1>'+esc(m.title)+'</h1><p class="bsub">'+esc(s.n)+' · Band '+esc(b.n)+'</p>'+(m.tier?'<figure class="book-plate tier"><img src="'+esc(m.tier)+'" alt="Kohlezeichnung eines Tieres" decoding="async"></figure>':'')+(m.front?manuscriptChapterHtml({text:'# \n'+m.front}):'')+'</section><section class="btoc"><h2>Inhalt</h2>'+m.chapters.map(c=>'<p><button class="ghost sm" style="white-space:normal;text-align:left" data-a="bookChapter" data-v="'+esc(c.id)+'">'+esc(c.title)+'</button></p>').join('')+'</section>'+m.chapters.map(c=>'<section class="bchap" id="manuscript-'+esc(c.id)+'" data-manuscript-chapter="'+esc(c.id)+'"><h2 tabindex="-1">'+esc(c.title)+'</h2>'+manuscriptChapterHtml(c)+'</section>').join('')+'</article>';
  const field=cls=>'<div class="folio-field '+cls+'"><div class="folio-flow"></div><div class="folio-number"></div></div>';
  const controls='<div class="folio-controls noprint"><button type="button" class="folio-nav" data-folio-nav="prev" aria-label="Vorige Seite">‹</button><span data-folio-count role="status" aria-live="polite"></span><button type="button" class="folio-nav" data-folio-nav="next" aria-label="Nächste Seite">›</button></div>';
  const spread='<div class="folio-holder noprint"><div class="folio-stage" aria-label="Aufgeschlagenes Buch" tabindex="0"><div class="folio-paper" aria-hidden="true"></div>'+field('folio-left')+field('folio-right')+field('folio-measure')+'</div></div>';
