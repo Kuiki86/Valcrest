@@ -667,7 +667,7 @@ for(const f of sandbox.captureResult){
  const test=(j,allow=true)=>JSON.parse(JSON.stringify(run(j,state,allow)));
  let r=test({npcs:[{name:"Mira",rel:99,geheimnis:"Neu",note:"d",romanze:true,erinnerung:"x".repeat(150)}]});
  assert.equal(r.S.npcs.Mira.rel,55);assert.equal(r.S.npcs.Mira.geheimnis,"Original");assert.deepEqual(r.S.npcs.Mira.notes,["b","c","d"]);assert.equal(r.S.npcs.Mira.rom,1);assert.equal(r.mem[0][1].length,100);assert.equal(r.story.threads.length,1);
- // Entscheidung 225: Wer in dieser Antwort dazukommt, behält Notiz und Erinnerung; wer nicht dabei ist, erfährt weiter nichts.
+ // Entscheidung 228: Wer in dieser Antwort dazukommt, behält Notiz und Erinnerung; wer nicht dabei ist, erfährt weiter nichts.
  r=test({npcs:[{name:'Gast',note:'Erste Begegnung',erinnerung:'Erste Erinnerung'}],anwesend:['Gast']});
  assert.deepEqual(r.S.npcs.Gast.notes,['Erste Begegnung']);assert.deepEqual(r.mem,[['Gast','Erste Erinnerung']]);
  r=test({npcs:[{name:'Gast',note:'Fremdes Wissen',erinnerung:'Fremde Erinnerung'}],anwesend:['Mira']});

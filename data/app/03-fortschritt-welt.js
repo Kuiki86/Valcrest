@@ -1,5 +1,5 @@
 /* ============ Fortschritt ============ */
-/* EP als Anteil der Stufe (Entscheidung 225): Kämpfe, Aufträge und Ereignisse zählen auf jeder Stufe gleich viel; die alten festen Werte bleiben die Untergrenze. */
+/* EP als Anteil der Stufe (Entscheidung 228): Kämpfe, Aufträge und Ereignisse zählen auf jeder Stufe gleich viel; die alten festen Werte bleiben die Untergrenze. */
 const EPW={gegner:.05,duell:.03,quest:.12,neben:.25,ereignis:.2,auftrag:.1,wende:.1,turnier:.15};
 const epTeil=(p,L=H().level)=>Math.round(xpNeed(Math.max(1,L))*p);
 const epGegner=e=>Math.round(Math.max(15+e.L*5,epTeil(EPW.gegner,Math.min(e.L,H().level+2)))*({normal:1,elite:4,boss:12}[e.tier]||1));

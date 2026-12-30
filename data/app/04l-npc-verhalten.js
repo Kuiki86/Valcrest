@@ -27,7 +27,8 @@ const npcProz=p=>Math.random()*100<p;
 /* Welche Familie steckt hinter dem Namen, den der Spielleiter nennt? Erst die Variante, dann die Familie. */
 function npcFamilieZu(name){const n=String(name||'');if(!n||UNDEAD_RE.test(n))return null;
  if(/exorzist(in)? der zw(ö|oe)lf/i.test(n)){const f=NPC_FAM['NPC-029'];return{id:'NPC-029',f,v:f.v.find(v=>v.k==='EXORZIST')}}
- for(const [id,f] of Object.entries(NPC_FAM))for(const v of f.v)if(n.toLowerCase().includes(v.n.toLowerCase()))return{id,f,v};
+ // Der längste passende Variantenname zählt: ein Kurierreiter ist kein Kurier.
+ {const k=n.toLowerCase();let b=null;for(const [id,f] of Object.entries(NPC_FAM))for(const v of f.v)if(k.includes(v.n.toLowerCase())&&(!b||v.n.length>b.v.n.length))b={id,f,v};if(b)return b}
  for(const [id,f] of Object.entries(NPC_FAM))if(f.rx.test(n))return{id,f,v:null};return null}
 /* ---- Auftritt: aus einem gewöhnlichen Gegner des Spielleiters wird ein ausgerüstetes Mitglied seiner Familie ---- */
 const NPC_AB=[['plattenpanzer',5,'kettenhemd'],['kettenhemd',2,'lederwams']]; // schwere Rüstung erst ab dieser Stufe, sonst die nächstleichtere
@@ -99,7 +100,7 @@ function npcAuftritte(c,liste){
   }
   return 0;
  }
- let n=0,frei=npcSpielraum(H().level,c.en.length);for(let i=0;i<c.en.length;i++){const e=c.en[i],x=liste[i]||{},q=x.npc===false?null:npcFamilieZu(e.name);if(!q||npcGewicht(q.f,e.L)>frei)continue;frei-=npcGewicht(q.f,e.L);try{if(npcAuftritt(e,{kirche:/kirche/i.test(String(x.fraktion||''))}))n++}catch(err){console.warn('NPC-Auftritt',err)}}
+ npcAlarmDazu(c,liste);let n=0,frei=npcSpielraum(H().level,c.en.length);for(let i=0;i<c.en.length;i++){const e=c.en[i],x=liste[i]||{},q=x.npc===false?null:npcFamilieZu(e.name);if(!q||npcGewicht(q.f,e.L)>frei)continue;frei-=npcGewicht(q.f,e.L);try{if(npcAuftritt(e,{kirche:/kirche/i.test(String(x.fraktion||''))}))n++}catch(err){console.warn('NPC-Auftritt',err)}}
  for(const e of c.en)for(const g of e.npcGear?.items||[])delete g.placed;return n}
 /* ---- kleine Helfer ---- */
 const npcMod=(e,k)=>md(e.npcProfile.attributes[k]);
@@ -452,13 +453,13 @@ const npcNahOk=e=>!npcGearRangedWeapon(e)&&!npcGearThrowEquipped(e);
 function npcSpezialVorn(e){const s=e.npcGear;if(!s)return;const da=i=>i.npcArrow?npcGearArrowAvailable(i.npcArrow):!!i.npcBolt;const v=s.items.filter(da);const rest=s.items.filter(i=>!da(i)),spaet=rest.filter(i=>i.npcArrow),l=[...v,...rest.filter(i=>!i.npcArrow),...spaet];if(l.some((x,i)=>x!==s.items[i]))s.items=l}
 /* Ein Gegner fällt: Kampfrausch der Berserker, Vergeltungseid der Ritter, gestohlenes Geld. */
 function npcGefallen(c,e,taeter){if(!c)return;const f=npcF(e);if(f?.n==='Ritter'&&taeter?.id)for(const x of c.en)if(x!==e&&npcAktiv(x)&&npcF(x)===f){x.npcZiel=taeter.id;clog(`${x.name} schwört Vergeltung an ${taeter.name}.`)}
- npcWareAb(c,e);const z=e.npcZ;if(z?.beute&&!e.fled){H().cu+=z.beute;clog(`Du nimmst dir dein Geld zurück: ${fm(z.beute)}.`);z.beute=0}}
+ npcWareAb(c,e);npcRaubAb(c,e);npcKasseAb(c,e);const z=e.npcZ;if(z?.beute&&!e.fled){H().cu+=z.beute;clog(`Du nimmst dir dein Geld zurück: ${fm(z.beute)}.`);z.beute=0}}
 /* Zu Beginn der Gegnerphase: Zustände des Helden, Runen, gerufene Helfer. */
 function npcPhase(c){npcHeldTick(c);npcBardenTakt(c);npcRunenTakt(c);npcEigenTakt(c);npcDienerTakt(c);for(const e of c.en){if(e.npcProfile&&e.hp<=0&&!e.npcAbgerechnet){e.npcAbgerechnet=1;npcGefallen(c,e,e.npcTaeter)}if(e.npcProfile&&e.hp>0){const v=npcV(e),z=npcZ(e);if(v.blutwall&&!z.einmal.blutwall&&e.hp<e.max*.5){z.einmal.blutwall=1;npcSchildAuf(e,e,dice(1,6),'Blutwall')}}}}
 /* Falke 27 von 100 wie abgenommen; Jagdhund und Luchs teilen sich den Rest mit dem Wolf. */
 const NPC_TIERE=[{n:'Jagdfalke',wen:'einen Jagdfalken',g:27,hp:L=>4+L,dmg:[1,4],db:()=>0},{n:'Jagdwolf',wen:'einen Jagdwolf',g:28,hp:L=>5+2*L,dmg:[1,6],db:L=>Math.floor(L/3)},{n:'Jagdhund',wen:'einen Jagdhund',g:30,hp:L=>6+2*L,dmg:[1,4],db:L=>Math.floor(L/3)},{n:'Luchs',wen:'einen Luchs',g:15,hp:L=>4+2*L,dmg:[1,6],db:L=>1+Math.floor(L/4)}];
 /* Tier des Jägers und vorbereitete Fallen stehen schon da, wenn der Kampf beginnt. */
-function npcAufstellung(c){for(const e of [...c.en]){const f=npcF(e),v=npcV(e);if(!f||e.x==null)continue;if(v.tier&&npcProz(v.tier)){const T=npcWahl(NPC_TIERE.map(t=>[t,t.g]))[0],s=npcRufe(c,e,{name:T.n,el:'phys',hp:T.hp(e.L),dmg:T.dmg,db:T.db(e.L)});if(s)clog(`${e.name} hat ${T.wen} dabei.`)}}}
+function npcAufstellung(c){if(c.npcGewarnt)clog('Ein Spion hat sie gewarnt: Sie sind einer mehr.');for(const e of [...c.en]){const f=npcF(e),v=npcV(e);if(!f||e.x==null)continue;if(v.tier&&npcProz(v.tier)){const T=npcWahl(NPC_TIERE.map(t=>[t,t.g]))[0],s=npcRufe(c,e,{name:T.n,el:'phys',hp:T.hp(e.L),dmg:T.dmg,db:T.db(e.L)});if(s)clog(`${e.name} hat ${T.wen} dabei.`)}}}
 /* Echo der Familie: drei Prozent, nur vorhandene Echos mit passender Art, höchstens eines. */
 function npcEcho(c,e){const f=npcF(e);if(!f||!(f.echo||f.echoId)||U.echoOffer||!npcProz(3*M().echo))return;const frei=k=>ECHO[k]&&!ECHO_VERBORGEN.includes(k)&&!echoOwned(k);const L=f.echoId&&frei(f.echoId)?[f.echoId]:f.echo?Object.keys(ECHO).filter(k=>frei(k)&&ECHO[k][4]!=='L'&&f.echo.some(t=>JSON.stringify(ECHO[k][2]||{}).includes('"'+t+'"')||(ECHO[k][3]||[]).includes(t))):[];if(L.length)offerEcho(pick(L),e.name)}
 /* Mehr als acht Bezeichnungen: jeden Tag ein anderer Ausschnitt, damit alle Familien einmal an die Reihe kommen. */

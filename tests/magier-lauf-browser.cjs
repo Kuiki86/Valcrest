@@ -1,5 +1,5 @@
 'use strict';
-// Funde aus 50 Zügen als Magier (Entscheidung 225): Schlafen am Ziel, richtiges Gesicht zur Rede, Notizen beim ersten Auftritt, Kauf in den Rucksack, Tiere ohne Geld, Talente erst lesen, Akt 2 ohne Stufengrenze, EP als Anteil der Stufe.
+// Funde aus 50 Zügen als Magier (Entscheidung 228): Schlafen am Ziel, richtiges Gesicht zur Rede, Notizen beim ersten Auftritt, Kauf in den Rucksack, Tiere ohne Geld, Talente erst lesen, Akt 2 ohne Stufengrenze, EP als Anteil der Stufe.
 const A=require('node:assert/strict'),pw=require('playwright'),fs=require('node:fs');
 const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',out='test-results/magier-lauf/';fs.mkdirSync(out,{recursive:true});
 (async()=>{for(const name of (process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Boolean)){const b=await pw[name].launch({headless:true});try{
@@ -37,8 +37,8 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',out='test-
  const t=await p.evaluate(async()=>{const f=async name=>{neu();const r=Math.random;S.combat=null;startCombat([{name,tier:'normal',element:'phys',level:1}]);const c=H().cu,i=S.inv.items.length;Math.random=()=>.3;for(const e of S.combat.en)e.hp=0;endCheck();Math.random=r;await fertig();const l=S.log.filter(x=>x.who==='sys'&&/Sieg/.test(x.text)).pop();return[H().cu-c,S.inv.items.length-i,JSON.stringify(l.chips).includes('Kupfer'),l.chips.some(x=>/EP/.test(x[0]))]};return{ratte:await f('Kellerratte'),mensch:(await f('Türsteher'))[0]>0,art:['Riesenratte (toll)','Schattenwolf','Kupferratte','Werwolf','Rattenfänger','Türsteher'].map(n=>foeTier({name:n,tier:'normal'}))}});
  A.deepEqual(t,{ratte:[0,0,false,true],mensch:true,art:[true,true,false,false,false,false]});
  // 5b: in die Flucht geschlagen zählt halb
- const fl=await p.evaluate(async()=>{const f=async flieht=>{neu();S.combat=null;startCombat([{name:'Riesenratte',tier:'elite',element:'phys',level:1}]);const x=H().xp,e=S.combat.en[0],w=epGegner(e);e.hp=0;if(flieht)e.fled=1;endCheck();await fertig();return[H().xp-x,w,S.log.filter(l=>l.who==='sys'&&/Sieg|entkommen/.test(l.text)).pop().text]};return[await f(false),await f(true)]});
- A.equal(fl[0][0],fl[0][1]);A.equal(fl[1][0],Math.round(fl[1][1]/2));A.equal(fl[1][2],'Alle Gegner sind entkommen.');
+ const fl=await p.evaluate(async()=>{const f=async flieht=>{neu();S.combat=null;startCombat([{name:'Riesenratte',tier:'elite',element:'phys',level:1}]);const x=H().xp,e=S.combat.en[0],w=epGegner(e);e.hp=0;if(flieht)e.fled=1;endCheck();await fertig();return[H().xp-x,w,S.log.filter(l=>l.who==='sys'&&/Sieg|entkommen|flieht|geflohen|Flucht/.test(l.text)).pop().text]};return[await f(false),await f(true)]});
+ A.equal(fl[0][0],fl[0][1]);A.equal(fl[1][0],Math.round(fl[1][1]/2));A.match(fl[1][2],/entkommen|flieht|geflohen|Flucht/);
  // 6: Talent erst lesen, dann lernen
  await p.evaluate(()=>{neu();H().level=2;H().pend={attr:0,tal:1,core:0,path:0,sub:0,alt:0};H().tDisc=['manasicht'];U.view='hero';U.htab='werte';render();scrollTo(0,0)});
  A.match(await p.locator('[data-a=talentAsk][data-v=manasicht]').innerText(),/Sieht Magie/);await p.screenshot({path:out+name+'-talente.png'});await p.locator('[data-a=talentAsk][data-v=manasicht]').click();

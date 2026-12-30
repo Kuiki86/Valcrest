@@ -3032,6 +3032,35 @@ Selbst festgelegt (bitte prüfen): ob ein Kampf als Duell gilt, entscheiden Wör
 
 Test: `magier-restpunkte-browser.cjs`.
 
+## 228 · Funde aus 50 Zügen als Magier, mehr EP, Akt 2 ohne Stufengrenze (30.12.2026, vom Autor um 14:56 und 14:57 beauftragt)
+
+- **Akt 2** beginnt für alle drei Herkünfte, sobald Akt 1 abgeschlossen ist. Akt 3 bleibt ab Stufe 15. Nebengeschichten und Ereignisse richten sich nach demselben Akt, vorher hingen sie allein an Stufe 8 und 15. Die alte Merkzeile „beginnt, sobald der Held Stufe 8 erreicht hat“ verschwindet aus Spielständen.
+- **EP zählen jetzt als Anteil der laufenden Stufe**, die alten festen Werte bleiben die Untergrenze:
+
+| Wofür | Anteil | Stufe 2 | Stufe 5 | Stufe 10 |
+|---|---|---|---|---|
+| normaler Gegner (Elite vierfach, Boss zwölffach) | 5 % | 52 (vorher 25) | 272 (40) | 946 (65) |
+| gewonnenes Duell, Übungs- und Arenakampf | 3 % | 31 (20) | 163 (20) | 568 (20) |
+| Auftrag der Geschichte erfüllt | 12 % | 125 (0) | 652 (0) | 2.271 (0) |
+| Auftrag vom Aushang | 10 % | 105 (40) | 544 (70) | 1.893 (120) |
+| Ereignis abgeschlossen, zusätzlich zur alten Belohnung | 20 % | 209 | 1.087 | 3.786 |
+| Nebengeschichte, bestes Ende (andere im alten Verhältnis) | 25 % | 261 | 1.359 | 4.732 |
+| Wendepunkt der Hauptgeschichte | 10 % | 105 (50) | 544 (80) | 1.893 (130) |
+| Turniersieg | 15 % | 157 (150) | 815 (150) | 2.839 (150) |
+
+- **Schlafen:** „Ich gehe zum Schlafsaal und lege mich schlafen“ gilt vom ganzen eigenen Bezirk aus; der Held wacht dort auf. Aus anderen Bezirken gilt es, wenn er sein Zuhause oder den Bezirk nennt („zurück ins Arkanum“); der Heimweg kostet die übliche Reisezeit. Der eigene Schlafsaal ist immer ein Schlafplatz, auch ohne Meldung des Erzählers. Nicht aus einer Zelle, nicht im Saal eines anderen Hauses.
+- **Gesicht zur Rede:** Es zählt, wer laut Text spricht („…“, sagt Vela), auch bei „er“ und „sie“. Spricht jemand Unbekanntes oder der Held, bleibt der Absatz ohne Gesicht. „Ein Funke“ oder der Zauber Funke meinen nicht mehr Joran Funke.
+- **Erste Begegnung:** Notiz und Erinnerung bleiben auch bei Figuren erhalten, die in dieser Antwort erst dazukommen. Früheres Wissen bekommen weiterhin nur Anwesende.
+- **Gekauftes** liegt gleich im Rucksack. Ohne Platz sagt das Spiel, dass es auf dem Boden liegt.
+- **Tiere** (Ratten, Wölfe, Spinnen …) tragen kein Geld und als normale Gegner keine Ausrüstung. Material und EP bleiben.
+- **Kampf bei Aufträgen:** Wer Schutz, Jagd oder ein Kopfgeld vom Aushang angenommen hat und am Ort ist, kann dort angegriffen werden, höchstens zweimal je Auftrag. Verhindert das Spiel sonst einen Kampf ohne Anlass, bietet es „Ich greife an“, „Ich weiche zurück“ und „Ich rede mit ihnen“ an, statt ohne Auswahl stehen zu bleiben.
+- **Aushang:** Bezirke stehen richtig im Satz („in der Tiefe“, „zum Hafen“).
+- **Talente** zeigen ihre Wirkung. Ein Tipp öffnet ein Fenster, erst „Lernen“ kostet den Punkt.
+
+Selbst festgelegt (bitte prüfen): alle Anteile. Gegner zählen höchstens zwei Stufen über dem Helden. Wer in die Flucht geschlagen wird, zählt halb (vorher gar nicht). Ohne zusätzliche EP: gescheiterte, verpasste, abgelehnte oder geflohene Ereignisse und Aufträge, die in derselben Antwort entstehen und enden.
+
+Test: `magier-lauf-browser.cjs`.
+
 ## 220 · Stadtkarte: Fenster zum Ort als Popup (30.12.2026, Autor 10:41: „an der stelle als popup aber immer voll sichtbar im display“)
 
 - Das Fenster mit „Hingehen“, „Umsehen“ und „Zum Stadtteil“ liegt nicht mehr unter der Karte, sondern mit einer kleinen Spitze direkt am angetippten Ort: darüber, sonst darunter.
@@ -3074,31 +3103,12 @@ Gemessen mit 150 Kämpfen je Paarung und einem einfachen Helden: einzeln 93 bis 
 
 Tests: `npc-gruppe-g.cjs`, `npc-gruppe-h.cjs`, `npc-gegner-browser.cjs`.
 
-## 225 · Funde aus 50 Zügen als Magier, mehr EP, Akt 2 ohne Stufengrenze (30.12.2026, vom Autor um 14:56 und 14:57 beauftragt)
+## 225 · Leibwächter, Plünderer, Kopfgeldjäger, Geldeintreiber und Spion (NPC-044 bis 048, 30.12.2026, Autor 16:31: „Ja“)
 
-- **Akt 2** beginnt für alle drei Herkünfte, sobald Akt 1 abgeschlossen ist. Akt 3 bleibt ab Stufe 15. Nebengeschichten und Ereignisse richten sich nach demselben Akt, vorher hingen sie allein an Stufe 8 und 15. Die alte Merkzeile „beginnt, sobald der Held Stufe 8 erreicht hat“ verschwindet aus Spielständen.
-- **EP zählen jetzt als Anteil der laufenden Stufe**, die alten festen Werte bleiben die Untergrenze:
+Die Kernideen sind vom Autor freigegeben, die Regeln stehen in `integration/npc-encounter/group-h/CLAUDE_START.md`.
 
-| Wofür | Anteil | Stufe 2 | Stufe 5 | Stufe 10 |
-|---|---|---|---|---|
-| normaler Gegner (Elite vierfach, Boss zwölffach) | 5 % | 52 (vorher 25) | 272 (40) | 946 (65) |
-| gewonnenes Duell, Übungs- und Arenakampf | 3 % | 31 (20) | 163 (20) | 568 (20) |
-| Auftrag der Geschichte erfüllt | 12 % | 125 (0) | 652 (0) | 2.271 (0) |
-| Auftrag vom Aushang | 10 % | 105 (40) | 544 (70) | 1.893 (120) |
-| Ereignis abgeschlossen, zusätzlich zur alten Belohnung | 20 % | 209 | 1.087 | 3.786 |
-| Nebengeschichte, bestes Ende (andere im alten Verhältnis) | 25 % | 261 | 1.359 | 4.732 |
-| Wendepunkt der Hauptgeschichte | 10 % | 105 (50) | 544 (80) | 1.893 (130) |
-| Turniersieg | 15 % | 157 (150) | 815 (150) | 2.839 (150) |
+Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; der Leibwächter fängt einen Treffer je Runde ab; Steckbrief +1W6; Forderung 15 % des Geldes, höchstens 60 Kupfer je Stufe; der Alarm gilt drei Tage im selben Bezirk und bringt genau einen Gegner dazu.
 
-- **Schlafen:** „Ich gehe zum Schlafsaal und lege mich schlafen“ gilt vom ganzen eigenen Bezirk aus; der Held wacht dort auf. Aus anderen Bezirken gilt es, wenn er sein Zuhause oder den Bezirk nennt („zurück ins Arkanum“); der Heimweg kostet die übliche Reisezeit. Der eigene Schlafsaal ist immer ein Schlafplatz, auch ohne Meldung des Erzählers. Nicht aus einer Zelle, nicht im Saal eines anderen Hauses.
-- **Gesicht zur Rede:** Es zählt, wer laut Text spricht („…“, sagt Vela), auch bei „er“ und „sie“. Spricht jemand Unbekanntes oder der Held, bleibt der Absatz ohne Gesicht. „Ein Funke“ oder der Zauber Funke meinen nicht mehr Joran Funke.
-- **Erste Begegnung:** Notiz und Erinnerung bleiben auch bei Figuren erhalten, die in dieser Antwort erst dazukommen. Früheres Wissen bekommen weiterhin nur Anwesende.
-- **Gekauftes** liegt gleich im Rucksack. Ohne Platz sagt das Spiel, dass es auf dem Boden liegt.
-- **Tiere** (Ratten, Wölfe, Spinnen …) tragen kein Geld und als normale Gegner keine Ausrüstung. Material und EP bleiben.
-- **Kampf bei Aufträgen:** Wer Schutz, Jagd oder ein Kopfgeld vom Aushang angenommen hat und am Ort ist, kann dort angegriffen werden, höchstens zweimal je Auftrag. Verhindert das Spiel sonst einen Kampf ohne Anlass, bietet es „Ich greife an“, „Ich weiche zurück“ und „Ich rede mit ihnen“ an, statt ohne Auswahl stehen zu bleiben.
-- **Aushang:** Bezirke stehen richtig im Satz („in der Tiefe“, „zum Hafen“).
-- **Talente** zeigen ihre Wirkung. Ein Tipp öffnet ein Fenster, erst „Lernen“ kostet den Punkt.
+Zuordnung von Namen: Passen mehrere Varianten, zählt der längste Name. Alle bisherigen Zuordnungen bleiben gleich.
 
-Selbst festgelegt (bitte prüfen): alle Anteile. Gegner zählen höchstens zwei Stufen über dem Helden. Wer in die Flucht geschlagen wird, zählt halb (vorher gar nicht). Ohne zusätzliche EP: gescheiterte, verpasste, abgelehnte oder geflohene Ereignisse und Aufträge, die in derselben Antwort entstehen und enden.
-
-Test: `magier-lauf-browser.cjs`.
+Tests: `npc-gruppe-h.cjs`, `npc-gegner-browser.cjs`.
