@@ -35,13 +35,28 @@ Object.assign(NPC_FAM,{
  {k:'HAMMER',n:'Hammerschmied',g:30,a:['gluthammer','wuchtschlag']},
  {k:'WAFFEN',n:'Waffenschmied',g:30,a:['schaerfen','gezielter_hieb']},
  {k:'PANZER',n:'Panzerschmied',g:25,a:['flicken','wuchtschlag']},
- {k:'GLUT',n:'Gluthüter',g:15,a:['kohlen','gluthammer']}]}
+ {k:'GLUT',n:'Gluthüter',g:15,a:['kohlen','gluthammer']}]},
+'NPC-059':{n:'Rebell',rx:/\brebell|aufst(?:ä|ae)ndisch/i,st:[13,14,12,12,12,14],hp:13,mana:0,mv:3,min:1,r:[[null,40],['flickenwams',60]],waffen:[['holzknueppel',60],['dolch',40]],kram:[],flucht:20,orte:['gosse','steinbezirk'],v:[
+ {k:'LAEUFER',n:'Barrikadenläufer',g:35,a:['barrikade','schubser']},
+ {k:'STEIN',n:'Steinwerfer',g:30,a:['steinwurf','schubser']},
+ {k:'AUFWIEGLER',n:'Aufwiegler',g:20,rufe:2,a:['aufruf','einschuechtern']},
+ {k:'KURIER',n:'Widerstandskurier',g:15,sicher:1,a:['rueckzug','sandwurf']}]},
+'NPC-060':{n:'Kavallerist',rx:/kavaller|berittene/i,st:[15,14,14,10,12,12],hp:18,mana:0,mv:4,min:3,r:[['lederwams',50],['kettenhemd',50]],waffen:[['saebel',60],['langschwert',40]],kram:[],flucht:15,orte:['steinbezirk','kronhuegel'],v:[
+ {k:'LEICHT',n:'Leichter Reiter',g:35,ansturm:2,a:['reiterhieb']},
+ {k:'LANZE',n:'Lanzenreiter',g:30,ansturm:3,waffen:[['lanze',100]],a:['gezielter_stoss']},
+ {k:'SCHUETZE',n:'Berittener Schütze',g:20,waffen:[['kurzbogen',100]],extra:[['dolch',100]],a:['rueckzug','beinschuss']},
+ {k:'KURIER',n:'Kurierreiter',g:15,ansturm:2,haken:1,a:['reiterhieb']}]},
+'NPC-061':{n:'Kriegsrichter',rx:/kriegsrichter|feldrichter/i,st:[14,12,14,14,16,16],hp:17,mana:0,mv:2,min:4,r:[['kettenhemd',60],['lederwams',40]],waffen:[['streitkolben',50],['langschwert',50]],kram:[],flucht:5,echo:['licht'],orte:['steinbezirk','kronhuegel','tempel'],v:[
+ {k:'ANKLAEGER',n:'Ankläger',g:35,strafe:'marke',a:['gezielter_angriff']},
+ {k:'URTEIL',n:'Urteilssprecher',g:25,strafe:'schwer',a:['waffenparade']},
+ {k:'VOLLSTRECKER',n:'Vollstrecker',g:25,strafe:'hieb',waffen:[['streitaxt',100]],a:['wuchtschlag']},
+ {k:'EID',n:'Eidprüfer',g:15,strafe:'mana',klug:1,a:['gezielter_angriff']}]}
 });
 /* ============ NPC-052 Hextech-Ingenieur: Geräte ============
  * Der Aufbau kostet einen Zug, höchstens ein Gerät zugleich und zwei je Kampf. Es lässt sich zerstören und verstummt mit seinem Erbauer. */
 const NPC_GERAETE={geschuetz:{n:'Hextech-Geschütz',was:'ein Hextech-Geschütz',b:'052/geraet_geschuetz.webp',hp:L=>10+L},drohne:{n:'Messingdrohne',was:'eine Messingdrohne',b:'052/geraet_drohne.webp',hp:L=>5+L,mv:4},spule:{n:'Blitzspule',was:'eine Blitzspule',b:'052/geraet_spule.webp',hp:L=>8+L}};
 const npcGeraetVon=(c,e)=>c.en.find(x=>x.npcGeraet&&x.npcHerr===e.id&&x.hp>0);
-function npcGeraetZug(c,s){if(s.npcBanner)return true;const d=dHero(s),blind=!npcRuhig(c)||gCombat2Line(s,c.g.h)?.blocked;
+function npcGeraetZug(c,s){if(s.npcBanner||s.npcGeraet==='anker')return true;if(s.npcGeraet==='gelege')return npcGelegeZug(c,s);const d=dHero(s),blind=!npcRuhig(c)||gCombat2Line(s,c.g.h)?.blocked;
  if(s.npcGeraet==='geschuetz'){if(d>5||blind){clog(`${s.name} schwenkt und sucht ein Ziel.`);return true}npcSchlag(c,s,{name:'Hextech-Schuss',fern:1,dice:[1,6],el:'blitz'});return true}
  if(s.npcGeraet==='drohne'){if(d>2&&!s.scRooted&&!s.heldBy)gMoveEnemyToward(s,NPC_GERAETE.drohne.mv,2);if(dHero(s)<=2&&!blind)npcSchlag(c,s,{name:'Funkenstoß',fern:1,dice:[1,6],el:'blitz'});else clog(`${s.name} schwirrt näher.`);return true}
  if(!s.npcLaedt){s.npcLaedt=c.round;clog(`${s.name} lädt sich knisternd auf. Bleib von den leuchtenden Feldern weg.`);return true}
@@ -77,7 +92,7 @@ function npcKommandoZug(c,e){const z=npcZ(e),art=npcV(e).order;if(z.order){delet
   clog(`${e.name}: „Angriff!“ ${l.map(x=>x.name).join(', ')} ${l.length>1?'schlagen':'schlägt'} härter zu.`);for(const x of l)npcBonus(c,x,c.round+2,true);return true}
  if(z.cd.order>c.round||!npcTruppe(e).length&&!(art==='signal'&&!z.signal))return false;z.cd.order=c.round+4;z.order=c.round;z.lpAlt=e.hp;npcSag(c,e,'Befehl','blocked');clog(`${e.name} hebt die Hand und ruft ${NPC_ORDER[art]}. Ein harter Treffer bringt ihn aus dem Takt.`);return true}
 /* Angekündigte Dinge brechen: Befehl ab einem Viertel der LP, Mahlzeit bei jedem Schaden. */
-function npcTruppenTakt(c){npcBonusTakt(c);for(const e of c.en){if(!['NPC-054','NPC-057'].includes(e.familyId)||!e.npcZ)continue;const z=e.npcZ,n=npcVerlust(e);if(!npcAktiv(e))continue;if(z.order&&(n>=npcViertel(e)||npcStarr(e))){delete z.order;clog(`${e.name} kommt aus dem Takt. Der Befehl bleibt aus.`)}if(z.topf&&(n>0||npcStarr(e))){delete z.topf;clog(`${e.name} verschüttet das Essen.`)}}npcBannerTakt(c)}
+function npcTruppenTakt(c){npcBonusTakt(c);for(const e of c.en){if(!['NPC-054','NPC-057','NPC-059'].includes(e.familyId)||!e.npcZ)continue;const z=e.npcZ,n=npcVerlust(e);if(!npcAktiv(e))continue;if(z.order&&(n>=npcViertel(e)||npcStarr(e))){delete z.order;clog(`${e.name} kommt aus dem Takt. Der Befehl bleibt aus.`)}if(z.topf&&(n>0||npcStarr(e))){delete z.topf;clog(`${e.name} verschüttet das Essen.`)}if(z.signal&&!npcV(e).sicher&&(n>0||npcStarr(e))){delete z.signal;clog(`${e.name}s Signal ist unterbrochen.`)}}npcBannerTakt(c);npcRichterTakt(c)}
 /* ============ NPC-055 Bannerträger: das Banner ============
  * Er rammt es im ersten Zug in den Boden. Es wirkt zwei Felder weit auf seine Seite, lässt sich niederreißen und fällt mit ihm. */
 const NPC_BANNER={mutbanner:'+2 Schaden, keine Furcht',schutzbanner:'jede Runde ein kleiner Schild',sturmfahne:'+2 Treffer und Schaden, ein Feld Bewegung',trauerflor:'für jeden Gefallenen heilen die Übrigen'};
@@ -112,3 +127,31 @@ Object.assign(NPC_K,{
  kohlen:{name:'Kohlen schleudern',cd:4,tu:(c,e)=>{if(dHero(e)>3||!npcRuhig(c)||gCombat2Line(e,c.g.h)?.blocked)return;const l=[[...c.g.h],...gNb(...c.g.h).filter(p=>!['deckung','fass','wasser'].includes(gTer(...p))&&gDistP(...p,e)<=dHero(e)&&!(p[0]===e.x&&p[1]===e.y)).slice(0,3)];npcFeldLege(c,e,'brand',l,2);npcSag(c,e,'Kohlen');clog(`${e.name} schleudert glühende Kohlen vor deine Füße. Geh aus der Glut!`);return'zug'}}
 });
 Object.assign(NPC_EIGEN,{'NPC-054':npcKommandoZug,'NPC-055':npcBannerZug,'NPC-057':npcKochZug});
+/* ============ NPC-059 Rebell: das Signal ============
+ * Einmal je Kampf, der Aufwiegler zweimal: Er gibt ein Signal, einen Zug später kommt ein Mitstreiter. Jeder Schaden unterbricht ihn, außer beim Kurier. */
+function npcVerstaerkung(c,e,name,anteil=.6){if(c.en.filter(npcAktiv).length>=5)return null;const f=[];for(let i=0;i<gW();i++)for(let j=0;j<gH();j++)if(gFree(i,j)&&cheb(i,j,...c.g.h)>1)f.push([i,j]);if(!f.length)return null;const x=mkEnemy({name,tier:'normal',element:'phys',level:Math.max(1,e.L-2)});x.max=x.hp=Math.ceil(x.max*anteil);[x.x,x.y]=pick(f);x.sz=1;x.role=null;x.summon=1;c.en.push(x);gCombat2EnemyHighlight(c,e,'reinforce',null,'phys','Verstärkung',x.name);return x}
+function npcRebellZug(c,e){const z=npcZ(e),v=npcV(e);if(z.signal){delete z.signal;const x=npcVerstaerkung(c,e,'Mitstreiter');if(x)clog('Ein Mitstreiter hat das Signal gesehen und kommt dazu!');return!!x}
+ if((c.npcSignale||0)>=(v.rufe||1)||z.cd.signal>c.round||c.round<2||c.en.filter(npcAktiv).length>=4)return false;c.npcSignale=(c.npcSignale||0)+1;z.cd.signal=c.round+4;z.signal=c.round;z.lpAlt=e.hp;npcSag(c,e,'Signal','blocked');clog(`${e.name} gibt ein Signal.${v.sicher?'':' Triff ihn, bevor es jemand sieht.'}`);return true}
+/* ============ NPC-060 Kavallerist: der Ansturm ============
+ * Er nimmt sichtbar Anlauf, im nächsten Zug reitet er die leuchtende Bahn entlang. Steht dort ein Hindernis, stürzt er und ist betäubt. */
+function npcReiterZug(c,e){const z=npcZ(e),v=npcV(e);if(!v.ansturm)return false;
+ if(z.bahn){const b=z.bahn;delete z.bahn;if(e.scRooted||e.heldBy)return false;let getroffen=false;clog(`${e.name} stürmt los!`);
+  for(const [x,y] of b){const wer=x===c.g.h[0]&&y===c.g.h[1]||c.en.some(q=>q!==e&&q.hp>0&&eCells(q).some(([k,l])=>k===x&&l===y))||allyAll(c).some(a=>a.hp>0&&a.x===x&&a.y===y);if(!wer&&!gFree(x,y,e)){const n=dice(2,6);e.hp=Math.max(0,e.hp-n);if(e.hp>0)spellcraftEnemyWrite(e,'stunned','set',1);clog(`${e.name} reitet in ein Hindernis: ${n} Schaden.${e.hp>0?' Er ist betäubt.':' '+e.name+' fällt!'}`);return true}
+   if(x===c.g.h[0]&&y===c.g.h[1]){getroffen=true;const n=dice(v.ansturm,6)+Math.max(0,npcMod(e,'STR')),g=hurtHero(n,'phys',e);gCombat2EnemyHighlight(c,e,g>0?'critical':'blocked','power','phys','Ansturm');clog(`Der Ansturm trifft dich: ${g} Schaden.`);if(H().hp>0)npcStossHeld(e);break}
+   if(!gFree(x,y,e))break;e.x=x;e.y=y}
+  if(!getroffen)clog(`${e.name} reitet an dir vorbei.`);return true}
+ const d=dHero(e);if(d<2||z.cd.bahn>c.round||e.scRooted||e.heldBy||!npcRuhig(c))return false;const b=fusWeg([e.x,e.y],[...c.g.h],2);if(b.slice(0,d-1).some(([x,y])=>!gFree(x,y,e)))return false;z.cd.bahn=c.round+3;z.bahn=b;npcSag(c,e,'Anlauf','blocked');clog(`${e.name} nimmt Anlauf. Geh aus der Bahn oder stell etwas dazwischen!`);return true}
+/* ============ NPC-061 Kriegsrichter: das Verbot ============
+ * Er verbietet für deinen nächsten Zug eines von dreien: Waffen, Zauber oder Schritte. Wer sich nicht daran hält, wird sofort bestraft. */
+const NPC_VERBOT={waffe:'Waffenangriffe',zauber:'Zauber',schritt:'Schritte'};
+function npcRichterZug(c,e){const z=npcZ(e),v=npcV(e);if(c.npcVerbot||z.cd.verbot>c.round||dHero(e)>5)return false;const l=['waffe','schritt'];if((S.spells||[]).length&&H().mana>=1)l.push('zauber');const art=v.klug&&l.includes(c.npcTat)?c.npcTat:pick(l);z.cd.verbot=c.round+2;c.npcVerbot={art,von:e.id,bis:c.round+1};npcSag(c,e,'Verbot','blocked');clog(`${e.name}: „Im Namen des Gesetzes, keine ${NPC_VERBOT[art]}!“ Das gilt für deinen nächsten Zug.`);return true}
+function npcVerstoss(art){const c=S?.combat;if(!c||U.sim&&!c.npcVerbot)return;c.npcTat=art;const q=c.npcVerbot;if(!q||q.art!==art||H().hp<=0)return;const e=c.en.find(x=>x.id===q.von);delete c.npcVerbot;if(!e||!npcAktiv(e)||npcStarr(e))return;const v=npcV(e);clog(`${e.name}: „Schuldig!“`);
+ if(v.strafe==='hieb'&&dHero(e)<=npcReach(e)){npcSchlag(c,e,{name:'Vollstreckung',plus:[1,6]});return}
+ const n=dice(v.strafe==='schwer'?2:1,8)+Math.floor(e.L/2),g=hurtHero(n,'licht',e);clog(`Das Urteil trifft dich: ${g} Licht-Schaden.`);if(H().hp<=0)return;if(v.strafe==='marke')npcZustand(e,'marked',2);if(v.strafe==='mana'&&H().mana>0){const m=Math.min(3,H().mana);H().mana-=m;clog(`Dein Eid wiegt schwer: −${m} Mana.`)}}
+function npcRichterTakt(c){const q=c.npcVerbot;if(q&&(c.round>=q.bis||!c.en.some(e=>e.id===q.von&&npcAktiv(e)))){delete c.npcVerbot;clog('Das Verbot ist verstrichen.')}}
+Object.assign(NPC_K,{
+ steinwurf:{name:'Steinwurf',cd:2,tu:(c,e)=>{const d=dHero(e);if(d<2||d>4||!npcRuhig(c)||gCombat2Line(e,c.g.h)?.blocked)return;npcSchlag(c,e,{name:'Steinwurf',fern:1,dice:[1,6],nach:npcProz(15)?'betaeubt':undefined});return'zug'}},
+ aufruf:{name:'Aufruf',cd:4,tu:(c,e)=>{const l=npcFreunde(e).filter(x=>!x.npcGeraet);if(!l.length)return;for(const x of l)npcBonus(c,x,c.round+2);npcSag(c,e,'Aufruf','blocked');clog(`${e.name}: „Auf sie!“ ${l.map(x=>x.name).join(', ')}: +2 Schaden für zwei Runden.`);return'zug'}},
+ reiterhieb:npcS('Reiterhieb',2,{plus:[1,4],nach:'schritt'})
+});
+Object.assign(NPC_EIGEN,{'NPC-059':npcRebellZug,'NPC-060':npcReiterZug,'NPC-061':npcRichterZug});

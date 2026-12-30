@@ -1,0 +1,938 @@
+{
+ "group": "K",
+ "tier": "normal",
+ "status": "Kernideen vom Autor freigegeben am 30.12.2026",
+ "families": [
+  {
+   "id": "NPC-069",
+   "name": "Gestaltwechsler",
+   "minLevel": 4,
+   "hp": 16,
+   "mana": 0,
+   "move": 3,
+   "attributes": {
+    "STR": 13,
+    "GES": 16,
+    "KON": 12,
+    "INT": 14,
+    "WEI": 12,
+    "CHA": 16
+   },
+   "armor": [
+    [
+     null,
+     50
+    ],
+    [
+     "lederwams",
+     50
+    ]
+   ],
+   "weapons": [
+    [
+     "dolch",
+     60
+    ],
+    [
+     "kurzschwert",
+     40
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "kronhuegel",
+    "gosse"
+   ],
+   "variants": [
+    {
+     "key": "GESICHT",
+     "name": "Gesichtsdieb",
+     "weight": 35,
+     "skills": [
+      "hinterhaeltiger_stich"
+     ],
+     "special": {
+      "doppel": 1
+     }
+    },
+    {
+     "key": "DOPPEL",
+     "name": "Doppelgänger",
+     "weight": 25,
+     "skills": [
+      "finte"
+     ],
+     "special": {
+      "doppel": 2
+     }
+    },
+    {
+     "key": "HAUT",
+     "name": "Hautwandler",
+     "weight": 25,
+     "skills": [
+      "zerreissender_hieb"
+     ],
+     "special": {
+      "doppel": 1,
+      "wild": 70,
+      "wut": 4
+     }
+    },
+    {
+     "key": "SPIEGEL",
+     "name": "Spiegelgast",
+     "weight": 15,
+     "skills": [
+      "finte"
+     ],
+     "special": {
+      "doppel": 1,
+      "scherben": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-070",
+   "name": "Dämon",
+   "minLevel": 4,
+   "hp": 18,
+   "mana": 0,
+   "move": 3,
+   "attributes": {
+    "STR": 16,
+    "GES": 14,
+    "KON": 14,
+    "INT": 12,
+    "WEI": 12,
+    "CHA": 16
+   },
+   "armor": [
+    [
+     null,
+     100
+    ]
+   ],
+   "weapons": [
+    [
+     null,
+     100
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "tiefe"
+   ],
+   "variants": [
+    {
+     "key": "IMP",
+     "name": "Glutimp",
+     "weight": 30,
+     "skills": [
+      "glutwurf"
+     ],
+     "special": {
+      "preis": "gold",
+      "fest": {
+       "feuer": 50,
+       "licht": -25
+      }
+     }
+    },
+    {
+     "key": "KETTE",
+     "name": "Kettenknecht",
+     "weight": 30,
+     "weapons": [
+      [
+       "streitkolben",
+       100
+      ]
+     ],
+     "skills": [
+      "kettenzug",
+      "festhaltegriff"
+     ],
+     "special": {
+      "preis": "blut",
+      "fest": {
+       "schatten": 25,
+       "licht": -25
+      }
+     }
+    },
+    {
+     "key": "ASCHE",
+     "name": "Aschefresser",
+     "weight": 20,
+     "skills": [
+      "aschehauch"
+     ],
+     "special": {
+      "preis": "mana",
+      "fest": {
+       "feuer": 25,
+       "schatten": 25,
+       "licht": -25
+      }
+     }
+    },
+    {
+     "key": "VERSUCHER",
+     "name": "Versucher",
+     "weight": 20,
+     "weapons": [
+      [
+       "rapier",
+       100
+      ]
+     ],
+     "skills": [
+      "bezirzen",
+      "finte"
+     ],
+     "special": {
+      "preis": "seele",
+      "heil": 3,
+      "fest": {
+       "schatten": 25,
+       "licht": -25
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-072",
+   "name": "Skelett",
+   "minLevel": 1,
+   "hp": 12,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 13,
+    "GES": 12,
+    "KON": 12,
+    "INT": 6,
+    "WEI": 10,
+    "CHA": 6
+   },
+   "resist": {
+    "schatten": 25,
+    "licht": -25
+   },
+   "armor": [
+    [
+     null,
+     60
+    ],
+    [
+     "kettenhemd",
+     40
+    ]
+   ],
+   "weapons": [
+    [
+     "kurzschwert",
+     60
+    ],
+    [
+     "langschwert",
+     40
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "tiefe"
+   ],
+   "variants": [
+    {
+     "key": "SOLDAT",
+     "name": "Knochensoldat",
+     "weight": 35,
+     "skills": [
+      "schildstoss"
+     ],
+     "special": {
+      "schild": 50
+     }
+    },
+    {
+     "key": "BOGNER",
+     "name": "Knochenbogner",
+     "weight": 25,
+     "weapons": [
+      [
+       "kurzbogen",
+       100
+      ]
+     ],
+     "skills": [
+      "beinschuss"
+     ],
+     "special": {
+      "extra": [
+       [
+        "dolch",
+        100
+       ]
+      ]
+     }
+    },
+    {
+     "key": "BEIN",
+     "name": "Beinwerfer",
+     "weight": 25,
+     "weapons": [
+      [
+       "holzknueppel",
+       100
+      ]
+     ],
+     "skills": [
+      "knochenwurf"
+     ]
+    },
+    {
+     "key": "GRAB",
+     "name": "Grabwächter",
+     "weight": 15,
+     "weapons": [
+      [
+       "streitaxt",
+       100
+      ]
+     ],
+     "skills": [
+      "wuchtschlag"
+     ],
+     "special": {
+      "auf": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-073",
+   "name": "Zombie",
+   "minLevel": 1,
+   "hp": 16,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 15,
+    "GES": 6,
+    "KON": 16,
+    "INT": 4,
+    "WEI": 6,
+    "CHA": 4
+   },
+   "resist": {
+    "schatten": 25,
+    "licht": -25
+   },
+   "armor": [
+    [
+     null,
+     100
+    ]
+   ],
+   "weapons": [
+    [
+     null,
+     100
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "tiefe",
+    "gosse"
+   ],
+   "variants": [
+    {
+     "key": "SCHLURFER",
+     "name": "Schlurfer",
+     "weight": 35,
+     "skills": [
+      "festhaltegriff"
+     ]
+    },
+    {
+     "key": "SEUCHE",
+     "name": "Seuchenträger",
+     "weight": 25,
+     "skills": [
+      "seuchendunst"
+     ]
+    },
+    {
+     "key": "AUFGEDUNSEN",
+     "name": "Aufgedunsener",
+     "weight": 20,
+     "skills": [
+      "wuchtschlag"
+     ],
+     "special": {
+      "platzt": 1
+     }
+    },
+    {
+     "key": "GREIFER",
+     "name": "Greifer",
+     "weight": 20,
+     "skills": [
+      "festhaltegriff"
+     ],
+     "special": {
+      "kettenplus": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-074",
+   "name": "Ghul",
+   "minLevel": 2,
+   "hp": 14,
+   "mana": 0,
+   "move": 3,
+   "attributes": {
+    "STR": 14,
+    "GES": 14,
+    "KON": 14,
+    "INT": 6,
+    "WEI": 12,
+    "CHA": 4
+   },
+   "resist": {
+    "schatten": 25,
+    "licht": -25
+   },
+   "armor": [
+    [
+     null,
+     100
+    ]
+   ],
+   "weapons": [
+    [
+     null,
+     100
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "tiefe"
+   ],
+   "variants": [
+    {
+     "key": "AAS",
+     "name": "Aasfresser",
+     "weight": 35,
+     "skills": [
+      "zerreissender_hieb"
+     ],
+     "special": {
+      "frisst": 2
+     }
+    },
+    {
+     "key": "GRUFT",
+     "name": "Gruftkriecher",
+     "weight": 25,
+     "skills": [
+      "tunnel",
+      "zerreissender_hieb"
+     ]
+    },
+    {
+     "key": "SPRUNG",
+     "name": "Leichenspringer",
+     "weight": 25,
+     "skills": [
+      "anspringen"
+     ]
+    },
+    {
+     "key": "PEST",
+     "name": "Pestklaue",
+     "weight": 15,
+     "skills": [
+      "pestklaue"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC-075",
+   "name": "Wiedergänger",
+   "minLevel": 4,
+   "hp": 12,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 14,
+    "GES": 10,
+    "KON": 15,
+    "INT": 8,
+    "WEI": 12,
+    "CHA": 12
+   },
+   "resist": {
+    "schatten": 25,
+    "licht": -25
+   },
+   "armor": [
+    [
+     "kettenhemd",
+     60
+    ],
+    [
+     "lederwams",
+     40
+    ]
+   ],
+   "weapons": [
+    [
+     "langschwert",
+     60
+    ],
+    [
+     "streitaxt",
+     40
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "tiefe"
+   ],
+   "variants": [
+    {
+     "key": "EIDLOS",
+     "name": "Eidloser",
+     "weight": 35,
+     "skills": [
+      "wuchtschlag"
+     ]
+    },
+    {
+     "key": "RACHE",
+     "name": "Rachegeist in Rüstung",
+     "weight": 25,
+     "skills": [
+      "schildwall"
+     ],
+     "special": {
+      "rache": 3,
+      "schild": 100
+     }
+    },
+    {
+     "key": "RUHELOS",
+     "name": "Ruheloser",
+     "weight": 25,
+     "skills": [
+      "sturmangriff"
+     ],
+     "special": {
+      "zaeh": 1
+     }
+    },
+    {
+     "key": "FLUCH",
+     "name": "Fluchträger",
+     "weight": 15,
+     "skills": [
+      "fluchhieb"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC-076",
+   "name": "Geist",
+   "minLevel": 3,
+   "hp": 15,
+   "mana": 0,
+   "move": 4,
+   "attributes": {
+    "STR": 13,
+    "GES": 14,
+    "KON": 12,
+    "INT": 12,
+    "WEI": 14,
+    "CHA": 16
+   },
+   "resist": {
+    "schatten": 25
+   },
+   "armor": [
+    [
+     null,
+     100
+    ]
+   ],
+   "weapons": [
+    [
+     null,
+     100
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "tiefe",
+    "hain"
+   ],
+   "variants": [
+    {
+     "key": "IRRLICHT",
+     "name": "Irrlicht",
+     "weight": 30,
+     "skills": [
+      "irrweg",
+      "huschhieb"
+     ]
+    },
+    {
+     "key": "POLTER",
+     "name": "Poltergeist",
+     "weight": 30,
+     "skills": [
+      "moebelwurf"
+     ]
+    },
+    {
+     "key": "BANSHEE",
+     "name": "Banshee",
+     "weight": 20,
+     "skills": [
+      "klageschrei"
+     ]
+    },
+    {
+     "key": "KLAGE",
+     "name": "Klageseele",
+     "weight": 20,
+     "skills": [
+      "kummer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC-077",
+   "name": "Konstrukt",
+   "minLevel": 3,
+   "hp": 17,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 16,
+    "GES": 10,
+    "KON": 16,
+    "INT": 6,
+    "WEI": 8,
+    "CHA": 4
+   },
+   "resist": {
+    "natur": 25
+   },
+   "armor": [
+    [
+     null,
+     100
+    ]
+   ],
+   "weapons": [
+    [
+     null,
+     100
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "messing",
+    "arkanum"
+   ],
+   "variants": [
+    {
+     "key": "UHRWERK",
+     "name": "Uhrwerkwächter",
+     "weight": 35,
+     "weapons": [
+      [
+       "speer",
+       100
+      ]
+     ],
+     "skills": [
+      "waffenparade",
+      "gezielter_stoss"
+     ]
+    },
+    {
+     "key": "DAMPF",
+     "name": "Dampfautomat",
+     "weight": 25,
+     "skills": [
+      "dampfstoss"
+     ]
+    },
+    {
+     "key": "KRISTALL",
+     "name": "Kristallgolem",
+     "weight": 20,
+     "skills": [
+      "wuchtschlag"
+     ],
+     "special": {
+      "fest": {
+       "arkan": 50
+      },
+      "splitter": [
+       1,
+       4
+      ],
+      "natur": "Kristallfäuste"
+     }
+    },
+    {
+     "key": "LAEUFER",
+     "name": "Messingläufer",
+     "weight": 20,
+     "skills": [
+      "anspringen"
+     ],
+     "special": {
+      "natur": "Messingklauen"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-078",
+   "name": "Ratte",
+   "minLevel": 1,
+   "hp": 6,
+   "mana": 0,
+   "move": 4,
+   "attributes": {
+    "STR": 8,
+    "GES": 14,
+    "KON": 10,
+    "INT": 3,
+    "WEI": 12,
+    "CHA": 3
+   },
+   "armor": [
+    [
+     null,
+     100
+    ]
+   ],
+   "weapons": [
+    [
+     null,
+     100
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "tiefe",
+    "gosse",
+    "hafen"
+   ],
+   "variants": [
+    {
+     "key": "KANAL",
+     "name": "Kanalratte",
+     "weight": 40,
+     "skills": [
+      "huschhieb"
+     ]
+    },
+    {
+     "key": "SEUCHE",
+     "name": "Seuchenratte",
+     "weight": 20,
+     "skills": [
+      "seuchenbiss"
+     ]
+    },
+    {
+     "key": "SCHWARM",
+     "name": "Schwarmratte",
+     "weight": 25,
+     "skills": [],
+     "special": {
+      "ruft": 2
+     }
+    },
+    {
+     "key": "RIESE",
+     "name": "Riesenratte",
+     "weight": 15,
+     "skills": [
+      "anspringen"
+     ],
+     "special": {
+      "str": 15
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-079",
+   "name": "Spinne",
+   "minLevel": 2,
+   "hp": 13,
+   "mana": 0,
+   "move": 3,
+   "attributes": {
+    "STR": 14,
+    "GES": 16,
+    "KON": 12,
+    "INT": 4,
+    "WEI": 14,
+    "CHA": 4
+   },
+   "resist": {
+    "feuer": -25
+   },
+   "armor": [
+    [
+     null,
+     100
+    ]
+   ],
+   "weapons": [
+    [
+     null,
+     100
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "tiefe",
+    "hain"
+   ],
+   "variants": [
+    {
+     "key": "NETZ",
+     "name": "Netzspinnerin",
+     "weight": 35,
+     "skills": [
+      "netz_spinnen",
+      "netzwurf"
+     ]
+    },
+    {
+     "key": "SPRUNG",
+     "name": "Giftspringer",
+     "weight": 25,
+     "skills": [
+      "anspringen",
+      "giftbiss"
+     ]
+    },
+    {
+     "key": "LAUER",
+     "name": "Höhlenlauerer",
+     "weight": 25,
+     "skills": [
+      "tunnel",
+      "netz_spinnen"
+     ]
+    },
+    {
+     "key": "BRUT",
+     "name": "Brutträgerin",
+     "weight": 15,
+     "skills": [
+      "gelege",
+      "giftbiss"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC-080",
+   "name": "Schleim",
+   "minLevel": 2,
+   "hp": 18,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 14,
+    "GES": 6,
+    "KON": 18,
+    "INT": 1,
+    "WEI": 6,
+    "CHA": 1
+   },
+   "resist": {
+    "phys": 20
+   },
+   "armor": [
+    [
+     null,
+     100
+    ]
+   ],
+   "weapons": [
+    [
+     null,
+     100
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "tiefe"
+   ],
+   "variants": [
+    {
+     "key": "SAEURE",
+     "name": "Säureschleim",
+     "weight": 35,
+     "skills": [
+      "aetzen"
+     ]
+    },
+    {
+     "key": "TEER",
+     "name": "Teerschleim",
+     "weight": 25,
+     "skills": [
+      "teeren"
+     ],
+     "special": {
+      "fest": {
+       "feuer": -25
+      }
+     }
+    },
+    {
+     "key": "GALLERT",
+     "name": "Gallertwürfel",
+     "weight": 25,
+     "skills": [
+      "verschlingen"
+     ]
+    },
+    {
+     "key": "SPLITTER",
+     "name": "Splitterschleim",
+     "weight": 15,
+     "skills": [],
+     "special": {
+      "splitter": [
+       1,
+       4
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

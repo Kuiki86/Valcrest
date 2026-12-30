@@ -140,7 +140,7 @@ html[data-kleid=fein]:not(#x#y#z#w) button.opt.op:active{--k:var(--haupt)}
 html[data-kleid=fein]:not(#x#y#z#w) :is(textarea,.compose textarea){border:1px solid transparent!important;border-image:var(--mulde) 58 fill/16px/4px stretch!important;border-radius:7px!important;background:none!important;padding:13px 16px!important;color:#f0eadb!important;resize:none}
 html[data-kleid=fein]:not(#x#y#z#w) .compose{margin:14px 4px!important;gap:14px!important}
 html[data-kleid=fein]:not(#x#y#z#w) :is(button,a.pri):is(:disabled,.locked){filter:saturate(.35) brightness(.72)}
-html[data-kleid=fein]:not(#x#y#z#w) button:not(:disabled):not(.opt):active{transform:translateY(1px)}
+html[data-kleid=fein]:not(#x#y#z#w) button:not(:disabled):not(.opt):active{translate:0 1px}
 /* things that can be taken or looked up: a thin gold line below the word */
 html[data-kleid=fein]:not(#x#y#z#w) button.ilink{color:#f3dca6!important;text-decoration:underline!important;text-decoration-color:#d9a94e!important;text-decoration-thickness:1px!important;text-underline-offset:4px;margin:0!important}
 html[data-kleid=fein]:not(#x#y#z#w) button.ilink.npcl{color:inherit!important;text-decoration-style:dotted!important;text-decoration-color:#d9bd8590!important}
@@ -365,3 +365,6 @@ html[data-kleid=fein]:not(#x#y#z#w) button.opt .small.mute{vertical-align:bottom
 html[data-kleid=fein]:not(#x#y#z#w) .off-tg{display:none!important}html[data-kleid=fein]:not(#x#y#z#w) .off-sum{justify-content:flex-start!important}
 html[data-kleid=fein]:not(#x#y#z#w) #modal #mbox:has(>.vc-mhead):not(:has(>.vc-mhead h2)):not(#_){background:var(--krone) center 3px/98px auto no-repeat border-box,linear-gradient(170deg,#0f2b31f7,#081a1efa) border-box!important}
 html[data-kleid=fein]:not(#x#y#z#w) #mbox>.vc-mhead:not(:has(h2))+*>h2:first-child{padding-right:46px!important}
+/* found by running every test in this dress (30.12.2026) */
+html[data-kleid=fein]:not(#x#y#z#w) nav.tabs button.on::before{pointer-events:none}
+html[data-kleid=fein]:not(#x#y#z#w) .v2-id{min-height:44px;display:flex!important;flex-direction:column;justify-content:center}
