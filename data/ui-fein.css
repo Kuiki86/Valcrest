@@ -76,7 +76,7 @@ html[data-kleid=fein]:not(#x#y#z#w) nav.tabs button.on::before{content:""!import
 /* story: the page of a book */
 html[data-kleid=fein]:not(#x#y#z#w) .story{background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;padding:6px 4px!important}
 html[data-kleid=fein]:not(#x#y#z#w) .story::before,html[data-kleid=fein]:not(#x#y#z#w) .story::after{display:none!important}
-html[data-kleid=fein]:not(#x#y#z#w) .banner{border:0!important;border-image:none!important;border-radius:0!important;box-shadow:none!important;position:relative;isolation:isolate;background-size:0 0!important;background-repeat:no-repeat!important;margin:0 -12px 4px!important}
+html[data-kleid=fein]:not(#x#y#z#w) .banner{border:0!important;border-image:none!important;border-radius:0!important;box-shadow:none!important;position:relative;isolation:isolate;background-size:0 0!important;background-repeat:no-repeat!important;margin:0 calc(-1*min(12px,max(3.5vw,10px))) 4px!important}
 /* only the picture fades, never the name of the place */
 html[data-kleid=fein]:not(#x#y#z#w) .banner::before{content:""!important;display:block!important;position:absolute;inset:0;z-index:-1;border:0!important;background-image:inherit;background-position:inherit;background-size:cover;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
 html[data-kleid=fein]:not(#x#y#z#w) .banner .vc-scene-image{-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
@@ -228,11 +228,11 @@ html[data-kleid=fein]:not(#x#y#z#w) :not(h2):not(h3)+.vc-mehr:not([open]):has(+p
 html[data-kleid=fein]:not(#x#y#z#w) .tut-act .tut-b{white-space:normal!important;padding-inline:8px!important;line-height:1.2!important}
 html[data-kleid=fein]:not(#x#y#z#w) #mbox:has(.hw-row) :is(.tut-top,.tut-body,.tut-act){padding-inline:10px!important}html[data-kleid=fein]:not(#x#y#z#w) #mbox:has(.hw-row) .tut-top{padding-top:22px!important}html[data-kleid=fein]:not(#x#y#z#w) #mbox:has(.hw-row) .tut-act{padding-bottom:8px!important}html[data-kleid=fein]:not(#x#y#z#w) #mbox:has(.hw-row) .tut-h{font-size:21px!important}
 /* windows without an X: the title stays as well, the text slides away beneath the crown */
-html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut) #mbox:not(:has(.vc-mhead)):not(:has(.tut-top))>h2:first-child{position:sticky;top:-24px;z-index:7;margin:-14px -8px 6px!important;padding:34px 8px 12px!important;background:var(--krone) center 3px/98px auto no-repeat,linear-gradient(#0e2930 84%,#0e293000)!important}
-html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut) #mbox:not(:has(.vc-mhead)):not(:has(.tut-top)):has(>h2:first-child){background:linear-gradient(170deg,#0f2b31f7,#081a1efa) border-box!important}
-html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut) #mbox:not(:has(.vc-mhead))>h2:first-child+.vc-mehr:not([open]){position:sticky;top:4px;z-index:8}
-html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut) #mbox:not(:has(.vc-mhead))>h2:first-child+.vc-mehr[open]>summary{position:sticky;top:4px;z-index:8}
-html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut) #mbox:not(:has(.vc-mhead))>h2:first-child+.vc-mehr>summary{margin-top:-52px}
+html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut):not(.nexus) #mbox:not(:has(.vc-mhead)):not(:has(.tut-top))>h2:first-child{position:sticky;top:-24px;z-index:7;margin:-14px -8px 6px!important;padding:34px 8px 12px!important;background:var(--krone) center 3px/98px auto no-repeat,linear-gradient(#0e2930 84%,#0e293000)!important}
+html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut):not(.nexus) #mbox:not(:has(.vc-mhead)):not(:has(.tut-top)):has(>h2:first-child){background:linear-gradient(170deg,#0f2b31f7,#081a1efa) border-box!important}
+html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut):not(.nexus) #mbox:not(:has(.vc-mhead))>h2:first-child+.vc-mehr:not([open]){position:sticky;top:4px;z-index:8}
+html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut):not(.nexus) #mbox:not(:has(.vc-mhead))>h2:first-child+.vc-mehr[open]>summary{position:sticky;top:4px;z-index:8}
+html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut):not(.nexus) #mbox:not(:has(.vc-mhead))>h2:first-child+.vc-mehr>summary{margin-top:-52px}
 /* a long button breaks its line instead of leaving the window */
 html[data-kleid=fein]:not(#x#y#z#w) #mbox button.sm{white-space:normal!important}
 /* ---- one mould (author 30.12.2026) ---- */
@@ -359,7 +359,7 @@ html[data-kleid=fein]:not(#x#y#z#w) .tut-prog{line-height:1.2!important}
 html[data-kleid=fein]:not(#x#y#z#w) #mbox .vc-mhead:not(:has(h2)){height:0!important;min-height:0!important;margin:0!important;padding:0!important;background:none!important;overflow:visible}
 html[data-kleid=fein]:not(#x#y#z#w) #mbox .vc-mhead:not(:has(h2)) .vc-mx{position:absolute;right:-8px;top:-6px}
 /* the little i never sits on a long title */
-html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut) #mbox:not(:has(.vc-mhead)):not(:has(.tut-top))>h2:first-child:has(+.vc-mehr){padding-right:48px!important}
+html[data-kleid=fein]:not(#x#y#z#w) #modal:not(.tut):not(.nexus) #mbox:not(:has(.vc-mhead)):not(:has(.tut-top))>h2:first-child:has(+.vc-mehr){padding-right:48px!important}
 html[data-kleid=fein]:not(#x#y#z#w) button.opt .small.mute{vertical-align:bottom}
 /* today's offers: the gold arrow is enough */
 html[data-kleid=fein]:not(#x#y#z#w) .off-tg{display:none!important}html[data-kleid=fein]:not(#x#y#z#w) .off-sum{justify-content:flex-start!important}
@@ -368,3 +368,10 @@ html[data-kleid=fein]:not(#x#y#z#w) #mbox>.vc-mhead:not(:has(h2))+*>h2:first-chi
 /* found by running every test in this dress (30.12.2026) */
 html[data-kleid=fein]:not(#x#y#z#w) nav.tabs button.on::before{pointer-events:none}
 html[data-kleid=fein]:not(#x#y#z#w) .v2-id{min-height:44px;display:flex!important;flex-direction:column;justify-content:center}
+/* the examination and the workshop are whole pages with their own head: no frame, no crown, no opening move */
+html[data-kleid=fein]:not(#x#y#z#w) #modal.nexus #mbox:not(#_){border:0!important;border-image:none!important;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;background:radial-gradient(110% 60% at 50% 0,#103442,#07161c 70%)!important;clip-path:none!important;box-shadow:none!important;animation:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) #modal.nexus #mbox>h2:not(#_){position:static!important;margin:0!important;padding:0 104px 0 56px!important;background:none!important;height:48px;line-height:48px!important;font-size:17px!important}
+html[data-kleid=fein]:not(#x#y#z#w) .dmx-grid{grid-auto-rows:1fr}
+html[data-kleid=fein]:not(#x#y#z#w) #modal.nexus .nexus-close:not(#_){background:var(--kreuz) center/22px no-repeat!important;color:transparent!important}
+html[data-kleid=fein]:not(#x#y#z#w) #modal.nexus .nexus-close:not(#_)::before{display:none!important}
+html[data-kleid=fein]:not(#x#y#z#w) .figturn:not(#_):not(#__){border:1px solid #bda16b!important;border-image:none!important;border-radius:50%!important;background:#07182099!important;box-shadow:none!important}
