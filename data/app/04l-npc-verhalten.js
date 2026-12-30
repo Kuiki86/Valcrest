@@ -515,7 +515,7 @@ function npcExplosion(c,e){
  }
 }
 function npcTodesprobe(c){
- if(!c?.g)return;npcWiederkehr(c);
+ if(!c?.g)return;npcWiederkehr(c);blobProbe(c);
  for(const s of c.en)if(s.npcHand006&&s.hp>0&&!c.en.some(x=>x.id===s.npcHerr&&npcAktiv(x))){s.hp=0;s.fled=1}
  for(;;){
   const e=c.en.find(x=>x.hp<=0&&x.npcZ?.fanatisch&&!x.npcZ.erledigt&&!x.fled&&!x.yielded);
