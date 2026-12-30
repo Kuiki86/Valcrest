@@ -10,5 +10,5 @@
 
 **Offen:**
 
-- [ ] Seereise und Niewinter (Akt 2, n2c und n2d) haben keinen eigenen Ort: Auf dem Schiff steht „Arkanum“, Händler, Unterricht und Duellsaal bleiben nutzbar, und die Ortsregel verbietet dem Erzähler die Reise.
+- [x] Seereise und Niewinter hatten keinen eigenen Ort: gelöst mit den Siegelsteinen (`08zb-siegelsteine.js`)
 - [ ] Nicht begonnene Nebengeschichten verfallen beim Aktwechsel. Weil Akt 2 jetzt schon um Stufe 3 beginnt, trifft das früher als gedacht (M01, M07).
