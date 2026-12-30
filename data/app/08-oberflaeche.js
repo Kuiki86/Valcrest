@@ -935,6 +935,11 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'yieldHero':surrender();return;
  case 'bestechen':heroAct(()=>bestechen());return;
  case 'npcZahlen':heroAct(()=>npcZahlen());return;
+ case 'hausBlick':if(hausBlick()){save();render()}return;
+ case 'hausSold':if(hausZahlen()){save();render()}return;
+ case 'bossRede':heroAct(()=>bossRede());return;
+ case 'bossSchalten':heroAct(()=>bossSchalten());return;
+ case 'bossZweikampf':if(bossZweikampf()){U.cmenu=null;save();render()}return;
  case 'blobRuf':heroAct(()=>blobRuf());return;
  case 'blobBefreien':heroAct(()=>blobBefreien());return;
  case 'npcPakt':heroAct(()=>npcPaktAn());return;

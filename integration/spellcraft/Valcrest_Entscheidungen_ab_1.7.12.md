@@ -3219,6 +3219,14 @@ Selbst festgelegt (bitte prüfen): alle Zahlen, die Probe zum Rufen (Weisheit od
 
 Tests: `boss-blob.cjs`, `npc-gegner-browser.cjs`.
 
+## 239 · Bosse, Paket 1: sieben Bosse mit drei Abschnitten (30.12.2026, Autor 22:35: „1 bis 4 ja“)
+
+Eisenbart, Kurbelkopf, Gorrak, Stille Klinge, Rattenkönig, Oberhaupt des Verschwörerhauses und Kern der Anlage nach dem freigegebenen Entwurf. Neue Ausgänge: Eisenbart wird festgenommen, Kesh erinnert sich, der Rattenkönig verhandelt, das Oberhaupt ergibt sich, der Kern wird stabilisiert. Kampfwerte für den Kern gelten nur für diesen Kampf. Herkunft des Blobs nach der Idee des Autors (22:15): Wim und ein altes Schleimwesen der Kanäle sind verschmolzen. Regeln und Messwerte in `integration/npc-encounter/bosse/PAKET-1.md`.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen und Kampftexte; Gefolge hat die halbe Stufe, trifft halb so hart und flieht ohne Anführer; Auszahlen der Söldner 120 Kupfer je Stufe; gelungene Schalter kosten Mech und Kern einen Zug; Platzhalterbilder.
+
+Tests: `boss-paket-eins.cjs`, `boss-paket-finale.cjs`, `npc-gegner-browser.cjs`.
+
 ## 240 · Reisezeiten und verfallende Nebengeschichten bleiben (30.12.2026, Autor 23:50: „Alles gut so“)
 
 Antwort auf zwei Rückfragen zu Entscheidung 235: Die Reisezeiten mit Siegelstein bleiben wie gebaut. Nicht begonnene Nebengeschichten verfallen weiter beim Aktwechsel.

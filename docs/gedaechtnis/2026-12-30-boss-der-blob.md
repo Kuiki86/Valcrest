@@ -9,4 +9,4 @@
 **Selbst festgelegt (bitte prüfen):** alle Zahlen und die Texte zur Erlösung, siehe BLOB.md.
 
 **Offen:**
-- [ ] Die anderen vier Bosse (Stille Klinge, Eisenbart, Kurbelkopf, Gorrak) haben noch die einfachen alten Regeln
+- [x] Die anderen vier Bosse (Stille Klinge, Eisenbart, Kurbelkopf, Gorrak) haben noch die einfachen alten Regeln
