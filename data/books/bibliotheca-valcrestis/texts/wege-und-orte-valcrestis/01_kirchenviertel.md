@@ -158,7 +158,7 @@ Das Kirchenviertel ist zugleich Zuflucht, Arbeitsplatz, Schule und Bühne. Hier 
 
 Diese Angaben gehören zur Buchausgabe und ihrer technischen Einbindung:
 
-- **Buch-ID:** `book-itinerarium-valcrestis.01-kirchenviertel`
+- **Buch-ID:** `book-wege-und-orte-valcrestis.01-kirchenviertel`
 - **Reihe:** Wege und Orte Valcrestis
 - **Band:** I – Das Kirchenviertel
 - **Primärer Fundort:** Glücksspiel im Hafenviertel, wenn der Spieler nach einem gewonnenen Spiel den Sachpreis auswählt.

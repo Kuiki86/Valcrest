@@ -81,7 +81,7 @@ Steinbezirk ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Mensch
 
 ## Redaktionelle und technische Angaben
 
-- **Buch-ID:** `book-itinerarium-valcrestis.06-steinbezirk`
+- **Buch-ID:** `book-wege-und-orte-valcrestis.06-steinbezirk`
 - **Reihe:** Wege und Orte Valcrestis · Band 6
 - **Geplanter Fundort:** Öffentliche Bibliothek (`STE-016`)
 - **Spielwirkung:** Reiseinformationen und Ortsbeschreibungen; keine unaufgeforderten Werte oder Belohnungen.

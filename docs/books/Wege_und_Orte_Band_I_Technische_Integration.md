@@ -8,16 +8,16 @@ Zehn Bände decken alle zehn benannten Stadtbezirke aus der Ortsdatenbank ab. Je
 
 | Band | Bezirk | Buch-ID | Geplanter Fundort | Orts-ID |
 |---:|---|---|---|---|
-| I | Kirchenviertel | `book-itinerarium-valcrestis.01-kirchenviertel` | Hafen-Glücksspiel, Sachpreis nach Sieg | `HAF-035` als Spieltisch-Anker |
-| II | Kronhügel | `book-itinerarium-valcrestis.02-kronhuegel` | Königliches Museum | `KRH-050` |
-| III | Arkanum | `book-itinerarium-valcrestis.03-arkanum` | Turmbibliothek | `ARK-013` |
-| IV | Gildenring | `book-itinerarium-valcrestis.04-gildenring` | Haus der Kartografen | `GIL-023` |
-| V | Messingviertel | `book-itinerarium-valcrestis.05-messing` | Druckerei der Kronstädter Zeitung | `MES-030` |
-| VI | Steinbezirk | `book-itinerarium-valcrestis.06-steinbezirk` | Öffentliche Bibliothek | `STE-016` |
-| VII | Hafenviertel | `book-itinerarium-valcrestis.07-hafen` | Kartenhaus der Kapitäne | `HAF-034` |
-| VIII | Hain | `book-itinerarium-valcrestis.08-hain` | Haus der Wildhüter | `HAI-102` |
-| IX | Gosse | `book-itinerarium-valcrestis.09-gosse` | Schreiberwerkstatt | `GOS-013` |
-| X | Tiefe | `book-itinerarium-valcrestis.10-tiefe` | Archiv der Alten | `TIE-030` |
+| I | Kirchenviertel | `book-wege-und-orte-valcrestis.01-kirchenviertel` | Hafen-Glücksspiel, Sachpreis nach Sieg | `HAF-035` als Spieltisch-Anker |
+| II | Kronhügel | `book-wege-und-orte-valcrestis.02-kronhuegel` | Königliches Museum | `KRH-050` |
+| III | Arkanum | `book-wege-und-orte-valcrestis.03-arkanum` | Turmbibliothek | `ARK-013` |
+| IV | Gildenring | `book-wege-und-orte-valcrestis.04-gildenring` | Haus der Kartografen | `GIL-023` |
+| V | Messingviertel | `book-wege-und-orte-valcrestis.05-messing` | Druckerei der Kronstädter Zeitung | `MES-030` |
+| VI | Steinbezirk | `book-wege-und-orte-valcrestis.06-steinbezirk` | Öffentliche Bibliothek | `STE-016` |
+| VII | Hafenviertel | `book-wege-und-orte-valcrestis.07-hafen` | Kartenhaus der Kapitäne | `HAF-034` |
+| VIII | Hain | `book-wege-und-orte-valcrestis.08-hain` | Haus der Wildhüter | `HAI-102` |
+| IX | Gosse | `book-wege-und-orte-valcrestis.09-gosse` | Schreiberwerkstatt | `GOS-013` |
+| X | Tiefe | `book-wege-und-orte-valcrestis.10-tiefe` | Archiv der Alten | `TIE-030` |
 
 ## Katalogvertrag
 

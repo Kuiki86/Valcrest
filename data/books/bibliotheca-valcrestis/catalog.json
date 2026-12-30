@@ -3019,7 +3019,7 @@
         "secrets": []
       },
       {
-        "id": "book-itinerarium-valcrestis.01-kirchenviertel",
+        "id": "book-wege-und-orte-valcrestis.01-kirchenviertel",
         "name": "Wege und Orte Valcrestis I – Das Kirchenviertel",
         "pages": [
           {
@@ -3078,8 +3078,8 @@
         "secrets": []
       },
       {
-        "id": "book-itinerarium-valcrestis.02-arkanum",
-        "name": "Kronhügel – Gold, Wappen und höfliche Umwege",
+        "id": "book-wege-und-orte-valcrestis.02-kronhuegel",
+        "name": "Wege und Orte Valcrestis II – Kronhügel – Gold, Wappen und höfliche Umwege",
         "pages": [
           {
             "id": "p01",
@@ -3129,8 +3129,8 @@
         "secrets": []
       },
       {
-        "id": "book-itinerarium-valcrestis.03-gildenring",
-        "name": "Arkanum – Zwischen Sternwarte und Zauberkessel",
+        "id": "book-wege-und-orte-valcrestis.03-arkanum",
+        "name": "Wege und Orte Valcrestis III – Arkanum – Zwischen Sternwarte und Zauberkessel",
         "pages": [
           {
             "id": "p01",
@@ -3180,8 +3180,8 @@
         "secrets": []
       },
       {
-        "id": "book-itinerarium-valcrestis.04-messing",
-        "name": "Gildenring – Marktpreise, Meisterstücke und Handschlag",
+        "id": "book-wege-und-orte-valcrestis.04-gildenring",
+        "name": "Wege und Orte Valcrestis IV – Gildenring – Marktpreise, Meisterstücke und Handschlag",
         "pages": [
           {
             "id": "p01",
@@ -3231,8 +3231,8 @@
         "secrets": []
       },
       {
-        "id": "book-itinerarium-valcrestis.05-steinbezirk",
-        "name": "Messingviertel – Zahnräder, Rauch und gute Arbeit",
+        "id": "book-wege-und-orte-valcrestis.05-messing",
+        "name": "Wege und Orte Valcrestis V – Messingviertel – Zahnräder, Rauch und gute Arbeit",
         "pages": [
           {
             "id": "p01",
@@ -3282,8 +3282,8 @@
         "secrets": []
       },
       {
-        "id": "book-itinerarium-valcrestis.06-hafen",
-        "name": "Steinbezirk – Der Alltag hat vier Brunnen",
+        "id": "book-wege-und-orte-valcrestis.06-steinbezirk",
+        "name": "Wege und Orte Valcrestis VI – Steinbezirk – Der Alltag hat vier Brunnen",
         "pages": [
           {
             "id": "p01",
@@ -3333,8 +3333,8 @@
         "secrets": []
       },
       {
-        "id": "book-itinerarium-valcrestis.07-hain",
-        "name": "Hafenviertel – Salz, Seile und Gerüchte",
+        "id": "book-wege-und-orte-valcrestis.07-hafen",
+        "name": "Wege und Orte Valcrestis VII – Hafenviertel – Salz, Seile und Gerüchte",
         "pages": [
           {
             "id": "p01",
@@ -3384,8 +3384,8 @@
         "secrets": []
       },
       {
-        "id": "book-itinerarium-valcrestis.08-gosse",
-        "name": "Hain – Pfade zwischen Wurzeln und alten Schwüren",
+        "id": "book-wege-und-orte-valcrestis.08-hain",
+        "name": "Wege und Orte Valcrestis VIII – Hain – Pfade zwischen Wurzeln und alten Schwüren",
         "pages": [
           {
             "id": "p01",
@@ -3435,8 +3435,8 @@
         "secrets": []
       },
       {
-        "id": "book-itinerarium-valcrestis.09-tiefe",
-        "name": "Gosse – Dächer, Brücken und Überleben",
+        "id": "book-wege-und-orte-valcrestis.09-gosse",
+        "name": "Wege und Orte Valcrestis IX – Gosse – Dächer, Brücken und Überleben",
         "pages": [
           {
             "id": "p01",
@@ -3486,8 +3486,8 @@
         "secrets": []
       },
       {
-        "id": "book-itinerarium-valcrestis.10-undefined",
-        "name": "Tiefe – Unter Valcrest, wo die Wege erinnern",
+        "id": "book-wege-und-orte-valcrestis.10-tiefe",
+        "name": "Wege und Orte Valcrestis X – Tiefe – Unter Valcrest, wo die Wege erinnern",
         "pages": [
           {
             "id": "p01",

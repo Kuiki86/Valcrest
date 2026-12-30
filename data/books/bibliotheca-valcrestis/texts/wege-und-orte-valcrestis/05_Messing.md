@@ -81,7 +81,7 @@ Messingviertel ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Men
 
 ## Redaktionelle und technische Angaben
 
-- **Buch-ID:** `book-itinerarium-valcrestis.05-messing`
+- **Buch-ID:** `book-wege-und-orte-valcrestis.05-messing`
 - **Reihe:** Wege und Orte Valcrestis · Band 5
 - **Geplanter Fundort:** Druckerei der Kronstädter Zeitung (`MES-030`)
 - **Spielwirkung:** Reiseinformationen und Ortsbeschreibungen; keine unaufgeforderten Werte oder Belohnungen.

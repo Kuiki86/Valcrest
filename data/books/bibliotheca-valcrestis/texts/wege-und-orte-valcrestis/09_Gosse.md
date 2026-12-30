@@ -81,7 +81,7 @@ Gosse ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Menschen und
 
 ## Redaktionelle und technische Angaben
 
-- **Buch-ID:** `book-itinerarium-valcrestis.09-gosse`
+- **Buch-ID:** `book-wege-und-orte-valcrestis.09-gosse`
 - **Reihe:** Wege und Orte Valcrestis · Band 9
 - **Geplanter Fundort:** Schreiberwerkstatt (`GOS-013`)
 - **Spielwirkung:** Reiseinformationen und Ortsbeschreibungen; keine unaufgeforderten Werte oder Belohnungen.

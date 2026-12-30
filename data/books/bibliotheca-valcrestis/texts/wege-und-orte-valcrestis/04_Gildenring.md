@@ -81,7 +81,7 @@ Gildenring ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Mensche
 
 ## Redaktionelle und technische Angaben
 
-- **Buch-ID:** `book-itinerarium-valcrestis.04-gildenring`
+- **Buch-ID:** `book-wege-und-orte-valcrestis.04-gildenring`
 - **Reihe:** Wege und Orte Valcrestis · Band 4
 - **Geplanter Fundort:** Haus der Kartografen (`GIL-023`)
 - **Spielwirkung:** Reiseinformationen und Ortsbeschreibungen; keine unaufgeforderten Werte oder Belohnungen.

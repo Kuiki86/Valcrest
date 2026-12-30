@@ -81,7 +81,7 @@ Hain ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Menschen und 
 
 ## Redaktionelle und technische Angaben
 
-- **Buch-ID:** `book-itinerarium-valcrestis.08-hain`
+- **Buch-ID:** `book-wege-und-orte-valcrestis.08-hain`
 - **Reihe:** Wege und Orte Valcrestis · Band 8
 - **Geplanter Fundort:** Druidenkreis (`HAI-002`)
 - **Spielwirkung:** Reiseinformationen und Ortsbeschreibungen; keine unaufgeforderten Werte oder Belohnungen.

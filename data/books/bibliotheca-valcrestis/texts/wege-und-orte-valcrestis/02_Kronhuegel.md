@@ -81,7 +81,7 @@ Kronhügel ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Mensche
 
 ## Redaktionelle und technische Angaben
 
-- **Buch-ID:** `book-itinerarium-valcrestis.02-kronhuegel`
+- **Buch-ID:** `book-wege-und-orte-valcrestis.02-kronhuegel`
 - **Reihe:** Wege und Orte Valcrestis · Band 2
 - **Geplanter Fundort:** Königliches Museum (`KRH-050`)
 - **Spielwirkung:** Reiseinformationen und Ortsbeschreibungen; keine unaufgeforderten Werte oder Belohnungen.

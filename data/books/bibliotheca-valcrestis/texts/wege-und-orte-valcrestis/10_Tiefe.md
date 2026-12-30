@@ -81,7 +81,7 @@ Tiefe ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Menschen und
 
 ## Redaktionelle und technische Angaben
 
-- **Buch-ID:** `book-itinerarium-valcrestis.10-tiefe`
+- **Buch-ID:** `book-wege-und-orte-valcrestis.10-tiefe`
 - **Reihe:** Wege und Orte Valcrestis · Band 10
 - **Geplanter Fundort:** Archiv der Alten (`TIE-030`)
 - **Spielwirkung:** Reiseinformationen und Ortsbeschreibungen; keine unaufgeforderten Werte oder Belohnungen.

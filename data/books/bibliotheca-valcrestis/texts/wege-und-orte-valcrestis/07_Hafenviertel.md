@@ -81,7 +81,7 @@ Hafenviertel ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Mensc
 
 ## Redaktionelle und technische Angaben
 
-- **Buch-ID:** `book-itinerarium-valcrestis.07-hafen`
+- **Buch-ID:** `book-wege-und-orte-valcrestis.07-hafen`
 - **Reihe:** Wege und Orte Valcrestis · Band 7
 - **Geplanter Fundort:** Kartenhaus der Kapitäne (`HAF-034`)
 - **Spielwirkung:** Reiseinformationen und Ortsbeschreibungen; keine unaufgeforderten Werte oder Belohnungen.

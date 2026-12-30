@@ -81,7 +81,7 @@ Arkanum ist kein Viertel, das man in einer Stunde abhakt. Wer auf die Menschen u
 
 ## Redaktionelle und technische Angaben
 
-- **Buch-ID:** `book-itinerarium-valcrestis.03-arkanum`
+- **Buch-ID:** `book-wege-und-orte-valcrestis.03-arkanum`
 - **Reihe:** Wege und Orte Valcrestis · Band 3
 - **Geplanter Fundort:** Turmbibliothek (`ARK-013`)
 - **Spielwirkung:** Reiseinformationen und Ortsbeschreibungen; keine unaufgeforderten Werte oder Belohnungen.
