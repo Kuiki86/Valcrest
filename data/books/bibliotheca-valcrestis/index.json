@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "status": "published",
-  "count": 53,
+  "count": 55,
   "books": [
     {
       "id": "book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",
@@ -454,6 +454,20 @@
       "series": "gilden-handwerk-valcrestis",
       "file": "texts/gilden-handwerk-valcrestis/02_Zeichen_der_Meister.md",
       "pageCount": 10
+    },
+    {
+      "id": "book-gilden-handwerk-valcrestis.03-die-waage-am-gildenring",
+      "title": "Die Waage am Gildenring – Handel, Preise und die Kunst des Feilschens",
+      "series": "gilden-handwerk-valcrestis",
+      "file": "texts/gilden-handwerk-valcrestis/03_Die_Waage_am_Gildenring.md",
+      "pageCount": 11
+    },
+    {
+      "id": "book-gilden-handwerk-valcrestis.04-auftrag-rezept-und-meisterstueck",
+      "title": "Auftrag, Rezept und Meisterstück – Von der Werkbank bis zur Übergabe",
+      "series": "gilden-handwerk-valcrestis",
+      "file": "texts/gilden-handwerk-valcrestis/04_Auftrag_Rezept_und_Meisterstueck.md",
+      "pageCount": 11
     }
   ]
 }
