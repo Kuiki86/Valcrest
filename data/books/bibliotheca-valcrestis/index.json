@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "status": "published",
-  "count": 48,
+  "count": 60,
   "books": [
     {
       "id": "book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",
@@ -368,6 +368,90 @@
       "series": "bestiarium-valcrestis",
       "file": "texts/bestiarium-valcrestis/08_Fabulae_Relicta_et_Bestiae_Incognitae.md",
       "pageCount": 19
+    },
+    {
+      "id": "book-wege-und-orte-valcrestis.01-kirchenviertel",
+      "title": "Wege und Orte Valcrestis I – Das Kirchenviertel",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/01_kirchenviertel.md",
+      "pageCount": 15
+    },
+    {
+      "id": "book-wege-und-orte-valcrestis.02-kronhuegel",
+      "title": "Wege und Orte Valcrestis II – Kronhügel",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/02_Kronhuegel.md",
+      "pageCount": 14
+    },
+    {
+      "id": "book-wege-und-orte-valcrestis.03-arkanum",
+      "title": "Wege und Orte Valcrestis III – Arkanum",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/03_Arkanum.md",
+      "pageCount": 14
+    },
+    {
+      "id": "book-wege-und-orte-valcrestis.04-gildenring",
+      "title": "Wege und Orte Valcrestis IV – Gildenring",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/04_Gildenring.md",
+      "pageCount": 14
+    },
+    {
+      "id": "book-wege-und-orte-valcrestis.05-messing",
+      "title": "Wege und Orte Valcrestis V – Messingviertel",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/05_Messing.md",
+      "pageCount": 14
+    },
+    {
+      "id": "book-wege-und-orte-valcrestis.06-steinbezirk",
+      "title": "Wege und Orte Valcrestis VI – Steinbezirk",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/06_Steinbezirk.md",
+      "pageCount": 14
+    },
+    {
+      "id": "book-wege-und-orte-valcrestis.07-hafen",
+      "title": "Wege und Orte Valcrestis VII – Hafenviertel",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/07_Hafenviertel.md",
+      "pageCount": 14
+    },
+    {
+      "id": "book-wege-und-orte-valcrestis.08-hain",
+      "title": "Wege und Orte Valcrestis VIII – Hain",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/08_Hain.md",
+      "pageCount": 14
+    },
+    {
+      "id": "book-wege-und-orte-valcrestis.09-gosse",
+      "title": "Wege und Orte Valcrestis IX – Gosse",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/09_Gosse.md",
+      "pageCount": 14
+    },
+    {
+      "id": "book-wege-und-orte-valcrestis.10-tiefe",
+      "title": "Wege und Orte Valcrestis X – Tiefe",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/10_Tiefe.md",
+      "pageCount": 14
+    },
+    {
+      "id": "book-gilden-handwerk-valcrestis.01-die-gilden-valcrestis",
+      "title": "Gilden, Handwerk und Handel I – Die Gilden Valcrestis",
+      "series": "gilden-handwerk-valcrestis",
+      "file": "texts/gilden-handwerk-valcrestis/01_Die_Gilden_Valcrestis.md",
+      "pageCount": 11
+    },
+    {
+      "id": "book-gilden-handwerk-valcrestis.02-zeichen-der-meister",
+      "title": "Gilden, Handwerk und Handel II – Zeichen der Meister",
+      "series": "gilden-handwerk-valcrestis",
+      "file": "texts/gilden-handwerk-valcrestis/02_Zeichen_der_Meister.md",
+      "pageCount": 10
     }
   ]
 }

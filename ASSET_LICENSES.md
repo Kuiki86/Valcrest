@@ -14,3 +14,5 @@ Alle 160 Tafeln der Bände I bis X, die sechs Gartenpflanzen in `assets/herbariu
 ## Bestiarium Valcrestis: Tiertafeln
 
 Alle 128 Tafeln der Bände I bis VIII in `assets/bestiarium/` und das Cover von Band I sind vom Autor (30.12.2026), die Cover von II bis VIII sind für das Spiel gezeichnet. Bilder von Wikimedia Commons verwendet das Spiel nicht mehr.
+
+Die 100 Ortsbilder des Reiseführers in `assets/wege/` und die 41 Tierzeichnungen in `assets/buchtiere/` stammen aus den Buchvorlagen des Autors (#503 und #489, 30.12.2026). Die Cover der Reihen „Wege und Orte“ und „Gilden, Handwerk und Handel“ sind für das Spiel gezeichnet; die Reiseführer-Cover zeigen einen Ausschnitt aus dem jeweiligen Band.
