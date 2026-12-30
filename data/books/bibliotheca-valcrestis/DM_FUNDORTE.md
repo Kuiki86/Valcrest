@@ -117,6 +117,8 @@ Reiseführer von Jorven Trittmaß und Gildenbücher von Oren Vell. Lesen gibt ni
 
 Der Eintrag zum Samtenen Schleier in Band I erscheint nur im Erwachsenenmodus. Der Ort bleibt auch dann geheim und kommt durch das Lesen nicht auf die Karte.
 
+Fünf Beilagen mit Rätsel gehören dazu, jede erst nach dem gewöhnlichen Band: I in der Bibliothek der Glaubenslehren (nur Erwachsenenmodus, endet im Samtenen Schleier), II im Königlichen Museum, III in der Turmbibliothek, VII im Kartenhaus der Kapitäne (endet in der Taverne zum Ertrunkenen König), X im Archiv der Alten. Rätsel, Fund und Echo regelt allein das Spiel.
+
 ## Stadtteil-Bibliotheken, Schulen und Archive
 
 Einzelne Bände stehen zusätzlich in den Bibliotheken, Schulen und Archiven der Stadtteile. Sucht die Figur dort, bietet das Spiel höchstens drei davon an; bei der nächsten Suche kommen andere.
