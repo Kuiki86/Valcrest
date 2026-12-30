@@ -2945,3 +2945,15 @@ Grundlage: 20 Züge als Novize im echten Spiel, vom Autor zur Behebung freigegeb
 Selbst festgelegt (bitte prüfen): Nach einem Kampf ändert sich eine Beziehung höchstens um 5. Aufgeben und bewusstlos werden zählen als Niederlage gegen den Rivalen, Flucht und Verhandeln zählen nicht.
 
 Test: `kampfabschluss-geschichte-browser.cjs`.
+
+## 215 · Normalgegner 029 bis 031 und Schallschaden (29.12.2026, Entwürfe #470, #471 und #485 von ChatGPT)
+
+- **NPC-029 Priester der Zwölf** (vier Varianten, Kirchliches Einsatzkommando), **NPC-030 Alchemist** (vier Varianten, Infizierter, Fanatischer) und **NPC-031 Barde** (Minnesänger, Kriegstrommler, Klagensänger, Narr) sind auf einem Stand mit Arena, Höhepunkt und Kochendem Blut zusammengeführt.
+- **Schall** ist die 13. Schadensart. Er geht an magischen Schilden vorbei, physische Resistenz wirkt, Rüstung fängt nichts ab. Das Stillefeld und die Nullzone dämpfen ihn. Benutzt wird er vom Barden und vom Zauber Sonic Boom.
+- **Ätherische Hand** (Autor 30.12., 00:26: „die hand muss sich zum spieler bewegen bevor sie klauen kann“): Sie erscheint neben Dieb oder Barde und tut in dieser Runde nichts. Danach schwebt sie sichtbar zum Helden, erst dann kann sie greifen. Der Held kann sie vorher zerstören (15 LP) oder ausweichen. Der Dieb selbst stiehlt nur, wenn er neben dem Helden steht.
+- **Fanatischer Bombenmeister** bleibt wie entworfen (Autor 19:51: „Nein so lassen, seine mechanikist gut das man ihr ausweichen kann da es ein bomberman pattern mit ankündigung ist“).
+- Beim Zusammenführen ergänzt: Wer im Kampf „Wer für dich kommt“ unterliegt, bekommt von Dieben Gestohlenes zurück, denn dort verliert der Held nichts. Ein Gegner mit dem Element Schall ohne eigenes Bild bekommt das allgemeine Gegnerbild.
+
+Auslegungen von ChatGPT, bitte prüfen: `integration/npc-encounter/group-d|e|f/CLAUDE_START.md`, vor allem Spott (−2 auf Angriff für einen Zug), die Ätherische Hand für Diebe und Gossenkinder und die Instrumente als Beute (Wert 15).
+
+Tests: `npc-familien`, `npc-alchemist`, `npc-fanatisch`, `npc-infiziert`, `npc-schall`, `npc-barde`, `npc-barde-synergie`, `npc-gegner-browser`.

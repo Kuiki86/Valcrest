@@ -60,7 +60,7 @@ function npcProfileMeleeReach(e){return npcProfileCombatStats(e)?.reach??1;}
  * No actor insertion, no RNG for stats, no change to legacy enemies or hero resources. */
 function npcProfileInit(e,p,gear){
  if(!e||e.tier!=='normal'||!Number.isSafeInteger(e.L)||e.L<1||e.npcProfile!==undefined||e.npcGear!==undefined||C()?.en?.includes(e))return false;
- if(!p||!/^NPC-0(?:0[1-9]|1\d|2[0-8])$/.test(p.familyId)||typeof p.variantId!=='string'||!p.variantId.startsWith(p.familyId+'-')||typeof p.name!=='string'||!p.name||p.level!==e.L)return false;
+ if(!p||!/^NPC-0(?:0[1-9]|1\d|2[0-9]|3[01])$/.test(p.familyId)||typeof p.variantId!=='string'||!p.variantId.startsWith(p.familyId+'-')||typeof p.name!=='string'||!p.name||p.level!==e.L)return false;
  if(!p.attributes||!['STR','GES','KON','INT','WEI','CHA'].every(k=>Number.isInteger(p.attributes[k])&&p.attributes[k]>=1)||!Number.isInteger(p.hp)||p.hp<=0||!Number.isInteger(p.mana)||p.mana<0||!Number.isInteger(p.move)||p.move<0)return false;
  if(gear?.owner!==e.id||gear.revision!==0||gear.claimed||!npcGearValid(gear))return false;
  const snapshot={schema:1,familyId:p.familyId,variantId:p.variantId,attributes:{...p.attributes},mana:p.mana,move:p.move,...(p.unarmed?{unarmed:true}:{})};
