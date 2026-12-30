@@ -3061,6 +3061,15 @@ Selbst festgelegt (bitte prüfen): alle Anteile. Gegner zählen höchstens zwei 
 
 Test: `magier-lauf-browser.cjs`.
 
+## 230 · Akt 3 ab Stufe 10, Bonus je Etappe (30.12.2026, Autor 18:58: „Vll auf 10 setzen, kleiner Boni für einen meilenstein in der Quest“)
+
+- **Akt 3** beginnt für alle drei Herkünfte ab Stufe 10 statt 15. Nebengeschichten und Ereignisse folgen derselben Grenze.
+- **Etappen:** Jede geschaffte Stufe einer Nebengeschichte und jeder Fortschritt in einem Auftrag geben 2 % der laufenden Stufe (Stufe 2: 21 EP, Stufe 5: 109, Stufe 10: 379).
+
+Selbst festgelegt (bitte prüfen): 2 %; bei Aufträgen höchstens einmal am Tag je Auftrag, nicht beim Annehmen und nicht zusätzlich beim Abschluss. Der spätere Bogen „Das Portal unter Valcrest“ bleibt bei Stufe 15 und 18.
+
+Test: `magier-lauf-browser.cjs`.
+
 ## 220 · Stadtkarte: Fenster zum Ort als Popup (30.12.2026, Autor 10:41: „an der stelle als popup aber immer voll sichtbar im display“)
 
 - Das Fenster mit „Hingehen“, „Umsehen“ und „Zum Stadtteil“ liegt nicht mehr unter der Karte, sondern mit einer kleinen Spitze direkt am angetippten Ort: darüber, sonst darunter.
