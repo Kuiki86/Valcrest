@@ -12,7 +12,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Lichen astralis*
 
-![Sternenflechte](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Lichen_parietinus_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v9.jpg/500px-Lichen_parietinus_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v9.jpg "Tafel nach Flora Batava · Vergleichstafel: Xanthoria parietina")
+![Sternenflechte](assets/herbarium/09_01.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -36,7 +36,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Orchis vitrea*
 
-![Glasorchidee](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Haeckel_Orchidae.jpg/500px-Haeckel_Orchidae.jpg "Tafel nach Haeckel, 1904 · Vergleichstafel: Orchideen")
+![Glasorchidee](assets/herbarium/09_02.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -60,7 +60,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Radix horaria*
 
-![Uhrwurzel](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Paris_quadrifolia_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v9.jpg/500px-Paris_quadrifolia_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v9.jpg "Tafel nach Flora Batava · Vergleichstafel: Paris quadrifolia")
+![Uhrwurzel](assets/herbarium/09_03.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -84,7 +84,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Lilium cinereum*
 
-![Aschenlilie](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Lilium_martagon_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v16.jpg/500px-Lilium_martagon_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v16.jpg "Tafel nach Flora Batava · Vergleichstafel: Lilium martagon")
+![Aschenlilie](assets/herbarium/09_04.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -108,7 +108,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Carduus somnii*
 
-![Traumdistel](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Illustration_Echinops_sphaerocephalus0.jpg/500px-Illustration_Echinops_sphaerocephalus0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Echinops sphaerocephalus")
+![Traumdistel](assets/herbarium/09_05.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -132,7 +132,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Muscus resonans*
 
-![Echomoos](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Haeckel_Hepaticae.jpg/500px-Haeckel_Hepaticae.jpg "Tafel nach Haeckel, 1904 · Vergleichstafel: Lebermoose")
+![Echomoos](assets/herbarium/09_06.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -156,7 +156,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Calyx crepusculi*
 
-![Dämmerkelch](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Aquilegia_vulgaris_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v20.jpg/500px-Aquilegia_vulgaris_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v20.jpg "Tafel nach Flora Batava · Vergleichstafel: Aquilegia vulgaris")
+![Dämmerkelch](assets/herbarium/09_07.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -180,7 +180,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Vitis innominata*
 
-![Namenlose Ranke](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Flore_pittoresque_et_m%C3%A9dicale_des_Antilles_(Pl._34)_BHL3481320.jpg/500px-Flore_pittoresque_et_m%C3%A9dicale_des_Antilles_(Pl._34)_BHL3481320.jpg "Tafel nach Descourtilz · Vergleichstafel: Passiflora caerulea")
+![Namenlose Ranke](assets/herbarium/09_08.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -204,7 +204,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Flos ossium*
 
-![Knochenblüte](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Monotropa_uniflora-2,_by_Mary_Vaux_Walcott.jpg/330px-Monotropa_uniflora-2,_by_Mary_Vaux_Walcott.jpg "Tafel nach Walcott · Vergleichstafel: Monotropa uniflora")
+![Knochenblüte](assets/herbarium/09_09.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -228,7 +228,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Bacca noctis*
 
-![Nachtperle](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Actaea_spicata_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v17.jpg/500px-Actaea_spicata_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v17.jpg "Tafel nach Flora Batava · Vergleichstafel: Actaea spicata")
+![Nachtperle](assets/herbarium/09_10.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -252,7 +252,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Filix specularis*
 
-![Spiegelfarn](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Illustration_Asplenium_scolopendrium0.jpg/500px-Illustration_Asplenium_scolopendrium0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Asplenium scolopendrium")
+![Spiegelfarn](assets/herbarium/09_11.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -276,7 +276,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Gramen scriptum*
 
-![Windschriftgras](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Illustration_Stipa_pennata0.jpg/500px-Illustration_Stipa_pennata0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Stipa pennata")
+![Windschriftgras](assets/herbarium/09_12.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -300,7 +300,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Flos vacui*
 
-![Leerenblüte](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Illustration_Anemone_nemorosa0.jpg/500px-Illustration_Anemone_nemorosa0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Anemone nemorosa")
+![Leerenblüte](assets/herbarium/09_13.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -324,7 +324,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Lacrima cupri*
 
-![Kupferträne](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Edwards%27_botanical_register,_or,_Ornamental_flower-garden_and_shrubbery_.._(1829-1847)_(20984838619).jpg/500px-Edwards%27_botanical_register,_or,_Ornamental_flower-garden_and_shrubbery_.._(1829-1847)_(20984838619).jpg "Tafel nach Edwards’s Botanical Register · Vergleichstafel: Heuchera")
+![Kupferträne](assets/herbarium/09_14.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -348,7 +348,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Salix phantasma*
 
-![Geisterweide](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Illustration_Salix_alba0.jpg/500px-Illustration_Salix_alba0.jpg "Tafel nach Thomé, 1885 · Vergleichstafel: Salix alba")
+![Geisterweide](assets/herbarium/09_15.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -372,7 +372,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Semen ultimum*
 
-![Letzter Samen](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Nelumbo_nucifera_Blanco1.158-cropped.jpg/500px-Nelumbo_nucifera_Blanco1.158-cropped.jpg "Tafel nach Blanco · Vergleichstafel: Nelumbo nucifera")
+![Letzter Samen](assets/herbarium/09_16.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|

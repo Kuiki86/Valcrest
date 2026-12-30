@@ -12,7 +12,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Althaea officinalis*
 
-![Eibischwurzel](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Althaea_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-008.jpg/330px-Althaea_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-008.jpg "Tafel nach Köhler, 1887")
+![Eibischwurzel](assets/herbarium/03_01.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -36,7 +36,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Arctium lappa*
 
-![Klettenwurzel](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Arctium_lappa_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v4.jpg/500px-Arctium_lappa_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v4.jpg "Tafel nach Flora Batava")
+![Klettenwurzel](assets/herbarium/03_02.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -60,7 +60,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Taraxacum officinale*
 
-![Löwenzahnwurzel](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Illustration_Taraxacum_officinale0.jpg/500px-Illustration_Taraxacum_officinale0.jpg "Tafel nach Thomé, 1885")
+![Löwenzahnwurzel](assets/herbarium/03_03.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -84,7 +84,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Glycyrrhiza glabra*
 
-![Süßholz](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Illustration_Glycyrrhiza_glabra0.jpg/500px-Illustration_Glycyrrhiza_glabra0.jpg "Tafel nach Thomé, 1885")
+![Süßholz](assets/herbarium/03_04.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -108,7 +108,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Zingiber officinale*
 
-![Ingwer](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Zingiber_officinale_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-146.jpg/500px-Zingiber_officinale_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-146.jpg "Tafel nach Köhler, 1887")
+![Ingwer](assets/herbarium/03_05.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -132,7 +132,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Curcuma longa*
 
-![Goldwurz](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Curcuma_longa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-199.jpg/330px-Curcuma_longa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-199.jpg "Tafel nach Köhler, 1887")
+![Goldwurz](assets/herbarium/03_06.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -156,7 +156,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Boletus edulis*
 
-![Steinpilz](https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Bresadola_-_Boletus_edulis.png/500px-Bresadola_-_Boletus_edulis.png "Tafel nach Bresadola")
+![Steinpilz](assets/herbarium/03_07.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -180,7 +180,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Cantharellus cibarius*
 
-![Pfifferling](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Bresadola_-_Cantharellus_cibarius.png/500px-Bresadola_-_Cantharellus_cibarius.png "Tafel nach Bresadola")
+![Pfifferling](assets/herbarium/03_08.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -204,7 +204,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Fomes fomentarius*
 
-![Zunderschwamm](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Fomes_fomentarius_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-111.jpg/330px-Fomes_fomentarius_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-111.jpg "Tafel nach Köhler, 1887")
+![Zunderschwamm](assets/herbarium/03_09.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -228,7 +228,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Morchella esculenta*
 
-![Speisemorchel](https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Bresadola_-_Morchella_vulgaris.png/500px-Bresadola_-_Morchella_vulgaris.png "Tafel nach Bresadola · Vergleichstafel: Morchella vulgaris")
+![Speisemorchel](assets/herbarium/03_10.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -252,7 +252,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Ganoderma lucidum*
 
-![Glänzender Lackporling](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Coloured_Figures_of_English_Fungi_or_Mushrooms_-_t._134.png/500px-Coloured_Figures_of_English_Fungi_or_Mushrooms_-_t._134.png "Tafel nach Sowerby")
+![Glänzender Lackporling](assets/herbarium/03_11.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -276,7 +276,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Mandragora officinarum*
 
-![Alraune](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Mandragora_officinalis_botanical_illustration.jpg/500px-Mandragora_officinalis_botanical_illustration.jpg "Historische Tafel")
+![Alraune](assets/herbarium/03_12.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -300,7 +300,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Aetheromyces caeruleus*
 
-![Äthermorchel](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Bresadola_-_Entoloma_bloxamii.png/500px-Bresadola_-_Entoloma_bloxamii.png "Tafel nach Bresadola · Vergleichstafel: Entoloma bloxamii")
+![Äthermorchel](assets/herbarium/03_13.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -324,7 +324,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Radix petricordis*
 
-![Steinherzwurzel](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Panax_quinquefolius_BB-1913.png/500px-Panax_quinquefolius_BB-1913.png "Tafel nach Britton und Brown, 1913 · Vergleichstafel: Panax quinquefolius")
+![Steinherzwurzel](assets/herbarium/03_14.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -348,7 +348,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Mycena noctilucens*
 
-![Nachtleuchtling](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Bresadola_-_Mycena_galericulata.png/500px-Bresadola_-_Mycena_galericulata.png "Tafel nach Bresadola · Vergleichstafel: Mycena galericulata")
+![Nachtleuchtling](assets/herbarium/03_15.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
@@ -372,7 +372,7 @@ Die Lehren dieses Buches gelten der Alchemie Valcrests. Sie sind keine Anleitung
 
 *Tuber silentium*
 
-![Schweigetrüffel](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Carlo_Vittadini_-_Tuber_aestivum.png/500px-Carlo_Vittadini_-_Tuber_aestivum.png "Tafel nach Vittadini · Vergleichstafel: Tuber aestivum")
+![Schweigetrüffel](assets/herbarium/03_16.webp "Tafel aus dem Arkanum")
 
 | Merkmal | Beschreibung |
 |---|---|
