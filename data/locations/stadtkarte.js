@@ -73,7 +73,8 @@ const $=s=>root.document?.querySelector(s);
 const low=()=>size&&high?Math.min(1,high/(size*RATIO)):1;
 const hold=(v,win,len)=>len<=win?(win-len)/2:Math.min(0,Math.max(win-len,v));
 function clamp(){st.k=Math.max(low(),st.k);st.x=hold(st.x,size,size*st.k);st.y=hold(st.y,high,size*st.k*RATIO)}
-function mount(){const v=$('[data-vk-view]');if(!v)return;const old=size;size=v.clientWidth||old||360;high=v.clientHeight||size*RATIO;if(old&&old!==size){st.x*=size/old;st.y*=size/old}build();paint();card()}
+/* Die runden Knöpfe stehen in der Zeile über der Karte und verdecken keine Namen mehr (Autor 30.12.2026). */
+function mount(){const v=$('[data-vk-view]');if(!v)return;const Z=v.querySelector('.vk-zoom'),L=$('.vk-lv');if(Z&&L){L.querySelector('.vk-zoom')?.remove();L.append(Z)}const old=size;size=v.clientWidth||old||360;high=v.clientHeight||size*RATIO;if(old&&old!==size){st.x*=size/old;st.y*=size/old}build();paint();card()}
 /* Marker nach Vorrang; beim Setzen gewinnt der wichtigere Ort, wenn sich zwei überdecken. */
 function build(){const box=$('[data-vk-marks]');if(!box)return;const db=P(),all=list();marks=[];let h='';
  if(surface())for(const[k,d]of Object.entries(db.DISTRICTS))if(k!=='tiefe'){const e=events('d',k);h+='<div role="button" tabindex="0" class="vk-dist'+(st.facts?.district===k?' vk-hero':'')+'" data-vk="district" data-v="'+k+'"'+(e.length?' title="'+esc(say(e))+'" aria-label="'+esc(db.pick(d.n)+': '+say(e))+'"':'')+'>'+esc(db.pick(d.n))+(e.length?'<b class="vk-bang" aria-hidden="true">!</b>':'')+'</div>'}

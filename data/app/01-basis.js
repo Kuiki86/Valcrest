@@ -837,6 +837,8 @@ function expGodOffer(){const h=H(),ex=S.exp;if(!ex||ex.sec.IV!=='begonnen'||ex.g
 function expGodPreview(m){const o=expGodOffer().find(x=>x.m===m);if(!o)return null;return{m,lose:o.talents.map(t=>({id:t,n:TALENTS[t].n,rank:talRank(t)})),tok:dig({m,t:o.talents,r:o.talents.map(talRank)})}}
 function expGodBuy(m,tok){const p=expGodPreview(m);if(!p||p.tok!==tok)return{status:'stale'};const h=H(),ex=S.exp;h.tLost=h.tLost||{};for(const{id}of p.lose){delete h.talents[id];h.tDisc=(h.tDisc||[]).filter(x=>x!==id);h.tRes=(h.tRes||[]).filter(x=>x.id!==id);h.tLost[id]=1}ex.god={m,lost:p.lose.map(x=>x.id),d:S.day};ex.hint13=1;ex.log.push({d:S.day,t:'Götterhandel: '+m});return{status:'ok'}}
 function expH33(){const st=S.srt,ex=S.exp;if(!ex||!ex.hint13||!st||!/^H33-S0[12]$/.test(st.cur||'')||srtTerminal())return false;st.ev=st.ev||[];if(st.ev.some(e=>e.root==='H33-13'))return false;st.ev.push({typ:'abschrift',txt:'Stelle des ausgelassenen dreizehnten Eintrags markiert',sc:st.cur,d:S.day,root:'H33-13'});return true}
+// the way to this window shows only while there is something to trade or to open
+const xpnDa=()=>/<h3|<p|data-a="exp/.test(xpnModal());
 /*G2b*/function xpnModal(){const ex=S.exp;if(!ex)return'';const b=expBowlOffer(),god=expGodOffer();let o='<h2>Was von einem Namen bleibt</h2>';
  if(b)o+=`<h3>Rikas Schälchen</h3><p class="small">Preis: die Momente „${b.txt.map(esc).join('“ und „')}“. ${esc(b.hint)}</p><button data-a="expBowlOk" data-v="${b.ids.join(',')}">Handel bestätigen</button>`;
  if(ex.bowl&&ex.bowl.paid&&!ex.bowl.opened&&ex.sec.III!=='krieg')o+=`<p class="small">Das Schälchen ist verschlossen.</p><button data-a="expBowlOpen">Am Gitter öffnen</button>`;
