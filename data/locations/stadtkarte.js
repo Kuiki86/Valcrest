@@ -153,7 +153,8 @@ function anchor(){const db=P(),u=size/1000*st.k,own=me().find(p=>p.m===st.map&&p
 function place(){const c=$('[data-vk-card]'),b=c?.querySelector('.vk-card'),V=$('[data-vk-view]');if(!b||!V)return;
  const v=V.getBoundingClientRect(),W=V.offsetParent?.clientWidth||v.width,dx=V.offsetLeft,H=$('.hdr')?.getBoundingClientRect(),N=$('nav.tabs')?.getBoundingClientRect(),vh=root.innerHeight,lim=(n,a,z)=>Math.max(a,Math.min(n,z));
  let lo=Math.max(0,H?.bottom||0)+6,hi=(N&&N.top>vh/2?N.top:vh)-6;if(Math.min(hi,v.bottom)-Math.max(lo,v.top)<40){lo=v.top+4;hi=v.bottom-4}   // Karte weggescrollt: das Popup geht mit
- b.style.width=Math.min(300,W-12)+'px';b.style.maxHeight=Math.max(80,hi-lo)+'px';
+ b.style.maxHeight=Math.max(80,hi-lo)+'px';for(const m of [300,400,520,680]){b.style.width=Math.min(m,W-12)+'px';if(b.scrollHeight<=b.clientHeight+1)break}   // zu hoch (Handy quer): breiter statt scrollen
+
  const w=b.offsetWidth,h=b.offsetHeight,a=anchor(),tip=c.querySelector('.vk-tip'),l=Math.max(lo,v.top+4),z=Math.min(hi,v.bottom-4),fit=(y,p,q)=>y>=p&&y+h<=q;let x=dx+6,y=l,side='';
  if(a){const ax=dx+lim(a.x,10,v.width-10),ay=v.top+lim(a.y,0,v.height),over=ay-a.up-h,under=ay+a.dn;side=fit(over,l,z)?'o':fit(under,l,z)?'u':fit(over,lo,hi)?'o':fit(under,lo,hi)?'u':ay-lo>hi-ay?'o':'u';
   x=lim(ax-w/2,6,Math.max(6,W-w-6));const want=side==='o'?over:under;y=want;if(ax<x+12||ax>x+w-12)side='';tip.style.left=(ax-x)+'px'}
