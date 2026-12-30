@@ -270,6 +270,11 @@ const entries=Object.freeze([
     "elm012",
     "arkan"
   ]
+ ,
+  [
+    "elm013",
+    "schall"
+  ]
 ,
 ["ski021","Alchemie"],
 ["ski022","Edelsteinkunde"],
