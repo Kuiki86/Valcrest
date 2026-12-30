@@ -3064,7 +3064,7 @@ Tests: `npc-gruppe-g.cjs`, `npc-gegner-browser.cjs`.
 
 ## 224 · Funde aus 50 Zügen als Magier, mehr EP, Akt 2 ohne Stufengrenze (30.12.2026, vom Autor um 14:56 und 14:57 beauftragt)
 
-- **Akt 2** beginnt für alle drei Herkünfte, sobald Akt 1 abgeschlossen ist. Akt 3 bleibt ab Stufe 15. Die alte Merkzeile „beginnt, sobald der Held Stufe 8 erreicht hat“ verschwindet aus Spielständen.
+- **Akt 2** beginnt für alle drei Herkünfte, sobald Akt 1 abgeschlossen ist. Akt 3 bleibt ab Stufe 15. Nebengeschichten und Ereignisse richten sich nach demselben Akt, vorher hingen sie allein an Stufe 8 und 15. Die alte Merkzeile „beginnt, sobald der Held Stufe 8 erreicht hat“ verschwindet aus Spielständen.
 - **EP zählen jetzt als Anteil der laufenden Stufe**, die alten festen Werte bleiben die Untergrenze:
 
 | Wofür | Anteil | Stufe 2 | Stufe 5 | Stufe 10 |

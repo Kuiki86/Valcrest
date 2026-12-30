@@ -935,7 +935,8 @@ function figurView(){const h=H(),g=bodyG(),bare=U.figBare;const a=wornArmor();co
  <p class="small mute" style="margin:8px 0 0">${U.figFest&&figGarOwn().length?'Festkleidung':bare?'Unterkleidung':esc(armorLabel(key))+(typeof schnittAn==='function'&&schnittAn(a)?' · Schleier-Schnitt':'')}${(h.inj||[]).length?' · Verletzt: '+h.inj.map(x=>INJ[x.k][0]).join(', '):''}${(h.scars||[]).length?' · Narben: '+h.scars.join(', '):''}. Ausgerüstet ist, was im Rucksack liegt.</p></div>`}
 
 /* ============ Nebenhandlungen und Begegnungen ============ */
-const actNo=()=>H().level>=15?3:H().level>=8?2:1;
+/* Akt der Welt: Die Hauptgeschichte öffnet ihn; wer ihr weit voraus ist, bekommt ihn wie bisher über die Stufe. */
+const actNo=()=>{const a=STY().arc,L=H().level;return Math.max(L>=15?3:L>=8?2:1,(a.n||0)>0?3:Math.min(3,(a.act||0)+1))};
 const realHalloween=()=>{const d=new Date();return(d.getMonth()===9&&d.getDate()===31)||(d.getMonth()===10&&d.getDate()===1)};
 const nightHour=(a,b)=>{const m=Math.round(S.min??420)%1440;return m>=a*60&&m<b*60};
 const crimeWord=()=>S.mature?'Vergewaltiger':'Männer, die sich an Schutzlosen schwer vergangen haben';
