@@ -596,6 +596,295 @@
      }
     }
    ]
+  },
+  {
+   "id": "NPC-038",
+   "name": "Geistermedium",
+   "minLevel": 3,
+   "hp": 14,
+   "mana": 16,
+   "move": 3,
+   "attributes": {
+    "STR": 8,
+    "GES": 12,
+    "KON": 10,
+    "INT": 12,
+    "WEI": 16,
+    "CHA": 14
+   },
+   "resist": {
+    "schatten": 15,
+    "licht": -15
+   },
+   "armor": [
+    [
+     null,
+     60
+    ],
+    [
+     "flickenwams",
+     40
+    ]
+   ],
+   "weapons": [
+    [
+     "stab",
+     60
+    ],
+    [
+     "dolch",
+     40
+    ]
+   ],
+   "carry": [
+    [
+     "manatrank",
+     15
+    ]
+   ],
+   "places": [
+    "tiefe",
+    "gosse",
+    "hain"
+   ],
+   "variants": [
+    {
+     "key": "AHNEN",
+     "name": "Ahnenmund",
+     "weight": 35,
+     "skills": [
+      "fluchnadel"
+     ],
+     "special": {
+      "naehrt": 4
+     }
+    },
+    {
+     "key": "SPUK",
+     "name": "Spukleiter",
+     "weight": 30,
+     "skills": [
+      "fluchnadel"
+     ],
+     "special": {
+      "schreckt": 1
+     }
+    },
+    {
+     "key": "TOTEN",
+     "name": "Totenlauscher",
+     "weight": 20,
+     "skills": [
+      "fluchnadel"
+     ],
+     "special": {
+      "tote": 3
+     }
+    },
+    {
+     "key": "ANKER",
+     "name": "Seelenanker",
+     "weight": 15,
+     "skills": [
+      "fluchnadel"
+     ],
+     "special": {
+      "anker": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-040",
+   "name": "Zeitwirker",
+   "minLevel": 4,
+   "hp": 14,
+   "mana": 24,
+   "move": 3,
+   "attributes": {
+    "STR": 8,
+    "GES": 14,
+    "KON": 10,
+    "INT": 18,
+    "WEI": 14,
+    "CHA": 10
+   },
+   "resist": {
+    "arkan": 15
+   },
+   "armor": [
+    [
+     "*robe",
+     100
+    ]
+   ],
+   "weapons": [
+    [
+     "zauberstab",
+     60
+    ],
+    [
+     "dolch",
+     40
+    ]
+   ],
+   "carry": [
+    [
+     "manatrank",
+     20
+    ]
+   ],
+   "places": [
+    "arkanum",
+    "messing"
+   ],
+   "variants": [
+    {
+     "key": "TAKT",
+     "name": "Taktbrecher",
+     "weight": 35,
+     "skills": [
+      "zeitschlag",
+      "arkanschild"
+     ],
+     "special": {
+      "bremst": 1
+     }
+    },
+    {
+     "key": "NACHHALL",
+     "name": "Nachhallrufer",
+     "weight": 30,
+     "skills": [
+      "zeitschlag",
+      "arkanschild"
+     ],
+     "special": {
+      "hallt": 1
+     }
+    },
+    {
+     "key": "SANDUHR",
+     "name": "Sanduhrträger",
+     "weight": 20,
+     "skills": [
+      "sanduhr",
+      "zeitschlag",
+      "arkanschild"
+     ]
+    },
+    {
+     "key": "AUGENBLICK",
+     "name": "Augenblickdieb",
+     "weight": 15,
+     "skills": [
+      "zeitschlag",
+      "arkanschild"
+     ],
+     "special": {
+      "stiehlt": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-041",
+   "name": "Gravitationswirker",
+   "minLevel": 5,
+   "hp": 16,
+   "mana": 24,
+   "move": 2,
+   "attributes": {
+    "STR": 10,
+    "GES": 10,
+    "KON": 14,
+    "INT": 18,
+    "WEI": 14,
+    "CHA": 10
+   },
+   "resist": {
+    "arkan": 15
+   },
+   "armor": [
+    [
+     "*robe",
+     100
+    ]
+   ],
+   "weapons": [
+    [
+     "stab",
+     60
+    ],
+    [
+     "zauberstab",
+     40
+    ]
+   ],
+   "carry": [
+    [
+     "manatrank",
+     20
+    ]
+   ],
+   "places": [
+    "arkanum",
+    "messing"
+   ],
+   "variants": [
+    {
+     "key": "SCHWER",
+     "name": "Schweremacher",
+     "weight": 35,
+     "skills": [
+      "abstoss",
+      "sog",
+      "arkanschild"
+     ],
+     "special": {
+      "bremst": 1
+     }
+    },
+    {
+     "key": "SCHWEBER",
+     "name": "Schweber",
+     "weight": 30,
+     "skills": [
+      "abstoss",
+      "sog",
+      "arkanschild"
+     ],
+     "special": {
+      "weich": 20
+     }
+    },
+    {
+     "key": "IMPULS",
+     "name": "Impulslenker",
+     "weight": 20,
+     "skills": [
+      "abstoss",
+      "sog",
+      "arkanschild"
+     ],
+     "special": {
+      "schub": 3
+     }
+    },
+    {
+     "key": "FALL",
+     "name": "Fallmeister",
+     "weight": 15,
+     "skills": [
+      "abstoss",
+      "sog",
+      "arkanschild"
+     ],
+     "special": {
+      "wirft": 1
+     }
+    }
+   ]
   }
  ]
 }
