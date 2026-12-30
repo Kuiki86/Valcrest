@@ -24,7 +24,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest?.('button,[
 /* Gerät ohne Vibration: Treffer rucken sichtbar. */
 {const f=SFX.hurt;SFX.hurt=(...x)=>{if(!fuehlKann()&&kleidFein()&&!ruhigeSicht()){const b=document.querySelector('.bt-wrap,.bt,main.wrap');if(b){b.classList.remove('vc-ruck');void b.offsetWidth;b.classList.add('vc-ruck');setTimeout(()=>b.classList.remove('vc-ruck'),300)}}return f(...x)}}
 /* Lange Erklärungen warten hinter einem kleinen i, sobald darunter etwas zu wählen ist. */
-function kleidOrdne(b){if(!kleidFein()||!b||b.querySelector('.vsl,.vta,.vro,canvas'))return;const p=[...b.children].filter(e=>e.tagName==='P'&&!e.hasAttribute('data-kurz')&&!e.querySelector('button,a,input,b')&&!e.hasAttribute('aria-live')&&!e.hasAttribute('role')&&(e.textContent.match(/\S+/g)||[]).length>12),wahl=b.querySelector('.opts,.pick,.vc-cat-tabs,.card,.tal');
+function kleidOrdne(b){if(!kleidFein()||!b||b.querySelector('.vsl,.vta,.vro,canvas'))return;const p=[...b.children].filter(e=>e.tagName==='P'&&/* only explanations, never the telling itself */e.matches('.small,.mute')&&!e.hasAttribute('data-kurz')&&!e.querySelector('button,a,input,b')&&!e.hasAttribute('aria-live')&&!e.hasAttribute('role')&&(e.textContent.match(/\S+/g)||[]).length>12),wahl=b.querySelector('.opts,.pick,.vc-cat-tabs,.card,.tal');
  for(const e of p){if(!wahl||!(e.compareDocumentPosition(wahl)&4))continue;let d=e.previousElementSibling;/* one "i" per box is enough */if(!d?.classList.contains('vc-mehr'))d=[...b.children].find(x=>x.classList.contains('vc-mehr')&&x.nextElementSibling?.hasAttribute('data-kurz'));if(!d){d=document.createElement('details');d.className='vc-mehr';d.innerHTML='<summary aria-label="Erklärung"><span aria-hidden="true">i</span></summary>';e.before(d)}d.append(e)}}
 /* Ränge als Steine in ihrer Fassung, leere Fassung für das, was noch fehlt. Der neue Hinweispunkt am Reiter gehört nicht in die Beschriftung. */
 function kleidSteine(b){if(!b||!/[◆◇]/.test(b.textContent))return;const w=document.createTreeWalker(b,4),T=[];while(w.nextNode()){const t=w.currentNode;if(/[◆◇]{2,}/.test(t.data)||/[◆◇]/.test(t.data)&&t.parentElement.closest('.tal'))T.push(t)}
@@ -48,7 +48,9 @@ function kleidSeite(){if(!kleidFein())return;for(const c of document.querySelect
  // the click that follows a long hold is not a choice
  addEventListener('click',e=>{if(lang){lang=false;e.preventDefault();e.stopPropagation()}},true);addEventListener('contextmenu',e=>{if(kleidFein()&&e.target.closest?.('button.opt'))e.preventDefault()})}
 /* Das Gold antwortet auf die Neigung des Geräts, sonst auf das Blättern. Fünf Stufen genügen. */
-{let l=-1;const licht=v=>{if(!kleidFein()||ruhigeSicht())return;const n=Math.max(0,Math.min(4,Math.round(v*4)));if(n!==l){l=n;document.documentElement.dataset.l=n}};let kippt=false;
+/* Das zweite Licht der Rahmen wird erst gemischt, wenn alle Bilder da sind; sonst fehlte der Rahmen einen Augenblick lang. */
+let kleidLicht=null;const kleidLade=()=>kleidLicht||typeof Image!=='function'&&{}||(kleidLicht=Promise.all(['rahmen','knopf','knopf_haupt','knopf_rot','antwort','antwort_klar','kachel','mulde','schlicht','raute','raute_leer','krone','ring','kreuz'].flatMap(n=>['a','b'].map(k=>new Promise(f=>{const i=new Image();i.onload=i.onerror=f;i.src='assets/ui_v3/'+n+'_'+k+'.webp'})))).then(()=>{kleidLicht.da=1}));
+{let l=-1;const licht=v=>{if(!kleidFein()||ruhigeSicht())return;if(!kleidLade().da)return;const n=Math.max(0,Math.min(4,Math.round(v*4)));if(n!==l){l=n;document.documentElement.dataset.l=n}};let kippt=false;
  addEventListener('deviceorientation',e=>{if(e.gamma==null)return;kippt=true;licht(.5+e.gamma/50)},{passive:true});addEventListener('scroll',()=>{if(!kippt)licht(.5-.5*Math.cos(scrollY/170))},{passive:true})}
 function kleidOptionen(){const f=kleidFein();return`<p class="small" style="margin:12px 0 4px">Oberfläche</p><div class="pick"><button data-a="kleidWahl" class="${f?'on':''}" aria-pressed="${f}">Feines Kleid (Vorschau)</button>${fuehlKann()?`<button data-a="fuehlWahl" class="${fuehlAn()?'on':''}" aria-pressed="${fuehlAn()}">Vibration ${fuehlAn()?'an':'aus'}</button>`:''}</div>`}
 /* Optionen im feinen Kleid: ein kurzes Menü. Jede Gruppe ist zu und nennt ihren Stand, darin kleine Schalter und Wahlleisten. Die Handlungen sind dieselben wie in der alten Liste. */
@@ -70,5 +72,5 @@ function optionenFein(){const E=S.settings||{},von=(W,v)=>(W.find(x=>x[0]===v)||
 addEventListener('toggle',e=>{const n=e.target?.dataset?.og;if(n&&U.og)U.og[n]=e.target.open?1:0},true);
 /* Ein Trennpunkt, der am Zeilenanfang landet, trennt nichts mehr. */
 function kleidPunkte(b){if(!b)return;const L=[...b.querySelectorAll('.small.mute')].filter(e=>e.firstChild?.nodeType===3&&/^\s*·\s/.test(e.firstChild.data)&&e.previousSibling);
- for(const e of L){const r=document.createRange();r.selectNodeContents(e);const q=r.getClientRects()[0];r.selectNode(e.previousSibling);const v=[...r.getClientRects()].pop();if(q&&v&&q.top>=v.bottom-3){e.firstChild.data=e.firstChild.data.replace(/^\s*·\s+/,'');e.classList.add('vc-zeile')}}}
-kleidSetze(kleidLies('kleid','')==='fein');
+ for(const e of L){const r=document.createRange();r.selectNodeContents(e);const q=r.getClientRects()[0];r.setStartBefore(e.parentNode.firstChild);r.setEndBefore(e);const v=[...r.getClientRects()].filter(q=>q.width>1).pop();if(q&&v&&q.top>=v.bottom-3){e.firstChild.data=e.firstChild.data.replace(/^\s*·\s+/,'');e.classList.add('vc-zeile')}}}
+kleidSetze(kleidLies('kleid','')==='fein');if(kleidFein())kleidLade();
