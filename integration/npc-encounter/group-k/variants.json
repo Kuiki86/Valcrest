@@ -4,6 +4,108 @@
  "status": "Kernideen vom Autor freigegeben am 30.12.2026",
  "families": [
   {
+   "id": "NPC-039",
+   "name": "Traumweber",
+   "minLevel": 4,
+   "hp": 14,
+   "mana": 20,
+   "move": 3,
+   "attributes": {
+    "STR": 8,
+    "GES": 12,
+    "KON": 12,
+    "INT": 14,
+    "WEI": 18,
+    "CHA": 14
+   },
+   "resist": {
+    "schatten": 15
+   },
+   "armor": [
+    [
+     null,
+     60
+    ],
+    [
+     "flickenwams",
+     40
+    ]
+   ],
+   "weapons": [
+    [
+     "stab",
+     60
+    ],
+    [
+     "dolch",
+     40
+    ]
+   ],
+   "carry": [
+    [
+     "manatrank",
+     15
+    ]
+   ],
+   "places": [
+    "hain",
+    "gosse"
+   ],
+   "variants": [
+    {
+     "key": "SCHLAF",
+     "name": "Schlafbringer",
+     "weight": 35,
+     "skills": [
+      "schlafstaub",
+      "fluchnadel"
+     ],
+     "special": {
+      "schlaf": 3
+     }
+    },
+    {
+     "key": "ALB",
+     "name": "Albdrücker",
+     "weight": 25,
+     "skills": [
+      "schlafstaub",
+      "fluchnadel"
+     ],
+     "special": {
+      "schlaf": 5,
+      "traum": "alb"
+     }
+    },
+    {
+     "key": "FAENGER",
+     "name": "Traumfänger",
+     "weight": 20,
+     "skills": [
+      "schlafstaub",
+      "fluchnadel"
+     ],
+     "special": {
+      "schlaf": 5,
+      "traum": "mana"
+     }
+    },
+    {
+     "key": "NACHT",
+     "name": "Nachtwanderer",
+     "weight": 20,
+     "skills": [
+      "schlafstaub",
+      "fluchnadel"
+     ],
+     "special": {
+      "schlaf": 5,
+      "traum": "weg"
+     }
+    }
+   ]
+  },
+  {
    "id": "NPC-069",
    "name": "Gestaltwechsler",
    "minLevel": 4,
@@ -199,6 +301,86 @@
        "schatten": 25,
        "licht": -25
       }
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-071",
+   "name": "Leerenwesen",
+   "minLevel": 6,
+   "hp": 20,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 15,
+    "GES": 14,
+    "KON": 16,
+    "INT": 12,
+    "WEI": 14,
+    "CHA": 12
+   },
+   "resist": {
+    "schatten": 50
+   },
+   "armor": [
+    [
+     null,
+     100
+    ]
+   ],
+   "weapons": [
+    [
+     null,
+     100
+    ]
+   ],
+   "carry": [],
+   "places": [],
+   "variants": [
+    {
+     "key": "LAEUFER",
+     "name": "Rissläufer",
+     "weight": 30,
+     "skills": [
+      "zerreissender_hieb"
+     ],
+     "special": {
+      "riss": "sprung"
+     }
+    },
+    {
+     "key": "MAUL",
+     "name": "Schattenmaul",
+     "weight": 30,
+     "skills": [
+      "wuchtschlag"
+     ],
+     "special": {
+      "riss": "biss"
+     }
+    },
+    {
+     "key": "FLUESTERER",
+     "name": "Flüsterer",
+     "weight": 20,
+     "skills": [
+      "fluestern"
+     ],
+     "special": {
+      "riss": "stoert",
+      "genau": 1
+     }
+    },
+    {
+     "key": "ZEHRER",
+     "name": "Raumzehrer",
+     "weight": 20,
+     "skills": [
+      "wuchtschlag"
+     ],
+     "special": {
+      "riss": "loch"
      }
     }
    ]

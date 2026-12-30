@@ -1,7 +1,12 @@
-/* ============ NPC Encounter 2.0, Gruppe K: Wandler, Dämonen, Untote, Konstrukte und Getier (NPC-069 bis 080) ============
- * Aufbau wie 04p. tot: gilt als untot, bau: gilt als Konstrukt, natur: natürliche Waffe für die Anzeige. NPC-071 fehlt noch.
+/* ============ NPC Encounter 2.0, Gruppe K: Wandler, Dämonen, Untote, Konstrukte und Getier (NPC-069 bis 080), dazu Traumweber (NPC-039) ============
+ * Aufbau wie 04p. tot: gilt als untot, bau: gilt als Konstrukt, natur: natürliche Waffe für die Anzeige.
  * Werte wie in integration/npc-encounter/group-k/variants.json; tests/npc-gruppe-k.cjs vergleicht beide. */
 Object.assign(NPC_FAM,{
+'NPC-039':{n:'Traumweber',rx:/traumweber/i,st:[8,12,12,14,18,14],hp:14,mana:20,mv:3,min:4,zauber:'WEI',r:[[null,60],['flickenwams',40]],waffen:[['stab',60],['dolch',40]],kram:[['manatrank',15]],flucht:20,fest:{schatten:15},echo:['schatten','arkan'],orte:['hain','gosse'],v:[
+ {k:'SCHLAF',n:'Schlafbringer',g:35,schlaf:3,a:['schlafstaub','fluchnadel']},
+ {k:'ALB',n:'Albdrücker',g:25,schlaf:5,traum:'alb',a:['schlafstaub','fluchnadel']},
+ {k:'FAENGER',n:'Traumfänger',g:20,schlaf:5,traum:'mana',a:['schlafstaub','fluchnadel']},
+ {k:'NACHT',n:'Nachtwanderer',g:20,schlaf:5,traum:'weg',a:['schlafstaub','fluchnadel']}]},
 'NPC-069':{n:'Gestaltwechsler',rx:/gestaltwechsl|wechselbalg/i,st:[13,16,12,14,12,16],hp:16,mana:0,mv:3,min:4,gew:2,r:[[null,50],['lederwams',50]],waffen:[['dolch',60],['kurzschwert',40]],kram:[],flucht:15,echo:['schatten'],orte:['kronhuegel','gosse'],v:[
  {k:'GESICHT',n:'Gesichtsdieb',g:35,doppel:1,a:['hinterhaeltiger_stich']},
  {k:'DOPPEL',n:'Doppelgänger',g:25,doppel:2,a:['finte']},
@@ -12,6 +17,11 @@ Object.assign(NPC_FAM,{
  {k:'KETTE',n:'Kettenknecht',g:30,preis:'blut',fest:{schatten:25,licht:-25},waffen:[['streitkolben',100]],a:['kettenzug','festhaltegriff']},
  {k:'ASCHE',n:'Aschefresser',g:20,preis:'mana',fest:{feuer:25,schatten:25,licht:-25},a:['aschehauch']},
  {k:'VERSUCHER',n:'Versucher',g:20,preis:'seele',heil:3,fest:{schatten:25,licht:-25},waffen:[['rapier',100]],a:['bezirzen','finte']}]},
+'NPC-071':{n:'Leerenwesen',rx:/leerenwesen|leerenbrut/i,st:[15,14,16,12,14,12],hp:20,mana:0,mv:2,min:6,gew:2,natur:'Klauen',r:[[null,100]],waffen:[[null,100]],kram:[],flucht:0,fest:{schatten:50},echo:['leere'],orte:[],v:[
+ {k:'LAEUFER',n:'Rissläufer',g:30,riss:'sprung',a:['zerreissender_hieb']},
+ {k:'MAUL',n:'Schattenmaul',g:30,riss:'biss',a:['wuchtschlag']},
+ {k:'FLUESTERER',n:'Flüsterer',g:20,riss:'stoert',genau:1,a:['fluestern']},
+ {k:'ZEHRER',n:'Raumzehrer',g:20,riss:'loch',a:['wuchtschlag']}]},
 'NPC-072':{n:'Skelett',tot:1,rx:/skelett|gerippe/i,st:[13,12,12,6,10,6],hp:12,mana:0,mv:2,min:1,gew:1,r:[[null,60],['kettenhemd',40]],waffen:[['kurzschwert',60],['langschwert',40]],kram:[],flucht:0,fest:{schatten:25,licht:-25},orte:['tiefe'],v:[
  {k:'SOLDAT',n:'Knochensoldat',g:35,schild:50,a:['schildstoss']},
  {k:'BOGNER',n:'Knochenbogner',g:25,waffen:[['kurzbogen',100]],extra:[['dolch',100]],a:['beinschuss']},
@@ -128,13 +138,42 @@ function npcNetzBrennt(c,e){const n=npcFelder(c,'netz').filter(q=>q.von===e.id).
 /* ============ NPC-080 Schleim: teilt sich ============ Bei einem Treffer ab einem Viertel seiner LP, höchstens zweimal. Feuer verödet die Wunde. */
 function npcSchleimTeilt(c,e,z){delete z.teilen;if((z.teilN||0)>=2||e.hp<4||c.en.filter(npcAktiv).length>=6)return;const f=gNb(e.x,e.y).filter(p=>gFree(...p));if(!f.length)return;z.teilN=(z.teilN||0)+1;const s=mkEnemy({name:'Schleimbrocken',tier:'normal',element:e.el,level:Math.max(1,e.L-1)}),n=Math.floor(e.hp/2);e.hp-=n;[s.x,s.y]=pick(f);Object.assign(s,{sz:1,hp:n,max:n,dmg:[1,4],role:null,summon:1,npcMv:2,npcBildPfad:foeImg(e).replace('img/npc/','')});c.en.push(s);clog(`${e.name} teilt sich: Ein Brocken kriecht davon.`)}
 /* ============ Gemeinsame Vorteile ============ */
-function npcTonK(c,e,f,z,v,o){if(z.zornig)o.flat+=2;if(z.auferstanden)o.flat+=v.rache||0;if(f.n==='Ghul'&&H().hc?.bleeding)o.plus2=[1,4];if(f.n==='Geist'&&npcSchwebt(c,e))o.mul*=.75;if(f.n==='Konstrukt'&&z.druck>=2)o.flat+=2;if(f.n==='Ratte')o.flat+=Math.min(2,npcRudel(c,e,'NPC-078'));if(f.n==='Spinne'&&c.scRooted>0)o.plus2=[1,4]}
+function npcTonK(c,e,f,z,v,o){if(z.zornig)o.flat+=2;if(z.auferstanden)o.flat+=v.rache||0;if(f.n==='Ghul'&&H().hc?.bleeding)o.plus2=[1,4];if(f.n==='Geist'&&npcSchwebt(c,e))o.mul*=.75;if(f.n==='Konstrukt'&&z.druck>=2)o.flat+=2;if(f.n==='Ratte')o.flat+=Math.min(2,npcRudel(c,e,'NPC-078'));if(f.n==='Spinne'&&c.scRooted>0)o.plus2=[1,4];if(f.n==='Leerenwesen')o.flat+=2*npcRisse(c,e).length}
 function npcSchadenK(c,e,z,n,el){z.letzt=el||'phys';if((z.pakt||z.angebot)&&U.e2src?.manual){if(z.pakt)z.bruch=1;delete z.pakt;delete z.angebot}
  if(e.familyId==='NPC-076'&&npcSchwebt(c,e)&&['phys','schall'].includes(z.letzt)){n=Math.max(1,Math.ceil(n/4));clog(`Der Schlag geht fast ganz durch ${e.name} hindurch.`)}
  if(e.familyId==='NPC-077'){if(z.heiss)n=Math.ceil(n*1.5);else if(el==='blitz'){z.druck=(z.druck||0)+1;clog(`Der Blitz heizt ${e.name} auf.`)}}
  if(e.familyId==='NPC-079'&&el==='feuer')npcNetzBrennt(c,e);if(e.familyId==='NPC-080'&&el!=='feuer'&&n>=npcViertel(e))z.teilen=1;return n}
 function npcSplittert(c,e,z,v){if(!v.splitter||z.splitR===c.round)return;z.splitR=c.round;const g=hurtHero(dice(...v.splitter),'arkan',e);clog(`Splitter springen ab: Du erleidest ${g} Arkan-Schaden.`)}
-const npcChipsK=(c,e,z)=>[z.haufen?'Knochenhaufen':'',z.zornig?'zornig':'',z.pakt?'im Pakt mit dir':'',e.familyId==='NPC-075'&&npcAnkerVon(c,e)?'sein Grablicht brennt':'',e.familyId==='NPC-076'?npcSchwebt(c,e)?'körperlos, Waffen gehen hindurch':'greifbar':'',e.familyId==='NPC-077'&&!z.heiss?`Druck ${Math.min(2,z.druck||0)} von 2`:'',npcV(e).platzt?'platzt, wenn er fällt':''];
+const npcChipsK=(c,e,z)=>[z.haufen?'Knochenhaufen':'',z.zornig?'zornig':'',z.pakt?'im Pakt mit dir':'',e.familyId==='NPC-075'&&npcAnkerVon(c,e)?'sein Grablicht brennt':'',e.familyId==='NPC-076'?npcSchwebt(c,e)?'körperlos, Waffen gehen hindurch':'greifbar':'',e.familyId==='NPC-077'&&!z.heiss?`Druck ${Math.min(2,z.druck||0)} von 2`:'',npcV(e).platzt?'platzt, wenn er fällt':'',c.npcMuede?.von===e.id?'du wirst müde':'',e.familyId==='NPC-071'&&npcRisse(c,e).length?`${npcRisse(c,e).length===1?'ein Riss':'zwei Risse'} offen`:'',npcV(e).riss==='stoert'&&npcRisse(c,e).length?'stört Zauber (25 %)':''];
 const npcAbsichtK=z=>z.haufen?'⚠ setzt sich zusammen':z.angebot?'bietet einen Pakt an':z.pakt?'wartet ab':z.heiss?'überhitzt':'';
+/* ============ NPC-039 Traumweber: der Schlaf ============
+ * Schlafstaub macht müde. Wer ihn danach nicht trifft und nicht aus seiner Nähe geht, schläft im nächsten Gegnerzug ein und verliert einen Zug. Jeder Schaden weckt, nur der Traum selbst nicht. */
+const NPC_MUEDE=4;
+Object.assign(NPC_K,{schlafstaub:{name:'Schlafstaub',cd:3,tu:(c,e,z)=>{if(c.npcMuede||c.npcSchlaf||z.cd.staub>c.round||dHero(e)>NPC_MUEDE||!npcRuhig(c)||!npcManaDa(e,3))return;e.npcProfile.mana-=3;z.cd.staub=c.round+npcV(e).schlaf;if(npcZauberStoert(c,e,'Schlafstaub'))return'zug';const p=npcProbe('WEI',npcSG(e,'WEI')-1);npcSag(c,e,'Schlafstaub');if(p.ok)clog(`Der Staub kitzelt nur in der Nase (${p.t}).`);else{c.npcMuede={von:e.id,r:c.round,lp:e.hp};clog(`Deine Lider werden schwer (${p.t}). Triff ${e.name} oder geh mehr als ${NPC_MUEDE} Felder weg, sonst schläfst du ein!`)}return'zug'}},
+ fluestern:{name:'Flüstern',cd:4,tu:(c,e)=>{if(dHero(e)>4||c.npcSpottBis>=c.round||!npcRuhig(c))return;const p=npcProbe('WEI',npcSG(e,'WEI')-1);npcSag(c,e,'Flüstern');if(p.ok)clog(`Du hörst nicht hin (${p.t}).`);else{c.npcSpottBis=c.round+2;clog(`Es flüstert dicht an deinem Ohr, ohne ein verständliches Wort (${p.t}): −2 auf Angriffe für zwei Runden.`)}return'zug'}}});
+function npcSchlafTakt(c){const q=c.npcMuede;if(q&&q.r<c.round){const e=c.en.find(x=>x.id===q.von);delete c.npcMuede;if(!e||!npcAktiv(e)||npcStarr(e))clog('Die Müdigkeit verfliegt.');else if(e.hp<q.lp)clog(`Dein Treffer reißt dich aus der Müdigkeit.`);else if(dHero(e)>NPC_MUEDE)clog('Mit jedem Schritt wird dein Kopf klarer.');else if(heroCond('stunned',1,e)){c.npcSchlaf={von:e.id,r:c.round};clog('Du schläfst im Stehen ein. Erst ein Schmerz weckt dich wieder.')}else clog('Du kämpfst den Schlaf nieder.')}
+ if(c.npcSchlaf&&(c.npcSchlaf.r<c.round||!H().hc?.stunned))delete c.npcSchlaf}
+function npcAufwachen(c,n){if(!c?.npcSchlaf||c.npcTraum||n<=0||H().hp<=0)return;delete c.npcSchlaf;if(H().hc?.stunned)spellcraftHeroStatusWrite('stunned','clear');clog('Der Schmerz weckt dich!')}
+function npcTraumZug(c,e){const q=c.npcSchlaf;if(!q||q.von!==e.id)return false;const t=npcV(e).traum;c.npcTraum=1;try{
+ if(t==='alb'){const g=hurtHero(dice(2,6)+Math.floor(e.L/3),'schatten',e);clog(`Ein Albtraum drückt dir die Luft ab: ${g} Schatten-Schaden.`)}
+ else if(t==='mana'){const n=Math.min(H().mana,dice(1,6)+1);H().mana-=n;npcSchildAuf(e,e,n+Math.floor(e.L/2),'Gefangener Traum');if(n)clog(`${e.name} fängt deinen Traum ein: −${n} Mana.`)}
+ else if(t==='weg'){const l=[];for(let x=0;x<gW();x++)for(let y=0;y<gH();y++){const d=cheb(x,y,...c.g.h);if(d>0&&d<=3&&gFree(x,y)&&!gTer(x,y))l.push([x,y,gDistP(x,y,e)])}const p=l.sort((a,b)=>b[2]-a[2])[0];if(p){c.g.h=[p[0],p[1]];clog('Du wandelst im Schlaf davon und stehst plötzlich woanders.')}}
+ else npcHeile(e,e,dice(1,8)+Math.floor(e.L/2),'Ruhe')}finally{delete c.npcTraum}return true}
+/* ============ NPC-071 Leerenwesen: Risse ============
+ * Es reißt bis zu zwei Risse auf, nie neben dem Helden. Wer einen eigenen Zug neben einem Riss beendet, schließt ihn und schadet dem Wesen. Jeder offene Riss macht es stärker.
+ * Die Texte beschreiben nur, was man sieht. */
+const npcRisse=(c,e)=>npcFelder(c,'riss').filter(q=>q.von===e.id);
+const npcLoch=(x,y)=>!!C()?.npcBoden?.some(q=>q.art==='loch'&&q.x===x&&q.y===y);
+function npcRissTakt(c){if(!c.npcBoden?.length)return;for(const q of [...npcFelder(c,'riss')]){const e=c.en.find(x=>x.id===q.von);if(!e||!npcAktiv(e)){c.npcBoden=c.npcBoden.filter(z=>z!==q);continue}if(q.r>=c.round||cheb(q.x,q.y,...c.g.h)>1)continue;c.npcBoden=c.npcBoden.filter(z=>z!==q);const n=Math.min(e.hp-1,dice(1,6));e.hp-=n;clog(`Du drückst den Riss zu. ${e.name} zuckt zusammen${n>0?`: ${n} Schaden`:''}.`)}
+ if(npcFelder(c,'loch').some(q=>{const e=c.en.find(x=>x.id===q.von);return!e||!npcAktiv(e)}))c.npcBoden=c.npcBoden.filter(q=>q.art!=='loch'||c.en.some(x=>x.id===q.von&&npcAktiv(x)))}
+function npcRissZug(c,e){const z=npcZ(e),v=npcV(e),r=npcRisse(c,e);
+ if(r.length<2&&!(z.cd.riss>c.round)&&dHero(e)<=6){const l=[];for(let x=0;x<gW();x++)for(let y=0;y<gH();y++){const d=cheb(x,y,...c.g.h);if(d>=2&&d<=4&&gFree(x,y)&&!gTer(x,y)&&!(c.npcBoden||[]).some(q=>q.x===x&&q.y===y))l.push([x,y,Math.abs(d-2)*2+gDistP(x,y,e)/3+Math.random()])}const p=l.sort((a,b)=>a[2]-b[2])[0];if(p){z.cd.riss=c.round+3;npcFeldLege(c,e,'riss',[[p[0],p[1]]],99);npcSag(c,e,'Riss','blocked');clog('Die Luft reißt auf. Stell dich an den Riss, um ihn zu schließen.');if(!r.length)return true}}
+ if(!r.length||z.cd.kraft>c.round||!npcRuhig(c))return false;
+ if(v.riss==='sprung'&&dHero(e)>1&&!e.scRooted&&!e.heldBy){const f=[];for(const q of r)for(const p of [[q.x,q.y],...gNb(q.x,q.y)])if(gFree(...p,e)&&cheb(...p,...c.g.h)<=1)f.push(p);if(f.length){z.cd.kraft=c.round+2;[e.x,e.y]=pick(f);clog(`${e.name} verschwindet im Riss und steht plötzlich neben dir.`);npcSchlag(c,e,{name:'Klauen aus dem Riss',plus:[1,4]});return true}}
+ if(v.riss==='biss'&&dHero(e)>1&&r.some(q=>cheb(q.x,q.y,...c.g.h)<=2)){z.cd.kraft=c.round+2;npcSchlag(c,e,{name:'Biss aus dem Riss',fern:1,dice:[1,8],el:'schatten'});return true}
+ if(v.riss==='loch'){z.cd.kraft=c.round+3;let n=0;const l=gNb(...c.g.h).filter(p=>gFree(...p)&&!gTer(...p)&&!(c.npcBoden||[]).some(q=>q.x===p[0]&&q.y===p[1])).sort(()=>Math.random()-.5);for(const p of l){if(n>=2)break;npcFeldLege(c,e,'loch',[p],3);if(npcErreichbar(c,e))n++;else c.npcBoden=c.npcBoden.filter(q=>!(q.art==='loch'&&q.x===p[0]&&q.y===p[1]))}if(n){npcSag(c,e,'Loch','blocked');clog(`Neben dir ${n>1?'fehlen auf einmal zwei Stücke':'fehlt auf einmal ein Stück'} vom Boden. Dort kann niemand stehen.`);return true}}
+ return false}
+/* Der Flüsterer stört Zauber, solange einer seiner Risse offen ist und der Held in der Nähe steht. */
+function npcFluesterStoert(c){const e=c.en.find(e=>npcV(e)?.riss==='stoert'&&npcAktiv(e)&&!npcStarr(e)&&dHero(e)<=5&&npcRisse(c,e).length);if(!e||!npcProz(25))return false;clog('Das Flüstern bringt dich aus dem Takt, der Zauber zerfällt.');return true}
 const NPC_GERAET_TEXT={anker:'brennt still',gelege:'⚠ etwas schlüpft bald'};
-Object.assign(NPC_EIGEN,{'NPC-069':(c,e)=>npcZ(e).doppelR===c.round||!!npcV(e).wild&&npcWolfZug(c,e),'NPC-070':npcDaemonPakt,'NPC-072':npcSkelettZug,'NPC-074':npcGhulZug,'NPC-075':npcAnkerZug,'NPC-077':npcDruckZug,'NPC-078':npcRattenZug});
+Object.assign(NPC_EIGEN,{'NPC-039':npcTraumZug,'NPC-071':npcRissZug,'NPC-069':(c,e)=>npcZ(e).doppelR===c.round||!!npcV(e).wild&&npcWolfZug(c,e),'NPC-070':npcDaemonPakt,'NPC-072':npcSkelettZug,'NPC-074':npcGhulZug,'NPC-075':npcAnkerZug,'NPC-077':npcDruckZug,'NPC-078':npcRattenZug});

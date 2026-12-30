@@ -28,7 +28,7 @@ const npcProz=p=>Math.random()*100<p;
 function npcFamilieZu(name){const n=String(name||'');if(!n)return null;const tot=UNDEAD_RE.test(n); // Untote Namen gehören nur zu untoten Familien: Ein „Untoter Ritter“ ist kein Ritter.
  if(/exorzist(in)? der zw(ö|oe)lf/i.test(n)){const f=NPC_FAM['NPC-029'];return{id:'NPC-029',f,v:f.v.find(v=>v.k==='EXORZIST')}}
  // Der längste passende Variantenname zählt: ein Kurierreiter ist kein Kurier.
- {const k=n.toLowerCase();let b=null;for(const [id,f] of Object.entries(NPC_FAM))if(!tot||f.tot)for(const v of f.v)if(k.includes(v.n.toLowerCase())&&(!b||v.n.length>b.v.n.length))b={id,f,v};if(b)return b}
+ {const k=n.toLowerCase();let b=null;for(const [id,f] of Object.entries(NPC_FAM))if(!tot||f.tot)for(const v of f.v)if(k.includes(v.n.toLowerCase())&&(!v.genau||k===v.n.toLowerCase())&&(!b||v.n.length>b.v.n.length))b={id,f,v};if(b)return b}
  for(const [id,f] of Object.entries(NPC_FAM))if((!tot||f.tot)&&f.rx.test(n))return{id,f,v:null};return null}
 /* ---- Auftritt: aus einem gewöhnlichen Gegner des Spielleiters wird ein ausgerüstetes Mitglied seiner Familie ---- */
 const NPC_AB=[['plattenpanzer',5,'kettenhemd'],['kettenhemd',2,'lederwams']]; // schwere Rüstung erst ab dieser Stufe, sonst die nächstleichtere
@@ -283,7 +283,7 @@ const npcHeilt=(c,e,k)=>{if(e.familyId==='NPC-029')return npcPriesterHeilung(c,e
 /* Nullzone des Nullwächters: 3×3 Felder um den Zielort, drei Runden, auch für seine eigenen Zauber. */
 const npcInNull=(c,x,y)=>!!c?.npcNull&&c.npcNull.bis>=c.round&&cheb(x,y,...c.npcNull.m)<=1;
 /* Gegenzauber gegen den Helden: Bannmagier (jede Magie) und Kampfmagier (nur ihr Gegenelement). Höchstens ein Versuch je Runde und Kampf-Runde. */
-function npcGegenzauber(c,sp,co){if(c)npcVerstoss('zauber');if(!c||c.duel||!co)return false;if(npcInNull(c,...c.g.h)){clog('Die Nullzone schluckt deinen Zauber.');return true}if(c.npcKonterR===c.round)return false;
+function npcGegenzauber(c,sp,co){if(c)npcVerstoss('zauber');if(!c||c.duel||!co)return false;if(npcInNull(c,...c.g.h)){clog('Die Nullzone schluckt deinen Zauber.');return true}if(npcFluesterStoert(c))return true;if(c.npcKonterR===c.round)return false;
  for(const e of c.en){const f=npcF(e),v=npcV(e);if(!f||!npcAktiv(e)||e.cond.stunned||e.cond.frozen||e.cond.blinded||npcZ(e).konterR===c.round)continue;const bann=v.gegen0!=null,klinge=(v.konter||[]).includes(co.el);if(!bann&&!klinge)continue;const m=bann?11:4;
   if(!npcManaDa(e,m)||dHero(e)>4||gCombat2Line(e,c.g.h)?.blocked)continue;if(typeof spellcraftInNullzone==='function'&&spellcraftInNullzone(e))continue;
   npcZ(e).konterR=c.round;c.npcKonterR=c.round;e.npcProfile.mana-=m;const n=1+rnd(20),b=combatProficiency(e.L)+npcMod(e,'INT')+(v.gegen0||0)+(v.ketzer&&FORB.includes(co.sc)?v.ketzer:0),sg=13+Math.floor(H().level/3)+Math.max(0,castMod());
