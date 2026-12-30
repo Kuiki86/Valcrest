@@ -1,0 +1,619 @@
+{
+ "group": "J",
+ "tier": "normal",
+ "status": "Kernideen vom Autor freigegeben am 30.12.2026",
+ "families": [
+  {
+   "id": "NPC-062",
+   "name": "Vampir",
+   "minLevel": 4,
+   "hp": 17,
+   "mana": 0,
+   "move": 3,
+   "attributes": {
+    "STR": 14,
+    "GES": 16,
+    "KON": 14,
+    "INT": 12,
+    "WEI": 12,
+    "CHA": 16
+   },
+   "resist": {
+    "schatten": 25
+   },
+   "armor": [
+    [
+     null,
+     60
+    ],
+    [
+     "lederwams",
+     40
+    ]
+   ],
+   "weapons": [
+    [
+     null,
+     100
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "tiefe"
+   ],
+   "variants": [
+    {
+     "key": "HOF",
+     "name": "Hofvampir",
+     "weight": 30,
+     "skills": [
+      "nebel",
+      "bezirzen",
+      "biss"
+     ]
+    },
+    {
+     "key": "KANAL",
+     "name": "Kanalbrut",
+     "weight": 30,
+     "skills": [
+      "nebel",
+      "biss",
+      "blutender_schnitt"
+     ]
+    },
+    {
+     "key": "NEBEL",
+     "name": "Nebelwandler",
+     "weight": 25,
+     "skills": [
+      "nebel",
+      "biss"
+     ],
+     "special": {
+      "nebel": 2
+     }
+    },
+    {
+     "key": "DUELL",
+     "name": "Blutduellant",
+     "weight": 15,
+     "weapons": [
+      [
+       "rapier",
+       100
+      ]
+     ],
+     "skills": [
+      "nebel",
+      "biss",
+      "riposte",
+      "finte"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC-063",
+   "name": "Werwolf",
+   "minLevel": 4,
+   "hp": 18,
+   "mana": 0,
+   "move": 3,
+   "attributes": {
+    "STR": 16,
+    "GES": 14,
+    "KON": 16,
+    "INT": 8,
+    "WEI": 12,
+    "CHA": 8
+   },
+   "armor": [
+    [
+     null,
+     100
+    ]
+   ],
+   "weapons": [
+    [
+     null,
+     100
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "hain"
+   ],
+   "variants": [
+    {
+     "key": "RUDEL",
+     "name": "Rudelhetzer",
+     "weight": 35,
+     "skills": [
+      "zerreissender_hieb"
+     ],
+     "special": {
+      "wild": 50,
+      "rudel": 1
+     }
+    },
+    {
+     "key": "MOND",
+     "name": "Mondraser",
+     "weight": 25,
+     "skills": [
+      "zerreissender_hieb"
+     ],
+     "special": {
+      "wild": 70,
+      "wut": 4
+     }
+    },
+    {
+     "key": "FAEHRTE",
+     "name": "Fährtenwolf",
+     "weight": 25,
+     "skills": [
+      "anspringen",
+      "zerreissender_hieb"
+     ],
+     "special": {
+      "wild": 50
+     }
+    },
+    {
+     "key": "GRAU",
+     "name": "Graupelz",
+     "weight": 15,
+     "skills": [
+      "zerreissender_hieb"
+     ],
+     "special": {
+      "wild": 50,
+      "heilt": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-064",
+   "name": "Ork",
+   "minLevel": 2,
+   "hp": 16,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 16,
+    "GES": 10,
+    "KON": 16,
+    "INT": 8,
+    "WEI": 10,
+    "CHA": 10
+   },
+   "armor": [
+    [
+     "lederwams",
+     60
+    ],
+    [
+     "kettenhemd",
+     40
+    ]
+   ],
+   "weapons": [
+    [
+     "streitaxt",
+     60
+    ],
+    [
+     "schwerer_knueppel",
+     40
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "hain",
+    "tiefe"
+   ],
+   "variants": [
+    {
+     "key": "BRECHER",
+     "name": "Orkbrecher",
+     "weight": 35,
+     "weapons": [
+      [
+       "hammer",
+       100
+      ]
+     ],
+     "skills": [
+      "ruestungsbrecher",
+      "wuchtschlag"
+     ]
+    },
+    {
+     "key": "SPALTER",
+     "name": "Orkspalter",
+     "weight": 25,
+     "weapons": [
+      [
+       "zweihandaxt",
+       100
+      ]
+     ],
+     "skills": [
+      "kraftvoller_hieb"
+     ]
+    },
+    {
+     "key": "TROMPETE",
+     "name": "Kriegstrompeter",
+     "weight": 20,
+     "skills": [
+      "aufruf",
+      "kriegsschrei"
+     ]
+    },
+    {
+     "key": "SCHILD",
+     "name": "Schildork",
+     "weight": 20,
+     "weapons": [
+      [
+       "streitaxt",
+       60
+      ],
+      [
+       "streitkolben",
+       40
+      ]
+     ],
+     "skills": [
+      "schildwall",
+      "schildstoss"
+     ],
+     "special": {
+      "schild": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-065",
+   "name": "Goblin",
+   "minLevel": 1,
+   "hp": 7,
+   "mana": 0,
+   "move": 4,
+   "attributes": {
+    "STR": 8,
+    "GES": 14,
+    "KON": 10,
+    "INT": 12,
+    "WEI": 8,
+    "CHA": 8
+   },
+   "armor": [
+    [
+     null,
+     50
+    ],
+    [
+     "flickenwams",
+     50
+    ]
+   ],
+   "weapons": [
+    [
+     "dolch",
+     100
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "tiefe"
+   ],
+   "variants": [
+    {
+     "key": "SCHROTT",
+     "name": "Schrottsammler",
+     "weight": 35,
+     "skills": [
+      "schrottwurf"
+     ]
+    },
+    {
+     "key": "PILZ",
+     "name": "Pilzwerfer",
+     "weight": 25,
+     "skills": [
+      "pilzwurf"
+     ]
+    },
+    {
+     "key": "ZUENDLER",
+     "name": "Zündler",
+     "weight": 25,
+     "skills": [
+      "alchemistischer_wurf",
+      "sandwurf"
+     ],
+     "special": {
+      "extra": [
+       [
+        "feuerbombe",
+        100
+       ]
+      ]
+     }
+    },
+    {
+     "key": "TUNNEL",
+     "name": "Tunnelhuscher",
+     "weight": 15,
+     "skills": [
+      "tunnel",
+      "hinterhaeltiger_stich"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC-066",
+   "name": "Oger",
+   "minLevel": 4,
+   "hp": 26,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 19,
+    "GES": 8,
+    "KON": 18,
+    "INT": 6,
+    "WEI": 8,
+    "CHA": 8
+   },
+   "armor": [
+    [
+     null,
+     60
+    ],
+    [
+     "lederwams",
+     40
+    ]
+   ],
+   "weapons": [
+    [
+     "schwerer_knueppel",
+     100
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "hain",
+    "tiefe"
+   ],
+   "variants": [
+    {
+     "key": "KEULE",
+     "name": "Keulenschwinger",
+     "weight": 35,
+     "skills": [],
+     "special": {
+      "weit": 1,
+      "reich": 1
+     }
+    },
+    {
+     "key": "FELS",
+     "name": "Felswerfer",
+     "weight": 25,
+     "skills": [],
+     "special": {
+      "weit": 1,
+      "reich": 5
+     }
+    },
+    {
+     "key": "LAST",
+     "name": "Lastenträger",
+     "weight": 20,
+     "skills": [
+      "schubser"
+     ],
+     "special": {
+      "ware": 1,
+      "weit": 0,
+      "reich": 1
+     }
+    },
+    {
+     "key": "KETTE",
+     "name": "Kettenoger",
+     "weight": 20,
+     "skills": [
+      "kettenzug"
+     ],
+     "special": {
+      "weit": 0,
+      "reich": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-067",
+   "name": "Kobold",
+   "minLevel": 1,
+   "hp": 8,
+   "mana": 0,
+   "move": 3,
+   "attributes": {
+    "STR": 8,
+    "GES": 13,
+    "KON": 10,
+    "INT": 14,
+    "WEI": 12,
+    "CHA": 10
+   },
+   "armor": [
+    [
+     "lederwams",
+     60
+    ],
+    [
+     null,
+     40
+    ]
+   ],
+   "weapons": [
+    [
+     "dolch",
+     60
+    ],
+    [
+     "speer",
+     40
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "tiefe",
+    "messing"
+   ],
+   "variants": [
+    {
+     "key": "SCHACHT",
+     "name": "Schachtläufer",
+     "weight": 30,
+     "skills": [
+      "huschhieb",
+      "licht_loeschen"
+     ]
+    },
+    {
+     "key": "KRISTALL",
+     "name": "Kristallpicker",
+     "weight": 25,
+     "skills": [
+      "kristallwurf",
+      "licht_loeschen"
+     ]
+    },
+    {
+     "key": "DRAHT",
+     "name": "Drahtzieher",
+     "weight": 25,
+     "skills": [
+      "stolperdraht",
+      "licht_loeschen"
+     ]
+    },
+    {
+     "key": "LICHT",
+     "name": "Lichtlöscher",
+     "weight": 20,
+     "skills": [
+      "licht_loeschen",
+      "hinterhaeltiger_stich"
+     ],
+     "special": {
+      "dunkel": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-068",
+   "name": "Meervolk",
+   "minLevel": 3,
+   "hp": 16,
+   "mana": 0,
+   "move": 3,
+   "attributes": {
+    "STR": 13,
+    "GES": 14,
+    "KON": 14,
+    "INT": 12,
+    "WEI": 14,
+    "CHA": 14
+   },
+   "armor": [
+    [
+     "lederwams",
+     60
+    ],
+    [
+     null,
+     40
+    ]
+   ],
+   "weapons": [
+    [
+     "speer",
+     70
+    ],
+    [
+     "dolch",
+     30
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "hafen"
+   ],
+   "variants": [
+    {
+     "key": "RIFF",
+     "name": "Riffwächter",
+     "weight": 35,
+     "weapons": [
+      [
+       "speer",
+       100
+      ]
+     ],
+     "skills": [
+      "flut",
+      "abwehrstoss",
+      "gezielter_stoss"
+     ],
+     "special": {
+      "schild": 70
+     }
+    },
+    {
+     "key": "GEZEITEN",
+     "name": "Gezeitensänger",
+     "weight": 25,
+     "skills": [
+      "flut",
+      "lockruf"
+     ],
+     "special": {
+      "flut": 1
+     }
+    },
+    {
+     "key": "PERLE",
+     "name": "Perltaucher",
+     "weight": 20,
+     "skills": [
+      "flut",
+      "netzwurf"
+     ]
+    },
+    {
+     "key": "TANG",
+     "name": "Tangflechter",
+     "weight": 20,
+     "skills": [
+      "flut",
+      "tang"
+     ]
+    }
+   ]
+  }
+ ]
+}

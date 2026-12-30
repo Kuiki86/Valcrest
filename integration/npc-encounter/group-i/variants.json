@@ -635,6 +635,292 @@
      ]
     }
    ]
+  },
+  {
+   "id": "NPC-059",
+   "name": "Rebell",
+   "minLevel": 1,
+   "hp": 13,
+   "mana": 0,
+   "move": 3,
+   "attributes": {
+    "STR": 13,
+    "GES": 14,
+    "KON": 12,
+    "INT": 12,
+    "WEI": 12,
+    "CHA": 14
+   },
+   "armor": [
+    [
+     null,
+     40
+    ],
+    [
+     "flickenwams",
+     60
+    ]
+   ],
+   "weapons": [
+    [
+     "holzknueppel",
+     60
+    ],
+    [
+     "dolch",
+     40
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "gosse",
+    "steinbezirk"
+   ],
+   "variants": [
+    {
+     "key": "LAEUFER",
+     "name": "Barrikadenläufer",
+     "weight": 35,
+     "skills": [
+      "barrikade",
+      "schubser"
+     ]
+    },
+    {
+     "key": "STEIN",
+     "name": "Steinwerfer",
+     "weight": 30,
+     "skills": [
+      "steinwurf",
+      "schubser"
+     ]
+    },
+    {
+     "key": "AUFWIEGLER",
+     "name": "Aufwiegler",
+     "weight": 20,
+     "skills": [
+      "aufruf",
+      "einschuechtern"
+     ],
+     "special": {
+      "rufe": 2
+     }
+    },
+    {
+     "key": "KURIER",
+     "name": "Widerstandskurier",
+     "weight": 15,
+     "skills": [
+      "rueckzug",
+      "sandwurf"
+     ],
+     "special": {
+      "sicher": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-060",
+   "name": "Kavallerist",
+   "minLevel": 3,
+   "hp": 18,
+   "mana": 0,
+   "move": 4,
+   "attributes": {
+    "STR": 15,
+    "GES": 14,
+    "KON": 14,
+    "INT": 10,
+    "WEI": 12,
+    "CHA": 12
+   },
+   "armor": [
+    [
+     "lederwams",
+     50
+    ],
+    [
+     "kettenhemd",
+     50
+    ]
+   ],
+   "weapons": [
+    [
+     "saebel",
+     60
+    ],
+    [
+     "langschwert",
+     40
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "steinbezirk",
+    "kronhuegel"
+   ],
+   "variants": [
+    {
+     "key": "LEICHT",
+     "name": "Leichter Reiter",
+     "weight": 35,
+     "skills": [
+      "reiterhieb"
+     ],
+     "special": {
+      "ansturm": 2
+     }
+    },
+    {
+     "key": "LANZE",
+     "name": "Lanzenreiter",
+     "weight": 30,
+     "weapons": [
+      [
+       "lanze",
+       100
+      ]
+     ],
+     "skills": [
+      "gezielter_stoss"
+     ],
+     "special": {
+      "ansturm": 3
+     }
+    },
+    {
+     "key": "SCHUETZE",
+     "name": "Berittener Schütze",
+     "weight": 20,
+     "weapons": [
+      [
+       "kurzbogen",
+       100
+      ]
+     ],
+     "skills": [
+      "rueckzug",
+      "beinschuss"
+     ],
+     "special": {
+      "extra": [
+       [
+        "dolch",
+        100
+       ]
+      ]
+     }
+    },
+    {
+     "key": "KURIER",
+     "name": "Kurierreiter",
+     "weight": 15,
+     "skills": [
+      "reiterhieb"
+     ],
+     "special": {
+      "ansturm": 2,
+      "haken": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-061",
+   "name": "Kriegsrichter",
+   "minLevel": 4,
+   "hp": 17,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 14,
+    "GES": 12,
+    "KON": 14,
+    "INT": 14,
+    "WEI": 16,
+    "CHA": 16
+   },
+   "armor": [
+    [
+     "kettenhemd",
+     60
+    ],
+    [
+     "lederwams",
+     40
+    ]
+   ],
+   "weapons": [
+    [
+     "streitkolben",
+     50
+    ],
+    [
+     "langschwert",
+     50
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "steinbezirk",
+    "kronhuegel",
+    "tempel"
+   ],
+   "variants": [
+    {
+     "key": "ANKLAEGER",
+     "name": "Ankläger",
+     "weight": 35,
+     "skills": [
+      "gezielter_angriff"
+     ],
+     "special": {
+      "strafe": "marke"
+     }
+    },
+    {
+     "key": "URTEIL",
+     "name": "Urteilssprecher",
+     "weight": 25,
+     "skills": [
+      "waffenparade"
+     ],
+     "special": {
+      "strafe": "schwer"
+     }
+    },
+    {
+     "key": "VOLLSTRECKER",
+     "name": "Vollstrecker",
+     "weight": 25,
+     "weapons": [
+      [
+       "streitaxt",
+       100
+      ]
+     ],
+     "skills": [
+      "wuchtschlag"
+     ],
+     "special": {
+      "strafe": "hieb"
+     }
+    },
+    {
+     "key": "EID",
+     "name": "Eidprüfer",
+     "weight": 15,
+     "skills": [
+      "gezielter_angriff"
+     ],
+     "special": {
+      "strafe": "mana",
+      "klug": 1
+     }
+    }
+   ]
   }
  ]
 }
