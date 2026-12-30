@@ -1,12 +1,12 @@
 /* ============ NPC Encounter 2.0, Gruppe J: Humanoide und übernatürliche Gegner (ab NPC-062) ============
  * Aufbau wie 04p. Werte wie in integration/npc-encounter/group-j/variants.json; tests/npc-gruppe-j.cjs vergleicht beide. */
 Object.assign(NPC_FAM,{
-'NPC-062':{n:'Vampir',rx:/\bvampir(?!f|g)/i,st:[14,16,14,12,12,16],hp:17,mana:0,mv:3,min:4,gew:2,r:[[null,60],['lederwams',40]],waffen:[[null,100]],kram:[],flucht:0,fest:{schatten:25},echo:['blut','schatten'],orte:['tiefe'],v:[
+'NPC-062':{n:'Vampir',rx:/\bvampir(?!f|g)/i,st:[14,16,14,12,12,16],hp:17,mana:0,mv:3,min:4,gew:2,r:[[null,60],['lederwams',40]],waffen:[[null,100]],kram:[],flucht:0,natur:'Klauen',fest:{schatten:25},echo:['blut','schatten'],orte:['tiefe'],v:[
  {k:'HOF',n:'Hofvampir',g:30,a:['nebel','bezirzen','biss']},
  {k:'KANAL',n:'Kanalbrut',g:30,a:['nebel','biss','blutender_schnitt']},
  {k:'NEBEL',n:'Nebelwandler',g:25,nebel:2,a:['nebel','biss']},
  {k:'DUELL',n:'Blutduellant',g:15,waffen:[['rapier',100]],a:['nebel','biss','riposte','finte']}]},
-'NPC-063':{n:'Werwolf',rx:/werw(?:o|ö)lf/i,st:[16,14,16,8,12,8],hp:18,mana:0,mv:3,min:4,r:[[null,100]],waffen:[[null,100]],kram:[],flucht:0,echo:['natur'],orte:['hain'],v:[
+'NPC-063':{n:'Werwolf',rx:/werw(?:o|ö)lf/i,st:[16,14,16,8,12,8],hp:18,mana:0,mv:3,min:4,r:[[null,100]],waffen:[[null,100]],kram:[],flucht:0,natur:'Klauen',echo:['natur'],orte:['hain'],v:[
  {k:'RUDEL',n:'Rudelhetzer',g:35,wild:50,rudel:1,a:['zerreissender_hieb']},
  {k:'MOND',n:'Mondraser',g:25,wild:70,wut:4,a:['zerreissender_hieb']},
  {k:'FAEHRTE',n:'Fährtenwolf',g:25,wild:50,a:['anspringen','zerreissender_hieb']},
@@ -53,7 +53,7 @@ Object.assign(NPC_K,{
  licht_loeschen:{name:'Licht löschen',cd:99,einmal:1,tu:(c,e)=>{if(c.lighting?.dark||c.npcDunkel||!npcV(e).dunkel&&e.hp>e.max*.7&&c.round<3)return;c.npcDunkel=1;c.lighting=rc11CombatLighting('dark');npcSag(c,e,'Licht aus','blocked');clog(`${e.name} löscht jedes Licht. Im Dunkeln treffen Kobolde härter, Licht-Schaden macht es wieder hell.`);return'zug'}},
  huschhieb:npcS('Huschhieb',2,{nach:'schritt'}),
  kristallwurf:{name:'Kristallwurf',cd:2,tu:(c,e)=>{const d=dHero(e);if(d<2||d>4||!npcRuhig(c)||gCombat2Line(e,c.g.h)?.blocked)return;npcSchlag(c,e,{name:'Kristallwurf',fern:1,dice:[1,4],el:'blitz',nach:npcProz(20)?'gegenlicht':undefined});return'zug'}},
- stolperdraht:{name:'Stolperdraht',cd:2,tu:(c,e)=>{if(npcFelder(c,'draht').filter(q=>q.von===e.id).length>=3||dHero(e)<2)return;const l=[];for(let x=0;x<gW();x++)for(let y=0;y<gH();y++){const d=cheb(x,y,...c.g.h);if(gFree(x,y)&&!gTer(x,y)&&d>=1&&d<=2&&!(c.npcBoden||[]).some(q=>q.x===x&&q.y===y))l.push([x,y,gDistP(x,y,e)+d/10])}const p=l.sort((a,b)=>a[2]-b[2])[0];if(!p)return;npcFeldLege(c,e,'draht',[[p[0],p[1]]],99);npcSag(c,e,'Draht','blocked');clog(`${e.name} spannt einen Draht. Die Stelle glitzert, tritt nicht hinein.`);return'zug'}},
+ stolperdraht:{name:'Stolperdraht',cd:2,tu:(c,e)=>npcFadenLege(c,e,'draht','spannt einen Draht. Die Stelle glitzert, tritt nicht hinein.')},
 /* NPC-068 */
  flut:{name:'Flut',cd:5,tu:(c,e)=>{if(npcFelder(c,'flut').length||dHero(e)>4)return;const gross=npcV(e).flut,l=[];for(let x=0;x<gW();x++)for(let y=0;y<gH();y++)if((gross?Math.abs(x-e.x)+Math.abs(y-e.y)<=2:cheb(x,y,e.x,e.y)<=1)&&!['deckung','fass','wasser'].includes(gTer(x,y)))l.push([x,y]);npcFeldLege(c,e,'flut',l,4);npcSag(c,e,'Flut','blocked');clog(`Wasser quillt um ${e.name} auf. Darin ist das Meervolk stärker, lock es heraus.`);return'zug'}},
  lockruf:{name:'Lockruf',cd:3,tu:(c,e)=>{const d=dHero(e);if(d<2||d>5||!npcRuhig(c))return;const p=npcProbe('WEI',npcSG(e,'CHA'));npcSag(c,e,'Lockruf');if(p.ok)clog(`Du hältst dir die Ohren zu (${p.t}).`);else{clog(`Das Lied zieht dich ins Wasser (${p.t}).`);for(let i=0;i<2&&dHero(e)>1;i++)if(!npcStossHeld(e,true))break}return'zug'}},
@@ -81,7 +81,7 @@ function npcLichtAn(c){if(!c.npcDunkel)return;delete c.npcDunkel;c.lighting=rc11
 const npcImWasser=(c,x,y)=>gTer(x,y)==='wasser'||npcFelder(c,'flut').some(q=>q.x===x&&q.y===y);
 function npcWasserTakt(c){for(const e of c.en)if(e.familyId==='NPC-068'&&npcAktiv(e)&&e.hp<e.max&&npcImWasser(c,e.x,e.y)){const n=Math.min(e.max-e.hp,dice(1,4));e.hp+=n;clog(`Das Wasser stärkt ${e.name}: +${n} LP.`)}if(npcFelder(c,'flut').some(q=>q.x===c.g.h[0]&&q.y===c.g.h[1])&&!H().hc?.slowed)npcLangsam(c.en.find(e=>npcAktiv(e))||c.en[0],1)}
 /* Vorteile der Gruppe J im Angriff und beim Einstecken. */
-function npcTonJ(c,e,f,z,v,o){if(z.wild)o.flat+=v.wut||2;if(f.n==='Werwolf'||f.n==='Vampir'&&v.k!=='DUELL')o.plus2=[1,4];if(f.n==='Ork'&&npcSchulter(c,e)){o.flat+=2;o.hit++}if(f.n==='Goblin'&&npcRudel(c,e,'NPC-065'))o.flat++,o.hit++;if(f.n==='Kobold'&&c.lighting?.dark)o.plus2=[1,v.dunkel||3];if(f.n==='Meervolk'&&npcImWasser(c,e.x,e.y)){o.flat+=2;o.hit++}}
-function npcSchadenJ(c,e,z,n,el){if(z.wandel){n=Math.ceil(n*1.5);clog(`Mitten in der Verwandlung: ${e.name} ist verwundbar.`)}if(z.nebel>=c.round&&el==='licht'){delete z.nebel;clog(`Das Licht zerreißt den Nebel, ${e.name} steht wieder fest vor dir.`)}else if(z.nebel>=c.round){n=Math.max(1,Math.ceil(n/4));clog('Der Schlag geht fast ganz durch den Nebel.')}return n}
+function npcTonJ(c,e,f,z,v,o){npcTonK(c,e,f,z,v,o);if(z.wild)o.flat+=v.wut||2;if(f.n==='Werwolf'||f.n==='Vampir'&&v.k!=='DUELL')o.plus2=[1,4];if(f.n==='Ork'&&npcSchulter(c,e)){o.flat+=2;o.hit++}if(f.n==='Goblin'&&npcRudel(c,e,'NPC-065'))o.flat++,o.hit++;if(f.n==='Kobold'&&c.lighting?.dark)o.plus2=[1,v.dunkel||3];if(f.n==='Meervolk'&&npcImWasser(c,e.x,e.y)){o.flat+=2;o.hit++}}
+function npcSchadenJ(c,e,z,n,el){n=npcSchadenK(c,e,z,n,el);if(z.wandel){n=Math.ceil(n*1.5);clog(`Mitten in der Verwandlung: ${e.name} ist verwundbar.`)}if(z.nebel>=c.round&&el==='licht'){delete z.nebel;clog(`Das Licht zerreißt den Nebel, ${e.name} steht wieder fest vor dir.`)}else if(z.nebel>=c.round){n=Math.max(1,Math.ceil(n/4));clog('Der Schlag geht fast ganz durch den Nebel.')}return n}
 Object.assign(NPC_EIGEN,{'NPC-063':npcWolfZug,'NPC-065':npcGoblinZug,'NPC-066':npcOgerZug});
 const npcFeldJ=(c,x,y)=>c.en.some(e=>{const z=e.npcZ;if(!z||!npcAktiv(e))return false;return z.bahn?.some(p=>p[0]===x&&p[1]===y)||z.schlag&&cheb(x,y,z.schlag.x,z.schlag.y)<=z.schlag.weit});
