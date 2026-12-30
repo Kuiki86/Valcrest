@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "status": "published",
-  "count": 41,
+  "count": 48,
   "books": [
     {
       "id": "book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",
@@ -318,6 +318,55 @@
       "title": "Bestiarium Valcrestis I – Bestiae Silvestres",
       "series": "bestiarium-valcrestis",
       "file": "texts/bestiarium-valcrestis/01_Bestiae_Silvestres.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-bestiarium-valcrestis.02-creaturae-profundis",
+      "title": "Bestiarium Valcrestis II – Creaturae Profundis",
+      "series": "bestiarium-valcrestis",
+      "file": "texts/bestiarium-valcrestis/02_Creaturae_Profundis.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-bestiarium-valcrestis.03-bestiae-aquaticae",
+      "title": "Bestiarium Valcrestis III – Bestiae Aquaticae",
+      "series": "bestiarium-valcrestis",
+      "file": "texts/bestiarium-valcrestis/03_Bestiae_Aquaticae.md",
+      "pageCount": 18
+    },
+    {
+      "id": "book-bestiarium-valcrestis.04-bestiae-caeli-et-altitudinis",
+      "title": "Bestiarium Valcrestis IV – Bestiae Caeli et Altitudinis",
+      "series": "bestiarium-valcrestis",
+      "file": "texts/bestiarium-valcrestis/04_Bestiae_Caeli_et_Altitudinis.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-bestiarium-valcrestis.05-monstra-camporum-et-arenarum",
+      "title": "Bestiarium Valcrestis V – Monstra Camporum et Arenarum",
+      "series": "bestiarium-valcrestis",
+      "file": "texts/bestiarium-valcrestis/05_Monstra_Camporum_et_Arenarum.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-bestiarium-valcrestis.06-fauna-arcana-et-mirabilia",
+      "title": "Bestiarium Valcrestis VI – Fauna Arcana et Mirabilia",
+      "series": "bestiarium-valcrestis",
+      "file": "texts/bestiarium-valcrestis/06_Fauna_Arcana_et_Mirabilia.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-bestiarium-valcrestis.07-constructa-mortui-et-chimaerae",
+      "title": "Bestiarium Valcrestis VII – Constructa, Mortui et Chimaerae",
+      "series": "bestiarium-valcrestis",
+      "file": "texts/bestiarium-valcrestis/07_Constructa_Mortui_et_Chimaerae.md",
+      "pageCount": 19
+    },
+    {
+      "id": "book-bestiarium-valcrestis.08-fabulae-relicta-et-bestiae-incognitae",
+      "title": "Bestiarium Valcrestis VIII – Fabulae, Relicta et Bestiae Incognitae",
+      "series": "bestiarium-valcrestis",
+      "file": "texts/bestiarium-valcrestis/08_Fabulae_Relicta_et_Bestiae_Incognitae.md",
       "pageCount": 19
     }
   ]

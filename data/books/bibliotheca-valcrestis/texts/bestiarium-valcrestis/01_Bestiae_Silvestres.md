@@ -14,7 +14,7 @@ Beobachtung, Überlieferung und Vermutung sind zu unterscheiden. Die letzten vie
 
 *Canis lupus*
 
-![Grauwolf](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Canis_lupus_-_1833-1866_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22200341.tif/lossy-page1-500px-Canis_lupus_-_1833-1866_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22200341.tif.jpg "Tafel nach Iconographia Zoologica")
+![Grauwolf](assets/bestiarium/01_01.webp "Kohlezeichnung aus dem Reisejournal")
 
 ### Erscheinung und Lebensweise
 
@@ -40,7 +40,7 @@ Rudelbeobachtung; möglicher Gefährte. Als mögliche Materialien werden Fell, Z
 
 *Ursus arctos*
 
-![Braunbär](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Ursus_arctos_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22600037.tif/lossy-page1-500px-Ursus_arctos_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22600037.tif.jpg "Tafel nach Iconographia Zoologica")
+![Braunbär](assets/bestiarium/01_02.webp "Kohlezeichnung aus dem Reisejournal")
 
 ### Erscheinung und Lebensweise
 
@@ -66,7 +66,7 @@ Spuren und saisonale Nahrung. Als mögliche Materialien werden Fell, Kralle, Fet
 
 *Sus scrofa*
 
-![Wildschwein](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Sus_scrofa_fera_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21900076.tif/lossy-page1-500px-Sus_scrofa_fera_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21900076.tif.jpg "Tafel nach Iconographia Zoologica")
+![Wildschwein](assets/bestiarium/01_03.webp "Kohlezeichnung aus dem Reisejournal")
 
 ### Erscheinung und Lebensweise
 
@@ -92,7 +92,7 @@ Rottenverhalten. Als mögliche Materialien werden Hauer, Borsten, Leder, Fleisch
 
 *Cervus elaphus*
 
-![Rothirsch](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Cervus_elaphus_-_1818-1842_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21500238.tif/lossy-page1-500px-Cervus_elaphus_-_1818-1842_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21500238.tif.jpg "Tafel nach Iconographia Zoologica")
+![Rothirsch](assets/bestiarium/01_04.webp "Kohlezeichnung aus dem Reisejournal")
 
 ### Erscheinung und Lebensweise
 
@@ -118,7 +118,7 @@ Abwurf sammeln. Als mögliche Materialien werden Geweih, Fell, Sehne verzeichnet
 
 *Vulpes vulpes*
 
-![Rotfuchs](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Vulpes_vulgaris_-_1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22200261.tif/lossy-page1-500px-Vulpes_vulgaris_-_1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22200261.tif.jpg "Tafel nach Iconographia Zoologica")
+![Rotfuchs](assets/bestiarium/01_05.webp "Kohlezeichnung aus dem Reisejournal")
 
 ### Erscheinung und Lebensweise
 
@@ -144,7 +144,7 @@ Verhaltensbeobachtung. Als mögliche Materialien werden Fell, Zahn verzeichnet. 
 
 *Lynx lynx*
 
-![Luchs](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Felis_lynx_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22100346.tif/lossy-page1-500px-Felis_lynx_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22100346.tif.jpg "Tafel nach Iconographia Zoologica")
+![Luchs](assets/bestiarium/01_06.webp "Kohlezeichnung aus dem Reisejournal")
 
 ### Erscheinung und Lebensweise
 
@@ -170,7 +170,7 @@ Heimlichkeit erkennen. Als mögliche Materialien werden Fell, Kralle, Zahn verze
 
 *Meles meles*
 
-![Dachs](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Meles_taxus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22500159.tif/lossy-page1-500px-Meles_taxus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22500159.tif.jpg "Tafel nach Iconographia Zoologica (Buffon)")
+![Dachs](assets/bestiarium/01_07.webp "Kohlezeichnung aus dem Reisejournal")
 
 ### Erscheinung und Lebensweise
 
@@ -196,7 +196,7 @@ Bauten erkennen. Als mögliche Materialien werden Fell, Borsten verzeichnet. Nic
 
 *Lepus europaeus*
 
-![Feldhase](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Lepus_timidus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ20600187.tif/lossy-page1-500px-Lepus_timidus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ20600187.tif.jpg "Tafel nach Iconographia Zoologica")
+![Feldhase](assets/bestiarium/01_08.webp "Kohlezeichnung aus dem Reisejournal")
 
 ### Erscheinung und Lebensweise
 
@@ -222,7 +222,7 @@ Fährtenübung. Als mögliche Materialien werden Fell, Fleisch verzeichnet. Nich
 
 *Corvus corax*
 
-![Kolkrabe](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/John_Gould._Corvus_Corax_-_Raven.jpg/500px-John_Gould._Corvus_Corax_-_Raven.jpg "Tafel nach Gould")
+![Kolkrabe](assets/bestiarium/01_09.webp "Kohlezeichnung aus dem Reisejournal")
 
 ### Erscheinung und Lebensweise
 
@@ -248,7 +248,7 @@ Beobachtung, Gefährtenprüfung. Als mögliche Materialien werden Federn verzeic
 
 *Bubo bubo*
 
-![Uhu](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Houghton_Typ_805L.37_(A)_-_John_Gould,_Bubo_maximus.jpg/500px-Houghton_Typ_805L.37_(A)_-_John_Gould,_Bubo_maximus.jpg "Tafel nach Gould")
+![Uhu](assets/bestiarium/01_10.webp "Kohlezeichnung aus dem Reisejournal")
 
 ### Erscheinung und Lebensweise
 
@@ -274,7 +274,7 @@ Gewölleanalyse ohne Tötung. Als mögliche Materialien werden Federn, Gewölle 
 
 *Bison bonasus*
 
-![Wisent](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Bos_bonasus_-_1863_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21200161.tif/lossy-page1-500px-Bos_bonasus_-_1863_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21200161.tif.jpg "Tafel nach Iconographia Zoologica")
+![Wisent](assets/bestiarium/01_11.webp "Kohlezeichnung aus dem Reisejournal")
 
 ### Erscheinung und Lebensweise
 
@@ -300,7 +300,7 @@ Herdenbeobachtung. Als mögliche Materialien werden Horn, Leder, Fleisch verzeic
 
 *Capra ibex*
 
-![Steinbock](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Ibex_alpinus_-_1865_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21300151.tif/lossy-page1-500px-Ibex_alpinus_-_1865_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21300151.tif.jpg "Tafel nach Iconographia Zoologica")
+![Steinbock](assets/bestiarium/01_12.webp "Kohlezeichnung aus dem Reisejournal")
 
 ### Erscheinung und Lebensweise
 
@@ -326,7 +326,7 @@ Geländekunde. Als mögliche Materialien werden Horn, Fell verzeichnet. Nicht je
 
 *Lupus argenteus*
 
-![Silberwolf](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Canis_lupus_-_1833-1866_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22200341.tif/lossy-page1-500px-Canis_lupus_-_1833-1866_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22200341.tif.jpg "Tafel nach Iconographia Zoologica · Vergleichstafel: Canis lupus")
+![Silberwolf](assets/bestiarium/01_13.webp "Kohlezeichnung aus dem Reisejournal")
 
 ### Erscheinung und Lebensweise
 
@@ -352,7 +352,7 @@ Mondlichtforschung; Gefährtenprüfung. Als mögliche Materialien werden Silberf
 
 *Sus muscosus*
 
-![Moosrücken](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Sus_scrofa_fera_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21900076.tif/lossy-page1-500px-Sus_scrofa_fera_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21900076.tif.jpg "Tafel nach Iconographia Zoologica · Vergleichstafel: Sus scrofa")
+![Moosrücken](assets/bestiarium/01_14.webp "Kohlezeichnung aus dem Reisejournal")
 
 ### Erscheinung und Lebensweise
 
@@ -378,7 +378,7 @@ Herbarium; abgefallenes Material. Als mögliche Materialien werden Rückenplatte
 
 *Cervus stellaris*
 
-![Sternenhirsch](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Cervus_elaphus_-_1818-1842_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21500238.tif/lossy-page1-500px-Cervus_elaphus_-_1818-1842_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ21500238.tif.jpg "Tafel nach Iconographia Zoologica · Vergleichstafel: Cervus elaphus")
+![Sternenhirsch](assets/bestiarium/01_15.webp "Kohlezeichnung aus dem Reisejournal")
 
 ### Erscheinung und Lebensweise
 
@@ -404,7 +404,7 @@ Friedliche Beobachtung. Als mögliches Material wird ein abgeworfenes Geweihfrag
 
 *Vulpes nebulosa*
 
-![Nebelfuchs](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Vulpes_vulgaris_-_1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22200261.tif/lossy-page1-500px-Vulpes_vulgaris_-_1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ22200261.tif.jpg "Tafel nach Iconographia Zoologica · Vergleichstafel: Vulpes vulpes")
+![Nebelfuchs](assets/bestiarium/01_16.webp "Kohlezeichnung aus dem Reisejournal")
 
 ### Erscheinung und Lebensweise
 

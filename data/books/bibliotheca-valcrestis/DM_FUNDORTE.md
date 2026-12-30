@@ -88,8 +88,15 @@ Drei seltene Exemplare: Liber Prohibitus III im Verbotenen Bücherturm, Chronica
 | Band | Fundort | DM-Hinweis |
 |---|---|---|
 | I – Bestiae Silvestres (Standardausgabe) | Gildenring, Gasse der Buchhändler | Naturkunde des Magisters Aldric von Dornhain. Silberwolf, Moosrücken, Sternenhirsch und Nebelfuchs sind unbestätigte Berichte: nicht als Begegnung einführen. Lesen gibt keinen Skill, kein Rezept und kein Echo. |
+| II – Creaturae Profundis | Gildenring, Gasse der Buchhändler; Hain, Pilzhöhlen; Die Tiefe, Unterirdischer Pilzwald | Seidenmatriarchin, Ätherschleim, Horcher und Schläfer im Stein sind unbestätigt. Nicht als Begegnung einführen, Lesen gibt nichts. |
+| III – Bestiae Aquaticae | Gildenring, Gasse der Buchhändler; Hafen, Kartenhaus der Kapitäne und Seemannsgilde | Strömungsgeist und Glockenwal sind reine Berichte. Nicht als Begegnung einführen, Lesen gibt nichts. |
+| IV – Bestiae Caeli et Altitudinis | Gildenring, Gasse der Buchhändler; Kronhügel, Falknerei der Krone | Die letzten sieben Wesen sind unbestätigt. Nicht als Begegnung einführen, Lesen gibt nichts. |
+| V – Monstra Camporum et Arenarum | Gildenring, Gasse der Buchhändler; Hafen, Haus der Entdecker | Nur die ersten vier Tiere sind gesichert. Nicht als Begegnung einführen, Lesen gibt nichts. |
+| VI – Fauna Arcana et Mirabilia | Gildenring, Gasse der Buchhändler; Arkanum, Menagerie der Wunderwesen | Das Perlengeweihwesen gehört zur Quest M02. Aus dem Buch nichts über Herkunft, Steinbogen oder Bindung ableiten. Nicht als Begegnung einführen, Lesen gibt nichts. |
+| VII – Constructa, Mortui et Chimaerae | Gildenring, Gasse der Buchhändler; Gildenring, Gildenmuseum | Keine Knochen oder Grabbeigaben als Beute. Nicht als Begegnung einführen, Lesen gibt nichts. |
+| VIII – Fabulae, Relicta et Bestiae Incognitae | Gildenring, Gasse der Buchhändler; Gildenring, Auktionshaus der Kuriositäten; Kronhügel, Kaiserliches Museum | Alle sechzehn sind Legenden. Nicht als Begegnung einführen, Lesen gibt nichts. |
 
-Weitere Ausgaben und Belohnungen sind nur vorgeschlagen (`docs/buecher/BESTIARIUM_I_ABGLEICH.md`).
+Weitere Ausgaben und Belohnungen sind nur vorgeschlagen (`docs/buecher/BESTIARIUM_I_ABGLEICH.md`), ebenso alle Hinweise in `docs/buecher/BESTIARIUM_SPIELLEITUNG.md`.
 
 ## Stadtteil-Bibliotheken, Schulen und Archive
 
@@ -105,9 +112,9 @@ Einzelne Bände stehen zusätzlich in den Bibliotheken, Schulen und Archiven der
 | Kirchenbezirk, Klosterschule | Chronica Obscura III |
 | Kronhügel, Hofarchiv | Chronica Magorum III; Chronica Obscura II |
 | Kronhügel, Freie Kampfschule Viktors | Chronica Magorum II |
-| Gildenring, Gasse der Buchhändler | Chronica Magorum VII; Chronica Obscura VI; Herbarium Valcrestis II; Bestiarium Valcrestis I |
+| Gildenring, Gasse der Buchhändler | Chronica Magorum VII; Chronica Obscura VI; Herbarium Valcrestis II; Bestiarium Valcrestis I bis VIII |
 | Gildenring, Haus der Schreiber | Chronica Obscura V |
-| Hafen, Kartenhaus der Kapitäne und Seemannsgilde | Chronica Magorum IV; Chronica Obscura VI |
+| Hafen, Kartenhaus der Kapitäne und Seemannsgilde | Chronica Magorum IV; Chronica Obscura VI; Bestiarium Valcrestis III |
 | Messingviertel, Hextech-Werkstätten | Chronica Magorum V |
 | Die Tiefe, Archiv der Alten | Chronica Obscura I, IX |
 
