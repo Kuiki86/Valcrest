@@ -104,7 +104,7 @@ Reiseführer von Jorven Trittmaß und Gildenbücher von Oren Vell. Lesen gibt ni
 
 | Band | Fundort |
 |---|---|
-| Wege und Orte I – Das Kirchenviertel | Kirchenbezirk, Haus der Abschriften; Kirchenbezirk, Pilgerherberge |
+| Wege und Orte I – Das Kirchenviertel | Kirchenbezirk, Pilgerherberge |
 | Wege und Orte II – Kronhügel | Kronhügel, Königliches Museum |
 | Wege und Orte III – Arkanum | Arkanum, Turmbibliothek |
 | Wege und Orte IV – Gildenring; Gilden I – Die Gilden Valcrestis | Gildenring, Haus der Kartografen |

@@ -2624,7 +2624,7 @@ Bisher gab es sechs alte Abschriften, alle mit einem Echo. Dazu kommen:
 
 Auswahl, Orte, Mengen und Nachworte sind selbst festgelegt (bitte prüfen). Prüfung: `tests/sonderausgaben-browser.cjs`.
 
-## 229 · Reiseführer, Gildenbücher und Tierzeichnungen (30.12.2026, Autor 18:58: „Kannst du die buch pr's von chatty ins spiel integrieren“)
+## 233 · Reiseführer, Gildenbücher und Tierzeichnungen (30.12.2026, Autor 18:58: „Kannst du die buch pr's von chatty ins spiel integrieren“)
 
 - **Nur Inhalte übernommen.** Aus #489, #503 und #514 kommen Texte und Bilder. Der dortige zweite Buchleser (`10-bibliotheca-runtime.js`) bleibt draußen: Er startet wegen eines Syntaxfehlers nicht und würde neben dem vorhandenen Regal laufen.
 - **Zwölf Bände, zusammen jetzt 60.** „Wege und Orte Valcrestis“ I bis X und „Gilden, Handwerk und Handel Valcrestis“ I und II, je an einem passenden Ort (`DM_FUNDORTE.md`).
@@ -2633,9 +2633,9 @@ Auswahl, Orte, Mengen und Nachworte sind selbst festgelegt (bitte prüfen). Prü
 - **Karte.** Ein gelesener Reiseführer macht seine Orte als Hörensagen bekannt. Geheime Orte und solche, die erst ein Questabschnitt verrät, bleiben ausgenommen.
 - **Samtener Schleier.** Der Eintrag erscheint nur im Erwachsenenmodus; der Ort bleibt geheim.
 - **Titelseiten.** Die 41 Kohlezeichnungen aus #489 stehen auf den Titelseiten der Bände, denen sie zugeordnet waren. Bestiarium II bis VIII haben keine.
-- **Offen.** Der vorgeschlagene Hafenpreis und „Gassenwissen +1“ für Band I sind nicht eingebaut; Letzteres widerspricht der Regel, dass Lesen keinen Skill gibt. Die fünf Sonderausgaben mit Rätsel: siehe 230.
+- **Offen.** Der vorgeschlagene Hafenpreis und „Gassenwissen +1“ für Band I sind nicht eingebaut; Letzteres widerspricht der Regel, dass Lesen keinen Skill gibt. Die fünf Sonderausgaben mit Rätsel: siehe 234.
 
-## 230 · Fünf Beilagen mit Rätsel (30.12.2026, Autor 19:47: „dann die Rätsel einbauen, haben wir in der story nicht schon Rätselmodule“)
+## 234 · Fünf Beilagen mit Rätsel (30.12.2026, Autor 19:47: „dann die Rätsel einbauen, haben wir in der story nicht schon Rätselmodule“)
 
 Die Entwürfe aus #503 sind eingebaut, ohne neue Rätselmechanik: Sie laufen im zentralen Rätselfenster der Nebengeschichten (Reihenfolge, Folge, Lösungswort), mit denselben Hinweisen, Proben und EP.
 
