@@ -2957,3 +2957,13 @@ Test: `kampfabschluss-geschichte-browser.cjs`.
 Auslegungen von ChatGPT, bitte prüfen: `integration/npc-encounter/group-d|e|f/CLAUDE_START.md`, vor allem Spott (−2 auf Angriff für einen Zug), die Ätherische Hand für Diebe und Gossenkinder und die Instrumente als Beute (Wert 15).
 
 Tests: `npc-familien`, `npc-alchemist`, `npc-fanatisch`, `npc-infiziert`, `npc-schall`, `npc-barde`, `npc-barde-synergie`, `npc-gegner-browser`.
+
+## 216 · Stadtkarte: eigener Standort und Ziel für den DM (30.12.2026, Autor: „fehlt noch ein tracker wo man selbst ist und der übergabe an den dm für eine szenenbeschreibung“)
+
+- **Standort:** Eine rote Nadel zeigt, wo der Held ist: im Raum auf dem Plan des Hauses, sonst am Ort auf der Stadtkarte oder unter der Stadt, sonst am Stadtteil. Der runde Knopf unten rechts führt dorthin, die Zeile unter der Karte nennt den Ort. Grundlage ist allein der Ort der laufenden Szene (`S.scene.ort`); im Spielstand kommt nichts dazu.
+- **Nichts wird verraten:** Die Nadel steht nur an Orten, die schon auf der Karte sind. Nennt der DM einen unbekannten Ort, bleibt sie beim Stadtteil.
+- **Ziel antippen:** Jeder bekannte Ort hat „Hingehen“ (bei Hinweisen „Hinweis nachgehen“), auch im selben Stadtteil (5 bis 20 Minuten nach Entfernung). Am eigenen Standort steht „Umsehen“. Gesperrte Orte haben keinen Knopf, im Kampf gibt es keinen, im Gespräch kein „Umsehen“.
+- **Übergabe an den DM:** Er bekommt Ort, Art, Gebäude, Stadtteil, bekannte Nachbarn und den Stand des Bürgerkriegs und beschreibt zuerst die Szene. Die Karte öffnet keine Türen: Wachen, Szenenregeln und Geheimnisse gelten weiter. In jeder anderen Runde bekommt er eine Zeile mit dem Standort.
+- Legt der DM nach der Reise keine Szene an, gilt der gewählte Ort. Ein bloßer Hinweis wird erst zum besuchten Ort, wenn der DM die Ankunft bestätigt.
+
+Tests: `karte-standort`, `karte-erkundung-admin-browser`.
