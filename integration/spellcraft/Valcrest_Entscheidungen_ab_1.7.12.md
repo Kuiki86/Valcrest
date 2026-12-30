@@ -3061,7 +3061,7 @@ Selbst festgelegt (bitte prüfen): alle Anteile. Gegner zählen höchstens zwei 
 
 Test: `magier-lauf-browser.cjs`.
 
-## 230 · Akt 3 ab Stufe 10, Bonus je Etappe (30.12.2026, Autor 18:58: „Vll auf 10 setzen, kleiner Boni für einen meilenstein in der Quest“)
+## 233 · Akt 3 ab Stufe 10, Bonus je Etappe (30.12.2026, Autor 18:58: „Vll auf 10 setzen, kleiner Boni für einen meilenstein in der Quest“)
 
 - **Akt 3** beginnt für alle drei Herkünfte ab Stufe 10 statt 15. Nebengeschichten und Ereignisse folgen derselben Grenze.
 - **Etappen:** Jede geschaffte Stufe einer Nebengeschichte und jeder Fortschritt in einem Auftrag geben 2 % der laufenden Stufe (Stufe 2: 21 EP, Stufe 5: 109, Stufe 10: 379).
