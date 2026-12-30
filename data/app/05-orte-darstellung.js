@@ -601,8 +601,8 @@ function render(){try{if(typeof spellcraftVitalitySettle==='function')spellcraft
  if(S.hero){unlockTick();rankTick();bagSync();lanzeTick();gasseTick();codexNote('orte',S.loc,{});setTimeout(ambient,0)}
  // Preserve scroll only when refreshing the already visible inventory, not when navigating.
  const invScroll=(U.view==='inv'&&app.querySelector('.tabs button.on[data-v="inv"]'))||(U.view==='hero'&&U.htab==='figur'&&app.querySelector('.tabs button.on[data-v="hero"]')&&app.querySelector('.htabs button.on[data-v="figur"]'))?window.scrollY:null;
- U.mc=null;U.inR=1;try{const v={story:storyView,map:mapView,inv:()=>`<div class="card vc-inventory-layout vc-standalone-inventory"><span class="vc-panel-ornaments" aria-hidden="true"><i></i><i></i><i></i><i></i></span><section>${invView()}</section>${vcActiveBonuses()}</div>${vcWardrobeBag()}`,spells:spellView,craft:craftView,hero:heroView,book:bookView}[U.view]();
- app.innerHTML=header()+`<nav class="tabs" aria-label="Hauptnavigation">${Object.keys(TABN).map(k=>`<button data-a="tab" data-v="${k}" class="${(U.view===k)?'on':''}"${U.view===k?' aria-current="page"':''}>${navIco(k)}<span class="nl">${TABN[k]}</span>${k==='hero'&&pendAny()?'<span class="dot"></span>':''}${k==='inv'&&S.inv.items.some(i=>!i.placed&&!isClothing(i))?'<span class="dot"></span>':''}</button>`).join('')}</nav><main class="wrap">${v}</main>`}finally{U.inR=0;U.mc=null}
+ U.mc=null;U.inR=1;try{const v={story:storyView,map:mapView,inv:()=>`<div class="card vc-inventory-layout vc-standalone-inventory"><span class="vc-panel-ornaments" aria-hidden="true"><i></i><i></i><i></i><i></i></span><section>${invView()}</section>${vcActiveBonuses()}</div>${vcWardrobeBag()}${vcQuestBag()}`,spells:spellView,craft:craftView,hero:heroView,book:bookView}[U.view]();
+ app.innerHTML=header()+`<nav class="tabs" aria-label="Hauptnavigation">${Object.keys(TABN).map(k=>`<button data-a="tab" data-v="${k}" class="${(U.view===k)?'on':''}"${U.view===k?' aria-current="page"':''}>${navIco(k)}<span class="nl">${TABN[k]}</span>${k==='hero'&&pendAny()?'<span class="dot"></span>':''}${k==='inv'&&S.inv.items.some(i=>!i.placed&&!isClothing(i)&&!istQuestDing(i))?'<span class="dot"></span>':''}</button>`).join('')}</nav><main class="wrap">${v}</main>`}finally{U.inR=0;U.mc=null}
  if(invScroll!==null)window.scrollTo({top:invScroll,behavior:'instant'});
  if(U.play&&!U.play.run&&S&&S.combat){U.play.run=1;setTimeout(btStep,250)}
  if(S&&S.combat&&U.view==='story'&&(!S.combat._sc||U.play&&U.play.i<0)){S.combat._sc=1;setTimeout(()=>{const el=$('.bt');if(el){const hd=$('header.hdr'),cy=hd&&hd.querySelector('.v2-city');const top=el.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight-(cy?cy.offsetHeight-46:0):0)+120;window.scrollTo({top:Math.max(0,top-120),behavior:'smooth'})}},60)}
@@ -666,6 +666,7 @@ function storyView(){try{vcStripCheck()}catch(_){}const ents=S.log.map((e,i)=>{i
  [S.loc===homeLoc()&&!S.combat?'home':null,'Zuhause','🏠',1],
  [fskAdmin()&&S.mature&&!S.combat&&fskCfg().on?'fskScene':null,'Szene (18+)','♥',1],
  [!S.talk&&Object.keys(S.npcs).length?'talk':null,'Reden','💬',1],
+ [S.loc==='fern'&&!S.combat?'reiseHeim':null,'Heimreise','🧭',1],
  [canSleep()?'sleep':null,'Schlafen','🌙',canSleep()],
  [restOk()&&!S.shortUsed?'shortRest':null,'Kurze Rast','⏳',1],
  [!S.combat&&permSk('Arkanes Wissen')>=5?'anaOpen':null,'Analyse','🔎',1],
