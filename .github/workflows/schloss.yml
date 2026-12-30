@@ -46,10 +46,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  locks:
-    name: Locks and seals in the real game
+  regeln:
+    name: Lock and street rules
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,34 +60,53 @@ jobs:
       - run: node --test data/schloss/schloss.test.mjs data/schatten/schatten.test.mjs data/daecher/daecher.test.mjs data/sicherung/sicherung.test.mjs data/lampe/lampe.test.cjs data/vertrag/vertrag.test.cjs data/strasse/strasse.test.cjs data/strasse/nest.test.cjs data/strasse/luege.test.cjs data/strasse/topf.test.cjs data/strasse/tausch.test.cjs data/strasse/helfen.test.cjs data/strasse/streit.test.cjs data/strasse/schlag.test.cjs tests/gegenstand-im-text.cjs data/strasse/kommt.test.cjs
       - run: node --test tests/schloss-welt.cjs
       - run: node tests/app-files.cjs
+  # Die Spiele laufen in Echtzeit, deshalb in drei Gruppen nebeneinander.
+  # "name:chromium" spielt ohne iPad, "name:webkit" nur in WebKit, ohne Zusatz alle Geräte.
+  locks:
+    name: "In the real game: ${{ matrix.name }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: "Locks on iPad"
+            bilder: ipad
+            spiele: schloss:webkit
+          - name: "Locks, lamp, pact and street"
+            bilder: schloss
+            spiele: schloss:chromium siebte-lampe vertrag strasse nest
+          - name: "Street, shadows, roofs and tidy screens"
+            bilder: strasse
+            spiele: luege lehren lehren-rest kommt schatten daecher sicherung admin-stufe schneiderin ui-fein rucksack kurze-texte
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: |
           for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; done
-      - name: Play every lock in the real game
+      - name: Play in the real game
+        shell: bash
+        env:
+          SPIELE: ${{ matrix.spiele }}
         run: |
+          set -euo pipefail
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/schloss-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
-          node tests/schloss-browser.cjs
-          node tests/siebte-lampe-browser.cjs
-          node tests/vertrag-browser.cjs
-          node tests/strasse-browser.cjs
-          node tests/nest-browser.cjs
-          node tests/luege-browser.cjs
-          node tests/lehren-browser.cjs
-          node tests/lehren-rest-browser.cjs
-          node tests/kommt-browser.cjs
-          node tests/schatten-browser.cjs
-          node tests/daecher-browser.cjs
-          node tests/sicherung-browser.cjs
-          node tests/admin-stufe-browser.cjs
-          node tests/schneiderin-browser.cjs
-          node tests/ui-fein-browser.cjs
-          node tests/rucksack-browser.cjs
-          node tests/kurze-texte-browser.cjs
+          for s in $SPIELE; do
+            e=chromium,webkit; case "$s" in *:*) e="${s#*:}";; esac
+            VC_ENGINES="$e" node "tests/${s%%:*}-browser.cjs"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: schloss
+          name: schloss-${{ matrix.bilder }}
           path: |
             test-results/schloss
             test-results/siebte-lampe

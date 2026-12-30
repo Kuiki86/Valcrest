@@ -81,56 +81,48 @@ jobs:
           name: squire-oculus-screenshots
           path: test-results/squire-oculus/
           if-no-files-found: ignore
-  bow:
-    name: Bow and hunters' examinations
+  # Die Prüfungen spielen in Echtzeit. Deshalb laufen sie nebeneinander, je Gruppe höchstens rund eine Viertelstunde.
+  # "name:chromium" spielt nur Rechner und Handy, "name:webkit" nur das iPad, ohne Zusatz alle Geräte.
+  regeln:
+    name: Examination rules
     runs-on: ubuntu-24.04
-    timeout-minutes: 110
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --test integration/squire/bogenpruefung.test.mjs integration/squire/bogentechnik.test.cjs integration/squire/wegtechniken.test.cjs integration/squire/jagdspiele.test.mjs integration/squire/waffengang.test.mjs integration/squire/nachtwache.test.mjs integration/squire/folianten.test.mjs integration/squire/jaegerhandwerk.test.mjs integration/squire/lichtweg.test.mjs integration/squire/tierbegleiter.test.mjs integration/squire/holy-water.test.mjs integration/squire/holy-water-game.test.mjs integration/squire/daemonenpakt.test.mjs integration/squire/scheideweg.test.mjs integration/squire/oath-crisis.test.mjs integration/squire/virtue-deeds.test.mjs integration/squire/feldpruefung.test.mjs integration/squire/leerehand.test.mjs integration/squire/beutewort.test.mjs integration/squire/kirchenproben.test.mjs integration/squire/meisterproben.test.mjs integration/squire/tugendspiele.test.mjs integration/squire/botenritt.test.mjs integration/squire/glaubensproben.test.mjs integration/squire/wildnisspiele.test.mjs integration/squire/kirchenspiele.test.mjs integration/squire/tjost.test.mjs integration/spellcraft/ports/hextech-maschine.test.mjs integration/spellcraft/ports/alchemie.test.mjs
-      - run: npm install --no-save --no-package-lock playwright@1.58.2
-      - run: |
-          for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
-      - name: Aim, shoot and pass in the real game
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/bow-http.log 2>&1 &
-          server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
-          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
-          node tests/squire-bow-browser.cjs
-          node tests/squire-hunt-browser.cjs
-          node tests/squire-vigil-browser.cjs
-  machine:
-    name: Hextech machine and alchemy
-    runs-on: ubuntu-24.04
-    timeout-minutes: 110
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm install --no-save --no-package-lock playwright@1.58.2
-      - run: |
-          for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
-      - name: Build and brew in the real game
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/bow-http.log 2>&1 &
-          server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
-          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
-          node tests/hextech-maschine-browser.cjs
-          node tests/alchemie-browser.cjs
   exams:
-    name: Duel, church and wilderness examinations
+    name: "Examinations: ${{ matrix.name }}"
     runs-on: ubuntu-24.04
-    timeout-minutes: 110
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: "Night watch"
+            spiele: squire-vigil:chromium
+          - name: "Hunters' games"
+            spiele: squire-hunt:chromium
+          - name: "Night watch and hunters' games on iPad"
+            spiele: squire-vigil:webkit squire-hunt:webkit
+          - name: "Bow, duel and church trials"
+            spiele: squire-bow squire-duel squire-rites
+          - name: "Wilderness"
+            spiele: squire-wild:chromium
+          - name: "Wilderness and church on iPad"
+            spiele: squire-wild:webkit squire-church:webkit
+          - name: "Church, names and hextech"
+            spiele: squire-church:chromium squire-trials hextech-maschine:chromium
+          - name: "Alchemy"
+            spiele: alchemie:chromium
+          - name: "Alchemy and hextech on iPad"
+            spiele: alchemie:webkit hextech-maschine:webkit
+          - name: "Virtue, paths and riding"
+            spiele: squire-tugend squire-eid squire-scheideweg squire-dunkle-wege squire-daemonenpakt squire-weihwasser squire-tierbegleiter squire-lichtweg squire-jaegerhandwerk folianten katalog-entscheidungen squire-virtue squire-master squire-ride
+          - name: "Joust, courage and field"
+            spiele: squire-tilt squire-courage squire-field
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -139,56 +131,20 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: |
           for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
-      - name: Fight, banish, judge and build in the real game
+      - name: Play the examinations in the real game
         shell: bash
+        env:
+          SPIELE: ${{ matrix.spiele }}
         run: |
           set -euo pipefail
-          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/bow-http.log 2>&1 &
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/exam-http.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
-          node tests/squire-duel-browser.cjs
-          node tests/squire-wild-browser.cjs
-          node tests/squire-church-browser.cjs
-          node tests/squire-rites-browser.cjs
-          node tests/squire-trials-browser.cjs
-  riding:
-    name: Riding and virtue examinations
-    runs-on: ubuntu-24.04
-    timeout-minutes: 110
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm install --no-save --no-package-lock playwright@1.58.2
-      - run: |
-          for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
-      - name: Ride, deliver and protect in the real game
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/bow-http.log 2>&1 &
-          server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
-          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/index.html -o /dev/null && break; sleep 1; done
-          node tests/squire-tugend-browser.cjs
-          node tests/squire-eid-browser.cjs
-          node tests/squire-scheideweg-browser.cjs
-          node tests/squire-dunkle-wege-browser.cjs
-          node tests/squire-daemonenpakt-browser.cjs
-          node tests/squire-weihwasser-browser.cjs
-          node tests/squire-tierbegleiter-browser.cjs
-          node tests/squire-lichtweg-browser.cjs
-          node tests/squire-jaegerhandwerk-browser.cjs
-          node tests/folianten-browser.cjs
-          node tests/katalog-entscheidungen-browser.cjs
-          node tests/squire-virtue-browser.cjs
-          node tests/squire-master-browser.cjs
-          node tests/squire-ride-browser.cjs
-          node tests/squire-tilt-browser.cjs
-          node tests/squire-courage-browser.cjs
-          node tests/squire-field-browser.cjs
+          for s in $SPIELE; do
+            e=chromium,webkit; case "$s" in *:*) e="${s#*:}";; esac
+            VC_ENGINES="$e" node "tests/${s%%:*}-browser.cjs"
+          done
   coexistence:
     name: Published Squire + Spellcraft + Arcane Research + Discovery
     runs-on: ubuntu-24.04

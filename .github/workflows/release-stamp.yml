@@ -1,6 +1,7 @@
 name: Release stamp regression
 on:
   push:
+    branches: [main]
     paths:
       - 'tools/stamp-release.cjs'
       - 'tests/stamp-release.cjs'
