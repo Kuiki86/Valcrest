@@ -37,7 +37,7 @@ async function open(browser,reduced){
   assert.ok(r.src,'Hintergrundbild gesetzt');assert.ok(r.spark>=10&&r.book===1,'Akademie: Funken und schwebendes Buch');
   assert.equal(r.strips,1);assert.equal(r.dom,1);assert.ok(r.dm.includes('Erzähltext bleibt.'),'Erzähltext unverändert');
   const z=await page.evaluate(()=>getComputedStyle(document.getElementById('vcAmb')).zIndex);assert.equal(z,'-1');
-  const box=await page.evaluate(()=>({on:document.body.classList.contains('amb-on'),bg:getComputedStyle(document.querySelector('.story')).backgroundImage}));
+  const box=await page.evaluate(()=>({on:document.body.classList.contains('amb-on'),bg:getComputedStyle(document.querySelector(document.documentElement.dataset.kleid==='fein'?'.story .ent.dm':'.story')).backgroundImage}));
   assert.equal(box.on,true);const al=[...box.bg.matchAll(/rgba\([^)]*,\s*([0-9.]+)\)/g)].map(m=>+m[1]);
   assert.ok(al.length>=2&&al.every(a=>a<=0.6),'Textbox durchscheinend: '+box.bg.slice(-90));
   r=await page.evaluate(()=>window.__ambTest.rerender());assert.equal(r.strips,1,'kein doppelter Streifen beim Neuzeichnen');

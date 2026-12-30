@@ -29,7 +29,7 @@ const {chromium}=require('playwright');
   await page.locator('.bt-back').click();await page.locator('.bt-cmd[data-v="tak"]').click();assert.deepEqual(await over(),[],width+' Taktik');
   await page.locator('[data-a="btInfo"][data-v="weg"]').click();assert.match(await page.locator('#mbox').innerText(),/Gelegenheitsangriff/);await page.locator('#mbox [data-a="close"]').last().click();
   const skin=await page.evaluate(()=>{const f=q=>getComputedStyle(document.querySelector(q)).backgroundImage.includes('button_');const a=f('.bt-item'),b=f('.bt-back');U.cmenu='';render();return{a,b,flee:f('.bt-flee'),cmd:f('.bt-cmd')}});
-  assert.deepEqual(skin,{a:false,b:false,flee:false,cmd:true});
+  assert.deepEqual(skin,{a:false,b:false,flee:false,cmd:!await page.evaluate(()=>document.documentElement.dataset.kleid==='fein')});
   assert(await page.evaluate(()=>{for(let i=0;i<8;i++)toast('Meldung '+i);return document.querySelectorAll('#toast>div').length})<=3);
   assert.deepEqual(errors,[]);await page.close()}
   console.log('UI: Kampflisten mit i-Popup, nichts ragt hinaus (320/390 px), klare Knopf-Rangfolge, höchstens drei Meldungen');

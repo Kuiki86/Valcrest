@@ -54,12 +54,14 @@ const html=host.replace(end,"\n"+hook+end);
    }
    if(process.env.SHOT&&name!=='admin_dev')await page.locator('#mbox').screenshot({path:process.env.SHOT});
   }
+  // im feinen Kleid ist die Liste offen, ohne Kartenrand
+  const fein=await page.evaluate(()=>document.documentElement.dataset.kleid==='fein');
   // Preise bleiben in ihrer Karte, auch neben langem Text (Enthüllungszauber im Arkanum).
   for(const width of [320,360,412]){
    await page.setViewportSize({width,height:844});
    const preise=await page.evaluate(()=>{S.combat=null;S.loc='arkanum';U.vcShopCategory='Alle';modal(shopModal());return [...document.querySelectorAll('#mbox .opt>.chk')].map(c=>{const k=c.parentElement.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(c);return[c.parentElement.dataset.kind||'',Math.round(k.right-r.getBoundingClientRect().right)]})});
    assert.ok(preise.some(x=>x[0]==='learnUtil'),'Enthüllungszauber geprüft');
-   assert.deepEqual(preise.filter(x=>x[1]<8),[],width+' px: Preis ragt an den Kartenrand');
+   assert.deepEqual(preise.filter(x=>x[1]<(fein?3:8)),[],width+' px: Preis ragt an den Kartenrand');
   }
   assert.deepEqual(errors,[]);
   console.log("PASS chromium 390x844 Händler-Kategorien als goldene Symbolknöpfe (Händler und Testhändler)");
