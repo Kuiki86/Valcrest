@@ -21,11 +21,11 @@ Der kluge Käufer fragt zuerst, woher die Ware kommt. Der kluge Verkäufer fragt
 
 ## Eine Stadt, mehrere Marktlagen
 
-Valcrest setzt nicht überall denselben Grundpreis an. Im Kronhügel gelten Aufschläge; Hofnähe, Auswahl und kostspielige Kundschaft prägen dort die Rechnung. In der Gosse liegen viele Preise niedriger. Das macht nicht jede Ware besser und nicht jeden Handel sicherer, aber die Zahl auf dem Zettel ist eine andere.
+Valcrest setzt nicht überall denselben Grundpreis an. Im Kronhügel wird der Grundpreis mit 1,20 multipliziert, in der Gosse mit 0,85, in der Tiefe mit 1,15 und im Steinbezirk mit 0,95. Das sind ein Aufschlag von zwanzig Prozent, ein Abschlag von fünfzehn, ein Aufschlag von fünfzehn und ein Abschlag von fünf Prozent. Das macht nicht jede Ware besser und nicht jeden Handel sicherer, aber die Zahl auf dem Zettel ist eine andere.
 
 Der Steinbezirk kennt Bürgerpreise, etwas unter dem allgemeinen Ansatz. In der Tiefe wiederum ist ein Aufschlag vermerkt. Wer dort einkauft, bezahlt nicht allein für das Stück, sondern auch für die Umstände, unter denen es erreichbar ist.
 
-Auch Hafen und Messingbezirk haben ihre Eigenheiten. Im Hafen sind Tränke und Munition günstiger angesetzt; im Messingbezirk gilt das für Munition. Solche Unterschiede sind keine Einladung, jede Ware blind dort zu kaufen. Sie sind ein Hinweis, den eigenen Bedarf mit dem Ort zu vergleichen.
+Auch Hafen und Messingbezirk haben ihre Eigenheiten: Tränke und Munition kosten im Hafen fünfzehn Prozent weniger, Munition im Messingbezirk ebenfalls fünfzehn Prozent weniger. Solche Unterschiede sind keine Einladung, jede Ware blind dort zu kaufen. Sie sind ein Hinweis, den eigenen Bedarf mit dem Ort zu vergleichen.
 
 ## Die Händler und ihre Launen
 
@@ -37,7 +37,7 @@ Diese Beschreibungen sind keine sichere Formel. Sie sind ein Anfang für ein Ges
 
 ## Feilschen ist eine tägliche Entscheidung
 
-Einmal pro Tag kann ein Händlerhandel durch Feilschen beeinflusst werden. Die Probe nutzt die passende soziale oder fachliche Fertigkeit und wird durch die Stufe im Beruf Händler unterstützt. Bei Madame Orsolya zählt Etikette. Bei misstrauischen oder unheimlichen Gegenübern kann Einschüchtern gefragt sein; bei Magister Fen Arkanes Wissen. In den übrigen Fällen hilft Überzeugen.
+Bei jedem Händler kannst du einmal pro Tag feilschen. Die Probe nutzt die passende soziale oder fachliche Fertigkeit und wird durch die Stufe im Beruf Händler unterstützt. Bei Madame Orsolya zählt Etikette. Bei misstrauischen oder unheimlichen Gegenübern kann Einschüchtern gefragt sein; bei Magister Fen Arkanes Wissen. In den übrigen Fällen hilft Überzeugen.
 
 Ein guter Erfolg senkt den heutigen Preis um mindestens zehn Prozent; besonders starke Ergebnisse können weitere Abschläge bringen. Eine natürliche Zwanzig führt zum größten vorgesehenen Nachlass von fünfundzwanzig Prozent. Ein Fehlschlag kann die Preise für diesen Tag erhöhen; eine natürliche Eins bringt zwanzig Prozent Aufschlag.
 
