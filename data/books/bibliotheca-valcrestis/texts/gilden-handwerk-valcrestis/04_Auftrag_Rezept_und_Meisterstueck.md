@@ -15,7 +15,7 @@ In Valcrest beginnen viele Wege in einer Werkstatt und enden an einem Auftragsti
 
 Ein Kunde bringt nicht bloß eine Liste. Er bringt ein Bedürfnis, eine Frist und manchmal eine Geschichte, die er lieber nicht erzählt. Die Werkstatt nimmt dafür Material und Zeit in die Hand. Wenn beide Seiten ihre Pflichten kennen, wird aus einer Bitte ein Auftrag.
 
-Im Spiel erscheinen Kundenaufträge, sobald Werkstattarbeit freigeschaltet ist. Es können bis zu drei zugleich offen sein, und ein Beruf erhält nicht gleichzeitig mehrere offene Aufträge. Ein Auftrag nennt den Beruf, den Gegenstand, die benötigte Menge, den Auftraggeber, den Grundlohn und den Fälligkeitstag.
+Im Spiel erscheinen Kundenaufträge, sobald Werkstattarbeit freigeschaltet ist. Es können bis zu drei zugleich offen sein, und ein Beruf erhält nicht gleichzeitig mehrere offene Aufträge. Ein Auftrag nennt den Beruf, den Gegenstand, die benötigte Menge, den Auftraggeber, den Grundlohn und den Fälligkeitstag. Die Frist liegt vier bis sechs Tage nach dem Auftragstag.
 
 Die Namen auf den Bestellungen sind vertraute aus Valcrest: Witwe Harlan, Leutnant Kessel, Bäcker Ombrecht, Magistra Lune, Kapitänin Dray, die Zwillinge Fenn, Gräfin Vell, Bruder Tamas und Wirt Gorm. Nicht jede Person verlangt dasselbe. Die Werkstatt erkennt die konkrete Forderung am Eintrag, nicht an einer Vermutung über den Namen.
 
