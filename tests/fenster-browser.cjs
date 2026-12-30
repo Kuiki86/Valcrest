@@ -19,6 +19,18 @@ const FENSTER=[['Unterricht','lessonModal()'],['Coup',"(U.hp={target:'',diff:2,a
  const wx=(min,w)=>p.evaluate(([m,w])=>{S.min=m;S.wx=w;render();const e=document.querySelector('.m-wx');return[e.querySelectorAll('svg').length,e.getAttribute('aria-label'),e.innerHTML]},[min,w]);
  const tag=await wx(720,'klar'),nacht=await wx(1260,'klar'),frueh=await wx(300,'klar'),w1=await wx(720,'regen'),w2=await wx(1260,'regen');
  A.equal(tag[0],1);A.match(tag[1],/^Klar/);A.notEqual(tag[2],nacht[2]);A.equal(nacht[2],frueh[2]);A.equal(w1[2],w2[2]);
+ if(kleid){
+  // three hands only: titles, the telling, everything else; the rich setting only for what is chosen or comes first
+  const pruef=n=>p.evaluate(()=>{const V=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden',R=document.querySelector('#modal.on')?'#mbox':'#app',A=[...document.querySelectorAll(R+' *')].filter(V);
+   return{fremd:[...new Set(A.filter(e=>[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())&&!/^"?(Cinzel|Spectral|Inter)/.test(getComputedStyle(e).fontFamily)).map(e=>e.tagName+'.'+e.className+' '+getComputedStyle(e).fontFamily.slice(0,20)))],reich:A.filter(e=>e.tagName==='BUTTON'&&/knopf_(haupt_)?[ab]/.test(getComputedStyle(e).borderImageSource)&&!e.matches('.pri,.gold,.on,.vc-gold,.opt,[aria-pressed=true],[data-a=use],[data-a=garWear]')).map(e=>e.textContent)}}).then(r=>A.deepEqual(r,{fremd:[],reich:[]},n));
+  for(const v of ['story','map','inv','spells','craft','hero','book']){await p.evaluate(v=>{closeModal();U.view=v;render()},v);await pruef(v)}
+  // one thing, one window: from a word in the story and from the bag it looks the same
+  const ding=f=>p.evaluate(f=>{const it=S.inv.items[0];U.sel=it.uid;panOpen(f==='wort'?itemInfoModal(it.def):vcOwnedItemModal(it),'tutD');const t=document.querySelector('#tutH'),b=document.querySelector('.ii-pic img,.itemimg').getBoundingClientRect(),l=document.querySelector('.vc-ding li'),c=getComputedStyle(l);return[getComputedStyle(t).fontSize,Math.round(b.width),Math.round(b.height),c.fontFamily,c.fontSize,document.querySelector('.ii-ico')?getComputedStyle(document.querySelector('.ii-ico')).display:'none',document.querySelector('#mbox').innerText.split(t.textContent).length]},f);
+  const wort=await ding('wort');await pruef('word');A.deepEqual(await ding('tasche'),wort);A.equal(wort[5],'none');await pruef('thing');
+  // the fight speaks like the head: life red, mana by its name, every button fits a thumb
+  await p.evaluate(()=>{closeModal();U.view='story';startCombat([{name:'Wächter',tier:'normal',element:'phys',level:3}]);render()});await pruef('fight');
+  for(const m of ['','atk','zau','item','tak']){await p.evaluate(m=>{U.cmenu=m;render()},m);const k=await p.evaluate(()=>[[...document.querySelectorAll('.bt-cmd,.bt-item,.bt-back,.bt-spd,.gb-info')].filter(e=>e.getBoundingClientRect().height<43.5).map(e=>e.className),[...document.querySelectorAll('.bt-hp em')].map(e=>e.textContent).join(),/#|rgb\(184, 50, 60\)/.test(getComputedStyle(document.querySelector('.bt-hp i')).backgroundImage),document.documentElement.scrollWidth-innerWidth<=1]);A.deepEqual(k,[[],'LP,Mana,LP',true,true],'fight '+m)}
+  await p.evaluate(()=>{S.combat=null;U.cmenu='';render()})}
  // the round buttons stand beside the map, once, and still work after a redraw
  await p.evaluate(()=>{S.wx='klar';U.view='map';render();render()});await p.waitForFunction(()=>document.querySelector('.vk-lv .vk-zoom'));
  const k=await p.evaluate(()=>{const z=document.querySelectorAll('.vk-zoom'),a=z[0].getBoundingClientRect(),v=document.querySelector('.vk-view').getBoundingClientRect();return[z.length,a.bottom<=v.top||a.top>=v.bottom,document.documentElement.scrollWidth-innerWidth]});A.equal(k[0],1);A.equal(k[1],true);A.ok(k[2]<=1);
