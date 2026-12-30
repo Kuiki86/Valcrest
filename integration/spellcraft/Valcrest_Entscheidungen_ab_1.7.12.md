@@ -3163,3 +3163,16 @@ Damit sind alle Normalgegner der Liste gebaut. Kernideen vom Autor freigegeben, 
 Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; Schlaf kostet einen Zug; höchstens zwei Risse, +2 Schaden je Riss, 1W6 beim Schließen; Zauber misslingen beim Flüsterer zu 25 %.
 
 Tests: `npc-gruppe-k.cjs`, `npc-gegner-browser.cjs`.
+
+## 235 · Quest-Gegenstände und Siegelsteine (30.12.2026, Autor 21:20: „der dm muss wissen was erlaubt ist … Questitems … eigenen untertab … nicht mehr verschwinden. Um die stadt zu verlassen braucht man Siegelsteine die den Ort und den Transport vorschreiben. Nur der Leiter des Arkanums und der König können diese ausstellen“)
+
+- **Quest-Gegenstände** haben im Rucksack einen eigenen Untertab wie die Kleidung. Sie brauchen keinen Platz, gehen nie verloren und lassen sich nicht wegwerfen. Abgegebene bleiben sichtbar.
+- **Siegelsteine** sind Quest-Gegenstände und schreiben Ziel und Transport vor. Ohne passenden Stein verlässt niemand die Stadt.
+- **Ausstellen** können sie nur Rektorin Maelis Sternwart im Arkanum und König Theoderan III. auf dem Kronhügel, persönlich. Das prüft das Spiel, nicht nur der Dungeonmaster.
+- **Der Dungeonmaster** erfährt in jedem Zug, was der Held besitzt, wohin er reisen darf und wer Steine ausstellt.
+- **Unterwegs** gibt es weder Händler noch Unterricht, Aushang oder Duellsaal. Oben steht das Reiseziel, dazu ein Knopf „Heimreise“.
+- Die Wendepunkte „Seereise“ und „Niewinter“ zählen nur noch auf der Reise. Fehlt der Stein, schickt die Geschichte den Helden zuerst zur Rektorin.
+
+Selbst festgelegt (bitte prüfen): Transporte Schiff, Kutsche, Pferd, Luftschiff und Portal mit 8, 8, 6, 4 und 0 Stunden je Weg; Rückkehr am Hafen, im Steinbezirk, auf dem Kronhügel, im Messingviertel oder im Arkanum. Ein Stein gilt für eine Reise hin und zurück und bleibt danach als Andenken.
+
+Test: `siegelsteine-browser.cjs`.
