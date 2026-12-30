@@ -274,17 +274,17 @@ Diese Beispielabschnitte sind ausdrücklich Zusatzprosa zur normalen Reiseführu
 
 ## Erste Sonderausgaben für die Reihe
 
-Diese fünf Konzepte sind für die spätere Konfiguration vorgesehen. Nur `KIR-002`, `KRH-050`, `ARK-013`, `HAF-034`, `HAF-035` und `TIE-030` sind hier als bekannte Orts-IDs gesetzt. Interaktions-IDs und Echo-IDs müssen vor Runtime-Aktivierung gegen die echten Kataloge aufgelöst werden.
+Diese fünf Konzepte sind für die spätere Konfiguration vorgesehen. `KIR-002`, `KRH-050`, `ARK-013`, `HAF-034`, `HAF-035` und `TIE-030` sind bekannte Orts-IDs. Die folgenden Belohnungen sind bereits im bestehenden `ECHO`-Katalog registriert; die Namen und IDs entsprechen `data/app/01-basis.js`. Nur noch nicht vorhandene Interaktions- oder Cache-IDs müssen vor Runtime-Aktivierung registriert werden.
 
-| Sonderausgabe | Band / Einstieg | Rätselidee | Ergebnis |
+| Sonderausgabe | Band / Einstieg | Rätselidee | Echobelohnung |
 |---|---|---|---|
-| **Die siebte Glocke** | I, Hinweisblatt beim Kirchenviertel-Band; Ziel `KIR-002` | Drei Randnotizen aus Gebetshaus, Bibliothek und Kreuzgang in die richtige Tagesfolge bringen. | Verborgene Beilage wird lesbar; im Samtenen Schleier wird ein Echo-Cache freigeschaltet. Kein automatischer Eintritt. |
-| **Das Fenster ohne Wappen** | II, `KRH-050` | Wappenfragmente im Band mit drei vorhandenen Museumsobjekten abgleichen. | Verstecktes Fach als Interaktion am Museum; Cache trägt ein validiertes Echo. |
-| **Die Sternenkarte mit fehlendem Punkt** | III, `ARK-013` | Sternbilder aus den Randbemerkungen in einer Reihenfolge verknüpfen; ein vorhandener Arkanum-Ort dient als Endpunkt. | Geheimer Leseraum oder Cache wird enthüllt. Ziel-Orts-ID muss aus der Ortsdatenbank gewählt werden. |
-| **Die Karte, die bei Ebbe endet** | VII, Einstieg `HAF-034`; optionaler Hinweis am bestehenden Anker `HAF-035` | Kompassrose und Tidenotizen ergeben eine Route durch bereits vorhandene Hafenorte. | Schatzinteraktion am registrierten Hafenort; Echo nach tatsächlichem Beanspruchen. |
-| **Die Schicht unter der Schicht** | X, `TIE-030` | Vier Archivverweise aus dem Band müssen nach Alter statt nach Regalnummer sortiert werden. | Verborgene Archivbeilage und Cache; neues Ziel erst nach Eintrag in der Ortsdatenbank. |
+| **Die siebte Glocke** | I, Hinweisblatt beim Kirchenviertel-Band; Ziel `KIR-002` | Drei Randnotizen aus Gebetshaus, Bibliothek und Kreuzgang in die richtige Tagesfolge bringen. | `seherblick` — **Legende: Seherblick**; +1 Präkognition, Einblick +3. Verborgene Beilage wird lesbar; der Marker gewährt keinen Eintritt in den Samtenen Schleier. |
+| **Das Fenster ohne Wappen** | II, `KRH-050` | Wappenfragmente im Band mit drei vorhandenen Museumsobjekten abgleichen. | `inst_nachforschung` — **Instinkt: Nachforschung**; Nachforschung +2 und Intelligenzproben +1. Verstecktes Fach am Museum. |
+| **Die Sternenkarte mit fehlendem Punkt** | III, `ARK-013` | Sternbilder aus den Randbemerkungen in einer Reihenfolge verknüpfen; ein vorhandener Arkanum-Ort dient als Endpunkt. | `runengedaechtnis` — **Runengedächtnis**; +1 Runenplatz. Das konkrete Endziel muss eine vorhandene Orts-/Interaktions-ID erhalten. |
+| **Die Karte, die bei Ebbe endet** | VII, Einstieg `HAF-034`; optionaler Hinweis am bestehenden Anker `HAF-035` | Kompassrose und Tidenotizen ergeben eine Route durch bereits vorhandene Hafenorte. | `schatzsinn` — **Schatzsinn**; bessere Beute (`lootLuck: 15`). Schatzinteraktion an einem registrierten Hafenort. |
+| **Die Schicht unter der Schicht** | X, `TIE-030` | Vier Archivverweise aus dem Band müssen nach Alter statt nach Regalnummer sortiert werden. | `inst_geschichte` — **Instinkt: Geschichte**; Geschichte +2 und Intelligenzproben +1. Verborgene Archivbeilage und Cache. |
 
-Diese Konzepte verwenden absichtlich keine erfundenen Echo-IDs. Für jeden Eintrag wird erst nach Auswahl eines konkreten vorhandenen Echos ein lauffähiger Katalogdatensatz erstellt. Neue geheime Räume benötigen zuerst stabile Orts-/Interaktions-IDs und klare Karten-/Zutrittsregeln.
+Alle fünf Belohnungen sind vorhandene Einträge des Echo-Katalogs und werden über die bestehende Echobelohnungs-/Angebotslogik vergeben; die Sonderausgaben erzeugen keine neuen Echo-Definitionen. Bei bereits besessenem Echo gilt die bestehende Duplikat- bzw. Echo-Buch-Regel. Neue geheime Räume benötigen zuerst stabile Orts-/Interaktions-IDs und klare Karten-/Zutrittsregeln.
 
 ## Abnahmebedingungen vor Runtime-Freischaltung
 
@@ -300,4 +300,4 @@ Diese Konzepte verwenden absichtlich keine erfundenen Echo-IDs. Für jeden Eintr
 
 ## Status
 
-Diese Datei ist eine technische Entwurfs- und Datenvertragsspezifikation. Sie erweitert den PR um die wiederverwendbare Sonderausgaben-Schicht als implementierungsfertige Vorgabe; sie behauptet keine bereits vorhandene Runtime-Funktion. Vor einer Live-Aktivierung müssen konkrete Echo-IDs und gegebenenfalls zusätzliche Orts-/Interaktions-IDs aufgelöst sowie die Abnahmebedingungen im Spielmodul umgesetzt werden.
+Diese Datei ist eine technische Entwurfs- und Datenvertragsspezifikation. Sie erweitert den PR um die wiederverwendbare Sonderausgaben-Schicht als implementierungsfertige Vorgabe; sie behauptet keine bereits vorhandene Runtime-Funktion. Die fünf Belohnungs-IDs sind im Echo-Katalog bestätigt. Vor einer Live-Aktivierung müssen konkrete Cache-/Interaktions-IDs registriert und die Abnahmebedingungen im Spielmodul umgesetzt werden.
