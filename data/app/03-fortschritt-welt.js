@@ -597,7 +597,7 @@ const vcHomeHere=()=>S.loc===homeLoc()&&(!vcPlace()?S.safe===true:/\b(eigene[snr
 /* Der eigene Schlafsaal ist immer ein Schlafplatz, auch ohne "safe" vom Erzähler; der Saal eines anderen Hauses nicht. */
 const vcSaalHier=()=>S.loc===O()?.home,vcFremdesHaus=t=>S.hero?.origin==='novize'&&Object.entries(AHOUSES).some(([k,x])=>k!==ACAD()?.house&&t.includes(x[0].replace('Haus ','').toLowerCase()));
 const vcEigenerSaal=()=>vcSaalHier()&&/schlafsaal|novizenturm/.test(vcPlace())&&!/\b(vor|flur|gang|treppe)\b/.test(vcPlace())&&!vcFremdesHaus(vcPlace());
-const vcSleepPlace=()=>vcHomeHere()?'home':vcEigenerSaal()?'provided':S.safe&&/zimmer|kammer|camp|lagerplatz|schlafstelle|schlafplatz|bett|liege|verschlag|schlafsaal/.test(vcPlace())?'provided':null;
+const vcSleepPlace=()=>vcHomeHere()?'home':vcEigenerSaal()?'provided':S.safe&&/zimmer|kammer|camp|lagerplatz|hängematte|kajüte|koje|kabine|zelt|nachtlager|schlafstelle|schlafplatz|bett|liege|verschlag|schlafsaal/.test(vcPlace())?'provided':null;
 /* „Ich gehe zum Schlafsaal und lege mich schlafen“: Es zählt das Ziel, nicht der Ort, an dem der Held gerade steht. Aus einem anderen Bezirk, wenn er sein Zuhause oder den Bezirk nennt; der Heimweg zählt als Reise. Nicht aus einer Zelle. */
 function vcSchlafZiel(text){const t=String(text||'').toLowerCase();if(S.combat||S.heist?.on||/kerker|verlies|gefängnis|zelle|arrest/.test(vcPlace())||vcFremdesHaus(t))return'';
  const saal=/schlafsaal|novizenturm/.test(t),h=O()?.home,z=homeLoc(),da=k=>S.loc===k||t.includes(DIST[k].n.toLowerCase());
@@ -936,7 +936,7 @@ function figurView(){const h=H(),g=bodyG(),bare=U.figBare;const a=wornArmor();co
 
 /* ============ Nebenhandlungen und Begegnungen ============ */
 /* Akt der Welt: Die Hauptgeschichte öffnet ihn; wer ihr weit voraus ist, bekommt ihn wie bisher über die Stufe. */
-const actNo=()=>{const a=STY().arc,L=H().level;return Math.max(L>=10?3:L>=8?2:1,(a.n||0)>0?3:Math.min(3,(a.act||0)+1))};
+const actNo=()=>{const a=STY().arc,L=H().level,k=Math.min(2,a.act||0),lvl=ARCS[H().origin]?.acts?.[k]?.lvl||1;/* Ist der nächste Akt noch gesperrt, bleibt die Welt im alten: Die Nebengeschichten sollen genau dann spielbar sein. */return Math.max(L>=10?3:L>=8?2:1,(a.n||0)>0||(a.act||0)>2?3:k&&L<lvl?k:k+1)};
 const realHalloween=()=>{const d=new Date();return(d.getMonth()===9&&d.getDate()===31)||(d.getMonth()===10&&d.getDate()===1)};
 const nightHour=(a,b)=>{const m=Math.round(S.min??420)%1440;return m>=a*60&&m<b*60};
 const crimeWord=()=>S.mature?'Vergewaltiger':'Männer, die sich an Schutzlosen schwer vergangen haben';
