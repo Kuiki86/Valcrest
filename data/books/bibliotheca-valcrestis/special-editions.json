@@ -66,6 +66,86 @@
       "visibility": "public",
       "bindingStatus": "canonical-location-bound",
       "scenePattern": "kapelle der verlorenen"
+    },
+    {
+      "id": "tie-ruinen-der-alten",
+      "displayName": "Ruinen der Alten",
+      "worldLocationId": "tiefe",
+      "sublocationId": "TIE-011",
+      "accessRuleId": "scene-place",
+      "visibility": "public",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "ruinen der alten"
+    },
+    {
+      "id": "ark-sternwarte",
+      "displayName": "Sternwarte",
+      "worldLocationId": "arkanum",
+      "sublocationId": "ARK-037",
+      "accessRuleId": "scene-place",
+      "visibility": "public",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "sternwarte"
+    },
+    {
+      "id": "gil-auktionshaus",
+      "displayName": "Auktionshaus der Kuriositäten",
+      "worldLocationId": "gildenring",
+      "sublocationId": "GIL-017",
+      "accessRuleId": "scene-place",
+      "visibility": "public",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "auktionshaus der kuriositäten"
+    },
+    {
+      "id": "mes-erfinderfriedhof",
+      "displayName": "Erfinderfriedhof",
+      "worldLocationId": "messing",
+      "sublocationId": "MES-032",
+      "accessRuleId": "scene-place",
+      "visibility": "public",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "erfinderfriedhof"
+    },
+    {
+      "id": "haf-alter-leuchtturm",
+      "displayName": "Alter Leuchtturm",
+      "worldLocationId": "hafen",
+      "sublocationId": "HAF-028",
+      "accessRuleId": "scene-place",
+      "visibility": "public",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "alter leuchtturm"
+    },
+    {
+      "id": "mes-schrottkathedrale",
+      "displayName": "Schrottkathedrale",
+      "worldLocationId": "messing",
+      "sublocationId": "MES-015",
+      "accessRuleId": "scene-place",
+      "visibility": "restricted",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "schrottkathedrale"
+    },
+    {
+      "id": "ark-kuriositaeten",
+      "displayName": "Magisches Kuriositätenkabinett",
+      "worldLocationId": "arkanum",
+      "sublocationId": "ARK-065",
+      "accessRuleId": "scene-place",
+      "visibility": "restricted",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "kuriositätenkabinett"
+    },
+    {
+      "id": "hai-garten-jahreszeiten",
+      "displayName": "Garten der Jahreszeiten",
+      "worldLocationId": "hain",
+      "sublocationId": "HAI-010",
+      "accessRuleId": "scene-place",
+      "visibility": "public",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "garten der jahreszeiten"
     }
   ],
   "editions": [
@@ -176,9 +256,182 @@
         "title": "Nachtrag von fremder Hand – Die Mitte",
         "text": "*Das Papier riecht schwach nach Brot. Am Rand klebt ein Krümel, der sich nicht lösen lässt.*\n\nIch bin hingegangen. Ich wollte wissen, ob es die dreizehnte Stelle wirklich gibt.\n\nSie ist leicht zu finden, wenn man müde ist. Die Steine sind dort tiefer. Ich habe mich hingestellt, wo vor mir so viele standen, und gewartet, dass etwas geschieht. Es geschah nichts. Dann kam eine Frau mit einem kranken Kind und sah mich an, weil ich nun einmal da stand.\n\nIch kann nicht heilen. Ich habe dem Kind die Hand auf die Stirn gelegt, weil mir nichts Besseres einfiel. Ich habe sie dort gelassen, bis sein Atem ruhiger ging. Vielleicht war es Zufall. Meine Hand war noch am nächsten Morgen warm.\n\nSeitdem glaube ich, dass die Baumeister recht hatten. Die Mitte gehört nicht dem, der betet. Sie gehört dem, der gerade Hilfe braucht, und dem, der neben ihm stehen bleibt.\n\nLass die Hand etwas länger liegen, als du für nötig hältst. Darin liegt fast alles."
       }
+    },
+    {
+      "id": "edition-bestiarium-valcrestis.02-alte-abschrift",
+      "titleId": "book-bestiarium-valcrestis.02-creaturae-profundis",
+      "name": "Creaturae Profundis – alte Abschrift",
+      "locationId": "tie-ruinen-der-alten",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "echo",
+          "id": "steinhaut"
+        }
+      ],
+      "rumor": "In den Ruinen der Alten, tief unter der Stadt, soll ein Bergmann eine ältere Abschrift zurückgelassen haben.",
+      "afterword": {
+        "title": "Nachtrag von fremder Hand – Was der Käfer weiß",
+        "text": "*Die letzten Blätter sind grau von Steinstaub. Die Buchstaben stehen schief, als hätte jemand mit dem Rücken an einer Wand geschrieben.*\n\nDer Magister hat die leere Hülle des Eisenkäfers in ein Kästchen gelegt. Ich habe den lebenden gesehen. Er lag unter einem Balken, der drei Männer getragen hätte, und wartete, dass wir ihn wegräumen.\n\nEr wird nicht hart geboren. Nach jeder Häutung ist er weich wie Brot. Dann frisst er Stein, langsam, und drückt sich in die engste Ritze, die er findet. Was ihn drückt, macht ihn fest.\n\nAls der Stollen kam, lag ich elf Stunden neben ihm. Ich habe es ihm nachgemacht. Nicht schieben. Nicht strampeln. Klein werden, ausatmen und den Berg anlehnen lassen.\n\nDen ersten Stein habe ich noch gespürt, aber weniger, als er wollte.\n\nSeitdem wundert sich der Bader über meine Schultern. Er sagt, seine Nadel rutscht ab.\n\nLeg die Hand auf den Boden, dort, wo du gerade liest. Er ist kalt, und er hat es nicht eilig. Bleib so, bis du es auch nicht mehr eilig hast. Wenn du aufstehst, kommt ein wenig davon mit."
+      }
+    },
+    {
+      "id": "edition-bestiarium-valcrestis.04-alte-abschrift",
+      "titleId": "book-bestiarium-valcrestis.04-bestiae-caeli-et-altitudinis",
+      "name": "Bestiae Caeli et Altitudinis – alte Abschrift",
+      "locationId": "ark-sternwarte",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "echo",
+          "id": "jagdinstinkt"
+        }
+      ],
+      "rumor": "Auf der Sternwarte soll eine ältere Abschrift liegen, in der jemand die Falken statt der Sterne beobachtet hat.",
+      "afterword": {
+        "title": "Nachwort von fremder Hand – Der eine aus dem Schwarm",
+        "text": "*Zwischen den Zeilen stehen Uhrzeiten und Winkel. Am Rand klebt eine schmale, dunkel gebänderte Feder.*\n\nIch bin angestellt, um Sterne zu zählen. Am Tag habe ich nichts zu tun. Also zähle ich den Falken auf dem Westsims.\n\nAlle bewundern, wie schnell er fällt. Schnell sind die Tauben auch. Ich habe ein Jahr gebraucht, um zu sehen, was er vorher macht: Er kreist, und er tut nichts, und unter ihm fliegt ein ganzer Schwarm.\n\nEr wartet auf den einen, der aus dem Takt gerät. Eine lahme Schwinge. Ein Tier, das etwas Falsches gefressen hat. Eines, das er gestern schon gezeichnet hat und das heute zu kurz schlägt.\n\nBei den gesunden fällt er oft daneben. Bei diesem einen fast nie.\n\nUnd wenn er getroffen hat, hört er nicht auf. Der erste Schlag wirft das Tier aus der Bahn, und er sitzt schon richtig für den zweiten.\n\nSeit ich das weiß, sehe ich auf der Straße, wer hinkt. Ich will es gar nicht. Es springt mich an.\n\nSchau noch einmal hoch, ehe du das Buch schließt. Du suchst den Schwarm. Warte. Da ist er, der eine. Siehst du?"
+      }
+    },
+    {
+      "id": "edition-chronica-magorum.07-alte-abschrift",
+      "titleId": "book-chronica-magorum.07-das-gold-der-narren",
+      "name": "Das Gold der Narren – alte Abschrift",
+      "locationId": "gil-auktionshaus",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "echo",
+          "id": "goldnase"
+        }
+      ],
+      "rumor": "Im Auktionshaus der Kuriositäten soll eine ältere Abschrift liegen, die seit Jahren niemand ersteigern will.",
+      "afterword": {
+        "title": "Nachtrag von fremder Hand – Wo es wirklich liegt",
+        "text": "*An den Seiten hängen drei Loszettel übereinander. Auf jedem ist der Preis durchgestrichen und niedriger neu geschrieben.*\n\nIch schätze Nachlässe. Dreißig Jahre lang habe ich in fremden Schubladen gewühlt, und ich sage dir: Kupferhand hat am falschen Ende gesucht. Man macht kein Gold. Man bemerkt es.\n\nDie Leute verstecken Münzen immer dort, wo sie selbst nicht gern hinfassen. Im Futter vom Mantel eines Toten. Unter dem Boden der Kiste, die so schlecht riecht. Im linken Stiefel.\n\nNach dem hundertsten Haus musste ich nicht mehr suchen. Es kitzelt. Hier, neben dem rechten Nasenflügel.\n\nAm stärksten kitzelt es bei Dingen, auf denen etwas liegt. Ein Ring, den keiner mehr tragen will. Ein Messer, das man in Tuch wickelt. Ich habe solche Stücke eine Weile im Rucksack gehabt, und nie habe ich so viel Geld gefunden wie in diesen Wochen. Gut geschlafen habe ich allerdings nicht.\n\nRhea Silberquell hätte das alles nachgewogen. Ich habe es nur aufgehoben.\n\nDu hältst dieses Buch gerade in der Hand und denkst, es riecht nach altem Leim. Riech noch einmal."
+      }
+    },
+    {
+      "id": "edition-chronica-magorum.05-alte-abschrift",
+      "titleId": "book-chronica-magorum.05-der-dieb-des-donners",
+      "name": "Der Dieb des Donners – alte Abschrift",
+      "locationId": "mes-erfinderfriedhof",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "echo",
+          "id": "erstfunke"
+        }
+      ],
+      "rumor": "Auf dem Erfinderfriedhof im Messingviertel soll jemand eine ältere Abschrift zwischen die Gräber gelegt haben.",
+      "afterword": {
+        "title": "Nachwort von fremder Hand – Der Augenblick davor",
+        "text": "*Das Papier ist in Wachstuch eingeschlagen und trotzdem wellig vom Regen. Jemand hat hier im Freien geschrieben und dabei nicht aufgeblickt.*\n\nMan bringt Silas Eren Kerzen. Ich finde das unhöflich. Ich bringe ihm Bernstein und ein Stück Wolle.\n\nWenn man den Stein reibt, sammelt sich etwas. Man sieht es nicht. Man reibt weiter und fragt sich, ob man sich lächerlich macht. Dann hält man den Finger hin, und es springt.\n\nDer erste Funke ist immer der längste. Der zweite ist kürzer, der dritte kaum der Rede wert. Ich dachte lange, das sei ein Fehler in meiner Hand. Es ist keiner. Der erste hat gewartet. Alles, was vorher still war, steckt in ihm.\n\nDie meisten Zauberer, die ich kenne, fangen klein an und wollen sich steigern. Sie verschenken, was sich in der Stille gesammelt hat.\n\nMach es anders. Lass es sich sammeln, solange noch niemand die Hand hebt. Und dann gib es ganz her, auf einmal. Was es trifft, brennt oder friert oder zuckt danach oft noch eine Weile weiter.\n\nDu hast eben umgeblättert. Hat es geknistert? Dann ist es schon da."
+      }
+    },
+    {
+      "id": "edition-bestiarium-valcrestis.03-alte-abschrift",
+      "titleId": "book-bestiarium-valcrestis.03-bestiae-aquaticae",
+      "name": "Bestiae Aquaticae – alte Abschrift",
+      "locationId": "haf-alter-leuchtturm",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "material",
+          "id": "glas",
+          "count": 3
+        },
+        {
+          "kind": "material",
+          "id": "ess_frost",
+          "count": 2
+        }
+      ],
+      "rumor": "Im Alten Leuchtturm am Hafen soll noch das Exemplar des letzten Wärters stehen.",
+      "afterword": {
+        "title": "Nachtrag von fremder Hand – Der Ton im Nebel",
+        "text": "*Die Seiten sind vom Salz steif. Hinten hat jemand das Papier zu einer kleinen Tasche gefaltet und zugenäht.*\n\nDer Magister hat den Ton einmal gehört und ist abgereist. Ich habe hier siebenundzwanzig Winter Licht gemacht. Ich habe ihn öfter gehört.\n\nEr kommt bei Nebel, und er kommt immer zweimal. Beim ersten Mal denkt man an eine Glocke. Beim zweiten merkt man, dass die Laterne mitklingt.\n\nIch behaupte nicht, dass es ein Wal ist. Ich weiß nur, was am Morgen danach auf den unteren Stufen liegt: Scherben, rund wie Kiesel, von keinem Glas, das ich kenne. Und Reif, auch im Juni. Der Reif schmilzt nicht in der Hand.\n\nIch habe das Schönste davon aufgehoben. Wem hätte ich es zeigen sollen? Die Schiffe fahren vorbei, das ist ja der Sinn der Sache.\n\nWenn du das liest, bist du die Treppe bis oben gestiegen, und du hast das ganze Buch gelesen, nicht nur die Bilder angesehen. Das hat vor dir keiner getan.\n\nTrenn die Naht auf. Es gehört dir. Und wenn heute Nacht Nebel ist, mach bitte das Fenster zu."
+      }
+    },
+    {
+      "id": "edition-bestiarium-valcrestis.07-alte-abschrift",
+      "titleId": "book-bestiarium-valcrestis.07-constructa-mortui-et-chimaerae",
+      "name": "Constructa, Mortui et Chimaerae – alte Abschrift",
+      "locationId": "mes-schrottkathedrale",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "material",
+          "id": "teile",
+          "count": 2
+        },
+        {
+          "kind": "material",
+          "id": "erz",
+          "count": 4
+        }
+      ],
+      "rumor": "In der Schrottkathedrale im Messingviertel soll eine ältere Abschrift als Unterlage für eine Werkbank dienen.",
+      "afterword": {
+        "title": "Nachtrag von fremder Hand – Ersatzteile",
+        "text": "*Auf dem Einband ist der Abdruck eines Schraubstocks. Zwischen den letzten Blättern klemmt ein flaches Päckchen aus Ölpapier.*\n\nHier drin beten die Leute nicht. Sie bringen, was kaputt ist, und legen es hin. Ich finde, das ist fast dasselbe.\n\nDer Magister fragt, ob ein Wächter Pflicht kennt. Ich habe einen auseinandergenommen, der hundert Jahre vor einer Tür gestanden hat. Hinter der Tür war nichts mehr. Im Brustkasten lag eine Feder, blank wie am ersten Tag. Der Rest war Rost.\n\nIch habe ihn nicht wieder zum Laufen gebracht. Ich habe es versucht, das will ich hier festhalten. Manche Dinge sind fertig, und man tut ihnen keinen Gefallen.\n\nAber wegwerfen konnte ich ihn auch nicht. Die guten Teile habe ich gereinigt und eingewickelt, und das Eisen habe ich zu kleinen Barren geschlagen. Kein Knochen, kein Grab. Nur Metall, das noch etwas vorhat.\n\nIch habe mir gesagt: Wer das Buch bis hierher liest, der baut etwas Ordentliches daraus.\n\nAlso bau etwas Ordentliches. Und wenn es einmal vor einer Tür stehen soll, dann schau ab und zu nach, ob dahinter noch jemand wohnt."
+      }
+    },
+    {
+      "id": "edition-bestiarium-valcrestis.06-alte-abschrift",
+      "titleId": "book-bestiarium-valcrestis.06-fauna-arcana-et-mirabilia",
+      "name": "Fauna Arcana et Mirabilia – alte Abschrift",
+      "locationId": "ark-kuriositaeten",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "material",
+          "id": "staub",
+          "count": 3
+        },
+        {
+          "kind": "material",
+          "id": "ess_licht",
+          "count": 1
+        }
+      ],
+      "rumor": "Im Magischen Kuriositätenkabinett des Arkanums soll eine ältere Abschrift stehen, die nachts ein wenig leuchtet.",
+      "afterword": {
+        "title": "Nachtrag von fremder Hand – Die zweite Scheibe",
+        "text": "*Die letzte Seite glitzert, wenn man sie schräg hält. Ein gefalteter Zettel ist mit Siegelwachs daran befestigt.*\n\nDer Magister schreibt, die Motte sei nicht durch die Wand geflogen, er habe nur die zweite Scheibe übersehen. Das ist ehrlich von ihm. Es ist nur nicht die ganze Geschichte.\n\nIch putze hier die Vitrinen. In der dritten Reihe steht eine, die leer ist. Auf dem Schild steht auch nichts. Jeden Morgen liegt auf ihrem Boden ein wenig Staub, und jeden Morgen wische ich ihn weg.\n\nEr ist nicht grau. Er ist gar keine Farbe, bis Licht darauf fällt, und dann ist er alle.\n\nIch habe die Vitrine nie geöffnet. Ich habe auch niemandem gesagt, dass sie leer ist, denn ich bin mir nicht sicher. Einmal, im Winter, hing das Mondlicht darin fest, als es im Saal längst dunkel war. Ich habe es in ein Tuch gewischt wie alles andere.\n\nMan soll hier nichts mitnehmen. Aber Staub, hat der Kurator gesagt, Staub darf ich entsorgen, wie ich will.\n\nDer Zettel lässt sich leicht lösen. Atme nicht zu fest, wenn du ihn aufmachst."
+      }
+    },
+    {
+      "id": "edition-herbarium-valcrestis.10-alte-abschrift",
+      "titleId": "book-herbarium-valcrestis.10-hortus-alchemicus",
+      "name": "Hortus Alchemicus – alte Abschrift",
+      "locationId": "hai-garten-jahreszeiten",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "material",
+          "id": "saatgut",
+          "count": 4
+        },
+        {
+          "kind": "material",
+          "id": "nachtkraut",
+          "count": 2
+        },
+        {
+          "kind": "material",
+          "id": "kraeuter",
+          "count": 3
+        }
+      ],
+      "rumor": "Im Garten der Jahreszeiten im Hain soll eine ältere Abschrift in einem vergessenen Gerätekasten liegen.",
+      "afterword": {
+        "title": "Nachwort von fremder Hand – Für das nächste Jahr",
+        "text": "*Erde rieselt aus dem Buchrücken. Die letzten Seiten sind zu Tütchen gefaltet, jedes mit einem Halm zugebunden.*\n\nDie Magistra hat recht, ein Garten ist ein Archiv. Sie sagt nur nicht, wer es liest, wenn der Gärtner fort ist.\n\nMein Vorgänger hat mir dieses Beet übergeben, ohne ein Wort. Im ersten Frühjahr kam etwas aus der Erde, das ich nicht gesät hatte. Im zweiten wieder. Erst im dritten habe ich verstanden, dass er mir etwas hinterlassen hat. Er war nur der Meinung, ich solle es selbst merken.\n\nIch habe weniger Geduld als er, und ich schreibe lieber auf, was ich meine.\n\nIn den großen Tüten ist Saat. Säe nicht alles auf einmal, ein Jahr ist manchmal schlecht. In den kleinen sind getrocknete Kräuter, auch zwei Stängel von dem dunklen Kraut, das nur nachts aufgeht. Ich habe drei Nächte neben ihm gesessen, um den richtigen Augenblick zu erwischen, also geh bitte anständig damit um.\n\nIch werde nicht sehen, was du daraus machst. Das macht nichts. Das ist beim Säen immer so.\n\nUnd falls du einmal ein Beet weitergibst: Sag ruhig etwas dazu."
+      }
     }
   ],
-  "anchorNotes": "ARK-054 ist im Ortsregister als geheimer Verbotener Bücherturm geführt und besitzt eine Kartenprojektion im Arkanum. Die registry-Geografie ist weiterhin als pending markiert; dieser Datensatz bindet den Buchanker an den vorhandenen Ort, setzt aber keinen neuen Spawn und erfindet keine Zugangsvoraussetzung. Königliche Schatzkammer (KRH-040) und Garten der giftigen Pflanzen (HAI-024) sind ebenso nur gebunden.",
+  "anchorNotes": "ARK-054 ist im Ortsregister als geheimer Verbotener Bücherturm geführt und besitzt eine Kartenprojektion im Arkanum. Die registry-Geografie ist weiterhin als pending markiert; dieser Datensatz bindet den Buchanker an den vorhandenen Ort, setzt aber keinen neuen Spawn und erfindet keine Zugangsvoraussetzung. Königliche Schatzkammer (KRH-040) und Garten der giftigen Pflanzen (HAI-024) sind ebenso nur gebunden. Die acht Orte vom 30.12.2026 (TIE-011, ARK-037, GIL-017, MES-032, HAF-028, MES-015, ARK-065, HAI-010) sind registrierte Orte und ebenso nur gebunden.",
   "titlePlacements": [
     {
       "titleId": "book-liber-prohibitus.01-jenseits-des-letzten-atemzugs",

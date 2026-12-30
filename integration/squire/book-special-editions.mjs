@@ -2,7 +2,9 @@
 // This module validates content and emits native host intents. It does not
 // resolve world access, mutate a save, or grant rewards on its own.
 const ID=/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/;
-const REWARD_KINDS=Object.freeze(["echo","talent","skill","spell","recipe","research","hint"]);
+const REWARD_KINDS=Object.freeze(["echo","talent","skill","spell","recipe","research","hint","material"]);
+// Only materials carry a count: loot that lies between the pages, small by design.
+const MAX_COUNT=5;
 const AWARD_TRIGGER="first-completed-read";
 const id=x=>typeof x==="string"&&ID.test(x);
 const text=x=>typeof x==="string"&&x.trim().length>0;
@@ -28,7 +30,8 @@ export function createBookSpecialEditions(baseCatalog,manifest,ports={}){
   const rewards=e.rewards.map(r=>{
    if(!REWARD_KINDS.includes(r?.kind)||!id(r.id)||seen.has(r.kind+":"+r.id))fail();
    seen.add(r.kind+":"+r.id);
-   return Object.freeze({kind:r.kind,id:r.id});
+   if(r.kind==="material"?!Number.isInteger(r.count)||r.count<1||r.count>MAX_COUNT:r.count!==undefined)fail();
+   return Object.freeze(r.kind==="material"?{kind:r.kind,id:r.id,count:r.count}:{kind:r.kind,id:r.id});
   });
   editionIds.add(e.id);
   const entry=Object.freeze({id:e.id,titleId:e.titleId,name:e.name,locationId:e.locationId,awardTrigger:AWARD_TRIGGER,rewards:Object.freeze(rewards)});
@@ -65,7 +68,7 @@ export function createBookSpecialEditions(baseCatalog,manifest,ports={}){
   if(!Array.isArray(claimedReceiptKeys)||!claimedReceiptKeys.every(id))return reason("receipts");
   if(typeof ports.isRewardRegistered!=="function"||!e.rewards.every(r=>ports.isRewardRegistered(r.kind,r.id)))return reason("reward-not-registered");
   const claimed=new Set(claimedReceiptKeys);
-  const grants=e.rewards.map(r=>({kind:r.kind,id:r.id,receiptKey:`book:${evidence.characterId}:${e.id}:${r.kind}:${r.id}`})).filter(r=>!claimed.has(r.receiptKey));
+  const grants=e.rewards.map(r=>({...r,receiptKey:`book:${evidence.characterId}:${e.id}:${r.kind}:${r.id}`})).filter(r=>!claimed.has(r.receiptKey));
   if(!grants.length)return reason("already-received");
   return {ok:true,editionId:e.id,eventId:evidence.eventId,characterId:evidence.characterId,runId:evidence.runId,revision:evidence.revision,grants};
  }

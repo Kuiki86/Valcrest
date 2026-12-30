@@ -31,18 +31,32 @@ Der wiederverwendbare Anker `ark-forbidden-library` ist an den kanonischen Ort `
 - Der Host muss Besitz, Ausgabe, Ort/Zugang, aktuellen Spielstand-Revisionstand und native Belohnungs-ID bestätigen und die vorhandene einmalige Quittung atomar verwenden. Es wird kein zweiter Speicher oder Reward-Engine angelegt.
 - Unbekannte Belohnungs-IDs, falsche Ausgaben, fehlender Besitz, veraltete Revisionen und doppelte Quittungen schlagen fehl.
 
-## Produktiver Stand (23.12.2026)
+## Produktiver Stand (30.12.2026)
 
 | Ausgabe | Fundort | Echo |
 |---|---|---|
 | Liber Prohibitus III, alte Abschrift | Verbotener Bücherturm (ARK-054, erst nach Entdeckung) | Schattenschritt |
 | Chronica Magorum III, alte Abschrift | Königliche Schatzkammer (KRH-040) | Flammenseele |
 | Herbarium VIII, alte Abschrift | Garten der giftigen Pflanzen (HAI-024) | Giftzahn |
+| Chronica Magorum II, alte Abschrift | Fechthalle (GIL-104) | Inneres Bollwerk |
+| Bestiarium I, alte Abschrift | Alter Jagdpavillon (HAI-021) | Wachsamkeit |
+| Chronica Obscura VII, alte Abschrift | Kapelle der Verlorenen (KIR-030) | Heilende Hand |
+| Bestiarium II, alte Abschrift | Ruinen der Alten (TIE-011) | Steinhaut |
+| Bestiarium IV, alte Abschrift | Sternwarte (ARK-037) | Jagdinstinkt |
+| Chronica Magorum VII, alte Abschrift | Auktionshaus der Kuriositäten (GIL-017) | Goldnase |
+| Chronica Magorum V, alte Abschrift | Erfinderfriedhof (MES-032) | Erster Funke |
+
+| Ausgabe | Fundort | Materialien |
+|---|---|---|
+| Bestiarium III, alte Abschrift | Alter Leuchtturm (HAF-028) | 3 Glas, 2 Essenz: Frost |
+| Bestiarium VII, alte Abschrift | Schrottkathedrale (MES-015) | 2 Hextech-Feinteile, 4 Eisenerz |
+| Bestiarium VI, alte Abschrift | Magisches Kuriositätenkabinett (ARK-065) | 3 Arkanstaub, 1 Essenz: Licht |
+| Herbarium X, alte Abschrift | Garten der Jahreszeiten (HAI-010) | 4 Saatgut, 2 Nachtkraut, 3 Kräuter |
 
 - Voraussetzung ist, dass die gewöhnliche Ausgabe schon einmal geöffnet wurde. Deren Leseansicht nennt das Gerücht (`rumor`).
 - Die Abschrift wird am Fundort gelesen, nicht ins Inventar gelegt. Ein Kapitel zählt, wenn das Ende jedes seiner Absätze angezeigt wurde. Der Fortschritt steht in `S.libEd`.
 - Die Vergabe läuft über `libFinish` in `data/app/03-fortschritt-welt.js`: Planung durch `planFirstRead`, Buchung mit `tx`, dauerhafte Quittung im Wissensregister (`mastery`), Echo über `offerEcho`.
 - `afterword` ist ein zusätzliches letztes Kapitel, das nur in der Abschrift steht. Es deutet die Wirkung des Echos erzählerisch an, ohne Spielwerte.
-- Freigeschaltet ist nur die Belohnungsart `echo`. Skills bleiben an eine praktische Prüfung gebunden (`docs/buecher/INTEGRATIONSREGELN.md`).
+- Freigeschaltet sind die Belohnungsarten `echo` (genau eines) und `material` (`{ "kind": "material", "id": "glas", "count": 3 }`, höchstens 5 je Material; Vergabe über `addMat`). Beides zusammen in einer Ausgabe geht nicht. Skills bleiben an eine praktische Prüfung gebunden (`docs/buecher/INTEGRATIONSREGELN.md`).
 - Wer das Echo schon trägt oder im Seelenbuch hat, findet die Abschrift nicht.
 - Eine weitere Echo-Ausgabe braucht nur Einträge in `special-editions.json`; `scenePattern` des Fundorts wird mit dem Ort der Szene verglichen.

@@ -23,6 +23,10 @@ Die Belohnung wird im Buch erzählt, bevor man sie bekommt. Jede Sonderausgabe t
 - **Umfang:** sechs bis neun kurze Absätze, etwa zwei bis drei Buchseiten auf dem Handy.
 - **Stil:** passend zum Band, gut geschrieben, kein Regeltext.
 
+## Beute statt Echo
+
+Eine Abschrift kann statt eines Echos Materialien geben. Dann erzählt das Nachwort, wer sie zwischen die Seiten gelegt hat und warum der Leser sie nehmen darf. Kleine Mengen, passend zum Ort, nie von einem Wesen aus dem Buch erbeutet. Für Bestiarium und Herbarium gilt: Fundstücke, keine Jagd.
+
 ## Grenzen
 
 - Keine Spielwerte, Prozente, Echo- oder Skillnamen im Text.

@@ -2087,7 +2087,7 @@ function libEditionsLoad(){
   const at=f=>new URL(f,document.baseURI).href;
   const [res,cat,mod]=await Promise.all([fetch(at(LIB_BASE+'special-editions.json')),import(at('integration/squire/book-catalog.mjs')),import(at('integration/squire/book-special-editions.mjs'))]);
   if(!res.ok)throw Error('LIB_HTTP');
-  const m=await res.json(),planner=mod.createBookSpecialEditions({titles:LIB_BOOKS.map(b=>({id:b.id,name:b.t,pages:[{id:'p01',text:b.t}],secrets:[]})),editions:[]},m,{createCatalog:cat.createBookCatalog,isRewardRegistered:(kind,id)=>kind==='echo'&&Object.hasOwn(ECHO,id)});
+  const m=await res.json(),planner=mod.createBookSpecialEditions({titles:LIB_BOOKS.map(b=>({id:b.id,name:b.t,pages:[{id:'p01',text:b.t}],secrets:[]})),editions:[]},m,{createCatalog:cat.createBookCatalog,isRewardRegistered:(kind,id)=>kind==='echo'?Object.hasOwn(ECHO,id):kind==='material'&&Object.hasOwn(MATS,id)});
   const by={};
   for(const e of m.editions){const l=m.locations.find(l=>l.id===e.locationId),b=LIB_BY[e.titleId];by[e.id]={...b,id:e.id,ed:e,loc:l,rx:new RegExp(l.scenePattern,'i')}}
   libEditions={planner,by};
@@ -2098,7 +2098,8 @@ setTimeout(libEditionsLoad,0); // ready before the first search; retried there i
 function libGet(id){return LIB_BY[id]||FOL_BY[id]||libEditions?.by[id]||null}
 const libEdKey=b=>'book:hero:'+b.id+':'+b.ed.rewards[0].kind+':'+b.ed.rewards[0].id;
 const libEdDone=b=>rc11Known('mastery',libEdKey(b));
-const libEdOwned=b=>{const h=H(),k=b.ed.rewards[0].id;return h.echoes.includes(k)||(h.echoBook||[]).includes(k)};
+const libEdLoot=b=>b.ed.rewards[0].kind==='material'; // materials between the pages instead of an echo
+const libEdOwned=b=>{if(libEdLoot(b))return false;const h=H(),k=b.ed.rewards[0].id;return h.echoes.includes(k)||(h.echoBook||[]).includes(k)};
 function libEdHere(){
  if(!libEditions){void libEditionsLoad();return []}
  const ort=vcPlace();if(!ort)return [];
@@ -2171,7 +2172,7 @@ function libStatusHtml(q){
  const b=libGet(q.id),row=x=>'<div class="row noprint" data-lib-status>'+x+'</div>';
  if(!b.ed){const e=Object.values(libEditions?.by||{}).find(e=>e.ed.titleId===b.id);return e&&!libEdDone(e)&&!libEdOwned(e)?row('<span class="small mute">'+esc(e.ed.rumor)+'</span>'):''}
  const n=q.manuscript.chapters.length,read=libEdChapters(q).length,done=libEdDone(b),own=!done&&libEdOwned(b);
- return row('<button class="pri" data-a="libFinish" '+(done||own||read<n?'disabled':'')+'>'+(done?'Lektüre abgeschlossen':'Lektüre abschließen')+'</button><span class="small mute">'+(done?'Das Echo dieser Abschrift ist bereits auf dich übergegangen.':own?'Du trägst das Echo dieser Abschrift bereits.':'Gelesen: '+read+' von '+n+' Kapiteln')+'</span>');
+ return row('<button class="pri" data-a="libFinish" '+(done||own||read<n?'disabled':'')+'>'+(done?'Lektüre abgeschlossen':'Lektüre abschließen')+'</button><span class="small mute">'+(done?(libEdLoot(b)?'Was zwischen den Seiten lag, hast du bereits an dich genommen.':'Das Echo dieser Abschrift ist bereits auf dich übergegangen.'):own?'Du trägst das Echo dieser Abschrift bereits.':'Gelesen: '+read+' von '+n+' Kapiteln')+'</span>');
 }
 function libEdChapters(q){const ids=q.manuscript.chapters.map(c=>c.id);return (S.libEd?.[q.id]||[]).filter(id=>ids.includes(id))}
 // Called for every page the reader shows. A chapter counts once the end of each of its
@@ -2192,13 +2193,14 @@ function libFinish(){
  if(vcSaveFork(lkey(U.slot))||saveGuard(lkey(U.slot)))return;
  const rc=globalThis.VC_RC11,P=persistInit(),key=libEdKey(b),item={uid:'lib:'+b.id,def:b.ed.titleId,editionId:b.id};
  const plan=libEditions.planner.planFirstRead(item,{verified:true,eligible:true,completed:true,consumed:false,itemUid:item.uid,eventId:'read:'+b.id,characterId:'hero',runId:P.run_id,revision:P.revision},libEdDone(b)?[key]:[]);
- const g=plan.ok&&plan.grants.length===1&&plan.grants[0];
- if(!g||g.kind!=='echo'||g.receiptKey!==key){toast('Lektüre konnte nicht vermerkt werden. Bitte Buch neu öffnen.');return}
- const r=tx(key,{context:'native-book-read',editionId:b.id,echo:g.id},()=>{
+ const g=plan.ok&&plan.grants.length===b.ed.rewards.length&&plan.grants[0],loot=libEdLoot(b);
+ if(!g||g.receiptKey!==key||(loot?plan.grants.some(x=>x.kind!=='material'):g.kind!=='echo'||plan.grants.length>1)){toast('Lektüre konnte nicht vermerkt werden. Bitte Buch neu öffnen.');return}
+ const r=tx(key,loot?{context:'native-book-read',editionId:b.id,loot:plan.grants.map(x=>x.id+':'+x.count).join(',')}:{context:'native-book-read',editionId:b.id,echo:g.id},()=>{
   const next=rc.knowledgeTransition(S.rc11Knowledge,{hostConfirmed:true,success:true,context:'native-book-read',knowledgeId:key},BOOK_READ_RULE);
   if(!rc.hasKnowledge(next,'mastery',key))throw Error('BOOK_KNOWLEDGE_REJECTED');
   S.rc11Knowledge=next;
   S.log.push({who:'sys',text:'Lektüre abgeschlossen: „'+b.t+'“, alte Abschrift.'});
+  if(loot){for(const x of plan.grants)addMat(x.id,x.count);S.log.push({who:'sys',text:'Zwischen den Seiten lag etwas: '+plan.grants.map(x=>x.count+'× '+MATS[x.id]).join(', ')+'.'});return {editionId:b.id,loot:plan.grants.length}}
   offerEcho(g.id,'der alten Abschrift');
   return {editionId:b.id,echo:g.id};
  },{rev:plan.revision});
