@@ -317,7 +317,7 @@ function drrProbe(prompt,old){
 const {entries,createRegistry,registry}=require('./dm-v21-id-registry.cjs');
 const {compareEnums}=require('./dm-v21-id-prompt.cjs');
 assert.equal(compareEnums('Unbekannter Text',{loc:['gosse'],ski:['Athletik']}).prompt,'Unbekannter Text');
-assert.equal(entries.length,79);
+assert.equal(entries.length,80);
 assert.throws(()=>createRegistry([['loc001','a'],['loc001','b']]));
 assert.throws(()=>createRegistry([['loc001','a'],['loc002','a']]));
 assert.throws(()=>createRegistry([['loc000','a']]));

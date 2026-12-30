@@ -16,11 +16,16 @@ const {chromium}=require('playwright');
    closeModal();dm=window.realDM;
   });
   const setup=()=>page.evaluate(()=>{S.loc=homeLoc();S.safe=true;S.scene={loc:S.loc,ort:'eigenes Zimmer'};S.combat=null;S.min=23*60;S.awake=20;advMin(4*60);return {exh:H().exh,ok:canSleep()}});
-  const run=(text,j)=>page.evaluate(async([text,j])=>{
-   dmSample=async()=>({j});
-   const before=S.day;await dm({kind:'free',text,say:text});
-   return {exh:H().exh,awake:S.awake,min:S.min,day:S.day-before,slept:S.log.some(e=>e.who==='sys'&&/^Du schläfst\./.test(e.text||''))};
-  },[text,j]);
+  // Start the turn, then ask for its result: Chromium 145 sometimes drops a promise that the test itself waits for
+  // during a memory clean-up ("Promise was collected"), and Playwright reports that as a navigation.
+  const run=async(text,j)=>{
+   await page.evaluate(([text,j])=>{
+    window.turn=null;dmSample=async()=>({j});const before=S.day;
+    dm({kind:'free',text,say:text}).then(()=>{window.turn={exh:H().exh,awake:S.awake,min:S.min,day:S.day-before,slept:S.log.some(e=>e.who==='sys'&&/^Du schläfst\./.test(e.text||''))}},e=>{window.turn={error:String(e)}});
+   },[text,j]);
+   for(let n=0;n<300;n++){const r=await page.evaluate(()=>window.turn);if(r){assert.equal(r.error,undefined);return r}await new Promise(r=>setTimeout(r,50))}
+   assert.fail('the turn did not finish');
+  };
   let s=await setup();assert(s.exh>0,'hero must be exhausted before sleeping');assert.equal(s.ok,true);
   let r=await run('Ich lege mich schlafen.',{narration:'Du legst dich hin.',minuten:480,safe:false,szene:{ort:'Gasse'},options:[]});
   assert.equal(r.slept,true,'free-text sleep must run the real night');assert.equal(r.exh,0);
