@@ -11,6 +11,8 @@ on:
       - 'tests/buecher-fundorte-browser.cjs'
       - 'tests/herbarium-browser.cjs'
       - 'tests/bestiarium-browser.cjs'
+      - 'tests/reisefuehrer-browser.cjs'
+      - 'tests/beilagen-browser.cjs'
       - 'tests/sonderausgaben-browser.cjs'
       - 'integration/squire/book-special-editions.mjs'
       - 'tests/admin-materials-browser.cjs'
@@ -65,6 +67,8 @@ jobs:
           node tests/buecher-fundorte-browser.cjs
           node tests/herbarium-browser.cjs
           node tests/bestiarium-browser.cjs
+          node tests/reisefuehrer-browser.cjs
+          node tests/beilagen-browser.cjs
           node tests/sonderausgaben-browser.cjs
 
       - name: Upload reader visual checks

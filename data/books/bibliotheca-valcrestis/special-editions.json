@@ -146,6 +146,83 @@
       "visibility": "public",
       "bindingStatus": "canonical-location-bound",
       "scenePattern": "garten der jahreszeiten"
+    },
+    {
+      "id": "kir-glaubenslehren",
+      "displayName": "Bibliothek der Glaubenslehren",
+      "worldLocationId": "tempel",
+      "sublocationId": "KIR-023",
+      "accessRuleId": "scene-place",
+      "visibility": "public",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "bibliothek der glaubenslehren",
+      "beilage": true
+    },
+    {
+      "id": "kir-samtener-schleier",
+      "displayName": "Der Samtene Schleier",
+      "worldLocationId": "tempel",
+      "sublocationId": "KIR-002",
+      "accessRuleId": "location-discovery:KIR-002",
+      "visibility": "secret",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "samtene[rn]? schleier",
+      "beilage": true
+    },
+    {
+      "id": "krh-koenigliches-museum",
+      "displayName": "Königliches Museum",
+      "worldLocationId": "kronhuegel",
+      "sublocationId": "KRH-050",
+      "accessRuleId": "scene-place",
+      "visibility": "public",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "königliches museum",
+      "beilage": true
+    },
+    {
+      "id": "ark-turmbibliothek",
+      "displayName": "Turmbibliothek",
+      "worldLocationId": "arkanum",
+      "sublocationId": "ARK-013",
+      "accessRuleId": "scene-place",
+      "visibility": "public",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "turmbibliothek",
+      "beilage": true
+    },
+    {
+      "id": "haf-kartenhaus",
+      "displayName": "Kartenhaus der Kapitäne",
+      "worldLocationId": "hafen",
+      "sublocationId": "HAF-034",
+      "accessRuleId": "scene-place",
+      "visibility": "public",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "kartenhaus",
+      "beilage": true
+    },
+    {
+      "id": "haf-ertrunkener-koenig",
+      "displayName": "Taverne zum Ertrunkenen König",
+      "worldLocationId": "hafen",
+      "sublocationId": "HAF-035",
+      "accessRuleId": "scene-place",
+      "visibility": "public",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "ertrunkenen? könig",
+      "beilage": true
+    },
+    {
+      "id": "tie-archiv-der-alten",
+      "displayName": "Archiv der Alten",
+      "worldLocationId": "tiefe",
+      "sublocationId": "TIE-030",
+      "accessRuleId": "scene-place",
+      "visibility": "restricted",
+      "bindingStatus": "canonical-location-bound",
+      "scenePattern": "archiv der alten",
+      "beilage": true
     }
   ],
   "editions": [
@@ -428,6 +505,297 @@
       "afterword": {
         "title": "Nachwort von fremder Hand – Für das nächste Jahr",
         "text": "*Erde rieselt aus dem Buchrücken. Die letzten Seiten sind zu Tütchen gefaltet, jedes mit einem Halm zugebunden.*\n\nDie Magistra hat recht, ein Garten ist ein Archiv. Sie sagt nur nicht, wer es liest, wenn der Gärtner fort ist.\n\nMein Vorgänger hat mir dieses Beet übergeben, ohne ein Wort. Im ersten Frühjahr kam etwas aus der Erde, das ich nicht gesät hatte. Im zweiten wieder. Erst im dritten habe ich verstanden, dass er mir etwas hinterlassen hat. Er war nur der Meinung, ich solle es selbst merken.\n\nIch habe weniger Geduld als er, und ich schreibe lieber auf, was ich meine.\n\nIn den großen Tüten ist Saat. Säe nicht alles auf einmal, ein Jahr ist manchmal schlecht. In den kleinen sind getrocknete Kräuter, auch zwei Stängel von dem dunklen Kraut, das nur nachts aufgeht. Ich habe drei Nächte neben ihm gesessen, um den richtigen Augenblick zu erwischen, also geh bitte anständig damit um.\n\nIch werde nicht sehen, was du daraus machst. Das macht nichts. Das ist beim Säen immer so.\n\nUnd falls du einmal ein Beet weitergibst: Sag ruhig etwas dazu."
+      }
+    },
+    {
+      "id": "beilage-wege-und-orte-valcrestis.siebte-glocke",
+      "titleId": "book-wege-und-orte-valcrestis.01-kirchenviertel",
+      "name": "Die siebte Glocke – Beilage",
+      "locationId": "kir-glaubenslehren",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "echo",
+          "id": "seherblick"
+        }
+      ],
+      "rumor": "In der Bibliothek der Glaubenslehren sollen drei lose Blätter liegen, auf jedem dieselbe kleine Kerbe.",
+      "titel": "Die siebte Glocke",
+      "file": "texts/beilagen/01_Die_siebte_Glocke.md",
+      "ab18": true,
+      "zielId": "kir-samtener-schleier",
+      "spur": "Die Spur führt in den Samtenen Schleier, er steht jetzt auf deiner Karte. Hinein kommst du nur mit Einladung. Durchsuche dort die Bücher.",
+      "entdeckt": "KIR-002",
+      "raetsel": {
+        "i": "BB-01",
+        "b": "P065",
+        "d": 1,
+        "n": "Die siebte Glocke",
+        "falsch": "Die drei Zeichen bleiben dunkel. Als du die Reihenfolge noch einmal prüfst, klingt irgendwo im Viertel eine Glocke, aber nicht die, die du erwartest. Nichts ist verloren; die Beilage wartet auf einen neuen Versuch.",
+        "st": [
+          {
+            "t": "Drei Zeichen sind übrig: Buch, Schritt und Glocke. Ordne sie so, wie die Randnotizen es verlangen.",
+            "u": "order",
+            "o": [
+              "Buch",
+              "Schritt",
+              "Glocke"
+            ],
+            "a": [
+              "Glocke|Buch|Schritt"
+            ],
+            "s": "Glocke, Buch, Schritt",
+            "h": [
+              "Die Notizen sagen „zuerst“, „danach“ und „zuletzt“. Die Zeichen stehen für die Stunde, den bewahrten Namen und einen Menschen auf dem Weg.",
+              "Die Stunde kommt zuerst, und sie wird von der Glocke angezeigt."
+            ]
+          }
+        ]
+      },
+      "loesung": {
+        "title": "Die Lösung",
+        "text": "Die Folge stimmt: erst Stunde, dann Erinnerung, zuletzt Weg. Die siebte Kerbe ist keine Zahl, die eine Tür öffnet. Sie markiert den Moment, in dem du aufhörst, den sichtbaren Gang mit dem einzigen möglichen Weg zu verwechseln. Jetzt weißt du, welche Pforte gemeint ist: die unscheinbare hinter dem Kreuzgang, die zum Samtenen Schleier. Du kennst den Ort. Eine Einladung hast du damit noch nicht."
+      },
+      "afterword": {
+        "title": "Hinter der siebten Kerbe",
+        "text": "Hinter dem Kreuzgang klingt die Stadt, als läge sie unter einer dicken Decke. Die schlichte Pforte öffnet sich nicht von selbst, man muss willkommen sein. Im kleinen Vorzimmer steht ein Lesepult. Staub liegt auf seiner Platte, bis auf einen Abdruck, der wie eine geöffnete Hand aussieht.\n\nAls du die Beilage aufschlägst, wandert ein schmaler Lichtsaum über die leere Seite. Er hält bei keinem Wort an, sondern bei der Stelle, an der der unbekannte Schreiber die Feder abgesetzt hat. Plötzlich hörst du die siebte Glocke. Sie ist leiser als die übrigen und scheint nicht von einem Turm zu kommen. Der Klang steigt aus dem Pergament selbst auf und füllt den Raum mit Bildern: ein Gesicht, das du nie gesehen hast; ein Name, den du beinahe erinnerst; ein Weg, der sich erst zeigt, wenn du weißt, wo du stehst.\n\nDann ist es still. Das Gesicht verblasst, der Blick bleibt. Du siehst zur Tür und weißt, einen Atemzug bevor sie aufgeht, dass jemand eintreten wird. Und du siehst ihm an, was er lieber für sich behalten hätte.\n\nAuf der Rückseite steht mit anderer Tinte: „Wer die Tür findet, hat noch nicht das Recht, hindurchzugehen.“ Darunter ist die siebte Kerbe zu sehen. Dieses Mal ist sie nicht in das Papier geritzt, sondern mit einem feinen Strich daneben gesetzt. Vielleicht ist das die letzte Notiz des Verfassers. Vielleicht beginnt hier erst die nächste."
+      }
+    },
+    {
+      "id": "beilage-wege-und-orte-valcrestis.fenster-ohne-wappen",
+      "titleId": "book-wege-und-orte-valcrestis.02-kronhuegel",
+      "name": "Das Fenster ohne Wappen – Beilage",
+      "locationId": "krh-koenigliches-museum",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "echo",
+          "id": "inst_nachforschung"
+        }
+      ],
+      "rumor": "Im Königlichen Museum soll jemand eine Beilage zu diesem Band versteckt haben, bei den drei Fenstern der Ostgalerie.",
+      "titel": "Das Fenster ohne Wappen",
+      "file": "texts/beilagen/02_Das_Fenster_ohne_Wappen.md",
+      "raetsel": {
+        "i": "BB-02",
+        "b": "P057",
+        "d": 2,
+        "n": "Das Fenster ohne Wappen",
+        "falsch": "Die Scheibe zeigt nur die Galerie. Du hörst ein leises Klicken, aber das Fach öffnet sich nicht. Der Museumsaufseher räuspert sich; du kannst die Zeichen in Ruhe noch einmal vergleichen.",
+        "st": [
+          {
+            "t": "Drei Zeichnungen, drei Blicke. Ordne sie: zuerst der Blick nach draußen, dann der Blick in den Raum, zuletzt der Blick auf den Betrachter.",
+            "u": "order",
+            "o": [
+              "Handfläche",
+              "Leerer Brunnen",
+              "Innenraum"
+            ],
+            "a": [
+              "Leerer Brunnen|Innenraum|Handfläche"
+            ],
+            "s": "Leerer Brunnen, Innenraum, Handfläche",
+            "h": [
+              "Zwei der Ansichten stehen schon im Museumskatalog: der Platz und der Saal.",
+              "Der Brunnen steht auf dem Platz, also draußen. Die Hand gehört dem, der davorsteht."
+            ]
+          },
+          {
+            "t": "Das dritte Fenster trägt kein Wappen, weil es weder den Platz noch den Saal zeigt. Was ist eine blanke Scheibe, die dir deine eigene Hand zurückgibt? Ein Wort.",
+            "u": "text",
+            "a": [
+              "SPIEGEL",
+              "EINSPIEGEL",
+              "DERSPIEGEL",
+              "SPIEGELBILD"
+            ],
+            "s": "Spiegel",
+            "h": [
+              "Gesucht ist kein Stifter und kein Haus, sondern ein Gegenstand.",
+              "Neben der Nummer steht im Katalog ein kleiner Strich. Er hat denselben Namen wie das, was du suchst: S _ _ _ _ _ L."
+            ]
+          }
+        ]
+      },
+      "loesung": {
+        "title": "Die Lösung",
+        "text": "Der Spiegel ist kein viertes Fenster, sondern die Antwort darauf, warum das dritte keinen Stifternamen trägt. Das Fach liegt hinter der beschrifteten Wandtafel. Es klemmt nicht einmal, und kein Ausstellungsstück wird dafür berührt."
+      },
+      "afterword": {
+        "title": "Das Fach hinter der Wandtafel",
+        "text": "Hinter der Wandtafel ist ein schmales Fach eingelassen. Es ist nicht tief genug für ein Buch und nicht breit genug für eine Schatulle. Darin liegt ein Stück Glas, matt und an den Rändern von dunklem Metall gefasst. Als du es anhebst, zeigt es nicht dein Gesicht. Es zeigt einen Raum, den du gerade verlassen hast, und darin eine Person, die dort nicht stehen kann.\n\nAuf der Rückseite des Rahmens steht: „Der erste Blick misst den Ort. Der zweite sucht, was er verbirgt. Der dritte fragt, wer überhaupt schaut.“ Die Worte sind so klein, dass sie nur unter schrägem Licht sichtbar werden. Für einen Augenblick ordnen sich die bisherigen Museumsnotizen neu: nicht als Liste von Objekten, sondern als Spur der Hand, die sie gesammelt hat. Etwas löst sich zwischen Glas und Holz und geht auf dich über. Es ist keine Stimme. Es ist eher der Gedanke, der dich dazu bringt, eine offensichtliche Antwort noch einmal zu prüfen.\n\nIm Gästebuch ist an der ausradierten Stelle nun ein einziger Satz lesbar: „Ich wollte nicht vergessen werden. Ich wollte nur nicht als Stifterin erinnert werden.“ Die Beilage endet dort. Wer sie geschrieben hat, bleibt ungenannt."
+      }
+    },
+    {
+      "id": "beilage-wege-und-orte-valcrestis.sternenkarte",
+      "titleId": "book-wege-und-orte-valcrestis.03-arkanum",
+      "name": "Die Sternenkarte mit fehlendem Punkt – Beilage",
+      "locationId": "ark-turmbibliothek",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "echo",
+          "id": "runengedaechtnis"
+        }
+      ],
+      "rumor": "In der Turmbibliothek soll zwischen zwei Abhandlungen über Runen eine Sternenkarte liegen, auf der ein Punkt fehlt.",
+      "titel": "Die Sternenkarte mit fehlendem Punkt",
+      "file": "texts/beilagen/03_Die_Sternenkarte_mit_fehlendem_Punkt.md",
+      "raetsel": {
+        "i": "BB-03",
+        "b": "P033",
+        "d": 2,
+        "n": "Die Sternenkarte mit fehlendem Punkt",
+        "falsch": "Ein kurzer Funke läuft über die Linien und verlischt an der freien Mitte. Es passiert nichts weiter. Die Karte ist nicht beschädigt; du kannst die Folge neu legen.",
+        "st": [
+          {
+            "t": "Verbinde die Zeichen der Karte. Beginne beim Wanderer und nimm nur die Punkte, zu denen eine Linie führt. Nicht jeder Punkt gehört dazu.",
+            "u": "seq",
+            "o": [
+              "Stiller Stern",
+              "Ausgang",
+              "Freie Mitte",
+              "Gekerbter Stern",
+              "Wanderer"
+            ],
+            "a": [
+              "Wanderer|Ausgang|Gekerbter Stern"
+            ],
+            "s": "Wanderer, Ausgang, gekerbter Stern",
+            "h": [
+              "Die Karte zeigt mehr Zeichen, als sie braucht. Zwei bleiben unberührt.",
+              "Zum stillen Stern führt keine durchgezogene Linie, und die Mitte soll frei bleiben."
+            ]
+          }
+        ]
+      },
+      "loesung": {
+        "title": "Die Lösung",
+        "text": "Die Karte vervollständigt sich, ohne dass der fehlende Punkt eingesetzt wird. Die Leerstelle ist kein Ziel, sondern der Platz, den das Muster benötigt. An der Rückwand der Turmbibliothek siehst du jetzt eine schmale Lesernische, an der du eben noch vorbeigegangen bist."
+      },
+      "afterword": {
+        "title": "Die Lesernische",
+        "text": "Die Lesernische liegt zwischen zwei hohen Regalen, gerade tief genug, um dort im Stehen zu lesen. An der Rückwand ist ein Kreis aus dunklen Runen eingeritzt. Eine Stelle im Kreis bleibt frei. Als du die Karte danebenhältst, antworten die Zeichen nicht mit Licht, sondern mit einer kaum hörbaren Folge von Tönen: ein Ansatz, eine Pause, ein zweiter Ansatz. In der Mitte steht ein kleiner Stein, der keinen Platz beansprucht und dennoch das Muster zusammenhält.\n\nAuf dem Stein wurde ein kurzer Satz eingraviert: „Der Zaubernde erinnert sich nicht an jede Rune. Er erinnert sich daran, welche Rune fehlen muss.“ Die Töne kommen nicht aus dem Stein, sondern aus der Ordnung der Zeichen. Sie legen sich über alles, was du je an Mustern gelernt hast. Und wo auf der Karte ein Platz frei geblieben ist, da ist nun auch in deinem Gedächtnis einer frei, gerade groß genug für eine Rune mehr.\n\nAm unteren Rand steht: „Wer die Karte ergänzt, hat sie missverstanden.“ Die Schrift ist dieselbe wie auf dem ersten Blatt. Die Leerstelle bleibt frei, auch wenn die Karte wieder zusammengefaltet wird."
+      }
+    },
+    {
+      "id": "beilage-wege-und-orte-valcrestis.karte-bei-ebbe",
+      "titleId": "book-wege-und-orte-valcrestis.07-hafen",
+      "name": "Die Karte, die bei Ebbe endet – Beilage",
+      "locationId": "haf-kartenhaus",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "echo",
+          "id": "schatzsinn"
+        }
+      ],
+      "rumor": "Im Kartenhaus der Kapitäne soll eine Karte liegen, deren Küstenlinie mitten im Hafen abgeschnitten ist.",
+      "titel": "Die Karte, die bei Ebbe endet",
+      "file": "texts/beilagen/07_Die_Karte_die_bei_Ebbe_endet.md",
+      "zielId": "haf-ertrunkener-koenig",
+      "spur": "Die Spur führt zur Taverne zum Ertrunkenen König im Hafen. Nimm die Karte mit und durchsuche dort die Schriften.",
+      "raetsel": {
+        "i": "BB-07",
+        "b": "P047",
+        "d": 2,
+        "n": "Die Karte, die bei Ebbe endet",
+        "falsch": "Die Linie endet wieder an der Schnittkante. Ein dünner Tropfen läuft über das Pergament, obwohl es trocken ist. Du kannst die drei Tidenzeichen erneut ordnen; der Hafenfund bleibt unberührt.",
+        "st": [
+          {
+            "t": "Ordne die drei Zeichen vom Kartenrand danach, was mit dem Wasser geschieht: erst steht es hoch, dann fällt es, dann ruht es.",
+            "u": "order",
+            "o": [
+              "Leerer Anker",
+              "Voller Kreis",
+              "Offene Mondsichel"
+            ],
+            "a": [
+              "Voller Kreis|Offene Mondsichel|Leerer Anker"
+            ],
+            "s": "Voller Kreis, offene Mondsichel, leerer Anker",
+            "h": [
+              "Die Zeichen sind keine Uhrzeiten. Lies „Ankunft“, „Wasser fällt“ und „Warten“ als Zustände.",
+              "Der leere Anker steht für das Ende der Bewegung."
+            ]
+          }
+        ]
+      },
+      "loesung": {
+        "title": "Die Lösung",
+        "text": "Die Route ist keine Abfolge von Straßen, sondern von Wasserständen. Die abgeschnittene Linie wird nicht auf der Karte ergänzt; sie wird zu einem Hinweis auf den richtigen Zeitpunkt. Wenn das Wasser ruht, gibt der Hafen bei der Taverne zum Ertrunkenen König etwas frei."
+      },
+      "afterword": {
+        "title": "Unter der losen Planke",
+        "text": "Bei der Taverne zum Ertrunkenen König liegt die Messingdose unter einer losen Planke. Sie ist trocken, obwohl Salz auf ihrem Rand kristallisiert ist. Der Deckel zeigt eine Küstenlinie, die Valcrest nicht kennt, und drei kleine Marken, die zu den Tidenzeichen der Beilage passen. Im Inneren liegt kein Gold. Stattdessen ruht dort ein winziger Splitter aus dunklem Glas, in dem sich Wellen bewegen, obwohl der Raum still ist.\n\nAls du die Dose öffnest, riecht die Luft für einen Atemzug nach Tang und kaltem Eisen. Die Tidenzeichen auf der Karte verblassen, aber die Route bleibt im Kopf. Der Kapitän hat den letzten Weg nicht abgeschnitten, um den Schatz vor allen zu verstecken. Er wollte verhindern, dass jemand glaubt, eine Karte könne für ihn entscheiden, ob er sucht, wartet oder weitergeht.\n\nDu merkst es erst auf dem Rückweg. Dein Blick bleibt an losen Brettern hängen, an einem Kasten, der etwas zu schwer steht, an einer Naht, die jemand nachträglich geschlossen hat. Nicht hinter jeder liegt etwas. Aber öfter als früher.\n\nAuf der Dose steht: „Der Schatz war nie die Linie. Es war die Geduld, nicht vor dem Wasser anzukommen.“ Die Karte bleibt abgeschnitten. Ihre letzte Kante gehört dem nächsten Reisenden."
+      }
+    },
+    {
+      "id": "beilage-wege-und-orte-valcrestis.schicht",
+      "titleId": "book-wege-und-orte-valcrestis.10-tiefe",
+      "name": "Die Schicht unter der Schicht – Beilage",
+      "locationId": "tie-archiv-der-alten",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "echo",
+          "id": "inst_geschichte"
+        }
+      ],
+      "rumor": "Im Archiv der Alten sollen vier Schriftstücke falsch einsortiert sein. Jemand hat eine Berichtigung dazugelegt.",
+      "titel": "Die Schicht unter der Schicht",
+      "file": "texts/beilagen/10_Die_Schicht_unter_der_Schicht.md",
+      "raetsel": {
+        "i": "BB-10",
+        "b": "P003",
+        "d": 3,
+        "n": "Die Schicht unter der Schicht",
+        "falsch": "Die Katalognummern scheinen kurz zu tanzen, dann stehen sie wieder still. Kein Blatt wird beschädigt und kein Fach verriegelt. Die Reihenfolge stimmt noch nicht; lies die Abhängigkeiten der Texte, statt dich auf ihre Regalnummern zu verlassen.",
+        "st": [
+          {
+            "t": "Ordne die vier Schriftstücke nach der Reihenfolge ihrer Stimmen, die älteste zuerst.",
+            "u": "order",
+            "o": [
+              "Abschrift",
+              "Bericht über die Tür",
+              "Brief ohne Datum",
+              "Verzeichnis der Nachtwache"
+            ],
+            "a": [
+              "Brief ohne Datum|Bericht über die Tür|Verzeichnis der Nachtwache|Abschrift"
+            ],
+            "s": "Brief, Bericht, Verzeichnis, Abschrift",
+            "h": [
+              "Der älteste Satz fragt, der zweite antwortet mit einer Tat, der dritte zählt den Preis, der letzte bewahrt die Antwort.",
+              "Der Brief fragt nach dem Schlüssel. Die Abschrift zitiert den Bericht, also ist sie jünger."
+            ]
+          },
+          {
+            "t": "Lies die unterstrichenen Anfänge der letzten Zeilen in dieser Reihenfolge. Welche Anweisung ergibt sich?",
+            "u": "text",
+            "a": [
+              "FRAGNACHDERLEERENSCHICHT",
+              "NACHDERLEERENSCHICHT",
+              "DERLEERENSCHICHT",
+              "LEERENSCHICHT",
+              "LEERESCHICHT",
+              "DIELEERESCHICHT"
+            ],
+            "s": "Frag nach der leeren Schicht",
+            "h": [
+              "Die vier letzten Zeilen stehen im Kapitel „Die letzten Zeilen“. Nur die fett geschriebenen Wörter zählen.",
+              "Es beginnt mit „Frag nach der …“."
+            ]
+          }
+        ]
+      },
+      "loesung": {
+        "title": "Die Lösung",
+        "text": "Die leere Schicht ist kein fehlendes Regal. Sie ist eine unbeschriebene Lage zwischen zwei Rückwänden, in der die Archivarin Platz für Texte ließ, die noch keiner Ordnung angehörten. Du klopfst die Rückwand ab, bis eine Stelle anders klingt."
+      },
+      "afterword": {
+        "title": "Die leere Schicht",
+        "text": "Hinter der Rückwand liegen keine verlorenen Bücher, sondern ihre Schatten: Einbandabdrücke im Staub, leere Bänder und ein Abdruck von Tinte, die nie trocknete. In der Mitte steht eine Schale aus schwarzem Glas. Vier Papierstreifen liegen darum, jeder mit einem einzigen Wort beschrieben: Frage, Tat, Preis, Erinnerung. Die Wörter sind in derselben Reihenfolge angeordnet, die du aus den Archivstücken gewonnen hast.\n\nAls du den letzten Streifen berührst, erscheint unter dem Glas eine zusätzliche Schriftlage. Sie trägt keinen Titel. Dort steht nur, dass Geschichte nicht aus der Reihenfolge der Ablage besteht, sondern aus den Verbindungen zwischen den Stimmen. Der Nachklang in der Schale ist leise, doch er macht die Stille schwerer. Als er verhallt, bleibt dir der Sinn dafür, welche Stimme eine andere voraussetzt und welche erst später dazukam. Neben der Schale liest du: „Was ausgelöscht wurde, ist nicht immer vernichtet. Manches wartet nur auf eine richtige Frage.“\n\nAuf dem letzten Papierstreifen steht: „Wenn du alles geordnet hast, lass eine Stelle frei. Jede Chronik braucht Raum für das, was noch geschieht.“ Die Archivarin hat kein Zeichen darunter gesetzt. Vielleicht war gerade das ihr Siegel."
       }
     }
   ],
