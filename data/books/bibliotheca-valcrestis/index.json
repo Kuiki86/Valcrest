@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "status": "published",
-  "count": 51,
+  "count": 53,
   "books": [
     {
       "id": "book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",
@@ -440,6 +440,20 @@
       "file": "texts/wege-und-orte-valcrestis/10_Tiefe.md",
       "pageCount": 11,
       "art": "assets/books/bibliotheca/50.jpg"
+    },
+    {
+      "id": "book-gilden-handwerk-valcrestis.01-die-gilden-valcrestis",
+      "title": "Die Gilden Valcrestis – Rang, Ruf und Zugehörigkeit",
+      "series": "gilden-handwerk-valcrestis",
+      "file": "texts/gilden-handwerk-valcrestis/01_Die_Gilden_Valcrestis.md",
+      "pageCount": 11
+    },
+    {
+      "id": "book-gilden-handwerk-valcrestis.02-zeichen-der-meister",
+      "title": "Zeichen der Meister – Handwerk, Lehrjahre und Werkstätten",
+      "series": "gilden-handwerk-valcrestis",
+      "file": "texts/gilden-handwerk-valcrestis/02_Zeichen_der_Meister.md",
+      "pageCount": 10
     }
   ]
 }
