@@ -22,7 +22,7 @@ assert.match(action,/priceOf\(it\)!==Number\(ds\.price\)/,'stale price gate');
 assert.match(action,/H\(\)\.cu<priceOf\(it\)/,'funds gate');
 assert.match(action,/S\.loc!==purchaseLoc\|\|!vcTradeOpen\(\)/,'revalidate location and merchant inside tx');
 
-const run=new Function('ds','state','globalThis','vcTradeOpen','txUI','shopStock','S','IT','priceOf','H','toast','modal','shopModal','save','render','itemName','vcBagBonus','vcBagSlots','vcBagEquip','rc39OfferBought',
+const run=new Function('ds','state','globalThis','vcTradeOpen','txUI','shopStock','S','IT','priceOf','H','toast','modal','shopModal','save','render','itemName','vcBagBonus','vcBagSlots','vcBagEquip','autoPlace','rc39OfferBought',
  "switch('buy'){"+action+"}");
 // No mocked purchase implementation: run executes the actual production switch case.
 let count=0;
@@ -42,7 +42,7 @@ function test(name,options,expected){
  let pending=null,open=opt.tradeOpen;const offerBought=[];
  const txUI=(key,identity,cb)=>{transactions++;if(opt.delay)pending=cb;else cb()};
  run(ds,{},globals,()=>open,txUI,()=>stock,S,IT,x=>x.price,()=>hero,
-  x=>notifications.push(x),()=>{modalCount++},()=>'',()=>{saves++},()=>{renders++},x=>x.def,bagBonus,()=>slots,x=>{slots.push(x);return true},x=>offerBought.push(x));
+  x=>notifications.push(x),()=>{modalCount++},()=>'',()=>{saves++},()=>{renders++},x=>x.def,bagBonus,()=>slots,x=>{slots.push(x);return true},x=>{if(bagBonus(x))slots.push(x);else x.placed=true;return true},x=>offerBought.push(x));
  if(pending){if(opt.moveLocation)S.loc='different-market';if(opt.closeDuringTx)open=false;pending()}
  const bought=items.length===1;
  assert.equal(bought,expected,name+' acquisition result');
