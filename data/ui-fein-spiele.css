@@ -1,0 +1,56 @@
+/* The fine dress for the games of skill: the same gold, the same crystal, one quiet set of colours for "good", "watch out" and "now".
+   Loaded with ui-fein.css; the games read the colours, their rules and pictures stay as they are. */
+html[data-kleid=fein]{--sp-gut:#6fcdbb;--sp-acht:#e4cc98;--sp-not:#e07f5c;--sp-zeit:#8fe6ee;--sp-teil:#0a1d21c7}
+html[data-kleid=fein]:not(#x#y#z#w) #modal #mbox:has(.vta){max-height:min(95dvh,860px)!important;padding-bottom:10px!important}
+html[data-kleid=fein]:not(#x#y#z#w) #mbox:has(.vta) .vc-mhead{padding-bottom:4px!important;margin-bottom:2px!important}
+html[data-kleid=fein]:not(#x#y#z#w) #mbox:has(.vta) h2{font-size:clamp(17px,5.35vw,24px)!important;line-height:1.2!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vta{gap:9px}
+html[data-kleid=fein]:not(#x#y#z#w) .vta .vta-kopf{order:-1;margin-top:-2px}
+html[data-kleid=fein]:not(#x#y#z#w) .vta>p{font-size:15px;line-height:1.42}
+/* two steps: a crystal for the one at hand, an empty setting for the other, a hairline between */
+html[data-kleid=fein]:not(#x#y#z#w) .vta-schritte{align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-schritte li{flex:none;gap:5px;padding:0;border:0;border-radius:0;background:none;color:#93a8a3;font-size:clamp(9.8px,3.3vw,14px);white-space:nowrap}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-schritte li:first-child::after{content:none}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-schritte li b{width:14px;height:18px;border-radius:0;font-size:0;background:var(--leer) center/contain no-repeat}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-schritte li[aria-current]{background:none;color:#f0dfb6}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-schritte li[aria-current] b{background:var(--raute) center/contain no-repeat}
+/* the field: one hairline of gold */
+html[data-kleid=fein]:not(#x#y#z#w) .vta-feld{width:min(100%,56dvh,480px);border-radius:7px;box-shadow:0 10px 24px #0009;transition:filter .3s}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-feld::before{content:""!important;display:block!important;position:absolute;inset:-4px;z-index:4;pointer-events:none;border:1px solid transparent;border-image:var(--mulde) 58/16px stretch}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-feld::after{border-radius:7px;z-index:3;box-shadow:inset 0 0 64px 10px #5f171d;transition:opacity .35s}
+html[data-kleid=fein]:not(#x#y#z#w) .vta[data-vta-state=erwischt] .vta-feld::after{opacity:.9}
+html[data-kleid=fein]:not(#x#y#z#w) .vta[data-vta-state=erwischt] :is(.vta-p,.vta-g,.vta-e){filter:saturate(.55) brightness(.62)!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vta[data-vta-state=fertig] .vta-feld::after{opacity:1;box-shadow:inset 0 0 34px 0 #3fa9a599}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-feld.lupe{box-shadow:0 0 0 1px #8fe6ee,0 0 26px #3fa9b8}
+/* eye and hourglass sit in the rendered gold ring */
+html[data-kleid=fein]:not(#x#y#z#w) .vta-uhr{color:#f3e6c6;line-height:1.2;z-index:2}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-uhr svg{width:66%;background:var(--ring) center/112% no-repeat;margin-bottom:0}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-uhr .fass{stroke:none}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-uhr .fass:first-child{r:14.6px;fill:#071a1ee6}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-uhr :is(.ar,.zr){r:16.4px;stroke-width:2;filter:drop-shadow(0 0 1.5px currentColor)}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-uhr :is(b,span){margin:0;padding:1px 0;border-radius:0;background:none;white-space:nowrap}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-uhr{top:3.4%}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-uhr::after{content:""!important;display:block!important;position:absolute;z-index:-1;left:-10%;right:-10%;bottom:-8px;height:48px;background:radial-gradient(closest-side,#061418f0 40%,#06141800)}
+/* hold: the same button as everywhere */
+html[data-kleid=fein]:not(#x#y#z#w) .vta .vta-h span{bottom:4%;padding:11px 24px;border:1px solid transparent;border-image:var(--haupt) 82 fill/22px/4px stretch;border-radius:9px;background:none;color:#fffaf0;font-weight:600}
+/* inside: a fine line of light runs back, a crystal at its tip */
+html[data-kleid=fein]:not(#x#y#z#w) .vta-nut{stroke:#04100fd0;stroke-width:1.9}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-ring{stroke-width:1.15;filter:drop-shadow(0 0 1.2px currentColor)}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-rot{stroke:var(--sp-not);stroke-width:1.15}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-spitze{display:block;position:absolute;z-index:4;width:17px;height:21px;margin:-10.5px 0 0 -8.5px;background:var(--raute) center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 0 5px #5fe0e6aa)}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-p b{font:600 1.4rem Cinzel,Georgia,serif;color:#e4cc98}
+html[data-kleid=fein]:not(#x#y#z#w) .vta .vta-p[aria-current=true] .vta-f{background:#e4cc9880}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-f{-webkit-mask:radial-gradient(closest-side,#0000 88%,#000 90%);mask:radial-gradient(closest-side,#0000 88%,#000 90%)}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-m{width:30%;z-index:4;color:#f6ead0;line-height:1.15}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-m b{font:600 1.5rem Cinzel,Georgia,serif;white-space:nowrap}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-m .small{display:block;font-size:11.5px}
+html[data-kleid=fein]:not(#x#y#z#w) .vta[data-vta-state=erwischt] .vta-m b{color:#ffd6bd;font-size:1.2rem;margin-inline:-30px}
+/* the window keeps its height while the hand is in the pouch */
+html[data-kleid=fein]:not(#x#y#z#w) .vta .vta-info{min-height:4.26em}
+html[data-kleid=fein]:not(#x#y#z#w) .vta .row{min-height:50px;gap:12px;flex-wrap:nowrap;align-items:center}
+html[data-kleid=fein]:not(#x#y#z#w) .vta .row button{flex:1 1 0;min-width:0;padding:9px 6px!important;font-size:clamp(13px,3.9vw,16px)!important;white-space:nowrap;margin:0!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vta .row button:is([data-vta=nochmal],[data-vta=zeit],[data-vta=zurueck]:only-child:not(.ghost)):not(.opt):not(.vc-mx):not(.tut-x){--k:var(--haupt)!important;border:1px solid transparent!important;border-image:var(--haupt) 82 fill/22px/4px stretch!important;color:#fffaf0!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vta .row button[data-vta=nochmal]~button:not(.opt):not(.vc-mx):not(.tut-x){border:1px solid transparent!important;border-image:var(--schlicht) 34 fill/10px/4px stretch!important;color:#d9d2bd!important}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-m::before{content:""!important;display:block!important;position:absolute;z-index:-1;inset:-14px;background:radial-gradient(closest-side,#1a0d08c9 35%,#1a0d0800)}
+@media(max-width:350px){html[data-kleid=fein]:not(#x#y#z#w) .vta-schritte{gap:3px}html[data-kleid=fein]:not(#x#y#z#w) .vta-schritte li{gap:3px}html[data-kleid=fein]:not(#x#y#z#w) .vta-schritte li b{width:11px;height:14px}}
+@media(max-height:620px){html[data-kleid=fein]:not(#x#y#z#w) .vta-feld{width:min(100%,35dvh)}html[data-kleid=fein]:not(#x#y#z#w) .vta .vta-kopf{display:none}html[data-kleid=fein]:not(#x#y#z#w) .vta-uhr{font-size:10px}}

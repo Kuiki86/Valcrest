@@ -29,6 +29,7 @@ on:
       - 'tests/kurze-texte-browser.cjs'
       - 'data/ui-fein.css'
       - 'data/ui-fein-rucksack.css'
+      - 'data/ui-fein-spiele.css'
       - 'assets/ui_v3/ruck_armbrust.webp'
       - 'data/rc11-rules.js'
       - 'data/app/**'
