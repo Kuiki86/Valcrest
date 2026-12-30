@@ -66,7 +66,7 @@ test('Obscura-Termin, Monatswurf persistent, Claim greift',()=>{
  api.rc11Claims().i['IX-F05']='quest:M04:sicherheitsrat';assert.ok(!api.obscuraModal().includes(R.get('IX-F05').name),'beanspruchter Gegenstand nicht mehr angeboten');
 });
 test('Host-Verdrahtung: Belohnung nur im einmaligen Abschlusszweig, Läden filtern Altbestand',()=>{
- assert.ok(host.includes("if(!x.rw){x.rw=1;sqReward(e.r,ch,q.n);try{rc11QuestOffer(id,key,ch)}catch(_){}}"));
+ assert.ok(/if\(!x\.rw\)\{x\.rw=1;sqReward\(e\.r[^;]*,ch,q\.n\);try\{rc11QuestOffer\(id,key,ch\)\}catch\(_\)\{\}\}/.test(host));
  assert.ok(/if\(S\.shops\[d\]\.some\(it=>rc11Excl\(it\.def\)\)\)/.test(host));
  assert.ok(host.includes("case 'obscuraBuy':")&&host.includes("case 'rc11Pick':"));
 });

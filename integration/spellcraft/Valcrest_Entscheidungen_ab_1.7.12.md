@@ -3040,3 +3040,30 @@ Test: `magier-restpunkte-browser.cjs`.
 - Unter der Stadt öffnet sich das Fenster der Tiefe beim Wechsel auf die Ebene; ein weiterer Tipp auf denselben Ebenenknopf schließt und öffnet es.
 
 Test: `karte-erkundung-admin-browser` (320 × 568, Handy hoch und quer, iPad quer, drei Scrollstellungen).
+
+## 223 · Funde aus 50 Zügen als Magier, mehr EP, Akt 2 ohne Stufengrenze (30.12.2026, vom Autor um 14:56 und 14:57 beauftragt)
+
+- **Akt 2** beginnt für alle drei Herkünfte, sobald Akt 1 abgeschlossen ist. Akt 3 bleibt ab Stufe 15. Die alte Merkzeile „beginnt, sobald der Held Stufe 8 erreicht hat“ verschwindet aus Spielständen.
+- **EP zählen jetzt als Anteil der laufenden Stufe**, die alten festen Werte bleiben die Untergrenze:
+
+| Wofür | Anteil | Stufe 2 | Stufe 5 | Stufe 10 |
+|---|---|---|---|---|
+| normaler Gegner (Elite vierfach, Boss zwölffach) | 5 % | 52 (vorher 25) | 272 (40) | 946 (65) |
+| gewonnenes Duell, Übungs- und Arenakampf | 3 % | 31 (20) | 163 (20) | 568 (20) |
+| Auftrag der Geschichte erfüllt | 12 % | 125 (0) | 652 (0) | 2.271 (0) |
+| Auftrag vom Aushang | 10 % | 105 (40) | 544 (70) | 1.893 (120) |
+| Ereignis abgeschlossen, zusätzlich zur alten Belohnung | 20 % | 209 | 1.087 | 3.786 |
+| Nebengeschichte, bestes Ende (andere im alten Verhältnis) | 25 % | 261 | 1.359 | 4.732 |
+| Wendepunkt der Hauptgeschichte | 10 % | 105 (50) | 544 (80) | 1.893 (130) |
+| Turniersieg | 15 % | 157 (150) | 815 (150) | 2.839 (150) |
+
+- **Schlafen:** „Ich gehe zum Schlafsaal und lege mich schlafen“ gilt vom ganzen eigenen Bezirk aus; der Held wacht dort auf. Der eigene Schlafsaal ist immer ein Schlafplatz, auch ohne Meldung des Erzählers. Nicht aus einer Zelle, nicht im Saal eines anderen Hauses.
+- **Gesicht zur Rede:** Es zählt, wer laut Text spricht („…“, sagt Vela), auch bei „er“ und „sie“. Spricht jemand Unbekanntes oder der Held, bleibt der Absatz ohne Gesicht. „Ein Funke“ oder der Zauber Funke meinen nicht mehr Joran Funke.
+- **Erste Begegnung:** Notiz und Erinnerung bleiben auch bei Figuren erhalten, die in dieser Antwort erst dazukommen. Früheres Wissen bekommen weiterhin nur Anwesende.
+- **Gekauftes** liegt gleich im Rucksack. Ohne Platz sagt das Spiel, dass es auf dem Boden liegt.
+- **Tiere** (Ratten, Wölfe, Spinnen …) tragen kein Geld und als normale Gegner keine Ausrüstung. Material und EP bleiben.
+- **Talente** zeigen ihre Wirkung. Ein Tipp öffnet ein Fenster, erst „Lernen“ kostet den Punkt.
+
+Selbst festgelegt (bitte prüfen): alle Anteile. Gegner zählen höchstens zwei Stufen über dem Helden. Ohne zusätzliche EP: gescheiterte, verpasste, abgelehnte oder geflohene Ereignisse und Aufträge, die in derselben Antwort entstehen und enden.
+
+Test: `magier-lauf-browser.cjs`.

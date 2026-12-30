@@ -21,7 +21,7 @@ const bestechPreis=()=>alive().reduce((a,e)=>a+(40+30*e.L)*(istWache(e)?2:1)*(e.
 const BESTECH_WACHE=35; // so viele von hundert Streifen nehmen Geld an
 function bestechen(){const c=C(),h=H();if(!bestechlich(c)||c.bestochen)return false;const al=alive(),preis=bestechPreis();if(h.cu<preis){toast('Dafür reicht dein Geld nicht.');return false}c.bestochen=1;
  if(al.some(istWache)&&!npcProz(BESTECH_WACHE)){S.wanted=clamp((S.wanted||0)+10,0,100);clog('„Du willst die Wache kaufen?“ Sie nehmen dein Geld nicht. Fahndung +10.');return true}
- const r=check('Überzeugen','CHA',10+Math.floor(Math.max(...al.map(e=>e.L))/2)),n=r.ok?Math.round(preis*.7):preis;h.cu-=n;const names=al.map(e=>e.name).join(', '),xp=Math.round(al.reduce((a,e)=>a+(15+e.L*5)*(e.tier==='elite'?4:1),0)*.25);
+ const r=check('Überzeugen','CHA',10+Math.floor(Math.max(...al.map(e=>e.L))/2)),n=r.ok?Math.round(preis*.7):preis;h.cu-=n;const names=al.map(e=>e.name).join(', '),xp=Math.round(al.reduce((a,e)=>a+epGegner(e),0)*.25);
  gCombat2Remember(c);krEnd(c);shEnd(c);S.combat=null;const chips=[];S.log.push({who:'sys',text:`Bestochen: ${names} nehmen ${fm(n)} und ziehen ab. Überzeugen: ${r.txt}${r.ok?', du handelst den Preis herunter':''}.`,chips});gainXP(xp,chips);save();dm({kind:'parley',combatFinale:gCombat2Finale(c),text:`${names} (der Held hat sie mit ${fm(n)} bestochen, sie nehmen das Geld und ziehen ab)`});return'fled'}
 
 /* ---- Hextech-Pistolen werden heiß ---- */

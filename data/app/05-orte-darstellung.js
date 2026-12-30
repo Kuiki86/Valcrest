@@ -709,13 +709,34 @@ function spkNames(skip){
  SPKX={key,names};
  return names;
 }
-function spkHits(p,names){const bare=p.replace(/„[^“]*“|‚[^‘]*‘/g,m=>' '.repeat(m.length)),hits=[];
- for(const [n,keys] of names)for(const k of keys){let i=bare.indexOf(k);while(i>=0){if(!/\p{L}/u.test(bare[i-1]||' ')&&!/\p{L}/u.test(bare[i+k.length]||' '))hits.push([i,n]);i=bare.indexOf(k,i+1)}}
- return hits}
-// Sprecher: nächstgenannte Figur außerhalb der Zitate; ohne Namen im Absatz nur, wenn der Absatz davor genau eine Figur nennt.
-function spkOf(p,names,prev){if(!/[„‚]/.test(p))return null;const q=p.search(/[„‚]/),hits=spkHits(p,names);
- if(hits.length){let best=null,bd=1e9;for(const [i,n] of hits){const d=Math.abs(i-q);if(d<bd){bd=d;best=n}}return best}
- if(prev){const ph=new Set(spkHits(prev,names).map(h=>h[1]));if(ph.size===1)return[...ph][0]}return null}
+const spkBare=p=>p.replace(/„[^“]*“|‚[^‘]*‘/g,m=>'\u0002'.repeat(m.length));
+/* Nachnamen, die auch gewöhnliche Wörter sind: „ein Funke“, „der kleine Funke“ oder der Zauber Funke meinen nicht Joran Funke. */
+const SPK_ARTIKEL=/(?:^|[^\p{L}])(?:ein|der|die|das|den|dem|des|dein|sein|ihr|mein|unser|kein|jed|dies|zum|zur|beim|vom|im|am)\p{Ll}{0,2}\s+(?:\p{Ll}+\s+)?$/u;
+function spkWort(bare,i,n,k){if(k===n||n.startsWith(k+' '))return false;if(SPK_ARTIKEL.test(bare.slice(0,i)))return true;return typeof CORES==='object'&&Object.values(CORES).some(c=>c&&c.n===k)&&!/(?:(?:Herr|Frau|Fräulein|Magister|Magistra|Meister|Meisterin)|\u0002,?\s*\p{Ll}+)\s+$/u.test(bare.slice(0,i))}
+function spkHits(p,names){const bare=spkBare(p),hits=[];
+ for(const [n,keys] of names)for(const k of keys){let i=bare.indexOf(k);while(i>=0){if(!/\p{L}/u.test(bare[i-1]||' ')&&!/\p{L}/u.test(bare[i+k.length]||' ')&&!spkWort(bare,i,n,k))hits.push([i,n]);i=bare.indexOf(k,i+1)}}
+ return hits.sort((a,b)=>a[0]-b[0])}
+const spkPasst=(n,er)=>{const g=S.npcs?.[n]?.g;return!g||g===(er?'m':'w')};
+/* Wen „er“ oder „sie“ meint: die letzte passende Figur davor. Sätze, die selbst mit Er/Sie beginnen, nennen darin andere („Er sieht Aurel“). */
+function spkBezug(bare,hits,bis,er){let best=null;for(const [i,n] of hits){if(i>=bis||!spkPasst(n,er))continue;const satz=bare.slice(0,i).split(/[.!?…:\u0002]\s*/).pop();if(new RegExp('^\\s*'+(er?'Er':'Sie')+'\\s').test(satz))continue;best=n}return best}
+/* Sprecher der ersten Rede im Absatz, die nicht vom Helden kommt. Belege der Reihe nach: Redebegleitsatz („…“, sagt Selene), Satz davor, Satz danach. Ist der Sprecher ausdrücklich jemand anderes, bleibt der Absatz ohne Gesicht. */
+function spkOf(p,names,prev){const bare=spkBare(p),hits=spkHits(p,names),Q=[...bare.matchAll(/\u0002+/g)];if(!Q.length)return null;
+ const vor=er=>{if(!prev)return null;const l=[...new Set(spkHits(prev,names).map(h=>h[1]))].filter(n=>spkPasst(n,er));return l.length===1?l[0]:null};
+ for(const q of Q){const a=q.index,e=a+q[0].length,nach=bare.slice(e),satz=nach.match(/^[^.!?…\u0002]*/)[0],bg=satz.match(/^\s*,?\s*(\p{Ll}+)\s+(?:sich\s+|dir\s+|euch\s+)?(\p{L}+)/u);
+  if(bg){if(/^(du|ihr)$/.test(bg[2]))continue;
+   if(/^(er|sie)$/.test(bg[2])){const er=bg[2]==='er';return spkBezug(bare,hits,a,er)||(hits.some(h=>h[0]<a&&spkPasst(h[1],er))?null:vor(er))}
+   const h=hits.find(x=>x[0]>=e&&x[0]<e+satz.length);
+   if(/^(der|die|das|ein|eine|jemand|niemand|jeder|alle)$/.test(bg[2])){const w=h&&bare.slice(e,h[0]).slice(satz.indexOf(bg[2])+bg[2].length).trim();return h&&w.split(/\s+/).filter(Boolean).length<=1&&!/\b(zu|an|neben|hinter|vor)$/.test(w)?h[1]:null}
+   if(h)return h[1]}
+  const davor=bare.slice(0,a).trimEnd(),sv=davor.split(/(?<=[.!?…\u0002])\s+/).pop()||'',s0=davor.length-sv.length,pr=sv.match(/^(Er|Sie)\s/);
+  if(sv&&!/^\u0002/.test(sv)){if(/^(Du|Ihr)\s[^.]*:$/.test(sv))continue;
+   if(pr)return spkBezug(bare,hits,s0,pr[1]==='Er')||(hits.some(h=>h[0]<s0)?null:vor(pr[1]==='Er'));
+   const h=hits.find(x=>x[0]>=s0&&x[0]<a);if(h)return h[1];
+   if(hits.some(x=>x[0]<a))return hits.filter(x=>x[0]<a).pop()[1]}
+  const hn=hits.find(x=>x[0]>=e);if(hn&&!davor)return hn[1];
+  if(!hits.length&&prev){const ph=new Set(spkHits(prev,names).map(h=>h[1]));if(ph.size===1)return[...ph][0]}
+  return null}
+ return null}
 function fmtDm(t,skip){const names=spkNames(skip),shown=new Set();const ps=String(t).split(/\n{2,}/);return ps.map((p,ix)=>{const h=fmt(p);const n=spkOf(p,names,ps[ix-1]);if(!n||shown.has(n))return h;const u=portraitUrl(n);if(!u)return h;shown.add(n);
  return h.replace(/^<p(\s[^>]*)?>/,m=>m.replace(/>$/,' data-spk="'+esc(n)+'">')+`<span class="spk-por" role="img" aria-label="${esc(n)} spricht" style="background-image:url('${u}')"></span>`)}).join('')}
 function avatar(n,sz=40){const v=S.npcs[n]||{rel:0};let hs=0;for(const ch of n)hs=(hs*31+ch.charCodeAt(0))>>>0;const hue=hs%360;const ini=n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();const ring=v.rom?'#ff8fb1':v.rel<0?'var(--blood)':v.rel>=40?'var(--gold)':'var(--hex)';const pu=portraitUrl(n);if(pu)return`<span class="av${S.combat?'':' avzoom'}" ${S.combat?'':`data-a="avZoom" data-n="${esc(n)}" title="Porträt vergrößern"`} style="width:${sz}px;height:${sz}px;background:center/cover url('${pu}');box-shadow:0 0 0 2px ${ring}"></span>`;return`<span class="av" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.38)}px;background:linear-gradient(135deg,hsl(${hue} 45% 32%),hsl(${(hue+40)%360} 50% 18%));box-shadow:0 0 0 2px ${ring}">${esc(ini)}</span>`}
@@ -726,15 +747,15 @@ function talkModal(){const rec=(S.recentNpcs||[]).filter(n=>S.npcs[n]);const res
 const ARCS={
  novize:{t:'Das verbotene Buch',acts:[
   {n:'Die Schatzsuche',goal:'Eine unbekannte Macht kontrolliert Menschen an der Akademie. Eine Schatzsuche voller Rätsel um ein verbotenes Buch beginnt – doch ein Drahtzieher ist schneller.',lvl:1,beats:[['n1a','Menschen an der Akademie handeln wie fremdgesteuert (Techniker, Runenmeister, Bedienstete)'],['n1b','Ein erster Hinweis auf ein verbotenes Buch – die Schatzsuche beginnt'],['n1c','Rätsel und Mysterien in den Tiefen der Akademie, gebaut auf echten Naturgesetzen'],['n1d','In letzter Minute entkommt der unbekannte Drahtzieher mit dem Buch']]},
-  {n:'Ausgrabungen und Salzwasser',goal:'Die Ausbildung wird ernst: Ausgrabungen, Unfälle, Zufälle, Streit mit der Gilde der Macht, eine Seereise mit Piraten – und am Ende Niewinter.',lvl:8,beats:[['n2a','Der Held betreut magische Ausgrabungen; Unfälle und merkwürdige Zufälle häufen sich'],['n2b','Konflikt mit der Gilde der Macht'],['n2c','Seereise mit Seeleuten und ein Piratenabenteuer; kontrollierte Menschen, beobachtet von den Grauen Kapuzen'],['n2d','Die Ausgrabung in Niewinter: Untote und Abscheulichkeiten, der Fund einer uralten Tafel']]},
+  {n:'Ausgrabungen und Salzwasser',goal:'Die Ausbildung wird ernst: Ausgrabungen, Unfälle, Zufälle, Streit mit der Gilde der Macht, eine Seereise mit Piraten – und am Ende Niewinter.',lvl:1,beats:[['n2a','Der Held betreut magische Ausgrabungen; Unfälle und merkwürdige Zufälle häufen sich'],['n2b','Konflikt mit der Gilde der Macht'],['n2c','Seereise mit Seeleuten und ein Piratenabenteuer; kontrollierte Menschen, beobachtet von den Grauen Kapuzen'],['n2d','Die Ausgrabung in Niewinter: Untote und Abscheulichkeiten, der Fund einer uralten Tafel']]},
   {n:'Heimkehr',goal:'In Valcrest tobt ein Bürgerkrieg. Der Held muss sich dreiteilen: die Stadt schützen, die Ausbildung abschließen und die Tafel entschlüsseln.',lvl:15,beats:[['n3a','Heimkehr – völlig überrumpelt von einer Stadt im Bürgerkrieg'],['n3b','Drei Pflichten zugleich: Stadt, Ausbildung, Tafel'],['n3c','Die Gilde der Macht und die Grauen Kapuzen stören die Entschlüsselung'],['n3d','Die Warnung der Tafel: Das verbotene Buch kann unter der Stadt ein Portal in eine fremde Welt öffnen']]}]},
  gosse:{t:'Die Krone der Ratten',acts:[
   {n:'Brot und Dächer',goal:'Überleben, einen Platz finden – bei der Schattenhand, der Stillen Klinge oder bei Meister Brann.',lvl:1,beats:[['g1a','Die erste echte Mutprobe'],['g1b','Ein Freund aus der Bande wird geschnappt und soll gehängt werden'],['g1c','Der Held hört vom Rattenkönig, der unter der Stadt herrscht']]},
-  {n:'Zwischen den Gilden',goal:'Schattenhand und Stille Klinge kämpfen um die Gosse – der Held muss eine Seite wählen oder beide ausspielen.',lvl:8,beats:[['g2a','Ein Auftrag, der beide Gilden gegeneinander ausspielt'],['g2b','Verrat in den eigenen Reihen'],['g2c','Meister Brann gerät ins Visier']]},
+  {n:'Zwischen den Gilden',goal:'Schattenhand und Stille Klinge kämpfen um die Gosse – der Held muss eine Seite wählen oder beide ausspielen.',lvl:1,beats:[['g2a','Ein Auftrag, der beide Gilden gegeneinander ausspielt'],['g2b','Verrat in den eigenen Reihen'],['g2c','Meister Brann gerät ins Visier']]},
   {n:'Die Rebellion',goal:'Die Gosse erhebt sich gegen Steinbezirk und Krone – der Held steht mitten im Bürgerkrieg und muss entscheiden, wofür er kämpft.',lvl:15,beats:[['g3a','Die Gosse erhebt sich: Barrikaden, Brände, Straßenkämpfe – mittendrin'],['g3b','Abstieg in die Tiefe zum Rattenkönig, der die Wege der Rebellion beherrscht (Bosskampf)'],['g3c','Anführer der Rebellion, neuer Herr der Gosse – oder Flucht aus ihr']]}]},
  knappe:{t:'Der Schwur der Silbernen Lanze',acts:[
   {n:'Stahl und Hof',goal:'Die Ausbildung bestehen, sich gegen Konkurrenz behaupten, bei Hofe Fuß fassen und erste Aufträge für die Adelshäuser erfüllen.',lvl:1,beats:[['k1a','Das erste Turnier oder eine öffentliche Prüfung gegen den Rivalen'],['k1b','Einführung bei Hofe: Bankett, Etikette, Gesichter der Adelshäuser'],['k1c','Ein Auftrag für ein Adelshaus, der einem anderen Haus schadet'],['k1d','Erste Anzeichen einer Verschwörung im Palast']]},
-  {n:'Verbotene Herzen',goal:'Eine verbotene Liebe bei Hofe, eine Verschwörung und ein Mord im Königshaus, der dem Helden angehängt wird.',lvl:8,beats:[['k2a','Eine verbotene Liebe mit einem Erben oder einer Erbin eines Adelshauses (vielleicht Prinz oder Prinzessin) beginnt'],['k2b','Spuren einer Verschwörung führen zu einem der großen Häuser, das heimlich die Meuchler der Stillen Klinge bezahlt'],['k2c','Ein Mord im Königshaus – und alle Beweise zeigen auf den Helden'],['k2d','Der Ausbilder versteckt den Helden; er sammelt heimlich Beweise für seine Unschuld']]},
+  {n:'Verbotene Herzen',goal:'Eine verbotene Liebe bei Hofe, eine Verschwörung und ein Mord im Königshaus, der dem Helden angehängt wird.',lvl:1,beats:[['k2a','Eine verbotene Liebe mit einem Erben oder einer Erbin eines Adelshauses (vielleicht Prinz oder Prinzessin) beginnt'],['k2b','Spuren einer Verschwörung führen zu einem der großen Häuser, das heimlich die Meuchler der Stillen Klinge bezahlt'],['k2c','Ein Mord im Königshaus – und alle Beweise zeigen auf den Helden'],['k2d','Der Ausbilder versteckt den Helden; er sammelt heimlich Beweise für seine Unschuld']]},
   {n:'Krone und Asche',goal:'Das verschwörende Haus greift nach der Macht, ein angezettelter Bürgerkrieg tobt. Kann der Held Königsfamilie, Stadt und Liebe schützen – oder muss er etwas opfern?',lvl:15,beats:[['k3a','Das verschwörende Haus hat die Gosse über die Stille Klinge in die Rebellion getrieben und zieht nun selbst in den Krieg'],['k3b','Die Beweise vor Hof und Gericht bringen – oder als Geächteter handeln'],['k3c','Duell gegen das Oberhaupt des verschwörenden Hauses (Bosskampf)'],['k3d','Finale: Königsfamilie, Stadt und Liebe – was gerettet wird und was geopfert']]}]}};
 /* Weitere Bögen nach dem ersten: je Herkunft oder für alle ('*'). Format wie ARCS[origin]. */
 const ARCS_MORE={'*':[]};
