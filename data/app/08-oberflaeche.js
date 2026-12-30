@@ -931,6 +931,7 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'senchApply':{const h=H(),it=S.inv.items.find(i=>i.uid===U.sel),e=SENCH[ds.v];if(!it||!e||!(h.sench||[]).includes(ds.v)||S.combat||U.busy||!senchHere()||!hasMats(e[3])||h.cu<senchCost(it))return;for(const[k,c]of Object.entries(e[3]))h.mats[k]-=c;h.cu-=senchCost(it);const old=it.sench;it.sench=ds.v;advMin(60);toast(`✦ ${e[0]} auf ${itemName(it)}${old&&SENCH[old]?' (ersetzt '+SENCH[old][0]+')':''}`);closeModal();save();render();return}
  case 'yieldHero':surrender();return;
  case 'bestechen':heroAct(()=>bestechen());return;
+ case 'npcZahlen':heroAct(()=>npcZahlen());return;
  case 'combat2Act':{if(U.busy||U.play||!C())return;closeModal();heroAct(()=>gCombat2Action({type:ds.v,targetId:ds.id}));return}
  case 'envUse':{const i=+ds.i;heroAct(()=>C()?.g?.combat2?false:useEnv(i));return}
  case 'rc39Lesson':rc39Lesson(ds.v);return;

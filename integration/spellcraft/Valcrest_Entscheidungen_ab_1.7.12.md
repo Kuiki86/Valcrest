@@ -3073,3 +3073,13 @@ Nebenbei behoben: Sind alle Gegner geflohen, steht in der Geschichte nicht mehr 
 Gemessen mit 150 Kämpfen je Paarung und einem einfachen Helden: einzeln 93 bis 100 % Siege. Das Medium zählt in Gruppen wie andere Zauberkundige doppelt, damit es nicht neben zu starken Wirten auftritt.
 
 Tests: `npc-gruppe-g.cjs`, `npc-gruppe-h.cjs`, `npc-gegner-browser.cjs`.
+
+## 225 · Leibwächter, Plünderer, Kopfgeldjäger, Geldeintreiber und Spion (NPC-044 bis 048, 30.12.2026, Autor 16:31: „Ja“)
+
+Die Kernideen sind vom Autor freigegeben, die Regeln stehen in `integration/npc-encounter/group-h/CLAUDE_START.md`.
+
+Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; der Leibwächter fängt einen Treffer je Runde ab; Steckbrief +1W6; Forderung 15 % des Geldes, höchstens 60 Kupfer je Stufe; der Alarm gilt drei Tage im selben Bezirk und bringt genau einen Gegner dazu.
+
+Zuordnung von Namen: Passen mehrere Varianten, zählt der längste Name. Alle bisherigen Zuordnungen bleiben gleich.
+
+Tests: `npc-gruppe-h.cjs`, `npc-gegner-browser.cjs`.
