@@ -968,7 +968,7 @@ const MONBAND=[[1,1,0,0,0,50],[5,1.65,1,2,2,100],[10,2.35,2,4,4,200],[15,3.2,3,6
 const monBand=L=>{let b=0;MONBAND.forEach((r,i)=>{if(L>=r[0])b=i});return b};
 function monStats(id,band){const m=MONS[id],r=MONBAND[band];return{hp:Math.floor(m[1]*r[1]),ac:m[2]+r[2],atk:m[3]+r[3],dmg:[m[4],m[5]],db:m[6]+r[4],el:m[7],pay:r[5]}}
 const bestE=id=>(S.best=S.best||{},S.best[id]||(S.best[id]={ph:-1,bef:[],out:null}));
-const MON_DIST={'MON-06':'hafen','MON-13':'hafen','MON-07':'arkanum','MON-09':'arkanum','MON-18':'arkanum','MON-03':'kronhuegel','MON-05':'kronhuegel','MON-16':'kronhuegel','MON-02':'messing','MON-12':'messing','MON-04':'gosse','MON-14':'gosse','MON-15':'gosse','MON-01':'tempel','MON-08':'tempel','MON-10':'tempel','MON-11':'tempel','MON-17':'tempel'};
+const MON_DIST={'MON-06':'hafen','MON-13':'hafen','MON-07':'arkanum','MON-09':'arkanum','MON-18':'arkanum','MON-03':'kronhuegel','MON-05':'kronhuegel','MON-16':'kronhuegel','MON-02':'hain','MON-12':'messing','MON-04':'gosse','MON-14':'gosse','MON-15':'gosse','MON-01':'tempel','MON-08':'tempel','MON-10':'tempel','MON-11':'tempel','MON-17':'tempel'};
 function bestRumour(){if(!bestOn())return null;S.bestR=S.bestR||{};const w=Math.floor((S.day-1)/7);if(S.bestR.w===w)return null;
  const open=Object.values(S.best||{}).filter(e=>e.ph>=0&&e.ph<2&&!e.out).length;if(open)return null;
  const L=H().level,pool=Object.keys(MONS).filter(k=>MON_DIST[k]&&MON_DIST[k]===S.loc&&DIST[MON_DIST[k]]&&MONS[k][0]<=L&&!(S.best||{})[k]);if(!pool.length)return null;S.bestR.w=w;
@@ -1013,7 +1013,7 @@ function rc11CreatureBonus(enemy){
  return rc.monsterHunterBonus(S.inv.items,{...identity,knownTypes:state.creature,knownWeaknessTargets:state.weakness});
 }
 function bestFight(id){const e=(S.best||{})[id];if(!bestOn()||!e||e.out||e.ph<2)return'Die Begegnung steht noch nicht an.';if(C())return'Bereits im Kampf.';if(e.band==null)e.band=monBand(H().level);
- if(e.ph<3)e.ph=3;startCombat([{name:MON[id].n,level:H().level,tier:'elite',element:MONS[id][7]}]);const c=C(),x=c.en[0],st=monStats(id,e.band);
+ if(e.ph<3)e.ph=3;const bk=MON_BOSS[id];startCombat([{name:MON[id].n,level:H().level,tier:bk?'boss':'elite',element:bk?BOSSDEF[bk].el:MONS[id][7]}]);const c=C();if(!c)return null;const x=c.en[0],st=monStats(id,e.band);if(bk){x.mon=id;c.bestId=id;if(e.hpLeft)x.hp=Math.min(e.hpLeft,x.max);return null}
  if(e.hpLeft)x.hp=Math.min(e.hpLeft,st.hp);else x.hp=st.hp;x.max=st.hp;x.ac=st.ac;x.atk=st.atk;x.dmg=st.dmg;x.db=st.db;x.el=st.el;x.mon=id;c.bestId=id;monSetup(c,x,e.band);return null}
 function monSetup(c,x,band){x.band=band;gEnsure();if(x.mon==='MON-02'){const A=[];for(let y=0;y<gH()&&A.length<2;y++)for(let xx=gW()-1;xx>=0&&A.length<2;xx--)if(gFree(xx,y)&&!(x.x===xx&&x.y===y)&&cheb(xx,y,c.g.h[0],c.g.h[1])>1&&!A.some(a=>cheb(a[0],a[1],xx,y)<2))A.push([xx,y]);c.anchors=A.map(([a,b])=>({x:a,y:b,on:1}));clog('Zwei Wurzelanker graben sich sichtbar in den Boden.')}
  if(x.mon==='MON-03'){x.veil={type:'geist',level:Math.min(5,1+band)};clog(x.name+' ist nicht ganz greifbar.')}}

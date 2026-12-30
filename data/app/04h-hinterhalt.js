@@ -12,7 +12,7 @@ const blickBlind=e=>!!(e.cond?.stunned||e.cond?.frozen||e.cond?.blinded||e.scSta
 function blickRuecken(e,x,y){if(!e||e.x==null||!blickOk(e.f))return false;const m=blickMitte(e),dx=x-m[0],dy=y-m[1],n=Math.hypot(dx,dy)*Math.hypot(e.f[0],e.f[1]);return n>0&&(dx*e.f[0]+dy*e.f[1])/n<=-.7}
 const imRuecken=t=>{const c=C();return!!(c?.g&&t&&blickRuecken(t,c.g.h[0],c.g.h[1]))};
 // alle, die den Helden sehen und nicht gebunden sind, wenden sich ihm zu
-function blickFolge(c=C()){if(!c?.g||c.schleich)return;for(const e of c.en){if(e.hp<=0||e.x==null)continue;if(blickOk(e.f)&&(blickBlind(e)||c.scVeil||e.fBund===c.round))continue;e.f=blickZu(blickMitte(e),c.g.h)||e.f||[0,1]}}
+function blickFolge(c=C()){if(!c?.g||c.schleich)return;for(const e of c.en){if(e.hp<=0||e.x==null)continue;if(blickOk(e.f)&&(blickBlind(e)||c.scVeil||e.fBund===c.round||bossNeu(e)?.starr))continue;e.f=blickZu(blickMitte(e),c.g.h)||e.f||[0,1]}}
 function blickHeld(c,zu){if(!c?.g)return;const f=blickZu(c.g.h,zu);if(f)c.g.hf=f}
 // der Held schaut, wohin er gelaufen ist oder wohin der Spieler ihn dreht; nur zum Schlag nach hinten muss er sich umwenden
 const heldHinten=(c,e)=>blickRuecken({x:c.g.h[0],y:c.g.h[1],f:c.g.hf},...blickMitte(e));
