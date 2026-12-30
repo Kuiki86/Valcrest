@@ -23,7 +23,7 @@ html[data-kleid=fein]:not(#x#y#z#w) .vta[data-vta-state=erwischt] :is(.vta-p,.vt
 html[data-kleid=fein]:not(#x#y#z#w) .vta[data-vta-state=fertig] .vta-feld::after{opacity:1;box-shadow:inset 0 0 34px 0 #3fa9a599}
 html[data-kleid=fein]:not(#x#y#z#w) .vta-feld.lupe{box-shadow:0 0 0 1px #8fe6ee,0 0 26px #3fa9b8}
 /* eye and hourglass sit in the rendered gold ring */
-html[data-kleid=fein]:not(#x#y#z#w) .vta-uhr{color:#f3e6c6;line-height:1.2;z-index:2}
+html[data-kleid=fein]:not(#x#y#z#w) .vta-uhr{color:#f3e6c6;line-height:1.2;z-index:4}
 html[data-kleid=fein]:not(#x#y#z#w) .vta-uhr svg{width:66%;background:var(--ring) center/112% no-repeat;margin-bottom:0}
 html[data-kleid=fein]:not(#x#y#z#w) .vta-uhr .fass{stroke:none}
 html[data-kleid=fein]:not(#x#y#z#w) .vta-uhr .fass:first-child{r:14.6px;fill:#071a1ee6}
