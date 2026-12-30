@@ -1737,9 +1737,9 @@ function manuscriptChapterHtml(c){
   if(/^## /.test(block))return '<h3>'+manuscriptInline(block.slice(3))+'</h3>';
   if(/^> /.test(block))return '<blockquote>'+manuscriptInline(block.replace(/^> /gm,''))+'</blockquote>';
   if(/^1\. /.test(block)&&block.split('\n').every(l=>/^\d+\. /.test(l)))return '<ol>'+block.split('\n').map(l=>'<li>'+manuscriptInline(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
-  // Plate in a book: ![name](URL "caption"), from the author (assets/herbarium) or, in the bestiary, the Wikimedia image server (see ASSET_LICENSES.md).
-  const plate=block.match(/^!\[([^\]\n]*)\]\((https:\/\/thumb\.wikimedia\.org\/[^"\s]+|assets\/herbarium\/\d\d_\d\d\.webp) "([^"\n]*)"\)$/);
-  if(plate)return '<figure class="book-plate'+(plate[2].startsWith('assets/')?' gemalt':'')+'"><img src="'+esc(plate[2])+'" alt="'+esc(plate[1])+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>'+esc(plate[3])+'</figcaption></figure>';
+  // Plate in a book: ![name](URL "caption"), painted by the author.
+  const plate=block.match(/^!\[([^\]\n]*)\]\((assets\/(?:herbarium|bestiarium)\/\d\d_\d\d\.webp) "([^"\n]*)"\)$/);
+  if(plate)return '<figure class="book-plate gemalt"><img src="'+esc(plate[2])+'" alt="'+esc(plate[1])+'" loading="lazy" decoding="async"><figcaption>'+esc(plate[3])+'</figcaption></figure>';
   // Fact lists ("**Licht:** Sonne" lines or a two-column table): one line per fact.
   const lines=block.split('\n').map(l=>l.trim());
   const facts=lines.length>2&&/^\|[-| ]+\|$/.test(lines[1])&&lines.every(l=>/^\|.*\|$/.test(l))?lines.slice(2).map(l=>{const c=l.slice(1,-1).split('|').map(x=>x.trim());return '**'+c[0]+':** '+c.slice(1).join(' · ')}):lines.length>1&&lines.every(l=>/^\*\*[^*]+:\*\* /.test(l))?lines:null;
@@ -1778,7 +1778,7 @@ const VC_FOLIO_SERIES_SKIN=Object.freeze(Object.fromEntries(Object.entries({
  'liber-prohibitus':'10 08 14 13 16 11 04 09 12 15',
  'chronica-obscura':'12 15 11 03 06 16 14 13 07 01',
  'herbarium-valcrestis':'05 16 12 07 11 13 04 10 14 03',
- 'bestiarium-valcrestis':'16 12 07 14 05',
+ 'bestiarium-valcrestis':'16 12 07 04 08 13 10 03',
  'verbotene-folianten':'10 14 13 15 11 09'
 }).map(([k,v])=>[k,Object.freeze(v.split(' ').map(n=>'folio-'+n))])));
 function vcFolioSkinId(id){
@@ -2068,7 +2068,14 @@ const LIB_BOOKS=Object.freeze([
  {id:"book-herbarium-valcrestis.08-flora-venenata",s:'herbarium-valcrestis',n:'VIII',t:"Flora Venenata",f:"texts/herbarium-valcrestis/08_Flora_Venenata.md",p:[LIB_ALCHEMY,LIB_HOSPITAL,['hain',/giftigen pflanzen/],['arkanum',/quarantänehaus/],['hafen',/leichenschauhaus/],LIB_ARK_SHELF]},
  {id:"book-herbarium-valcrestis.09-flora-obscura",s:'herbarium-valcrestis',n:'IX',t:"Flora Obscura",f:"texts/herbarium-valcrestis/09_Flora_Obscura.md",p:[LIB_ALCHEMY,['arkanum',/altes archiv|nachtbibliothek|kuriositätenkabinett|gescheiterten experimente/],['hain',/irrlichter/],['gosse',/verlorenen dinge/],LIB_ARK_SHELF]},
  {id:"book-herbarium-valcrestis.10-hortus-alchemicus",s:'herbarium-valcrestis',n:'X',t:"Hortus Alchemicus",f:"texts/herbarium-valcrestis/10_Hortus_Alchemicus.md",p:[LIB_ALCHEMY,['arkanum',/gewächshaus|elementargärten/],['tempel',/kräutergarten/],['steinbezirk',/garten der bürger/],['kronhuegel',/gartenterrassen|rosengarten/],['hain',/obstgärten|beobachtungsstellen|kräuterfrau/],LIB_ARK_SHELF]},
- {id:"book-bestiarium-valcrestis.01-bestiae-silvestres",s:'bestiarium-valcrestis',n:'I',t:"Bestiae Silvestres",f:"texts/bestiarium-valcrestis/01_Bestiae_Silvestres.md",p:[['gildenring',/buchhändler/]]}
+ {id:"book-bestiarium-valcrestis.01-bestiae-silvestres",s:'bestiarium-valcrestis',n:'I',t:"Bestiae Silvestres",f:"texts/bestiarium-valcrestis/01_Bestiae_Silvestres.md",p:[['gildenring',/buchhändler/]]},
+ {id:"book-bestiarium-valcrestis.02-creaturae-profundis",s:'bestiarium-valcrestis',n:'II',t:"Creaturae Profundis",f:"texts/bestiarium-valcrestis/02_Creaturae_Profundis.md",p:[['gildenring',/buchhändler/],['hain',/pilzhöhle/],['tiefe',/pilzwald/]]},
+ {id:"book-bestiarium-valcrestis.03-bestiae-aquaticae",s:'bestiarium-valcrestis',n:'III',t:"Bestiae Aquaticae",f:"texts/bestiarium-valcrestis/03_Bestiae_Aquaticae.md",p:[['gildenring',/buchhändler/],['hafen',/kartenhaus|seemannsgilde/]]},
+ {id:"book-bestiarium-valcrestis.04-bestiae-caeli-et-altitudinis",s:'bestiarium-valcrestis',n:'IV',t:"Bestiae Caeli et Altitudinis",f:"texts/bestiarium-valcrestis/04_Bestiae_Caeli_et_Altitudinis.md",p:[['gildenring',/buchhändler/],['kronhuegel',/falknerei/]]},
+ {id:"book-bestiarium-valcrestis.05-monstra-camporum-et-arenarum",s:'bestiarium-valcrestis',n:'V',t:"Monstra Camporum et Arenarum",f:"texts/bestiarium-valcrestis/05_Monstra_Camporum_et_Arenarum.md",p:[['gildenring',/buchhändler/],['hafen',/haus der entdecker/]]},
+ {id:"book-bestiarium-valcrestis.06-fauna-arcana-et-mirabilia",s:'bestiarium-valcrestis',n:'VI',t:"Fauna Arcana et Mirabilia",f:"texts/bestiarium-valcrestis/06_Fauna_Arcana_et_Mirabilia.md",p:[['gildenring',/buchhändler/],['arkanum',/menagerie/]]},
+ {id:"book-bestiarium-valcrestis.07-constructa-mortui-et-chimaerae",s:'bestiarium-valcrestis',n:'VII',t:"Constructa, Mortui et Chimaerae",f:"texts/bestiarium-valcrestis/07_Constructa_Mortui_et_Chimaerae.md",p:[['gildenring',/buchhändler/],['gildenring',/gildenmuseum/]]},
+ {id:"book-bestiarium-valcrestis.08-fabulae-relicta-et-bestiae-incognitae",s:'bestiarium-valcrestis',n:'VIII',t:"Fabulae, Relicta et Bestiae Incognitae",f:"texts/bestiarium-valcrestis/08_Fabulae_Relicta_et_Bestiae_Incognitae.md",p:[['gildenring',/buchhändler/],['gildenring',/kuriosität/],['kronhuegel',/museum/]]}
 ]);
 const LIB_BY=Object.freeze(Object.fromEntries(LIB_BOOKS.map(b=>[b.id,b])));
 // Special editions (special-editions.json): the same text as the ordinary volume, found at one

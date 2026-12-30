@@ -506,7 +506,7 @@ const RELICS={
  stundenglas:['Stundenglas der Akademie','Der erste Zauber jedes Kampfes ist ohne Wartezeit eine Runde aufgeladen.'],
  rattenkrone:['Krone des Rattenkönigs','Gassenwissen +5, Naturschaden +20 %.']};
 
-/* Startwerte (Entscheidung 217): 16 Punkte, vor dem Herkunftsbonus höchstens 13. rec ist die Empfehlung je Herkunft, ebenfalls vor dem Bonus. */
+/* Startwerte (Entscheidung 218): 16 Punkte, vor dem Herkunftsbonus höchstens 13. rec ist die Empfehlung je Herkunft, ebenfalls vor dem Bonus. */
 const START_PUNKTE=16,START_MAX=13;
 /* Stufenaufstieg: Attributpunkt alle 5, Talentpunkt alle 2 Stufen. Offene Punkte aus der Zeit davor (alt) gelten weiter für beides. */
 function pendSync(h){const p=h.pend;if(p.tal===undefined){p.tal=0;p.alt=p.attr||0;p.attr=0}return p}

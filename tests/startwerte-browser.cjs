@@ -1,5 +1,5 @@
 'use strict';
-// Startwerte je Herkunft, Attributpunkt alle 5 und Talentpunkt alle 2 Stufen, alte offene Punkte gelten weiter für beides (Entscheidung 217).
+// Startwerte je Herkunft, Attributpunkt alle 5 und Talentpunkt alle 2 Stufen, alte offene Punkte gelten weiter für beides (Entscheidung 218).
 const A=require('node:assert/strict'),pw=require('playwright'),fs=require('node:fs');
 const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',out='test-results/startwerte/';fs.mkdirSync(out,{recursive:true});
 (async()=>{for(const name of (process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Boolean)){const b=await pw[name].launch({headless:true});try{for(const w of [320,390,1024]){

@@ -67,6 +67,12 @@ const engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Bool
    await page.waitForFunction(()=>document.querySelector('.vk-fog').getContext('2d').getImageData(40,300,1,1).data[3]>240);
    await levels({},{});await page.selectOption('[data-vk-map]','');
    await page.locator('.vk-dist[data-v="messing"]').click();const from=await page.evaluate(()=>S.loc);await page.locator('.vk-area [data-a="go"]').click();await page.waitForFunction(f=>S.loc!==f,from);assert.equal(await page.evaluate(()=>S.loc),'messing');
+   // Author 30.12.2026: the map shows where the hero is, and a place chosen on it goes to the DM.
+   await page.evaluate(()=>{window.gone=[];dm=x=>{gone.push(x)};const L=ValcrestPlaces.rows.filter(r=>r.d==='messing'&&r.x!==undefined&&!r.u&&['open','discovered'].includes(geoStatus(r.id)));window.here2=[L[0].id,L[1].id];S.scene={loc:'messing',ort:L[0].n.de,anw:[],lage:'',t:1};U.view='map';render()});
+   await page.locator('[data-vk="me"]').click();await count('.vk-you',1,'one pin shows the hero');await count('.vk-card [data-a="geoLook"]',1);
+   await page.waitForFunction(()=>{const b=q=>document.querySelector(q).getBoundingClientRect(),y=b('.vk-you'),v=b('.vk-view');return !document.querySelector('.vk-view .fly')&&y.top>=v.top&&y.bottom<=v.bottom&&y.left>=v.left&&y.right<=v.right});
+   await page.evaluate(()=>ValcrestCityMap.select(here2[1]));await page.locator('.vk-card [data-a="go"][data-p]').click();
+   assert.deepEqual(await page.evaluate(()=>[gone.length,gone[0].kind,gone[0].platz===here2[1],S.loc,S.scene]),[1,'travel',true,'messing',null],name+': the chosen place is handed to the DM');
    const admin=await look('admin_dev');
    assert.equal(admin.admin,true);
    assert.equal(admin.exploration,true,name+': admin_dev still sees the city map');
