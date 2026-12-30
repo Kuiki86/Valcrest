@@ -1,109 +1,67 @@
-# Wege und Orte Valcrestis I – Technische Integration
+# Wege und Orte Valcrestis – Technische Integration der Reihe
 
-## Kanonische Buchdaten
+## Umfang
 
-| Feld | Wert |
-|---|---|
-| `id` | `book-itinerarium-valcrestis.01-kirchenviertel` |
-| Reihe | `wege-und-orte-valcrestis` |
-| Band | `01` |
-| Titel | `Das Kirchenviertel – Heilige Hallen, dünne Wände` |
-| Status | Manuskript und Aquarelltafel vorbereitet; Spielintegration noch offen |
-| Primärfundort | Hafenviertel, Gewinnrunde mit Auswahl „Sachpreis“ |
-| Bildtafel | `assets/Kirchenviertel_Ortsaquarelle.png` |
+Zehn Bände decken alle zehn benannten Stadtbezirke aus der Ortsdatenbank ab. Jeder Band enthält zehn konkrete Orte mit Sterneurteil und Reisendenkommentar. Band I enthält zwölf Orte und den zusätzlichen Eintrag zum Samtenen Schleier. Die neun neuen Bände II–X verwenden zehn jeweils vorhandene Ortskennungen.
 
-## Bestehende Ortskennungen
+## Bände, Fundorte und Buch-IDs
 
-Die Stadt-Ortsdatenbank enthält bereits die folgenden benannten Orte. Sie sollen unverändert wiederverwendet werden:
+| Band | Bezirk | Buch-ID | Geplanter Fundort | Orts-ID |
+|---:|---|---|---|---|
+| I | Kirchenviertel | `book-itinerarium-valcrestis.01-kirchenviertel` | Hafen-Glücksspiel, Sachpreis nach Sieg | `HAF-035` als Spieltisch-Anker |
+| II | Kronhügel | `book-itinerarium-valcrestis.02-kronhuegel` | Königliches Museum | `KRH-050` |
+| III | Arkanum | `book-itinerarium-valcrestis.03-arkanum` | Turmbibliothek | `ARK-013` |
+| IV | Gildenring | `book-itinerarium-valcrestis.04-gildenring` | Haus der Kartografen | `GIL-023` |
+| V | Messingviertel | `book-itinerarium-valcrestis.05-messing` | Druckerei der Kronstädter Zeitung | `MES-030` |
+| VI | Steinbezirk | `book-itinerarium-valcrestis.06-steinbezirk` | Öffentliche Bibliothek | `STE-016` |
+| VII | Hafenviertel | `book-itinerarium-valcrestis.07-hafen` | Kartenhaus der Kapitäne | `HAF-034` |
+| VIII | Hain | `book-itinerarium-valcrestis.08-hain` | Haus der Wildhüter | `HAI-102` |
+| IX | Gosse | `book-itinerarium-valcrestis.09-gosse` | Schreiberwerkstatt | `GOS-013` |
+| X | Tiefe | `book-itinerarium-valcrestis.10-tiefe` | Archiv der Alten | `TIE-030` |
 
-| Buchabschnitt | Orts-ID |
-|---|---|
-| Badehaus der Pilger | `KIR-001` |
-| Hospital der Zwölf | `KIR-010` |
-| Hilfsstation | `KIR-011` |
-| Pilgerherberge | `KIR-015` |
-| Hospiz der Barmherzigen | `KIR-025` |
-| Armenspeisung | `KIR-024` |
-| Bibliothek der Glaubenslehren | `KIR-023` |
-| Klosterschule | `KIR-036` |
-| Klosterbrauerei | `KIR-028` |
-| Weinhaus am Senat | `KIR-101` |
-| Haus der Abschriften | `KIR-029` |
-| Der Samtene Schleier | `KIR-002` |
+## Katalogvertrag
 
-`KIR-002` ist bereits ein geheimer Kulturort mit Kartenkoordinaten `x=471.7, y=511.1`. Die narrative Lage bleibt „hinter dem Kreuzgang“. Den bestehenden Ortsnamen und die Ortskennung nicht duplizieren.
+- `index.json` und `catalog.json` enthalten dieselben 51 Titel (41 bestehende + alle 10 Bände der neuen Reihe); `count` wird entsprechend angepasst.
+- Für die Reihe `wege-und-orte-valcrestis` einen eigenen Reihenlabel und ein Kartografie-Piktogramm registrieren.
+- Die `pageCount`-Werte müssen exakt der Seitenzahl im Katalog entsprechen. Seitenabschnitte bleiben im Markdown nachvollziehbar; technische Notizen gehören nicht in die Spielerlektüre.
+- Die Aquarelltafeln der Bände II–X liegen lokal unter `assets/books/bibliotheca/42.jpg` bis `50.jpg`, werden in `index.json` als `art` referenziert und in `sw.js` in die Bücher-Assetliste aufgenommen.
+- Band I verwendet `assets/books/bibliotheca/wege-orte-01-kirchenviertel.jpg` im Spiel. Das hochauflösende PNG bleibt als Mastergrafik erhalten.
 
-## Empfohlener Datenvertrag
+## Hafenglücksspiel und Besitz von Band I
 
-### Bibliotheca-Katalog
+Der bestehende Würfel-/Münz-/Kelch-Modus ist die Goldene Ratte im Gildenring und darf nicht als Hafenfundort umetikettiert werden. Band I benötigt einen separaten Hafentisch, empfohlen an der Taverne zum Ertrunkenen König (`HAF-035`). Nach einer gewonnenen Runde muss die Auswahl zwischen Geld- und Sachpreis erscheinen. Nur die Sachpreiswahl vergibt Band I.
 
-- Katalog und Index um genau einen Titel erweitern: `count: 42`.
-- Der Titel muss in `index.json` und `catalog.json` dieselbe ID besitzen.
-- `pageCount` aus dem vorhandenen Buchprojektor bestimmen; kein manuell geschätzter Wert.
-- `series` auf `wege-und-orte-valcrestis` setzen und die Serienbezeichnung „Wege und Orte Valcrestis“ im Renderer ergänzen.
-- Die Aquarelltafel als lokales Spielasset ausliefern und über das Buchmanifest referenzieren. Keine externe Bild-URL.
-- Bandtext und zwölf Bildfelder in der Reihenfolge des Manuskripts abbilden.
+Besitz wird persistent und idempotent erfasst, beispielsweise unter `S.libOwned[bookId]`. Ein erneut gewonnener Band darf weder dupliziert werden noch eine zweite Belohnung auslösen. Einsatz, Chancen und Geldbetrag bleiben konfigurierbar, ohne die Quoten der Goldenen Ratte zu verändern.
 
-### Sachpreis am Hafen
+Band I darf erst nach Besitz in der Bücheroberfläche auswählbar sein. Die anderen Bände II–X erscheinen an ihren jeweiligen Fundorten über den bestehenden Ortsbuch-Picker.
 
-Der bestehende Würfel-/Münz-/Kelch-Modus ist die Goldene Ratte im Gildenring. Er ist nicht der gewünschte Fundort. Für diesen Band einen separaten, örtlich sichtbaren Hafentisch an der **Taverne zum Ertrunkenen König (`HAF-035`)** oder einem ausdrücklich dafür gewählten Hafenort anbinden.
+## Lektüreabschluss und Belohnung für Band I
 
-Ablauf:
+Der aktuelle Ortsleser markiert `S.libRead[id]` beim Öffnen. Das ist kein verlässlicher Abschluss einer vollständigen Lektüre. Daher für Band I einen Abschlussknopf „Band zu Ende gelesen“ am Ende ergänzen und erst dann `S.libCompleted[id]` setzen.
 
-1. Spieler wählt Einsatz und ein vorhandenes Hafenglücksspiel.
-2. Nach einem Sieg erscheint eine Auswahl zwischen Münzgewinn und Sachpreis.
-3. „Sachpreis“ vergibt dieses Buch einmal pro Spielstand über eine persistente Besitzkennung, zum Beispiel `S.libOwned[id] = 1`.
-4. Kein Sieg, kein Sachpreis; kein unbeabsichtigtes Duplizieren. Ist der Band bereits im Besitz, wird die Sachpreisoption ausgeblendet oder eine vorhandene Ersatzoption angezeigt.
-5. Das Buch kann anschließend über die bestehende Bücheroberfläche geöffnet werden. Es darf nicht bloß als Textfund im DM-Prompt erscheinen.
+Ein idempotenter Award-Pfad vergibt `Gassenwissen +1` dauerhaft einmalig und speichert zusätzlich `S.libRewards[id] = 1`. Den Bonus in den bestehenden zentralen Skill-/Probenbonuspfad einspeisen. Alte Spielstände behandeln fehlende Felder als leer. Besitz, Spielstand und `run_id` vor Änderungen prüfen, danach einmal speichern.
 
-Einsatz, Gewinnwahrscheinlichkeit und Münzsumme bleiben konfigurierbar; der Band fügt keine unbeabsichtigten Änderungen an den existierenden Casinoquoten hinzu.
+Band II–X enthalten Reiseinformationen, Sterne und Kommentare. Sie vergeben keine zusätzlichen Werte, Belohnungen, Einladungen oder Zugangsrechte.
 
-### Lektüreabschluss und Belohnung
+## Kartenfreischaltung für den Samtenen Schleier
 
-Der vorhandene Ortsbuchleser markiert `S.libRead[id]` bereits beim Öffnen und zeigt aktuell „Lektüre ohne Spielstandbelohnung“. Das reicht für eine Belohnung nach vollständiger Lektüre nicht.
+Band I führt zum bestehenden geheimen Ort `KIR-002 – Der Samtene Schleier` (Koordinaten `x=471.7, y=511.1`), hinter dem Kreuzgang. Nach abgeschlossenem Lesen `KIR-002` zu `S.locationKnowledge.discovered` hinzufügen und `geoRevealSync()` aufrufen.
 
-Ergänzung für diesen Band:
+Die vorhandene Mature-Schranke bleibt erhalten. Der Marker gewährt keine Einladung, keinen Eintritt und keine Änderung an den bestehenden Besuchsregeln. Ohne Mature-Freigabe bleibt der Ort unsichtbar.
 
-- Einen Abschlussknopf **„Band zu Ende gelesen“** am Ende des Buches darstellen.
-- Erst dieser bewusste Abschluss setzt `S.libCompleted[id]`.
-- Ein idempotenter Award-Pfad vergibt `Gassenwissen +1` dauerhaft einmalig und speichert zusätzlich `S.libRewards[id] = 1`.
-- Den Bonus über den bestehenden zentralen Skill-/Probenbonuspfad einrechnen. Keine temporäre Probe, kein zweiter Basiswert und keine Änderung am Gassenwissen durch bloßes Öffnen.
-- Vor jeder Mutation Besitzer, aktiven Spielstand und `run_id` prüfen; nach dem Award genau einmal speichern und eine klare Meldung anzeigen.
-- Alte Spielstände ohne `libCompleted` oder `libRewards` behandeln die Felder als leer.
+## Aquarelltafeln
 
-### Kartenfreischaltung
-
-- Bei abgeschlossenem Lesen `KIR-002` zum vorhandenen `S.locationKnowledge.discovered` hinzufügen und die existierende `geoRevealSync()`-Funktion aufrufen.
-- Die bereits bestehende Alters-/Mature-Schranke im Karten-Reveal beibehalten. Das Buch darf die Schranke nicht umgehen.
-- Kartenmarker, Reisezugang und Einladung zum Samtenen Schleier bleiben getrennte Dinge: Das Buch verrät den Kartenort, gewährt aber keine Einladung und keinen Eintritt.
-- Die vorhandene Szene-/Gassenlogik bleibt für Zugang und Besuch zuständig.
-
-## Aquarelltafel
-
-Die generierte Tafel ist ein Raster mit zwölf gleich großen Vignetten, ohne Schrift. Reihenfolge von links nach rechts, oben nach unten:
-
-1. Badehaus der Pilger
-2. Hospital der Zwölf
-3. Hilfsstation
-4. Pilgerherberge
-5. Hospiz der Barmherzigen
-6. Armenspeisung
-7. Bibliothek der Glaubenslehren
-8. Klosterschule
-9. Klosterbrauerei
-10. Weinhaus am Senat
-11. Haus der Abschriften
-12. Der Samtene Schleier
-
-Für die aktuelle Buchausgabe als eine gemeinsame Pergamenttafel verwenden. Beim technischen Einbau nicht so tun, als seien bereits zwölf einzeln zugeschnittene Dateien vorhanden.
+- Band I: zwölf Vignetten, eine für jeden der zwölf Buchorte.
+- Bände II–X: je zehn Vignetten, in der Reihenfolge der Ortsabschnitte von links nach rechts und oben nach unten.
+- Die Bildtafeln werden als zusammenhängende Manuskriptseiten eingebunden; sie sind keine einzeln zugeschnittenen Dateien.
+- Bildpfade sind lokal und müssen offline funktionieren.
 
 ## Abnahmebedingungen
 
-- Der neue Katalogtitel lässt sich laden und vom bestehenden Projektor darstellen; Index- und Projektorseitenzahlen stimmen überein.
-- Der Titel ist nach einem Gewinn am Hafen nur über die Sachpreiswahl erhältlich.
-- Wiederholte Gewinn- und Abschlussaktionen vergeben weder weitere Exemplare noch wiederholt Gassenwissen.
-- Das Abschließen der Lektüre markiert `KIR-002` auf der Karte, wenn die Altersfreigabe aktiv ist.
-- Ohne Altersfreigabe bleibt `KIR-002` unsichtbar.
-- Der Band verleiht keinen Zutritt zum Samtenen Schleier.
-- Bildpfad funktioniert offline im Spielpaket.
-- Keine anderen Bücher, Belohnungen, Kartenorte oder Casinogewichte ändern.
+- Alle neun neuen Bände II–X lassen sich am vorgesehenen Ort über „Bücher ansehen“ öffnen.
+- Index- und Projektorkatalog enthalten 51 übereinstimmende Titel; Seitenzahlen stimmen.
+- Jede Tafel lädt offline und erscheint im Buch sowie in der Piktogrammauswahl.
+- Band I ist nur nach Gewinn und Sachpreiswahl im Besitz.
+- Die Abschlussaktion von Band I vergibt Gassenwissen und KIR-002-Freischaltung jeweils einmal.
+- KIR-002 bleibt ohne Mature-Freigabe unsichtbar; keine Buchlektüre erteilt Eintritt.
+- Keine vorhandenen Spiele, Casinogewichte oder Fremd-Buchbelohnungen ändern.

@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "status": "published",
-  "count": 41,
+  "count": 51,
   "books": [
     {
       "id": "book-chronica-magorum.01-der-mann-der-den-himmel-vermessen-wollte",
@@ -360,6 +360,86 @@
       "file": "texts/bestiarium-valcrestis/01_Bestiae_Silvestres.md",
       "pageCount": 19,
       "art": "assets/books/bibliotheca/41.jpg"
+    },
+    {
+      "id": "book-itinerarium-valcrestis.01-kirchenviertel",
+      "title": "Wege und Orte Valcrestis I – Das Kirchenviertel",
+      "series": "weges-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/01_kirchenviertel.md",
+      "pageCount": 13,
+      "art": "assets/books/bibliotheca/wege-orte-01-kirchenviertel.jpg"
+    },
+    {
+      "id": "book-itinerarium-valcrestis.02-arkanum",
+      "title": "Kronhügel – Gold, Wappen und höfliche Umwege",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/02_Kronhuegel.md",
+      "pageCount": 11,
+      "art": "assets/books/bibliotheca/42.jpg"
+    },
+    {
+      "id": "book-itinerarium-valcrestis.03-gildenring",
+      "title": "Arkanum – Zwischen Sternwarte und Zauberkessel",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/03_Arkanum.md",
+      "pageCount": 11,
+      "art": "assets/books/bibliotheca/43.jpg"
+    },
+    {
+      "id": "book-itinerarium-valcrestis.04-messing",
+      "title": "Gildenring – Marktpreise, Meisterstücke und Handschlag",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/04_Gildenring.md",
+      "pageCount": 11,
+      "art": "assets/books/bibliotheca/44.jpg"
+    },
+    {
+      "id": "book-itinerarium-valcrestis.05-steinbezirk",
+      "title": "Messingviertel – Zahnräder, Rauch und gute Arbeit",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/05_Messing.md",
+      "pageCount": 11,
+      "art": "assets/books/bibliotheca/45.jpg"
+    },
+    {
+      "id": "book-itinerarium-valcrestis.06-hafen",
+      "title": "Steinbezirk – Der Alltag hat vier Brunnen",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/06_Steinbezirk.md",
+      "pageCount": 11,
+      "art": "assets/books/bibliotheca/46.jpg"
+    },
+    {
+      "id": "book-itinerarium-valcrestis.07-hain",
+      "title": "Hafenviertel – Salz, Seile und Gerüchte",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/07_Hafenviertel.md",
+      "pageCount": 11,
+      "art": "assets/books/bibliotheca/47.jpg"
+    },
+    {
+      "id": "book-itinerarium-valcrestis.08-gosse",
+      "title": "Hain – Pfade zwischen Wurzeln und alten Schwüren",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/08_Hain.md",
+      "pageCount": 11,
+      "art": "assets/books/bibliotheca/48.jpg"
+    },
+    {
+      "id": "book-itinerarium-valcrestis.09-tiefe",
+      "title": "Gosse – Dächer, Brücken und Überleben",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/09_Gosse.md",
+      "pageCount": 11,
+      "art": "assets/books/bibliotheca/49.jpg"
+    },
+    {
+      "id": "book-itinerarium-valcrestis.10-undefined",
+      "title": "Tiefe – Unter Valcrest, wo die Wege erinnern",
+      "series": "wege-und-orte-valcrestis",
+      "file": "texts/wege-und-orte-valcrestis/10_Tiefe.md",
+      "pageCount": 11,
+      "art": "assets/books/bibliotheca/50.jpg"
     }
   ]
 }

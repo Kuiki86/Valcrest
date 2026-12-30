@@ -7,7 +7,7 @@
 **Bewertung:** fünf Sterne, wobei ein Stern bedeutet: „Ich bin noch am selben Tag gegangen.“  
 **Randnotiz des Verfassers:** Die Bewertungen beruhen auf eigenen Besuchen, ehrlichen Gesprächen und gelegentlich darauf, dass mir jemand die Tür vor der Nase geschlossen hat.
 
-![Aquarelltafel mit zwölf Orten des Kirchenviertels](Kirchenviertel_Ortsaquarelle.png)
+![Aquarelltafel mit zwölf Orten des Kirchenviertels](assets/books/bibliotheca/wege-orte-01-kirchenviertel.jpg)
 
 *Die zwölf Vignetten folgen der Reihenfolge der Ortsbeschreibungen: von links nach rechts, von oben nach unten.*
 
