@@ -935,6 +935,8 @@ case 'cmdPick':{const row=spellcraftPersonalSpells().find(([k])=>k===ds.v);if(!r
  case 'yieldHero':surrender();return;
  case 'bestechen':heroAct(()=>bestechen());return;
  case 'npcZahlen':heroAct(()=>npcZahlen());return;
+ case 'blobRuf':heroAct(()=>blobRuf());return;
+ case 'blobBefreien':heroAct(()=>blobBefreien());return;
  case 'npcPakt':heroAct(()=>npcPaktAn());return;
  case 'combat2Act':{if(U.busy||U.play||!C())return;closeModal();heroAct(()=>gCombat2Action({type:ds.v,targetId:ds.id}));return}
  case 'envUse':{const i=+ds.i;heroAct(()=>C()?.g?.combat2?false:useEnv(i));return}

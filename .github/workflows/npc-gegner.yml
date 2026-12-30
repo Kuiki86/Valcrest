@@ -10,6 +10,7 @@ on:
       - 'img/item_rauchbombe.webp'
       - 'index.html'
       - 'tests/npc-*.cjs'
+      - 'tests/boss-*.cjs'
       - 'tests/waffen-handel-browser.cjs'
       - 'tests/techniken-browser.cjs'
       - 'tests/wache-hitze-browser.cjs'
@@ -55,6 +56,7 @@ jobs:
           node tests/npc-gruppe-i.cjs
           node tests/npc-gruppe-j.cjs
           node tests/npc-gruppe-k.cjs
+          node tests/boss-blob.cjs
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: |
           for n in 1 2 3; do timeout -k 10 300 npx playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; done

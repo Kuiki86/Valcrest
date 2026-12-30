@@ -3205,3 +3205,11 @@ Tests: `npc-gruppe-k.cjs`, `npc-gegner-browser.cjs`.
 Selbst festgelegt (bitte prüfen): Transporte Schiff, Kutsche, Pferd, Luftschiff und Portal mit 8, 8, 6, 4 und 0 Stunden je Weg; Rückkehr am Hafen, im Steinbezirk, auf dem Kronhügel, im Messingviertel oder im Arkanum. Ein Stein gilt für eine Reise hin und zurück und bleibt danach als Andenken.
 
 Test: `siegelsteine-browser.cjs`.
+
+## 236 · Boss Der Blob mit drei Phasen und Erlösung (30.12.2026, Autor 21:40: „JA, super“)
+
+Entwurf vom Autor freigegeben: Der Fresser, Das Gewimmel, Der alte Wim, dazu das zweite Ende, in dem der Held Wim beim Namen ruft und ihn als Mensch sterben lässt. Belohnung wie beim Sieg. Regeln und Messwerte in `integration/npc-encounter/bosse/BLOB.md`.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen, die Probe zum Rufen (Weisheit oder Charisma, je Versuch leichter) und die Texte zur Erlösung.
+
+Tests: `boss-blob.cjs`, `npc-gegner-browser.cjs`.
