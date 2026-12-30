@@ -8,12 +8,15 @@ Object.assign(BOSSDEF,{
  kern:{n:'Kern der Anlage',rx:/\bkern der anlage/i,needBoss:1,el:'arkan'}});
 const BOSS_ERLEDIGT={ratten:['leibwache','netz'],kern:['rinnen','wurzeln','schild']};
 const bossErledigt=(e,k)=>(e.erledigt||[]).includes(k);
+/* Platzhalter, bis es ein eigenes Bild img/gegner_<name>.webp gibt. */
+const BOSS_BILD=[[/rattenkönig/i,'img/gegner_typ_dieb_2.webp'],[/corvus/i,'img/gegner_typ_duellant.webp'],[/hedda/i,'img/npc/060/lanzenreiter_w1.webp'],[/balthas/i,'img/npc/047/kassenwart_m1.webp'],[/odilia/i,'img/npc/048/hofspitzel_w1.webp'],[/kern der anlage/i,'img/npc/052/geraet_spule.webp'],[/ignaz kurbelkopf/i,'img/npc/052/geschuetzbauer_m1.webp']];
+const bossBild=e=>e.bossBild||(bossNeu(e)?imgUrl('gegner_'+slug(e.name))||BOSS_BILD.find(([rx])=>rx.test(e.name))?.[1]||null:null);
 /* Ein vollständig entkoppelter Kern ist kein Gegner mehr. */
 function bossListe(l){return Array.isArray(l)?l.filter(x=>!(x?.tier==='boss'&&BOSSDEF.kern.rx.test(String(x.name||''))&&BOSS_ERLEDIGT.kern.every(k=>Array.isArray(x.erledigt)&&x.erledigt.includes(k)))):l}
-function bossBeginn(c){for(const e of [...c.en]){const B=bossNeu(e);if(!B)continue;const b=bossZ(e),p=B.bild&&portraitUrl(e.name);if(p)e.bossBild=p;B.beginn?.(c,e,b)}}
+function bossBeginn(c){for(const e of [...c.en]){const B=bossNeu(e);if(!B)continue;const b=bossZ(e);B.beginn?.(c,e,b)}}
 
 /* ============ Der Rattenkönig: Leibwache, das Netz, die Schulden ============ */
-BOSSNEU.ratten={teile:[.65,.3],mensch:1,bild:1,dmg:[1,6],db:.35,namen:['','Die Leibwache','Das Netz','Die Schulden'],schalterSt:['GES','STR'],gefolge:'Die Leibwache sieht ihn fallen und lässt die Waffen sinken.',
+BOSSNEU.ratten={teile:[.65,.3],mensch:1,dmg:[1,6],db:.35,namen:['','Die Leibwache','Das Netz','Die Schulden'],schalterSt:['GES','STR'],gefolge:'Die Leibwache sieht ihn fallen und lässt die Waffen sinken.',
  beginn:(c,e)=>{if(bossErledigt(e,'leibwache'))return;let k=0;for(let i=0;i<2;i++)if(bossRuft(c,e,'Leibwächter',.15))k++;if(k)clog('Zwei Leibwächter treten aus den Nischen und stellen sich vor ihn.')},
  wechsel:(c,e,b)=>{if(b.p===2){if(bossErledigt(e,'netz')){clog('Er greift nach den Seilen und zieht ins Leere. Die Netzkammer ist gesichert. Zum ersten Mal wirkt er unruhig.');return false}
    const p=bossRandplaetze(c,e,2);b.schalter=[['gitter','Seil zum Fallgitter'],['flut','Seil zum Rattenkäfig']].slice(0,p.length).map(([k,n],i)=>({k,n,tun:n+' kappen',x:p[i][0],y:p[i][1]}));clog('Er pfeift. Über euch spannen sich Seile bis zum Rand des Saals. Kapp sie, sonst zieht er daran!');return false}
@@ -45,7 +48,7 @@ const hausWeit=(e,b)=>b.p>1&&hausVon(e)==='ashgrove'?2:1;
 const HAUS_HALT={angriff:'holt zum schweren Hieb aus',parade:'steht in der Parade',finte:'täuscht nur an'};
 function hausHaltung(c,e,b){const l=Object.keys(HAUS_HALT).filter(k=>k!==b.halt);b.halt=pick(l);b.haltR=c.round+1;clog({angriff:'⚠ Die Klinge geht hoch über die Schulter. Der nächste Hieb wird schwer: Geh auf Abstand oder schütz dich.',parade:'⚠ Die Klinge steht quer vor der Brust. Wer jetzt mit der Waffe zuschlägt, bekommt die Antwort. Zauber und Schritte gehen.',finte:'⚠ Der Blick geht nach links, der Fuß nach rechts. Eine Finte. Jetzt steht die Deckung offen!'}[b.halt])}
 const hausSold=e=>120*e.L;
-BOSSNEU.haus={teile:[.6,.25],mensch:1,bild:1,dmg:[1,10],db:.45,namen:['','Das Duell','Die gebrochene Regel','Die Verzweiflung'],gefolge:'Die Söldner sehen sich an und gehen. Von Toten kommt kein Sold.',
+BOSSNEU.haus={teile:[.6,.25],mensch:1,dmg:[1,10],db:.45,namen:['','Das Duell','Die gebrochene Regel','Die Verzweiflung'],gefolge:'Die Söldner sehen sich an und gehen. Von Toten kommt kein Sold.',
  beginn:(c,e,b)=>{hausHaltung(c,e,b);b.haltR=c.round},
  wechsel:(c,e,b)=>{const h=hausVon(e);delete b.halt;
   if(b.p===3){clog(`${e.name} blutet und weicht zurück. „Genug. Ich ergebe mich.“ Du kannst die Ergebung annehmen. Schlägst du weiter zu, wird mit letzter Kraft gekämpft.`);return true}

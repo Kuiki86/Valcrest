@@ -223,7 +223,8 @@ function gPush(t,dist,src){const c=C(),[hx,hy]=c.g.h;if(t?.scStasis){clog(`${t.n
 function gPull(t){const c=C(),[hx,hy]=c.g.h;let n=0;while(dHero(t)>1&&n<4){const dx=Math.sign(hx-t.x),dy=Math.sign(hy-t.y);if(!gFreeFor(t,t.x+dx,t.y+dy))break;{const from=[t.x,t.y];t.x+=dx;t.y+=dy;if(typeof spellcraftWardMove==='function')spellcraftWardMove(c,'hostile',from,[t.x,t.y],t.sz||1,t)}n++}}
 function freeAct(fn){const c=C();if(!c||U.busy||U.play)return;const s0=cSnap();U.rec=[];let r;try{r=fn()}catch(err){U.rec=null;throw err}const st=U.rec||[];U.rec=null;if(r===false){render();return}
  if(S.combat&&typeof spellcraftSignalObserve==='function')spellcraftSignalObserve(c);
- const over=()=>!S.combat||H().hp<=0||!alive().length;
+ /* Fällt der Boss oder gibt er auf, läuft sein Gefolge davon, bevor es noch einmal zuschlägt. */
+ const over=()=>{if(S.combat)bossProbe(c);return!S.combat||H().hp<=0||!alive().length};
  if(st.length&&!window.__noPlay&&btSpd()!=='sofort'&&S.combat){U.play={st,i:-1,cur:s0,after:over()?()=>{endCheck();save();render()}:null};save();render();return}
  if(over())endCheck();save();render()}
 
@@ -540,7 +541,7 @@ function heroAct(fn){const c=C();if(!c||U.busy||U.play)return;spellcraftTurnPref
  if(S.combat&&typeof spellcraftSignalObserve==='function')spellcraftSignalObserve(c);
  if(!S.combat){take();save();render();return}
  c.bonus=false;
- const over=()=>!S.combat||H().hp<=0||!alive().length;
+ const over=()=>{if(S.combat)bossProbe(c);return!S.combat||H().hp<=0||!alive().length};
  const play=(after)=>{const st=take();if(btSpd()==='sofort'){let k=0;for(const x of st)for(const v of x.ev||[])if(v.k==='sfx'&&k++<3)setTimeout(()=>{try{SFX[v.s]&&SFX[v.s]()}catch(e){}},k*90)}if(!sim&&!window.__noPlay&&btSpd()!=='sofort'&&st.length&&S.combat){U.play={st,i:-1,cur:s0,after};save();render();return true}return false};
  const finish=()=>{if(!play(()=>{endCheck();save();render()})){endCheck()}};
  if(over()){finish();return}

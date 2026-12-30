@@ -114,7 +114,9 @@ function bossZweikampf(){const c=C(),e=bossIm(c,'orc');if(!e||bossZ(e).duell||c.
 /* ============ Meister der Stillen Klinge: Schatten, Trugbilder, Todesstoß ============ */
 function klingeBilder(c,e,n){const f=[];for(let x=0;x<gW();x++)for(let y=0;y<gH();y++)if(gFree(x,y,e)){const d=cheb(x,y,...c.g.h);if(d>=1&&d<=3)f.push([x,y])}let k=0;const nimm=()=>f.splice(rnd(f.length),1)[0];if(f.length&&!e.scRooted&&!e.heldBy)[e.x,e.y]=nimm();
  for(let i=0;i<n&&f.length&&c.en.filter(npcAktiv).length<6;i++){const s=mkEnemy({name:e.name,tier:'boss',element:e.el,level:e.L}),p=nimm();Object.assign(s,{x:p[0],y:p[1],sz:1,mensch:1,hp:e.hp,max:e.max,ac:e.ac,atk:e.atk,dmg:[...e.dmg],db:e.db,boss:null,sig:null,role:null,summon:1,npcHerr:e.id,bossVon:e.id,npcTrug:1,npcSeit:c.round,npcAbgang:'löst sich auf'});const b=foeImg(e);if(b)s.bossBild=b;c.en.push(s);k++}
- for(let i=c.en.length-1;i>0;i--){const j=rnd(i+1);[c.en[i],c.en[j]]=[c.en[j],c.en[i]]}return k}
+ for(let i=c.en.length-1;i>0;i--){const j=rnd(i+1);[c.en[i],c.en[j]]=[c.en[j],c.en[i]]}
+ /* Der Zielring darf die echte Gestalt nicht verraten. */
+ if(k){const alle=[e,...klingeBildVon(c,e)];if(alle.some(x=>x.id===c.target))c.target=pick(alle).id}return k}
 const klingeBildVon=(c,e)=>c.en.filter(x=>x.npcTrug&&x.bossVon===e.id&&x.hp>0);
 const klingeWeg=(c,e)=>{for(const s of klingeBildVon(c,e)){s.hp=0;s.fled=1}};
 const klingeKesh=e=>/kesh/i.test(e.name);
