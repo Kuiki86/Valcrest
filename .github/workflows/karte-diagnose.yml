@@ -1,0 +1,22 @@
+name: Karte Diagnose
+on:
+  push:
+    branches: ['claude/karte-standort-diagnose']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm install --no-save --no-package-lock playwright@1.58.2 && npx playwright install --with-deps chromium
+      - run: |
+          git worktree add /tmp/haupt origin/main; ln -s "$PWD/node_modules" /tmp/haupt/node_modules
+          for d in "$PWD" /tmp/haupt; do for i in 1 2 3; do
+            (cd $d; exec python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/server.log 2>&1) & s=$!; sleep 2
+            echo "=== $d $i"; (cd $d; NODE_OPTIONS="--require $GITHUB_WORKSPACE/tests/diag.cjs" node tests/freitext-schlaf-browser.cjs 2>&1 | cut -c1-400 || true); grep -nE '"GET /(index|\?|[^ ]*vc_reload)' /tmp/server.log || true; kill $s; sleep 1
+          done; done
