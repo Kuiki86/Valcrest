@@ -9,6 +9,6 @@
 **Selbst festgelegt (bitte prüfen):** alle Fundorte; gelesene Reiseführer machen ihre Orte als Hörensagen bekannt; „Die siebte Glocke“ nur im Erwachsenenmodus; die vier letzten Zeilen in „Die Schicht unter der Schicht“.
 
 **Offen:**
-- [ ] Gildenbücher III bis VI aus #514 einbauen (kamen erst nach #517 dazu)
+- [x] Gildenbücher III bis VI aus #514 einbauen (kamen erst nach #517 dazu)
 - [ ] Band I als Preis am Spieltisch im Hafen
 - [ ] Bilder für Schrottkathedrale und Jahrmarktplatz

@@ -4326,6 +4326,210 @@
           }
         ],
         "secrets": []
+      },
+      {
+        "id": "book-gilden-handwerk-valcrestis.03-die-waage-am-gildenring",
+        "name": "Gilden, Handwerk und Handel III – Die Waage am Gildenring",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Die Waage am Gildenring\n\n*Handel, Preise und die Kunst des Feilschens*\n\n*Ein Kaufmannswegweiser für Valcrest. Aufgezeichnet von Mara Fen, Schreiberin der Großen Handelsbörse.*"
+          },
+          {
+            "id": "p02",
+            "text": "## Vom Wert einer Ware und dem Wert eines Wortes\n\nDer Handel in Valcrest beginnt selten mit einer Münze. Er beginnt mit einem Blick: auf die Ware, auf den Verkäufer und auf die Frage, ob beide glauben, dass der andere etwas weiß, was sie selbst nicht wissen.\n\nDieses Buch ist für Lehrlinge, Reisende und jene gedacht, die nach einem langen Weg feststellen, dass ihr Beutel leichter und ihr Rucksack voller geworden ist. Es erklärt die Marktlagen der Stadt, die Gesichter hinter den Ständen und weshalb ein guter Preis nicht immer der niedrigste ist."
+          },
+          {
+            "id": "p03",
+            "text": "## Vorwort – Die Börse ist kein einzelner Tisch\n\nWer die Große Handelsbörse am Gildenring betritt, erwartet vielleicht einen Saal voller Kaufleute, die gleichzeitig rufen. Tatsächlich ist Handel in Valcrest über Bezirke, Werkstätten, Gilden und einzelne Händler verteilt. Eine Ware trägt den Preis ihrer Herstellung, ihres Weges und der Umstände, unter denen sie angeboten wird.\n\nDer Gildenring ist der Ort, an dem sich diese Wege kreuzen. Hier sitzen die Händlergilde, die Große Handelsbörse und das Kontor der Fernhändler nicht zufällig beieinander. Auf dem Großen Platz des Handels kann man sehen, wie rasch ein Gerücht über einen Preis wandert. Im Karawanenhof erkennt man, dass Entfernung ein Teil jeder Rechnung ist. Und in der Halle der verlorenen Waren lernt man, dass ein nicht abgeholtes Paket ebenfalls einen Besitzer gehabt hat.\n\nDer kluge Käufer fragt zuerst, woher die Ware kommt. Der kluge Verkäufer fragt, wohin sie gehen soll."
+          },
+          {
+            "id": "p04",
+            "text": "## Eine Stadt, mehrere Marktlagen\n\nValcrest setzt nicht überall denselben Grundpreis an. Am Kronhügel schlagen die Händler zwanzig Prozent auf, in der Tiefe fünfzehn. In der Gosse zahlt man fünfzehn Prozent weniger, im Steinbezirk fünf. Das macht nicht jede Ware besser und nicht jeden Handel sicherer, aber die Zahl auf dem Zettel ist eine andere.\n\nDer Steinbezirk kennt Bürgerpreise, etwas unter dem allgemeinen Ansatz. In der Tiefe wiederum ist ein Aufschlag vermerkt. Wer dort einkauft, bezahlt nicht allein für das Stück, sondern auch für die Umstände, unter denen es erreichbar ist.\n\nAuch Hafen und Messingviertel haben ihre Eigenheiten: Tränke und Munition kosten im Hafen fünfzehn Prozent weniger, Munition im Messingviertel ebenfalls fünfzehn Prozent weniger. Solche Unterschiede sind keine Einladung, jede Ware blind dort zu kaufen. Sie sind ein Hinweis, den eigenen Bedarf mit dem Ort zu vergleichen."
+          },
+          {
+            "id": "p05",
+            "text": "## Die Händler und ihre Launen\n\nAm Kronhügel verhandelt man mit Madame Orsolya. Sie ist hochnäsig und schätzt gute Manieren. Magister Fenwick im Arkanum ist zerstreut und liebt Fachsimpelei. Am Gildenring begegnet man Händlerin Brisa, die als gerissen gilt und harte Verhandler respektiert.\n\nIm Hafen steht Käpt’n Rorik, launisch und empfänglich für Seemannsgarn. Werkmeisterin Tilde im Messingviertel ist nüchtern: Sie zählt Zahlen. In der Gosse handelt Hehler Nix misstrauisch und stellt keine Fragen. Bruder Anselm im Kirchenviertel ist gütig und gewährt Gläubigen einen Nachlass. Krämer Holm im Steinbezirk plaudert gern. Kräuterfrau Ysolde im Hain tauscht lieber, als zu verkaufen. Und in der Tiefe will der unheimliche Blinde Mott Geheimnisse statt Münzen.\n\nDiese Beschreibungen sind keine sichere Formel. Sie sind ein Anfang für ein Gespräch. Wer mit Tilde über Omen redet, wird vielleicht weniger erreichen als mit einer sauberen Rechnung; wer Brisa beleidigt, hat ihre Härte mit der eigenen verwechselt."
+          },
+          {
+            "id": "p06",
+            "text": "## Feilschen ist eine tägliche Entscheidung\n\nBei jedem Händler kannst du einmal pro Tag feilschen. Es kommt darauf an, die passende Seite an sich zu zeigen, und wer den Beruf des Händlers gelernt hat, tut sich leichter. Bei Madame Orsolya zählt Etikette. Bei misstrauischen oder unheimlichen Gegenübern kann Einschüchtern gefragt sein; bei Magister Fenwick Arkanes Wissen. In den übrigen Fällen hilft Überzeugen.\n\nGelingt es, sinken die Preise für diesen Tag um mindestens zehn Prozent, bei einem guten Auftritt um mehr. Wer einen Glanztag erwischt, bekommt ein Viertel erlassen. Misslingt es, zahlt man bis zum Abend zehn Prozent mehr, und wer sich gründlich blamiert, zwanzig.\n\nDarum lohnt es sich, vor dem Gespräch zu überlegen, was man braucht und welche Fertigkeit man glaubhaft einsetzen kann. Eine zweite Gelegenheit gibt es bei diesem Händler erst am nächsten Tag, und eine Viertelstunde ist auch schnell vertan."
+          },
+          {
+            "id": "p07",
+            "text": "## Was ein Preis noch enthält\n\nDer ausgewiesene Preis kann sich mit der Weltlage verändern. Ereignisse können Mindestpreise anheben. Ein Hextech-Fieber verteuert Kristallware, ein Gildenkrieg Waffen, eine Magiesteuer Folianten und Foki. Angst vor dem Kult kann Tränke verteuern. Diese Zuschläge richten sich nach dem Stand der jeweiligen Lage.\n\nEine solche Preisänderung ist keine Aussage darüber, dass ein Gegenstand besser geworden ist. Sie beschreibt Knappheit, Nachfrage oder politische Unruhe. Manchmal ist es vernünftig, zu warten. Manchmal kostet das Warten mehr als der Aufschlag.\n\nWer eine seltene Komponente besitzt, sollte sich außerdem fragen, ob sie auf dem Markt mehr wert ist als in der Werkstatt. Erz, Essenzen, Stoff, Leder, Tinte, Edelsteine und Bauteile können Verbrauchsmaterial für Berufe und Experimente sein. Eine verkaufte Zutat lässt sich nicht im selben Augenblick in ein Rezept zurückverwandeln."
+          },
+          {
+            "id": "p08",
+            "text": "## Kaufen, tauschen, weiterverkaufen\n\nNicht jeder Handel muss mit Gold enden. Kräuterfrau Ysolde bevorzugt Tausch, und der Blinde Mott sucht Geheimnisse. Das ist keine Garantie für einen bestimmten Gegenstand. Es erinnert daran, dass ein Tauschpartner einen anderen Maßstab für Wert haben kann als eine Münzschale.\n\nVor einem Verkauf sollte man den eigenen Bedarf prüfen: Ist das Stück eine Zutat für den nächsten Auftrag? Fehlt es einer bekannten Rezeptur? Kennt jemand in deiner Runde einen Beruf, der daraus mehr machen kann? Auf dem Markt sieht ein Barren wie Geld aus; auf der Werkbank kann er der Anfang einer Klinge, eines Werkzeugs oder eines Versuchs sein.\n\nWer mit Waren handelt, sollte auch die Lage der Stadt beobachten. Hafen und Messingviertel bieten günstige Munition; der Hafen ist zudem für Tränke günstig. Solche konkreten Unterschiede sind nützlicher als ein Gerücht, der beste Preis sei immer am selben Stand zu finden."
+          },
+          {
+            "id": "p09",
+            "text": "## Fernhandel und die Kosten des Weges\n\nDas Kontor der Fernhändler, der Karawanenhof und das Frachtbüro zeigen drei Seiten desselben Geschäfts: Vereinbarung, Transport und Ankunft. Ware, die eine weite Strecke übersteht, hat nicht nur ihren Herstellungswert. Sie hat einen Weg hinter sich, auf dem Zeit, Lagerraum und sichere Übergabe zählen.\n\nIm Lagerbüro wird aus einer Lieferung ein Eintrag; in der Halle der verlorenen Waren wird aus einem fehlenden Eintrag womöglich eine Suche. Ein Kaufmann, der Fracht verspricht, muss daher mehr als den Preis nennen: Menge, Zustand, Frist und den Ort, an dem die Ware übergeben werden soll.\n\nEin schriftlicher Vertrag ersetzt kein Vertrauen. Er macht aber sichtbar, worauf sich beide Seiten geeinigt haben. Wer nur „bald“ verspricht, sollte sich nicht wundern, wenn der andere „nie“ versteht."
+          },
+          {
+            "id": "p10",
+            "text": "## Die Rechnung nach dem Handel\n\nEin erfolgreicher Handel endet nicht beim Bezahlen. Prüfe, ob die Menge stimmt, ob die Ware heil ist und ob du die nötigen Materialien für dein Vorhaben behalten hast. Notiere dir, wann du mit einem Händler gesprochen hast: Die tägliche Gelegenheit zum Feilschen kehrt erst mit einem neuen Tag zurück.\n\nLehrlinge sollten ihre Ausgaben mit dem geplanten Handwerk verbinden. Eine günstige Zutat, die am falschen Ort gekauft wurde, ist nicht günstig, wenn der Weg sie verschlingt. Ein hoher Preis für das fehlende Teil eines termingebundenen Auftrags kann dagegen ein kluger Einkauf sein.\n\nUnd wer einen Streit vermeiden möchte, zählt vor beiden Seiten nach."
+          },
+          {
+            "id": "p11",
+            "text": "## Schlusswort – Eine gute Waage hat zwei Schalen\n\nDer Handel ist kein Wettkampf, bei dem eine Seite gewinnen und die andere verlieren muss. Eine Händlerin, die wieder mit dir spricht, kann wertvoller sein als ein einmaliger Nachlass. Eine Werkstatt, die pünktlich beliefert wird, erinnert sich an verlässliche Kundschaft. Ein Käufer, der seine Zutaten nicht verschwendet, kann morgen selbst etwas anbieten.\n\nDie Waage am Gildenring steht gerade, solange beide Schalen Gewicht tragen. Wer das versteht, verlässt den Markt vielleicht mit weniger Münzen, aber selten ohne einen Plan."
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-gilden-handwerk-valcrestis.04-auftrag-rezept-und-meisterstueck",
+        "name": "Gilden, Handwerk und Handel IV – Auftrag, Rezept und Meisterstück",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Auftrag, Rezept und Meisterstück\n\n*Von der Werkbank bis zur Übergabe*\n\n*Ein Werkstattbuch für Berufsleute und ihre Auftraggeber. Gesammelt von Meisterin Sella Dorn in der Halle der Meisterstücke.*"
+          },
+          {
+            "id": "p02",
+            "text": "## Über Arbeit, Versuch und das Wort „fertig“\n\nEin Stück ist nicht fertig, wenn der letzte Hammerschlag fällt. Es ist fertig, wenn die Arbeit geprüft, sicher verwahrt und der richtigen Person übergeben wurde.\n\nIn Valcrest beginnen viele Wege in einer Werkstatt und enden an einem Auftragstisch. Dazwischen liegen Material, Zeit, Berufserfahrung und die Bereitschaft, einen Versuch zu wagen. Dieses Buch beschreibt, was das Handwerk bereits verlangt: Rezepte, Experimente, Fristen und den Unterschied zwischen einem gewöhnlichen Stück und einem Meisterstück."
+          },
+          {
+            "id": "p03",
+            "text": "## Vorwort – Der Auftrag gehört zu beiden Seiten\n\nEin Kunde bringt nicht bloß eine Liste. Er bringt ein Bedürfnis, eine Frist und manchmal eine Geschichte, die er lieber nicht erzählt. Die Werkstatt nimmt dafür Material und Zeit in die Hand. Wenn beide Seiten ihre Pflichten kennen, wird aus einer Bitte ein Auftrag.\n\nKundenaufträge kommen, sobald man in einer Werkstatt bekannt ist. Mehr als drei nimmt niemand zugleich an, und für jeden Beruf hängt immer nur einer am Brett. Ein Auftrag nennt den Beruf, den Gegenstand, die Menge, den Auftraggeber, den Grundlohn und den Fälligkeitstag. Die Frist liegt vier bis sechs Tage nach dem Auftragstag.\n\nDie Namen auf den Bestellungen sind vertraute aus Valcrest: Witwe Harlan, Leutnant Kessel, Bäcker Ombrecht, Magistra Lune, Kapitänin Dray, die Zwillinge Fenn, Gräfin Vell, Bruder Tamas und Wirt Gorm. Nicht jede Person verlangt dasselbe. Die Werkstatt erkennt die konkrete Forderung am Eintrag, nicht an einer Vermutung über den Namen."
+          },
+          {
+            "id": "p04",
+            "text": "## Material vor dem ersten Arbeitsschritt\n\nVor dem Herstellen steht die Prüfung des Vorrats. Eine Bestellung kann ein Stück oder mehrere verlangen. Bei Munition und Tränken werden zwei verlangt, sonst ein Stück. Der Werkstoff, das Rezept und die verfügbare Berufsstufe entscheiden, ob die Arbeit überhaupt begonnen werden kann.\n\nMaterial ist nicht bloß eine Zahl. Erz kann in einer Schmiede fehlen; Kräuter, Essenzen, Edelsteine, Tinte, Stoff, Leder oder Bauteile können für eine andere Arbeit vorgesehen sein. Ein Auftrag, der heute erfüllbar scheint, kann morgen mit einem Experiment kollidieren, wenn die letzten Einheiten schon verbraucht wurden.\n\nSchreibe darum vor dem ersten Schritt auf: Was wird verlangt? Was ist vorhanden? Was bleibt nach der Herstellung übrig? Ein leerer Materialkasten ist eine präzise Antwort, aber selten die erwünschte."
+          },
+          {
+            "id": "p05",
+            "text": "## Werkzeit und Fälligkeit\n\nKundenaufträge laufen nach Tagen. Eine offene Bestellung zeigt den Fälligkeitstag und die verbleibende Zeit. Solange die Frist nicht überschritten ist, kann die passende Arbeit vorbereitet und anschließend geliefert werden. Wird die Frist verpasst, verschwindet der Auftrag; und bei der Bürgerschaft sinkt der Ruf ein wenig.\n\nDer Schaden ist klein, aber er spricht sich herum. Ein versäumter Auftrag ist nicht dasselbe wie eine misslungene Herstellung. Er ist eine nicht eingehaltene Zusage.\n\nPlane deshalb nicht nur die Werkzeit. Berücksichtige Wege, andere Vorhaben und die Frage, ob das verlangte Rezept bereits bekannt ist. Ein Auftrag, der zu spät angenommen wird, wird nicht dadurch pünktlich, dass man schneller darüber spricht."
+          },
+          {
+            "id": "p06",
+            "text": "## Geheimrezepte und das Experiment\n\nManche Rezepturen werden nicht einfach aus einem offenen Verzeichnis gewählt. Sie müssen entdeckt werden. Für ein Experiment braucht man eine geeignete Werkstatt und einen passenden Beruf. Man wählt zwei oder drei verschiedene Materialien; von jedem ausgewählten Material wird eine Einheit verbraucht. Der Versuch kostet sechzig Minuten.\n\nEin gelungenes Experiment kann ein Geheimrezept offenbaren, sofern der Beruf die geforderte Erfahrung erreicht hat. Ist die Mischung richtig, aber die Berufsstufe noch zu niedrig, gibt es einen Hinweis auf die fehlende Übung. Ein Versuch ohne passende Rezeptur bringt dennoch etwas Übung, aber er erzeugt nicht automatisch eine neue Entdeckung.\n\nWelche Entdeckungen in der Halle der Meisterstücke verzeichnet sind, steht hier mit Absicht nicht. Ich habe die Liste gesehen. Sie ist länger, als die meisten Meister zugeben, und für fast jeden Beruf steht etwas darauf. Die Werkstatt soll entdeckt werden, nicht bloß abgeschrieben."
+          },
+          {
+            "id": "p07",
+            "text": "## Die eigene Rezeptliste verstehen\n\nEin entdecktes Rezept gehört zur persönlichen Werkstattkenntnis. Das Rezeptbuch zeigt, was bekannt ist und was noch fehlt. Die Berufsstufe ist dabei wichtig: Ein Eintrag, der mehrere Stufen über der eigenen Erfahrung liegt, wird nicht allein durch Neugier ausführbar.\n\nDie Versuche der Runenschreiber und Juweliere können außerdem geheime Verzauberungen berühren. Dort zählt nicht nur die Zahl der Materialien. Die Berufserfahrung muss die nötige Schwelle erreichen. Wenn die richtige Mischung gefunden wird, die Übung aber noch fehlt, ist das kein endgültiges Scheitern. Es ist ein Hinweis darauf, dass der nächste Versuch erst nach weiterer Arbeit sinnvoll ist.\n\nFühre ein sauberes Werkstattbuch: Beruf, Materialkombination, Dauer, beobachtetes Ergebnis und erreichte Stufe. So kann man eine Vermutung von einer bestätigten Rezeptur unterscheiden."
+          },
+          {
+            "id": "p08",
+            "text": "## Qualität ist mehr als ein glänzender Rand\n\nEin Meisterstück gelingt nicht auf Bestellung. Wenn es gelingt, sieht man es sofort, und der Handwerker darf ihm einen Namen geben. Auch dem Kunden ist es etwas wert: Wird ein Meisterstück mit der Lieferung abgegeben, zahlt der Auftrag eineinhalbmal den Grundlohn.\n\nDas Meisterstück ersetzt weder die verlangte Menge noch die rechtzeitige Übergabe. Es ist ein Qualitätsmerkmal innerhalb einer erfüllten Bestellung. Wenn die Bestellung zwei Tränke fordert, genügt ein einzelner meisterlicher Trank nicht. Wenn die Frist verstrichen ist, rettet ein schöner Name den Auftrag nicht.\n\nDie Halle der Meisterstücke bewahrt Arbeiten auf, die über ihre unmittelbare Funktion hinausweisen. Dort zählt nicht nur, was ein Gegenstand kann. Auch die Sorgfalt, die Entscheidung des Handwerkers und der Weg durch die Werkstatt gehören zu seiner Geschichte."
+          },
+          {
+            "id": "p09",
+            "text": "## Übergabe, Lohn und Ruf\n\nBei der Lieferung werden die geforderten Gegenstände abgegeben. Der Auftrag zahlt den festgelegten Grundlohn. Ist unter den übergebenen Stücken ein Meisterstück, erhöht sich die Auszahlung auf das Eineinhalbfache. Zugleich wächst die Übung im Beruf, und der Ruf bei der Bürgerschaft steigt.\n\nBelohnt werden also drei Dinge: passende Arbeit, volle Menge und rechtzeitige Übergabe. Die Übung hilft der Werkstatt, der Lohn deckt den Aufwand, und der Ruf zeigt, dass die Stadt ihre Zusagen ernst nimmt.\n\nEine Lieferung sollte man prüfen, bevor man sie aus der Hand gibt: Ist es der richtige Gegenstand? Reicht die Menge? Ist noch ein Meisterstück dabei? Stimmen Auftraggeber und Frist? Ein sauberer Abschluss ist Teil der Fertigung."
+          },
+          {
+            "id": "p10",
+            "text": "## Wenn etwas schiefgeht\n\nEin Auftrag kann an fehlendem Material, einem unbekannten Rezept oder einer abgelaufenen Frist scheitern. Diese Fälle sehen ähnlich aus, haben aber unterschiedliche Ursachen. Fehlendes Material verlangt Beschaffung oder Tausch. Ein unbekanntes Rezept verlangt Wissen und möglicherweise Experimente. Eine überschrittene Frist lässt sich nicht durch eine nachträgliche Erklärung zurückdrehen.\n\nEin Experiment ist ebenfalls keine sichere Abkürzung. Es verbraucht die ausgewählten Materialien und nimmt Zeit in Anspruch. Wer ohne Aufzeichnung wiederholt dieselbe Mischung versucht, zahlt für die eigene Vergesslichkeit.\n\nDie beste Werkstattpraxis ist nüchtern: Fehler notieren, Vorrat prüfen und nur das versprechen, was man innerhalb der Frist liefern kann. Ein Kunde kann verzeihen, dass ein Rezept noch unbekannt ist. Er kann schwerer verzeihen, dass niemand rechtzeitig Bescheid wusste."
+          },
+          {
+            "id": "p11",
+            "text": "## Schlusswort – Der Name bleibt am Werk\n\nEin Auftrag endet mit der Übergabe. Das Handwerk endet dort nicht. Jedes gelieferte Stück trägt die Entscheidung, welche Materialien verwendet wurden, wie viel Zeit man eingesetzt hat und ob der Meister den letzten Blick darauf geworfen hat.\n\nDas Rezept macht eine Arbeit wiederholbar. Der Auftrag macht sie notwendig. Das Meisterstück macht sie erinnerbar.\n\nWenn diese drei Dinge zusammenkommen, ist das Werk nicht bloß fertig. Es ist bereit, Valcrest zu verlassen."
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-gilden-handwerk-valcrestis.05-was-stadt-und-land-hergeben",
+        "name": "Gilden, Handwerk und Handel V – Was Stadt und Land hergeben",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Was Stadt und Land hergeben\n\n*Rohstoffe, Sammelgebiete und Herkunft*\n\n*Zusammengestellt von Jora Pell, Schreiberin im Karawanenhof.*"
+          },
+          {
+            "id": "p02",
+            "text": "## Ein Verzeichnis für Sammler, Fuhrleute und Werkstätten\n\nEin Rohstoff ist erst dann eine Ware, wenn jemand ihn findet, trägt und an einen Ort bringt, an dem er gebraucht wird. Dieses Buch verzeichnet die Grundstoffe, die in Valcrest gesammelt werden können, und die Bezirke, in denen die städtischen Sammellisten sie führen.\n\nEs verspricht weder eine sichere Fundstelle noch eine bestimmte Menge. Die Listen benennen, was zu einem Gebiet gehört. Wer daraus eine Route machen will, braucht Augen, Zeit und Platz im Gepäck."
+          },
+          {
+            "id": "p03",
+            "text": "## Vorwort – Die Karte beginnt am Lager\n\nAm Karawanenhof ist ein Rohstoff kein Wort auf einer Liste. Man sieht Säcke, Kisten, Bündel und Ladungen, deren Herkunft auf dem Begleitzettel stehen sollte. Holz aus dem Hafen ist nicht dasselbe wie Holz, das jemand im Hain gesammelt hat, auch wenn im Lager beides einfach Holz heißt.\n\nGesammelt wird in sechs Bezirken: im Kirchenviertel, im Hain, in der Tiefe, im Messingviertel, in der Gosse und im Hafen. Die Listen führen Warenarten, keine einzelnen Pflanzen oder Gruben. Ein gefundener Stoff kann anschließend in Werkstatt, Handel oder Auftrag eingehen. Bevor du losgehst, überlege deshalb, was deine Berufe tatsächlich verarbeiten.\n\nDer Kräuterkundige gewinnt durch seine Berufsausbildung mehr Ertrag beim Sammeln; der Kartograf kann Karten anfertigen und erhält einen zusätzlichen Fund. Diese Vorteile machen den Blick auf die Karte wertvoll. Sie sagen jedoch nicht voraus, welches einzelne Material bei einem bestimmten Sammelversuch auftaucht."
+          },
+          {
+            "id": "p04",
+            "text": "## Sechs Bezirke, sechs Sammellisten\n\nIm Kirchenviertel führt die Sammelliste Kräuter und Saatgut. Im Hain stehen Kräuter, Holz und Saatgut. In der Tiefe sind Eisenerz, Edelsteine und Hextech-Feinteile verzeichnet. Das Messingviertel führt Hextech-Feinteile und Erz.\n\nIn der Gosse kann man Stoff, Leder und Kräuter finden. Im Hafen sind Holz, Stoff und Leder eingetragen. Eine Liste ist kein Versprechen, dass jeder Gang einen Fund ergibt.\n\nDie Aufteilung hat einen praktischen Sinn. Wer Zutaten für Alchemie und Kochen sucht, schaut auf Hain, Kirchenviertel und Gosse. Wer Metall und technische Teile braucht, orientiert sich an Tiefe und Messingviertel. Wer textile oder lederne Grundstoffe sucht, vergleicht Gosse und Hafen."
+          },
+          {
+            "id": "p05",
+            "text": "## Kräuter und Saatgut\n\nKräuter stehen in den Sammellisten von Kirchenviertel, Hain und Gosse. Saatgut gibt es im Kirchenviertel und im Hain. Damit führen die beiden Bezirke am Rand kultivierter und geweihter Flächen ein anderes Angebot als die geschäftige Gosse.\n\nDaneben gibt es besondere Kräuter: Glutkraut, Blutkraut, Nachtkraut, Giftkraut und Dämmerblüte. Man findet sie nicht beim Sammeln am Weg, sondern zieht sie im Garten. Aus dem Namen allein lässt sich keine Wirkung ableiten, entscheidend ist das Rezept.\n\nWer Kräuter sammelt, sollte sie nach Materialart sortieren und nicht nur nach Farbe oder Geruch. Ein Alchemist, ein Koch und ein Kräuterkundiger können dieselbe Grundkategorie brauchen, doch ihre bekannten Rezepte sind verschieden. Saatgut ist zudem ein eigener Vorrat und kein Ersatz für bereits gesammelte Kräuter."
+          },
+          {
+            "id": "p06",
+            "text": "## Holz – leicht zu übersehen, schwer zu ersetzen\n\nHolz ist in Hain und Hafen auf der Sammelliste. Es wirkt unscheinbar neben Essenzen und Edelsteinen, doch ein Handwerker, der nur seltene Zutaten hortet, kann an einem gewöhnlichen Grundstoff scheitern.\n\nDer Hain und der Hafen verlangen unterschiedliche Wege. Im Hain liegt Holz neben Kräutern und Saatgut; am Hafen neben Stoff und Leder. Wer mehrere Berufe versorgt, kann eine Route daher nach benötigten Kategorien planen, statt wahllos durch die Stadt zu gehen.\n\nEin Vorrat sollte nach dem Einsammeln geprüft werden. Das Wort „Holz“ auf dem Zettel sagt nichts über Baumart oder Güte. Der Schreiner wird danach fragen, das Lager nicht."
+          },
+          {
+            "id": "p07",
+            "text": "## Erz und Edelsteine\n\nDie Tiefe führt Eisenerz und Edelsteine. Auch das Messingviertel listet Erz, dort zusammen mit Hextech-Feinteilen. Das macht beide Gegenden für Metallarbeit interessant, doch nur die Tiefe führt in der Sammelliste auch Edelsteine.\n\nEin Juwelier nutzt Edelsteine für Schmuck und Foki; Schmiedearbeit beginnt mit Metall und kann weitere Zutaten verlangen. Wer einen Auftrag annimmt, sollte den Namen der Zutat im Rezept abgleichen, statt eine ähnlich aussehende Ware für austauschbar zu halten.\n\nBei Edelsteinen ist Geduld Teil des Handwerks. Der Grundstoff kann für einen Ring, einen Fokus, ein Amulett oder ein Seelengefäß gebraucht werden. Ein Stein, der heute verkauft wird, fehlt morgen vielleicht bei einem Experiment."
+          },
+          {
+            "id": "p08",
+            "text": "## Stoff und Leder\n\nStoff und Leder stehen sowohl in der Gosse als auch im Hafen. Beide Materialien sind dadurch an Bezirke gebunden, die sich im Charakter stark unterscheiden: Hinterhöfe und Werkwege auf der einen, Lager, Schiffe und Anlieferung auf der anderen Seite.\n\nDie Schneiderkunst verwendet Stoffe und Lederwaren für verschiedene Arbeiten. Schneider fertigen unter anderem Leder, Stoff, Umhänge, Roben und Rucksäcke; die Meisterwege Gewandmeister und Lederkünstler vertiefen unterschiedliche Teile dieses Handwerks. Die Sammelliste benennt jedoch nur Stoff und Leder, nicht jede spätere Ausführung wie Seide, Samt oder Brokat.\n\nSolche feinen Stoffe kauft man auf dem Markt, und im Lager liegen sie für sich. Verwechsle sie nicht mit gewöhnlichem Stoff und Garn. Eine Werkstatt darf aus einer Grundkategorie viele Waren machen, aber die Materialien bleiben im Rezept getrennt."
+          },
+          {
+            "id": "p09",
+            "text": "## Hextech-Feinteile\n\nHextech-Feinteile sind im Messingviertel und in der Tiefe eingetragen. Sie bilden den technischen Grundstoff für Arbeit an Schusswaffen, Munition und Zahnradkernen. Dafür ist der Hextech-Feinmechaniker zuständig; sein Beruf ist im Messingviertel zu Hause.\n\nDie Nähe zwischen Fund und Werkstatt macht das Messingviertel zu einem sinnvollen Ausgangspunkt für technische Arbeit. Die Tiefe eröffnet eine zweite Sammelroute, auf der zusätzlich Erz und Edelsteine gelistet sind. Das ist nützlich für alle, die mehr als ein Vorhaben verfolgen.\n\nFeinteile sind keine fertige Waffe. Sie müssen in eine passende Rezeptur eingehen und mit den weiteren geforderten Bestandteilen zusammengebracht werden. Wer sie verkauft, sollte zuerst prüfen, ob ein Auftrag, eine bekannte Rezeptur oder ein Experiment davon abhängt."
+          },
+          {
+            "id": "p10",
+            "text": "## Die Route planen, nicht den Fund erfinden\n\nEine brauchbare Sammelroute folgt den Materialgruppen. Für Kräuter und Saatgut bieten Kirchenviertel und Hain Überschneidungen; der Hain verbindet Kräuter mit Holz. Die Tiefe verbindet Erz, Edelsteine und Feinteile. Das Messingviertel bringt Feinteile mit Erz zusammen. Gosse und Hafen teilen Stoff und Leder, wobei der Hafen auch Holz führt.\n\nDiese Überschneidungen helfen bei der Planung, aber sie sind keine Zusage über Dauer, Menge oder Glück. Notiere, welches Material du brauchst, wo es auf der Liste steht und wie viel davon dein Vorhaben verlangt. Der Kartograf kann den Weg unterstützen, der Kräuterkundige den Sammelertrag; keiner von beiden macht eine unpassende Materialliste passend."
+          },
+          {
+            "id": "p11",
+            "text": "## Schlusswort – Herkunft ist der erste Arbeitsschritt\n\nDie Werkstatt sieht am Ende einen Vorrat. Der Sammler erinnert sich an den Weg dorthin. Ein gutes Handwerksbuch bewahrt beides: den Namen des Materials und die Kenntnis, wo man es in Valcrest findet.\n\nAm Karawanenhof wird jede Ladung zum Teil einer neuen Route. Bevor du aufbrichst, prüfe die Liste. Wenn du zurückkehrst, prüfe den Vorrat. Und wenn du etwas findest, das nicht in diesem Buch steht, schreib es an den Rand. So ist dieses Buch entstanden."
+          }
+        ],
+        "secrets": []
+      },
+      {
+        "id": "book-gilden-handwerk-valcrestis.06-essenz-tinte-und-zahnrad",
+        "name": "Gilden, Handwerk und Handel VI – Essenz, Tinte und Zahnrad",
+        "pages": [
+          {
+            "id": "p01",
+            "text": "# Essenz, Tinte und Zahnrad\n\n*Besondere Werkstoffe und ihre Wege durch die Handwerkskunst*\n\n*Nach den Lehrtafeln der Halle der Berufsausbildung im Gildenring.*"
+          },
+          {
+            "id": "p02",
+            "text": "## Ein Werkstattregister für Stoffe mit mehr als einem Zweck\n\nManche Materialien werden gesammelt, andere gekauft, wieder andere erst durch einen Versuch verständlich. Dieses Register führt die besonderen Stoffe des Valcrester Handwerks zusammen: magische Essenzen, Runentinte, Arkankristalle, Seelensplitter, Glas und die feineren Zutaten der Werkstätten.\n\nEs erklärt, wo solche Stoffe in bekannten Rezepturen auftauchen und was beim Experiment verbraucht wird. Es erklärt nicht, dass eine Zutat allein eine bestimmte Kraft verleiht. Die Wirkung gehört zum fertigen Rezept."
+          },
+          {
+            "id": "p03",
+            "text": "## Vorwort – Ein Name ist noch keine Wirkung\n\nArkanstaub, Runentinte und Seelensplitter kennt jeder Lehrling dem Namen nach. Dazu kommen Essenzen für Feuer, Frost, Blitz, Erde, Wind, Natur, Licht, Schatten, Blut, Leere und Arkanes. Bindungsessenz und Arkankristall sieht man seltener.\n\nEin Name kann einen Handwerker auf eine Vermutung bringen. Er beweist aber keine Wirkung. Erst ein tatsächlich bekanntes Rezept oder ein erfolgreicher Versuch zeigt, wozu ein Bestandteil taugt. Darum unterscheidet dieses Buch zwischen Vorrat, Versuch und fertigem Gegenstand.\n\nDie Halle der Berufsausbildung ist ein passender Ort, um diese Unterscheidung zu lernen. Dort beginnt die Arbeit nicht mit dem Mischen, sondern mit der Frage, welche berufliche Werkstatt und welche Stufe für den Versuch zuständig sind."
+          },
+          {
+            "id": "p04",
+            "text": "## Drei Arten besonderer Zutaten\n\nArkanstaub, Runentinte und Seelensplitter sind Grundstoffe, und keiner ersetzt den anderen. Staub ist der Anfang: Aus zwei Teilen reibt der Runenschreiber eine Portion Tinte. Tinte trägt Zeichen. Splitter sind selten, und man braucht sie dort, wo ein Stück über das Gewöhnliche hinaus verfeinert werden soll.\n\nDie Elementessenzen tragen ihren Bereich im Namen. Sie gehören in getrennte Fläschchen und auf getrennte Regalbretter. Daneben gibt es Glas und feinere Stoffe wie Leinen, Samt, Seide, Brokat, Goldfaden und Ziermetall.\n\nDiese Einteilung ist für die Werkbank wichtiger als ein allgemeiner Ausdruck wie „magischer Staub“. Wenn ein Rezept Runentinte verlangt, ersetzt eine beliebige Essenz sie nicht. Wenn es eine bestimmte Essenz nennt, genügt nicht irgendeine andere Farbe im Vorrat."
+          },
+          {
+            "id": "p05",
+            "text": "## Metall nimmt Eigenschaften nur im Rezept an\n\nDie bekannten Arbeiten des Schmieds kommen ohne jeden Zauber aus. Der Dolch braucht Eisenerz und Holz, das Langschwert mehr Erz und etwas Leder für den Griff, das Kettenhemd viel Erz und Geduld.\n\nDass es auch anders geht, weiß jeder, der einmal eine Klinge gesehen hat, die im Dunkeln glüht. Fragt man den Schmied danach, sagt er, das sei eine Frage der Übung, und dreht das Blatt um. So viel darf hier stehen: Nicht jeder Gegenstand, der neben einer Essenz liegt, nimmt etwas davon an. Es braucht die richtige Mischung und eine Hand, die sie schon oft geführt hat.\n\nWer sucht, sollte seine Rezeptliste und seinen Vorrat nebeneinanderlegen. Ein Splitter, der für eine Verfeinerung zurückgelegt wurde, ist nicht mehr frei für einen Versuch."
+          },
+          {
+            "id": "p06",
+            "text": "## Kräuter, Licht und Schatten in der Alchemie\n\nDer einfachste Trank besteht aus Kräutern und sonst nichts. Für den Manatrank kommt arkane Essenz dazu, für die Giftphiole Naturessenz, und die Feuerbombe entsteht ganz ohne Kraut aus Feueressenz und Arkanstaub.\n\nDer Kräuterkundige braucht für dieselbe Heilung weniger Kräuter als der Alchemist, und aus einem größeren Bündel zieht er Naturessenz. Wer Nachtkraut im Garten hat, kann den Alchemisten bitten, Schattenessenz daraus zu gewinnen. Der Koch wirft Feueressenz in die Suppe, und wer sie einmal gegessen hat, weiß, warum.\n\nDaneben gibt es Mischungen, über die in den Lehrsälen nur gelächelt wird. Es lohnt sich, aufzuhorchen, wenn ein Versuch misslingt: Manchmal bleibt die Ahnung zurück, welche Zutat noch zu etwas Besonderem gehört."
+          },
+          {
+            "id": "p07",
+            "text": "## Edelstein, Runentinte und Arkanes\n\nEdelstein und Runentinte ergeben zusammen den Runenstein, das erste größere Stück, an dem ein Runenschreiber gemessen wird. Für eine ganz neue Rune braucht er mehr Tinte und einen Seelensplitter dazu, und die Übung mehrerer Jahre.\n\nDer Juwelier geht einen anderen Weg. Er schleift den Stein, fasst ihn mit etwas Erz zum Ring oder setzt zwei Steine zu einem Fokus zusammen. Ein Edelstein, der heute als Schmuck verkauft wird, fehlt morgen für beides.\n\nBeide Berufe erzählen, dass sich ihnen beim Versuch schon Formeln gezeigt haben, die in keinem Lehrbuch stehen. Aufgeschrieben hat sie keiner. Auch das ist eine Auskunft."
+          },
+          {
+            "id": "p08",
+            "text": "## Hextech: Feinteile und Elementladung\n\nEine Kugel aus dem Messingviertel ist schnell erklärt: Feinteile und eine Essenz. Feuer, Frost oder Blitz, mehr Auswahl hat der Lehrling nicht, und das ist auch besser so. Für den Zahnradkern kommt zu den Feinteilen Erz, für die Pistole außerdem Holz.\n\nFeinteile ersetzen weder Erz noch einen Splitter, wenn das Rezept beides nennt. Eine technische Werkstatt prüft Mengen genau. So vermeidet sie, einen seltenen Vorrat aufzubrauchen und am Ende eine halbe Maschine zu besitzen.\n\nHextech-Werkstätten und Zahnradbörse liegen im Messingviertel nah beieinander, und auch Feinteile und Erz sammelt man dort. Wer nachts am Hinterhof der Werkstätten vorbeigeht, hört manchmal einen Knall, der zu keinem bekannten Rezept passt."
+          },
+          {
+            "id": "p09",
+            "text": "## Stoff, Leder und der Staub des Nähkastens\n\nAuch Schneider greifen zu besonderen Zutaten. Der Wappenrock wird aus Stoff und Lichtessenz gearbeitet, die Robe verlangt Arkanstaub, der Umhang Schattenessenz. Man sieht den Stücken an, dass mehr als Garn darin steckt.\n\nSamt, Seide, Brokat und Goldfaden sind keine anderen Namen für gewöhnlichen Stoff. Wenn ein Schnitt sie verlangt, muss genau dieser Ballen im Regal liegen.\n\nUnd dann gibt es noch die Schublade, die jeder Schneider zuschiebt, wenn Kundschaft hereinkommt. Die Meisterwege Gewandmeister und Lederkünstler sind bekannt. Was in der Schublade liegt, muss man selbst herausfinden."
+          },
+          {
+            "id": "p10",
+            "text": "## Experimentieren heißt verbrauchen\n\nEin Experiment wählt zwei oder drei verschiedene Materialien. Von jedem gewählten Stoff wird eine Einheit verbraucht; der Versuch dauert sechzig Minuten. Eine geheime Rezeptur kann entdeckt werden, wenn der richtige Beruf gewählt ist und die nötige Übung erreicht wurde.\n\nDie Mischung eines Versuchs ist nicht die Menge des fertigen Rezepts. Eine spätere Herstellung kann mehrere Einheiten einer Zutat verlangen, obwohl beim Entdeckungsversuch je Stoff nur eine Einheit eingesetzt wird. Wer diese beiden Schritte verwechselt, rechnet seinen Vorrat falsch.\n\nIst die Mischung passend, aber die Berufsstufe zu niedrig, gibt es einen Hinweis auf die fehlende Erfahrung. Ist die Kombination unpassend, entsteht nichts Brauchbares. Notiere jeden Versuch mit Beruf, Materialien und Ergebnis. Ein sauberes Protokoll spart mehr als eine volle Kiste vergessener Zutaten."
+          },
+          {
+            "id": "p11",
+            "text": "## Schlusswort – Das Werk kennt seine Bestandteile\n\nBesondere Materialien erzählen von der Arbeit, die sie ermöglichen. Doch erst die Werkstatt ordnet sie: Metall und Essenz werden zu einer bestimmten Klinge, Edelstein und Tinte zu einem bestimmten Zeichen, Feinteil und Ladung zu einer technischen Entdeckung.\n\nLerne die Materialnamen. Prüfe Rezept und Stufe. Trenne Versuch von Herstellung. Und schreibe erst dann „fertig“ an den Rand, wenn der Gegenstand wirklich aus der Werkstatt kommt."
+          }
+        ],
+        "secrets": []
       }
     ],
     "editions": []

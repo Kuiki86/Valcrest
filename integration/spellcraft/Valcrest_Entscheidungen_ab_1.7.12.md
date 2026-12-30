@@ -2652,6 +2652,11 @@ Die Entwürfe aus #503 sind eingebaut, ohne neue Rätselmechanik: Sie laufen im 
 - **Die siebte Glocke** gibt es nur im Erwachsenenmodus. Die Lösung setzt den Samtenen Schleier auf die Karte, gewährt aber keinen Zutritt.
 - **Texte:** aus den Entwürfen; Spielbegriffe und Wirkungszahlen sind nach dem Konzept der alten Abschriften erzählt statt genannt. Für die Schicht unter der Schicht fehlten die vier letzten Zeilen, aus denen das Lösungswort entsteht; sie sind neu geschrieben.
 
+## 238 · Gildenbücher III bis VI (30.12.2026, Autor 22:12: „ja korrigiere gleich mit und die anderen bände dann“)
+
+- **Vier Bände aus #514**, damit ist die Reihe mit sechs Bänden vollständig, zusammen 64 Bücher: III Die Waage am Gildenring (GIL-021), IV Auftrag, Rezept und Meisterstück (GIL-025), V Was Stadt und Land hergeben (GIL-032), VI Essenz, Tinte und Zahnrad (GIL-041).
+- **Geheimrezepte bleiben geheim.** Band IV nannte alle Namen, Band VI auch Zutaten und Stufen. Band VI erklärt jetzt die offenen Rezepte und deutet das Verborgene nur an.
+- **Zahlen** zu Preisen, Feilschen, Aufträgen und Sammelgebieten sind mit dem Code verglichen und in Alltagssprache gebracht. Aus Magister Fen wurde Magister Fenwick, wie im Spiel.
 
 ## 185 · Die Lehren der Straße, Schritt 4: Nicht zwei fallen (27.12.2026, Vorschlag 27.12., Autor 11:31: „Ja“)
 

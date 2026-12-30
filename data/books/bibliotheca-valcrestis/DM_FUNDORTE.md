@@ -109,6 +109,10 @@ Reiseführer von Jorven Trittmaß und Gildenbücher von Oren Vell. Lesen gibt ni
 | Wege und Orte III – Arkanum | Arkanum, Turmbibliothek |
 | Wege und Orte IV – Gildenring; Gilden I – Die Gilden Valcrestis | Gildenring, Haus der Kartografen |
 | Wege und Orte V – Messingviertel; Gilden II – Zeichen der Meister | Messingviertel, Druckerei der Kronstädter Zeitung |
+| Gilden III – Die Waage am Gildenring | Gildenring, Große Handelsbörse |
+| Gilden IV – Auftrag, Rezept und Meisterstück | Gildenring, Halle der Meisterstücke |
+| Gilden V – Was Stadt und Land hergeben | Gildenring, Karawanenhof |
+| Gilden VI – Essenz, Tinte und Zahnrad | Gildenring, Halle der Berufsausbildung |
 | Wege und Orte VI – Steinbezirk | Steinbezirk, Öffentliche Bibliothek |
 | Wege und Orte VII – Hafenviertel | Hafen, Kartenhaus der Kapitäne |
 | Wege und Orte VIII – Hain | Hain, Haus der Wildhüter |
