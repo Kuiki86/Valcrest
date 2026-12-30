@@ -3024,10 +3024,19 @@ Test: `startwerte-browser.cjs`.
 
 - **Verabredete Duelle** aus der Geschichte, etwa gegen Cassian, laufen nach Regeln: Niemand stirbt, es gibt weder Geld noch Beute noch Material. Der Ausgang zählt in der Rivalenbilanz. Erfahrung wie im Übungsduell (20 oder 8), einmal am Tag. Überfälle, Bosse, Fremde und Kämpfe auf Leben und Tod bleiben echte Kämpfe.
 - **Aufgeben in einem Duell** kostet kein Geld mehr, auch in Übungs- und Turnierduellen.
-- **Mitschüler** zeigen im Kampf und in der Geschichte ein menschliches Gesicht aus den vorhandenen Magierbildern statt eines Elementwesens, bis eigene Bilder da sind.
+- **Mitschüler** zeigen im Kampf und in der Geschichte ein menschliches Gesicht aus den vorhandenen Magierbildern statt eines Elementwesens, bis eigene Bilder da sind. Nachtrag 30.12.2026: Alle 15 und Cassian Vorel haben jetzt eigene Porträts (Bilder vom Autor, 4 Blätter zu je 4); das Magierbild bleibt nur Ersatz.
 - **Runentest:** Der Saal der Kräfte stellt nur noch Mechanik- und Lichträtsel (P009, P010, P012, P015, P016, P057, P059, P062). Beim Siegel des Prüfers wird immer eine Runenfolge oder Resonanzkette gelegt (P017, P020), ohne Zahnräder.
 - **Zauber in Optionen mit Probe** kosten jetzt dasselbe wie sonst. Bezahlt wird vor dem Wurf, auch wenn er misslingt. Reicht das Mana nicht, passiert nichts.
 
 Selbst festgelegt (bitte prüfen): ob ein Kampf als Duell gilt, entscheiden Wörter wie „Duell“ oder „Zweikampf“ in der Handlung, ein Ort wie der Duellsaal oder der Duellbeginn im Erzähltext; dazu muss es genau ein bekannter Gegner sein. In einem Duell zählen Aufgeben und Flucht als Niederlage.
 
 Test: `magier-restpunkte-browser.cjs`.
+
+## 220 · Stadtkarte: Fenster zum Ort als Popup (30.12.2026, Autor 10:41: „an der stelle als popup aber immer voll sichtbar im display“)
+
+- Das Fenster mit „Hingehen“, „Umsehen“ und „Zum Stadtteil“ liegt nicht mehr unter der Karte, sondern mit einer kleinen Spitze direkt am angetippten Ort: darüber, sonst darunter.
+- Es bleibt immer ganz im Bild, zwischen Kopfleiste und unterer Leiste. Beim Schieben, Zoomen und Scrollen wandert es mit; reicht die Höhe nicht (Handy quer), wird es breiter. Räume stehen in einer Zeile zum seitlichen Wischen.
+- Es schließt mit dem Kreuz, einem Tipp auf eine freie Stelle der Karte oder Escape.
+- Unter der Stadt öffnet sich das Fenster der Tiefe beim Wechsel auf die Ebene; ein weiterer Tipp auf denselben Ebenenknopf schließt und öffnet es.
+
+Test: `karte-erkundung-admin-browser` (320 × 568, Handy hoch und quer, iPad quer, drei Scrollstellungen).
