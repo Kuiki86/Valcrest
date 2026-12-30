@@ -1034,7 +1034,7 @@ async function dm(a){if(U.busy)return;if(S?.rc11Narrative?.vision)return;const N
  if(a.rollTxt)S.log.push({who:'roll',text:a.rollTxt,ok:a.rollOk});
  const e={who:'dm',text:'',chips:a._pzch||[],live:true};delete a._pzch;if(finaleKey)e.combatFinalePending=finaleKey;S.log.push(e);S.opts=[];S.pending=null;if(finaleKey){save();await flush();}render();dmScroll(a);
  try{
-  const dmRun=S,dmRev=persistInit().revision;if(typeof a._slpOk!=='boolean'&&sleepIntent(a))a._slpOk=slpGo(a);const res=await dmSample(a,e);if(S!==dmRun||persistInit().revision!==dmRev){const err=new Error('Spielzustand hat sich während der Anfrage geändert.');err.code='stale_dm';throw err}let j=res.j;dmV2ShadowObserve(j,a);if(res.warn)e.warn='Ein Teil der Antwort (Optionen, Belohnungen) war beschädigt. Wähle „Weiter“ oder schreib dem Dungeonmaster frei.';
+  const dmRun=S,dmRev=persistInit().revision;if(typeof a._slpOk!=='boolean'&&sleepIntent(a))a._slpOk=slpGo(a);U.dmWait=1;let res;try{res=await dmSample(a,e)}finally{U.dmWait=0}if(S!==dmRun||persistInit().revision!==dmRev){const err=new Error('Spielzustand hat sich während der Anfrage geändert.');err.code='stale_dm';throw err}let j=res.j;dmV2ShadowObserve(j,a);if(res.warn)e.warn='Ein Teil der Antwort (Optionen, Belohnungen) war beschädigt. Wähle „Weiter“ oder schreib dem Dungeonmaster frei.';
   e.text=j.narration;delete e.live;{const li=S.log.indexOf(e);const rr=tx(a._eid||(a._eid='dm:'+rid()),{response:j,action:a.kind||null},()=>{
    const chest=finaleKey||res.warn?null:dmWorldChestOpen(a);
    applyEffects(dmChestEffects(a,chest,j),e,a);

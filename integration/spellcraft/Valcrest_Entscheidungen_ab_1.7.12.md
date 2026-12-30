@@ -3218,3 +3218,7 @@ Entwurf vom Autor freigegeben: Der Fresser, Das Gewimmel, Der alte Wim, dazu das
 Selbst festgelegt (bitte prüfen): alle Zahlen, die Probe zum Rufen (Weisheit oder Charisma, je Versuch leichter) und die Texte zur Erlösung.
 
 Tests: `boss-blob.cjs`, `npc-gegner-browser.cjs`.
+
+## 240 · Reisezeiten und verfallende Nebengeschichten bleiben (30.12.2026, Autor 23:50: „Alles gut so“)
+
+Antwort auf zwei Rückfragen zu Entscheidung 235: Die Reisezeiten mit Siegelstein bleiben wie gebaut. Nicht begonnene Nebengeschichten verfallen weiter beim Aktwechsel.
