@@ -3024,7 +3024,7 @@ Test: `startwerte-browser.cjs`.
 
 - **Verabredete Duelle** aus der Geschichte, etwa gegen Cassian, laufen nach Regeln: Niemand stirbt, es gibt weder Geld noch Beute noch Material. Der Ausgang zählt in der Rivalenbilanz. Erfahrung wie im Übungsduell (20 oder 8), einmal am Tag. Überfälle, Bosse, Fremde und Kämpfe auf Leben und Tod bleiben echte Kämpfe.
 - **Aufgeben in einem Duell** kostet kein Geld mehr, auch in Übungs- und Turnierduellen.
-- **Mitschüler** zeigen im Kampf und in der Geschichte ein menschliches Gesicht aus den vorhandenen Magierbildern statt eines Elementwesens, bis eigene Bilder da sind.
+- **Mitschüler** zeigen im Kampf und in der Geschichte ein menschliches Gesicht aus den vorhandenen Magierbildern statt eines Elementwesens, bis eigene Bilder da sind. Nachtrag 30.12.2026: Alle 15 und Cassian Vorel haben jetzt eigene Porträts (Bilder vom Autor, 4 Blätter zu je 4); das Magierbild bleibt nur Ersatz.
 - **Runentest:** Der Saal der Kräfte stellt nur noch Mechanik- und Lichträtsel (P009, P010, P012, P015, P016, P057, P059, P062). Beim Siegel des Prüfers wird immer eine Runenfolge oder Resonanzkette gelegt (P017, P020), ohne Zahnräder.
 - **Zauber in Optionen mit Probe** kosten jetzt dasselbe wie sonst. Bezahlt wird vor dem Wurf, auch wenn er misslingt. Reicht das Mana nicht, passiert nichts.
 
