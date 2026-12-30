@@ -1,0 +1,6 @@
+# Gruppe I · Gilden und organisierte Truppen (ab NPC-052)
+
+Werte: `variants.json`, im Spiel `data/app/04r-npc-gruppe-i.js`. Test: `node tests/npc-gruppe-i.cjs`. Bilder und Prüfsummen: `../group-g/portrait-manifest.json`. Die Bilder von Tieren (`img/npc/050/tier_*`) und Geräten (`img/npc/052/geraet_*`) sind Ausschnitte aus den Porträts des Autors.
+
+- **NPC-052 Hextech-Ingenieur** (ab Stufe 4): Baut in einem Zug ein Gerät auf, höchstens eines zugleich und zwei je Kampf. Es lässt sich zerstören und verstummt mit ihm. Geschützbauer 35 %: Geschütz (10 + Stufe LP, 1W6 Blitz, fünf Felder weit). Drohnenführer 25 %: Messingdrohne (5 + Stufe LP, schnell, trifft aus zwei Feldern). Spulenmeister 25 %: Blitzspule (8 + Stufe LP) lädt sich einen Zug lang sichtbar auf und trifft dann zwei Felder weit mit 2W6. Reparateur 15 %: Geschütz, das er wieder flickt.
+- **NPC-053 Sappeur** (ab Stufe 3): Tunnelgräber 20 %: verschwindet und bricht neben dem Helden hervor. Barrikadenbauer 30 %: stellt höchstens vier Barrikaden, ein Weg bleibt immer frei; sie verschwinden mit dem Kampf. Minenleger 30 %: höchstens drei sichtbare Minen (3W6 Feuer); der Weg des Helden führt von selbst um sie herum, ein Stoß darauf löst sie aus. Mauerbrecher 20 %: beschädigt die Rüstung und stößt zurück.

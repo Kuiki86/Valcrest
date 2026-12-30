@@ -1,7 +1,7 @@
 'use strict';
 // Gruppe H (ab NPC-042): Werte wie im Entwurf, Porträts vorhanden, Schmuggler und Matrose halten ihre Regeln ein.
 const A=require('node:assert/strict');
-const host=require('./helpers/host.cjs'),g=host.load(['C','H','NPC_FAM','NPC_K','NPC_BILDNAME','npcZug','npcPhase','npcZ','npcAuftritt','npcGearValid','npcFamilieZu','npcGefallen','npcGearClaimVictory','npcProfileCombatStats','npcForderung','npcZahlen','npcFluchtText','npcAlarmDazu','npcAuftritte','npcEigenChips','hitEnemy','gCombat2Line','npcAbsicht','npcTon','npcHat','IT','mkEnemy','foeImg','startCombat','newGame']);
+const host=require('./helpers/host.cjs'),g=host.load(['C','H','NPC_FAM','NPC_K','NPC_BILDNAME','npcZug','npcPhase','npcZ','npcAuftritt','npcGearValid','npcFamilieZu','npcGefallen','npcGearClaimVictory','npcProfileCombatStats','npcForderung','npcZahlen','npcFluchtText','npcAlarmDazu','npcAuftritte','npcEigenChips','npcNach','npcFeld','npcFelder','npcMinenTritt','npcAufstellung','npcTierZug','NPC_TIERART','npcDienerTakt','npcSchritt','hitEnemy','gCombat2Line','npcAbsicht','npcTon','npcHat','IT','mkEnemy','foeImg','startCombat','newGame']);
 host.combat(g);g.U().sim=false;
 const G=require('../integration/npc-encounter/group-h/variants.json'),pics=require('../integration/npc-encounter/group-g/portrait-manifest.json'),plain=x=>JSON.parse(JSON.stringify(x));
 for(const f of G.families){const q=plain(g.NPC_FAM[f.id]);A.deepEqual([q.n,q.st,q.hp,q.mana,q.mv,q.min,q.fest,q.waffen,q.kram,q.orte,q.r],[f.name,['STR','GES','KON','INT','WEI','CHA'].map(k=>f.attributes[k]),f.hp,f.mana,f.move,f.minLevel,f.resist,f.weapons,f.carry,f.places,f.armor]);
@@ -61,4 +61,19 @@ for(const [n,f] of [['Leibwächter','Leibwächter'],['Plünderer','Plünderer'],
  g.math.random=zufall;const start=()=>{g.S().combat=null;g.H().hp=200;g.startCombat([{name:'Bandit',tier:'normal',level:5}],null,{npc:true});return g.C().en.filter(x=>!x.summon).length};g.S().loc='woanders';A.equal(start(),1);g.S().loc=g.S().flags.npcAlarm.loc;A.equal(start(),2);A.ok(!g.S().flags.npcAlarm);A.equal(start(),1);
  g.S().flags.npcAlarm={loc:g.S().loc,day:g.S().day-4};A.equal(start(),1);A.ok(!g.S().flags.npcAlarm);
 }
-console.log('PASS Gruppe H · '+G.families.length+' Familien, Schmuggler, Matrose, Leibwächter, Plünderer, Kopfgeldjäger, Geldeintreiber, Spion');
+{ // Grubenkämpfer: schleudert, am Rand tut es zusätzlich weh; der Star wird mit jedem Treffer stärker; die Kette zieht heran
+ const wurf=(hx,ex)=>{const [c,e]=auf('NPC-049','RINGER');c.g.h=[hx,2];e.x=ex;e.y=2;g.math.random=()=>.3;g.npcPhase(c);const hp=g.H().hp;A.equal(zug(e),true);return[hp-g.H().hp,plain(c.g.h)]};const [frei,p]=wurf(2,3),[rand,q]=wurf(0,1);A.deepEqual(p,[0,2]);A.deepEqual(q,[0,2]);A.ok(rand>frei);
+ const [c1,e1,z1]=auf('NPC-049','STAR');for(let i=0;i<6;i++)g.npcNach(c1,e1,{},3,false);A.equal(z1.jubel,4);A.equal(g.npcTon(c1,e1,null).flat>=4,true);
+ const [c2,e2]=auf('NPC-049','KETTE');e2.x=4;c2.g.h=[1,3];g.math.random=()=>.05;g.npcPhase(c2);zug(e2);A.deepEqual(plain(c2.g.h),[3,3]);A.deepEqual(plain(g.npcTon(c2,auf('NPC-049','FAUST')[1],null).plus2),[1,4]);
+}
+for(const v of ['HUND','FALKE','RATTE','SCHLANGE']){ // Tierbändiger: das Tier ist von Anfang an da, der Befehl macht es schneller, ohne Bändiger läuft es davon
+ const [c,e]=auf('NPC-050',v);g.math.random=zufall;g.npcAufstellung(c);const s=c.en.find(x=>x.npcTier);A.ok(s,v);A.equal(s.npcHerr,e.id);A.ok(require('node:fs').existsSync(require('node:path').join(__dirname,'..',g.foeImg(s))),g.foeImg(s));
+ g.math.random=()=>.6;c.round=1;e.x=6;e.y=6;s.x=5;s.y=5;c.g.h=[0,0];g.npcPhase(c);A.equal(zug(e),true);A.equal(s.npcBefehl,1);const T=g.NPC_TIERART[s.npcTier];g.npcTierZug(c,s);const mit=Math.max(s.x,s.y);s.x=5;s.y=5;c.round=2;g.npcTierZug(c,s);A.ok(Math.max(s.x,s.y)>=mit);A.equal(Math.max(s.x,s.y),Math.max(1,5-T.mv));
+ s.x=1;s.y=1;c.round=3;const hp=g.H().hp;g.math.random=()=>.95;g.npcTierZug(c,s);A.ok(g.H().hp<hp);e.hp=0;g.npcPhase(c);A.equal(s.hp,0);A.equal(s.fled,1);
+}
+{ // Brandstifter: erst Öl, einen Zug später Feuer; wer weggeht, bleibt heil; ohne ihn bleibt das Öl liegen
+ for(const weg of [false,true]){const [c,e]=auf('NPC-051','FACKEL');c.g.h=[2,2];g.npcPhase(c);const hp=g.H().hp;A.equal(zug(e),true);A.equal(g.npcFelder(c,'oel').length,5);A.match(g.npcFeld(c,2,1),/data-art="oel"/);A.match(g.npcAbsicht(e),/zündet/);A.equal(g.npcFeld(c,3,3),'');A.equal(g.H().hp,hp);if(weg)c.g.h=[0,0];nr();A.equal(zug(e),true);A.equal(g.H().hp<hp,!weg);A.equal(!!g.H().hc.burning,!weg);A.equal(g.npcFelder(c,'brand').length,5);const h2=g.H().hp;g.H().hc={};nr();A.equal(g.H().hp<h2,!weg);nr();A.equal((c.npcBoden||[]).length,0)}
+ const [c1,e1]=auf('NPC-051','OEL');c1.g.h=[3,1];g.npcPhase(c1);zug(e1);A.equal(g.npcFelder(c1,'oel').length>=8,true);const hp=g.H().hp;e1.hp=0;nr();nr();A.equal(g.H().hp,hp);
+ const lunte=weg=>{const [c2,e2]=auf('NPC-051','LUNTE');c2.g.h=[2,2];const h=g.H().hp;g.npcPhase(c2);zug(e2);e2.x=6;e2.y=6;A.match(g.npcFeld(c2,3,3),/data-art="lunte"/);nr();A.equal(g.H().hp,h);if(weg)c2.g.h=[4,4];nr();A.equal((c2.npcBoden||[]).length,0);return h-g.H().hp};A.ok(lunte(false)>0);A.equal(lunte(true),0);
+}
+console.log('PASS Gruppe H · '+G.families.length+' Familien, Schmuggler, Matrose, Leibwächter, Plünderer, Kopfgeldjäger, Geldeintreiber, Spion, Grubenkämpfer, Tierbändiger, Brandstifter');

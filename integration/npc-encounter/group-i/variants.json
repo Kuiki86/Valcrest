@@ -1,0 +1,186 @@
+{
+ "group": "I",
+ "tier": "normal",
+ "status": "Kernideen vom Autor freigegeben am 30.12.2026",
+ "families": [
+  {
+   "id": "NPC-052",
+   "name": "Hextech-Ingenieur",
+   "minLevel": 4,
+   "hp": 14,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 10,
+    "GES": 12,
+    "KON": 12,
+    "INT": 18,
+    "WEI": 12,
+    "CHA": 10
+   },
+   "resist": {
+    "blitz": 20
+   },
+   "armor": [
+    [
+     "lederwams",
+     60
+    ],
+    [
+     null,
+     40
+    ]
+   ],
+   "weapons": [
+    [
+     "streitkolben",
+     60
+    ],
+    [
+     "dolch",
+     40
+    ]
+   ],
+   "carry": [
+    [
+     "*hextech",
+     30
+    ]
+   ],
+   "places": [
+    "messing",
+    "arkanum"
+   ],
+   "variants": [
+    {
+     "key": "GESCHUETZ",
+     "name": "Geschützbauer",
+     "weight": 35,
+     "skills": [
+      "geraet",
+      "defensive_haltung"
+     ],
+     "special": {
+      "geraet": "geschuetz"
+     }
+    },
+    {
+     "key": "DROHNE",
+     "name": "Drohnenführer",
+     "weight": 25,
+     "skills": [
+      "geraet",
+      "rueckzug"
+     ],
+     "special": {
+      "geraet": "drohne"
+     }
+    },
+    {
+     "key": "SPULE",
+     "name": "Spulenmeister",
+     "weight": 25,
+     "skills": [
+      "geraet",
+      "schubser"
+     ],
+     "special": {
+      "geraet": "spule"
+     }
+    },
+    {
+     "key": "REPARATUR",
+     "name": "Reparateur",
+     "weight": 15,
+     "skills": [
+      "geraet",
+      "reparieren"
+     ],
+     "special": {
+      "geraet": "geschuetz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-053",
+   "name": "Sappeur",
+   "minLevel": 3,
+   "hp": 16,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 14,
+    "GES": 12,
+    "KON": 16,
+    "INT": 14,
+    "WEI": 10,
+    "CHA": 10
+   },
+   "armor": [
+    [
+     "lederwams",
+     60
+    ],
+    [
+     "kettenhemd",
+     40
+    ]
+   ],
+   "weapons": [
+    [
+     "hammer",
+     50
+    ],
+    [
+     "streitaxt",
+     50
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "steinbezirk",
+    "tiefe",
+    "messing"
+   ],
+   "variants": [
+    {
+     "key": "TUNNEL",
+     "name": "Tunnelgräber",
+     "weight": 20,
+     "skills": [
+      "tunnel",
+      "wuchtschlag"
+     ]
+    },
+    {
+     "key": "BARRIKADE",
+     "name": "Barrikadenbauer",
+     "weight": 30,
+     "skills": [
+      "barrikade",
+      "schubser"
+     ]
+    },
+    {
+     "key": "MINE",
+     "name": "Minenleger",
+     "weight": 30,
+     "skills": [
+      "mine",
+      "schubser"
+     ]
+    },
+    {
+     "key": "MAUER",
+     "name": "Mauerbrecher",
+     "weight": 20,
+     "skills": [
+      "mauerbruch",
+      "wuchtschlag"
+     ]
+    }
+   ]
+  }
+ ]
+}

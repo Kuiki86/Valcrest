@@ -35,7 +35,22 @@ Object.assign(NPC_FAM,{
  {k:'HOF',n:'Hofspitzel',g:35,a:['finte','sandwurf']},
  {k:'KURIER',n:'Kurier',g:25,eilig:1,a:['schmutziger_trick']},
  {k:'DOPPEL',n:'Doppelagent',g:20,a:['tarnung','hinterhaeltiger_stich']},
- {k:'BEOBACHTER',n:'Beobachter',g:20,a:['markierte_beute','finte']}]}
+ {k:'BEOBACHTER',n:'Beobachter',g:20,a:['markierte_beute','finte']}]},
+'NPC-049':{n:'Grubenkämpfer',rx:/grubenk(?:ä|ae)mpf|ringk(?:ä|ae)mpf/i,st:[17,12,16,8,10,12],hp:18,mana:0,mv:3,min:2,r:[[null,100]],kram:[],flucht:0,orte:['gosse','hafen'],v:[
+ {k:'FAUST',n:'Faustboxer',g:35,waffen:[[null,100]],a:['schlagfolge','schleudern']},
+ {k:'RINGER',n:'Ringer',g:30,waffen:[[null,100]],a:['schleudern','festhaltegriff']},
+ {k:'KETTE',n:'Kettenkämpfer',g:20,waffen:[['streitkolben',100]],a:['kettenzug','schleudern']},
+ {k:'STAR',n:'Sandgrubenstar',g:15,jubel:4,waffen:[['kurzschwert',60],['speer',40]],a:['sandwurf','schleudern']}]},
+'NPC-050':{n:'Tierbändiger',rx:/tierb(?:ä|ae)ndig|hundef(?:ü|ue)hrer/i,st:[10,14,12,12,16,14],hp:14,mana:0,mv:3,min:2,gew:2,r:[['lederwams',70],[null,30]],waffen:[['speer',50],['dolch',50]],kram:[['heiltrank',10]],flucht:25,echo:['natur'],orte:['hain','gosse','hafen'],v:[
+ {k:'HUND',n:'Hundemeister',g:35,tierart:'hund',a:['befehl','gezielter_angriff']},
+ {k:'FALKE',n:'Falkner',g:25,tierart:'falke',a:['befehl','gezielter_angriff']},
+ {k:'RATTE',n:'Rattenlenker',g:25,tierart:'ratte',a:['befehl','sandwurf']},
+ {k:'SCHLANGE',n:'Schlangenführer',g:15,tierart:'schlange',a:['befehl','sandwurf']}]},
+'NPC-051':{n:'Brandstifter',rx:/brandstift|feuerteufel/i,st:[10,16,12,12,10,12],hp:13,mana:0,mv:3,min:3,gew:2,r:[[null,50],['lederwams',50]],waffen:[['dolch',100]],kram:[],flucht:25,fest:{feuer:25},echo:['feuer'],orte:['gosse','hafen','messing'],v:[
+ {k:'FACKEL',n:'Fackelträger',g:35,waffen:[['holzknueppel',100]],a:['zuenden','oel','brandhieb']},
+ {k:'OEL',n:'Ölwerfer',g:30,weit:1,a:['zuenden','oel']},
+ {k:'LUNTE',n:'Luntenleger',g:20,a:['lunte','sandwurf']},
+ {k:'ASCHE',n:'Ascheläufer',g:15,weich:15,a:['aschewolke','zuenden','oel']}]}
 });
 /* ============ NPC-042 Schmuggler: Flucht mit der Ware ============
  * Ab der dritten Runde oder unter 60 % LP schultert er die Kiste und läuft zum Rand des Feldes. Steht er dort und du nicht neben ihm, ist er in seinem nächsten Zug weg. Besiegst du ihn oder gibt er auf, gehört dir die Ware. */
@@ -104,3 +119,44 @@ function npcAlarmDazu(c,liste){const a=S.flags?.npcAlarm;if(!a)return;if(S.day-a
 const npcFluchtText=c=>{const l=c.en.filter(e=>!e.summon);return l.length&&l.every(e=>e.npcBezahlt)?'Du hast bezahlt, und sie ziehen ab.':'Alle Gegner sind entkommen.'};
 Object.assign(NPC_K,{steckbrief:{name:'Steckbrief',cd:4,tu:(c,e)=>{if(c.npcSteckbrief||H().hc?.marked||dHero(e)>4||!npcRuhig(c))return;const l=gCombat2Line(e,c.g.h);if(l?.blocked||(l?.attackPenalty||0)>0)return;if(!npcZustand(e,'marked',3))return;c.npcSteckbrief=e.id;clog(`${e.name} hält deinen Steckbrief hoch. Geh in Deckung oder auf Abstand, um ihn abzuschütteln.`);return'frei'}}});
 Object.assign(NPC_EIGEN,{'NPC-042':npcSchmugglerZug,'NPC-044':npcWachtZug,'NPC-045':npcPluenderZug,'NPC-047':npcEintreibZug,'NPC-048':npcSpionZug});
+/* ============ NPC-049 Grubenkämpfer: Wurf gegen den Rand ============ */
+Object.assign(NPC_NACH,{brand:(c,e)=>npcZustand(e,'burning',2)});
+Object.assign(NPC_K,{
+ schlagfolge:npcS('Schlagfolge',3,{n:2,mul:.75}),
+ schleudern:{name:'Schleudern',cd:3,tu:(c,e)=>{if(dHero(e)>1||!npcRuhig(c)||npcProz(30))return;const p=npcProbe('STR',npcSG(e,'STR'));npcSag(c,e,'Schleudern');if(p.ok){clog(`${e.name} will dich werfen, du stemmst dich dagegen (${p.t}).`);return'zug'}
+  delete c.scRooted;const g=hurtHero(dice(1,6)+Math.max(0,npcMod(e,'STR')),'phys',e);clog(`${e.name} schleudert dich: ${g} Schaden (${p.t}).`);let n=0;while(n<2&&H().hp>0&&npcStossHeld(e))n++;if(n<2&&H().hp>0){const a=hurtHero(dice(2,6),'phys',e);clog(`Du krachst gegen ein Hindernis: ${a} Schaden.`)}return'zug'}},
+ kettenzug:{name:'Kettenzug',cd:3,tu:(c,e)=>{const d=dHero(e);if(d<2||d>3||!npcRuhig(c)||gCombat2Line(e,c.g.h)?.blocked)return;const p=npcProbe('STR',npcSG(e,'STR'));npcSag(c,e,'Kettenzug');if(p.ok){clog(`Du hältst gegen ${e.name}s Kette (${p.t}).`);return'zug'}for(let i=0;i<2&&dHero(e)>1;i++)if(!npcStossHeld(e,true))break;return'frei'}},
+/* NPC-050: Der Befehl kostet den Bändiger seinen Zug, dafür ist sein Tier in dieser Runde schneller und beißt härter. */
+ befehl:{name:'Befehl',cd:2,tu:(c,e)=>{const s=c.en.find(x=>x.npcTier&&x.npcHerr===e.id&&npcAktiv(x));if(!s)return;s.npcBefehl=c.round;npcSag(c,e,'Befehl','blocked');clog(`${e.name} pfeift. ${s.name} spannt sich an.`);return'zug'}},
+/* NPC-051: Erst Öl, einen Zug später das Feuer. */
+ brandhieb:npcS('Brandhieb',3,{plus:[1,4],nach:'brand'}),
+ oel:{name:'Öl vergießen',cd:3,tu:(c,e)=>{if(dHero(e)>4||gCombat2Line(e,c.g.h)?.blocked||!npcRuhig(c)||npcFelder(c,'oel').some(q=>q.von===e.id))return;const weit=npcV(e).weit,l=[];for(let x=0;x<gW();x++)for(let y=0;y<gH();y++){const dx=Math.abs(x-c.g.h[0]),dy=Math.abs(y-c.g.h[1]);if((weit?Math.max(dx,dy)<=1:dx+dy<=1)&&!['deckung','fass','wasser'].includes(gTer(x,y)))l.push([x,y])}npcFeldLege(c,e,'oel',l,4);npcSag(c,e,'Öl','blocked');clog(`${e.name} schleudert Öl vor deine Füße. Geh herunter, bevor es brennt!`);return'zug'}},
+ zuenden:{name:'Anzünden',cd:0,tu:(c,e)=>{const l=npcFelder(c,'oel').filter(q=>q.von===e.id);if(!l.length||l[0].r>=c.round)return;c.npcBoden=c.npcBoden.filter(q=>!l.includes(q));npcFeldLege(c,e,'brand',l.map(q=>[q.x,q.y]),1);npcSag(c,e,'Anzünden','blocked');clog(`${e.name} wirft eine Flamme. Das Öl brennt!`);if(l.some(q=>q.x===c.g.h[0]&&q.y===c.g.h[1])){const g=hurtHero(dice(2,6)+Math.floor(e.L/3),'feuer',e);clog(`Du stehst mitten in den Flammen: ${g} Feuer-Schaden.`);if(H().hp>0)npcZustand(e,'burning',2)}for(const a of [...allyAll(c)])if(a.hp>0&&l.some(q=>q.x===a.x&&q.y===a.y))allyHurt(c,a,dice(2,6),'feuer',{name:'Brennendes Öl'});return'zug'}},
+ lunte:{name:'Lunte legen',cd:3,tu:(c,e)=>{if(dHero(e)>4||gCombat2Line(e,c.g.h)?.blocked||!npcRuhig(c)||npcFelder(c,'lunte').some(q=>q.von===e.id))return;npcFeldLege(c,e,'lunte',[[...c.g.h]],3);npcSag(c,e,'Lunte','blocked');clog(`${e.name} rollt ein Pulverfässchen mit brennender Lunte heran. In zwei Runden fliegt es in die Luft.`);return'zug'}},
+ aschewolke:{name:'Aschewolke',cd:4,tu:(c,e)=>{if(dHero(e)>2||H().hc?.blinded||!npcRuhig(c))return;const p=npcProbe('KON',npcSG(e,'GES')-1);npcSag(c,e,'Aschewolke');if(p.ok)clog(`Du kneifst in der Asche die Augen zu (${p.t}).`);else npcZustand(e,'blinded',1);npcWeg(e,2);return'zug'}}
+});
+/* ============ Bodenfelder der Gegner: Öl, Feuer, Lunte, Mine ============ c.npcBoden: {x,y,art,r,bis,von} */
+const npcFelder=(c,art)=>(c.npcBoden||[]).filter(q=>q.art===art);
+function npcFeldLege(c,e,art,zellen,dauer){c.npcBoden=(c.npcBoden||[]).filter(q=>!zellen.some(([x,y])=>q.x===x&&q.y===y));for(const [x,y] of zellen)c.npcBoden.push({x,y,art,r:c.round,bis:c.round+dauer,von:e.id})}
+function npcBodenTakt(c){if(!c.npcBoden?.length)return;
+ for(const q of npcFelder(c,'lunte'))if(c.round>=q.r+2){c.npcBoden=c.npcBoden.filter(z=>z!==q);const e=c.en.find(x=>x.id===q.von)||{id:q.von,name:'Pulverfass',L:H().level,cond:{},el:'feuer'},n=dice(4,6)+Math.floor(e.L/2);clog('Das Pulverfässchen fliegt in die Luft!');
+  if(cheb(q.x,q.y,...c.g.h)<=1){const p=npcProbe('GES',12+Math.floor(e.L/3)),g=hurtHero(p.ok?Math.ceil(n/2):n,'feuer',e);clog(`Die Explosion trifft dich: ${g} Feuer-Schaden (${p.t}).`);if(H().hp<=0)return}
+  for(const a of [...allyAll(c)])if(a.hp>0&&cheb(q.x,q.y,a.x,a.y)<=1)allyHurt(c,a,Math.ceil(n/2),'feuer',{name:'Pulverfass'});for(const t of [...c.en])if(npcAktiv(t)&&gDistP(q.x,q.y,t)<=1)hitEnemy(t,Math.ceil(n/2),'feuer',{src:'Pulverfass'})}
+ for(const q of npcFelder(c,'brand')){if(q.r>=c.round)continue;if(q.x===c.g.h[0]&&q.y===c.g.h[1]){const g=hurtHero(dice(1,6),'feuer');clog(`Du stehst im Feuer: ${g} Feuer-Schaden.`);if(H().hp<=0)return}for(const t of [...c.en])if(npcAktiv(t)&&t.familyId!=='NPC-051'&&eCells(t).some(([x,y])=>x===q.x&&y===q.y))hitEnemy(t,dice(1,6),'feuer',{src:'Brennendes Öl'})}
+ c.npcBoden=c.npcBoden.filter(q=>q.bis>c.round)}
+/* Der Weg des Helden führt nie durch eine Mine, nur ein bewusst gewähltes Ziel kann auf ihr liegen. */
+const npcMineAuf=(x,y)=>!!C()?.npcBoden?.some(q=>q.art==='mine'&&q.x===x&&q.y===y);
+/* Wer auf eine Mine tritt, auch im Vorbeigehen, löst sie aus. */
+function npcMinenTritt(c,weg){if(!c?.npcBoden?.length)return;const w=[...(weg||[]),c.g.h];for(const q of npcFelder(c,'mine'))if(w.some(p=>p&&p[0]===q.x&&p[1]===q.y)){c.npcBoden=c.npcBoden.filter(z=>z!==q);const g=hurtHero(dice(3,6),'feuer',c.en.find(x=>x.id===q.von));clog(`Du trittst auf eine Mine: ${g} Feuer-Schaden!`);if(H().hp<=0)return}}
+function npcBodenZeichen(c,x,y){const q=c.npcBoden?.find(q=>q.x===x&&q.y===y);const l=npcFelder(c,'lunte').some(q=>cheb(q.x,q.y,x,y)<=1);if(!q&&!l)return'';const z=(f,s,o)=>`<span class="npc-runenfeld npc-boden" data-art="${s}" aria-hidden="true" style="color:${f};opacity:${o}"></span>`;
+ let o=l?z('#e2563a','lunte',.35):'';if(q?.art==='oel')o+=z('#1d1712','oel',.7);if(q?.art==='brand')o+=z('#ff7a2a','brand',.65);
+ if(q?.art==='mine'||q?.art==='lunte')o+=`<svg class="npc-rune" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="color:#ff8a3c">${q.art==='mine'?'<circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="7"/><path d="M50 12v14M50 74v14M12 50h14M74 50h14"/>':'<rect x="32" y="34" width="36" height="42" rx="8"/><path d="M50 34c0-14 14-8 14-20M32 48h36M32 62h36"/>'}</svg>`;return o}
+/* ============ NPC-050 Tierbändiger: Tier und Befehl ============ */
+const NPC_TIERART={hund:{n:'Kampfhund',wen:'einen Kampfhund',b:'050/tier_hund.webp',hp:L=>6+2*L,dmg:[1,6],mv:3,nach:'langsam',p:30},falke:{n:'Jagdfalke',wen:'einen Jagdfalken',b:'050/tier_falke.webp',hp:L=>4+L,dmg:[1,4],mv:5,nach:'geblendet',p:25},
+ ratte:{n:'Rattenschwarm',wen:'einen Rattenschwarm',b:'078/schwarmratte_m1.webp',hp:L=>5+2*L,dmg:[1,4],mv:3,nach:'gift',p:30},schlange:{n:'Würgeschlange',wen:'eine Würgeschlange',b:'050/tier_schlange.webp',hp:L=>5+2*L,dmg:[1,4],mv:2,nach:'wuergen',p:40}};
+Object.assign(NPC_NACH,{geblendet:(c,e)=>npcZustand(e,'blinded',1),gift:(c,e)=>npcZustand(e,'poisoned',2),wuergen:(c,e)=>{if(c.scRooted>0)return;const p=npcProbe('STR',11+combatProficiency(e.L));if(p.ok)clog(`Du streifst ${e.name} ab (${p.t}).`);else npcGearTrapRoot(c)}});
+function npcTierDazu(c,e,v){const T=NPC_TIERART[v.tierart];if(!T)return;const s=npcRufe(c,e,{name:T.n,el:'phys',hp:T.hp(e.L),dmg:T.dmg,db:Math.floor(e.L/3)});if(!s)return;Object.assign(s,{npcTier:v.tierart,npcMv:T.mv,npcBildPfad:T.b,npcAbgang:'läuft davon'});clog(`${e.name} hat ${T.wen} dabei.`)}
+function npcTierZug(c,s){const T=NPC_TIERART[s.npcTier],bef=s.npcBefehl===c.round;if(!T)return false;let nah=dHero(s)<=1;if(!nah){if(s.scRooted||s.heldBy)return false;const mv=Math.max(1,T.mv+(bef?2:0)-(s.cond.slowed||s.cond.chilled?1:0));if(!gMoveEnemyToward(s,mv,1))return false;nah=dHero(s)<=1;clog(`${s.name} ${nah?'ist bei dir':'kommt näher'}.`);if(!nah||!bef)return true}
+ npcSchlag(c,s,{name:s.npcTier==='falke'?'Sturzflug':'Biss',dice:s.dmg,plus:bef?[1,4]:null,nach:npcProz(T.p+(bef?20:0))?T.nach:undefined});return true}
+/* Sandgrubenstar: Jeder Treffer lässt die Menge toben. */
+function npcEigenNach(c,e,got){const v=npcV(e),z=npcZ(e);if(v?.jubel&&got>0&&(z.jubel||0)<v.jubel){z.jubel=(z.jubel||0)+1;clog(`Die Menge jubelt: ${e.name} hat +${z.jubel} Schaden.`)}}
