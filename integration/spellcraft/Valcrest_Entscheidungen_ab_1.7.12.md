@@ -2596,12 +2596,33 @@ Werkzeug: `tools/herbarium/schneiden.py`. Prüfung: `tests/herbarium-browser.cjs
 ## 216 · Bestiarium Valcrestis I bis VIII (30.12.2026, Autor 07:28: „Die bücher zum integrieren“)
 
 - **Acht Bände, 128 Wesen, 128 Tafeln des Autors.** Band I behält seinen Text und bekommt die neuen Kohlezeichnungen, II bis VIII sind neu. Die Bilder liegen im Spiel (`assets/bestiarium/`); kein Buch lädt mehr etwas von Wikimedia Commons.
-- **Nur zum Lesen:** keine Kreatur, kein Material, kein Echo, kein Talent und keine Belohnung. Die Hinweise für die Spielleitung stehen nicht im Buch, sondern im Wortlaut in `docs/buecher/BESTIARIUM_SPIELLEITUNG.md`.
+- **Die gewöhnlichen Ausgaben sind nur zum Lesen:** keine Kreatur, kein Material, kein Echo, kein Talent. Belohnungen geben allein die alten Abschriften (Band I: Echo Wachsamkeit; weitere in Nr. 219). Die Hinweise für die Spielleitung stehen nicht im Buch, sondern im Wortlaut in `docs/buecher/BESTIARIUM_SPIELLEITUNG.md`.
 - **Wortlaut:** Reste aus der Spielleitung im Spielertext („Loot-Vorschlag“, „DM-Freigabe“, „kein Boss“) sind sinngleich umformuliert. Der Eintrag „Perlengeweihwesen“ (Band VI) verriet das Geheimnis der Quest M02; Steinbogen, fremde Räume und Bindung sind dort entfernt. Jede Änderung steht in `tools/bestiarium/einbauen.py` (`WORTE`).
 
 Selbst festgelegt (bitte prüfen): Alle Bände gibt es in der Gasse der Buchhändler, dazu je einen passenden Ort: II Pilzhöhlen und Pilzwald, III Kartenhaus und Seemannsgilde, IV Falknerei, V Haus der Entdecker, VI Menagerie, VII Gildenmuseum, VIII Auktionshaus der Kuriositäten und Kaiserliches Museum. Auch die Cover und Einbände von II bis VIII sind neu gewählt.
 
 Werkzeug: `tools/bestiarium/einbauen.py`. Prüfung: `tests/bestiarium-browser.cjs`.
+
+## 219 · Acht neue alte Abschriften, erstmals mit Beute (30.12.2026, Autor 09:57: „Verteile bücher mit beute echoes und so selbstständig ein paar“)
+
+Bisher gab es sechs alte Abschriften, alle mit einem Echo. Dazu kommen:
+
+| Alte Abschrift | Fundort | Gibt |
+|---|---|---|
+| Bestiarium II | Ruinen der Alten (TIE-011) | Echo Steinhaut |
+| Bestiarium IV | Sternwarte (ARK-037) | Echo Jagdinstinkt |
+| Chronica Magorum VII | Auktionshaus der Kuriositäten (GIL-017) | Echo Goldnase |
+| Chronica Magorum V | Erfinderfriedhof (MES-032) | Echo Erster Funke |
+| Bestiarium III | Alter Leuchtturm (HAF-028) | 3 Glas, 2 Essenz: Frost |
+| Bestiarium VII | Schrottkathedrale (MES-015) | 2 Hextech-Feinteile, 4 Eisenerz |
+| Bestiarium VI | Magisches Kuriositätenkabinett (ARK-065) | 3 Arkanstaub, 1 Essenz: Licht |
+| Herbarium X | Garten der Jahreszeiten (HAI-010) | 4 Saatgut, 2 Nachtkraut, 3 Kräuter |
+
+- **Ablauf wie bisher:** Zuerst die gewöhnliche Ausgabe öffnen (sie nennt das Gerücht), dann die Abschrift am Fundort ganz lesen. Einmal je Spielstand, auch nach Laden.
+- **Beute:** Sie liegt laut Nachwort zwischen den Seiten und stammt nie von einem Wesen des Bestiariums. Der Wert liegt bei 3 bis 6 Silber, also unter einem Seelensplitter.
+- **Keine Freischaltung:** kein Skill, kein Rezept, keine Kreatur.
+
+Auswahl, Orte, Mengen und Nachworte sind selbst festgelegt (bitte prüfen). Prüfung: `tests/sonderausgaben-browser.cjs`.
 
 ## 185 · Die Lehren der Straße, Schritt 4: Nicht zwei fallen (27.12.2026, Vorschlag 27.12., Autor 11:31: „Ja“)
 

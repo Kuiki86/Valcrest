@@ -81,20 +81,20 @@ Brauwirkungen in den Büchern sind Überlieferung, keine Spielregeln; reale Pfla
 
 ## Alte Abschriften (Sonderausgaben)
 
-Drei seltene Exemplare: Liber Prohibitus III im Verbotenen Bücherturm, Chronica Magorum III in der Königlichen Schatzkammer, Herbarium VIII im Garten der giftigen Pflanzen. Das Spiel bietet sie erst an, wenn die gewöhnliche Ausgabe gelesen wurde, und bucht die Belohnung selbst. Der Zugang zur Schatzkammer muss erzählerisch verdient sein.
+Vierzehn seltene Exemplare: Liber Prohibitus III im Verbotenen Bücherturm, Chronica Magorum II in der Fechthalle, III in der Königlichen Schatzkammer, V auf dem Erfinderfriedhof und VII im Auktionshaus der Kuriositäten, Chronica Obscura VII in der Kapelle der Verlorenen, Herbarium VIII im Garten der giftigen Pflanzen und X im Garten der Jahreszeiten, Bestiarium I im Alten Jagdpavillon, II in den Ruinen der Alten, III im Alten Leuchtturm, IV auf der Sternwarte, VI im Magischen Kuriositätenkabinett und VII in der Schrottkathedrale. Das Spiel bietet sie erst an, wenn die gewöhnliche Ausgabe gelesen wurde, und bucht die Belohnung selbst. Der Zugang zur Schatzkammer muss erzählerisch verdient sein.
 
 ## Bestiarium Valcrestis
 
 | Band | Fundort | DM-Hinweis |
 |---|---|---|
 | I – Bestiae Silvestres (Standardausgabe) | Gildenring, Gasse der Buchhändler | Naturkunde des Magisters Aldric von Dornhain. Silberwolf, Moosrücken, Sternenhirsch und Nebelfuchs sind unbestätigte Berichte: nicht als Begegnung einführen. Lesen gibt keinen Skill, kein Rezept und kein Echo. |
-| II – Creaturae Profundis | Gildenring, Gasse der Buchhändler; Hain, Pilzhöhlen; Die Tiefe, Unterirdischer Pilzwald | Seidenmatriarchin, Ätherschleim, Horcher und Schläfer im Stein sind unbestätigt. Nicht als Begegnung einführen, Lesen gibt nichts. |
-| III – Bestiae Aquaticae | Gildenring, Gasse der Buchhändler; Hafen, Kartenhaus der Kapitäne und Seemannsgilde | Strömungsgeist und Glockenwal sind reine Berichte. Nicht als Begegnung einführen, Lesen gibt nichts. |
-| IV – Bestiae Caeli et Altitudinis | Gildenring, Gasse der Buchhändler; Kronhügel, Falknerei der Krone | Die letzten sieben Wesen sind unbestätigt. Nicht als Begegnung einführen, Lesen gibt nichts. |
-| V – Monstra Camporum et Arenarum | Gildenring, Gasse der Buchhändler; Hafen, Haus der Entdecker | Nur die ersten vier Tiere sind gesichert. Nicht als Begegnung einführen, Lesen gibt nichts. |
-| VI – Fauna Arcana et Mirabilia | Gildenring, Gasse der Buchhändler; Arkanum, Menagerie der Wunderwesen | Das Perlengeweihwesen gehört zur Quest M02. Aus dem Buch nichts über Herkunft, Steinbogen oder Bindung ableiten. Nicht als Begegnung einführen, Lesen gibt nichts. |
-| VII – Constructa, Mortui et Chimaerae | Gildenring, Gasse der Buchhändler; Gildenring, Gildenmuseum | Keine Knochen oder Grabbeigaben als Beute. Nicht als Begegnung einführen, Lesen gibt nichts. |
-| VIII – Fabulae, Relicta et Bestiae Incognitae | Gildenring, Gasse der Buchhändler; Gildenring, Auktionshaus der Kuriositäten; Kronhügel, Kaiserliches Museum | Alle sechzehn sind Legenden. Nicht als Begegnung einführen, Lesen gibt nichts. |
+| II – Creaturae Profundis | Gildenring, Gasse der Buchhändler; Hain, Pilzhöhlen; Die Tiefe, Unterirdischer Pilzwald | Seidenmatriarchin, Ätherschleim, Horcher und Schläfer im Stein sind unbestätigt. Nicht als Begegnung einführen, Die gewöhnliche Ausgabe gibt nichts. |
+| III – Bestiae Aquaticae | Gildenring, Gasse der Buchhändler; Hafen, Kartenhaus der Kapitäne und Seemannsgilde | Strömungsgeist und Glockenwal sind reine Berichte. Nicht als Begegnung einführen, Die gewöhnliche Ausgabe gibt nichts. |
+| IV – Bestiae Caeli et Altitudinis | Gildenring, Gasse der Buchhändler; Kronhügel, Falknerei der Krone | Die letzten sieben Wesen sind unbestätigt. Nicht als Begegnung einführen, Die gewöhnliche Ausgabe gibt nichts. |
+| V – Monstra Camporum et Arenarum | Gildenring, Gasse der Buchhändler; Hafen, Haus der Entdecker | Nur die ersten vier Tiere sind gesichert. Nicht als Begegnung einführen, Die gewöhnliche Ausgabe gibt nichts. |
+| VI – Fauna Arcana et Mirabilia | Gildenring, Gasse der Buchhändler; Arkanum, Menagerie der Wunderwesen | Das Perlengeweihwesen gehört zur Quest M02. Aus dem Buch nichts über Herkunft, Steinbogen oder Bindung ableiten. Nicht als Begegnung einführen, Die gewöhnliche Ausgabe gibt nichts. |
+| VII – Constructa, Mortui et Chimaerae | Gildenring, Gasse der Buchhändler; Gildenring, Gildenmuseum | Keine Knochen oder Grabbeigaben als Beute. Nicht als Begegnung einführen, Die gewöhnliche Ausgabe gibt nichts. |
+| VIII – Fabulae, Relicta et Bestiae Incognitae | Gildenring, Gasse der Buchhändler; Gildenring, Auktionshaus der Kuriositäten; Kronhügel, Kaiserliches Museum | Alle sechzehn sind Legenden. Nicht als Begegnung einführen, Die gewöhnliche Ausgabe gibt nichts. |
 
 Weitere Ausgaben und Belohnungen sind nur vorgeschlagen (`docs/buecher/BESTIARIUM_I_ABGLEICH.md`), ebenso alle Hinweise in `docs/buecher/BESTIARIUM_SPIELLEITUNG.md`.
 

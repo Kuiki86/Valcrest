@@ -1,13 +1,18 @@
 'use strict';
 // Special editions: found only at their place and only after the ordinary volume was opened;
-// every chapter has to be read; one echo, once, also after re-reading and reloading.
+// every chapter has to be read; one echo or the materials between the pages, once, also after
+// re-reading and reloading.
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {chromium}=require('playwright');
 const M=JSON.parse(fs.readFileSync('data/books/bibliotheca-valcrestis/special-editions.json','utf8')),REG=fs.readFileSync('data/locations/registry.json','utf8');
-const PLACE={'ark-forbidden-library':['arkanum','Verbotener Bücherturm'],'krh-treasury':['kronhuegel','Königliche Schatzkammer'],'hai-poison-garden':['hain','Garten der giftigen Pflanzen'],'gil-fechthalle':['gildenring','Fechthalle'],'hai-jagdpavillon':['hain','Alter Jagdpavillon'],'kir-kapelle-verlorene':['tempel','Kapelle der Verlorenen']};
+const PLACE={'ark-forbidden-library':['arkanum','Verbotener Bücherturm'],'krh-treasury':['kronhuegel','Königliche Schatzkammer'],'hai-poison-garden':['hain','Garten der giftigen Pflanzen'],'gil-fechthalle':['gildenring','Fechthalle'],'hai-jagdpavillon':['hain','Alter Jagdpavillon'],'kir-kapelle-verlorene':['tempel','Kapelle der Verlorenen'],'tie-ruinen-der-alten':['tiefe','Ruinen der Alten'],'ark-sternwarte':['arkanum','Sternwarte'],'gil-auktionshaus':['gildenring','Auktionshaus der Kuriositäten'],'mes-erfinderfriedhof':['messing','Erfinderfriedhof'],'haf-alter-leuchtturm':['hafen','Alter Leuchtturm'],'mes-schrottkathedrale':['messing','Schrottkathedrale'],'ark-kuriositaeten':['arkanum','Magisches Kuriositätenkabinett'],'hai-garten-jahreszeiten':['hain','Garten der Jahreszeiten']};
 (async()=>{
  for(const l of M.locations)assert(REG.includes('"'+l.sublocationId+'"'),'registered place '+l.sublocationId);
- assert.equal(M.editions.length,6);
+ assert.equal(M.editions.length,14);
+ for(const k of ['id','titleId','locationId','rumor'])assert.equal(new Set(M.editions.map(e=>e[k])).size,14,'einmalig: '+k);
+ assert.equal(new Set(M.editions.map(e=>e.rewards[0]).filter(r=>r.kind==='echo').map(r=>r.id)).size,10,'jedes Echo nur einmal');
+ // The afterword tells the reward, it never names an effect, a number of it or a reward word (KONZEPT_ALTE_ABSCHRIFTEN).
+ for(const e of M.editions)assert.doesNotMatch(e.afterword.text,/Echo|Prozent|%|Initiative|Rüstungsklasse|\bRK\b|Lebenspunkt|kritisch|Essenz|Belohnung/i,e.id);
  const browser=await chromium.launch({headless:true});
  try{
   const page=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'}),errors=[];
@@ -21,10 +26,10 @@ const PLACE={'ark-forbidden-library':['arkanum','Verbotener Bücherturm'],'krh-t
   const finish=page.locator('[data-a="libFinish"]');
   await fresh();await page.waitForFunction(()=>!!libEditions);
 
-  // Rumour, place and precondition for all six.
+  // Rumour, place and precondition for all of them.
   for(const e of M.editions){
    const [loc,ort]=PLACE[e.locationId];
-   if(loc==='arkanum'){
+   if(e.locationId==='ark-forbidden-library'){
     await page.evaluate(id=>{S.libRead={...(S.libRead||{}),[id]:1}},e.titleId);
     assert.equal((await at(loc,ort)).pick.includes(e.id),false,'secret tower must be discovered');
     await page.evaluate(()=>{window.gate0=libGateOpen;libGateOpen=id=>id==='ARK-054'||gate0(id);delete S.libRead});
@@ -39,7 +44,7 @@ const PLACE={'ark-forbidden-library':['arkanum','Verbotener Bücherturm'],'krh-t
   }
 
   // Read the shortest one page by page.
-  const ed=M.editions.find(e=>e.titleId.includes('herbarium')),[loc,ort]=PLACE[ed.locationId],b0=await echoes();
+  const ed=M.editions.find(e=>e.locationId==='hai-poison-garden'),[loc,ort]=PLACE[ed.locationId],b0=await echoes();
   await at(loc,ort);await open(ed.id);
   assert.equal(await page.evaluate(()=>U.book.manuscript.chapters.at(-1).title),ed.afterword.title);
   assert.match(await page.locator('#book').textContent(),/kann jeder Treffer ein giftiger Biss sein/);
@@ -82,6 +87,21 @@ const PLACE={'ark-forbidden-library':['arkanum','Verbotener Bücherturm'],'krh-t
   await at(l2,o2);await open(e2.id);await page.evaluate(()=>{const q=U.book;S.libEd={[q.id]:q.manuscript.chapters.map(c=>c.id)};libStatusUpdate(q)});
   await finish.click();await page.locator('[data-a="echoSwap"][data-i="-1"]').click();
   const b2=await echoes();assert.equal(b2.on.includes(k2),false);assert(b2.book.includes(k2));
+  // Loot between the pages: exactly the listed materials, once, no echo, also after reload.
+  await fresh();const mats=()=>page.evaluate(()=>JSON.parse(JSON.stringify(H().mats)));
+  for(const e of M.editions.filter(e=>e.rewards[0].kind==='material')){
+   const [l,o]=PLACE[e.locationId];await page.evaluate(t=>{S.libRead={...(S.libRead||{}),[t]:1}},e.titleId);assert((await at(l,o)).pick.includes(e.id));
+   const m0=await mats(),e0=await echoes();await open(e.id);await page.evaluate(()=>libFinish());assert.deepEqual(await mats(),m0,'unread gives nothing');
+   await page.evaluate(()=>{const q=U.book;S.libEd={...(S.libEd||{}),[q.id]:q.manuscript.chapters.map(c=>c.id)};libStatusUpdate(q)});
+   await finish.click();const want={...m0};for(const r of e.rewards)want[r.id]=(want[r.id]||0)+r.count;
+   assert.deepEqual(await mats(),want,e.id);assert.deepEqual(await echoes(),e0,'materials only');
+   assert.match(await page.evaluate(()=>S.log.at(-1).text),/^Zwischen den Seiten lag etwas: \d× /);
+   await open(e.id);assert.match(await page.locator('[data-lib-status]').innerText(),/bereits an dich genommen/);
+   await page.evaluate(()=>{libFinish();libFinish()});assert.deepEqual(await mats(),want,'only once');assert.equal((await at(l,o)).pick.includes(e.id),false);
+  }
+  const m1=await mats();await page.evaluate(async()=>{U.view='story';render();save();await flush()});await page.waitForFunction(()=>!saving&&!dirty);const slot2=await page.evaluate(()=>window.slotB);
+  await page.reload();await page.locator('[data-a="continue"][data-n="'+slot2+'"]').first().click();await page.waitForFunction(()=>libAllowed()&&!!libEditions);
+  for(const e of M.editions.filter(e=>e.rewards[0].kind==='material')){await open(e.id);await page.evaluate(()=>libFinish())}assert.deepEqual(await mats(),m1,'loot receipt survives reload');
   // Every volume has its own binding, an old copy another one than the ordinary volume, and each page outline is complete.
   const einband=await page.evaluate(()=>({buch:[...LIB_BOOKS,...FOL_BOOKS].map(b=>[b.s,vcFolioSkinId(b.id)]),alt:Object.values(libEditions.by).map(b=>[vcFolioSkinId(b.id),vcFolioSkinId(b.ed.titleId)]),
    pfad:Object.entries(VC_FOLIO_SKINS).map(([k,x])=>{const n=x.page.split(' ').map(Number);return[k,n.length%2===0&&n.length>=20&&n.every((v,i)=>v>0&&v<=(i%2?100:50)),CSS.supports('clip-path',vcFolioPagePath(x,'right'))]})}));
@@ -90,6 +110,6 @@ const PLACE={'ark-forbidden-library':['arkanum','Verbotener Bücherturm'],'krh-t
   assert.ok(einband.alt.length&&einband.alt.every(([a,b])=>a!==b),'Alte Abschrift ist ein anderes Buch');
   assert.deepEqual(einband.pfad.filter(x=>!x[1]||!x[2]),[],'Seitenumriss je Einband');
   assert.deepEqual(errors,[]);
-  console.log('Sonderausgaben: Gerücht, Fundort, vollständiges Lesen, ein Echo, keine Doppelvergabe');
+  console.log('Sonderausgaben: Gerücht, Fundort, vollständiges Lesen, ein Echo oder Beute zwischen den Seiten, keine Doppelvergabe');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
