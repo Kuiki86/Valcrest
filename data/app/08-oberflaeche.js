@@ -1049,7 +1049,7 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'homeUpg':{const u=HUPG[ds.v];if(u&&H().cu>=u[1]&&!HOME().upg[ds.v]){H().cu-=u[1];HOME().upg[ds.v]=1;sfx('coin');S.log.push({who:'sys',text:`Dein Zuhause hat jetzt: ${u[0]}.`})}modal(homeModal());return}
  case 'homeMove':{const nx=HOMES[HOME().lv+1];if(nx&&H().cu>=nx[2]){H().cu-=nx[2];HOME().lv++;sfx('coin');S.log.push({who:'sys',text:`Du ziehst um: ${nx[1]}. ${nx[4]}`});S.memory.push('Der Held wohnt jetzt: '+nx[1]+'.')}modal(homeModal());return}
  case 'snd':S.settings=S.settings||{};S.settings.snd=!sndOn();if(sndOn())sfx('coin');ambient();break;
- case 'kleidWahl':kleidSetze(!kleidFein());break;case 'fuehlWahl':kleidMerk('fuehl',fuehlAn()?'0':'1');fuehl('win');break;case 'ambBg':S.settings=S.settings||{};S.settings.ambBg=(S.settings.ambBg===false);break;case 'spellFx':S.settings=S.settings||{};S.settings.spellFx=(S.settings.spellFx===false);break;
+ case 'kleidWahl':kleidSetze(ds.v!=='alt');break;case 'fuehlWahl':kleidMerk('fuehl',fuehlAn()?'0':'1');fuehl('win');break;case 'ambBg':S.settings=S.settings||{};S.settings.ambBg=(S.settings.ambBg===false);break;case 'spellFx':S.settings=S.settings||{};S.settings.spellFx=(S.settings.spellFx===false);break;
  case 'amb':S.settings=S.settings||{};S.settings.amb=(S.settings.amb===false);SND.ambLoc=undefined;ambient();break;
  case 'vol':S.settings=S.settings||{};S.settings.vol=+ds.v;sfx('coin');SND.ambLoc=undefined;ambient();break;
  case 'kraftSchallL':kraftSchallLesson();return;
