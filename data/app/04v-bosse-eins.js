@@ -18,18 +18,21 @@ function bossBereich(c,e,z,o){let voll=false;
  for(const a of [...allyAll(c)])if(a.hp>0&&bossIn(z,a.x,a.y))allyHurt(c,a,dice(2,6),o.el,{name:e.name});
  if(o.eigene)for(const s of c.en.filter(x=>x!==e&&npcAktiv(x)&&eCells(x).some(p=>bossIn(z,...p))))hitEnemy(s,dice(2,6)+Math.floor(e.L/2),o.el,{src:o.name});
  return voll}
-function bossRuft(c,e,name,anteil){const s=npcVerstaerkung(c,e,name,anteil);if(s){s.bossVon=e.id;s.db=Math.floor(e.L/5)}return s}
+/* Gefolge ist halb so erfahren wie der Boss und trifft halb so hart (hurtHero): Es soll stören, nicht den Kampf entscheiden. */
+function bossRuft(c,e,name,anteil){if(c.en.filter(npcAktiv).length>=5)return null;const f=[];for(let i=0;i<gW();i++)for(let j=0;j<gH();j++)if(gFree(i,j)&&cheb(i,j,...c.g.h)>1)f.push([i,j,gDistP(i,j,e)+Math.random()]);if(!f.length)return null;f.sort((x,y)=>x[2]-y[2]);
+ const s=mkEnemy({name,tier:'normal',element:'phys',level:Math.max(1,Math.ceil(e.L/2))});s.max=s.hp=Math.ceil((6+3*e.L)*anteil);[s.x,s.y]=f[0];Object.assign(s,{sz:1,role:null,summon:1,bossVon:e.id});c.en.push(s);gCombat2EnemyHighlight(c,e,'reinforce',null,'phys','Verstärkung',s.name);return s}
 function bossSchlag(c,e,o){if(dHero(e)>(o.weit||1))gMoveEnemyToward(e,o.mv??2,o.weit||1);if(dHero(e)>(o.weit||1)){clog(`${e.name} rückt näher.`);return false}return npcSchlag(c,e,o)}
 /* Aufgeben, Überreden, Erinnern: jeder Versuch macht den nächsten um zwei leichter. */
-function bossRede(k){const c=C(),e=bossIm(c),B=bossNeu(e),q=e&&B.rede?.(c,e,bossZ(e));if(!q)return false;const b=bossZ(e),st=q.st.reduce((a,x)=>H().st[x]>H().st[a]?x:a),p=npcProbe(st,q.sg-2*(b.worte||0));clog(q.sagt);
+function bossRede(k){const c=C(),e=bossIm(c),B=bossNeu(e),q=e&&B.rede?.(c,e,bossZ(e));if(!q)return false;const b=bossZ(e),st=q.st.reduce((a,x)=>H().st[x]>H().st[a]?x:a),p=q.sicher?{ok:true}:npcProbe(st,q.sg-2*(b.worte||0));clog(q.sagt);
  if(p.ok){b.aus=q.aus;e.yielded=1;e.hp=0;delete b.droht;gCombat2EnemyHighlight(c,e,'surrender',null,e.el,'Kapitulation',e.name);clog(q.gut)}else{b.worte=(b.worte||0)+1;clog(`${q.schlecht} (${p.t})`)}return true}
-const bossRedeKnopf=c=>{const e=bossIm(c),q=e&&bossNeu(e).rede?.(c,e,bossZ(e));return q?`<button class="bt-item" data-a="bossRede"><span>${q.knopf}</span><span class="bt-cost">${q.st.map(x=>STL[x]).join(' oder ')}</span></button>`:''};
+const bossRedeKnopf=c=>{const e=bossIm(c),q=e&&bossNeu(e).rede?.(c,e,bossZ(e));return q?`<button class="bt-item" data-a="bossRede"><span>${q.knopf}</span><span class="bt-cost">${q.sicher||q.st.map(x=>STL[x]).join(' oder ')}</span></button>`:''};
 const bossKnoepfe=c=>{const e=bossIm(c);return e?bossRedeKnopf(c)+(bossNeu(e).knoepfe?.(c,e,bossZ(e))||''):''};
 /* ---- Anschlüsse an den Kampf ---- */
 function bossRein(c,e,n,el,SR){if(el==='licht')bossLicht(c);return Math.max(1,Math.round(bossNeu(e).rein?.(c,e,bossZ(e),n,el,SR)??n))}
 function bossLicht(c){for(const s of c.en)if(s.npcTrug&&s.bossVon&&s.hp>0)s.npcTrug=2}
 function bossNeuZug(c,e){const B=bossNeu(e),b=bossZ(e),r=e.hp/e.max,neu=Math.max(b.p,r<B.teile[1]?3:r<B.teile[0]?2:1);e.bc=(e.bc||0)+1;
  if(neu>b.p){b.p=neu;if(!B.haelt)delete b.droht;gCombat2EnemyHighlight(c,e,'phase');if(B.wechsel?.(c,e,b))return true}
+ if(b.stockt===c.round&&npcAktiv(e)){clog(B.stockt);if(b.droht)b.droht.r=c.round;return true}
  const d=b.droht;if(d){delete b.droht;if(d.r===c.round-1){B.loest(c,e,b,d);return true}clog(`${e.name} verliert den Faden. Der angesagte Angriff verpufft.`)}
  B.zug(c,e,b);return true}
 /* Vor jeder Prüfung auf das Kampfende: Wechsel, die sofort passieren, und Gefolge ohne Anführer gibt auf. */
@@ -43,8 +46,8 @@ const bossSchalter=(c,x,y)=>{for(const e of c.en)if(bossNeu(e)&&npcAktiv(e)){con
 function bossBodenZeichen(c,x,y){const q=bossSchalter(c,x,y);return q?`<span class="boss-schalter${q.s.aus?' aus':''}" title="${esc(q.s.n)}" aria-label="${esc(q.s.n+(q.s.aus?', erledigt':''))}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="${q.s.aus?'M12 20h16':'M20 9v13M20 28v1'}"/></svg></span>`:''}
 /* Freie Randfelder, möglichst weit auseinander und nicht dort, wo der Held oder der Boss gerade steht. */
 function bossRandplaetze(c,e,n){const f=[];for(let x=0;x<gW();x++)for(let y=0;y<gH();y++)if((!x||!y||x===gW()-1||y===gH()-1)&&gFree(x,y))f.push([x,y]);const o=[];while(o.length<n&&f.length){f.sort((a,b)=>{const w=p=>Math.min(9,...o.map(q=>cheb(...q,...p)))*10+Math.min(3,cheb(...p,...c.g.h));return w(b)-w(a)});o.push(f.shift())}return o}
-function bossSchalten(){const c=C(),q=bossSchalter(c,...c.g.h);if(!q||q.s.aus)return false;const b=bossZ(q.e),B=bossNeu(q.e),st=B.schalterSt.reduce((a,x)=>H().st[x]>H().st[a]?x:a),p=npcProbe(st,bossSG(q.e)-1-2*(q.s.v||0));
- if(p.ok){q.s.aus=1;clog(`${q.s.n}: geschafft (${p.t}).`);B.geschaltet(c,q.e,b,q.s)}else{q.s.v=(q.s.v||0)+1;clog(`${q.s.n}: Es klemmt noch (${p.t}).`)}return true}
+function bossSchalten(){const c=C(),q=bossSchalter(c,...c.g.h);if(!q||q.s.aus)return false;const b=bossZ(q.e),B=bossNeu(q.e),st=B.schalterSt.reduce((a,x)=>H().st[x]>H().st[a]?x:a),p=npcProbe(st,bossSG(q.e)-1-(B.schalterHilfe||0)-2*(q.s.v||0));
+ if(p.ok){q.s.aus=1;clog(`${q.s.n}: geschafft (${p.t}).`);if(B.stockt)b.stockt=c.round;B.geschaltet(c,q.e,b,q.s)}else{q.s.v=(q.s.v||0)+1;clog(`${q.s.n}: Es klemmt noch (${p.t}).`)}return true}
 const bossSchalterKnopf=c=>{const q=bossSchalter(c,...c.g.h);return q&&!q.s.aus?`<button class="bt-item" data-a="bossSchalten"><span>${esc(q.s.tun)}</span><span class="bt-cost">${bossNeu(q.e).schalterSt.map(x=>STL[x]).join(' oder ')}</span></button>`:''};
 /* Besonderer Ausgang für Chronik, Ereignis und Spielleiter. */
 const bossAus=c=>{for(const e of c?.en||[]){const B=bossNeu(e),q=e.bz?.aus&&B?.ausgaenge?.[e.bz.aus];if(q)return{e,k:e.bz.aus,...q}}return null};
@@ -71,20 +74,20 @@ BOSSNEU.pirat={teile:[.65,.3],db:.35,mensch:1,namen:['','Die Mannschaft','Das Ge
 /* ============ Professor Kurbelkopf im Hextech-Mech: Panzer, Überdruck, der Professor ============ */
 const mechAn=(b,k)=>!b.schalter?.some(s=>s.k===k&&s.aus);
 function mechAusstieg(c,e,b,text){b.prof=1;b.p=3;delete b.droht;delete b.druck;delete b.schalter;e.name='Professor Ignaz Kurbelkopf';e.sz=1;e.mensch=1;e.max=Math.ceil(e.max*.2);e.hp=e.max;e.shield=0;e.construct=false;e.ac-=2;b.benommen=c.round;gCombat2EnemyHighlight(c,e,'eject','power',e.el,'Mech-Ausstieg',e.name);clog(text)}
-BOSSNEU.mech={teile:[.5,-1],dmg:[1,10],db:.75,namen:['','Der Panzer','Überdruck','Der Professor'],schalterSt:['INT','GES'],
+BOSSNEU.mech={schalterHilfe:5,stockt:'Der Mech ruckt und bleibt für einen Augenblick stehen.',teile:[.5,-1],dmg:[1,10],db:.75,namen:['','Der Panzer','Überdruck','Der Professor'],schalterSt:['INT','GES'],
  start:(c,e,b)=>{const p=bossRandplaetze(c,e,3);b.schalter=[['beine','Hebel','Hebel umlegen'],['kanone','Druckventil','Druckventil öffnen'],['panzer','Stromkreis','Stromkreis trennen']].slice(0,p.length).map(([k,n,tun],i)=>({k,n,tun,x:p[i][0],y:p[i][1]}))},
  wechsel:(c,e,b)=>{if(!mechAn(b,'kanone'))return false;b.druck=3;clog('⚠ Zeiger schlagen in den roten Bereich, Nieten springen aus dem Kessel. In drei Runden fliegt der Mech in die Luft! Öffne das Druckventil oder geh weit weg.');return false},
  zug:(c,e,b)=>{
   if(b.prof){if(b.benommen===c.round)return;if(dHero(e)>1&&npcRuhig(c)){npcSchlag(c,e,{name:'Hextech-Pistole',fern:1,dice:[1,8],el:'blitz'});return}npcSchlag(c,e,{name:'Schraubenschlüssel',dice:[1,6],el:'phys'});return}
   if(b.druck){b.druck--;if(b.druck<=0){const z=[];for(let x=0;x<gW();x++)for(let y=0;y<gH();y++)if(gDistP(x,y,e)<=2)z.push([x,y]);bossBereich(c,e,z,{name:'Kesselexplosion',el:'feuer',d:[4,8],eigene:1,leer:'Der Kessel explodiert, aber du stehst weit genug weg.'});if(H().hp>0)mechAusstieg(c,e,b,'Aus dem Rauch taumelt der Professor, die Brille schief, die Pistole in der Hand.');return}clog(`Der Kessel pfeift. Noch ${b.druck} ${b.druck===1?'Runde':'Runden'}!`)}
   if(mechAn(b,'kanone')&&!(b.cd.kanone>c.round)&&npcRuhig(c)&&c.round>1){b.cd.kanone=c.round+3;const[hx,hy]=c.g.h,quer=Math.random()<.5,z=[];for(let i=0;i<(quer?gW():gH());i++)z.push(quer?[i,hy]:[hx,i]);bossDroht(c,e,'kanone',z,'Kanone','Die Kanone schwenkt und rastet ein. Gleich fegt sie die ganze leuchtende Reihe leer!');return}
-  const lahm=!mechAn(b,'beine');if(lahm&&dHero(e)>1){clog('Die Beine des Mechs sind blockiert. Er kommt nicht vom Fleck.');return}bossSchlag(c,e,{name:'Stampfer',mv:1,el:'phys'})},
+  const lahm=!mechAn(b,'beine');if(lahm&&dHero(e)>1){clog('Die Beine des Mechs sind blockiert. Er kommt nicht vom Fleck.');return}bossSchlag(c,e,{name:lahm?'Hieb im Stehen':'Stampfer',mv:1,el:'phys',mul:lahm?.5:1})},
  loest:(c,e,b,d)=>{if(!mechAn(b,'kanone')){clog('Die Kanone zischt nur noch.');return}bossBereich(c,e,d.z,{name:'Kanonensalve',el:'feuer',d:[2,10],eigene:1,leer:'Die Salve reißt die leere Reihe auf.'});if(b.druck)b.druck=Math.max(1,b.druck-1)},haelt:1,
- geschaltet:(c,e,b,s)=>{if(s.k==='beine')clog('Die Beine rasten ein. Der Mech steht fest.');if(s.k==='kanone'){delete b.druck;if(b.droht)delete b.droht;clog('Dampf schießt aus dem Ventil. Die Kanone verstummt, und der Kessel beruhigt sich.')}if(s.k==='panzer')clog('Das Leuchten auf den Platten erlischt. Der Panzer schützt ihn nicht mehr.')},
- rein:(c,e,b,n,el)=>!b.prof&&mechAn(b,'panzer')&&(!el||el==='phys')?n*.7:n,
+ geschaltet:(c,e,b,s)=>{if(s.k==='beine')clog('Die Beine rasten ein. Der Mech steht fest.');if(s.k==='kanone'){delete b.druck;if(b.droht)delete b.droht;clog('Dampf schießt aus dem Ventil. Die Kanone verstummt, und der Kessel beruhigt sich.')}if(s.k==='panzer')clog('Das Leuchten auf den Platten erlischt. Die Platten klaffen auf, jeder Treffer geht jetzt tief.')},
+ rein:(c,e,b,n,el)=>b.prof||b.schalter===undefined?n:!mechAn(b,'panzer')?n*1.25:!el||el==='phys'?n*.7:n,
  probe:(c,e,b)=>{if(!b.prof&&!e.fled&&!e.yielded&&e.hp<=e.max*.25)mechAusstieg(c,e,b,'Die Kuppel zerspringt, der Mech sackt in sich zusammen. Fluchend springt der Professor heraus und zieht eine Hextech-Pistole.')},
  absicht:(c,e,b)=>b.droht?'schießt gleich in die Reihe':b.druck?`fliegt in ${b.druck} ${b.druck===1?'Runde':'Runden'} in die Luft`:'',
- chips:(c,e,b)=>b.prof?[]:[mechAn(b,'panzer')?'Panzer an':'Panzer aus',mechAn(b,'kanone')?'':'Kanone aus',mechAn(b,'beine')?'':'steht fest'],
+ chips:(c,e,b)=>b.prof?[]:[mechAn(b,'panzer')?'Panzer an':'Panzer offen: mehr Schaden',mechAn(b,'kanone')?'':'Kanone aus',mechAn(b,'beine')?'':'steht fest'],
  knoepfe:c=>bossSchalterKnopf(c),
  rede:(c,e,b)=>(b.prof||b.p>1)&&dHero(e)<=4?{knopf:'Kurbelkopf überreden',st:['CHA','INT'],sg:16+Math.floor(e.L/4)-(b.prof?2:0)-(b.schalter||[]).filter(s=>s.aus).length,sagt:'Du rufst: „Professor! Ihre Erfindung ist großartig. Aber nicht so!“',gut:'Kurbelkopf nimmt die Hand vom Hebel. Seine Augen sind feucht. „Großartig … haben Sie das wirklich gesagt?“ Der Kessel wird leise.',schlecht:'„Das haben die von der Gilde auch gesagt!“, kreischt er.',aus:'ueberredet'}:null,
  ausgaenge:{ueberredet:{log:'Professor Kurbelkopf hat aufgegeben.',dm:'Der Held hat Professor Kurbelkopf überredet. Er hat aufgegeben und lebt; niemand muss mehr kämpfen.'}}};

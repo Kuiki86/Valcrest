@@ -25,7 +25,7 @@ const an=(c,e,x,y)=>{c.g.h=[x,y];e.x=x;e.y=y-1};
 { // Mech: Panzer, Kanone auf eine ganze Reihe, drei Schalter
  let[c,e,b]=auf('mech');A.equal(e.sz,2);A.equal(b.schalter.length,3);for(const s of b.schalter){A.ok(!s.x||!s.y||s.x===4||s.y===4);A.match(g.npcFeld(c,s.x,s.y),/boss-schalter/)}
  wurf(.99);let l=e.hp;g.hitEnemy(e,10,'phys',{});A.equal(l-e.hp,7);const sch=k=>{const s=b.schalter.find(s=>s.k===k);c.g.h=[s.x,s.y];return s};
- A.ok(sch('panzer'));A.match(g.bossKnoepfe(c),/Stromkreis/);wurf(.05);A.equal(g.bossSchalten(),true);A.ok(!sch('panzer').aus);A.equal(sch('panzer').v,1);wurf(.95);g.bossSchalten();A.ok(sch('panzer').aus);A.equal(g.bossSchalten(),false);wurf(.99);l=e.hp;g.hitEnemy(e,10,'phys',{});A.equal(l-e.hp,10);
+ A.ok(sch('panzer'));A.match(g.bossKnoepfe(c),/Stromkreis/);wurf(.05);A.equal(g.bossSchalten(),true);A.ok(!sch('panzer').aus);A.equal(sch('panzer').v,1);wurf(.95);g.bossSchalten();A.ok(sch('panzer').aus);A.equal(g.bossSchalten(),false);b.droht=null;delete b.droht;zug(e);A.equal(hp(),400,'ein gelungener Schalter kostet ihn den Zug');wurf(.99);l=e.hp;g.hitEnemy(e,10,'phys',{});A.equal(l-e.hp,13);
  [c,e,b]=auf('mech');wurf(.3);zug(e);A.equal(b.droht.art,'kanone');A.equal(b.droht.z.length,5);A.ok(marke(0,4)&&marke(4,4));c.g.h=[1,1];nr();zug(e);A.equal(hp(),400);
  [c,e,b]=auf('mech');wurf(.3);zug(e);nr();zug(e);A.ok(hp()<400);
  // Hebel: steht fest. Druckventil: keine Kanone, kein Überdruck
