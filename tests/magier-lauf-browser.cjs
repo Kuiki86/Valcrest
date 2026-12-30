@@ -1,5 +1,5 @@
 'use strict';
-// Funde aus 50 Zügen als Magier (Entscheidung 223): Schlafen am Ziel, richtiges Gesicht zur Rede, Notizen beim ersten Auftritt, Kauf in den Rucksack, Tiere ohne Geld, Talente erst lesen, Akt 2 ohne Stufengrenze, EP als Anteil der Stufe.
+// Funde aus 50 Zügen als Magier (Entscheidung 224): Schlafen am Ziel, richtiges Gesicht zur Rede, Notizen beim ersten Auftritt, Kauf in den Rucksack, Tiere ohne Geld, Talente erst lesen, Akt 2 ohne Stufengrenze, EP als Anteil der Stufe.
 const A=require('node:assert/strict'),pw=require('playwright'),fs=require('node:fs');
 const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',out='test-results/magier-lauf/';fs.mkdirSync(out,{recursive:true});
 (async()=>{for(const name of (process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Boolean)){const b=await pw[name].launch({headless:true});try{

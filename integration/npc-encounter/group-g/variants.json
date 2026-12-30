@@ -79,6 +79,523 @@
      "gateRounds": 3
     }
    ]
+  },
+  {
+   "id": "NPC-033",
+   "name": "Kultist",
+   "minLevel": 1,
+   "hp": 14,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 10,
+    "GES": 10,
+    "KON": 12,
+    "INT": 12,
+    "WEI": 14,
+    "CHA": 14
+   },
+   "resist": {
+    "schatten": 10
+   },
+   "armor": [
+    [
+     null,
+     40
+    ],
+    [
+     "flickenwams",
+     40
+    ],
+    [
+     "lederwams",
+     20
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "gosse",
+    "tiefe"
+   ],
+   "variants": [
+    {
+     "key": "AKOLYTH",
+     "name": "Messingseelen-Akolyth",
+     "weight": 30,
+     "weapons": [
+      [
+       "streitkolben",
+       60
+      ],
+      [
+       "dolch",
+       40
+      ]
+     ],
+     "skills": [
+      "gezielter_angriff",
+      "waffenparade"
+     ],
+     "special": {
+      "fest": {
+       "phys": 15
+      }
+     }
+    },
+    {
+     "key": "OPFERTRAEGER",
+     "name": "Opferträger",
+     "weight": 30,
+     "weapons": [
+      [
+       "dolch",
+       100
+      ]
+     ],
+     "skills": [
+      "opfergabe",
+      "blutender_schnitt"
+     ]
+    },
+    {
+     "key": "MASKENPREDIGER",
+     "name": "Maskenprediger",
+     "weight": 20,
+     "weapons": [
+      [
+       "stab",
+       60
+      ],
+      [
+       "dolch",
+       40
+      ]
+     ],
+     "skills": [
+      "einschuechtern",
+      "gezielter_angriff"
+     ],
+     "special": {
+      "prediger": 1
+     }
+    },
+    {
+     "key": "SEKTENWAECHTER",
+     "name": "Sektenwächter",
+     "weight": 20,
+     "weapons": [
+      [
+       "speer",
+       50
+      ],
+      [
+       "streitkolben",
+       50
+      ]
+     ],
+     "skills": [
+      "schildstoss",
+      "defensive_haltung"
+     ],
+     "special": {
+      "waechter": 1,
+      "schild": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-034",
+   "name": "Hextech-Psycho",
+   "minLevel": 3,
+   "hp": 20,
+   "mana": 0,
+   "move": 3,
+   "attributes": {
+    "STR": 16,
+    "GES": 12,
+    "KON": 16,
+    "INT": 12,
+    "WEI": 8,
+    "CHA": 8
+   },
+   "resist": {
+    "blitz": 30
+   },
+   "armor": [
+    [
+     null,
+     50
+    ],
+    [
+     "lederwams",
+     50
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "messing",
+    "gosse",
+    "tiefe"
+   ],
+   "variants": [
+    {
+     "key": "KRISTALLRASER",
+     "name": "Kristallraser",
+     "weight": 35,
+     "weapons": [
+      [
+       "streitaxt",
+       50
+      ],
+      [
+       "schwerer_knueppel",
+       50
+      ]
+     ],
+     "skills": [
+      "wuchtschlag",
+      "kraftvoller_hieb"
+     ]
+    },
+    {
+     "key": "FUNKENWERFER",
+     "name": "Funkenwerfer",
+     "weight": 30,
+     "weapons": [
+      [
+       "holzknueppel",
+       100
+      ]
+     ],
+     "skills": [
+      "funkenwurf",
+      "schubser"
+     ]
+    },
+    {
+     "key": "SPLITTERFRESSER",
+     "name": "Splitterfresser",
+     "weight": 20,
+     "weapons": [
+      [
+       "schlagring",
+       50
+      ],
+      [
+       "dolch",
+       50
+      ]
+     ],
+     "skills": [
+      "splitterfressen",
+      "brutaler_hieb"
+     ]
+    },
+    {
+     "key": "UEBERLADENER",
+     "name": "Überladener",
+     "weight": 15,
+     "weapons": [
+      [
+       "schlagring",
+       100
+      ]
+     ],
+     "skills": [
+      "wuchtschlag"
+     ],
+     "special": {
+      "ladung": 2,
+      "radius": 2,
+      "wucht": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-035",
+   "name": "Mönch",
+   "minLevel": 2,
+   "hp": 16,
+   "mana": 0,
+   "move": 3,
+   "attributes": {
+    "STR": 14,
+    "GES": 16,
+    "KON": 14,
+    "INT": 10,
+    "WEI": 16,
+    "CHA": 10
+   },
+   "armor": [
+    [
+     null,
+     100
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "tempel",
+    "steinbezirk",
+    "hain"
+   ],
+   "variants": [
+    {
+     "key": "FAUST",
+     "name": "Faustmönch",
+     "weight": 35,
+     "weapons": [
+      [
+       null,
+       100
+      ]
+     ],
+     "skills": [
+      "doppelstich",
+      "schubser"
+     ]
+    },
+    {
+     "key": "STAB",
+     "name": "Stabmönch",
+     "weight": 30,
+     "weapons": [
+      [
+       "stab",
+       100
+      ]
+     ],
+     "skills": [
+      "stolperangriff",
+      "distanzstoss"
+     ]
+    },
+    {
+     "key": "ATEM",
+     "name": "Atemmeister",
+     "weight": 20,
+     "weapons": [
+      [
+       null,
+       100
+      ]
+     ],
+     "skills": [
+      "atemschoepfen",
+      "schubser"
+     ]
+    },
+    {
+     "key": "SCHWEIGE",
+     "name": "Schweigebruder",
+     "weight": 15,
+     "weapons": [
+      [
+       "stab",
+       50
+      ],
+      [
+       null,
+       50
+      ]
+     ],
+     "skills": [
+      "schweigegriff",
+      "gezielter_angriff"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC-036",
+   "name": "Nonne",
+   "minLevel": 1,
+   "hp": 14,
+   "mana": 12,
+   "move": 3,
+   "attributes": {
+    "STR": 8,
+    "GES": 10,
+    "KON": 12,
+    "INT": 12,
+    "WEI": 18,
+    "CHA": 14
+   },
+   "resist": {
+    "licht": 15
+   },
+   "armor": [
+    [
+     null,
+     100
+    ]
+   ],
+   "weapons": [
+    [
+     null,
+     60
+    ],
+    [
+     "stab",
+     40
+    ]
+   ],
+   "carry": [
+    [
+     "symbol",
+     40
+    ]
+   ],
+   "places": [
+    "tempel"
+   ],
+   "variants": [
+    {
+     "key": "HOSPIZ",
+     "name": "Hospizschwester",
+     "weight": 35,
+     "skills": [],
+     "special": {
+      "mild": 2
+     }
+    },
+    {
+     "key": "BUSS",
+     "name": "Bußschwester",
+     "weight": 25,
+     "skills": [],
+     "special": {
+      "busse": 2
+     }
+    },
+    {
+     "key": "GLOCKEN",
+     "name": "Glockenschwester",
+     "weight": 20,
+     "skills": [],
+     "special": {
+      "alle": 1
+     }
+    },
+    {
+     "key": "ORDEN",
+     "name": "Ordensschwester",
+     "weight": 20,
+     "skills": [],
+     "special": {
+      "reinigt": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-037",
+   "name": "Feldscher",
+   "minLevel": 2,
+   "hp": 14,
+   "mana": 0,
+   "move": 3,
+   "attributes": {
+    "STR": 12,
+    "GES": 12,
+    "KON": 12,
+    "INT": 14,
+    "WEI": 14,
+    "CHA": 10
+   },
+   "armor": [
+    [
+     null,
+     30
+    ],
+    [
+     "flickenwams",
+     40
+    ],
+    [
+     "lederwams",
+     30
+    ]
+   ],
+   "weapons": [
+    [
+     "dolch",
+     100
+    ]
+   ],
+   "carry": [
+    [
+     "heiltrank",
+     40
+    ]
+   ],
+   "places": [
+    "steinbezirk",
+    "hafen",
+    "tempel"
+   ],
+   "variants": [
+    {
+     "key": "WUNDARZT",
+     "name": "Wundarzt",
+     "weight": 35,
+     "skills": [
+      "blutender_schnitt"
+     ],
+     "special": {
+      "heilt": [
+       2,
+       8
+      ]
+     }
+    },
+    {
+     "key": "SCHIENEN",
+     "name": "Schienenleger",
+     "weight": 25,
+     "skills": [
+      "schubser"
+     ],
+     "special": {
+      "heilt": [
+       1,
+       8
+      ],
+      "schient": 1
+     }
+    },
+    {
+     "key": "AMPUTATION",
+     "name": "Amputationschirurg",
+     "weight": 20,
+     "skills": [
+      "zerreissender_hieb"
+     ],
+     "special": {
+      "heilt": [
+       1,
+       8
+      ],
+      "sofort": 1
+     }
+    },
+    {
+     "key": "SEUCHEN",
+     "name": "Seuchenarzt",
+     "weight": 20,
+     "skills": [
+      "seuchendunst",
+      "blutender_schnitt"
+     ],
+     "special": {
+      "heilt": [
+       2,
+       6
+      ]
+     }
+    }
+   ]
   }
  ]
 }

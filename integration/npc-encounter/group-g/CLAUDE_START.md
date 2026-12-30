@@ -24,3 +24,12 @@ Grundlage: Arbeitsliste `../LISTE_NPC_032_BIS_080.md` und der Bildkatalog des Au
 
 - NPC-044 Evakuierer: Die Frau trägt ein Kind auf dem Arm. Als Gegnerin wird dieses Porträt nicht verwendet; der Evakuierer bekommt nur das andere Bild, bis ein neues da ist.
 - NPC-052 Drohnenführer: Hologramm und Funkgerät wirken moderner als der Rest von Valcrest. Frage an den Autor.
+
+## NPC-033 bis 037 (Kernideen vom Autor freigegeben am 30.12.2026, 14:52: „Ja“)
+
+- **Kultist** (ab Stufe 1): Ab zwei Kultisten, beim Maskenprediger schon mit einem beliebigen Gefährten, beginnt ein Gesang. Sänger greifen nicht an. Nach zwei Runden haben alle Kultisten +2 Schaden bis zum Ende. Ein Treffer auf einen Sänger bricht ihn für drei Runden; neben einem Sektenwächter braucht es ein Viertel der LP. Akolyth: 15 % weniger körperlicher Schaden. Opferträger: gibt 3 LP und heilt einen anderen Kultisten.
+- **Hextech-Psycho** (ab Stufe 3): Jeder Zug bringt eine Ladung mit +1 Schaden. Bei vier leuchten die Felder ringsum, im nächsten Zug entlädt er sich dort (3W6 + halbe Stufe Blitz, Probe auf Geschick halbiert). Er verliert dabei ein Viertel seiner LP und setzt danach aus. Der Überladene beginnt mit zwei Ladungen, trifft zwei Felder weit und mit 4W6.
+- **Mönch** (ab Stufe 2): Wechselt alle zwei Züge. Stein: 40 % weniger Schaden. Welle: Wer ihn im Nahkampf trifft, bekommt einmal je Runde einen halben Gegenschlag. Atemmeister heilt sich in der Steinhaltung, der Schweigegriff kostet Mana.
+- **Nonne** (ab Stufe 1): Ein Gebet je Zug für 3 Mana, abwechselnd Schutz und Heilung; das nächste steht an ihr. Hospizschwester heilt 2 mehr, Bußschwester zahlt 2 LP für anderthalbfache Wirkung, Glockenschwester betet für bis zu drei mit halber Wirkung, Ordensschwester nimmt Gift, Brand, Blutung, Furcht und Verlangsamung.
+- **Feldscher** (ab Stufe 2): Geht zu einem Verwundeten (höchstens 60 % LP) und versorgt ihn bis zu seinem nächsten Zug. Der Verwundete hält still. Schaden am Feldscher bricht ab. Der Amputationschirurg braucht keine Zeit, heilt aber weniger. Der Schienenleger gibt einen Schild dazu, der Seuchenarzt vergiftet.
+- Mitläufer in großen Gruppen haben keine eigenen Fähigkeiten, zeigen aber ein Bild ihrer Familie. Mitläufer-Kultisten zählen für den Gesang und bekommen den Bonus.
