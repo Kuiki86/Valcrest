@@ -3093,3 +3093,11 @@ Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; Werte der vier T
 Barrikaden der Gegner werden nicht mit dem Ort gespeichert.
 
 Tests: `npc-gruppe-h.cjs`, `npc-gruppe-i.cjs`, `npc-gegner-browser.cjs`.
+
+## 227 · Kommandant, Bannerträger, Kerkermeister, Kampfkoch und Schmied (NPC-054 bis 058, 30.12.2026, Autor 17:12: „Ja …“)
+
+Die Kernideen sind vom Autor freigegeben, die Regeln und alle zwanzig Varianten stehen in `integration/npc-encounter/group-i/CLAUDE_START.md`.
+
+Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; ein Befehl kommt höchstens alle vier Runden; Banner haben 8 + Stufe LP und wirken zwei Felder weit; das Essen heilt bis zu drei Verwundete; der herbeigerufene Soldat hat 60 % der üblichen LP und gibt weder Erfahrung noch Beute.
+
+Tests: `npc-gruppe-i.cjs`, `npc-gegner-browser.cjs`.

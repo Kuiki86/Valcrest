@@ -1,7 +1,7 @@
 'use strict';
 // Gruppe I (ab NPC-052): Werte wie im Entwurf, Porträts vorhanden, Geräte, Barrikaden, Minen und Tunnel halten ihre Regeln ein.
 const A=require('node:assert/strict');
-const host=require('./helpers/host.cjs'),g=host.load(['C','H','NPC_FAM','NPC_K','NPC_BILDNAME','npcZug','npcPhase','npcZ','npcAuftritt','npcGearValid','npcFamilieZu','npcGefallen','npcGearClaimVictory','npcProfileCombatStats','npcForderung','npcZahlen','npcFluchtText','npcAlarmDazu','npcAuftritte','npcEigenChips','npcNach','npcFeld','npcFelder','npcMinenTritt','npcAufstellung','npcTierZug','NPC_TIERART','npcDienerTakt','npcSchritt','npcGeraetZug','npcGeraetVon','npcErreichbar','npcHindernis','gTer','gReach','hitEnemy','gCombat2Line','npcAbsicht','npcTon','npcHat','IT','mkEnemy','foeImg','startCombat','newGame']);
+const host=require('./helpers/host.cjs'),g=host.load(['C','H','NPC_FAM','NPC_K','NPC_BILDNAME','npcZug','npcPhase','npcZ','npcAuftritt','npcGearValid','npcFamilieZu','npcGefallen','npcGearClaimVictory','npcProfileCombatStats','npcForderung','npcZahlen','npcFluchtText','npcAlarmDazu','npcAuftritte','npcEigenChips','npcNach','npcFeld','npcFelder','npcMinenTritt','npcAufstellung','npcTierZug','NPC_TIERART','npcDienerTakt','npcSchritt','npcGeraetZug','npcBannerVon','npcViertel','npcGeraetVon','npcErreichbar','npcHindernis','gTer','gReach','hitEnemy','gCombat2Line','npcAbsicht','npcTon','npcHat','IT','mkEnemy','foeImg','startCombat','newGame']);
 host.combat(g);g.U().sim=false;
 const G=require('../integration/npc-encounter/group-i/variants.json'),pics=require('../integration/npc-encounter/group-g/portrait-manifest.json'),plain=x=>JSON.parse(JSON.stringify(x));
 for(const f of G.families){const q=plain(g.NPC_FAM[f.id]);A.deepEqual([q.n,q.st,q.hp,q.mana,q.mv,q.min,q.fest,q.waffen,q.kram,q.orte,q.r],[f.name,['STR','GES','KON','INT','WEI','CHA'].map(k=>f.attributes[k]),f.hp,f.mana,f.move,f.minLevel,f.resist,f.weapons,f.carry,f.places,f.armor]);
@@ -36,4 +36,33 @@ for(const v of ['GESCHUETZ','DROHNE','SPULE','REPARATUR']){ // Ingenieur: ein Ge
 { // Tunnelgräber: bricht neben dem Helden hervor; Mauerbrecher beschädigt die Rüstung und stößt
  const [c,e]=auf('NPC-053','TUNNEL');e.x=5;e.y=5;c.g.h=[1,1];g.math.random=()=>.95;const hp=g.H().hp;g.npcPhase(c);A.equal(zug(e),true);A.ok(Math.max(Math.abs(e.x-1),Math.abs(e.y-1))===1);A.ok(g.H().hp<hp);
 }
-console.log('PASS Gruppe I · '+G.families.length+' Familien, Ingenieur, Sappeur');
+for(const [n,f] of [['Kommandant','Kommandant'],['Taktiker','Kommandant'],['Bannerträgerin','Bannerträger'],['Kerkermeister','Kerkermeister'],['Kampfkoch','Kampfkoch'],['Schmied','Schmied'],['Waffenschmied','Schmied']])A.equal(g.npcFamilieZu(n)?.f.n,f,n);
+const einfach=(x,y)=>{const r=g.math.random;g.math.random=zufall;const m=g.mkEnemy({name:'Landstreicher',tier:'normal',level:5});Object.assign(m,{x,y,sz:1});g.C().en.push(m);g.math.random=r;return m};
+{ // Kommandant: ankündigen, einen Zug später wirkt es; ein harter Treffer bricht den Befehl, ein leichter nicht
+ const [c,e,z]=auf('NPC-054','ROTTE'),a=dazu('NPC-001','FAUST',4,4),m=einfach(4,3),db=m.db,vor=g.npcTon(c,a,null);g.npcPhase(c);A.equal(zug(e),true);A.match(g.npcAbsicht(e),/Befehl/);A.equal(g.npcTon(c,a,null).flat,vor.flat);e.hp-=1;nr();A.equal(zug(e),true);const nach=g.npcTon(c,a,null);A.deepEqual([nach.flat-vor.flat,nach.hit-vor.hit],[2,2]);A.equal(m.db,db+2);nr();nr();nr();A.equal(m.db,db);A.equal(g.npcTon(c,a,null).flat,vor.flat);
+ const [c1,e1,z1]=auf('NPC-054','ROTTE');dazu('NPC-001','FAUST',4,4);g.npcPhase(c1);zug(e1);e1.hp-=g.npcViertel(e1);nr();A.ok(!z1.order);
+ const [c2,e2]=auf('NPC-054','ORDONNANZ'),b=dazu('NPC-001','FAUST',4,4);g.npcPhase(c2);zug(e2);nr();zug(e2);A.ok(b.shield>0);
+ const [c3,e3,z3]=auf('NPC-054','SIGNAL');g.npcPhase(c3);zug(e3);nr();g.math.random=()=>.5;zug(e3);A.equal(c3.en.length,2);A.equal(c3.en[1].name,'Soldat');A.equal(c3.en[1].summon,1);z3.cd={};nr();zug(e3);nr();zug(e3);A.equal(c3.en.length,2,'nur einmal');
+ const [c4,e4]=auf('NPC-054','TAKTIKER');dazu('NPC-001','FAUST',1,1);g.math.random=()=>.95;g.npcPhase(c4);zug(e4);nr();const hp=g.H().hp;zug(e4);A.ok(g.H().hp<hp);
+ const [c5,e5,z5]=auf('NPC-054','ROTTE');g.npcPhase(c5);zug(e5);A.ok(!z5.order,'allein gibt er keinen Befehl');
+}
+for(const v of ['MUT','SCHUTZ','STURM','TRAUER']){ // Banner: wirkt zwei Felder weit, lässt sich niederreißen und kommt nicht wieder
+ const [c,e,z]=auf('NPC-055',v);g.npcPhase(c);A.equal(zug(e),true);const s=g.npcBannerVon(c,e);A.ok(s,v);A.ok(require('node:fs').existsSync(require('node:path').join(__dirname,'..',g.foeImg(s))));s.x=3;s.y=4;A.match(g.npcFeld(c,3,6),/npc-bannerfeld/);A.equal(g.npcFeld(c,0,4),'');A.equal(g.npcGeraetZug(c,s),true);
+ const a=dazu('NPC-001','FAUST',4,4),f=dazu('NPC-001','FAUST',0,6);a.hp=5;f.hp=5;const w=()=>g.npcTon(c,a,null),w0=w(),f0=g.npcTon(c,f,null).flat;if(v==='TRAUER'){const t=dazu('NPC-001','DOLCH',5,5);t.hp=0}nr();
+ if(v==='MUT'){A.equal(w().flat-w0.flat,2);A.equal(w().hit,w0.hit);A.equal(g.npcTon(c,f,null).flat,f0)}if(v==='STURM')A.deepEqual([w().flat-w0.flat,w().hit-w0.hit],[2,2]);if(v==='SCHUTZ'){A.ok(a.shield>0);A.ok(!(f.shield>0))}if(v==='TRAUER'){A.ok(a.hp>5);A.equal(f.hp,5);const h=a.hp;nr();A.equal(a.hp,h)}
+ s.hp=0;nr();if(v==='MUT')A.equal(w().flat,w0.flat);zug(e);A.ok(!g.npcBannerVon(c,e));
+}
+{ // Kerkermeister: Ketten setzen fest und machen den Kettenwart stärker, Gitter lassen einen Weg frei
+ const [c,e]=auf('NPC-056','KETTENWART');c.g.h=[2,2];g.math.random=()=>.05;g.npcPhase(c);A.equal(zug(e),true);A.ok(c.scRooted>0);A.deepEqual(plain(g.npcTon(c,e,null).plus2),[1,6]);delete c.scRooted;A.ok(!g.npcTon(c,e,null).plus2);
+ const [c1,e1,z1]=auf('NPC-056','SCHLIESSER');c1.g.h=[2,2];for(let i=0;i<5;i++){z1.cd={festhaltegriff:99};g.npcPhase(c1);zug(e1);c1.round++;A.ok(g.npcErreichbar(c1,e1))}const n=Object.values(c1.g.t).filter(x=>x==='deckung').length;A.ok(n>=1&&n<=4);
+}
+{ // Kampfkoch: rührt einen Zug, dann essen Verwundete; jeder Schaden verschüttet das Essen
+ const [c,e]=auf('NPC-057','VERSORGER'),a=dazu('NPC-001','FAUST',4,4);a.hp=5;a.cond.poisoned=2;g.npcPhase(c);A.equal(zug(e),true);A.match(g.npcAbsicht(e),/Kessel/);A.equal(a.hp,5);nr();zug(e);A.ok(a.hp>5);A.ok(!a.cond.poisoned);
+ const [c1,e1,z1]=auf('NPC-057','KESSEL'),b=dazu('NPC-001','FAUST',4,4);b.hp=5;g.npcPhase(c1);zug(e1);e1.hp-=1;nr();A.ok(!z1.topf);zug(e1);A.equal(b.hp,5);
+}
+{ // Schmied: schärft, flickt, wirft Kohlen
+ const [c,e]=auf('NPC-058','WAFFEN'),a=dazu('NPC-001','FAUST',4,4),f=g.npcTon(c,a,null).flat;g.npcPhase(c);A.equal(zug(e),true);A.equal(g.npcTon(c,a,null).flat,f+2);
+ const [c1,e1]=auf('NPC-058','PANZER'),b=dazu('NPC-001','FAUST',4,4);b.hp=5;g.npcPhase(c1);zug(e1);A.ok(b.shield>0);
+ const [c2,e2]=auf('NPC-058','GLUT');c2.g.h=[1,1];g.npcPhase(c2);A.equal(zug(e2),true);A.ok(g.npcFelder(c2,'brand').length>=2);const hp=g.H().hp;nr();A.ok(g.H().hp<hp);c2.g.h=[0,0];g.H().hc={};const h2=g.H().hp;c2.npcBoden=c2.npcBoden.filter(q=>q.x||q.y);nr();A.equal(g.H().hp,h2);
+}
+console.log('PASS Gruppe I · '+G.families.length+' Familien, Ingenieur, Sappeur, Kommandant, Bannerträger, Kerkermeister, Kampfkoch, Schmied');

@@ -181,6 +181,460 @@
      ]
     }
    ]
+  },
+  {
+   "id": "NPC-054",
+   "name": "Kommandant",
+   "minLevel": 4,
+   "hp": 18,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 14,
+    "GES": 12,
+    "KON": 14,
+    "INT": 14,
+    "WEI": 12,
+    "CHA": 16
+   },
+   "armor": [
+    [
+     "kettenhemd",
+     60
+    ],
+    [
+     "lederwams",
+     40
+    ]
+   ],
+   "weapons": [
+    [
+     "langschwert",
+     60
+    ],
+    [
+     "saebel",
+     40
+    ]
+   ],
+   "carry": [
+    [
+     "heiltrank",
+     10
+    ]
+   ],
+   "places": [
+    "steinbezirk",
+    "kronhuegel"
+   ],
+   "variants": [
+    {
+     "key": "ROTTE",
+     "name": "Rottenführer",
+     "weight": 35,
+     "skills": [
+      "gezielter_angriff",
+      "waffenparade"
+     ],
+     "special": {
+      "order": "angriff"
+     }
+    },
+    {
+     "key": "SIGNAL",
+     "name": "Signalgeber",
+     "weight": 25,
+     "skills": [
+      "gezielter_angriff"
+     ],
+     "special": {
+      "order": "signal"
+     }
+    },
+    {
+     "key": "ORDONNANZ",
+     "name": "Ordonnanzoffizier",
+     "weight": 20,
+     "skills": [
+      "waffenparade",
+      "gezielter_angriff"
+     ],
+     "special": {
+      "order": "deckung"
+     }
+    },
+    {
+     "key": "TAKTIKER",
+     "name": "Taktiker",
+     "weight": 20,
+     "skills": [
+      "finte",
+      "waffenparade"
+     ],
+     "special": {
+      "order": "zange"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-055",
+   "name": "Bannerträger",
+   "minLevel": 2,
+   "hp": 15,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 14,
+    "GES": 12,
+    "KON": 14,
+    "INT": 10,
+    "WEI": 12,
+    "CHA": 14
+   },
+   "armor": [
+    [
+     "kettenhemd",
+     50
+    ],
+    [
+     "lederwams",
+     50
+    ]
+   ],
+   "weapons": [
+    [
+     "speer",
+     60
+    ],
+    [
+     "kurzschwert",
+     40
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "steinbezirk",
+    "kronhuegel"
+   ],
+   "variants": [
+    {
+     "key": "MUT",
+     "name": "Mutbanner",
+     "weight": 30,
+     "skills": [
+      "gezielter_stoss"
+     ],
+     "special": {
+      "banner": "mutbanner"
+     }
+    },
+    {
+     "key": "SCHUTZ",
+     "name": "Schutzbanner",
+     "weight": 30,
+     "skills": [
+      "gezielter_stoss"
+     ],
+     "special": {
+      "banner": "schutzbanner"
+     }
+    },
+    {
+     "key": "STURM",
+     "name": "Sturmfahne",
+     "weight": 25,
+     "skills": [
+      "gezielter_stoss"
+     ],
+     "special": {
+      "banner": "sturmfahne"
+     }
+    },
+    {
+     "key": "TRAUER",
+     "name": "Trauerflor",
+     "weight": 15,
+     "skills": [
+      "gezielter_stoss"
+     ],
+     "special": {
+      "banner": "trauerflor"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-056",
+   "name": "Kerkermeister",
+   "minLevel": 3,
+   "hp": 18,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 16,
+    "GES": 10,
+    "KON": 16,
+    "INT": 10,
+    "WEI": 12,
+    "CHA": 10
+   },
+   "armor": [
+    [
+     "lederwams",
+     60
+    ],
+    [
+     "kettenhemd",
+     40
+    ]
+   ],
+   "weapons": [
+    [
+     "streitkolben",
+     60
+    ],
+    [
+     "hammer",
+     40
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "steinbezirk",
+    "tiefe"
+   ],
+   "variants": [
+    {
+     "key": "SCHLIESSER",
+     "name": "Schließer",
+     "weight": 30,
+     "skills": [
+      "gitter",
+      "festhaltegriff"
+     ]
+    },
+    {
+     "key": "KETTENWART",
+     "name": "Kettenwart",
+     "weight": 30,
+     "skills": [
+      "ketten",
+      "wuchtschlag"
+     ],
+     "special": {
+      "kettenplus": 1
+     }
+    },
+    {
+     "key": "AUFSEHER",
+     "name": "Zellenaufseher",
+     "weight": 25,
+     "skills": [
+      "erschuetterung",
+      "einschuechtern"
+     ]
+    },
+    {
+     "key": "TRANSPORT",
+     "name": "Gefangenentransporteur",
+     "weight": 15,
+     "skills": [
+      "kettenzug",
+      "festhaltegriff"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC-057",
+   "name": "Kampfkoch",
+   "minLevel": 1,
+   "hp": 15,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 14,
+    "GES": 12,
+    "KON": 14,
+    "INT": 12,
+    "WEI": 14,
+    "CHA": 12
+   },
+   "armor": [
+    [
+     null,
+     70
+    ],
+    [
+     "lederwams",
+     30
+    ]
+   ],
+   "weapons": [
+    [
+     "dolch",
+     50
+    ],
+    [
+     "schwerer_knueppel",
+     50
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "hafen",
+    "gosse",
+    "gildenring"
+   ],
+   "variants": [
+    {
+     "key": "KESSEL",
+     "name": "Kesselschwinger",
+     "weight": 35,
+     "weapons": [
+      [
+       "schwerer_knueppel",
+       100
+      ]
+     ],
+     "skills": [
+      "kesselguss"
+     ],
+     "special": {
+      "mahl": [
+       1,
+       8
+      ]
+     }
+    },
+    {
+     "key": "MESSER",
+     "name": "Messerkoch",
+     "weight": 25,
+     "weapons": [
+      [
+       "dolch",
+       100
+      ]
+     ],
+     "skills": [
+      "messerwurf",
+      "blutender_schnitt"
+     ],
+     "special": {
+      "mahl": [
+       1,
+       8
+      ]
+     }
+    },
+    {
+     "key": "PFEFFER",
+     "name": "Pfefferwerfer",
+     "weight": 20,
+     "skills": [
+      "pfeffer",
+      "schubser"
+     ],
+     "special": {
+      "mahl": [
+       1,
+       6
+      ]
+     }
+    },
+    {
+     "key": "VERSORGER",
+     "name": "Feldversorger",
+     "weight": 20,
+     "skills": [
+      "schubser"
+     ],
+     "special": {
+      "mahl": [
+       2,
+       8
+      ],
+      "rein": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "NPC-058",
+   "name": "Schmied",
+   "minLevel": 3,
+   "hp": 16,
+   "mana": 0,
+   "move": 2,
+   "attributes": {
+    "STR": 16,
+    "GES": 10,
+    "KON": 16,
+    "INT": 12,
+    "WEI": 12,
+    "CHA": 10
+   },
+   "resist": {
+    "feuer": 20
+   },
+   "armor": [
+    [
+     "lederwams",
+     100
+    ]
+   ],
+   "weapons": [
+    [
+     "hammer",
+     100
+    ]
+   ],
+   "carry": [],
+   "places": [
+    "messing",
+    "gildenring",
+    "steinbezirk"
+   ],
+   "variants": [
+    {
+     "key": "HAMMER",
+     "name": "Hammerschmied",
+     "weight": 30,
+     "skills": [
+      "gluthammer",
+      "wuchtschlag"
+     ]
+    },
+    {
+     "key": "WAFFEN",
+     "name": "Waffenschmied",
+     "weight": 30,
+     "skills": [
+      "schaerfen",
+      "gezielter_hieb"
+     ]
+    },
+    {
+     "key": "PANZER",
+     "name": "Panzerschmied",
+     "weight": 25,
+     "skills": [
+      "flicken",
+      "wuchtschlag"
+     ]
+    },
+    {
+     "key": "GLUT",
+     "name": "Gluthüter",
+     "weight": 15,
+     "skills": [
+      "kohlen",
+      "gluthammer"
+     ]
+    }
+   ]
   }
  ]
 }
