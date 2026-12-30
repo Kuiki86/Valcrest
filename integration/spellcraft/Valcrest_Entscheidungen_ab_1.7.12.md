@@ -3083,3 +3083,21 @@ Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; der Leibwächter
 Zuordnung von Namen: Passen mehrere Varianten, zählt der längste Name. Alle bisherigen Zuordnungen bleiben gleich.
 
 Tests: `npc-gruppe-h.cjs`, `npc-gegner-browser.cjs`.
+
+## 226 · Grubenkämpfer, Tierbändiger, Brandstifter, Hextech-Ingenieur und Sappeur (NPC-049 bis 053, 30.12.2026, Autor 17:12: „Ja …“)
+
+Die Kernideen sind vom Autor freigegeben, die Regeln und alle zwanzig Varianten stehen in `integration/npc-encounter/group-h/CLAUDE_START.md` und `group-i/CLAUDE_START.md`.
+
+Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; Werte der vier Tiere und drei Geräte; Öl brennt mit 2W6 und danach eine Runde weiter; Minen 3W6, Pulverfässchen 4W6; höchstens drei Minen, vier Barrikaden und zwei Geräte je Kampf.
+
+Barrikaden der Gegner werden nicht mit dem Ort gespeichert.
+
+Tests: `npc-gruppe-h.cjs`, `npc-gruppe-i.cjs`, `npc-gegner-browser.cjs`.
+
+## 227 · Kommandant, Bannerträger, Kerkermeister, Kampfkoch und Schmied (NPC-054 bis 058, 30.12.2026, Autor 17:12: „Ja …“)
+
+Die Kernideen sind vom Autor freigegeben, die Regeln und alle zwanzig Varianten stehen in `integration/npc-encounter/group-i/CLAUDE_START.md`.
+
+Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; ein Befehl kommt höchstens alle vier Runden; Banner haben 8 + Stufe LP und wirken zwei Felder weit; das Essen heilt bis zu drei Verwundete; der herbeigerufene Soldat hat 60 % der üblichen LP und gibt weder Erfahrung noch Beute.
+
+Tests: `npc-gruppe-i.cjs`, `npc-gegner-browser.cjs`.
