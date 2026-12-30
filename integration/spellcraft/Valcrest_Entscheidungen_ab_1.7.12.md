@@ -2589,9 +2589,19 @@ Test: `daecher.test.mjs`, `daecher-browser.cjs`.
 
 - **Herbarium I und VI:** Alle 32 Pflanzen haben eine Tafel des Autors statt der historischen Zeichnung von Wikimedia Commons. Sie liegen im Spiel (`assets/herbarium/`). Texte und Reihenfolge der Bände sind unverändert.
 - **Sechs weitere Bilder** zeigen Saatgut, Glutkraut, Blutkraut, Nachtkraut, Giftkraut und Dämmerblüte. Sie stehen in keinem Band und ersetzen die einfarbigen Symbole bei Materialien, Experimenten und im Hexengarten.
-- **Bände II bis V und VII bis X** (29.12.2026, Autor 23:35): Die übrigen 128 Tafeln sind ebenfalls da. Damit ist das ganze Herbarium gemalt und lädt nichts mehr von Wikimedia Commons. Die Bilder des Bestiariums sind davon nicht berührt.
+- **Bände II bis V und VII bis X** (29.12.2026, Autor 23:35): Die übrigen 128 Tafeln sind ebenfalls da. Damit ist das ganze Herbarium gemalt und lädt nichts mehr von Wikimedia Commons.
 
 Werkzeug: `tools/herbarium/schneiden.py`. Prüfung: `tests/herbarium-browser.cjs`.
+
+## 216 · Bestiarium Valcrestis I bis VIII (30.12.2026, Autor 07:28: „Die bücher zum integrieren“)
+
+- **Acht Bände, 128 Wesen, 128 Tafeln des Autors.** Band I behält seinen Text und bekommt die neuen Kohlezeichnungen, II bis VIII sind neu. Die Bilder liegen im Spiel (`assets/bestiarium/`); kein Buch lädt mehr etwas von Wikimedia Commons.
+- **Nur zum Lesen:** keine Kreatur, kein Material, kein Echo, kein Talent und keine Belohnung. Die Hinweise für die Spielleitung stehen nicht im Buch, sondern im Wortlaut in `docs/buecher/BESTIARIUM_SPIELLEITUNG.md`.
+- **Wortlaut:** Reste aus der Spielleitung im Spielertext („Loot-Vorschlag“, „DM-Freigabe“, „kein Boss“) sind sinngleich umformuliert. Der Eintrag „Perlengeweihwesen“ (Band VI) verriet das Geheimnis der Quest M02; Steinbogen, fremde Räume und Bindung sind dort entfernt. Jede Änderung steht in `tools/bestiarium/einbauen.py` (`WORTE`).
+
+Selbst festgelegt (bitte prüfen): Alle Bände gibt es in der Gasse der Buchhändler, dazu je einen passenden Ort: II Pilzhöhlen und Pilzwald, III Kartenhaus und Seemannsgilde, IV Falknerei, V Haus der Entdecker, VI Menagerie, VII Gildenmuseum, VIII Auktionshaus der Kuriositäten und Kaiserliches Museum. Auch die Cover und Einbände von II bis VIII sind neu gewählt.
+
+Werkzeug: `tools/bestiarium/einbauen.py`. Prüfung: `tests/bestiarium-browser.cjs`.
 
 ## 185 · Die Lehren der Straße, Schritt 4: Nicht zwei fallen (27.12.2026, Vorschlag 27.12., Autor 11:31: „Ja“)
 
