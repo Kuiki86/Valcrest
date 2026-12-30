@@ -1,0 +1,10 @@
+# Boss · Der Blob (ab Stufe 4, Gosse und Tiefe)
+
+Im Spiel `data/app/04u-boss-blob.js`, Test `node tests/boss-blob.cjs`. LP wie bei jedem Boss ((6 + 3 × Stufe) × 2,6), zwei mal zwei Felder, ein Feld Bewegung. Die allgemeinen Bossregeln (Kraftangriff, Raserei, Gefolge) gelten für ihn nicht.
+
+- **Immer:** Waffen richten 10 % weniger an. Nach Frost bis zum Ende der nächsten Runde stattdessen 25 % mehr. Scheinarm 1W8 + 2 + 0,45 × Stufe Natur.
+- **Der Fresser** (über 65 %): Unter ihm bleibt Schleim liegen (vier Runden, verlangsamt den Helden). Sitzt er zu drei Vierteln auf Schleim, heilt er 2 + Drittel der Stufe. Ein Schritt fort, ein Feuertreffer oder Brennen verhindern das; Feuer räumt den Schleim um ihn ab. Alle drei Runden Säureschwall: angekündigt, trifft eine Runde später fünf Felder im Kreuz (2W8 + halbe Stufe, Geschick halbiert), misslungen −1 RK bis höchstens −2.
+- **Das Gewimmel** (65 bis 30 %): Bis zu zwei Wellen aus zwei Brocken (3 + halbe Stufe LP). Sie landen weit weg, greifen nicht an, kriechen ein Feld je Runde zurück und heilen ihn um ihre LP. Der Säureschwall bleibt.
+- **Der alte Wim** (unter 30 %): Verschlingen, eine Runde vorher angekündigt. Wer dann noch danebensteht und die Geschicklichkeitsprobe verfehlt, steckt in ihm: keine Bewegung, jede Runde 1W8 + halbe Stufe, eigene Treffer zählen doppelt. Frei wird man durch eine Probe (Knopf), nach einem Fünftel seiner LP an Schaden oder nach drei Runden.
+- **Erlösung:** Knopf „Wim beim Namen rufen“ unter Taktik, bis drei Felder weit. Probe auf Weisheit oder Charisma gegen 14 + Viertel der Stufe, je Versuch 2 leichter, von innen noch einmal 2. Unter 10 % LP gelingt es immer. Misslingt es, zögert er: kein Verschlingen, halber Schaden. Frucht, Erfahrung und Ruf sind dieselben wie beim Sieg, das Ereignis endet mit „erloest“.
+- **Gemessen** (Testheld nur mit Schwert, je 120 Kämpfe, Stufe 4 bis 10): Wer auf die Ansagen achtet, gewinnt 54 bis 68 %, wer sie ignoriert 36 bis 63 %, mit Kettenhemd und zwei Tränken 78 bis 98 %, mit Feuer 91 bis 97 %. Vorher waren es 0 bis 2 %.

@@ -3192,3 +3192,11 @@ Damit sind alle Normalgegner der Liste gebaut. Kernideen vom Autor freigegeben, 
 Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; Schlaf kostet einen Zug; höchstens zwei Risse, +2 Schaden je Riss, 1W6 beim Schließen; Zauber misslingen beim Flüsterer zu 25 %.
 
 Tests: `npc-gruppe-k.cjs`, `npc-gegner-browser.cjs`.
+
+## 236 · Boss Der Blob mit drei Phasen und Erlösung (30.12.2026, Autor 21:40: „JA, super“)
+
+Entwurf vom Autor freigegeben: Der Fresser, Das Gewimmel, Der alte Wim, dazu das zweite Ende, in dem der Held Wim beim Namen ruft und ihn als Mensch sterben lässt. Belohnung wie beim Sieg. Regeln und Messwerte in `integration/npc-encounter/bosse/BLOB.md`.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen, die Probe zum Rufen (Weisheit oder Charisma, je Versuch leichter) und die Texte zur Erlösung.
+
+Tests: `boss-blob.cjs`, `npc-gegner-browser.cjs`.
