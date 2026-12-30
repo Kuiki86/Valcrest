@@ -34,8 +34,8 @@ function setup({rc11=true,allowed=true,open=true,money=500,price=100,quoted=100,
  const toast=t=>events.notices.push(t),modal=m=>events.modal.push(m),shopModal=()=>'<shop/>';
  const save=()=>events.saved++,render=()=>events.rendered++,itemName=()=> 'Testgegenstand';
  const vcBagBonus=new Function('return '+host.match(/const vcBagBonus=(.*?);/)[1])();
- const slots=[];const vcBagSlots=()=>slots,vcBagEquip=it=>{slots.push(it);return true};const rc39OfferBought=it=>events.offerBought.push(it);
- const deps={ds,globalThis,S,IT,shopStock,priceOf,H,vcTradeOpen,txUI,toast,modal,shopModal,save,render,itemName,vcBagBonus,vcBagSlots,vcBagEquip,rc39OfferBought};
+ const slots=[];const vcBagSlots=()=>slots,vcBagEquip=it=>{slots.push(it);return true},autoPlace=it=>vcBagBonus(it)?vcBagEquip(it):(it.placed=true);const rc39OfferBought=it=>events.offerBought.push(it);
+ const deps={ds,globalThis,S,IT,shopStock,priceOf,H,vcTradeOpen,txUI,toast,modal,shopModal,save,render,itemName,vcBagBonus,vcBagSlots,vcBagEquip,autoPlace,rc39OfferBought};
  const names=Object.keys(deps);
  const buy=new Function(...names,'switch("buy"){'+buyLine+'}');
  const invoke=()=>buy(...Object.values(deps));

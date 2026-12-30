@@ -662,12 +662,15 @@ for(const f of sandbox.captureResult){
  assert(start>=0&&end>start,'NPC/quest resolver anchor changed');
  const source=originalHost.slice(start,end);
  const helpers=['num','clamp'].map(name=>{const lines=originalHost.split('\n').filter(l=>l.startsWith('const '+name+'='));assert.equal(lines.length,1);return lines[0]}).join('\n');
- const run=vm.runInContext('(function(response,state,allow){'+helpers+'\nconst j=structuredClone(response),S=structuredClone(state),witnesses=new Set(S.present),a={},ch=[],guards=[],mem=[],story={tid:0,threads:[]};const STY=()=>story,stageOf=o=>o.rom?"Romanze":"Bekannt",memAdd=(k,t)=>mem.push([k,t]),jealCheck=()=>{},npc2Apply=()=>{},questOk=()=>allow,uid=()=>"generated",dmGuardLog=(k,v)=>guards.push(k);'+source+';return {S,ch,guards,mem,story};})',sandbox);
+ const run=vm.runInContext('(function(response,state,allow){'+helpers+'\nconst j=structuredClone(response),S=structuredClone(state),witnesses=new Set(S.present),a={},ch=[],guards=[],mem=[],story={tid:0,threads:[]};const STY=()=>story,stageOf=o=>o.rom?"Romanze":"Bekannt",memAdd=(k,t)=>mem.push([k,t]),jealCheck=()=>{},npc2Apply=()=>{},gainXP=()=>{},epTeil=()=>0,EPW={},questOk=()=>allow,uid=()=>"generated",dmGuardLog=(k,v)=>guards.push(k);'+source+';return {S,ch,guards,mem,story};})',sandbox);
  const state={day:12,present:["Mira"],npcs:{Mira:{rel:35,notes:["a","b","c"],geheimnis:"Original"},Kind:{rel:90,minor:true,notes:[]}},quests:[{id:"old",title:"Alt",notes:[],done:false}]};
  const test=(j,allow=true)=>JSON.parse(JSON.stringify(run(j,state,allow)));
  let r=test({npcs:[{name:"Mira",rel:99,geheimnis:"Neu",note:"d",romanze:true,erinnerung:"x".repeat(150)}]});
  assert.equal(r.S.npcs.Mira.rel,55);assert.equal(r.S.npcs.Mira.geheimnis,"Original");assert.deepEqual(r.S.npcs.Mira.notes,["b","c","d"]);assert.equal(r.S.npcs.Mira.rom,1);assert.equal(r.mem[0][1].length,100);assert.equal(r.story.threads.length,1);
- r=test({npcs:[{name:'Gast',note:'Fremdes Wissen',erinnerung:'Fremde Erinnerung'}],anwesend:['Gast']});
+ // Entscheidung 228: Wer in dieser Antwort dazukommt, behält Notiz und Erinnerung; wer nicht dabei ist, erfährt weiter nichts.
+ r=test({npcs:[{name:'Gast',note:'Erste Begegnung',erinnerung:'Erste Erinnerung'}],anwesend:['Gast']});
+ assert.deepEqual(r.S.npcs.Gast.notes,['Erste Begegnung']);assert.deepEqual(r.mem,[['Gast','Erste Erinnerung']]);
+ r=test({npcs:[{name:'Gast',note:'Fremdes Wissen',erinnerung:'Fremde Erinnerung'}],anwesend:['Mira']});
  assert.deepEqual(r.S.npcs.Gast.notes,[]);assert.deepEqual(r.mem,[]);
  r=test({npcs:[{name:"Kind",romanze:true}]});assert.equal(r.S.npcs.Kind.rom,undefined);
  r=test({npcs:[{name:"Mira",rel:-99,romanze:true}]});assert.equal(r.S.npcs.Mira.rel,15);assert.equal(r.S.npcs.Mira.rom,undefined);
