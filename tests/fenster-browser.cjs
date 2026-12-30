@@ -1,0 +1,31 @@
+'use strict';
+// Author 30.12.2026: titles stay on top while the text slides beneath, long buttons break, no way leads into an empty window, the moon shines at night,
+// a pull never leaves a game of skill, and nothing covers the names on the map.
+const A=require('node:assert/strict'),pw=require('playwright');
+const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Boolean);
+const FENSTER=[['Unterricht','lessonModal()'],['Coup',"(U.hp={target:'',diff:2,approach:'heimlich',friends:[],specs:[],intel:0,scouts:0},heistModal())"],['Tempel','templeModal()'],['Chronik','chronikModal()']];
+(async()=>{for(const name of engines){const b=await pw[name].launch({headless:true});try{for(const kleid of ['fein','']){
+ const p=await b.newPage({viewport:{width:360,height:740},serviceWorkers:'block'}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
+ await p.addInitScript(k=>localStorage.setItem('vc-kleid',k),kleid);await p.goto(url);await p.waitForFunction(()=>typeof U!=='undefined'&&!U.loading&&!U.busy);
+ await p.evaluate(()=>{tutOpen=()=>{};recapOpen=()=>{};dm=()=>{};toast=()=>{};closeModal();newGame({name:'Kaja Fenwick',gender:'w',origin:'novize',mature:false,look:1,st:{STR:10,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[]});closeModal();delete S.flags.hauswahl;U.hausWahl=null;S.house='glutfeder';S.prolog={phase:'main'};H().cu=9000;S.unl={...S.unl,wetter:1};S.wx='klar';S.loc='gosse';S.min=720;S.day=5;U.view='story';render()});
+ if(kleid)for(const [n,f] of FENSTER){await p.evaluate(f=>{modal((0,eval)(f))},f);
+  const r=await p.evaluate(()=>{const m=document.querySelector('#mbox'),k=m.querySelector('.vc-mhead')||m.querySelector('h2');m.scrollTop=(m.scrollHeight-m.clientHeight)/2;const a=m.getBoundingClientRect(),q=k.getBoundingClientRect();return{roll:m.scrollTop,oben:Math.round(q.top-a.top-m.clientTop),breit:m.scrollWidth-m.clientWidth,raus:[...m.querySelectorAll('button')].filter(x=>x.offsetParent&&x.getBoundingClientRect().right>a.right-8).map(x=>x.textContent)}});
+  A.ok(r.roll>20,n+' is long');A.ok(r.oben<=0&&r.oben>=-3,`${n}: title at ${r.oben}`);A.ok(r.breit<=1,n+' wide');A.deepEqual(r.raus,[],n+' buttons');
+  // drawn anew it stays where it was, the next window starts at its top
+  await p.evaluate(f=>modal((0,eval)(f)),f);A.ok(await p.evaluate(()=>document.querySelector('#mbox').scrollTop)>20,n+' keeps its place');await p.evaluate(()=>closeModal())}
+ // the trade behind the bars is offered only while there is something to do
+ A.deepEqual(await p.evaluate(()=>{const da=()=>/data-a="expOpen"/.test(chronikModal());S.exp=null;const a=da();S.exp=expInit();const leer=da();S.exp.sec.III='begonnen';S.exp.bowl={paid:1,opened:0,d:1,ids:[]};const voll=da();S.exp=null;return[a,leer,voll]}),[false,false,true]);
+ // sun by day, moon by night, clouds at any hour
+ const wx=(min,w)=>p.evaluate(([m,w])=>{S.min=m;S.wx=w;render();const e=document.querySelector('.m-wx');return[e.querySelectorAll('svg').length,e.getAttribute('aria-label'),e.innerHTML]},[min,w]);
+ const tag=await wx(720,'klar'),nacht=await wx(1260,'klar'),frueh=await wx(300,'klar'),w1=await wx(720,'regen'),w2=await wx(1260,'regen');
+ A.equal(tag[0],1);A.match(tag[1],/^Klar/);A.notEqual(tag[2],nacht[2]);A.equal(nacht[2],frueh[2]);A.equal(w1[2],w2[2]);
+ // the round buttons stand beside the map, once, and still work after a redraw
+ await p.evaluate(()=>{S.wx='klar';U.view='map';render();render()});await p.waitForFunction(()=>document.querySelector('.vk-lv .vk-zoom'));
+ const k=await p.evaluate(()=>{const z=document.querySelectorAll('.vk-zoom'),a=z[0].getBoundingClientRect(),v=document.querySelector('.vk-view').getBoundingClientRect();return[z.length,a.bottom<=v.top||a.top>=v.bottom,document.documentElement.scrollWidth-innerWidth]});A.equal(k[0],1);A.equal(k[1],true);A.ok(k[2]<=1);
+ const lage=()=>p.evaluate(()=>document.querySelector('.vk-plane').style.transform),vor=await lage();await p.locator('.vk-zoom [data-vk="in"]').click();await p.waitForFunction(v=>document.querySelector('.vk-plane').style.transform!==v,vor);
+ // a quick pull closes a window, but never a game of skill
+ const zieh=q=>p.evaluate(q=>{const e=document.querySelector(q),f=(n,y,aus)=>{const v=new Event(n,{bubbles:true,cancelable:true}),t=[{identifier:1,target:e,clientX:180,clientY:y}];Object.assign(v,{touches:aus?[]:t,changedTouches:t});e.dispatchEvent(v)};f('touchstart',200);f('touchmove',300);f('touchend',420,1);return document.querySelector('#modal').classList.contains('on')},q);
+ if(kleid){await p.evaluate(()=>modal(templeModal()));A.equal(await p.evaluate(()=>document.querySelector('#mbox').scrollTop),0);A.equal(await zieh('#mbox h2'),false)}
+ await p.evaluate(()=>{closeModal();newGame({name:'Kaja Fenwick',gender:'w',origin:'gosse',mature:false,look:1,st:{STR:10,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[]});closeModal();S.prolog={phase:'main'};S.min=600;tascheLektion()});await p.locator('.vta-feld').waitFor();A.equal(await zieh('.vta-feld'),true);A.equal(await zieh('#mbox h2'),true);
+ A.deepEqual(errors,[]);await p.close()}
+ console.log(name+': Fenster, Karte und Wetter in Ordnung')}finally{await b.close()}}})().catch(e=>{console.error(e);process.exit(1)});

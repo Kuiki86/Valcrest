@@ -33,7 +33,7 @@ function kleidSeite(){if(!kleidFein())return;for(const c of document.querySelect
  for(const k of document.querySelectorAll('.htabs button'))if(/\s•$/.test(k.textContent)){k.textContent=k.textContent.replace(/\s•$/,'');k.classList.add('neu')}
  const an=document.querySelector('.htabs button.on'),r=an?.parentElement;if(r&&r.scrollWidth>r.clientWidth)r.scrollLeft=an.offsetLeft-r.offsetLeft-(r.clientWidth-an.offsetWidth)/2}
 {const r0=render;render=(...a)=>{const r=r0(...a);try{kleidSeite()}catch(e){console.error(e)}return r}}
-{const m0=modal;modal=html=>{const r=m0(html);kleidOrdne($('#mbox'));if(kleidFein())kleidSteine($('#mbox'));return r}}
+{const m0=modal,kopf=()=>$('#modal').classList.contains('on')?$('#mbox h2')?.textContent:null;modal=html=>{const vor=kopf(),r=m0(html);/* another window starts at its top, the same one stays where it was */if(vor===null||vor!==kopf())$('#mbox').scrollTop=0;kleidOrdne($('#mbox'));if(kleidFein())kleidSteine($('#mbox'));return r}}
 /* Gesten: wischen wechselt den Reiter, ein Zug nach unten schließt ein Fenster, langes Halten zeigt mehr. */
 {let g=null,halt=0,lang=false;const X='canvas,input,textarea,select,.bag,.ruck-boden,#ruckLeiste,.htabs,.vc-cat-tabs,[data-vc-map],.sk-buehne,.gb-map,svg,.combat2,.bt-wrap',
  rollt=e=>{for(;e&&e!==document.body;e=e.parentElement)if(e.scrollWidth>e.clientWidth+4&&/auto|scroll/.test(getComputedStyle(e).overflowX))return true;return false};
@@ -42,7 +42,7 @@ function kleidSeite(){if(!kleidFein())return;for(const c of document.querySelect
   const c=z.closest('button.opt');if(c)halt=setTimeout(()=>{lang=true;fuehl('fest');c.classList.toggle('lang')},480)},{passive:true,capture:true});
  addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0];if(Math.hypot(t.clientX-g.x,t.clientY-g.y)>10)clearTimeout(halt)},{passive:true,capture:true});
  addEventListener('touchend',e=>{clearTimeout(halt);if(!g||lang){g=null;return}const t=e.changedTouches[0],dx=t.clientX-g.x,dy=t.clientY-g.y,q=g,dt=Date.now()-g.t;g=null;if(dt>650)return;
-  if(q.box){if(dy>90&&dy>2*Math.abs(dx)&&q.box.scrollTop<=0&&!q.z.closest('canvas,input,textarea,select')){const x=q.box.querySelector('.vc-mx,.tut-x');if(x){fuehl('wahl');x.click()}}return}
+  if(q.box){/* a game of skill or a riddle is left by its X only: there the finger is busy pulling */if(q.box.querySelector('.vta,.vsl,.vsg,.vdl,.vsi,.vro')||q.box.closest('.pz'))return;if(dy>90&&dy>2*Math.abs(dx)&&q.box.scrollTop<=0&&!q.z.closest('canvas,input,textarea,select')){const x=q.box.querySelector('.vc-mx,.tut-x');if(x){fuehl('wahl');x.click()}}return}
   if(U.screen!=='game'||document.querySelector('#modal.on')||Math.abs(dx)<70||Math.abs(dx)<2*Math.abs(dy)||q.x<26||q.x>innerWidth-26||q.z.closest(X)||rollt(q.z))return;reiter(dx<0?1:-1)},{passive:true,capture:true});
  addEventListener('touchcancel',()=>{clearTimeout(halt);g=null},{passive:true,capture:true});
  // the click that follows a long hold is not a choice
