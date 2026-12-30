@@ -22,6 +22,8 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]',jag=k=>'[data-jag="'+k+'"
      if(kind==='feuer'){if(g.phase==='reiben'){if(!down){ev('pointerdown',r.left+r.width*.5,r.top+r.height*.5);down=true}const now=performance.now();phase+=Math.min(.12,(now-(J.t??now))/1000)*(g.speed<3?1.15:.9);J.t=now;const s=(phase*3)%1.2,x=.2+(s<.6?s:1.2-s);ev('pointermove',r.left+r.width*x,r.top+r.height*.5)}
       else{if(down){ev('pointerup',r.left,r.top);down=false}J.t=undefined;const w=g.flame<(blow?70:57),k=document.querySelector('[data-jag="blow"]');if(w!==blow){blow=w;ev(w?'pointerdown':'pointerup',0,0,k)}}}
      if(kind==='schuss'){for(const f of g.fig)if(f.hit===null&&!f.friend&&g.t>f.at+.25&&g.t<f.until){const [x,y]=places[f.place],u=Math.min(r.width*.2,r.height*.26)*(.62+.38*(y-38)/50);ev('pointerdown',r.left+r.width*x/100,r.top+r.height*y/100-u*.62)}}
+     /* Vor dem ersten gezeichneten Bild nimmt das Feld noch keinen Finger an; ein Mensch ist nie so schnell. */
+     if(kind==='faehrte'&&g.t<.2)return;
      if(kind==='faehrte'){const T=g.trails[g.at];if(g.phase==='raten'){if(down){ev('pointerup',0,0);down=false}document.querySelector('[data-jag="tier-'+T.kind+'"]')?.click();J.q=0;return}
       if(g.held){if(down){ev('pointerup',0,0);down=false}J.q=g.p;return}const ww=Math.min(r.width,r.height*1.15),now=performance.now();J.q=Math.min(99,g.p+3,(J.q??0)+(now-(J.u??now))/1000*30);J.u=now;const [x,y]=T.path[Math.floor(J.q)],X=r.left+(r.width-ww)/2+x*ww,Y=r.top+y*r.height;ev(down?'pointermove':'pointerdown',X,Y);down=true}
      if(kind==='korb'&&g.t-g.at>.7){const f=g.finds[g.card],x=r.left+r.width/2,y=r.top+r.height/2,q=(f.take?1:-1)*r.width*.4;ev('pointerdown',x,y);ev('pointermove',x+q,y);ev('pointerup',x+q,y)}
