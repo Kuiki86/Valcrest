@@ -551,7 +551,7 @@ function craftView(){const h=H(),here=S.loc;const mine=Object.keys(h.profs);
 /* ============ Neues Spiel ============ */
 function newGame(cr){const o=ORIG[cr.origin];const st={};for(const k of ST)st[k]=cr.st[k]+(o.bonus[k]||0);
  S={v:1,srt:srtInit(cr.origin),mature:cr.mature,day:1,time:0,awake:0,loc:o.home,safe:true,rep:Object.fromEntries(FACTIONS.map(f=>[f,o.rep[f]||0])),npcs:{},quests:[],memory:[],log:[],opts:[],pending:null,combat:null,shops:{},flags:{},deja:null,veil:null,buffs:{},lore:[],study:{},min:420,boni:[],manaAcc:0,
-  hero:{name:cr.name.trim()||'Namenlos',gender:cr.gender||'d',origin:cr.origin,level:1,xp:0,st,hp:1,mana:0,cu:o.cu,skills:[...o.skills,...cr.skills],echoes:[],relics:[],profs:{},exh:0,path:null,sub:null,pend:{attr:0,core:0,path:0,sub:0},cores:[...o.cores],runes:[...o.runes],hc:{},mats:{...o.mats},util:{...o.util},echoBonus:0,mast:{},bonds:{},mentor:null},
+  hero:{name:cr.name.trim()||'Namenlos',gender:cr.gender||'d',origin:cr.origin,level:1,xp:0,st,hp:1,mana:0,cu:o.cu,skills:[...o.skills,...cr.skills],echoes:[],relics:[],profs:{},exh:0,path:null,sub:null,pend:{attr:0,tal:0,alt:0,core:0,path:0,sub:0},cores:[...o.cores],runes:[...o.runes],hc:{},mats:{...o.mats},util:{...o.util},echoBonus:0,mast:{},bonds:{},mentor:null},
   inv:{rows:4+Math.floor(Math.max(0,md(st.STR))/2),items:[],bagSlots:[]},spells:[],lastSleep:null,uwGift:1,gewand:1,uwAll:1,uwG5:1,uwStory:1,prolog:{phase:'alltag',step:0}};
  const lay=o.lay||{};const its=o.items.map(id=>{const it=makeItem(id,0);S.inv.items.push(it);return it});for(const it of its){const l=lay[it.def];if(l){it.rot=l[2]||0;if(fits(it,l[0],l[1])){it.x=l[0];it.y=l[1];it.placed=true}}}for(const it of its)if(!it.placed)autoPlace(it)
  H().hp=maxHp();H().mana=maxMana();migrate();
@@ -608,7 +608,7 @@ function render(){try{if(typeof spellcraftVitalitySettle==='function')spellcraft
  if(S&&S.combat&&U.view==='story'&&(!S.combat._sc||U.play&&U.play.i<0)){S.combat._sc=1;setTimeout(()=>{const el=$('.bt');if(el){const hd=$('header.hdr'),cy=hd&&hd.querySelector('.v2-city');const top=el.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight-(cy?cy.offsetHeight-46:0):0)+120;window.scrollTo({top:Math.max(0,top-120),behavior:'smooth'})}},60)}
  try{gZoomSync()}catch(e){}
  const ta=$('#free');if(ta){nfiDraftBind(ta);ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendFree()}}}}
-const pendAny=()=>{const p=H().pend;return p.attr||p.core||p.path||p.sub};
+const pendAny=()=>{const h=H(),p=h.pend;return attrPunkte(h)||talPunkte(h)&&talWahl(h).length||p.core||p.path||p.sub};
 const PORTRAITS={fig:'Figur (passt sich der Kleidung an)',aveline:'Aveline'};
 function heroPor(){const st=S.settings||{};if(st.por&&st.por!=='fig'&&imgUrl('por_'+st.por))return{u:imgUrl('por_'+st.por),fit:1};const a=wornArmor(),g=bodyG(),u=armorImage(a,g)||imgUrl('char_unterwaesche_'+g);return u?{u,fit:0}:null}
 function header(){const h=H(),mh=maxHp(),mm=maxMana(),need=xpNeed(h.level);
