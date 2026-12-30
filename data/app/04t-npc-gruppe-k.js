@@ -99,7 +99,7 @@ function npcDoppelTakt(c){for(const e of [...c.en]){if(e.familyId!=='NPC-069'||!
   c.en=c.en.filter(x=>!alle.includes(x));const da=alle.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]);for(const [,x] of da)c.en.push(x);if(alle.some(x=>x.id===c.target))c.target=pick(alle).id;
   clog(`${e.name} flimmert, und plötzlich ${neu.length>1?'stehen da drei':'stehen da zwei'}. Nur einer ist echt: Kopien schlagen durch dich hindurch.`)}}
 function npcTrugZug(c,s){if(s.npcSeit===c.round||s.scRooted||s.heldBy)return true;if(dHero(s)>1)gMoveEnemyToward(s,3,1);if(dHero(s)<=1){s.npcEntlarvt=1;clog(`${s.name} schlägt zu, aber der Hieb geht durch dich hindurch. Ein Trugbild!`)}return true}
-function npcTrugWeg(c){for(const s of c.en)if(s.npcTrug===2&&s.hp>0){s.hp=0;s.fled=1;clog('Die Kopie zerplatzt.');const e=c.en.find(x=>x.id===s.npcHerr);if(e&&npcAktiv(e)&&npcV(e).scherben&&dHero(s)<=1&&H().hp>0){const g=hurtHero(dice(1,6),'arkan',e);clog(`Spiegelscherben schneiden dich: ${g} Arkan-Schaden.`)}}}
+function npcTrugWeg(c){for(const s of c.en)if(s.npcTrug===2&&s.hp>0){s.hp=0;s.fled=1;clog('Die Kopie zerplatzt.');const e=c.en.find(x=>x.id===s.npcHerr);if(e&&npcAktiv(e)&&npcV(e)?.scherben&&dHero(s)<=1&&H().hp>0){const g=hurtHero(dice(1,6),'arkan',e);clog(`Spiegelscherben schneiden dich: ${g} Arkan-Schaden.`)}}}
 /* ============ NPC-070 Dämon: der Pakt ============
  * Er bietet einmal je Kampf einen Pakt an: Heilung und drei Runden Frieden gegen einen Preis. Danach verschwindet er. Greift der Held ihn vorher an, straft er den Bruch. */
 const NPC_PREIS={gold:'Gold',blut:'Blut',mana:'dein ganzes Mana',seele:'etwas Korruption'};
