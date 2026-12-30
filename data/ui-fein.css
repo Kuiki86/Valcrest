@@ -375,3 +375,8 @@ html[data-kleid=fein]:not(#x#y#z#w) .dmx-grid{grid-auto-rows:1fr}
 html[data-kleid=fein]:not(#x#y#z#w) #modal.nexus .nexus-close:not(#_){background:var(--kreuz) center/22px no-repeat!important;color:transparent!important}
 html[data-kleid=fein]:not(#x#y#z#w) #modal.nexus .nexus-close:not(#_)::before{display:none!important}
 html[data-kleid=fein]:not(#x#y#z#w) .figturn:not(#_):not(#__){border:1px solid #bda16b!important;border-image:none!important;border-radius:50%!important;background:#07182099!important;box-shadow:none!important}
+/* four short words side by side: each tab as wide as its word needs */
+html[data-kleid=fein]:not(#x#y#z#w) .st-reiter{grid-template-columns:repeat(4,auto)}
+/* the soft ground behind a window is drawn anew in every frame: not behind whole pages, games and turning books */
+html[data-kleid=fein]:not(#x#y#z#w) #modal:is(.nexus,:has(:is(canvas,iframe,[data-folio-reader],.vta,.vsg,.vdl,.vsi,.vsl))){background:#040d10e6!important;backdrop-filter:none}
+@media(max-width:360px){html[data-kleid=fein]:not(#x#y#z#w) #modal #mbox .luege-leer button:not(#_):not(#__){padding-inline:4px!important;font-size:13px!important}}

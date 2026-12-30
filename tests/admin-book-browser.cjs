@@ -96,10 +96,8 @@ async function play(page,profile){
  };
  const beginning=await current();
  async function turnGeometry(forward){
-  await swipe(forward);
-  const leaf=stage.locator('.folio-turn-leaf');
-  await leaf.waitFor({state:'attached'});
-  const g=await leaf.evaluate(el=>{
+  // The leaf lives for less than half a second: measure it in the page the moment it appears, not after a round trip.
+  await page.evaluate(()=>{window.__blatt=null;const miss=el=>{
    const style=getComputedStyle(el),stage=el.parentElement;
    const anim=el.getAnimations()[0],effect=anim?.effect,frames=effect?.getKeyframes()??[];
    return {side:el.dataset.side,direction:el.dataset.direction,mode:stage.dataset.mode,
@@ -108,7 +106,9 @@ async function play(page,profile){
     faces:el.querySelectorAll('.folio-turn-face').length,
     width:el.offsetWidth,height:el.offsetHeight,textFits:[...el.querySelectorAll('.folio-turn-face>.folio-field:not([hidden])')].every(f=>f.offsetLeft>=0&&f.offsetTop>=0&&f.offsetLeft+f.offsetWidth<=el.offsetWidth+1&&f.offsetTop+f.offsetHeight<=el.offsetHeight+1),
     textures:[...el.querySelectorAll('.folio-turn-face')].map(f=>getComputedStyle(f,'::before')).map(c=>({image:c.backgroundImage,clip:c.clipPath})),paper:getComputedStyle(stage.querySelector('.folio-paper')).backgroundImage};
-  });
+   };const o=new MutationObserver(()=>{const el=document.querySelector('.folio-stage .folio-turn-leaf');if(el){o.disconnect();window.__blatt=miss(el)}});o.observe(document.body,{childList:true,subtree:true})});
+  const leaf=stage.locator('.folio-turn-leaf');await swipe(forward);
+  const g=await(await page.waitForFunction(()=>window.__blatt)).jsonValue();
   const expectedHinge=g.mode==='single'?g.stageWidth:g.stageWidth/2;
   A.ok(Math.abs(g.hinge-expectedHinge)<=2,'animation is anchored to the book spine');
   A.equal(g.direction,forward?'forward':'back');
