@@ -3346,6 +3346,43 @@ Test: `schluss-browser.cjs`.
 
 Tests: `npc-gruppe-k.cjs`, `magier-lauf-browser.cjs`.
 
+## 253 · Portal noch im Bau, 1 EP für gerufene Tiere (31.12.2026, Autor 15:04)
+
+- **Portal:** „Portal wird es erst im zweiten Abenteuer geben in dieser Geschichte ist das portal nicht fertig“. Rektorin und König stellen im ersten Band keinen Siegelstein für das Portal aus, und der Erzähler weiß, dass es noch gebaut wird. Nach dem Ende der Hauptgeschichte (`hauptFertig`) steht es offen. Ein schon ausgestellter Portalstein gilt bis dahin für das Luftschiff. Die übrigen Reisezeiten bleiben (Schiff und Kutsche 8, Pferd 6, Luftschiff 4 Stunden je Weg).
+- **Gerufene Tiere:** „die gerufenen Ratten und Spinnlinge geben 1ep aber keine Beute“. Das gilt, wenn der Held sie erschlägt; wer sich verkriecht, zählt nicht. Andere Gerufene geben weiterhin nichts.
+- **Bestätigt (je „ja“):** Ein Siegelstein gilt für eine Reise hin und zurück und bleibt als Andenken. Ein entkommener Spion schlägt drei Tage lang im selben Bezirk Alarm, ein Gegner kommt dazu. Der Erzfeind kehrt zu 15 % zurück, ab Stufe 3, höchstens dreimal.
+
+Selbst festgelegt (bitte prüfen): „zweites Abenteuer“ heißt ab dem Ende der Hauptgeschichte; alte Portalsteine werden zum Luftschiff.
+
+Tests: `siegelsteine-browser.cjs`, `npc-gruppe-k.cjs`, `magier-lauf-browser.cjs`.
+
+## 254 · Den Lehrmeister fragen (31.12.2026, Autor 15:49: „#234 und #231 angehen“)
+
+Neubau des Entwurfs #234 auf dem heutigen Stand. Unter jeder Vorlesung der Magier und jeder Leselektion im Liber Disciplinae steht „Frag …“: freie Frage oder zwei Vorschläge, Antwort in der Stimme des Lehrers.
+
+- Grundlage ist nur der Lehrtext der Lektion, bei 15 Lektionen dazu geprüfte Belege mit Link. Deckt der Text die Frage nicht, sagt der Lehrer das.
+- Keine Spielzeit, keine EP, kein Eintrag im Spielstand. In Übungen und Prüfungen gibt es das Feld nicht.
+- Eine Frage im Freitext („Was macht Funke?“) wirkt den genannten Zauber nicht mehr, sondern geht an den Erzähler.
+
+Test: `lehrfragen-browser.cjs`.
+
+## 255 · Liber Naturalis, erstes Paket (31.12.2026, Autor 15:49: „#234 und #231 angehen“)
+
+Aus dem Lehrplan #231 (104 Lektionen, eine geschrieben) sind acht Lektionen spielbar, als eigener Bereich im Liber Disciplinae: Reiseplanung, Kompass, Gewitter, Fichte und Tanne, Laub und Humus, Bärlauch und seine Doppelgänger, Pilzberatung, Unterkühlung.
+
+- Jede hat einen Vortrag, eine Aufgabe mit Selbstkontrolle, einen Hinweis für die Welt außerhalb des Spiels und Quellen. Fragen an den Lehrmeister (254) gehen auch hier.
+- Keine EP, keine Freischaltung. Die zehn vorhandenen Lektionen der Überlebenskunde bleiben, doppelte Themen (Spuren, Revier, Wasser, Lager) wurden ausgelassen.
+
+Test: `lehrfragen-browser.cjs`.
+
+## 258 · Schleier-Schnitt: Rückansichten für alle drei Heldinnen (31.12.2026, Autor 17:05: „Das sind die rückansichten der Samtschleier Rüstungen für alle 3 weiblichen modelle“)
+
+- 57 Bilder des Autors: jede der 19 Zauberschulen hat im Schleier-Schnitt jetzt auch eine Rückseite, für die rothaarige, die brünette und die blonde Heldin. Gedreht wird mit dem vorhandenen Knopf an der Figur.
+- Verteilt nach dem Gewand der Vorderseite, nicht nach dem Dateinamen (`RUECKEN` in `tools/figuren/schleier.py`).
+- Regeln wie in 177: nur im Erwachsenenmodus und nur, wenn die Robe im Schleier-Schnitt gezeigt wird.
+
+Test: `schleier-w3-assets.cjs`, `schneiderin-browser.cjs`.
+
 ## 250 · Gossenkind: Akt 2 länger, Akt 3 ab Stufe 8, Bande beginnt mit Beziehung 20 (31.12.2026, Autor 13:35: „1 ja 2. Ja mit 20 pkt“)
 
 Im Testlauf war das Gossenkind nach Akt 2 erst Stufe 4, die meisten Nebengeschichten ruhten dann bis Stufe 10.
@@ -3384,39 +3421,14 @@ Selbst festgelegt (bitte prüfen): In den ersten zwei Abschnitten des Endkampfs 
 
 Tests: `schluss-browser.cjs` (Abschnitt 9), `musik-zuordnung.cjs`, `musik-wechsel-browser.cjs`.
 
-## 253 · Portal noch im Bau, 1 EP für gerufene Tiere (31.12.2026, Autor 15:04)
+## 257 · Der erste Band heißt „Chronicles of Time“ und umfasst Akt 1 bis 4 (31.12.2026, Autor 16:33: „Der erste Band ist Akt 1 bis 4 er wird Chronicles of Time heißen, der zweite Band kommt vll später als chronicles of unity“)
 
-- **Portal:** „Portal wird es erst im zweiten Abenteuer geben in dieser Geschichte ist das portal nicht fertig“. Rektorin und König stellen im ersten Band keinen Siegelstein für das Portal aus, und der Erzähler weiß, dass es noch gebaut wird. Nach dem Ende der Hauptgeschichte (`hauptFertig`) steht es offen. Ein schon ausgestellter Portalstein gilt bis dahin für das Luftschiff. Die übrigen Reisezeiten bleiben (Schiff und Kutsche 8, Pferd 6, Luftschiff 4 Stunden je Weg).
-- **Gerufene Tiere:** „die gerufenen Ratten und Spinnlinge geben 1ep aber keine Beute“. Das gilt, wenn der Held sie erschlägt; wer sich verkriecht, zählt nicht. Andere Gerufene geben weiterhin nichts.
-- **Bestätigt (je „ja“):** Ein Siegelstein gilt für eine Reise hin und zurück und bleibt als Andenken. Ein entkommener Spion schlägt drei Tage lang im selben Bezirk Alarm, ein Gegner kommt dazu. Der Erzfeind kehrt zu 15 % zurück, ab Stufe 3, höchstens dreimal.
+- **Band 1:** Akt 1 bis 4. „Das Portal unter Valcrest“ ist Akt 4 und hat zwei Teile. Band 2, „Chronicles of Unity“, kommt vielleicht später und ist nirgends eingebaut.
+- **Namen im Spiel:** nach dem Bürgerkrieg „Ende des dritten Akts“, nach dem Portal „Ende des ersten Bandes“ mit dem Titel „Chronicles of Time“. In der Chronik steht „Akt 4, Teil 1“ statt wieder „Akt 1“.
+- **Epilog:** Er kennt jetzt alle vier Akte und alle drei Ausgänge: besiegt, zum Loslassen überredet, verbannt (Autor 16:28: „wenn die zeit besiegt überedet oder alles ein ende gefunden hat“). Beim Überreden hieß es vorher trotzdem, das Gefäß sei gefallen. „Requiem“ läuft bei jedem Ausgang.
 
-Selbst festgelegt (bitte prüfen): „zweites Abenteuer“ heißt ab dem Ende der Hauptgeschichte; alte Portalsteine werden zum Luftschiff.
+Selbst festgelegt (bitte prüfen): Der Bandtitel steht nur auf der letzten Seite, weil er etwas verrät; der Dungeonmaster nennt ihn nicht.
 
-Tests: `siegelsteine-browser.cjs`, `npc-gruppe-k.cjs`, `magier-lauf-browser.cjs`.
+Frühere Einträge, die mit „zweitem Band“ das Portal meinen (247, 248), sind damit überholt.
 
-## 254 · Den Lehrmeister fragen (31.12.2026, Autor 15:49: „#234 und #231 angehen“)
-
-Neubau des Entwurfs #234 auf dem heutigen Stand. Unter jeder Vorlesung der Magier und jeder Leselektion im Liber Disciplinae steht „Frag …“: freie Frage oder zwei Vorschläge, Antwort in der Stimme des Lehrers.
-
-- Grundlage ist nur der Lehrtext der Lektion, bei 15 Lektionen dazu geprüfte Belege mit Link. Deckt der Text die Frage nicht, sagt der Lehrer das.
-- Keine Spielzeit, keine EP, kein Eintrag im Spielstand. In Übungen und Prüfungen gibt es das Feld nicht.
-- Eine Frage im Freitext („Was macht Funke?“) wirkt den genannten Zauber nicht mehr, sondern geht an den Erzähler.
-
-Test: `lehrfragen-browser.cjs`.
-
-## 255 · Liber Naturalis, erstes Paket (31.12.2026, Autor 15:49: „#234 und #231 angehen“)
-
-Aus dem Lehrplan #231 (104 Lektionen, eine geschrieben) sind acht Lektionen spielbar, als eigener Bereich im Liber Disciplinae: Reiseplanung, Kompass, Gewitter, Fichte und Tanne, Laub und Humus, Bärlauch und seine Doppelgänger, Pilzberatung, Unterkühlung.
-
-- Jede hat einen Vortrag, eine Aufgabe mit Selbstkontrolle, einen Hinweis für die Welt außerhalb des Spiels und Quellen. Fragen an den Lehrmeister (254) gehen auch hier.
-- Keine EP, keine Freischaltung. Die zehn vorhandenen Lektionen der Überlebenskunde bleiben, doppelte Themen (Spuren, Revier, Wasser, Lager) wurden ausgelassen.
-
-Test: `lehrfragen-browser.cjs`.
-
-## 258 · Schleier-Schnitt: Rückansichten für alle drei Heldinnen (31.12.2026, Autor 17:05: „Das sind die rückansichten der Samtschleier Rüstungen für alle 3 weiblichen modelle“)
-
-- 57 Bilder des Autors: jede der 19 Zauberschulen hat im Schleier-Schnitt jetzt auch eine Rückseite, für die rothaarige, die brünette und die blonde Heldin. Gedreht wird mit dem vorhandenen Knopf an der Figur.
-- Verteilt nach dem Gewand der Vorderseite, nicht nach dem Dateinamen (`RUECKEN` in `tools/figuren/schleier.py`).
-- Regeln wie in 177: nur im Erwachsenenmodus und nur, wenn die Robe im Schleier-Schnitt gezeigt wird.
-
-Test: `schleier-w3-assets.cjs`, `schneiderin-browser.cjs`.
+Test: `schluss-browser.cjs`, Abschnitt 10.
