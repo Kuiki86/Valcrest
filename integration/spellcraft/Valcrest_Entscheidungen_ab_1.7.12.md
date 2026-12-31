@@ -3366,6 +3366,13 @@ Selbst festgelegt (bitte prüfen): In den ersten zwei Abschnitten des Endkampfs 
 
 Tests: `musik-zuordnung.cjs`, `musik-wechsel-browser.cjs`.
 
+## 252 · 35 EP für verlangte Proben (31.12.2026, Autor 14:57: „Wir sollten 35ep vergeben wenn man eine durch den dm erzwungene probe gemacht hat“)
+
+- Verlangt der Dungeonmaster eine Probe („Probe nötig“, W20 würfeln), gibt sie fest 35 EP, gelungen oder misslungen. Gutgeschrieben wird mit der Antwort des Erzählers, genau einmal, auch wenn er ausfällt und man es erneut versucht.
+- Proben, die an einer Auswahl hängen, geben diese EP nicht: Die wählt der Spieler selbst (so gelesen, bitte prüfen).
+
+Code: `EP_PROBE` (`03-fortschritt-welt.js`). Test: `magier-lauf-browser.cjs`, Abschnitt 15.
+
 ## 256 · „Wer kommt mit?“ vor dem Portal, Musik für Aufbruch und Epilog (31.12.2026, Autor 16:05 zum Vorschlag „ab 30 Punkten“ und „Wer kommt mit?“: „1 Nein 2. Ja und dann wird The last Echo Ascension gespielt. The requiem musik soll im Epilog gespielt werden“)
 
 - **Freunde** helfen im Endkampf weiter ab Beziehung 40, nicht ab 30.
