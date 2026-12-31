@@ -133,6 +133,10 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
  await boss('Kopfloser Reiter',.9,"e.erledigt=['name','wahrheit'];c.g.h=[2,4];e.x=2;e.y=1");await tat('name');await ende();
  await boss('Baronin Ysmeralda Nachtweih',.2,"b.p=2;c.g.h=[2,4];bossNeuZug(c,e);const s=bossDinge(c,e,'sarg')[0];s.x=1;s.y=4;delete c.g.t['1,4']");A.ok((await p.locator('.bt-tok').count())>=3);await tat('sarg');await ende();
  await boss('Glockenzehrer',.9,"const s=b.schalter[0];b.folge=[s.k,...GLOCKEN.filter(k=>k!==s.k)];delete c.g.t[s.x+','+s.y];c.g.h=[s.x,s.y]");await p.click('[data-a=bossSchalten]');await ruhe();A.equal(await p.evaluate(()=>!S.combat||bossIm(C()).bz.schritt),1);
+ // Bosse, Paket 3: Zuordnen und Freunde im echten Ablauf
+ await boss('Der Paradoxritter',.9,"c.g.h=[0,0];b.zu=2");A.equal(await p.locator('.bt-tok').count()>=4,true);await tat('zuordnen');await ende();
+ await boss('Gefäß des Dreizehnten',.6,"b.p=2;b.freunde=[{n:'Berta',a:'heilt'}];H().hp=20");r0=await runde();await tat('freund0');A.equal(await runde(),r0);A.ok(await p.evaluate(()=>H().hp>20));A.equal(await p.locator('[data-a=bossTat][data-v=freund0]').count(),0);
+ await boss('Naevyra',.1,"b.p=5;b.ruhe=99;b.lp=0;b.schalter=[1,2,3].map(i=>({k:'kette',n:'K',tun:'x',x:i,y:0,aus:1}))");await tat('frei');await ende();
  await p.evaluate(()=>{Math.random=window.__wurf});
  // Geldeintreiber: Der Knopf „Zahlen“ steht oben unter Taktik, kostet genau die Forderung und beendet den Kampf ohne Sieg
  await p.evaluate(()=>{const e=auf(6,'NPC-047','PFAND');H().cu=1000;npcPhase(C());npcZug(C(),e,false);C().round++;C().target=e.id;U.view='story';U.cmenu='tak';render()});

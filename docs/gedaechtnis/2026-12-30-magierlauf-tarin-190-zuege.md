@@ -11,4 +11,4 @@
 **Offen:**
 
 - [x] Seereise und Niewinter hatten keinen eigenen Ort: gelöst mit den Siegelsteinen (`08zb-siegelsteine.js`)
-- [ ] Nicht begonnene Nebengeschichten verfallen beim Aktwechsel. Weil Akt 2 jetzt schon um Stufe 3 beginnt, trifft das früher als gedacht (M01, M07).
+- [x] (Entscheidung 240: bleibt so) Nicht begonnene Nebengeschichten verfallen beim Aktwechsel. Weil Akt 2 jetzt schon um Stufe 3 beginnt, trifft das früher als gedacht (M01, M07).

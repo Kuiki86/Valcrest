@@ -3263,7 +3263,7 @@ Tests: `boss-paket-zwei.cjs`, `npc-gegner-browser.cjs`.
 | Oberhaupt | Eisenwille | Gabe: Einschüchtern |
 | Kern der Anlage | Manafluss | Arkansturm (Legende) |
 
-Paket 2 (Nr. 242) kam nach dem „Ok“ dazu. Nach demselben Muster zugeordnet:
+Paket 2 (Nr. 242), Autor 07:54 zum Vorschlag: „Ja“
 
 | Boss | Echo 1 (18 %) | Echo 2 (7 %) |
 |---|---|---|
@@ -3277,6 +3277,21 @@ Paket 2 (Nr. 242) kam nach dem „Ok“ dazu. Nach demselben Muster zugeordnet:
 | Wurzelkönig | Dornenhaut | Naturhirte (Legende) |
 | Glockenzehrer | Seelenhunger | Leerenseher (Legende) |
 
+Paket 3 (Nr. 244), nach demselben Muster selbst festgelegt (bitte prüfen):
+
+| Boss | Echo 1 (18 %) | Echo 2 (7 %) |
+|---|---|---|
+| Naevyra | Gabe: Einblick | Seherblick (Legende) |
+| Paradoxritter | Schattengang | Duellkunst (Legende) |
+| Gefäß des Dreizehnten | Leerenherz | Leerensturm (Legende) |
+
 Zusammen 25 % je Sieg, höchstens eines. Was der Held schon kennt, scheidet aus; dann gehen die vollen 25 % an das andere (selbst festgelegt, bitte prüfen). Gewöhnliche Bosse behalten ihr zufälliges Echo mit 12 %.
 
 Test: `boss-paket-finale.cjs`.
+
+## 244 · Bosse, Paket 3: Naevyra, Paradoxritter, Gefäß des Dreizehnten (31.12.2026, Autor 07:23)
+„Naevyra aund b; paradox ritter alle; 13. Alle 3“: Naevyra echte Gefühle und goldene Ketten; Paradoxritter drei Schatten, Echo und Zuordnung ohne Kampf; Gefäß Risse, der Mensch darin und die Hilfe aus der eigenen Geschichte. Regeln und Messwerte in `integration/npc-encounter/bosse/PAKET-3.md`.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen und Kampftexte; Freunde ab Beziehung 40; wer in früheren Bosskämpfen gerettet wurde, hilft im Endkampf; Platzhalterbilder.
+
+Tests: `boss-paket-drei.cjs`, `npc-gegner-browser.cjs`.
