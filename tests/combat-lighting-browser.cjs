@@ -2,6 +2,8 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const {chromium,webkit}=require("playwright");
 const html=require('./helpers/game-source.cjs').html();
+// Safari schreibt den Speicher verzögert: Wer sofort neu lädt, findet ihn manchmal leer.
+const neuLaden=async page=>{await page.waitForTimeout(600);await page.reload({waitUntil:"domcontentloaded"})};
 const anchor="U.loading=true;render();";
 const hook=`window.__combatLightTest={draw(mode){
 const tiles=Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)}));
@@ -83,7 +85,7 @@ assert.equal(finale.key,"combat-final:browser-test");
 assert.deepEqual(finale.packet.actions[0],["spell","Blitzschlag","blitz","Wächter","hit",""]);
 const reloadKey=await page.evaluate(()=>window.__combatLightTest.storeReloadFixture());
 assert.equal(reloadKey,"combat-final:reload-test");
-await page.reload({waitUntil:"domcontentloaded"});
+await neuLaden(page);
 await page.waitForFunction(()=>typeof window.__combatLightTest?.recoverReloadFixture==="function");
 const reload=await page.evaluate(()=>window.__combatLightTest.recoverReloadFixture());
 assert.equal(reload.result,true);
@@ -92,7 +94,7 @@ assert.deepEqual(reload.hero,{hp:9,mana:3,cu:50,xp:120});
 assert.deepEqual(reload.items,[{def:"testReward",uid:"reward-1"}]);
 assert.equal(reload.combat,null);
 assert.equal(reload.logCount,1);
-await page.reload({waitUntil:"domcontentloaded"});
+await neuLaden(page);
 await page.waitForFunction(()=>typeof window.__combatLightTest?.recoverReloadFixture==="function");
 const again=await page.evaluate(()=>window.__combatLightTest.recoverReloadFixture());
 assert.equal(again.key,reloadKey);
@@ -100,7 +102,7 @@ assert.equal(again.logCount,1);
 const committed=await page.evaluate(()=>window.__combatLightTest.recoverReloadFixture(true));
 assert.equal(committed.result,false);
 assert.equal(committed.pending,false);
-await page.reload({waitUntil:"domcontentloaded"});
+await neuLaden(page);
 await page.waitForFunction(()=>typeof window.__combatLightTest?.recoverReloadFixture==="function");
 const finalState=await page.evaluate(()=>window.__combatLightTest.recoverReloadFixture());
 assert.equal(finalState.result,false);
