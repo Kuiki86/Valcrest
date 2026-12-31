@@ -1,6 +1,8 @@
 /* ============ Fortschritt ============ */
 /* EP als Anteil der Stufe (Entscheidung 228): Kämpfe, Aufträge und Ereignisse zählen auf jeder Stufe gleich viel; die alten festen Werte bleiben die Untergrenze. */
 const EPW={gegner:.05,duell:.03,quest:.12,neben:.25,ereignis:.2,auftrag:.1,wende:.1,turnier:.15,etappe:.02};
+/* Fester Lohn für eine Probe, die der Dungeonmaster verlangt, gleich ob sie gelingt (Autor 31.12.2026). */
+const EP_PROBE=35;
 const epTeil=(p,L=H().level)=>Math.round(xpNeed(Math.max(1,L))*p);
 const epGegner=e=>Math.round(Math.max(15+e.L*5,epTeil(EPW.gegner,Math.min(e.L,H().level+2)))*({normal:1,elite:4,boss:7}[e.tier]||1));
 /* Gerufene Ratten und Spinnlinge: je 1 EP, wenn der Held sie erschlägt, nie Beute (Entscheidung 253). */
