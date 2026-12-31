@@ -1,0 +1,28 @@
+name: probe
+on: {push: {branches: [claude/probe-zwischenspeicher]}}
+jobs:
+  eins:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: .github}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - uses: ./.github/actions/browser
+      - run: bash .github/actions/browser/install.sh npx playwright -- chromium webkit
+      - run: node -e "const p=require('playwright');(async()=>{for(const b of ['chromium','webkit']){const x=await p[b].launch();const q=await x.newPage();await q.setContent('<p>ok');console.log(b,await q.textContent('p'));await x.close()}})()"
+  zwei:
+    needs: eins
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: .github}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - uses: ./.github/actions/browser
+      - run: bash .github/actions/browser/install.sh npx playwright -- chromium webkit
+      - run: node -e "const p=require('playwright');(async()=>{for(const b of ['chromium','webkit']){const x=await p[b].launch();const q=await x.newPage();await q.setContent('<p>ok');console.log(b,await q.textContent('p'));await x.close()}})()"
