@@ -9,6 +9,9 @@ html[data-kleid=fein]{--gold:#e4cc98;--linie:#d9bd8538;--linie2:#d9bd8570;--grun
  html[data-kleid=fein][data-l="4"]{--schlicht:url(../assets/ui_v3/schlicht_b.webp);--raute:url(../assets/ui_v3/raute_b.webp);--leer:url(../assets/ui_v3/raute_leer_b.webp);--rahmen:url(../assets/ui_v3/rahmen_b.webp);--knopf:url(../assets/ui_v3/knopf_b.webp);--haupt:url(../assets/ui_v3/knopf_haupt_b.webp);--rotk:url(../assets/ui_v3/knopf_rot_b.webp);--antwort:url(../assets/ui_v3/antwort_b.webp);--kachel:url(../assets/ui_v3/kachel_b.webp);--klar:url(../assets/ui_v3/antwort_klar_b.webp);--mulde:url(../assets/ui_v3/mulde_b.webp);--krone:url(../assets/ui_v3/krone_b.webp);--ring:url(../assets/ui_v3/ring_b.webp);--kreuz:url(../assets/ui_v3/kreuz_b.webp)}
 }
 html[data-kleid=fein]:not(#x#y#z#w) :is(h1:not(.vc-logo),h2,h3,.nm,.tut-h){font-family:Cinzel,Georgia,serif!important;font-weight:500!important;letter-spacing:.02em;color:var(--gold)!important;text-shadow:none!important}
+/* Auf Buchpapier braune Tinte statt Gold, sonst sind die Überschriften kaum zu lesen */
+html[data-kleid=fein]:not(#x#y#z#w) .folio-flow :is(h1,h2,h3):not(#_){color:#5b3a16!important}
+html[data-kleid=fein]:not(#x#y#z#w) .folio-reader:has(.folio-stage[data-mode="wide"])>:is([data-book-test-status],[data-lib-status]) button:not(#_):not(#__){min-height:30px!important;height:30px;margin:0!important;padding:0 10px!important;font-size:12px!important;border-image:none!important;border:1px solid #8e744b!important;border-radius:4px!important;background:none!important}
 /* windows */
 /* :not(#x#y#z#w) only lends weight, the older layers use ids and !important */
 html[data-kleid=fein]:not(#x#y#z#w) #modal{background:#040d10b8!important;backdrop-filter:blur(5px)}

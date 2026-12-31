@@ -3356,7 +3356,17 @@ Im Testlauf war das Gossenkind nach Akt 2 erst Stufe 4, die meisten Nebengeschic
 
 Test: `magier-lauf-browser.cjs`, Abschnitte 7 und 14.
 
-## 251 · 35 EP für verlangte Proben (31.12.2026, Autor 14:57: „Wir sollten 35ep vergeben wenn man eine durch den dm erzwungene probe gemacht hat“)
+## 251 · Menümusik und Finale im Endkampf (31.12.2026, Autor 15:00: „Time ereases everything sollte im menü spielen final time rease sollte die Musik in der letzten stufe des Kampfes gegen das gefäß des 13. Die standard boss battlenusik darf nicht spielen“)
+
+- **Menü:** „Time Erases Everything“ läuft auf dem Titelbildschirm und beim Erstellen des Helden (`audio/valcrest_thema.mp3`).
+- **Gefäß des Dreizehnten:** Im letzten Abschnitt läuft „Finale – Time Erases“ (`audio/finale.mp3`). Die Bossmusik der Herkunft spielt in diesem Kampf nie.
+- **Größe** („noch kleiner kriegen?“): 72 statt 182 kbit/s, zusammen 7,0 statt 17,4 MB, volle Länge.
+
+Selbst festgelegt (bitte prüfen): In den ersten zwei Abschnitten des Endkampfs läuft das Menüthema. Im Menü gibt es den Knopf „Musik an/aus“; wer im Spiel stumm schaltet, hört auch im Menü nichts. Das Spiel zeigt die Titel nur als „Valcrest“ und „Finale“, weil die echten Titel verraten, dass der Dreizehnte mit der Zeit zu tun hat.
+
+Tests: `musik-zuordnung.cjs`, `musik-wechsel-browser.cjs`.
+
+## 252 · 35 EP für verlangte Proben (31.12.2026, Autor 14:57: „Wir sollten 35ep vergeben wenn man eine durch den dm erzwungene probe gemacht hat“)
 
 - Verlangt der Dungeonmaster eine Probe („Probe nötig“, W20 würfeln), gibt sie fest 35 EP, gelungen oder misslungen. Gutgeschrieben wird mit der Antwort des Erzählers, genau einmal, auch wenn er ausfällt und man es erneut versucht.
 - Proben, die an einer Auswahl hängen, geben diese EP nicht: Die wählt der Spieler selbst (so gelesen, bitte prüfen).

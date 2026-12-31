@@ -1454,6 +1454,8 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
   mask-image:linear-gradient(to right,#000 0 var(--folio-fade),transparent 100%);
   -webkit-mask-image:linear-gradient(to right,#000 0 var(--folio-fade),transparent 100%);
  }
+ /* Handy quer: ein einzelnes breites Blatt statt zweier schmaler Seiten */
+ .folio-stage[data-mode="wide"] .folio-paper{background-size:var(--folio-blatt);background-position:var(--folio-blatt-ort);border-radius:3px;box-shadow:inset 0 0 26px #6b451c66,inset 0 0 0 1px #8b683a88}
  .folio-field{
   position:absolute;box-sizing:border-box;top:var(--folio-top);left:var(--folio-left);width:var(--folio-width);height:var(--folio-height);
   color:#352515;display:flex;flex-direction:column;gap:3px;font:400 var(--folio-font)/1.44 Georgia,'Times New Roman',serif;
@@ -1538,6 +1540,9 @@ nav.tabs{background:#0b2226 var(--vc-qa2-rail) center top/auto 3px repeat-x!impo
   .folio-reader[data-folio-layout]>:is([data-book-test-status],[data-lib-status]) span{display:none}
   .folio-reader[data-folio-layout]>.row.noprint:first-child button{min-height:30px;font-size:12px}
   .folio-reader[data-folio-layout] .folio-nav{height:30px;min-height:30px}
+  /* Der Lesestand rückt neben die Pfeile, die Höhe gehört dem Text */
+  .folio-reader[data-folio-layout]:has(.folio-stage[data-mode="wide"])>:is([data-book-test-status],[data-lib-status]){position:absolute;right:max(8px,env(safe-area-inset-right));bottom:max(4px,env(safe-area-inset-bottom));max-width:38%;justify-content:flex-end}
+  .folio-reader[data-folio-layout]:has(.folio-stage[data-mode="wide"])>:is([data-book-test-status],[data-lib-status]) button{min-height:30px!important;padding:2px 10px!important;font-size:12px!important}
  }
  @media(prefers-reduced-motion:reduce){.folio-turn-leaf{animation:none}}
 }

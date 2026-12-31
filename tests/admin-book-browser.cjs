@@ -51,19 +51,22 @@ async function play(page,profile){
   const loss=Array.from(expected).filter(([k,v])=>actual.get(k)!==v).map(([k])=>k);
   const toc=layout.pages.filter(p=>p.kind==='toc').flatMap(p=>p.nodes.filter(n=>n.dataset.folioJump).map(n=>({id:n.dataset.folioJump,shown:Number(n.querySelector('.folio-toc-number').textContent),expected:layout.starts[n.dataset.folioJump]+1})));
   const art=getComputedStyle(stage.querySelector('.folio-paper'));
-  const v=innerWidth>innerHeight?'spread':'single';
+  const v=innerWidth>innerHeight?innerHeight<500?'wide':'spread':'single';
   return {mode,expectedMode:v,displayAspect:box.width/box.height,expectedAspect:VC_FOLIO_SKINS[VC_FOLIO_BOOK_SKIN[U.book.manuscript.id]||'parchment'].aspect/1.25/(mode==='spread'?1:2),leftFraction:(a.left-box.left)/box.width,rightFraction:mode==='spread'?(right.getBoundingClientRect().left-box.left)/box.width:null,textFraction:a.width/box.width,pages:layout.pages.length,loss,maxOverflow,toc,mask:art.maskImage||art.webkitMaskImage,background:art.backgroundImage,visibleRight:!right.hidden,viewportFit:box.left>=0&&box.right<=innerWidth+1&&box.top>=0&&box.bottom<=innerHeight+1,fieldFit:a.left>=box.left&&a.right<=box.right&&a.top>=box.top&&a.bottom<=box.bottom,font:parseFloat(getComputedStyle(left).fontSize)};
  });
  A.equal(design.mode,design.expectedMode);A.ok(design.pages>12);A.deepEqual(design.loss,[]);
  A.ok(design.maxOverflow<=1,'all pages fit');A.equal(design.toc.length,12);A.ok(design.toc.every(x=>x.shown===x.expected),'actual page numbers');
  A.ok(design.viewportFit&&design.fieldFit&&design.font>=14);
+ if(design.mode==='wide'){ // a phone held sideways: one wide sheet, a line long enough to read
+  A.ok(Math.abs(design.leftFraction-.06)<.004&&Math.abs(design.textFraction-.88)<.004);A.ok(design.displayAspect>1.8,'wide sheet');A.match(design.background,/folio-parchment\.webp/);A.equal(design.visibleRight,false);A.ok(design.pages<900,'fewer pages than the narrow spread had');
+ }else{
  const factor=design.mode==='single'?2:1;
  A.ok(Math.abs(design.leftFraction-.1475*factor)<.004,'increased left margin');
  A.ok(Math.abs(design.textFraction-.315*factor)<.004,'unchanged text width');
  if(design.mode==='spread')A.ok(Math.abs(design.rightFraction-.5625)<.004,'right page text offset');
  A.ok(Math.abs(design.displayAspect-design.expectedAspect)<.015,'folio artwork 25% taller, text stays within scaled frame');
  A.match(design.background,/folio-parchment\.webp/);
- if(design.mode==='single'){A.equal(design.visibleRight,false);A.match(design.mask,/linear-gradient/)}else{A.equal(design.visibleRight,true);A.ok(!design.mask||design.mask==='none')}
+ if(design.mode==='single'){A.equal(design.visibleRight,false);A.match(design.mask,/linear-gradient/)}else{A.equal(design.visibleRight,true);A.ok(!design.mask||design.mask==='none')}}
  const skins=await page.evaluate(async()=>{
   const results=[];
   for(const [id,s] of Object.entries(VC_FOLIO_SKINS)){
@@ -125,9 +128,10 @@ async function play(page,profile){
   }
   await leaf.waitFor({state:'detached'});
  }
- await turnGeometry(true);
+ const blaettern=async forward=>design.mode==='wide'?swipe(forward):turnGeometry(forward); // the wide sheet changes without a turning leaf
+ await blaettern(true);
  await page.waitForFunction(i=>Number(document.querySelector('[data-folio-reader]').dataset.folioIndex)>i,beginning);
- await turnGeometry(false);
+ await blaettern(false);
  await page.waitForFunction(i=>Number(document.querySelector('[data-folio-reader]').dataset.folioIndex)===i,beginning);
  await press(reader.locator('[data-folio-nav="contents"]'));
  await stage.screenshot({path:'book-visuals/'+tag+'-contents.png'});
@@ -139,12 +143,12 @@ async function play(page,profile){
  // Rotation preserves a semantic character range, not a fragile page number.
  const initial=page.viewportSize(),rotated={width:initial.height,height:initial.width};
  await page.setViewportSize(rotated);
- try{await page.waitForFunction(mode=>{const r=document.querySelector('[data-folio-reader]');return r?.querySelector('.folio-stage')?.dataset.mode===mode&&r.dataset.folioReady==='1'&&r.dataset.folioSize===r.clientWidth+'x'+r.clientHeight&&((r.clientWidth>r.clientHeight)===(mode==='spread'))},design.mode==='single'?'spread':'single',{timeout:45000})}
+ try{await page.waitForFunction(mode=>{const r=document.querySelector('[data-folio-reader]');return r?.querySelector('.folio-stage')?.dataset.mode===mode&&r.dataset.folioReady==='1'&&r.dataset.folioSize===r.clientWidth+'x'+r.clientHeight&&((r.clientWidth>r.clientHeight)===(mode!=='single'))},design.mode==='single'?rotated.height<500?'wide':'spread':'single',{timeout:45000})}
  catch(e){console.error('Rotation diagnostic',await page.evaluate(()=>{const r=document.querySelector('[data-folio-reader]'),s=r?.querySelector('.folio-stage');return {window:[innerWidth,innerHeight],visual:[visualViewport?.width,visualViewport?.height],reader:[r?.clientWidth,r?.clientHeight],holder:[r?.querySelector('.folio-holder')?.clientWidth,r?.querySelector('.folio-holder')?.clientHeight],mode:s?.dataset.mode,layout:r?.dataset.folioLayout,size:r?.dataset.folioSize,ready:r?.dataset.folioReady}}));throw e}
  A.deepEqual(await page.evaluate(()=>U.book.folioAnchor),anchor);
  A.ok(await page.evaluate(()=>{const r=document.querySelector('[data-folio-reader]'),layout=r.__folioLayout,i=Number(r.dataset.folioIndex),a=U.book.folioAnchor,n=r.querySelector('.folio-stage').dataset.mode==='spread'?2:1;return layout.pages.slice(i,i+n).some(p=>p.id===a.id&&p.ranges.some(x=>x.block===a.block&&x.start<=a.offset&&a.offset<x.end))}));
  await page.setViewportSize(initial);
- await page.waitForFunction(mode=>{const r=document.querySelector('[data-folio-reader]');return r?.querySelector('.folio-stage')?.dataset.mode===mode&&r.dataset.folioReady==='1'&&r.dataset.folioSize===r.clientWidth+'x'+r.clientHeight&&((r.clientWidth>r.clientHeight)===(mode==='spread'))},design.mode,{timeout:45000});
+ await page.waitForFunction(mode=>{const r=document.querySelector('[data-folio-reader]');return r?.querySelector('.folio-stage')?.dataset.mode===mode&&r.dataset.folioReady==='1'&&r.dataset.folioSize===r.clientWidth+'x'+r.clientHeight&&((r.clientWidth>r.clientHeight)===(mode!=='single'))},design.mode,{timeout:45000});
  A.deepEqual(await page.evaluate(()=>U.book.folioAnchor),anchor);
  console.log('PASS folio geometry, exact text, swipe, animation, contents and rotation',tag,JSON.stringify(design));
  A.deepEqual(await state(),before,'reading and navigation are neutral');
