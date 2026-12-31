@@ -9,11 +9,13 @@
       --nochmal    auch schon grüne Tests laufen lassen
       --mit-main   rote Tests zusätzlich auf origin/main laufen lassen: neu kaputt oder schon vorher?
   vc.py notiz KURZTITEL     Notizdatei für diese Änderung anlegen
+  vc.py entscheidung TITEL  Datei für eine Entscheidung des Autors anlegen, mit der nächsten freien Nummer
 """
 import argparse, collections, datetime, functools, hashlib, http.server, json, os, pathlib, re, shutil
 import socket, subprocess, sys, tempfile, threading, time, urllib.request
 
 PROTOKOLL = 'integration/spellcraft/Valcrest_Entscheidungen_ab_1.7.12.md'
+ENTSCHEIDUNGEN = 'docs/entscheidungen'      # ab 259 eine Datei je Entscheidung, damit sich PRs nicht ins Gehege kommen
 NOTIZEN = 'docs/gedaechtnis'
 PORT = 8765                 # steht fest in den Browsertests
 PR_FENSTER = 25             # ohne GitHub-Zugang gelten so viele der neuesten PRs als „vielleicht noch offen“
@@ -112,6 +114,11 @@ def stand(_):
             print(f'  {z[5:].strip()}  ({name})')
 
 
+def beschluesse(ref):
+    """Das alte Protokoll und danach die Einzeldateien, als ein Text."""
+    return git('show', f'{ref}:{PROTOKOLL}', ok=True) + '\n' + git('grep', '-h', '', ref, '--', f'{ENTSCHEIDUNGEN}/[0-9]*.md', ok=True)
+
+
 def abschnitte(text):
     return re.split(r'(?m)^(?=## )', text)
 
@@ -121,7 +128,7 @@ def suche(a):
     w = [x.lower() for x in a.wort]
     passt = lambda t: all(x in t.lower() for x in w)
     print('Entscheidungen:')
-    treffer = [s for s in abschnitte(git('show', f'origin/main:{PROTOKOLL}', ok=True)) if s.startswith('## ') and passt(s)]
+    treffer = [s for s in abschnitte(beschluesse('origin/main')) if s.startswith('## ') and passt(s)]
     for s in treffer[-12:]:
         kopf, *rest = s.splitlines()
         zeile = next((z for z in rest if any(x in z.lower() for x in w)), '')
@@ -153,11 +160,12 @@ def suche(a):
         print('  keine')
 
 
-def nummer(_):
+def vergeben():
+    """Nummer -> Überschrift -> wo zuerst gesehen, dazu die Nummern in main."""
     hole_main()
-    wer = collections.defaultdict(dict)      # Nummer -> Überschrift -> wo zuerst gesehen
+    wer = collections.defaultdict(dict)
     # Der Vergleich nimmt den Text vor der Klammer: aufeinander aufbauende PRs tragen denselben Eintrag
-    lies = lambda ref: [(int(x), y.split('(')[0].strip()) for x, y in re.findall(r'(?m)^## (\d+)\b[^\w\n]*(.*)', git('show', f'{ref}:{PROTOKOLL}', ok=True))]
+    lies = lambda ref: [(int(x), y.split('(')[0].strip()) for x, y in re.findall(r'(?m)^## (\d+)\b[^\w\n]*(.*)', beschluesse(ref))]
     haupt = [x for x, _ in lies('origin/main')]
     for x, y in lies('origin/main'):
         wer[x].setdefault(y, 'main')
@@ -166,6 +174,11 @@ def nummer(_):
             wer[x].setdefault(y, f'#{n}')
     if not haupt:
         sys.exit('Protokoll nicht lesbar: ' + PROTOKOLL)
+    return wer, haupt
+
+
+def nummer(_):
+    wer, haupt = vergeben()
     print('Nächste freie Nummer:', max(wer) + 1)
     neu = [x for x in sorted(wer) if x > max(haupt) - 12]
     print('Zuletzt vergeben:', ', '.join(f'{x} ({", ".join(dict.fromkeys(wer[x].values()))})' for x in neu))
@@ -174,12 +187,29 @@ def nummer(_):
             print(f'Doppelt belegt: {x}', *(f'\n    {o}: {y[:100]}' for y, o in wer[x].items()))
 
 
-def notiz(a):
-    heute = datetime.date.today().isoformat()
-    s = a.titel.lower()
+def dateiname(titel):
+    s = titel.lower()
     for x, y in (('ä', 'ae'), ('ö', 'oe'), ('ü', 'ue'), ('ß', 'ss')):
         s = s.replace(x, y)
-    p = pathlib.Path(NOTIZEN) / f'{heute}-{re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:50]}.md'
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')[:50].strip('-')
+
+
+def entscheidung(a):
+    n = max(max(vergeben()[0]), *(int(p.name.split('-')[0]) for p in pathlib.Path(ENTSCHEIDUNGEN).glob('[0-9]*.md')), 0) + 1
+    p = pathlib.Path(ENTSCHEIDUNGEN) / f'{n}-{dateiname(a.titel)}.md'
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(f'''## {n} · {a.titel} ({datetime.date.today():%d.%m.%Y}, Autor UHRZEIT: „ZITAT“)
+
+- 
+
+Test: 
+''', encoding='utf8')
+    print(p)
+
+
+def notiz(a):
+    heute = datetime.date.today().isoformat()
+    p = pathlib.Path(NOTIZEN) / f'{heute}-{dateiname(a.titel)}.md'
     if p.exists():
         sys.exit(f'Gibt es schon: {p}')
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -454,6 +484,7 @@ def main():
         s.add_parser(f.__name__).set_defaults(f=f)
     x = s.add_parser('suche'); x.add_argument('wort', nargs='+'); x.set_defaults(f=suche)
     x = s.add_parser('notiz'); x.add_argument('titel'); x.set_defaults(f=notiz)
+    x = s.add_parser('entscheidung'); x.add_argument('titel'); x.set_defaults(f=entscheidung)
     x = s.add_parser('pruefe'); x.add_argument('test', nargs='*'); x.set_defaults(f=pruefe)
     x.add_argument('--nochmal', action='store_true'); x.add_argument('--mit-main', action='store_true')
     x.add_argument('--grenze', type=int, default=280, help='Sekunden je Test')

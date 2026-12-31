@@ -1,5 +1,7 @@
 # Valcrest · Entscheidungsprotokoll ab 1.7.12
 
+> Neue Entscheidungen stehen ab Nummer 259 einzeln in `docs/entscheidungen/`. Hier bitte nichts mehr anhängen.
+
 ## 01/25 · Zauberdauer beim Wechsel zwischen Kampf und Spielwelt
 
 **Verbindlich beschlossen am 12.12.2026 · Variante A**
