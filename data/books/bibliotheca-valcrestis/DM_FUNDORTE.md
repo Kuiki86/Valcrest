@@ -119,7 +119,9 @@ Reiseführer von Jorven Trittmaß und Gildenbücher von Oren Vell. Lesen gibt ni
 | Wege und Orte IX – Gosse | Gosse, Schreiberwerkstatt |
 | Wege und Orte X – Tiefe | Die Tiefe, Archiv der Alten |
 
-Der Eintrag zum Samtenen Schleier in Band I erscheint nur im Erwachsenenmodus. Der Ort bleibt auch dann geheim und kommt durch das Lesen nicht auf die Karte.
+Der gewöhnliche Band I nennt den Samtenen Schleier nicht.
+
+Von Band I gibt es eine Sonderausgabe, die man nachts am Spieltisch in der Taverne zum Ertrunkenen König gewinnt. Nur sie nennt den Samtenen Schleier (Erwachsenenmodus). Gewinn, Gassenwissen +1 und Karteneintrag vergibt allein das Spiel.
 
 Fünf Beilagen mit Rätsel gehören dazu, jede erst nach dem gewöhnlichen Band: I in der Bibliothek der Glaubenslehren (nur Erwachsenenmodus, endet im Samtenen Schleier), II im Königlichen Museum, III in der Turmbibliothek, VII im Kartenhaus der Kapitäne (endet in der Taverne zum Ertrunkenen König), X im Archiv der Alten. Rätsel, Fund und Echo regelt allein das Spiel.
 

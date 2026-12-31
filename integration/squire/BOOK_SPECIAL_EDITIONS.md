@@ -64,3 +64,7 @@ Der wiederverwendbare Anker `ark-forbidden-library` ist an den kanonischen Ort `
 ## Beilagen mit Rätsel
 
 Ein Eintrag in `editions` mit `raetsel` ist eine Beilage: eigener Text (`file`, `titel`) statt des Bandtextes. `raetsel` hat die Form eines Eintrags der Rätselbibliothek (`i`, `b`, `d`, `n`, `st`) und wird beim Laden in `PZD.k` eingetragen; `falsch` ist die Antwort auf den ersten Fehlversuch. Nach der Lösung erscheint `loesung`, dann `afterword`. Mit `zielId` erscheint `afterword` erst an diesem zweiten Ort, `spur` nennt ihn. `entdeckt` schaltet einen geheimen Ort auf der Karte frei, `ab18` verlangt den Erwachsenenmodus. Die fünf vorhandenen Einträge schreibt `tools/wege/beilagen.py`; Test: `tests/beilagen-browser.cjs`.
+
+## Sonderausgabe als Preis
+
+`preis: true` heißt: Die Ausgabe wird gewonnen statt gefunden. Lesen lässt sie sich nur mit Eintrag in `S.libOwned`. Die Belohnung `{kind:"skill", id:"Gassenwissen"}` gibt nach dem vollständigen Lesen einmal dauerhaft +1 (`S.libSkill`). Passagen zwischen `<!--18-->` und `<!--/18-->` stehen nur in dieser Ausgabe und nur im Erwachsenenmodus. Spieltisch: `data/app/08zc-hafentisch.js`; Test: `tests/hafentisch-browser.cjs`.

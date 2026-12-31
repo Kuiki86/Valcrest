@@ -797,6 +797,26 @@
         "title": "Die leere Schicht",
         "text": "Hinter der Rückwand liegen keine verlorenen Bücher, sondern ihre Schatten: Einbandabdrücke im Staub, leere Bänder und ein Abdruck von Tinte, die nie trocknete. In der Mitte steht eine Schale aus schwarzem Glas. Vier Papierstreifen liegen darum, jeder mit einem einzigen Wort beschrieben: Frage, Tat, Preis, Erinnerung. Die Wörter sind in derselben Reihenfolge angeordnet, die du aus den Archivstücken gewonnen hast.\n\nAls du den letzten Streifen berührst, erscheint unter dem Glas eine zusätzliche Schriftlage. Sie trägt keinen Titel. Dort steht nur, dass Geschichte nicht aus der Reihenfolge der Ablage besteht, sondern aus den Verbindungen zwischen den Stimmen. Der Nachklang in der Schale ist leise, doch er macht die Stille schwerer. Als er verhallt, bleibt dir der Sinn dafür, welche Stimme eine andere voraussetzt und welche erst später dazukam. Neben der Schale liest du: „Was ausgelöscht wurde, ist nicht immer vernichtet. Manches wartet nur auf eine richtige Frage.“\n\nAuf dem letzten Papierstreifen steht: „Wenn du alles geordnet hast, lass eine Stelle frei. Jede Chronik braucht Raum für das, was noch geschieht.“ Die Archivarin hat kein Zeichen darunter gesetzt. Vielleicht war gerade das ihr Siegel."
       }
+    },
+    {
+      "id": "sonderausgabe-wege-und-orte-valcrestis.01-kirchenviertel",
+      "titleId": "book-wege-und-orte-valcrestis.01-kirchenviertel",
+      "name": "Wege und Orte Valcrestis I – Sonderausgabe",
+      "locationId": "haf-ertrunkener-koenig",
+      "awardTrigger": "first-completed-read",
+      "rewards": [
+        {
+          "kind": "skill",
+          "id": "Gassenwissen"
+        }
+      ],
+      "preis": true,
+      "entdeckt": "KIR-002",
+      "rumor": "In der Taverne zum Ertrunkenen König im Hafen soll nachts jemand eine andere Ausgabe dieses Bandes als Spieleinsatz auf den Tisch legen.",
+      "afterword": {
+        "title": "Am Rand, in anderer Tinte",
+        "text": "Wer auch immer dieses Buch gerade liest: Ich habe es beim Würfeln verloren. Vermutlich hast du es genauso bekommen. Dann schulde ich dir ein paar Zeilen, die Trittmaß nicht drucken durfte.\n\nFrag nie nach einem Ort. Frag nach jemandem, der dort arbeitet. Auf die erste Frage bekommst du eine Wegbeschreibung, auf die zweite eine Antwort.\n\nAchte auf die Laternen. Eine, die am Tag brennt, hat jemand vergessen. Eine, die in der Nacht dunkel bleibt, hat jemand gelöscht. Zähl beim Vorbeigehen mit, das kostet nichts.\n\nKreidezeichen am Türpfosten sind selten Kinderei. Ein Kreis heißt, dass man dort etwas bekommt. Zwei Striche heißen, dass man dort besser nicht klopft. Und wenn das Zeichen frisch verwischt ist, hat gerade jemand seine Meinung geändert.\n\nBezahl kleine Gefallen sofort und große nie mit Geld. Wer dir hilft und nichts dafür will, sagt dir irgendwann, was es kostet. Besser, du fragst vorher.\n\nUnd geh nie denselben Weg zurück, den du gekommen bist. Nicht wegen der Gefahr. Wegen der anderen Straße.\n\nDas ist alles, was ich weiß. Es hat mich vierzig Jahre gekostet und dich eine Runde Würfel. Lass es nicht im Regal stehen."
+      }
     }
   ],
   "anchorNotes": "ARK-054 ist im Ortsregister als geheimer Verbotener Bücherturm geführt und besitzt eine Kartenprojektion im Arkanum. Die registry-Geografie ist weiterhin als pending markiert; dieser Datensatz bindet den Buchanker an den vorhandenen Ort, setzt aber keinen neuen Spawn und erfindet keine Zugangsvoraussetzung. Königliche Schatzkammer (KRH-040) und Garten der giftigen Pflanzen (HAI-024) sind ebenso nur gebunden. Die acht Orte vom 30.12.2026 (TIE-011, ARK-037, GIL-017, MES-032, HAF-028, MES-015, ARK-065, HAI-010) sind registrierte Orte und ebenso nur gebunden.",

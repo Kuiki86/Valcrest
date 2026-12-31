@@ -6,6 +6,6 @@
 
 **Fallen:** Ein neuer Boss in `BOSSNEU` braucht auch einen Eintrag in `BOSS_ECHOS`, sonst wird der Test rot. `e.sig` bleibt zufällig, weil es dem Gegner auch im Kampf Kräfte gibt; bei diesen Bossen entscheidet es nur nicht mehr über die Beute.
 
-**Selbst festgelegt (bitte prüfen):** Kennt der Held eines der beiden Echos, gehen die vollen 25 % an das andere. Zuordnung für die drei Bosse aus Paket 3.
+**Selbst festgelegt (bitte prüfen):** Kennt der Held eines der beiden Echos, gehen die vollen 25 % an das andere.
 
 **Offen:** nichts.

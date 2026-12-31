@@ -16,6 +16,7 @@ const ORT={'kir-glaubenslehren':['tempel','Bibliothek der Glaubenslehren'],'kir-
  const browser=await chromium.launch({headless:true});
  try{
   const page=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'}),errors=[];
+  page.on('framenavigated',f=>{if(f===page.mainFrame())console.log('Seite geladen:',f.url())}); // on 31.12.2026 the page was once left in mid-test, reason unknown
   page.on('pageerror',e=>errors.push(e.message));await page.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
   await page.goto('http://127.0.0.1:8765/index.html');
   const setup=()=>page.evaluate(()=>{tutOpen=()=>{};window.dmN=0;dm=()=>{window.dmN++}});

@@ -7,11 +7,11 @@ const {chromium}=require('playwright');
 const M=JSON.parse(fs.readFileSync('data/books/bibliotheca-valcrestis/special-editions.json','utf8')),REG=fs.readFileSync('data/locations/registry.json','utf8');
 const PLACE={'ark-forbidden-library':['arkanum','Verbotener Bücherturm'],'krh-treasury':['kronhuegel','Königliche Schatzkammer'],'hai-poison-garden':['hain','Garten der giftigen Pflanzen'],'gil-fechthalle':['gildenring','Fechthalle'],'hai-jagdpavillon':['hain','Alter Jagdpavillon'],'kir-kapelle-verlorene':['tempel','Kapelle der Verlorenen'],'tie-ruinen-der-alten':['tiefe','Ruinen der Alten'],'ark-sternwarte':['arkanum','Sternwarte'],'gil-auktionshaus':['gildenring','Auktionshaus der Kuriositäten'],'mes-erfinderfriedhof':['messing','Erfinderfriedhof'],'haf-alter-leuchtturm':['hafen','Alter Leuchtturm'],'mes-schrottkathedrale':['messing','Schrottkathedrale'],'ark-kuriositaeten':['arkanum','Magisches Kuriositätenkabinett'],'hai-garten-jahreszeiten':['hain','Garten der Jahreszeiten']};
 // The supplements with a puzzle (Beilagen) have their own test: beilagen-browser.cjs.
-const ALT=M.editions.filter(e=>!e.raetsel);
+const ALT=M.editions.filter(e=>!e.raetsel&&!e.preis); // the prize has hafentisch-browser.cjs
 (async()=>{
  for(const l of M.locations)assert(REG.includes('"'+l.sublocationId+'"'),'registered place '+l.sublocationId);
- assert.equal(M.editions.length,19);
- for(const k of ['id','titleId','locationId','rumor'])assert.equal(new Set(M.editions.map(e=>e[k])).size,19,'einmalig: '+k);
+ assert.equal(M.editions.length,20);
+ for(const k of ['id','titleId','locationId','rumor'])assert.equal(new Set(M.editions.filter(e=>!e.preis).map(e=>e[k])).size,19,'einmalig: '+k);
  assert.equal(new Set(M.editions.map(e=>e.rewards[0]).filter(r=>r.kind==='echo').map(r=>r.id)).size,15,'jedes Echo nur einmal');
  // The afterword tells the reward, it never names an effect, a number of it or a reward word (KONZEPT_ALTE_ABSCHRIFTEN).
  for(const e of M.editions)assert.doesNotMatch(e.afterword.text,/Echo|Prozent|%|Initiative|Rüstungsklasse|\bRK\b|Lebenspunkt|kritisch|Essenz|Belohnung/i,e.id);
