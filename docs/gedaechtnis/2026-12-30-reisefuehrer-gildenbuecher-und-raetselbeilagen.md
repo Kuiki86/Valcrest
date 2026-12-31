@@ -10,5 +10,5 @@
 
 **Offen:**
 - [x] Gildenbücher III bis VI aus #514 einbauen (kamen erst nach #517 dazu)
-- [ ] Band I als Preis am Spieltisch im Hafen
+- [x] Band I als Preis am Spieltisch im Hafen
 - [ ] Bilder für Schrottkathedrale und Jahrmarktplatz

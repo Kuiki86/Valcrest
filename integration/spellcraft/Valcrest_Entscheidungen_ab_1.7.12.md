@@ -2658,6 +2658,14 @@ Die Entwürfe aus #503 sind eingebaut, ohne neue Rätselmechanik: Sie laufen im 
 - **Geheimrezepte bleiben geheim.** Band IV nannte alle Namen, Band VI auch Zutaten und Stufen. Band VI erklärt jetzt die offenen Rezepte und deutet das Verborgene nur an.
 - **Zahlen** zu Preisen, Feilschen, Aufträgen und Sammelgebieten sind mit dem Code verglichen und in Alltagssprache gebracht. Aus Magister Fen wurde Magister Fenwick, wie im Spiel.
 
+## 245 · Sonderausgabe am Spieltisch im Hafen (31.12.2026, Autor 07:53: „Ja die sonderausgabe die den samtschleier aufdeckt und einen +1 boni auf gassenwissen gibt“)
+
+- **Spieltisch:** nachts (18 bis 4 Uhr) in der Taverne zum Ertrunkenen König (HAF-035), unabhängig von der Goldenen Ratte. „Der Ertrunkene König“: Würfel lassen das Wasser steigen, die Krone liegt bei 15, die Bank hält ab 12, Gleichstand gehört der Bank. Wer klug hält, gewinnt gut 44 von 100 Runden.
+- **Preis:** Ab 5 Silber Einsatz steht nach einem Sieg die Wahl zwischen Geld und Buch. Beim Buch kommt der Einsatz zurück. Es wird nur einmal vergeben.
+- **Lesen bis zum Ende** gibt einmal Gassenwissen dauerhaft +1. Das ist eine ausdrückliche Ausnahme des Autors von der Regel, dass Lesen keine Fertigkeit gibt (233).
+- **Samtener Schleier:** Nur die Sonderausgabe nennt ihn, und nur im Erwachsenenmodus. Danach steht er auf der Karte, ohne Einladung. Wer den Erwachsenenmodus später einschaltet, schlägt das Buch noch einmal auf.
+- **Gewöhnlicher Band I** (Pilgerherberge) enthält den Eintrag nicht mehr und nennt nur das Gerücht vom Spieltisch.
+
 ## 185 · Die Lehren der Straße, Schritt 4: Nicht zwei fallen (27.12.2026, Vorschlag 27.12., Autor 11:31: „Ja“)
 
 - **Spiel:** Jemand hängt an der Dachkante. Wer hinrennt und zupackt, hängt daneben. Der Held baut eine Sicherung: etwas suchen, das hält, das Seil herumlegen, eine Blechkante mit der Jacke polstern, sich selbst am Eisenring anbinden, die Schlinge im richtigen Augenblick werfen und das Seil langsam durch die Hände laufen lassen.
