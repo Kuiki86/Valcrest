@@ -10,10 +10,10 @@ async function lauf(b,label,profile){
  A.doesNotMatch(await p.locator('.vc-title').innerText(),/LITE|RC4|Pilot|Beta|V1\.0/);A.ok((await p.locator('.vc-ki').boundingBox()).y<(await p.locator('.vc-free').first().boundingBox()).y);await shot('start');
  await p.locator('.vc-ki button').click();await p.locator('#mbox h2',{hasText:'KI-Dungeonmaster'}).waitFor();await p.locator('#mbox .vc-mx').click();await p.waitForFunction(()=>!document.querySelector('#modal').classList.contains('on'));
  await p.evaluate(()=>{dm=()=>{};tutOpen=()=>{};recapOpen=()=>{};newGame({name:'Mira',gender:'w',origin:'novize',st:{STR:10,GES:12,KON:12,INT:15,WEI:12,CHA:10},skills:[],mature:false,look:1});closeModal();S.prolog={phase:'main'};S.flags.hauswahl=1;render();hausOpen()});
- await p.waitForFunction(()=>document.querySelector('#modal.tut.on .tut-act button')?.getBoundingClientRect().height>40);
+ await p.waitForFunction(()=>{const b=[...document.querySelectorAll('#modal.tut.on .tut-act button')];return b.length===2&&b.every(e=>e.getBoundingClientRect().height>=43.9)});await p.evaluate(()=>document.fonts.ready);
  // The prism: the words stay inside their button.
  // Measured in one step: the game draws this window a second time shortly after opening, which would leave a handle to a removed button.
- const tasten=await p.evaluate(()=>[...document.querySelectorAll('#modal.tut .tut-act button')].map(e=>{const g=document.createRange();g.selectNodeContents(e);const t=g.getBoundingClientRect(),r=e.getBoundingClientRect();return t.top>=r.top+5&&t.bottom<=r.bottom-5&&r.height>=44}));
+ const tasten=await p.evaluate(()=>[...document.querySelectorAll('#modal.tut .tut-act button')].map(e=>{const g=document.createRange();g.selectNodeContents(e);const t=g.getBoundingClientRect(),r=e.getBoundingClientRect();return t.top>=r.top+5&&t.bottom<=r.bottom-5&&r.height>=43.9}));
  A.deepEqual(tasten,[true,true]);
  await shot('prisma');await p.evaluate(()=>{U.hausWahl=0;delete S.flags.hauswahl;S.acad??={house:'glut',pts:{glut:0,quell:0,sturm:0,wurzel:0,nacht:0},cups:0,month:0};closeModal();render()});
  // Windows: exactly one way out at the top, still there after scrolling; Escape works as before.

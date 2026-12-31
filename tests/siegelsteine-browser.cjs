@@ -16,6 +16,8 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',out='test-
  // 1: Wer ausstellen darf
  const M='Rektorin Maelis Sternwart';
  const aus=await p.evaluate(async M=>{const f=async(loc,anw,o)=>{neu(loc);await stein(anw,o);return steine()};return{maelis:await f('arkanum',[M]),koenig:await f('kronhuegel',['König Theoderan III.'],{ziel:'Drachenfels',transport:'kutsche'}),abwesend:await f('arkanum',['Magister Hale']),hafen:await f('hafen',[M]),koenigin:await f('kronhuegel',['Königin Isolde']),stadt:await f('arkanum',[M],{ziel:'Hafen & Markt'}),ohne:await f('arkanum',[M],{transport:'Kanone'})}},M);
+ // The portal is still being built in the first volume: no stone for it, the narrator knows, an old one becomes the airship
+ A.deepEqual(await p.evaluate(async M=>{neu('arkanum');await stein([M],{transport:'Portal'});const r=[questDinge().length,/noch im Bau/.test(grenzeDM()),/\|Portal/.test(grenzeDM())];questDinge().push({id:'alt',art:'stein',n:'x',ziel:'Drachenfels',tr:'Portal',st:'offen'});r.push(steineOffen()[0].tr);S.dinge=[];const a=STY().arc,alt={...a};S.meta4={akt4:1};a.n=1;a.act=0;a.done=[];await stein([M],{transport:'Portal'});r.push(steineOffen()[0]?.tr,/noch im Bau/.test(grenzeDM()));Object.assign(a,alt);return r},M),[0,true,false,'Luftschiff','Portal',false]);
  A.deepEqual(aus,{maelis:[['Niewinter','Schiff',M,'offen']],koenig:[['Drachenfels','Kutsche','König Theoderan III.','offen']],abwesend:[],hafen:[],koenigin:[],stadt:[],ohne:[]});
  // 2: Der Erzähler kennt die Regeln
  const pr=await p.evaluate(async M=>{neu();await waehle('Ich breche nach Niewinter auf.');const ohne=prompts.at(-1),loc=S.loc;await stein([M]);await waehle('Ich sehe mich um.');const mit=prompts.at(-1);return{ohne,mit,loc}},M);

@@ -49,5 +49,9 @@ const out='test-results/schneiderin/',ENG=(process.env.VC_ENGINES||'chromium,web
  await p.evaluate(()=>modal(vcOwnedItemModal(S.inv.items.find(i=>i.uid===__w3))));
  await p.locator('[data-a="schnittWechsel"]:visible').first().click();A.equal(await p.evaluate(()=>/schleier/.test(armorImage(S.inv.items.find(i=>i.uid===__w3),'w'))),false);
  await p.locator('[data-a="schnittWechsel"]:visible').first().click();A.equal(await p.evaluate(()=>H().cu),1500);
+ // The figure turns round: the author's back of the same dress, for each of the three heroines.
+ for(const [look,fig] of [[1,'w'],[2,'w2'],[3,'w3']]){await p.evaluate(l=>{closeModal();U.view='hero';U.htab='figur';U.figBack=false;S.inv.items.find(i=>i.uid===__w3).schnitt=1;S.settings.look=l;render()},look);
+  const im=p.locator('.figstage img').first();A.match(await im.getAttribute('src'),new RegExp('char_schleier_robe_kraft_'+fig+'\\.webp'));await p.locator('[data-a="figBack"]').first().click();await p.waitForFunction(()=>{const i=document.querySelector('.figstage img');return i&&i.complete&&i.naturalWidth===1024});
+  A.match(await p.locator('.figstage img').first().getAttribute('src'),new RegExp('char_schleier_robe_kraft_back_'+fig+'\\.webp'));await p.screenshot({path:'test-results/schneiderin-ruecken-'+fig+'.png'});await p.evaluate(()=>{U.figBack=false;render()})}
  A.deepEqual(await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(S));o.mature=false;return[/schleier/.test(slotFig(o)),S.inv.items.find(i=>i.uid===__w3).schnitt]}),[false,1]);
  A.deepEqual(errors,[]);await ctx.close();console.log('PASS Schneiderin '+label)}}finally{await b.close()}}})().catch(e=>{console.error(e);process.exit(1)});

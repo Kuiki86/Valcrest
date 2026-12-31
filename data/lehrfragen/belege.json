@@ -1,0 +1,140 @@
+{
+ "WILD-L04": [
+  {
+   "text": "Klares Wasser ist nicht automatisch Trinkwasser. Krankheitserreger wie Bakterien, Viren und Parasiten können aus menschlichen oder tierischen Ausscheidungen in Flüsse, Bäche oder Seen gelangen, auch wenn sie durchsichtig erscheinen. Unbehandeltes Wasser unbekannter Qualität nicht trinken.",
+   "quelle": "CDC – About Water Treatment Options When Hiking, Camping, or Traveling",
+   "url": "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html",
+   "geprueft": "2026-12-17"
+  }
+ ],
+ "WILD-L05": [
+  {
+   "text": "Abkochen ist eine zuverlässige Methode gegen Krankheitserreger. Als weitere Möglichkeit nennt die CDC Filtration mit anschließender Desinfektion. Ein tragbarer Filter entfernt nicht automatisch Viren und sämtliche Bakterien; der konkrete Wirkbereich und die Herstellerhinweise sind entscheidend.",
+   "quelle": "CDC – About Water Treatment Options When Hiking, Camping, or Traveling",
+   "url": "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html",
+   "geprueft": "2026-12-17"
+  },
+  {
+   "text": "Abkochen und Desinfizieren machen Wasser mit schädlichen Chemikalien, Toxinen oder radioaktiven Stoffen nicht zuverlässig trinkbar. Bei solchem Verdacht eine andere sichere Quelle verwenden. Keine pauschale Trinkfreigabe aus der Klarheit des Wassers ableiten.",
+   "quelle": "CDC – About Water Treatment Options When Hiking, Camping, or Traveling",
+   "url": "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html",
+   "geprueft": "2026-12-17"
+  }
+ ],
+ "WILD-L08": [
+  {
+   "text": "Vor dem Lagern Gelände und Umgebung prüfen: Sturzfluten, Gewitter, Wind, absturzgefährdete Kanten und tote Bäume oder Äste können gefährlich werden. Ein Platz unter abgestorbenen Ästen oder in einer überflutungsgefährdeten Rinne ist ungeeignet. Örtliche Regeln zu erlaubten Lagerplätzen und Feuer beachten.",
+   "quelle": "National Park Service – Finding and Setting Up a Campsite",
+   "url": "https://www.nps.gov/subjects/camping/finding-and-setting-up-a-campsite.htm",
+   "geprueft": "2026-12-17"
+  },
+  {
+   "text": "Ein möglichst ebener, nicht tiefliegender Platz und ausreichender Abstand zu Feuer- und Kochstellen vermindern Risiken. Senken können bei Regen nass werden. Das Gelände nach Möglichkeit bei Tageslicht prüfen. Ein gewählter Lagerplatz garantiert keine Sicherheit bei Unwetter.",
+   "quelle": "National Park Service – Finding and Setting Up a Campsite",
+   "url": "https://www.nps.gov/subjects/camping/finding-and-setting-up-a-campsite.htm",
+   "geprueft": "2026-12-17"
+  }
+ ],
+ "WILD-L01": [
+  {
+   "text": "Ein einzelner Trittabdruck ist häufig unvollständig oder verwischt. Form, Maße, sichtbare Zehen und der Untergrund liefern unterschiedliche Indizien. Harter Boden kann etwa einzelne Merkmale gar nicht abbilden. Mehrere Abdrücke und ihr Abstand zueinander erweitern die Beobachtungsbasis; oft lassen sich nur mögliche Tiergruppen eingrenzen.",
+   "quelle": "Internet Center for Wildlife Damage Management – Tracks",
+   "url": "https://icwdm.org/identification/tracks/",
+   "geprueft": "2026-12-18"
+  }
+ ],
+ "WILD-L02": [
+  {
+   "text": "Bei der Beobachtung freilebender Tiere kann die Anwesenheit des Menschen das Verhalten beeinflussen. Der US-Nationalparkdienst empfiehlt Abstand gemäß den örtlichen Regeln, etwa Beobachtung mit Fernglas, und mehr Abstand, sobald ein Tier auf die beobachtende Person reagiert. Eine solche Reaktion allein belegt weder Hunger noch eine bestimmte Absicht des Tieres. Tiere nicht füttern oder stören.",
+   "quelle": "National Park Service – Wildlife Watching",
+   "url": "https://www.nps.gov/articles/000/wildlifewatching.htm",
+   "geprueft": "2026-12-18"
+  }
+ ],
+ "WILD-L09": [
+  {
+   "text": "Eine Wetterprognose beginnt mit Messungen und Beobachtungen. Meteorologen nutzen beispielsweise Bodenmessstationen, Radar und Satelliten und vergleichen daraus abgeleitete Modelle. Modelle können voneinander abweichen; mit zunehmendem Prognosezeitraum nimmt die Unsicherheit zu. Ein einzelnes Wolkenbild ist daher keine zuverlässige Garantie für den weiteren Wetterverlauf.",
+   "quelle": "National Weather Service – Forecast Process",
+   "url": "https://www.weather.gov/about/forecast-process",
+   "geprueft": "2026-12-18"
+  }
+ ],
+ "CH-theology-1": [
+  {
+   "text": "Sichtbares Licht ist der vom menschlichen Auge erfassbare Teil des elektromagnetischen Spektrums. Ein Prisma zerlegt verschiedenfarbiges Licht aufgrund unterschiedlicher Wellenlängen. Diese physikalische Beschreibung beantwortet die Frage, was beobachtet wird; eine theologische Deutung wird in der NASA-Quelle nicht vorgenommen. Aussagen über göttliches oder magisches Wirken in Valcrest bedürfen gesonderter Spielquellen.",
+   "quelle": "NASA Science – Visible Light",
+   "url": "https://science.nasa.gov/ems/09_visiblelight/",
+   "geprueft": "2026-12-18"
+  }
+ ],
+ "CH-philosophy-2": [
+  {
+   "text": "Aristoteles unterscheidet Tapferkeit von bloßer Furchtlosigkeit. In seiner Tugendlehre kommt es darauf an, auf eine Gefahr mit einer der Situation entsprechenden Furcht und Zuversicht sowie aus einem angemessenen Beweggrund zu reagieren. Übermäßige Selbstsicherheit kann Tollkühnheit sein. Das ist eine historische philosophische Position, keine Regel für die Freischaltung von Paladin-Fähigkeiten.",
+   "quelle": "Aristoteles – Nikomachische Ethik, Buch III",
+   "url": "https://classics.mit.edu/Aristotle/nicomachaen.3.iii.html",
+   "geprueft": "2026-12-18"
+  }
+ ],
+ "PH-justice-1": [
+  {
+   "text": "Rawls entwirft eine hypothetische Ausgangssituation, in der freie und gleiche Personen gesellschaftliche Grundregeln vereinbaren. Sie kennen dabei etwa ihre spätere soziale Stellung oder persönlichen Vorteile nicht. Allgemeines Wissen bleibt verfügbar. Die Einschränkung soll verhindern, dass die Regeln auf die eigene günstige Position zugeschnitten werden. Das Gedankenexperiment ist ein Ansatz zur Begründung von Gerechtigkeit, kein Beweis, dass jede Verteilung dasselbe Ergebnis haben muss.",
+   "quelle": "Stanford Encyclopedia of Philosophy – Original Position",
+   "url": "https://plato.stanford.edu/entries/original-position/",
+   "geprueft": "2026-12-18"
+  }
+ ],
+ "PH-courage-1": [
+  {
+   "text": "In Aristoteles’ Darstellung stehen Feigheit und unbesonnene Kühnheit der Tapferkeit gegenüber. Der angemessene Umgang mit einer Gefahr hängt dabei von Gegenstand, Anlass und Motivation ab. Die Lehre empfiehlt nicht, jede Gefahr anzunehmen; sie beschreibt die Beurteilung einer Situation als Teil der Tugend. Es handelt sich um Aristoteles’ ethische Auffassung, nicht um eine universelle Kampfregel.",
+   "quelle": "Aristoteles – Nikomachische Ethik, Buch III",
+   "url": "https://classics.mit.edu/Aristotle/nicomachaen.3.iii.html",
+   "geprueft": "2026-12-18"
+  }
+ ],
+ "PH-steadfastness-1": [
+  {
+   "text": "Epiktet setzt bei der Trennung zwischen eigenen Urteilen, Entscheidungen und Handlungen einerseits und äußeren Umständen andererseits an. Ansehen und äußere Ereignisse gehören nicht vollständig zur eigenen Verfügung. Die stoische Übung richtet Aufmerksamkeit auf die eigene Reaktion statt auf die Erwartung, jedes Ereignis beherrschen zu können. Dieses philosophische Modell ist weder eine Behauptung, man könne jedes Gefühl steuern, noch eine Verneinung realer Leiden.",
+   "quelle": "Epiktet – Enchiridion",
+   "url": "https://classics.mit.edu/Epictetus/epicench.html",
+   "geprueft": "2026-12-18"
+  }
+ ],
+ "PH-wisdom-1": [
+  {
+   "text": "In Aristoteles’ Ethik ergänzt praktische Klugheit die charakterlichen Tugenden: Sie hilft, in einer konkreten Situation zu beurteilen, welche Handlung angemessen ist. Theoretisches Erklärungswissen allein deckt diese Urteilskraft nicht ab. Auch ein allgemeines ethisches Modell ersetzt die Prüfung der jeweiligen Umstände nicht; diese Unterscheidung ist Teil seiner philosophischen Theorie.",
+   "quelle": "Stanford Encyclopedia of Philosophy – Aristotle’s Ethics",
+   "url": "https://plato.stanford.edu/entries/aristotle-ethics/",
+   "geprueft": "2026-12-18"
+  }
+ ],
+ "MEC-001": [
+  {
+   "text": "Das Drehmoment beschreibt die Drehwirkung einer Kraft um einen Bezugspunkt. Sein Betrag ist Kraft mal senkrechter Abstand der Wirkungslinie zum Drehpunkt (M = F × l⊥). Wirkt die Kraft durch den Drehpunkt, verschwindet dieses Drehmoment. Drehsinn und Betrag müssen getrennt betrachtet werden.",
+   "quelle": "NASA Glenn Research Center – Torque (Moment)",
+   "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/torque-moment/",
+   "geprueft": "2026-12-17"
+  },
+  {
+   "text": "Bei einem Körper im Drehgleichgewicht heben sich die Drehmomente um denselben Bezugspunkt algebraisch auf. Ein größerer senkrechter Hebelarm kann deshalb eine geringere Kraft ausgleichen. Das beschreibt die Drehbilanz, nicht automatisch jede Bedingung für vollständiges statisches Gleichgewicht.",
+   "quelle": "NASA Glenn Research Center – Equilibrium of Torques",
+   "url": "https://www.grc.nasa.gov/www/k-12/airplane/equilibt.html",
+   "geprueft": "2026-12-17"
+  }
+ ],
+ "OPT-001": [
+  {
+   "text": "Bei ideal spiegelnder Reflexion ist der Winkel des austretenden Strahls zur Flächennormalen genauso groß wie der Einfallswinkel. Beide Winkel werden zum Lot und nicht zur Spiegelfläche gemessen. An einer rauen Oberfläche können reflektierte Strahlen über viele Richtungen verteilt sein.",
+   "quelle": "NASA – Appendix C: Definitions",
+   "url": "https://www.nasa.gov/reference/appendix-c-vol-2/",
+   "geprueft": "2026-12-17"
+  }
+ ],
+ "ELE-006": [
+  {
+   "text": "An einem Knoten eines idealisierten stationären Stromkreises ist die Summe der zufließenden Stromstärken gleich der Summe der abfließenden Stromstärken. Ein Strom kann sich auf mehrere Zweige verteilen und an einem späteren Knoten wieder zusammenfließen. Die Knotenregel allein legt die einzelnen Zweigströme nicht in jeder Schaltung eindeutig fest.",
+   "quelle": "US Department of Energy – Fundamentals Handbook, Electrical Science, Vol. 1",
+   "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL1.pdf#page=142",
+   "geprueft": "2026-12-17"
+  }
+ ]
+}
