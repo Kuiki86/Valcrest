@@ -1126,6 +1126,7 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'nest':nestAct(ds.v);return;
  case 'ht':htAct(ds.v);return;
  case 'schluss':schlussAct(ds.v);return;
+ case 'trupp':gefAct(ds.v);return;
  case 'nestTest':nestTest();return;
  case 'luege':luegeAct(ds.v);return;
  case 'luegeTest':luegeTest();return;

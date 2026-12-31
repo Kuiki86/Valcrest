@@ -9,4 +9,5 @@
 **Selbst festgelegt (bitte prüfen):** siehe Entscheidung 251.
 
 **Offen:**
+- [x] Die ersten zwei Abschnitte haben jetzt ein eigenes Lied (Entscheidung 256)
 - [ ] Wird der letzte Abschnitt in Echtzeit gebaut (Roadmap Nr. 15), bleibt das Finale dort
