@@ -3186,7 +3186,7 @@ Tests: `npc-gruppe-j.cjs`, `npc-gegner-browser.cjs`.
 
 Die Kernideen sind vom Autor freigegeben, die Regeln und alle vierundvierzig Varianten stehen in `integration/npc-encounter/group-k/CLAUDE_START.md`. Untote und Konstrukte des Spielleiters bekommen damit erstmals eigene Profile; ein „Untoter Ritter“ bleibt wie bisher.
 
-Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; die Preise des Pakts; Knochenhaufen 20 %, Wiederkehr 50 und 60 %; Geister nehmen körperlos ein Viertel Waffenschaden; Schleime teilen sich höchstens zweimal. Gerufene Ratten, Spinnlinge und Brocken geben weder Erfahrung noch Beute.
+Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; die Preise des Pakts; Knochenhaufen 20 %, Wiederkehr 50 und 60 %; Geister nehmen körperlos ein Viertel Waffenschaden; Schleime teilen sich höchstens zweimal. Gerufene Brocken geben weder Erfahrung noch Beute, Ratten und Spinnlinge je 1 EP (siehe 251).
 
 Tests: `npc-gruppe-k.cjs`, `npc-gegner-browser.cjs`.
 
@@ -3207,7 +3207,7 @@ Tests: `npc-gruppe-k.cjs`, `npc-gegner-browser.cjs`.
 - **Unterwegs** gibt es weder Händler noch Unterricht, Aushang oder Duellsaal. Oben steht das Reiseziel, dazu ein Knopf „Heimreise“.
 - Die Wendepunkte „Seereise“ und „Niewinter“ zählen nur noch auf der Reise. Fehlt der Stein, schickt die Geschichte den Helden zuerst zur Rektorin.
 
-Selbst festgelegt (bitte prüfen): Transporte Schiff, Kutsche, Pferd, Luftschiff und Portal mit 8, 8, 6, 4 und 0 Stunden je Weg; Rückkehr am Hafen, im Steinbezirk, auf dem Kronhügel, im Messingviertel oder im Arkanum. Ein Stein gilt für eine Reise hin und zurück und bleibt danach als Andenken.
+Selbst festgelegt (bitte prüfen): Transporte Schiff, Kutsche, Pferd, Luftschiff und Portal mit 8, 8, 6, 4 und 0 Stunden je Weg (Portal erst im zweiten Band, siehe 251); Rückkehr am Hafen, im Steinbezirk, auf dem Kronhügel, im Messingviertel oder im Arkanum. Ein Stein gilt für eine Reise hin und zurück und bleibt danach als Andenken.
 
 Test: `siegelsteine-browser.cjs`.
 
@@ -3345,3 +3345,13 @@ Test: `schluss-browser.cjs`.
 - **Bestätigt (Autor 12:18, je „Ja“):** Fenster schließen sich per Wischen nur, wenn man oben am Kopf zieht. Kennt der Held eines der zwei Boss-Echos, gehen die vollen 25 % an das andere. Gelesene Reiseführer machen ihre Orte als Hörensagen bekannt. Im Kampf gegen das Gefäß des Dreizehnten helfen Freunde ab Beziehung 40.
 
 Tests: `npc-gruppe-k.cjs`, `magier-lauf-browser.cjs`.
+
+## 251 · Portal noch im Bau, 1 EP für gerufene Tiere (31.12.2026, Autor 15:04)
+
+- **Portal:** „Portal wird es erst im zweiten Abenteuer geben in dieser Geschichte ist das portal nicht fertig“. Rektorin und König stellen im ersten Band keinen Siegelstein für das Portal aus, und der Erzähler weiß, dass es noch gebaut wird. Nach dem Ende der Hauptgeschichte (`hauptFertig`) steht es offen. Ein schon ausgestellter Portalstein gilt bis dahin für das Luftschiff. Die übrigen Reisezeiten bleiben (Schiff und Kutsche 8, Pferd 6, Luftschiff 4 Stunden je Weg).
+- **Gerufene Tiere:** „die gerufenen Ratten und Spinnlinge geben 1ep aber keine Beute“. Das gilt, wenn der Held sie erschlägt; wer sich verkriecht, zählt nicht. Andere Gerufene geben weiterhin nichts.
+- **Bestätigt (je „ja“):** Ein Siegelstein gilt für eine Reise hin und zurück und bleibt als Andenken. Ein entkommener Spion schlägt drei Tage lang im selben Bezirk Alarm, ein Gegner kommt dazu. Der Erzfeind kehrt zu 15 % zurück, ab Stufe 3, höchstens dreimal.
+
+Selbst festgelegt (bitte prüfen): „zweites Abenteuer“ heißt ab dem Ende der Hauptgeschichte; alte Portalsteine werden zum Luftschiff.
+
+Tests: `siegelsteine-browser.cjs`, `npc-gruppe-k.cjs`, `magier-lauf-browser.cjs`.
