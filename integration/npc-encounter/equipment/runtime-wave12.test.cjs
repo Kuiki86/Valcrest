@@ -54,8 +54,8 @@ a=actor('a',[item('p','heiltrank'),item('w','dolch')]);ok(E.npcGearApply(a,{kind
 roll=.35;a=actor('a',[item('w','dolch'),item('s','holzschild')]);init([a]);ok(award().ok);eq(ids(),[]);ok(a.npcGear.claimed);c=copy(c);eq(award().items,[]);
 roll=.34;a=actor('a',[item('w','dolch'),item('s','holzschild')]);init([a]);ok(award().ok);eq(ids(),['w']);
 roll=.1;
-// Host wiring: only profiled normals and normal animals (Entscheidung 228) skip the existing random equipment drop; legacy, elite and boss retain it.
+// Host wiring: profiled normals and elites (Entscheidung 246) and normal animals (Entscheidung 228) skip the random equipment drop; legacy, boss and elites without a weapon retain it.
 ok(combat.includes('const owned=npcGearClaimVictory(c),loot=owned.items'));
-ok(combat.includes("const drops=npcGearLootProfile(e)||foeTier(e)&&e.tier==='normal'?0:e.tier==='boss'?2:e.tier==='elite'?1:(Math.random()<.35?1:0)"));
-ok(E.npcGearLootProfile({...a,tier:'elite'}),false);ok(E.npcGearLootProfile({...a,tier:'boss'}),false);
+ok(combat.includes("const drops=npcGearLootProfile(e)&&!(e.ez?.ohne)||foeTier(e)&&e.tier==='normal'?0:e.tier==='boss'?2:e.tier==='elite'?1:(Math.random()<.35?1:0)"));
+ok(E.npcGearLootProfile({...a,tier:'elite'}),true);ok(E.npcGearLootProfile({...a,tier:'boss'}),false);
 console.log(JSON.stringify({checks,scope:'native victory ownership transfer functions in VM; no full browser/save host, no counted ammunition or new item registration'},null,2));

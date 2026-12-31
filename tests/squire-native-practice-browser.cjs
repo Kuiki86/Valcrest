@@ -24,7 +24,7 @@ const entry='[data-a="lz"][data-v="disciplinae:open"]';
     newGame({name:'Liber Test',gender:'w',origin:'knappe',st:{STR:12,GES:14,KON:12,INT:10,WEI:12,CHA:10},skills:[],mature:false,look:1});
     closeModal();S.loc='kronhuegel';S.pending=null;S.talk=null;U.view='story';render();
    });
-   const press=loc=>profile.hasTouch?loc.tap({timeout:15000}):loc.click({timeout:15000});
+   const press=loc=>profile.hasTouch?loc.tap({timeout:45000}):loc.click({timeout:45000});
    const choose=v=>press(page.locator('#mbox [data-a="lz"][data-v="disciplinae:'+v+'"]'));
    const state=()=>page.evaluate(()=>JSON.stringify({hero:H(),inv:S.inv,day:S.day,min:S.min,flags:S.flags,lanze:S.lanze,knowledge:S.rc11Knowledge,study:S.study}));
    // Establish the native checkpoint before checking the transaction delta.

@@ -39,9 +39,10 @@ const {prepareNativeProfile}=require('./native-profile-gate.cjs');
    eq(JSON.stringify(foe),before);
   }
  }
- for(const tier of ['elite','boss']){
+ // Seit Entscheidung 246 rechnen Elitegegner wie Normalgegner, Bosse weiter auf der alten Skala.
+ for(const [tier,offset] of [['elite',-11],['boss',0]]){
   const foe={...bandit,tier};
-  eq(g.attackTargetCheck(foe,10,14).offset,0);
+  eq(g.attackTargetCheck(foe,10,14).offset,offset);
  }
  // Actual native weapon, spell and reaction resolvers, no production spawn.
  function target(e){const c=g.C();c.en=[e];c.target=e.id;e.x=1;e.y=1;e.hp=e.max=100;c.g.h=[0,1];c.g.cp=null;c.g.t={};c.g.z=null;c.g.combat2.objects=[];c.first=false;c.rb={};c.rbS={};return c}

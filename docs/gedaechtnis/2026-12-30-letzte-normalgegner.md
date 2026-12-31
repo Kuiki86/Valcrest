@@ -9,6 +9,6 @@
 **Selbst festgelegt (bitte prüfen):** alle Werte und Anteile, siehe 232. Leerenwesen stehen nicht in den Ortshinweisen des Spielleiters, damit sie nicht zu früh auftauchen.
 
 **Offen:**
-- [ ] Bosse gemeinsam mit dem Autor entwerfen, danach die Elite
+- [x] Bosse gemeinsam mit dem Autor entwerfen, danach die Elite
 - [ ] Geisterrufer (Schamane) ist sehr stark: Schild schwächen?
 - [ ] Neues Bild für die Evakuiererin ohne Kind und eine älter wirkende Barrikadenläuferin
