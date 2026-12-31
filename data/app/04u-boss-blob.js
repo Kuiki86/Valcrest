@@ -39,7 +39,7 @@ function blobBefreien(){const c=C(),e=blobIm(c);if(!e||!c.blobDrin)return false;
 /* ---- Erlösung ---- In der letzten Phase kann der Held Wim beim Namen rufen. Jeder Versuch macht den nächsten leichter. */
 const blobRufbar=c=>{const e=blobIm(c);return e&&blobStand(e).p===3&&(c.blobDrin||dHero(e)<=3)?e:null};
 function blobRuf(){const c=C(),e=blobRufbar(c);if(!e)return false;const b=blobStand(e),k=H().st.CHA>H().st.WEI?'CHA':'WEI',p=npcProbe(k,14+Math.floor(e.L/4)-2*b.ruf-(c.blobDrin?2:0));clog('Du rufst: „Wim!“');
- if(p.ok||e.hp<=e.max*.1){b.erloest=1;blobFreilassen(c);e.hp=0;for(const s of blobTeile(c,e)){s.hp=0;s.fled=1}clog('Die Augen des Mannes gehen auf. Der Schleim rinnt von ihm ab wie Wasser, und der alte Wim sinkt auf den Stein. Er atmet noch einmal ruhig aus, dann ist er frei.')}
+ if(p.ok||e.hp<=e.max*.1){b.erloest=1;blobFreilassen(c);e.hp=0;for(const s of blobTeile(c,e)){s.hp=0;s.fled=1}clog('Die Augen des Mannes gehen auf. Der Schleim rinnt von ihm ab wie Wasser, und der alte Wim sinkt auf den Stein. Er atmet noch einmal ruhig aus, dann ist er frei. Etwas Kleines, Grünes löst sich von ihm und gleitet still in den Kanal zurück.')}
  else{b.ruf++;b.zoegert=c.round;clog(`Für einen Augenblick sehen dich die Augen im Schleim an (${p.t}). Der Blob zögert.`)}return true}
 const blobErloest=c=>c?.en?.some(e=>istBlob(e)&&e.blob?.erloest);
 /* ---- Zug ---- */
@@ -48,7 +48,7 @@ function blobZug(c,e){const b=blobStand(e),neu=Math.max(b.p,blobPhase(e));e.bc=(
  try{
   if(c.blobDrin?.id===e.id&&blobVerdaut(c,e))return true;if(H().hp<=0)return true;
   if(neu>b.p){b.p=neu;delete b.spuck;if(neu===3){clog('Der Schleim wird klar wie Glas. Mitten darin siehst du einen Mann mit geschlossenen Augen: den alten Wim. Du könntest ihn beim Namen rufen.');gCombat2EnemyHighlight(c,e,'phase');b.cd.schlund=c.round+1;return true}}
-  if(b.p===2&&b.wellen<BLOB.wellen&&!(b.cd.welle>c.round)&&!blobTeile(c,e).length){if(blobTeilKommt(c,e)){b.wellen++;b.cd.welle=c.round+4;gCombat2EnemyHighlight(c,e,'split','power',e.el,'Schleimteilung',e.name);clog('Der Blob reißt auf, und Brocken klatschen weit von ihm auf den Boden. Sie kriechen zurück. Halt sie auf!');return true}}
+  if(b.p===2&&b.wellen<BLOB.wellen&&!(b.cd.welle>c.round)&&!blobTeile(c,e).length){if(blobTeilKommt(c,e)){b.wellen++;b.cd.welle=c.round+4;gCombat2EnemyHighlight(c,e,'split','power',e.el,'Schleimteilung',e.name);clog('Der Blob reißt auf. Für einen Augenblick sind es zwei, dann kriechen die Brocken wieder aufeinander zu. Halt sie auf!');return true}}
   if(b.p===1&&e.hp<e.max&&blobSatt(c,e)){if(b.feuer===c.round||e.cond.burning)clog('Verkohlter Schleim heilt nicht.');else{const n=Math.min(e.max-e.hp,2+Math.floor(e.L/3));e.hp+=n;gCombat2EnemyHighlight(c,e,'heal','power',e.el,'Regeneration',e.name);clog(`${e.name} saugt den Schleim unter sich auf: +${n} LP. Lock ihn fort!`)}}
   if(b.schlund){const r=b.schlund;delete b.schlund;if(r===c.round-1&&b.zoegert!==c.round){blobSchluckt(c,e);return true}}
   if(b.spuck){const q=b.spuck;delete b.spuck;if(q.r===c.round-1){blobSpuckt(c,e,q);return true}}

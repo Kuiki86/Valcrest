@@ -3095,7 +3095,7 @@ Selbst festgelegt (bitte prüfen): alle Anteile. Gegner zählen höchstens zwei 
 
 Test: `magier-lauf-browser.cjs`.
 
-## 233 · Akt 3 ab Stufe 10, Bonus je Etappe (30.12.2026, Autor 18:58: „Vll auf 10 setzen, kleiner Boni für einen meilenstein in der Quest“)
+## 237 · Akt 3 ab Stufe 10, Bonus je Etappe (30.12.2026, Autor 18:58: „Vll auf 10 setzen, kleiner Boni für einen meilenstein in der Quest“)
 
 - **Akt 3** beginnt für alle drei Herkünfte ab Stufe 10 statt 15. Nebengeschichten und Ereignisse folgen derselben Grenze.
 - **Etappen:** Jede geschaffte Stufe einer Nebengeschichte und jeder Fortschritt in einem Auftrag geben 2 % der laufenden Stufe (Stufe 2: 21 EP, Stufe 5: 109, Stufe 10: 379).
@@ -3198,6 +3198,19 @@ Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; Schlaf kostet ei
 
 Tests: `npc-gruppe-k.cjs`, `npc-gegner-browser.cjs`.
 
+## 235 · Quest-Gegenstände und Siegelsteine (30.12.2026, Autor 21:20: „der dm muss wissen was erlaubt ist … Questitems … eigenen untertab … nicht mehr verschwinden. Um die stadt zu verlassen braucht man Siegelsteine die den Ort und den Transport vorschreiben. Nur der Leiter des Arkanums und der König können diese ausstellen“)
+
+- **Quest-Gegenstände** haben im Rucksack einen eigenen Untertab wie die Kleidung. Sie brauchen keinen Platz, gehen nie verloren und lassen sich nicht wegwerfen. Abgegebene bleiben sichtbar.
+- **Siegelsteine** sind Quest-Gegenstände und schreiben Ziel und Transport vor. Ohne passenden Stein verlässt niemand die Stadt.
+- **Ausstellen** können sie nur Rektorin Maelis Sternwart im Arkanum und König Theoderan III. auf dem Kronhügel, persönlich. Das prüft das Spiel, nicht nur der Dungeonmaster.
+- **Der Dungeonmaster** erfährt in jedem Zug, was der Held besitzt, wohin er reisen darf und wer Steine ausstellt.
+- **Unterwegs** gibt es weder Händler noch Unterricht, Aushang oder Duellsaal. Oben steht das Reiseziel, dazu ein Knopf „Heimreise“.
+- Die Wendepunkte „Seereise“ und „Niewinter“ zählen nur noch auf der Reise. Fehlt der Stein, schickt die Geschichte den Helden zuerst zur Rektorin.
+
+Selbst festgelegt (bitte prüfen): Transporte Schiff, Kutsche, Pferd, Luftschiff und Portal mit 8, 8, 6, 4 und 0 Stunden je Weg; Rückkehr am Hafen, im Steinbezirk, auf dem Kronhügel, im Messingviertel oder im Arkanum. Ein Stein gilt für eine Reise hin und zurück und bleibt danach als Andenken.
+
+Test: `siegelsteine-browser.cjs`.
+
 ## 236 · Boss Der Blob mit drei Phasen und Erlösung (30.12.2026, Autor 21:40: „JA, super“)
 
 Entwurf vom Autor freigegeben: Der Fresser, Das Gewimmel, Der alte Wim, dazu das zweite Ende, in dem der Held Wim beim Namen ruft und ihn als Mensch sterben lässt. Belohnung wie beim Sieg. Regeln und Messwerte in `integration/npc-encounter/bosse/BLOB.md`.
@@ -3205,3 +3218,11 @@ Entwurf vom Autor freigegeben: Der Fresser, Das Gewimmel, Der alte Wim, dazu das
 Selbst festgelegt (bitte prüfen): alle Zahlen, die Probe zum Rufen (Weisheit oder Charisma, je Versuch leichter) und die Texte zur Erlösung.
 
 Tests: `boss-blob.cjs`, `npc-gegner-browser.cjs`.
+
+## 239 · Bosse, Paket 1: sieben Bosse mit drei Abschnitten (30.12.2026, Autor 22:35: „1 bis 4 ja“)
+
+Eisenbart, Kurbelkopf, Gorrak, Stille Klinge, Rattenkönig, Oberhaupt des Verschwörerhauses und Kern der Anlage nach dem freigegebenen Entwurf. Neue Ausgänge: Eisenbart wird festgenommen, Kesh erinnert sich, der Rattenkönig verhandelt, das Oberhaupt ergibt sich, der Kern wird stabilisiert. Kampfwerte für den Kern gelten nur für diesen Kampf. Herkunft des Blobs nach der Idee des Autors (22:15): Wim und ein altes Schleimwesen der Kanäle sind verschmolzen. Regeln und Messwerte in `integration/npc-encounter/bosse/PAKET-1.md`.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen und Kampftexte; Gefolge hat die halbe Stufe, trifft halb so hart und flieht ohne Anführer; Auszahlen der Söldner 120 Kupfer je Stufe; gelungene Schalter kosten Mech und Kern einen Zug; Platzhalterbilder.
+
+Tests: `boss-paket-eins.cjs`, `boss-paket-finale.cjs`, `npc-gegner-browser.cjs`.

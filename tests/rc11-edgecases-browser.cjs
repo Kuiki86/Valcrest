@@ -29,18 +29,26 @@ const html=source.replace(end,'\n'+bridge+'\n'+end);
   console.log('PASS five successive sleep cycles with live economy/shop refresh');
   const before=await page.evaluate(()=>window.__vcEdge.state());
   await page.evaluate(()=>window.__vcEdge.save());
+  // Käufe nach dem Schlafen zählen die Revision hoch; der Stand vor dem Tod liegt gespeichert.
+  await page.evaluate(async()=>{S.persist.revision+=5;save();await flush()});
   const failed=await page.evaluate(()=>window.__vcEdge.lose());
   assert.equal(failed.combat,false);
   assert.equal(failed.death,false,'forced death rolls should fail');
   assert.ok(failed.rolls.length>=2);
   const respawn=page.locator('#mbox [data-a="respawn"]');
   await respawn.waitFor();
+  // Im Todesfenster neu geladen: Das Fenster kommt wieder, statt mit 0 LP weiterzuspielen.
+  await page.evaluate(async()=>{await flush();closeModal();U.death=null;U.screen='title';await loadSlots();const b=document.createElement('button');b.dataset.a='continue';b.dataset.n=U.slot||1;document.body.append(b);b.click();b.remove()});
+  await respawn.waitFor();
+  assert.equal(await page.evaluate(()=>H().hp),0);
   await respawn.click();
   const revived=await page.evaluate(()=>window.__vcEdge.state());
   assert.equal(revived.dead,false);
   assert.equal(revived.hp,before.hp);
   assert.equal(revived.cu,before.cu);
   assert.equal(revived.day,before.day);
+  const saved=await page.evaluate(async()=>{save();await flush();const o=JSON.parse(localStorage.getItem(lkey(U.slot||1)));return{conflict:!!U.saveConflict,sys:o.log.some(x=>/schreckst aus dem Schlaf/.test(x.text||'')),same:o.persist.revision===S.persist.revision}});
+  assert.deepEqual(saved,{conflict:false,sys:true,same:true},'nach dem Tod muss weiter gespeichert werden');
   console.log('PASS failed death saves and real respawn button restore last sleep checkpoint');
   await page.evaluate(()=>window.__vcEdge.prepare());
   await page.evaluate(()=>window.__vcEdge.save());
