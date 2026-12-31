@@ -1,5 +1,5 @@
 # The veil cut of the school robes: painted figures of the author, aligned to the model, become pictures for the game.
-# python schleier.py <w|w2> <folder of the delivery> [--webp] [school ...]   without --webp only a PNG to look at in $AUS (default /tmp/kl)
+# python schleier.py <w|w2|w3> <folder of the delivery> [--webp] [--ruecken] [school ...]   without --webp only a PNG to look at in $AUS (default /tmp/kl)
 import sys,os,glob,numpy as np,cv2
 from PIL import Image
 from kleide import R,B,H,maske,randlicht
@@ -49,9 +49,16 @@ def speichere(bild,pfad):
         Image.fromarray(bild,'RGBA').save(pfad,quality=g,alpha_quality=100,method=6);kb=os.path.getsize(pfad)/1024
         if kb<=620:break
     assert kb<=700;print(f'  gespeichert: {kb:.0f} KB, Güte {g}')
+# The backs come from the author ready made and aligned; two of the three deliveries name the cuts of nekro, eldritch and illu after another school.
+RUECKEN={'w':('w1_r_robe_',{'nekro':'illusion','eldritch':'nekromantie','illu':'eldritch'}),'w2':('w_bruenette_r_robe_',{'nekro':'nekromantie','eldritch':'eldritch','illu':'illusion'}),'w3':('w3_r_robe_',{'nekro':'illusion','eldritch':'nekromantie','illu':'eldritch'})}
+def ruecken(fig,ordner,schule):
+    vor,name=RUECKEN[fig];q=lies(f"{ordner}/{vor}{name.get(schule,SCHNITTE[schule])}.webp");assert q.shape==(H,B,4);a=q[...,3]
+    if ((a>4)&(cv2.dilate((a>200).astype(np.uint8),np.ones((9,9)))==0)).sum()>20000:q=entnebeln(q);print(schule,'entnebelt')
+    a=q[...,3];q[...,3]=np.where(cv2.dilate((a>200).astype(np.uint8),np.ones((13,13)))>0,a,0) # crumbs far away from the figure
+    q[...,:3]=np.where(q[...,3:]>0,q[...,:3],0);return np.rint(q).clip(0,255).astype(np.uint8)
 if __name__=='__main__':
     aus=os.environ.get('AUS','/tmp/kl');os.makedirs(aus,exist_ok=True);w=[a for a in sys.argv[1:] if a[0]!='-']
     for s in w[2:] or SCHNITTE:
-        x=baue(w[0],w[1],s);n=f'{aus}/char_schleier_robe_{s}_{w[0]}'
+        r='--ruecken' in sys.argv;x=(ruecken if r else baue)(w[0],w[1],s);n=f"{aus}/char_schleier_robe_{s}{'_back' if r else ''}_{w[0]}"
         if '--webp' in sys.argv:speichere(x,n+'.webp')
         else:Image.fromarray(x,'RGBA').save(n+'.png')

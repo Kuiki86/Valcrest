@@ -74,7 +74,7 @@ BOSSNEU.paradox={teile:[.65,.3],mensch:1,dmg:[1,6],db:.12,namen:['','Drei Silhou
  * Wer die Macht aufgenommen hat, entscheidet die Geschichte. Der Kampf nennt keinen Namen und erklärt nichts. */
 const gefaessTafel=()=>!!(meta().tafel||novize()&&myst().tafel>=5);
 const FREUND_ART=r=>/heil|priest|schwester|bruder|kräuter|ärzt|arzt|medic/i.test(r)?'heilt':/magi|zauber|gelehrt|rektor|runen|alchem|archiv/i.test(r)?'schirmt':/wache|ritter|haupt|soldat|krieg|kämpf|knappe|söldner|jäger|schmied/i.test(r)?'schlägt':'lenkt';
-function gefaessFreunde(){const l=(S.bossFreunde||[]).map(n=>({n,a:'lenkt'}));for(const[n,v]of bossBekannte().filter(([n,v])=>num(v.rel)>=40&&!v.rival&&!l.some(x=>x.n===n)).sort((a,b)=>b[1].rel-a[1].rel))l.push({n,a:FREUND_ART(String(v.role||''))});return l.slice(0,3)}
+function gefaessFreunde(){const t=typeof gefTrupp==='function'?gefTrupp():null;if(t)return t.map(x=>({n:x.n,a:x.a}));const l=(S.bossFreunde||[]).map(n=>({n,a:'lenkt'}));for(const[n,v]of bossBekannte().filter(([n,v])=>num(v.rel)>=40&&!v.rival&&!l.some(x=>x.n===n)).sort((a,b)=>b[1].rel-a[1].rel))l.push({n,a:FREUND_ART(String(v.role||''))});return l.slice(0,3)}
 function freundHilft(c,e,b,i){const f=b.freunde[i];if(!f||f.weg||b.hilfR===c.round)return;f.weg=1;b.hilfR=c.round;
  if(f.a==='heilt'){const n=Math.min(maxHp()-H().hp,Math.ceil(maxHp()*.35));H().hp+=n;clog(`${f.n} ist plötzlich neben dir, eine Hand auf deiner Schulter. Du heilst ${n} LP.`)}
  else if(f.a==='schirmt'){delete b.droht;const n=8+e.L;spellcraftShieldAdd(c,n);clog(`${f.n} reißt die Arme hoch. Der angekündigte Riss schließt sich, und ein Schild von ${n} legt sich um dich.`)}
@@ -101,7 +101,7 @@ BOSSNEU.gefaess={teile:[.7,.35],mensch:1,dmg:[1,10],db:1.05,namen:['','Das Gefä
  stockt:'Das Gefäß krümmt sich und greift nicht an.',
  absicht:(c,e,b)=>b.droht?'gleich schlägt Leere heraus':'',
  chips:(c,e,b)=>[b.p>1?`Risse: ${b.p-1}, mehr Schaden`:'',b.stelle===c.round?'Schwachstelle offen':'',b.mensch?`der Mensch wehrt sich ${b.mensch} von 2`:''],
- folge:(k,ch)=>{if(S.flags.portal==='kanalisiert')novizeApply({portal:'besiegt'},ch)},
+ folge:(k,ch)=>{if(k==='gerettet')S.flags.gefaessMensch=1;if(S.flags.portal==='kanalisiert')novizeApply({portal:'besiegt'},ch)},
  ausgaenge:{gerettet:{log:'Der Mensch im Gefäß lebt.',dm:'Der Held hat den Menschen im Gefäß erreicht. Die Macht ist durch das Tor zurückgestürzt, der Mensch hat überlebt und ist wieder er selbst. Das Gefäß ist besiegt. Erkläre nicht, wer oder was der Dreizehnte ist.'}}};
 /* Wer in einem früheren Bosskampf gerettet wurde und kommen würde. */
 const BOSS_DANKBAR={faenger:{gerettet:'Tamberlin'},klinge:{erinnert:'Kesh Rabenfeder'},wurzel:{beruhigt:'Der Wurzelkönig'}};

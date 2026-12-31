@@ -6,6 +6,7 @@ on:
       - 'tools/stamp-release.cjs'
       - 'tests/stamp-release.cjs'
       - 'tests/bilder-gewicht.cjs'
+      - 'tests/schleier-w3-assets.cjs'
       - 'img/**'
       - 'assets/ui_v2/**'
       - 'index.html'
@@ -31,6 +32,7 @@ jobs:
           node-version: '22'
       - run: node tests/stamp-release.cjs
       - run: node tests/bilder-gewicht.cjs
+      - run: node tests/schleier-w3-assets.cjs
       - name: Validate release staging against actual sources
         shell: bash
         run: |

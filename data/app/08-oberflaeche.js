@@ -595,7 +595,7 @@ function castOutside(sp,how){if(!spellcraftWorldActionAllowed())return false;if(
 function sendFree(){const t=U.draft.trim();if(!t||U.busy||!spellcraftWorldActionAllowed())return;if(S.combat){U.draft='';creative(t);return}
  // In einer laufenden 18+-Szene geht jeder Text an ihren Erzähler, auch wenn ein Zaubername darin vorkommt.
  if(typeof fskOwns==='function'&&fskOwns()&&fskAuto(t)){U.draft='';nfiDraftSet('');return}
- const f=spellInText(t);if(f&&f.sp){if(castOutside(f.sp,t))U.draft='';else render();return}if(f&&f.u){U.draft='';reveal(f.u,t);return}
+ const f=typeof istFrage==='function'&&istFrage(t)?null:spellInText(t);if(f&&f.sp){if(castOutside(f.sp,t))U.draft='';else render();return}if(f&&f.u){U.draft='';reveal(f.u,t);return}
  const fsk=typeof fskAuto==='function'&&fskAuto(t);if(fsk){if(fsk!=='ask'){U.draft='';nfiDraftSet('')}return}
  U.draft='';nfiDraftSet('');dm({kind:'free',text:t,say:t,_discoveryInput:true})}
 function spellcraftWardManagement(){const c=C(),scope=spellcraftWardScope(c);return `<h2>Wächterrunen</h2>${spellcraftWardRows().map(w=>{const o=spellcraftWardObject(w,c,scope),name=globalThis.ValcrestEnvironment?.objects?.[w.objectType]?.name||'Objekt',remote=w.rank>=2&&spellcraftWardLive(o)&&!spellcraftWardSuppressed(c,o);return `<div class="card"><strong>Rune ${esc(w.id.slice(5))} · ${esc(name)}</strong><p class="small mute">${esc(w.label)} · ${({any:'Alle',hostile:'Nur Feinde',friendly:'Nur Verbündete'})[w.filter]}${w.networkId?' · Netz '+esc(w.networkId):''}${spellcraftWardConditionText(w)?' · '+esc(spellcraftWardConditionText(w)):''}</p>${remote?`<button class="btn" data-a="wardRemote" data-v="${esc(w.id)}">Fernauslösung</button>${w.networkId?`<button class="btn" data-a="wardGroup" data-v="${esc(w.id)}">Netz auslösen</button>`:''}`:''}<button class="btn" data-a="wardRelease" data-v="${esc(w.id)}">Bindung lösen</button></div>`}).join('')||'<p>Keine aktive Rune.</p>'}<h3>Eigene Alarme</h3>${(S.spellcraft?.wardAlarms??[]).slice().reverse().map(x=>`<p class="small">Tag ${Math.floor(x.minute/1440)}, ${String(Math.floor(x.minute%1440/60)).padStart(2,'0')}:${String(x.minute%60).padStart(2,'0')} · ${esc(x.text)}</p>`).join('')||'<p>Keine Alarme.</p>'}`}
@@ -750,7 +750,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  case 'cRandName':{const g=U.cr.gender||pick(['m','w','d']);U.cr.name=pick(NAMES[g])+' '+pick(NAMES.s);break}
  case 'tab':{if(U.view==='story'&&U.screen==='game'){U.storyY=scrollY;if(ds.v!=='story')nfiPush('tab')}const back=U.view!=='story'&&ds.v==='story';U.view=ds.v;U.sel=null;if(ds.v!=='craft')U.craftLog=null;render();if(ds.v==='story'){const f=back?nfiPop('tab'):null;if(f)nfiReturn(f);else if(back&&U.storyY!=null)window.scrollTo(0,U.storyY);else scrollToLast()}else window.scrollTo(0,0);return}
  case 'opt':{const o=S.opts[+ds.i];if(!o||U.busy||o.lock)return;U.garCtx=garCtxAus(o.c);if(o.c&&!optFight(o)){const oz=!o.tat&&optCast(o.t),zb=oz?optZahl(oz):null;if(oz&&!zb){U.garCtx=null;render();return}const r=o.c.tal&&talRank(o.c.tal)>=3?{ok:true,n:20,txt:'✦ '+TALENTS[o.c.tal].n+': gelingt sicher'}:check(o.c.skill,o.c.stat,(o.c.tal?o.c.dc-5:o.c.dc)+(o.c.intim?intimMod(o.c.intim).d:0),o.c.context);if(o.c.ana&&r.ok)curseReveal(o.c.ana);if(o.c.rot){S.memory.push(`Rote Probe ${r.ok?'gelungen':'misslungen'}: ${o.t}${r.ok?'':' – nicht wiederholbar, die Folgen bleiben'}`)}if(fskOption(o,r)){U.garCtx=null;return}dm({kind:'option',key:!!(o.c.rot||o.c.intim),...(zb?{_sbr:{kind:'cast',resource:zb.r,cost:zb.k}}:{}),text:o.t+(zb?` [Vom Spiel bestätigt: „${zb.name}“ ist mit ${zb.k} ${zb.r==='hp'?'LP':'Mana'} bezahlt, ziehe nichts weiter ab. Ob der Zauber wirkt, entscheidet die Probe.]`:''),say:o.t,roll:r.txt+(o.c.rot?' [ROTE PROBE: einmalig, das Ergebnis ist endgültig]':''),rollTxt:r.txt,rollOk:r.ok,...(o.tat?{tat:o.tat}:{})})}else if(optFight(o)||!fskOption(o,null)){const z=!o.tat&&!optFight(o)&&optCast(o.t);if(z){if(z.u)reveal(z.u,o.t);else if(!castOutside(z.sp,o.t))render();return}dm({kind:'option',text:o.t,say:o.t,...(o.tat?{tat:o.tat}:{})})}return}
- case 'rollPending':{const p=S.pending;U.garCtx=garCtxAus(p);const r=check(p.skill,p.stat,p.dc,p.context);dm({kind:'roll',text:(p.text||p.reason)+(r.ok?geoSearch(p):''),roll:r.txt,rollTxt:r.txt,rollOk:r.ok});return}
+ case 'rollPending':{const p=S.pending;if(!p||U.busy)return;U.garCtx=garCtxAus(p);const r=check(p.skill,p.stat,p.dc,p.context);dm({kind:'roll',pflicht:true,text:(p.text||p.reason)+(r.ok?geoSearch(p):''),roll:r.txt,rollTxt:r.txt,rollOk:r.ok});return}
  case 'free':case 'creative':{const ta=$('#free');if(ta)U.draft=ta.value;sendFree();return}
  case 'retry':{const r=U.retry;if(!r||U.busy)return;S.log=S.log.filter(x=>x!==r.e);dm(r.a);return}
  case 'sleep':sleep();return;
@@ -1126,6 +1126,7 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'nest':nestAct(ds.v);return;
  case 'ht':htAct(ds.v);return;
  case 'schluss':schlussAct(ds.v);return;
+ case 'trupp':gefAct(ds.v);return;
  case 'nestTest':nestTest();return;
  case 'luege':luegeAct(ds.v);return;
  case 'luegeTest':luegeTest();return;

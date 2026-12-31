@@ -47,10 +47,10 @@ const {chromium}=require('playwright');
   await page.waitForFunction(()=>SND.ambLoc==='trk:knappe');
   assert(!(await playing()).includes('verfKnappe'),'scene track stops at once on the way back');
 
-  // 3. Endkampf: Thema, ab dem letzten Abschnitt das Finale, nie die übliche Bossmusik.
+  // 3. Endkampf: „Aufbruch“, ab dem letzten Abschnitt das Finale, nie die übliche Bossmusik.
   const lauf=k=>page.waitForFunction(k=>Object.values(SND.trks).filter(a=>!a.paused).map(a=>a.dataset.k).join()===k,k,{timeout:15000});
   await page.evaluate(()=>{H().level=12;H().hp=400;startCombat([{name:'Gefäß des Dreizehnten',tier:'boss',level:12,element:'leere'}]);render()});
-  await lauf('menue');
+  await lauf('aufbruch');
   await page.evaluate(()=>{const e=C().en.find(e=>e.boss==='gefaess');e.hp=Math.floor(e.max*.2);bossNeuZug(C(),e);render()});
   await lauf('finale');
   assert(!(await page.evaluate(()=>Object.keys(SND.trks))).some(k=>/^boss/.test(k)),'keine Bossmusik geladen');

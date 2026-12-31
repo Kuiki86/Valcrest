@@ -1,8 +1,12 @@
 /* ============ Fortschritt ============ */
 /* EP als Anteil der Stufe (Entscheidung 228): Kämpfe, Aufträge und Ereignisse zählen auf jeder Stufe gleich viel; die alten festen Werte bleiben die Untergrenze. */
 const EPW={gegner:.05,duell:.03,quest:.12,neben:.25,ereignis:.2,auftrag:.1,wende:.1,turnier:.15,etappe:.02};
+/* Fester Lohn für eine Probe, die der Dungeonmaster verlangt, gleich ob sie gelingt (Autor 31.12.2026). */
+const EP_PROBE=35;
 const epTeil=(p,L=H().level)=>Math.round(xpNeed(Math.max(1,L))*p);
 const epGegner=e=>Math.round(Math.max(15+e.L*5,epTeil(EPW.gegner,Math.min(e.L,H().level+2)))*({normal:1,elite:4,boss:7}[e.tier]||1));
+/* Gerufene Ratten und Spinnlinge: je 1 EP, wenn der Held sie erschlägt, nie Beute (Entscheidung 253). */
+const epGerufen=c=>(c?.en||[]).filter(e=>e.summon&&e.epEins&&e.hp<=0&&!e.fled).length;
 const epDuell=(win,sieg=20,sonst=8)=>win?Math.max(sieg,epTeil(EPW.duell)):Math.max(sonst,epTeil(EPW.duell/3));
 const RX_EV_OHNE=/^(zu_spaet|gescheitert|verpasst|geflohen|abgelehnt|entkommen|durchbruch|abgebrochen)$/;
 function gainXP(n,ch,quiet=false){const h=H();n=Math.round(n*(1+M().xpPct/100));h.xp+=n;ch&&ch.push(['+'+n+' EP',1]);while(h.xp>=xpNeed(h.level)){h.xp-=xpNeed(h.level);h.level++;const L=h.level;pendSync(h);if(L%5===0)h.pend.attr++;if(L%2===0)h.pend.tal++;if(L%4===0)h.pend.core++;if(L===2)h.pend.path=1;if(L===5)h.pend.sub=1;h.hp=maxHp();h.mana=maxMana();ch&&ch.push(['Stufe '+L+'!',1]);if(!quiet){toast('Stufenaufstieg: Stufe '+L);sfx('level')}}}
@@ -355,6 +359,8 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
  // reservation or reward is created until the player explicitly enters the exam.
 // Eine neue Lehre beginnt mit der Vorlesung, danach immer mit der Übung (Entscheidung 144). Nur eine Anzeigehilfe je Gerät, kein Spielstand.
 function lehreGelesen(id,merke){const k='valcrest.lehren.'+(S?.persist?.run_id||'');let l=[];try{l=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(l))l=[]}catch{}if(!merke)return l.includes(id);if(!l.includes(id))try{localStorage.setItem(k,JSON.stringify([...l,id].slice(-200)))}catch{}return true}
+/* Gespräch mit dem Lehrmeister: nur im Speicher, bis eine andere Lektion aufgeschlagen wird. */
+let lehrGespraech={id:null};const lehrMerk=id=>lehrGespraech.id===id&&lehrGespraech.s===S?lehrGespraech:(lehrGespraech={id,s:S});
 function spellcraftMountResearchLesson(root,row,{onClose,onExam}){
  const frame=root.ownerDocument.createElement('iframe');frame.title='Unterricht · '+row.name;frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.className='lehre-frame';
  let closed=false;
@@ -362,7 +368,7 @@ function spellcraftMountResearchLesson(root,row,{onClose,onExam}){
  frame.addEventListener('load',()=>{
   if(closed)return;
   const d=frame.contentDocument,w=frame.contentWindow,script=d.createElement('script');script.src=new URL('integration/spellcraft/ports/hosted-arcane-presenter.js',document.baseURI).href;
-  script.onload=()=>{if(!closed)try{w.ValcrestHostedArcanePresenter.mountLesson({taskId:row.taskId,mentorName:row.mentorName,lecture:!lehreGelesen(row.taskId),onRead:()=>lehreGelesen(row.taskId,true),onClose:close,onExam:()=>{if(closed)return;closed=true;frame.remove();onExam();}});}catch(e){close();}};
+  script.onload=()=>{if(!closed)try{w.ValcrestHostedArcanePresenter.mountLesson({taskId:row.taskId,mentorName:row.mentorName,lecture:!lehreGelesen(row.taskId),onRead:()=>lehreGelesen(row.taskId,true),onFragen:(ort,stoff)=>typeof lehrFeld==='function'&&lehrFeld(ort,{id:row.taskId,titel:row.name,lehrer:row.mentorName,stoff},lehrMerk(row.taskId)),onClose:close,onExam:()=>{if(closed)return;closed=true;frame.remove();onExam();}});}catch(e){close();}};
   script.onerror=close;d.head.append(script);
  },{once:true});
  frame.src=new URL('integration/arcane-research/core/index.html',document.baseURI).href;root.replaceChildren(frame);return {dispose:close};
@@ -1121,7 +1127,7 @@ function akt4Unlock(ch){const bonus=novize()&&myst().tafel>=5;metaSet(bonus?{akt
 function arcHook2(id,ch){if(id==='k3d'&&knappeL()){const L=LZ();if(!L.ritter&&L.ehre>=40){L.ritter=true;L.ehre=Math.max(L.ehre,90);ch.push(['Ritterschlag!',1])}}if(id==='n3d'||((id==='k3d'||id==='g3c')&&!meta().akt4))akt4Unlock(ch)}
 const inPortal=()=>{try{return arcNow().a.id==='portal'}catch(e){return false}};
 function portalPrompt(){if(!inPortal())return'';return`\nGEHEIMER AKT – DAS PORTAL: Das verbotene Buch öffnet unter Valcrest ein Tor in die Leere – die fremde Welt, in die der dreizehnte Gott verbannt wurde (fremde Physik, fremde Farben, Wesen ohne Namen; der Schläfer regt sich). ${meta().tafel?'TAFELWISSEN: Der Held kennt die Warnung der Tafel und die Schwachstelle des Portals; er erkennt Risse früher und hat beim Schließen einen echten Vorteil.':'Der Held weiß wenig über das Portal; jede Erkenntnis muss er sich erkämpfen.'}
-DIE ENTSCHEIDUNG AM HERZ DES PORTALS liegt allein beim Spieler: Biete sie als klare Optionen an und triff sie nie für ihn. (1) KANALISIEREN: Die gottgleiche Macht des Dreizehnten wird in ein Gefäß gelenkt – es kommt zum Kampf gegen den, der sie aufnimmt (starte einen Bosskampf gegen das „Gefäß des Dreizehnten“, Element Leere). Setze "portal":"kanalisiert", nach dem Sieg "portal":"besiegt". (2) VERBANNEN: Ein Ritual verbannt den Dreizehnten für immer und ewig und versiegelt das Portal; es verlangt einen echten Preis (Proben, Opfer, ein Verlust). Setze "portal":"verbannt". Malachais Rolle in diesem Moment bleibt doppeldeutig.${S.flags.portal?' Bereits entschieden: '+S.flags.portal+'.':''}`}
+DIE ENTSCHEIDUNG AM HERZ DES PORTALS liegt allein beim Spieler: Biete sie als klare Optionen an und triff sie nie für ihn. (1) KANALISIEREN: Die gottgleiche Macht des Dreizehnten wird in ein Gefäß gelenkt – es kommt zum Kampf gegen den, der sie aufnimmt (starte einen Bosskampf gegen das „Gefäß des Dreizehnten“, Element Leere). Setze "portal":"kanalisiert", nach dem Sieg "portal":"besiegt". (2) VERBANNEN: Ein Ritual verbannt den Dreizehnten für immer und ewig und versiegelt das Portal; es verlangt einen echten Preis (Proben, Opfer, ein Verlust). Setze "portal":"verbannt". Malachais Rolle in diesem Moment bleibt doppeldeutig.${S.flags.portal?' Bereits entschieden: '+S.flags.portal+'.':''}${typeof gefPrompt==='function'?gefPrompt():''}`}
 function mystCard(){if(!novize()||kriegAkt()<2||hauptFertig())return'';const m=myst();return`<div class="card"><h3>Drei Pflichten</h3><p class="small" style="margin:0">Stadtschutz <b>${m.stadt}/5</b> · Ausbildung <b>${studyDone()}/${Object.keys(SUBJ).length}</b> Fächer · Tafel <b>${m.tafel}/5</b></p><p class="small mute" style="margin:6px 0 0">Gelingt die Entschlüsselung rechtzeitig, beginnt der geheime Akt 4 mit Tafelwissen.</p></div>`}
 
 /* ============ Der eine Bürgerkrieg ============ */
@@ -2419,26 +2425,29 @@ function squirePracticeRender(q){
  const note='<p class="small mute" data-kurz>Freie Übung: keine EP, keine Freischaltung, keine Spielzeit. Bestandenes kannst du im Lernregister vermerken.</p>'+mehrDazu('Dauerboni aus Prüfungsspielen zählen höchstens +2 je Fertigkeit.');
  let body='<h2>Liber Disciplinae</h2>'+note+'<div data-squire-practice="active">';
  if(!q.lesson){
-  const sections=[['practice','Waffen- und Wildnisprüfungen'],['wild','Natur- und Überlebenskunde'],['church','Kirchliches Grundwissen'],['philosophy','Philosophie und Tugenden']];
+  const sections=[['practice','Waffen- und Wildnisprüfungen'],['wild','Natur- und Überlebenskunde'],['naturalis','Liber Naturalis'],['church','Kirchliches Grundwissen'],['philosophy','Philosophie und Tugenden']];
   body+='<div class="row">'+sections.map(([id,label])=>btn('section:'+id,label,q.section===id)).join('')+'</div>';
   if(q.section==='philosophy')body+='<div class="row">'+btn('tugend:open','Übungen der Tugend – Hilfe, Zeugen, Eskorte, Sturm, leere Hand ('+VIRTUE_KEYS.reduce((n,k)=>n+trialPassed(k).length,0)+'/15)')+'</div>';
   if(q.section==='philosophy')body+='<p class="small mute">Lesestudium der sechs philosophischen Folianten. Keine Inventargegenstände, geheimen Seiten oder Meisterschaftsfreigaben.</p>';
   if(q.section==='practice')body+='<p data-squire-progress>Vermerkte Übungen: <b>'+q.engine.ids.filter(squirePracticeKnown).length+' / '+q.engine.ids.length+'</b></p>';
   if(q.section==='practice')body+='<div class="row">'+btn('duell:open','Waffengang – Zweikampf mit den Meistern ('+duelPassed().length+'/3)')+btn('tjost:open','Lanzenstechen – drei Anritte zu Pferd ('+tiltPassed().length+'/3)')+btn('boten:open','Botenritt – Eilpost durch vier Viertel ('+rideDone().length+'/4)')+btn('mut:open','Beute und Widerspruch – sortieren, überzeugen ('+COURAGE_KEYS.reduce((n,k)=>n+trialPassed(k).length,0)+'/6)')+btn('meister:open','Die acht Schulen der Waffe ('+trialPassed('schulen').length+'/3)')+btn('bogen:open','Meisterschuss – Bogenprüfung im Gelände ('+bowPassed().length+'/3)')+'</div>'+wmWegCard();
   if(q.section==='wild')body+='<div class="row">'+btn('jagd:open','Jägerhandwerk – Feuer, Reaktion, Waldlauf, Fährten, Sammelkorb ('+Object.keys(HUNT_GAIN).reduce((n,k)=>n+huntPassed(k).length,0)+'/15)')+btn('wildnis:open','Wildnis – Unterschlupf, Tiergefährte, Pfeile ('+WILD_KEYS.reduce((n,k)=>n+wildPassed(k).length,0)+'/9)')+btn('wasser:open','Das reine Wasser – filtern und kochen ('+trialPassed('wasser').length+'/3)')+btn('feld:open','Die große Feldprüfung – drei Tage allein im Tal ('+trialPassed('feld').length+'/3)')+btn('meister:open','Proben des Jägers – Wolf führen, Himmel lesen, Bestie prüfen ('+MASTER_KEYS.wild.reduce((n,k)=>n+trialPassed(k).length,0)+'/9)')+btn('oculus:open','Oculus Venatoris – Prüfung im Suchbild ('+oculusPassed().length+'/3)')+'</div>';
+  if(q.section==='naturalis')body+='<p class="small mute">Echtes Wissen über Wald, Wetter und Wege, erzählt von den Jägern der Lanze. Ohne EP und ohne Freischaltung.</p>';
   if(q.section==='church')body+='<div class="row">'+btn('wache:open','Nachtwache – Licht gegen die Schatten ('+vigilPassed().length+'/4)')+btn('kirche:open','Bannsiegel, Reliquien und Gericht ('+CHURCH_KEYS.reduce((n,k)=>n+churchPassed(k).length,0)+'/9)')+btn('meister:open','Proben der Kirche – Echo, Schutz, Wasserweihe, verborgene Schrift ('+MASTER_KEYS.church.reduce((n,k)=>n+trialPassed(k).length,0)+'/12)')+btn('name:open','Der wahre Name und das Rosenfenster ('+(trialPassed('exorzismus').length+trialPassed('fenster').length)+'/6)')+'</div>';
   if(q.section==='church')body+='<p class="small mute">Grundwissen zur freien Lektüre. Meisterschaftslehren bleiben bis zur Freigabe ihrer Voraussetzungen gesperrt.</p>';
   body+='<p>Wähle eine Lehre der Silbernen Lanze.</p><div class="opts">'+q.lessons.filter(l=>l.section===q.section).map(l=>'<button class="opt" data-a="lz" data-v="'+esc('disciplinae:lesson:'+l.id)+'"><span><b>'+esc(l.title)+'</b><br><span class="small mute">'+esc(l.subject)+(l.section==='practice'&&squirePracticeKnown(l.id)?' · Vermerkt':'')+'</span></span></button>').join('')+'</div>';
  }else{
   const l=q.lessons.find(l=>l.id===q.lesson);
   if(l.section!=='practice'){
-   body+='<h3>'+esc(l.title)+'</h3><p class="small mute">'+esc(l.subject)+'</p><p>'+esc(l.mentorText)+'</p>'+(l.objective?'<h3>Lernziel</h3><p>'+esc(l.objective)+'</p>':'')+'<h3>Aufgabe zum Nachdenken</h3><p>'+esc(l.exercise)+'</p>'+(l.rubric?'<details><summary>Hinweise zur Selbstkontrolle</summary><p>'+esc(l.rubric)+'</p></details>':'')+'<p class="small mute">Lesestudium ohne automatische Bewertung oder Lernfortschritt.</p><div class="row">'+(LESSON_GAME[l.id]?btn('spiel','Spiel zur Lehre: '+LESSON_GAME[l.id][2]):'')+btn('list','Zurück zur Lehrauswahl')+'</div>';
+   body+='<h3>'+esc(l.title)+'</h3><p class="small mute">'+esc(l.subject)+'</p><p>'+esc(l.mentorText).replace(/\n\n/g,'</p><p>')+'</p>'+(l.objective?'<h3>Lernziel</h3><p>'+esc(l.objective)+'</p>':'')+'<h3>Aufgabe zum Nachdenken</h3><p>'+esc(l.exercise)+'</p>'+(l.rubric?'<details><summary>Hinweise zur Selbstkontrolle</summary><p>'+esc(l.rubric)+'</p></details>':'')+(l.heute?'<h3>Außerhalb des Spiels</h3><p>'+esc(l.heute)+'</p><p class="small mute">Nachlesen: '+(l.quellen||[]).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.quelle)+'</a>').join(' · ')+'</p>':'')+'<p class="small mute">Lesestudium ohne automatische Bewertung oder Lernfortschritt.</p><div class="row">'+(LESSON_GAME[l.id]?btn('spiel','Spiel zur Lehre: '+LESSON_GAME[l.id][2]):'')+btn('list','Zurück zur Lehrauswahl')+'</div>';
   }else{
   const p=q.engine.project(l.id,q.seed),r=q.engine.evaluate(l.id,q.seed,q.answer);
   body+='<h3>'+esc(l.title)+'</h3><p>'+esc(l.mentorText)+'</p><p class="small">'+esc(l.exercise)+'</p><hr><h3>Praktische Übung</h3><p>'+esc(p.scenario)+'</p><p>Budget: <b>'+r.remaining+' / '+p.budget+'</b> · Ziele: '+r.completed+' / '+r.total+' · Variante '+(q.seed+1)+'</p><div class="opts">'+p.actions.map(a=>btn('pick:'+a.id,a.label+' · '+a.cost+' P',q.answer.includes(a.id))).join('')+'</div><h3>Handlungsfolge</h3><ol>'+q.answer.map(id=>'<li>'+esc(p.actions.find(a=>a.id===id).label)+'</li>').join('')+'</ol><div class="row">'+btn('undo','Rückgängig',!q.answer.length)+btn('reset','Neustart')+btn('next','Nächste Variante')+btn('check','Auswerten')+btn('record',squirePracticeKnown(l.id)?'Bereits vermerkt':'Übung vermerken',!r.passed||squirePracticeKnown(l.id))+'</div><p role="status" aria-live="polite">'+esc(q.feedback||'')+'</p><div class="row">'+(LESSON_GAME[l.id]?btn('spiel','Spiel zur Lehre: '+LESSON_GAME[l.id][2]):'')+btn('list','Zurück zur Lehrauswahl')+'</div>';
   }
  }
- modal(body+'</div><div class="row">'+close+'</div>');
+ const lies=q.lesson&&q.lessons.find(l=>l.id===q.lesson&&l.section!=='practice');
+ modal(body+'</div>'+(lies?'<div data-lehrort></div>':'')+'<div class="row">'+close+'</div>');
+ if(lies&&typeof lehrFeld==='function')lehrFeld($('#mbox').querySelector('[data-lehrort]'),{id:lies.id,titel:lies.title,lehrer:'der Lehrmeister',belege:(lies.quellen||[]).map(x=>({...x,text:lies.heute})),stoff:[lies.mentorText,lies.objective,lies.exercise,lies.rubric,lies.heute].filter(Boolean).join('\n')},lehrMerk(lies.id));
 }
 async function squirePracticeOpen(){
  if(!squirePracticeAllowed())return;
@@ -2453,10 +2462,13 @@ async function squirePracticeOpen(){
   const engine=exam.createPracticalExamEngine(),gate=access.createLearningAccess();
   if(!current())return;
   if(!gate.evaluate(H(),{tier:'foundation'},{prerequisitesMet:true}).ok||!Array.isArray(curriculum.lessons)||curriculum.lessons.length!==engine.ids.length||new Set(curriculum.lessons.map(l=>l.id)).size!==engine.ids.length||!curriculum.lessons.every(l=>engine.ids.includes(l.id)&&['title','subject','mentorText','exercise'].every(k=>typeof l[k]==='string')))throw Error('curriculum mismatch');
+  // The Liber Naturalis (decision 255) is optional: without its file the rest of the workshop still opens.
+  const natur=await fetch(new URL('data/liber-naturalis/lektionen.json',document.baseURI)).then(r=>r.ok?r.json():null).catch(()=>null);if(!current())return;
   const lesson=(l,section,subject,exercise)=>({id:l.id,section,title:l.title,subject,mentorText:l.mentorText,exercise,objective:l.objective||'',rubric:l.rubric||''});
   if(!Array.isArray(wild.lessons)||!Array.isArray(church.lessons)||!Array.isArray(philosophy.lessons)||!Array.isArray(philosophy.books))throw Error('reading catalog');
   const all=[...curriculum.lessons.map(l=>lesson(l,'practice',l.subject,l.exercise)),
    ...wild.lessons.map(l=>lesson(l,'wild',l.skill,l.exercise)),
+   ...(natur?.lessons||[]).map(l=>({...lesson(l,'naturalis',l.fach,l.exercise),heute:l.heute,quellen:l.quellen})),
    ...church.lessons.filter(l=>l.proposedTier==='Grundwissen').map(l=>lesson(l,'church',l.subject,l.exercise)),
    ...philosophy.lessons.map(l=>{const book=philosophy.books.find(b=>b.virtue===l.virtue&&b.lessonIds.includes(l.id));if(!book)throw Error('folio link');return lesson(l,'philosophy',book.title,l.question);})];
   if(new Set(all.map(l=>l.id)).size!==all.length||!all.every(l=>['id','title','subject','mentorText','exercise','objective','rubric'].every(k=>typeof l[k]==='string')))throw Error('reading catalog mismatch');
@@ -2488,7 +2500,7 @@ function squirePracticeAction(v){
  if($('#mbox').querySelector('[data-squire-oculus]'))return;
  if(op==='list'){q.lesson=null;q.answer=[];q.feedback='';}
  else if(op.startsWith('section:')){
-  const section=op.slice(8);if(!['practice','wild','church','philosophy'].includes(section))return;q.section=section;q.lesson=null;q.answer=[];q.feedback='';
+  const section=op.slice(8);if(!['practice','wild','naturalis','church','philosophy'].includes(section))return;q.section=section;q.lesson=null;q.answer=[];q.feedback='';
  }else if(op.startsWith('lesson:')){
   const id=op.slice(7);if(!q.lessons.some(l=>l.id===id&&l.section===q.section))return;q.lesson=id;q.seed=0;q.answer=[];q.feedback='';
  }else{

@@ -3186,7 +3186,7 @@ Tests: `npc-gruppe-j.cjs`, `npc-gegner-browser.cjs`.
 
 Die Kernideen sind vom Autor freigegeben, die Regeln und alle vierundvierzig Varianten stehen in `integration/npc-encounter/group-k/CLAUDE_START.md`. Untote und Konstrukte des Spielleiters bekommen damit erstmals eigene Profile; ein „Untoter Ritter“ bleibt wie bisher.
 
-Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; die Preise des Pakts; Knochenhaufen 20 %, Wiederkehr 50 und 60 %; Geister nehmen körperlos ein Viertel Waffenschaden; Schleime teilen sich höchstens zweimal. Gerufene Ratten, Spinnlinge und Brocken geben weder Erfahrung noch Beute.
+Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; die Preise des Pakts; Knochenhaufen 20 %, Wiederkehr 50 und 60 %; Geister nehmen körperlos ein Viertel Waffenschaden; Schleime teilen sich höchstens zweimal. Gerufene Brocken geben weder Erfahrung noch Beute, Ratten und Spinnlinge je 1 EP (siehe 253).
 
 Tests: `npc-gruppe-k.cjs`, `npc-gegner-browser.cjs`.
 
@@ -3207,7 +3207,7 @@ Tests: `npc-gruppe-k.cjs`, `npc-gegner-browser.cjs`.
 - **Unterwegs** gibt es weder Händler noch Unterricht, Aushang oder Duellsaal. Oben steht das Reiseziel, dazu ein Knopf „Heimreise“.
 - Die Wendepunkte „Seereise“ und „Niewinter“ zählen nur noch auf der Reise. Fehlt der Stein, schickt die Geschichte den Helden zuerst zur Rektorin.
 
-Selbst festgelegt (bitte prüfen): Transporte Schiff, Kutsche, Pferd, Luftschiff und Portal mit 8, 8, 6, 4 und 0 Stunden je Weg; Rückkehr am Hafen, im Steinbezirk, auf dem Kronhügel, im Messingviertel oder im Arkanum. Ein Stein gilt für eine Reise hin und zurück und bleibt danach als Andenken.
+Selbst festgelegt (bitte prüfen): Transporte Schiff, Kutsche, Pferd, Luftschiff und Portal mit 8, 8, 6, 4 und 0 Stunden je Weg (Portal erst im zweiten Band, siehe 253); Rückkehr am Hafen, im Steinbezirk, auf dem Kronhügel, im Messingviertel oder im Arkanum. Ein Stein gilt für eine Reise hin und zurück und bleibt danach als Andenken.
 
 Test: `siegelsteine-browser.cjs`.
 
@@ -3346,6 +3346,43 @@ Test: `schluss-browser.cjs`.
 
 Tests: `npc-gruppe-k.cjs`, `magier-lauf-browser.cjs`.
 
+## 253 · Portal noch im Bau, 1 EP für gerufene Tiere (31.12.2026, Autor 15:04)
+
+- **Portal:** „Portal wird es erst im zweiten Abenteuer geben in dieser Geschichte ist das portal nicht fertig“. Rektorin und König stellen im ersten Band keinen Siegelstein für das Portal aus, und der Erzähler weiß, dass es noch gebaut wird. Nach dem Ende der Hauptgeschichte (`hauptFertig`) steht es offen. Ein schon ausgestellter Portalstein gilt bis dahin für das Luftschiff. Die übrigen Reisezeiten bleiben (Schiff und Kutsche 8, Pferd 6, Luftschiff 4 Stunden je Weg).
+- **Gerufene Tiere:** „die gerufenen Ratten und Spinnlinge geben 1ep aber keine Beute“. Das gilt, wenn der Held sie erschlägt; wer sich verkriecht, zählt nicht. Andere Gerufene geben weiterhin nichts.
+- **Bestätigt (je „ja“):** Ein Siegelstein gilt für eine Reise hin und zurück und bleibt als Andenken. Ein entkommener Spion schlägt drei Tage lang im selben Bezirk Alarm, ein Gegner kommt dazu. Der Erzfeind kehrt zu 15 % zurück, ab Stufe 3, höchstens dreimal.
+
+Selbst festgelegt (bitte prüfen): „zweites Abenteuer“ heißt ab dem Ende der Hauptgeschichte; alte Portalsteine werden zum Luftschiff.
+
+Tests: `siegelsteine-browser.cjs`, `npc-gruppe-k.cjs`, `magier-lauf-browser.cjs`.
+
+## 254 · Den Lehrmeister fragen (31.12.2026, Autor 15:49: „#234 und #231 angehen“)
+
+Neubau des Entwurfs #234 auf dem heutigen Stand. Unter jeder Vorlesung der Magier und jeder Leselektion im Liber Disciplinae steht „Frag …“: freie Frage oder zwei Vorschläge, Antwort in der Stimme des Lehrers.
+
+- Grundlage ist nur der Lehrtext der Lektion, bei 15 Lektionen dazu geprüfte Belege mit Link. Deckt der Text die Frage nicht, sagt der Lehrer das.
+- Keine Spielzeit, keine EP, kein Eintrag im Spielstand. In Übungen und Prüfungen gibt es das Feld nicht.
+- Eine Frage im Freitext („Was macht Funke?“) wirkt den genannten Zauber nicht mehr, sondern geht an den Erzähler.
+
+Test: `lehrfragen-browser.cjs`.
+
+## 255 · Liber Naturalis, erstes Paket (31.12.2026, Autor 15:49: „#234 und #231 angehen“)
+
+Aus dem Lehrplan #231 (104 Lektionen, eine geschrieben) sind acht Lektionen spielbar, als eigener Bereich im Liber Disciplinae: Reiseplanung, Kompass, Gewitter, Fichte und Tanne, Laub und Humus, Bärlauch und seine Doppelgänger, Pilzberatung, Unterkühlung.
+
+- Jede hat einen Vortrag, eine Aufgabe mit Selbstkontrolle, einen Hinweis für die Welt außerhalb des Spiels und Quellen. Fragen an den Lehrmeister (254) gehen auch hier.
+- Keine EP, keine Freischaltung. Die zehn vorhandenen Lektionen der Überlebenskunde bleiben, doppelte Themen (Spuren, Revier, Wasser, Lager) wurden ausgelassen.
+
+Test: `lehrfragen-browser.cjs`.
+
+## 258 · Schleier-Schnitt: Rückansichten für alle drei Heldinnen (31.12.2026, Autor 17:05: „Das sind die rückansichten der Samtschleier Rüstungen für alle 3 weiblichen modelle“)
+
+- 57 Bilder des Autors: jede der 19 Zauberschulen hat im Schleier-Schnitt jetzt auch eine Rückseite, für die rothaarige, die brünette und die blonde Heldin. Gedreht wird mit dem vorhandenen Knopf an der Figur.
+- Verteilt nach dem Gewand der Vorderseite, nicht nach dem Dateinamen (`RUECKEN` in `tools/figuren/schleier.py`).
+- Regeln wie in 177: nur im Erwachsenenmodus und nur, wenn die Robe im Schleier-Schnitt gezeigt wird.
+
+Test: `schleier-w3-assets.cjs`, `schneiderin-browser.cjs`.
+
 ## 250 · Gossenkind: Akt 2 länger, Akt 3 ab Stufe 8, Bande beginnt mit Beziehung 20 (31.12.2026, Autor 13:35: „1 ja 2. Ja mit 20 pkt“)
 
 Im Testlauf war das Gossenkind nach Akt 2 erst Stufe 4, die meisten Nebengeschichten ruhten dann bis Stufe 10.
@@ -3365,3 +3402,33 @@ Test: `magier-lauf-browser.cjs`, Abschnitte 7 und 14.
 Selbst festgelegt (bitte prüfen): In den ersten zwei Abschnitten des Endkampfs läuft das Menüthema. Im Menü gibt es den Knopf „Musik an/aus“; wer im Spiel stumm schaltet, hört auch im Menü nichts. Das Spiel zeigt die Titel nur als „Valcrest“ und „Finale“, weil die echten Titel verraten, dass der Dreizehnte mit der Zeit zu tun hat.
 
 Tests: `musik-zuordnung.cjs`, `musik-wechsel-browser.cjs`.
+
+## 252 · 35 EP für verlangte Proben (31.12.2026, Autor 14:57: „Wir sollten 35ep vergeben wenn man eine durch den dm erzwungene probe gemacht hat“)
+
+- Verlangt der Dungeonmaster eine Probe („Probe nötig“, W20 würfeln), gibt sie fest 35 EP, gelungen oder misslungen. Gutgeschrieben wird mit der Antwort des Erzählers, genau einmal, auch wenn er ausfällt und man es erneut versucht.
+- Proben, die an einer Auswahl hängen, geben diese EP nicht: Die wählt der Spieler selbst (so gelesen, bitte prüfen).
+
+Code: `EP_PROBE` (`03-fortschritt-welt.js`). Test: `magier-lauf-browser.cjs`, Abschnitt 15.
+
+## 256 · „Wer kommt mit?“ vor dem Portal, Musik für Aufbruch und Epilog (31.12.2026, Autor 16:05 zum Vorschlag „ab 30 Punkten“ und „Wer kommt mit?“: „1 Nein 2. Ja und dann wird The last Echo Ascension gespielt. The requiem musik soll im Epilog gespielt werden“)
+
+- **Freunde** helfen im Endkampf weiter ab Beziehung 40, nicht ab 30.
+- **„Wer kommt mit?“:** Vor dem Gang durch das Portal (ab Stufe 18) wählt der Spieler bis zu drei Gefährten und sieht, was jeder kann. Danach erzählt der Dungeonmaster die Nacht vor dem Aufbruch. Erst nach der Wahl zählt der Wendepunkt „Durch das Portal in die Leere“. Allein gehen ist möglich. Genau die Gewählten helfen gegen das Gefäß.
+- **„The Last Echo – Ascension“** (`audio/aufbruch.mp3`) läuft ab dieser Szene, auf der anderen Seite und im Endkampf bis zum letzten Abschnitt. Dort bleibt das Finale (Entscheidung 251).
+- **„The Last Echo – Requiem“** (`audio/nachklang.mp3`) läuft im letzten Kapitel, auch beim Nachlesen in der Chronik.
+
+Selbst festgelegt (bitte prüfen): In den ersten zwei Abschnitten des Endkampfs läuft „Ascension“ statt des Menüthemas. „Requiem“ läuft nur am Ende des zweiten Bandes, nicht nach dem ersten. Gefährten sterben in der Leere nicht. Im Spiel heißen die Lieder „Aufbruch“ und „Nachklang“. Größe wie bei 251: 72 statt 182 kbit/s, zusammen 5,8 statt 16,6 MB.
+
+Tests: `schluss-browser.cjs` (Abschnitt 9), `musik-zuordnung.cjs`, `musik-wechsel-browser.cjs`.
+
+## 257 · Der erste Band heißt „Chronicles of Time“ und umfasst Akt 1 bis 4 (31.12.2026, Autor 16:33: „Der erste Band ist Akt 1 bis 4 er wird Chronicles of Time heißen, der zweite Band kommt vll später als chronicles of unity“)
+
+- **Band 1:** Akt 1 bis 4. „Das Portal unter Valcrest“ ist Akt 4 und hat zwei Teile. Band 2, „Chronicles of Unity“, kommt vielleicht später und ist nirgends eingebaut.
+- **Namen im Spiel:** nach dem Bürgerkrieg „Ende des dritten Akts“, nach dem Portal „Ende des ersten Bandes“ mit dem Titel „Chronicles of Time“. In der Chronik steht „Akt 4, Teil 1“ statt wieder „Akt 1“.
+- **Epilog:** Er kennt jetzt alle vier Akte und alle drei Ausgänge: besiegt, zum Loslassen überredet, verbannt (Autor 16:28: „wenn die zeit besiegt überedet oder alles ein ende gefunden hat“). Beim Überreden hieß es vorher trotzdem, das Gefäß sei gefallen. „Requiem“ läuft bei jedem Ausgang.
+
+Selbst festgelegt (bitte prüfen): Der Bandtitel steht nur auf der letzten Seite, weil er etwas verrät; der Dungeonmaster nennt ihn nicht.
+
+Frühere Einträge, die mit „zweitem Band“ das Portal meinen (247, 248), sind damit überholt.
+
+Test: `schluss-browser.cjs`, Abschnitt 10.
