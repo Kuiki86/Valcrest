@@ -17,7 +17,7 @@ Im Spiel `data/app/04v-bosse-eins.js` (Technik, Eisenbart, Kurbelkopf, Gorrak, S
 - **Schalter und Seile:** Am Rand des Felds, Knopf unter Taktik, wenn man daraufsteht. Mech und Kern (Intelligenz oder Geschick) verlieren beim Gelingen ihren Zug. Mech: Hebel = steht fest, Hiebe halb. Druckventil = keine Kanone, kein Überdruck. Stromkreis = 25 % mehr Schaden statt Panzer. Kern: Jedes ausgeschaltete System macht die übrigen 12 % stärker, den Energiestoß aber 20 % schwächer.
 - **Häuser:** Corvus (Morvaine) kündigt zwei Hiebe an, einer ist echt, 2W10; der Blick darauf ist eine Weisheitsprobe und kostet keine Runde. Hedda (Ashgrove) hat eine Lanze mit Reichweite zwei, 3W6. Balthas (Drakemoor) holt zwei Söldner; auszahlen kostet 120 Kupfer je Stufe. Odilia (Vell) kämpft mit Gift und Blendpulver. Der Name erreicht den Spielleiter erst, wenn das Haus in der Geschichte enthüllt ist.
 - **Was die Geschichte schon erledigt hat:** Der Spielleiter trägt es in `erledigt` ein: `leibwache`, `netz` beim Rattenkönig, `rinnen`, `wurzeln`, `schild` beim Kern. Diese Teile fehlen im Kampf. Ist der Kern ganz entkoppelt, streicht das Spiel den Kampf.
-- **Platzhalterbilder** (`BOSS_BILD`): der Professor zu Fuß und der Kern. Alle anderen Bosse haben seit dem 31.12.2026 ihr Bild vom Autor. Ein eigenes Bild `img/gegner_<name>.webp` geht automatisch vor.
+- **Bilder** (`BOSS_BILD`): Alle Bosse haben seit dem 31.12.2026 ihr Bild vom Autor. Ein eigenes Bild `img/gegner_<name>.webp` geht automatisch vor.
 
 ## Gemessen (30.12.2026, je 120 Kämpfe, Testheld nur mit Langschwert)
 

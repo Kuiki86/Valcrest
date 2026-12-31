@@ -9,5 +9,5 @@
 **Selbst festgelegt (bitte prüfen):** alle Zahlen und Texte; Gefolge halbe Stufe und halber Schaden; Professor steigt auch nach einem vernichtenden Treffer aus.
 
 **Offen:**
-- [ ] Eigene Bilder für den Kern und den Professor zu Fuß (bis dahin Platzhalter)
+- [x] Eigene Bilder für den Kern und den Professor zu Fuß
 - [x] Paket 2 nach der Auswahl des Autors bauen

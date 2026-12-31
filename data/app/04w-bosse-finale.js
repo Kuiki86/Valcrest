@@ -8,8 +8,8 @@ Object.assign(BOSSDEF,{
  kern:{n:'Kern der Anlage',rx:/\bkern der anlage/i,needBoss:1,el:'arkan'}});
 const BOSS_ERLEDIGT={ratten:['leibwache','netz'],kern:['rinnen','wurzeln','schild']};
 const bossErledigt=(e,k)=>(e.erledigt||[]).includes(k);
-/* Bilder der Bosse; die übrigen sind Platzhalter, bis das Bild des Autors da ist (Bildauftrag 31.12.2026). */
-const BOSS_BILD=[[/rattenkönig/i,'img/gegner_der-rattenkoenig.webp'],[/corvus/i,'img/gegner_corvus-morvaine.webp'],[/hedda/i,'img/gegner_hedda-ashgrove.webp'],[/balthas/i,'img/gegner_balthas-drakemoor.webp'],[/odilia/i,'img/gegner_odilia-vell.webp'],[/kern der anlage/i,'img/npc/052/geraet_spule.webp'],[/ignaz kurbelkopf/i,'img/npc/052/geschuetzbauer_m1.webp']];
+/* Bilder der Bosse vom Autor (Bildauftrag 31.12.2026). */
+const BOSS_BILD=[[/rattenkönig/i,'img/gegner_der-rattenkoenig.webp'],[/corvus/i,'img/gegner_corvus-morvaine.webp'],[/hedda/i,'img/gegner_hedda-ashgrove.webp'],[/balthas/i,'img/gegner_balthas-drakemoor.webp'],[/odilia/i,'img/gegner_odilia-vell.webp'],[/kern der anlage/i,'img/gegner_kern-der-anlage.webp'],[/ignaz kurbelkopf/i,'img/gegner_professor-ignaz-kurbelkopf.webp']];
 const bossBild=e=>e.bossBild||(bossNeu(e)?imgUrl('gegner_'+slug(e.name))||BOSS_BILD.find(([rx])=>rx.test(e.name))?.[1]||null:null);
 /* Ein vollständig entkoppelter Kern ist kein Gegner mehr. */
 function bossListe(l){return Array.isArray(l)?l.filter(x=>!(x?.tier==='boss'&&BOSSDEF.kern.rx.test(String(x.name||''))&&BOSS_ERLEDIGT.kern.every(k=>Array.isArray(x.erledigt)&&x.erledigt.includes(k)))):l}
