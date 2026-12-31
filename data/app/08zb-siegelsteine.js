@@ -9,7 +9,7 @@ const SIEGEL={
  st:{offen:'Bereit zum Aufbruch',unterwegs:'Im Einsatz',benutzt:'Benutzt, als Andenken behalten'}};
 /* „fern“ ist kein Stadtteil: DIST[S.loc] funktioniert überall, Listen der Stadtteile (Karte, Aushang) sehen ihn nicht. */
 Object.defineProperty(DIST,'fern',{enumerable:false,value:{get n(){const r=S?.reise;return!r?'Auf Reisen':r.da?r.ziel:'Unterwegs nach '+r.ziel},d:'Außerhalb der Stadt',shop:null}});
-/* Das Portal im Arkanum ist im ersten Band noch im Bau (Entscheidung 251). Ein früher ausgestellter Portalstein gilt bis dahin für das Luftschiff. */
+/* Das Portal im Arkanum ist im ersten Band noch im Bau (Entscheidung 253). Ein früher ausgestellter Portalstein gilt bis dahin für das Luftschiff. */
 const siegelFrei=k=>k!=='Portal'||typeof hauptFertig==='function'&&hauptFertig(),siegelWege=()=>Object.keys(SIEGEL.tr).filter(siegelFrei);
 const questDinge=()=>S.dinge??=[],steineOffen=()=>questDinge().filter(x=>x.art==='stein'&&x.st==='offen').map(x=>{if(!siegelFrei(x.tr))x.tr='Luftschiff';return x});
 /* Ein Name, ein Gegenstand: Nochmal gemeldet ändert nur Text oder Verbleib. */

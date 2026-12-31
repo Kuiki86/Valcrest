@@ -3,7 +3,7 @@
 const EPW={gegner:.05,duell:.03,quest:.12,neben:.25,ereignis:.2,auftrag:.1,wende:.1,turnier:.15,etappe:.02};
 const epTeil=(p,L=H().level)=>Math.round(xpNeed(Math.max(1,L))*p);
 const epGegner=e=>Math.round(Math.max(15+e.L*5,epTeil(EPW.gegner,Math.min(e.L,H().level+2)))*({normal:1,elite:4,boss:7}[e.tier]||1));
-/* Gerufene Ratten und Spinnlinge: je 1 EP, wenn der Held sie erschlägt, nie Beute (Entscheidung 251). */
+/* Gerufene Ratten und Spinnlinge: je 1 EP, wenn der Held sie erschlägt, nie Beute (Entscheidung 253). */
 const epGerufen=c=>(c?.en||[]).filter(e=>e.summon&&e.epEins&&e.hp<=0&&!e.fled).length;
 const epDuell=(win,sieg=20,sonst=8)=>win?Math.max(sieg,epTeil(EPW.duell)):Math.max(sonst,epTeil(EPW.duell/3));
 const RX_EV_OHNE=/^(zu_spaet|gescheitert|verpasst|geflohen|abgelehnt|entkommen|durchbruch|abgebrochen)$/;
@@ -1963,7 +1963,7 @@ function vcFolioMount(q){
   const raw=Math.max(0,Math.min(layout.pages.length-1,target)),newIndex=step===2?raw-raw%2:raw;
   if(newIndex===index){if(anchor)q.folioAnchor=anchor;return}
   const forward=newIndex>index;
-  if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(animate&&stage.dataset.mode!=='wide'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    // In portrait the visible leaf is LEFT of the spine. Forward turns
    // bring the incoming leaf from the hidden right half to that left half.
    // Landscape turns start on the right and finish on the left; reverse
@@ -2012,24 +2012,28 @@ function vcFolioMount(q){
   const rw=Math.floor(useVisual?Math.min(iw,vv.width):iw),rh=Math.floor(useVisual?Math.min(ih,vv.height):ih);
   root.style.width=rw+'px';root.style.height=rh+'px';
   root.style.right='auto';root.style.bottom='auto';
-  step=landscape?2:1;
-  stage.dataset.mode=landscape?'spread':'single';
+  // A phone held sideways leaves less than 100 pixels per page of an open book: there one wide sheet lies on the table.
+  const breit=landscape&&rh<500,doppelt=landscape&&!breit;
+  step=doppelt?2:1;
+  stage.dataset.mode=breit?'wide':doppelt?'spread':'single';
   // Display the original artwork 25% taller at a given width. Safe rectangles
   // remain fractional, so the text grows with the frame. Fit the viewport.
-  const ratio=skin.aspect/1.25/(landscape?1:2),width=Math.floor(Math.min(holder.clientWidth,holder.clientHeight*ratio)),height=Math.floor(width/ratio);
-  const sig=[landscape,width,height].join(':');
+  const ratio=skin.aspect/1.25/(doppelt?1:2),width=breit?Math.min(holder.clientWidth,680):Math.floor(Math.min(holder.clientWidth,holder.clientHeight*ratio)),height=breit?holder.clientHeight:Math.floor(width/ratio);
+  const sig=[stage.dataset.mode,width,height].join(':');
   if(sig===signature&&layout){root.dataset.folioSize=root.clientWidth+'x'+root.clientHeight;return}
   if(width<190||height<150){delete root.dataset.folioLayout;delete root.dataset.folioReady;root.style.cssText='';layout=null;signature='';return}
   const previous=q.folioAnchor;
   stage.style.width=width+'px';stage.style.height=height+'px';
   stage.style.setProperty('--folio-image','url("'+skin.image+'")');
-  stage.style.setProperty('--folio-left',String(skin.left*(landscape?1:2)*100)+'%');
+  stage.style.setProperty('--folio-left',breit?'6%':String(skin.left*(doppelt?1:2)*100)+'%');
   stage.style.setProperty('--folio-right',String(skin.right*100)+'%');
-  stage.style.setProperty('--folio-width',String(skin.width*(landscape?1:2)*100)+'%');
-  stage.style.setProperty('--folio-top',String(skin.top*100)+'%');
-  stage.style.setProperty('--folio-height',String(skin.height*100)+'%');
+  stage.style.setProperty('--folio-width',breit?'88%':String(skin.width*(doppelt?1:2)*100)+'%');
+  stage.style.setProperty('--folio-top',breit?'5%':String(skin.top*100)+'%');
+  stage.style.setProperty('--folio-height',breit?'92%':String(skin.height*100)+'%');
+  // The wide sheet shows only the clean paper from the middle of this book's left page.
+  stage.style.setProperty('--folio-blatt',(100/skin.width)+'% '+(100/skin.height)+'%');stage.style.setProperty('--folio-blatt-ort',(100*skin.left/(1-skin.width))+'% '+(100*skin.top/(1-skin.height))+'%');
   stage.style.setProperty('--folio-fade',String(skin.fade*100)+'%');
-  stage.style.setProperty('--folio-font',Math.max(14,Math.min(20,width*skin.width*(landscape?1:2)/17))+'px');
+  stage.style.setProperty('--folio-font',breit?'16px':Math.max(14,Math.min(20,width*skin.width*(doppelt?1:2)/17))+'px');
   // The moving sheet is the page of this very book: half of the spread, cut along its page edge.
   stage.style.setProperty('--folio-page-left',vcFolioPagePath(skin,'left'));
   stage.style.setProperty('--folio-page-right',vcFolioPagePath(skin,'right'));

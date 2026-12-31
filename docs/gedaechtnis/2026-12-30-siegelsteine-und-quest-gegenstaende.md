@@ -8,7 +8,7 @@
 
 **Nebenbei behoben (80 Züge mit Tarin):** Nach dem Tod wurde nicht mehr gespeichert, weil `respawn` die Revision zurückdrehte; sie läuft jetzt nie zurück. Im Todesfenster neu geladen: Das Fenster kommt wieder (`case 'continue'`). Test: `rc11-edgecases-browser`.
 
-**Vom Autor bestätigt (251):** Reisezeiten, ein Stein je Reise. Das Portal gibt es erst nach dem ersten Band.
+**Vom Autor bestätigt (253):** Reisezeiten, ein Stein je Reise. Das Portal gibt es erst nach dem ersten Band.
 
 **Selbst festgelegt (bitte prüfen):** Rückkehrorte, Überfälle unterwegs wie in Hafen, Gosse und Tiefe höchstens einmal am Tag.
 

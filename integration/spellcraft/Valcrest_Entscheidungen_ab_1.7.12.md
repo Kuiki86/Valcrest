@@ -3186,7 +3186,7 @@ Tests: `npc-gruppe-j.cjs`, `npc-gegner-browser.cjs`.
 
 Die Kernideen sind vom Autor freigegeben, die Regeln und alle vierundvierzig Varianten stehen in `integration/npc-encounter/group-k/CLAUDE_START.md`. Untote und Konstrukte des Spielleiters bekommen damit erstmals eigene Profile; ein „Untoter Ritter“ bleibt wie bisher.
 
-Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; die Preise des Pakts; Knochenhaufen 20 %, Wiederkehr 50 und 60 %; Geister nehmen körperlos ein Viertel Waffenschaden; Schleime teilen sich höchstens zweimal. Gerufene Brocken geben weder Erfahrung noch Beute, Ratten und Spinnlinge je 1 EP (siehe 251).
+Selbst festgelegt (bitte prüfen): alle Grundwerte und Anteile; die Preise des Pakts; Knochenhaufen 20 %, Wiederkehr 50 und 60 %; Geister nehmen körperlos ein Viertel Waffenschaden; Schleime teilen sich höchstens zweimal. Gerufene Brocken geben weder Erfahrung noch Beute, Ratten und Spinnlinge je 1 EP (siehe 253).
 
 Tests: `npc-gruppe-k.cjs`, `npc-gegner-browser.cjs`.
 
@@ -3207,7 +3207,7 @@ Tests: `npc-gruppe-k.cjs`, `npc-gegner-browser.cjs`.
 - **Unterwegs** gibt es weder Händler noch Unterricht, Aushang oder Duellsaal. Oben steht das Reiseziel, dazu ein Knopf „Heimreise“.
 - Die Wendepunkte „Seereise“ und „Niewinter“ zählen nur noch auf der Reise. Fehlt der Stein, schickt die Geschichte den Helden zuerst zur Rektorin.
 
-Selbst festgelegt (bitte prüfen): Transporte Schiff, Kutsche, Pferd, Luftschiff und Portal mit 8, 8, 6, 4 und 0 Stunden je Weg (Portal erst im zweiten Band, siehe 251); Rückkehr am Hafen, im Steinbezirk, auf dem Kronhügel, im Messingviertel oder im Arkanum. Ein Stein gilt für eine Reise hin und zurück und bleibt danach als Andenken.
+Selbst festgelegt (bitte prüfen): Transporte Schiff, Kutsche, Pferd, Luftschiff und Portal mit 8, 8, 6, 4 und 0 Stunden je Weg (Portal erst im zweiten Band, siehe 253); Rückkehr am Hafen, im Steinbezirk, auf dem Kronhügel, im Messingviertel oder im Arkanum. Ein Stein gilt für eine Reise hin und zurück und bleibt danach als Andenken.
 
 Test: `siegelsteine-browser.cjs`.
 
@@ -3356,7 +3356,17 @@ Im Testlauf war das Gossenkind nach Akt 2 erst Stufe 4, die meisten Nebengeschic
 
 Test: `magier-lauf-browser.cjs`, Abschnitte 7 und 14.
 
-## 251 · Portal noch im Bau, 1 EP für gerufene Tiere (31.12.2026, Autor 15:04)
+## 251 · Menümusik und Finale im Endkampf (31.12.2026, Autor 15:00: „Time ereases everything sollte im menü spielen final time rease sollte die Musik in der letzten stufe des Kampfes gegen das gefäß des 13. Die standard boss battlenusik darf nicht spielen“)
+
+- **Menü:** „Time Erases Everything“ läuft auf dem Titelbildschirm und beim Erstellen des Helden (`audio/valcrest_thema.mp3`).
+- **Gefäß des Dreizehnten:** Im letzten Abschnitt läuft „Finale – Time Erases“ (`audio/finale.mp3`). Die Bossmusik der Herkunft spielt in diesem Kampf nie.
+- **Größe** („noch kleiner kriegen?“): 72 statt 182 kbit/s, zusammen 7,0 statt 17,4 MB, volle Länge.
+
+Selbst festgelegt (bitte prüfen): In den ersten zwei Abschnitten des Endkampfs läuft das Menüthema. Im Menü gibt es den Knopf „Musik an/aus“; wer im Spiel stumm schaltet, hört auch im Menü nichts. Das Spiel zeigt die Titel nur als „Valcrest“ und „Finale“, weil die echten Titel verraten, dass der Dreizehnte mit der Zeit zu tun hat.
+
+Tests: `musik-zuordnung.cjs`, `musik-wechsel-browser.cjs`.
+
+## 253 · Portal noch im Bau, 1 EP für gerufene Tiere (31.12.2026, Autor 15:04)
 
 - **Portal:** „Portal wird es erst im zweiten Abenteuer geben in dieser Geschichte ist das portal nicht fertig“. Rektorin und König stellen im ersten Band keinen Siegelstein für das Portal aus, und der Erzähler weiß, dass es noch gebaut wird. Nach dem Ende der Hauptgeschichte (`hauptFertig`) steht es offen. Ein schon ausgestellter Portalstein gilt bis dahin für das Luftschiff. Die übrigen Reisezeiten bleiben (Schiff und Kutsche 8, Pferd 6, Luftschiff 4 Stunden je Weg).
 - **Gerufene Tiere:** „die gerufenen Ratten und Spinnlinge geben 1ep aber keine Beute“. Das gilt, wenn der Held sie erschlägt; wer sich verkriecht, zählt nicht. Andere Gerufene geben weiterhin nichts.
