@@ -35,6 +35,23 @@
 
 **E Beute.** Seine eigene Waffe fällt sicher (Güte 1, ab S 8 Güte 2, ab S 12 zu 20 % Güte 3). Wer keine hat, lässt etwas anderes zurück. Wer der Meistertechnik in gewonnenen Kämpfen insgesamt dreimal ausgewichen ist, beherrscht sie selbst (Techniken im Heldenbogen, Pause fünf Runden).
 
+**Artefakt und Echo** (Autor, 09:37: „Elite Gegner haben 3% chance auf artefakt und 10% auf zufälliges echo was zum ort oder gegnertyp pass“). Gilt für jeden besiegten oder gefassten Elitegegner, auch aus dem Bestiarium.
+- 3 %: eines der 15 frei findbaren Artefakte, das der Held noch nicht hat. Questgegenstände und die einzigartigen Artefakte bleiben ihren Fundorten vorbehalten.
+- 10 %: ein Echo, das er noch nicht kennt, zur Hälfte nach dem Gegner (Element, Waffenart, Meistertechnik), zur Hälfte nach dem Ort. Keine Legenden; die bleiben Bossen. Ersetzt bei Elitegegnern die alte Chance auf ihre Signatur (3 % und mehr mit Weisheit) und auf das Familien-Echo (3 %). Gegenstände, die die Echo-Chance erhöhen, wirken weiter.
+
+| Ort | Echos zu |
+|---|---|
+| Kronhügel | Klingen, Schild, Etikette, Überzeugen |
+| Arkanum | Arkan, Magie, Arkanes Wissen |
+| Gildenring | Glück, Überzeugen, Nachforschung |
+| Messingviertel | Blitz, Feuerwaffen |
+| Hafen | Wind, Frost, Akrobatik |
+| Gosse | Glück, Gassenwissen, Heimlichkeit, Täuschung |
+| Tiefe | Schatten, Erde, Leere |
+| Hainmauer | Natur, Tierkunde, Überleben |
+| Steinbezirk | Schutz, Geschichte, Einschüchtern |
+| Kirchenbezirk | Licht, Leben, Religion, Medizin |
+
 ## Gemessen (alle Varianten je fünf Kämpfe, Testheld nur mit Langschwert)
 
 | Stufe | ignoriert alles | achtet | gerüstet | früher (alt), gerüstet |

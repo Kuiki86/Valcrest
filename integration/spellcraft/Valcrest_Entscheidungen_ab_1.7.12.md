@@ -3260,6 +3260,8 @@ Tests: `boss-paket-drei.cjs`, `npc-gegner-browser.cjs`.
 ## 246 · Elitegegner: Meistertechnik, Merkmal, Anführer, Erzfeind, Beute (31.12.2026, Autor 08:46)
 „Wie dein vorschlag“: Meistertechnik, Merkmal und besondere Beute für alle, Anführer nur für Gruppen, Erzfeind nur für Menschen und selten. Dazu Ausrüstung und Fähigkeiten der eigenen Familie und ein Wechsel bei halbem Leben. Ersetzt für Elitegegner des Spielleiters den zufälligen Wuchtschlag. Regeln und Messwerte in `integration/npc-encounter/ELITE.md`.
 
-Selbst festgelegt (bitte prüfen): alle Zahlen und Texte; zehn Techniken und neun Merkmale; Erzfeind zu 15 %, ab Stufe 3, höchstens drei Rückkehren; dreimal ausweichen, um die Technik zu lernen.
+Nachtrag, Autor 09:37: „Elite Gegner haben 3% chance auf artefakt und 10% auf zufälliges echo was zum ort oder gegnertyp pass“. Das ersetzt bei Elitegegnern die alten Echo-Chancen.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen und Texte; zehn Techniken und neun Merkmale; Erzfeind zu 15 %, ab Stufe 3, höchstens drei Rückkehren; dreimal ausweichen, um die Technik zu lernen; welche Echos zu welchem Ort gehören; keine legendären Echos und keine Questartefakte bei Elitegegnern.
 
 Tests: `elite-gegner.cjs`, `techniken-browser.cjs`, `npc-gegner-browser.cjs`.
