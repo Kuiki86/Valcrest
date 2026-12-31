@@ -39,6 +39,9 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',out='test-
  // 5b: in die Flucht geschlagen zählt halb
  const fl=await p.evaluate(async()=>{const f=async flieht=>{neu();S.combat=null;startCombat([{name:'Riesenratte',tier:'elite',element:'phys',level:1}]);const x=H().xp,e=S.combat.en[0],w=epGegner(e);e.hp=0;if(flieht)e.fled=1;endCheck();await fertig();return[H().xp-x,w,S.log.filter(l=>l.who==='sys'&&/Sieg|entkommen|flieht|geflohen|Flucht/.test(l.text)).pop().text]};return[await f(false),await f(true)]});
  A.equal(fl[0][0],fl[0][1]);A.equal(fl[1][0],Math.round(fl[1][1]/2));A.match(fl[1][2],/entkommen|flieht|geflohen|Flucht/);
+ // 5c: eine gerufene Ratte gibt 1 EP und keine Beute
+ const ra=await p.evaluate(async()=>{const f=async n=>{neu();S.combat=null;const z=Math.random;startCombat([{name:'Riesenratte',tier:'normal',element:'phys',level:1}]);const e=S.combat.en[0];for(let i=0;i<n;i++)S.combat.en.push({...e,id:'gerufen'+i,name:'Ratte',summon:1,epEins:1,hp:0});e.hp=0;const x=H().xp;Math.random=()=>.3;endCheck();Math.random=z;await fertig();return[H().xp-x,S.log.filter(l=>l.who==='sys'&&/Sieg/.test(l.text)).pop().chips.filter(c=>/Beute/.test(c[0])).length]};return[await f(0),await f(3)]});
+ A.equal(ra[1][0]-ra[0][0],3);A.equal(ra[1][1],ra[0][1]);
  // 6: Talent erst lesen, dann lernen
  await p.evaluate(()=>{neu();H().level=2;H().pend={attr:0,tal:1,core:0,path:0,sub:0,alt:0};H().tDisc=['manasicht'];U.view='hero';U.htab='werte';render();scrollTo(0,0)});
  A.match(await p.locator('[data-a=talentAsk][data-v=manasicht]').innerText(),/Sieht Magie/);await p.screenshot({path:out+name+'-talente.png'});await p.locator('[data-a=talentAsk][data-v=manasicht]').click();

@@ -3,6 +3,8 @@
 const EPW={gegner:.05,duell:.03,quest:.12,neben:.25,ereignis:.2,auftrag:.1,wende:.1,turnier:.15,etappe:.02};
 const epTeil=(p,L=H().level)=>Math.round(xpNeed(Math.max(1,L))*p);
 const epGegner=e=>Math.round(Math.max(15+e.L*5,epTeil(EPW.gegner,Math.min(e.L,H().level+2)))*({normal:1,elite:4,boss:7}[e.tier]||1));
+/* Gerufene Ratten und Spinnlinge: je 1 EP, wenn der Held sie erschlägt, nie Beute (Entscheidung 253). */
+const epGerufen=c=>(c?.en||[]).filter(e=>e.summon&&e.epEins&&e.hp<=0&&!e.fled).length;
 const epDuell=(win,sieg=20,sonst=8)=>win?Math.max(sieg,epTeil(EPW.duell)):Math.max(sonst,epTeil(EPW.duell/3));
 const RX_EV_OHNE=/^(zu_spaet|gescheitert|verpasst|geflohen|abgelehnt|entkommen|durchbruch|abgebrochen)$/;
 function gainXP(n,ch,quiet=false){const h=H();n=Math.round(n*(1+M().xpPct/100));h.xp+=n;ch&&ch.push(['+'+n+' EP',1]);while(h.xp>=xpNeed(h.level)){h.xp-=xpNeed(h.level);h.level++;const L=h.level;pendSync(h);if(L%5===0)h.pend.attr++;if(L%2===0)h.pend.tal++;if(L%4===0)h.pend.core++;if(L===2)h.pend.path=1;if(L===5)h.pend.sub=1;h.hp=maxHp();h.mana=maxMana();ch&&ch.push(['Stufe '+L+'!',1]);if(!quiet){toast('Stufenaufstieg: Stufe '+L);sfx('level')}}}
