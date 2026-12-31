@@ -6,7 +6,7 @@
 
 **Fallen:** Chattys Buch-PRs bringen einen zweiten Buchleser mit, der nicht startet; nur Texte und Bilder übernehmen. Seine Bildtafeln III bis IX waren beschädigt, die heilen Ausschnitte liegen in `assets/wege/`. Die Texte enthalten Redaktionsnotizen und Namen von Geheimrezepten, beides muss vor dem Einbau heraus. Keine Bände ins Haus der Abschriften legen: dort stehen die verbotenen Folianten, und mehr als drei Bücher zeigt das Regal nicht.
 
-**Selbst festgelegt (bitte prüfen):** alle Fundorte; gelesene Reiseführer machen ihre Orte als Hörensagen bekannt; „Die siebte Glocke“ nur im Erwachsenenmodus; die vier letzten Zeilen in „Die Schicht unter der Schicht“.
+**Selbst festgelegt (bitte prüfen):** alle Fundorte; gelesene Reiseführer machen ihre Orte als Hörensagen bekannt (bestätigt, 249); „Die siebte Glocke“ nur im Erwachsenenmodus; die vier letzten Zeilen in „Die Schicht unter der Schicht“.
 
 **Offen:**
 - [x] Gildenbücher III bis VI aus #514 einbauen (kamen erst nach #517 dazu)

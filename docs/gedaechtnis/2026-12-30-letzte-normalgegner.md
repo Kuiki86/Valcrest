@@ -10,5 +10,5 @@
 
 **Offen:**
 - [x] Bosse gemeinsam mit dem Autor entwerfen, danach die Elite
-- [ ] Geisterrufer (Schamane) ist sehr stark: Schild schwächen?
+- [x] Geisterrufer (Schamane) war zu stark: Wolf mit halben LP, Schild bleibt (Entscheidung 249)
 - [ ] Neues Bild für die Evakuiererin ohne Kind und eine älter wirkende Barrikadenläuferin
