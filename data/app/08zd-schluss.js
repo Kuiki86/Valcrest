@@ -14,6 +14,7 @@ const schlussOberhaupt=()=>HOUSES[court().traitor][2].split(';')[0];
 function beatFehlt(b){const {a,act,next,st}=arcNow();if(!act||!next)return[];const f=[];
  if(next[0]!==b)f.push(['Er ist noch nicht an der Reihe.','']);
  if(a.id!=='portal'&&st.act>=2&&act.beats.some(x=>st.done.includes(x[0]))&&st.tag===S.day)f.push(['Seit dem letzten Wendepunkt muss mindestens eine Nacht vergehen. Heute gibt es Folgen, Ruhe und Gespräche.','Erst nach einer Nacht geht es weiter.']);
+ if(b==='p2a'&&!S.trupp)f.push(['Vor dem Gang durch das Portal wählt der Spieler in der Szene „Wer kommt mit?“, wer ihn begleitet.','Entscheiden, wer mitkommt: „Wer kommt mit?“']);
  if(b==='n3d'){const m=myst();if(m.tafel<SCHLUSS_TAFEL)f.push([`Die Tafel ist erst zu ${m.tafel}/5 entschlüsselt, nötig sind ${SCHLUSS_TAFEL}. Biete dafür Gelegenheiten an ("tafel":1).`,`Tafel entschlüsseln: ${m.tafel} von ${SCHLUSS_TAFEL}`]);
   if(m.stadt<SCHLUSS_STADT)f.push([`Der Stadtschutz steht erst bei ${m.stadt}/5, nötig sind ${SCHLUSS_STADT}. Biete dafür Gelegenheiten an ("stadtschutz":1).`,`Die Stadt schützen: ${m.stadt} von ${SCHLUSS_STADT}`])}
  if(b==='g3b'&&!bossBesiegt('ratten'))f.push(['Der Rattenkönig ist noch nicht überwunden. Führe den Helden zu ihm und starte den Kampf über "combat" (name "Der Rattenkönig", tier "boss"). Er kann im Kampf auch friedlich enden; erzähle den Ausgang nie ohne Kampf.','Den Rattenkönig überwinden']);
@@ -104,12 +105,12 @@ ${schlussSaetze(art).map((x,i)=>`${i+1}. ${x}`).join('\n')}
 Erfinde keine neuen Tode, Ämter, Schätze oder Zauber. Entscheide und fühle nicht für den Spieler. Schreibe nicht „Ende“ und nenne keine Spielbegriffe. "options": drei ruhige Handlungen für den Tag danach, ohne Proben.`}
 function schlussFertig(){const k=schlussOffen(),r=k&&schlussVon(k);if(!r)return;const e=S.log.filter(x=>x.who==='dm'&&x.text).pop();if(!e||e.err||e.live||e.interrupted||e===U.slVor)return;
  e.text=schlussGlatt(e.text);r.kap=e.text.slice(0,9000);if(r.art==='haupt'&&H().origin==='novize')myst().enttarnt=1;save();render();setTimeout(()=>schlussZeig(r.art),60)}
-function schlussAct(v){if(v==='kapitel'){const k=schlussOffen();if(!k||U.busy||S.combat||S.talk||S.pending)return;const ch=[];if(schlussAnlegen(k,ch)){S.log.push({who:'sys',text:'Die Geschichte ist zu Ende erzählt.',chips:ch})}U.slVor=S.log.filter(x=>x.who==='dm'&&x.text).pop();return dm({kind:'schluss',art:k})}
+function schlussAct(v){if(v==='kapitel'){const k=schlussOffen();if(!k||U.busy||S.combat||S.talk||S.pending)return;const ch=[];if(schlussAnlegen(k,ch)){S.log.push({who:'sys',text:'Die Geschichte ist zu Ende erzählt.',chips:ch})}U.slVor=S.log.filter(x=>x.who==='dm'&&x.text).pop();U.slPortal=k==='portal';ambient();return dm({kind:'schluss',art:k})}
  if(v==='haupt'||v==='portal')schlussZeig(v)}
-{const vorher=dm;dm=async function(a){const r=await vorher(a);if(a?.kind==='schluss')schlussFertig();return r}}
+{const vorher=dm;dm=async function(a){const r=await vorher(a);if(a?.kind==='schluss'){schlussFertig();U.slPortal=false}return r}}
 
 /* ---- Die Seite ---- */
-function schlussZeig(art){const r=schlussVon(art);if(!r)return;panOpen(schlussModal(r),'tutD');const b=document.querySelector('#mbox .tut-body');if(b)b.scrollTop=0}
+function schlussZeig(art){const r=schlussVon(art);if(!r)return;U.slArt=art;panOpen(schlussModal(r),'tutD');const b=document.querySelector('#mbox .tut-body');if(b)b.scrollTop=0;ambient()}
 function schlussModal(r){const p=r.art==='portal',weiter=!p&&H().level<15&&!inPortalAkt();
  return`<div class="tut-top"><span class="tut-prog">${p?'Ende des zweiten Bandes':'Ende des ersten Bandes'}</span><button class="tut-x" data-a="close" aria-label="Schließen"><img src="assets/ui_v2/close.webp" alt=""></button></div>
  <div class="tut-body sl"><h2 class="tut-h" id="tutH">${esc(r.bogen)}</h2><div class="tut-tr vc-modular-divider" aria-hidden="true"></div>

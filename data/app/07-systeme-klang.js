@@ -1231,9 +1231,9 @@ const AMBM={kronhuegel:[[196,247,294,392],5200,'triangle'],arkanum:[[220,277,330
    Playlists laufen nacheinander und beginnen danach von vorn; Einzeltitel laufen in Schleife.
    Novizen-Ambient: Liste unter 'schule', Knappen-Ambient: Liste unter 'knappe'.
    Welches Stück je Herkunft in Kampf, Bosskampf, Romanze und Verführung läuft, steht in MUSIK.
-   Das Thema läuft im Menü und im Endkampf bis zum letzten Abschnitt, dort das Finale (endMusik).
-   Beide heißen absichtlich neutral: Die Optionen zeigen den Titel, und der echte verriete etwas. */
-const TRACKS={menue:['Valcrest','audio/valcrest_thema.mp3'],finale:['Finale','audio/finale.mp3'],battle:['Battlemage','audio/battlemage.mp3'],boss:['Battlemage Epic','audio/battlemage_epic.mp3'],schule:['Novizen-Ambient',[['Way of the Novice','audio/way_of_the_novice.mp3'],['Halls of Ancient Knowledge','audio/halls_of_ancient_knowledge.mp3']]],knappe:['Knappen-Ambient',[['Oath of the Squire','audio/oath_of_the_squire.mp3'],['Where the River Flows','audio/where_the_river_flows.mp3']]],
+   Das Thema läuft im Menü. „Aufbruch“ läuft von der Wahl der Gefährten bis in den Endkampf, in dessen letztem Abschnitt das Finale (endMusik),
+   „Nachklang“ im letzten Kapitel (gefMusik, 08zf). Alle vier heißen absichtlich neutral: Die Optionen zeigen den Titel, und der echte verriete etwas. */
+const TRACKS={menue:['Valcrest','audio/valcrest_thema.mp3'],finale:['Finale','audio/finale.mp3'],aufbruch:['Aufbruch','audio/aufbruch.mp3'],nachklang:['Nachklang','audio/nachklang.mp3'],battle:['Battlemage','audio/battlemage.mp3'],boss:['Battlemage Epic','audio/battlemage_epic.mp3'],schule:['Novizen-Ambient',[['Way of the Novice','audio/way_of_the_novice.mp3'],['Halls of Ancient Knowledge','audio/halls_of_ancient_knowledge.mp3']]],knappe:['Knappen-Ambient',[['Oath of the Squire','audio/oath_of_the_squire.mp3'],['Where the River Flows','audio/where_the_river_flows.mp3']]],
  romNovize:['Burning Desire','audio/burning_desire.mp3'],verfNovize:['Seduction of the Flame','audio/seduction_of_the_flame.mp3'],
  gosse:['A Stolen Tomorrow','audio/a_stolen_tomorrow.mp3'],kampfGosse:['The Streets Fight Back','audio/the_streets_fight_back.mp3'],bossGosse:['No Mercy for the Crown','audio/no_mercy_for_the_crown.mp3'],romGosse:['A Moment the World Cannot Steal','audio/a_moment_the_world_cannot_steal.mp3'],verfGosse:['A Thief’s Dirty Little Secret','audio/a_thiefs_dirty_little_secret.mp3'],
  kampfKnappe:['The Weight of Steel','audio/the_weight_of_steel.mp3'],bossKnappe:['And Still We Stand','audio/and_still_we_stand.mp3'],romKnappe:['For you I would break my Oath','audio/for_you_i_would_break_my_oath.mp3'],verfKnappe:['Forbidden Intimacy','audio/forbidden_intimacy.mp3']};
@@ -1251,9 +1251,9 @@ function trackMood(){if(!S||S.combat)return null;const sc=S.scene||{},N=S.npcs||
 const trkList=k=>{const p=TRACKS[k][1];return Array.isArray(p)?p:[[TRACKS[k][0],p]]};
 const trkTitle=k=>{const a=SND.trks&&SND.trks[k],l=trkList(k);return l[a?(+a.dataset.i||0)%l.length:0][0]};
 const baseTrack=()=>S&&S.hero&&S.hero.origin==='novize'?'schule':S&&S.hero&&S.hero.origin==='knappe'?'knappe':S&&S.hero&&S.hero.origin==='gosse'?'gosse':null;
-const trackFor=()=>musik()[trackMood()]||baseTrack();
+const trackFor=()=>typeof gefMusik==='function'&&gefMusik()||musik()[trackMood()]||baseTrack();
 /* Gefäß des Dreizehnten: nie die übliche Bossmusik. Der letzte Abschnitt ist bz.p 3. */
-const endMusik=()=>{const e=S&&S.combat&&(S.combat.en||[]).find(e=>e.boss==='gefaess');return e?e.bz&&e.bz.p>=3?'finale':'menue':null};
+const endMusik=()=>{const e=S&&S.combat&&(S.combat.en||[]).find(e=>e.boss==='gefaess');return e?e.bz&&e.bz.p>=3?'finale':'aufbruch':null};
 const fightTrack=()=>endMusik()||S&&S.combat&&musik()[(S.combat.en||[]).some(e=>e.tier==='boss')?'boss':'kampf']||null;
 /* iPhone and iPad (Safari/WebKit on iOS) ignore HTMLMediaElement.volume: it stays 1. A fade
    then changes nothing audible, and on a track change both tracks played at full volume

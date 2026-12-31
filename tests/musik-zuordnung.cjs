@@ -35,10 +35,10 @@ for(const [o,[alltag,kampf,boss,rom,verf]] of Object.entries(soll)){
   st(o,x);assert.equal(trackFor(),alltag,JSON.stringify(x))}
 }
 // Endkampf: nie die übliche Bossmusik, im letzten Abschnitt das Finale. Der Titel verrät nichts.
-for(const o of Object.keys(soll))for(const [bz,k] of [[undefined,'menue'],[{p:1},'menue'],[{p:2},'menue'],[{p:3},'finale']]){
+for(const o of Object.keys(soll))for(const [bz,k] of [[undefined,'aufbruch'],[{p:1},'aufbruch'],[{p:2},'aufbruch'],[{p:3},'finale']]){
  st(o,{combat:{en:[{tier:'boss',boss:'gefaess',bz}]}});assert.equal(fightTrack(),k)}
 st('gosse',{combat:{en:[{tier:'boss',boss:'paradox',bz:{p:3}}]}});assert.equal(title(fightTrack()),'No Mercy for the Crown','andere Bosse behalten ihre Musik');
-for(const k of ['menue','finale'])assert.ok(!/time|zeit|uhr/i.test(TRACKS[k].join()),k);
+for(const k of ['menue','finale','aufbruch','nachklang'])assert.ok(!/time|zeit|uhr|echo|requiem/i.test(TRACKS[k].join()),k);
 // Jede eingetragene Datei muss im Repo liegen, sonst bliebe es im Spiel still.
 for(const m of Object.values(MUSIK))for(const k of Object.values(m))assert.ok(TRACKS[k],k);
 for(const k of Object.keys(TRACKS))for(const [,f] of trkList(k))assert.ok(fs.statSync(path.join(root,f)).size>1e6,f);
