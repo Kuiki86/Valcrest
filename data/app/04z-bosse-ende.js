@@ -101,7 +101,7 @@ BOSSNEU.gefaess={teile:[.7,.35],mensch:1,dmg:[1,10],db:1.05,namen:['','Das Gefä
  stockt:'Das Gefäß krümmt sich und greift nicht an.',
  absicht:(c,e,b)=>b.droht?'gleich schlägt Leere heraus':'',
  chips:(c,e,b)=>[b.p>1?`Risse: ${b.p-1}, mehr Schaden`:'',b.stelle===c.round?'Schwachstelle offen':'',b.mensch?`der Mensch wehrt sich ${b.mensch} von 2`:''],
- folge:(k,ch)=>{if(S.flags.portal==='kanalisiert')novizeApply({portal:'besiegt'},ch)},
+ folge:(k,ch)=>{if(k==='gerettet')S.flags.gefaessMensch=1;if(S.flags.portal==='kanalisiert')novizeApply({portal:'besiegt'},ch)},
  ausgaenge:{gerettet:{log:'Der Mensch im Gefäß lebt.',dm:'Der Held hat den Menschen im Gefäß erreicht. Die Macht ist durch das Tor zurückgestürzt, der Mensch hat überlebt und ist wieder er selbst. Das Gefäß ist besiegt. Erkläre nicht, wer oder was der Dreizehnte ist.'}}};
 /* Wer in einem früheren Bosskampf gerettet wurde und kommen würde. */
 const BOSS_DANKBAR={faenger:{gerettet:'Tamberlin'},klinge:{erinnert:'Kesh Rabenfeder'},wurzel:{beruhigt:'Der Wurzelkönig'}};

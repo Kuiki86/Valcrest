@@ -1,7 +1,10 @@
 /* ============ Das Ende der Hauptgeschichte (Entscheidung 247) ============
  * Tempo: Wendepunkte zählen nur der Reihe nach; in Akt 3 liegt eine Nacht dazwischen, das Finale hat Bedingungen.
- * Abschluss: Schlusskapitel des Erzählers, Buchseite „Ende des ersten Bandes“, Friede in der Stadt, Titel, halbe Stufe EP.
+ * Abschluss: Schlusskapitel des Erzählers, Buchseite „Ende des dritten Akts“, Friede in der Stadt, Titel, halbe Stufe EP.
  * Spielstand: S.schluss=[{art:'haupt'|'portal', titel, tag, lv, stadt, leute, bosse, zahlen, kap}], STY().arc.tag = Tag des letzten Wendepunkts. */
+/* Der erste Band umfasst Akt 1 bis 4 und heißt „Chronicles of Time“; ein zweiter, „Chronicles of Unity“, kommt vielleicht später (Autor 31.12.2026).
+ * Der Titel verrät etwas: Er steht erst auf der letzten Seite, und der Erzähler nennt ihn nicht. */
+const BAND={t:'Chronicles of Time'},SCHLUSS_NAME={haupt:'Ende des dritten Akts',portal:'Ende des ersten Bandes'};
 const SCHLUSS_TAFEL=3,SCHLUSS_STADT=2;
 const hauptFertig=()=>{try{const a=STY().arc;return(a.n||0)>0||arcNow().a.id!=='portal'&&!arcNow().act}catch(e){return false}};
 const portalFertig=()=>{try{return arcNow().a.id==='portal'&&!arcNow().act}catch(e){return false}};
@@ -37,7 +40,7 @@ function schlussTitel(art){const w=schlussW(),o=H().origin;
  if(o==='gosse')return S.gasse?.kopf||(typeof GA==='function'&&GA().kopf)?'Krone der Gosse':'Stimme der Barrikaden';
  const c=court(),f=c.finale||{};if(f.koenig&&f.stadt&&f.liebe)return w?'Retterin von Valcrest':'Retter von Valcrest';if(c.framed&&!c.cleared)return w?'Die Geächtete':'Der Geächtete';return f.koenig?'Schild der Krone':f.stadt?'Schild der Stadt':f.liebe?'Treues Herz':'Klinge des Schwurs'}
 function schlussStadt(art){const l=[],p=S.flags.portal;
- if(art==='portal'){l.push(p==='verbannt'?'Der Dreizehnte ist für immer verbannt. Unter der Stadt ist es still.':p==='besiegt'?'Das Gefäß des Dreizehnten ist gefallen. Ein Splitter seiner Macht ist geblieben.':'Das Portal unter der Stadt ist geschlossen.');l.push('Die Risse in den Straßen heilen. Wo sie waren, wächst helles Moos.');return l}
+ if(art==='portal'){l.push(p==='verbannt'?'Der Dreizehnte ist für immer verbannt. Unter der Stadt ist es still.':p==='besiegt'?(S.flags.gefaessMensch?'Der Mensch im Gefäß hat losgelassen und lebt. Was in ihm war, ist durch das Tor zurückgestürzt. Ein Splitter davon ist geblieben.':'Das Gefäß des Dreizehnten ist gefallen. Ein Splitter seiner Macht ist geblieben.'):'Das Portal unter der Stadt ist geschlossen.');l.push('Die Risse in den Straßen heilen. Wo sie waren, wächst helles Moos.');return l}
  l.push(S.flags.stadtbrand?'Der Bürgerkrieg ist vorbei. Ganze Straßenzüge liegen in Asche, und zwischen den Mauern wird schon wieder gehämmert.':'Der Bürgerkrieg ist vorbei. Die Barrikaden werden abgetragen, und die Brücken sind wieder offen.');
  if(H().origin==='novize'){const m=myst();l.push(m.stadt>=4?'Viele Häuser stehen noch, weil jemand sie geschützt hat.':'Nicht jedes Viertel hatte jemanden, der es schützte.');l.push(m.tafel>=5?'Die Tafel ist vollständig entschlüsselt. Du kennst ihre ganze Warnung.':'Die Tafel hat gewarnt, aber nicht alles verraten.')}
  else if(H().origin==='knappe'){const f=court().finale;if(f){l.push(f.koenig?'Die Königsfamilie lebt.':'Auf dem Kronhügel hängen schwarze Fahnen.');l.push(f.liebe?'Wer dir am Herzen liegt, ist noch da.':'Ein Platz an deiner Seite ist leer geblieben.')}}
@@ -61,7 +64,7 @@ function schlussOffers(){const k=schlussOffen();if(!k||S.combat||S.talk||S.pendi
 const schlussNeben=()=>Object.entries(S.sq?.q||{}).filter(([id,x])=>x?.ph==='ende'&&SQ[id]).sort((a,b)=>(a[1].td||0)-(b[1].td||0)).slice(-10);
 const schlussDinge=()=>(S.dinge||[]).filter(x=>x.art!=='stein'&&!x.ab).map(x=>x.n);
 function schlussVerlauf(art){const L=[],a=art==='portal'?PORTAL_ARC:ARCS[H().origin],reise=[...new Set((S.dinge||[]).filter(x=>x.art==='stein'&&x.st==='benutzt').map(x=>x.ziel))],boss=[...new Set(HOME().troph||[])].slice(-12),d=schlussDinge().slice(-8);
- L.push('Wendepunkte, der Reihe nach: '+a.acts.map(x=>`${x.n}: ${x.beats.map(beatName).join('; ')}`).join(' | '));
+ L.push('Wendepunkte, der Reihe nach: '+(art==='portal'?[...ARCS[H().origin].acts,...a.acts]:a.acts).map(x=>`${x.n}: ${x.beats.map(beatName).join('; ')}`).join(' | '));
  const q=schlussNeben().map(([id,x])=>`„${SQ[id].n}“ (${[(SQ[id].en||[]).find(e=>e.k===x.end)?.n,...(x.log||[]).slice(-3)].filter(Boolean).map(t=>String(t).replace(/[.\s]+$/,'').slice(0,90)).join('; ')})`);if(q.length)L.push('Beendete Nebengeschichten: '+q.join(' | '));
  if(reise.length)L.push('Reisen: '+reise.join(', '));if(boss.length)L.push('Überwunden: '+boss.join(', '));if(d.length)L.push('Andenken: '+d.join(', '));return L.join('\n')}
 const schlussMensch=([n,rolle,stufe])=>{const v=S.npcs?.[n]||{},m=(v.mem||[]).at(-1)||(v.notes||[]).at(-1)||'';return`${n} (${[rolle||'?',stufe,m&&'weiß noch: '+String(m).slice(0,110)].filter(Boolean).join(', ')})`};
@@ -79,9 +82,9 @@ const SCHLUSS_SAETZE={
  bild:['Nachts klopft es unter dem Boden. ⟨Wie oft, und was dann geschieht⟩.','Unten in der Stadt geht ein Licht an, dann noch eins. Nur ⟨ein Ort⟩ bleibt dunkel.','Das Letzte, was du siehst, bevor das Licht ausgeht, ist ⟨ein stilles Bild⟩.'],
  stille2:['Unter der Stadt ist es still. Es ist die Stille von ⟨einem Vergleich⟩.','Niemand spricht auf dem Weg nach oben. Erst ⟨ein alltägliches Geräusch⟩ bricht es.'],
  stadt2:['Wo der Riss war, wächst helles Moos. Ein Kind ⟨tut etwas damit⟩.','⟨Ein Handwerker⟩ klopft das Pflaster fest und legt danach das Ohr darauf.'],
- /* antwortet auf das letzte Bild des ersten Bandes, in derselben Reihenfolge */
+ /* antwortet auf das letzte Bild des ersten Schlusskapitels, in derselben Reihenfolge */
  bild2:['Nachts klopft es nicht mehr. ⟨Jemand⟩ klopft trotzdem einmal gegen den Boden, ⟨aus einem kleinen Grund⟩.','Unten in der Stadt geht ein Licht an, dann noch eins. Diesmal bleibt keines dunkel, nicht einmal ⟨ein Ort⟩.','Unten in der Stadt geht ein Licht an, dann noch eins. Es bleibt keines dunkel, nicht einmal ⟨ein Ort⟩.']};
-/* Auswahl fest je Held, Band und Tag. Der zweite Band wiederholt keinen Satz, keine Nebengeschichte und kein Andenken des ersten. */
+/* Auswahl fest je Held, Band und Tag. Das letzte Kapitel (Akt 4) wiederholt keinen Satz, keine Nebengeschichte und kein Andenken des Schlusskapitels nach Akt 3. */
 const schlussLos=(art,k,n)=>[...(H().name+art+(schlussVon(art)?.tag||S.day)+k)].reduce((a,c)=>Math.imul(a^c.charCodeAt(0),16777619)>>>0,2166136261)%9973%n;
 function schlussSaetze(art){const r=schlussVon(art),p=art==='portal',eins=p?schlussVon('haupt'):null,los=(k,n)=>schlussLos(art,k,n),
   satz=(l,o={})=>l.replace(/\{(\w+)\}/g,(_,x)=>o[x]??''),
@@ -93,9 +96,9 @@ function schlussSaetze(art){const r=schlussVon(art),p=art==='portal',eins=p?schl
 /* Bleibt doch eine Lücke stehen, verschwinden wenigstens die Klammern; die Beschreibung darin ist selbst lesbar. */
 const schlussGlatt=t=>String(t).replace(/[⟨⟩]/g,'');
 function schlussDM(art){const r=schlussVon(art),w=schlussW();const d=H().origin==='novize'&&art==='haupt'?myst().drahtzieher:'';
- return`SCHLUSSKAPITEL von „${r.bogen}“. Schreibe das Ende dieses Buches, kein neues Abenteuer. LÄNGE (verbindlich, nur für diese Szene): 350 bis 500 Wörter in 5 bis 8 Absätzen statt der üblichen Länge.
+ return`SCHLUSSKAPITEL von „${r.bogen}“. ${art==='portal'?'Schreibe das Ende des ganzen Buches: Alles, was in vier Akten begann, findet hier seinen Schluss. Kein neues Abenteuer.':'Schreibe das Ende dieses Abschnitts, kein neues Abenteuer.'} LÄNGE (verbindlich, nur für diese Szene): 350 bis 500 Wörter in 5 bis 8 Absätzen statt der üblichen Länge.
 AUFBAU: 1. Die Stunde danach, ein stiller, genauer Moment. 2. Was aus der Stadt geworden ist. 3. Zwei oder drei der Menschen, die ${w?'der Heldin':'dem Helden'} wichtig sind, mit eigener Stimme. 4. Was verloren ging, ohne Trost von außen. 5. Ein letztes Bild, das nachklingt.${d?`
-ENTHÜLLUNG (verbindlich): Zwischen Punkt 2 und 4 wird klar, wer der Drahtzieher ist: ${d}. Zeige es an einer Spur, die schon da war, nicht durch ein Geständnis. ${d} hat das verbotene Buch und flieht damit in die Tiefe unter der Stadt; niemand kann folgen, es kommt zu keinem Kampf. Weiß ${w?'die Heldin':'der Held'} es schon, greife das auf, statt es neu zu enthüllen. Das ist das offene Ende dieses Bandes.`:''}
+ENTHÜLLUNG (verbindlich): Zwischen Punkt 2 und 4 wird klar, wer der Drahtzieher ist: ${d}. Zeige es an einer Spur, die schon da war, nicht durch ein Geständnis. ${d} hat das verbotene Buch und flieht damit in die Tiefe unter der Stadt; niemand kann folgen, es kommt zu keinem Kampf. Weiß ${w?'die Heldin':'der Held'} es schon, greife das auf, statt es neu zu enthüllen. Das ist das offene Ende dieses Akts; Akt 4 kommt noch.`:''}
 FESTE TATSACHEN: ${r.stadt.join(' ')} Man nennt ${w?'sie':'ihn'} jetzt „${r.titel}“. Tag ${S.day}, Stufe ${H().level}.
 DAS GANZE BUCH (nichts davon aufzählen, nur zwei oder drei Einzelheiten aufgreifen, auch aus dem Anfang):
 ${schlussVerlauf(art)}
@@ -112,8 +115,8 @@ function schlussAct(v){if(v==='kapitel'){const k=schlussOffen();if(!k||U.busy||S
 /* ---- Die Seite ---- */
 function schlussZeig(art){const r=schlussVon(art);if(!r)return;U.slArt=art;panOpen(schlussModal(r),'tutD');const b=document.querySelector('#mbox .tut-body');if(b)b.scrollTop=0;ambient()}
 function schlussModal(r){const p=r.art==='portal',weiter=!p&&H().level<15&&!inPortalAkt();
- return`<div class="tut-top"><span class="tut-prog">${p?'Ende des zweiten Bandes':'Ende des ersten Bandes'}</span><button class="tut-x" data-a="close" aria-label="Schließen"><img src="assets/ui_v2/close.webp" alt=""></button></div>
- <div class="tut-body sl"><h2 class="tut-h" id="tutH">${esc(r.bogen)}</h2><div class="tut-tr vc-modular-divider" aria-hidden="true"></div>
+ return`<div class="tut-top"><span class="tut-prog">${SCHLUSS_NAME[r.art]}</span><button class="tut-x" data-a="close" aria-label="Schließen"><img src="assets/ui_v2/close.webp" alt=""></button></div>
+ <div class="tut-body sl"><h2 class="tut-h" id="tutH">${esc(p?BAND.t:r.bogen)}</h2><div class="tut-tr vc-modular-divider" aria-hidden="true"></div>
  <p class="sl-name" id="tutD">${esc(H().name)}<br><b>${esc(r.titel)}</b></p>
  ${r.kap?`<div class="sl-kap">${fmt(r.kap)}</div>`:''}
  <h3 class="rc-sub">Die Stadt danach</h3>${r.stadt.map(x=>`<p class="tut-p">${esc(x)}</p>`).join('')}
@@ -123,7 +126,7 @@ function schlussModal(r){const p=r.art==='portal',weiter=!p&&H().level<15&&!inPo
  ${weiter?'<p class="tut-p sl-spur">Unter der Stadt regt sich etwas. Ab Stufe 15 führt eine erste Spur hinab.</p>':''}</div>
  <div class="tut-act"><button class="tut-b gold" data-a="close">Weiterleben in Valcrest</button></div>`}
 const inPortalAkt=()=>{const x=arcNow();return x.a.id==='portal'&&x.act&&H().level>=x.act.lvl};
-const schlussChronik=()=>(S.schluss||[]).filter(r=>r.kap).map(r=>`<button class="sm" data-a="schluss" data-v="${r.art}">${r.art==='portal'?'Ende des zweiten Bandes':'Ende des ersten Bandes'} lesen</button>`).join(' ');
+const schlussChronik=()=>(S.schluss||[]).filter(r=>r.kap).map(r=>`<button class="sm" data-a="schluss" data-v="${r.art}">${SCHLUSS_NAME[r.art]} lesen</button>`).join(' ');
 
 /* ---- Die Welt nach dem Krieg ---- */
 const FRIEDEN=['Am Fluss werden die letzten Barrikaden zu Brennholz gesägt.','Im Steinbezirk teilen sich zwei frühere Feinde eine Leiter und ein Dach.','Am Hafen legen wieder Handelsschiffe an.','Jemand hat Kerzen auf die Stufen der Brücke gestellt, für jeden Namen eine.','Auf dem Markt wird zum ersten Mal seit Langem wieder gefeilscht statt gehamstert.','Kinder spielen Barrikade. Eine Mutter schaut lange zu und sagt nichts.'];
