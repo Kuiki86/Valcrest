@@ -3277,12 +3277,12 @@ Paket 2 (Nr. 242), Autor 07:54 zum Vorschlag: „Ja“
 | Wurzelkönig | Dornenhaut | Naturhirte (Legende) |
 | Glockenzehrer | Seelenhunger | Leerenseher (Legende) |
 
-Paket 3 (Nr. 244), nach demselben Muster selbst festgelegt (bitte prüfen):
+Paket 3 (Nr. 244), Autor 09:04 zum Vorschlag: „Die A's so umsetzen“
 
 | Boss | Echo 1 (18 %) | Echo 2 (7 %) |
 |---|---|---|
-| Naevyra | Gabe: Einblick | Seherblick (Legende) |
-| Paradoxritter | Schattengang | Duellkunst (Legende) |
+| Naevyra | Gabe: Täuschung | Peitschentanz (Legende) |
+| Paradoxritter | Arkanklaue | Duellkunst (Legende) |
 | Gefäß des Dreizehnten | Leerenherz | Leerensturm (Legende) |
 
 Zusammen 25 % je Sieg, höchstens eines. Was der Held schon kennt, scheidet aus; dann gehen die vollen 25 % an das andere (selbst festgelegt, bitte prüfen). Gewöhnliche Bosse behalten ihr zufälliges Echo mit 12 %.
@@ -3295,6 +3295,15 @@ Test: `boss-paket-finale.cjs`.
 Selbst festgelegt (bitte prüfen): alle Zahlen und Kampftexte; Freunde ab Beziehung 40; wer in früheren Bosskämpfen gerettet wurde, hilft im Endkampf; Platzhalterbilder.
 
 Tests: `boss-paket-drei.cjs`, `npc-gegner-browser.cjs`.
+
+## 245 · Sonderausgabe am Spieltisch im Hafen (31.12.2026, Autor 07:53: „Ja die sonderausgabe die den samtschleier aufdeckt und einen +1 boni auf gassenwissen gibt“)
+
+- **Spieltisch:** nachts (18 bis 4 Uhr) in der Taverne zum Ertrunkenen König (HAF-035), unabhängig von der Goldenen Ratte. „Der Ertrunkene König“: Würfel lassen das Wasser steigen, die Krone liegt bei 15, die Bank hält ab 12, Gleichstand gehört der Bank. Wer klug hält, gewinnt gut 44 von 100 Runden.
+- **Preis:** Ab 5 Silber Einsatz steht nach einem Sieg die Wahl zwischen Geld und Buch. Beim Buch kommt der Einsatz zurück. Es wird nur einmal vergeben.
+- **Lesen bis zum Ende** gibt einmal Gassenwissen dauerhaft +1. Das ist eine ausdrückliche Ausnahme des Autors von der Regel, dass Lesen keine Fertigkeit gibt (233).
+- **Samtener Schleier:** Nur die Sonderausgabe nennt ihn, und nur im Erwachsenenmodus. Danach steht er auf der Karte, ohne Einladung. Wer den Erwachsenenmodus später einschaltet, schlägt das Buch noch einmal auf.
+- **Gewöhnlicher Band I** (Pilgerherberge) enthält den Eintrag nicht mehr und nennt nur das Gerücht vom Spieltisch.
+
 
 ## 246 · Elitegegner: Meistertechnik, Merkmal, Anführer, Erzfeind, Beute (31.12.2026, Autor 08:46)
 „Wie dein vorschlag“: Meistertechnik, Merkmal und besondere Beute für alle, Anführer nur für Gruppen, Erzfeind nur für Menschen und selten. Dazu Ausrüstung und Fähigkeiten der eigenen Familie und ein Wechsel bei halbem Leben. Ersetzt für Elitegegner des Spielleiters den zufälligen Wuchtschlag. Regeln und Messwerte in `integration/npc-encounter/ELITE.md`.

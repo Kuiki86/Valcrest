@@ -609,6 +609,7 @@ function M(){if(U.inR&&U.mc)return U.mc;const m={praek:0,wEl:[],procs:[],elRes:{
   for(const[t,n]of Object.entries(tc)){if(n<2)continue;m.reso.push([t,n]);if(EL[t]&&t!=='phys'){m.elPct[t]=(m.elPct[t]||0)+(n>=3?20:10);if(n>=3)m.condDur+=1}else if(t.startsWith('c_')){const c=t.slice(2);m.wcDmg[c]=(m.wcDmg[c]||0)+2}else if(t==='leben')m.regen+=1;else if(t==='schutz')m.ac+=1;else if(t==='magie')m.spellDmg+=1;else if(t==='glueck')m.goldPct+=10;else if(t==='kampf')m.init+=2;else if(t==='geist'){m.statChk.INT=(m.statChk.INT||0)+1;m.statChk.WEI=(m.statChk.WEI||0)+1}else if(t==='koerper'){m.statChk.STR=(m.statChk.STR||0)+1;m.statChk.GES=(m.statChk.GES||0)+1}else if(t==='sozial')m.statChk.CHA=(m.statChk.CHA||0)+1}}
  if(hasRelic('rattenkrone')){m.checks.Gassenwissen=(m.checks.Gassenwissen||0)+5;m.elPct.natur=(m.elPct.natur||0)+20}
  if(H().origin==='knappe')m.ac+=1;
+ if(S.libSkill)for(const k in S.libSkill)if(SK[k]&&S.libSkill[k]===1)addFx(m,{check:{[k]:1}}); // special edition read to the end
  for(const[p,x]of Object.entries(H().profs||{}))if(x&&x.lvl>=5&&PROF[p]){const k=PROF[p].sk;m.checks[k]=(m.checks[k]||0)+2}
  if(S.buffs&&S.buffs.resist)m.resist.push(S.buffs.resist);
  if(S.buffs&&S.buffs.bless&&GODS[S.buffs.bless])addFx(m,GODS[S.buffs.bless][3]);

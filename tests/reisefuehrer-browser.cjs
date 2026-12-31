@@ -44,10 +44,10 @@ const W='wege-und-orte-valcrestis',G='gilden-handwerk-valcrestis';
   // The map knows the places as hearsay, never the secret house.
   const karte=await page.evaluate(()=>({a:S.mapDiscovery['MES-030'],geheim:Object.keys(S.mapDiscovery).filter(id=>id==='KIR-002'),erste:S.libRead}));
   assert(karte.a);assert.deepEqual(karte.geheim,[]);assert.equal(Object.keys(karte.erste).length,16);
-  // Adult mode: the twelfth entry appears, the map still keeps the secret.
+  // Adult mode: the twelfth entry stays in the special edition (hafentisch-browser.cjs), the map keeps the secret.
   await page.evaluate(()=>{S.mature=true});await auf(ids[0]);
   const reif=await page.evaluate(()=>({t:U.book.manuscript.chapters.map(c=>c.title),roh:/<!--/.test(document.querySelector('#book').textContent),k:S.mapDiscovery['KIR-002']||''}));
-  assert(reif.t.includes('12. Der Samtene Schleier'));assert.equal(reif.roh,false);assert.equal(reif.k,'');
+  assert.equal(reif.t.some(t=>/Samtene/.test(t)),false);assert.equal(reif.roh,false);assert.equal(reif.k,'');
   await page.evaluate(()=>{S.mature=false});
   // Animal drawings on the title pages: whole, for exactly the 41 older volumes.
   const tiere=await page.evaluate(()=>LIB_BOOKS.filter(libTier).map(b=>b.id));assert.equal(tiere.length,41);

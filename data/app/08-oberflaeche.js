@@ -1112,6 +1112,7 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'slWeg':schleichWeg();return;
  case 'devManuscript':void devOpenManuscript();return;
  case 'libOpen':void libOpen(ds.v);return;
+ case 'dingLesen':closeModal();if(U.view!=='story'){U.view='story';render()}void libOpen(ds.v);return;
  case 'libFinish':libFinish();return;
  case 'libRaetsel':libRaetsel();return;
  case 'folio':folAct(ds.v,ds.id);return;
@@ -1122,6 +1123,7 @@ if(e.family==='structure'){modal(`<h2>${esc(e.name)}</h2><p class="small mute">W
  case 'strasse':strasseAct(ds.v);return;
  case 'strasseTest':strasseTest();return;
  case 'nest':nestAct(ds.v);return;
+ case 'ht':htAct(ds.v);return;
  case 'nestTest':nestTest();return;
  case 'luege':luegeAct(ds.v);return;
  case 'luegeTest':luegeTest();return;
