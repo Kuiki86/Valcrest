@@ -10,4 +10,4 @@
 
 **Offen:**
 - [ ] Eigene Bilder für Wächter, General, Wurzelkönig, Glockenzehrer, Sarg und Wurzelanker (bis dahin Platzhalter)
-- [ ] Paket 3: Naevyra, Paradoxritter, Gefäß des Dreizehnten
+- [x] Paket 3: Naevyra, Paradoxritter, Gefäß des Dreizehnten

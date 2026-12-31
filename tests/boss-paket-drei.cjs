@@ -1,0 +1,42 @@
+'use strict';
+// Bosse, Paket 3: Naevyra, Paradoxritter, Gefäß des Dreizehnten.
+const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const host=require('./helpers/host.cjs'),g=host.load(['C','H','STY','SQS','sqQ','bossNeu','bossZ','newGame','startCombat','endCheck','hitEnemy','npcFeld','bossNeuZug','bossDinge','bossSchalten','bossTat','bossTatFrei','bossKnoepfe','bossChips','bossAbsicht','bossProbe','bossBekannte','bossEndeDM','gefaessFreunde','naevyraErinnert','naevyraFrage','paraBilder','memAdd','meta','metaSet','gFree','foeImg','maxHp']);
+global.VSQ=g.window.VSQ;host.combat(g);g.U().sim=false;const zufall=g.math.random,wurf=v=>{g.math.random=()=>v};
+function auf(name,p=1){g.math.random=zufall;g.S().combat=null;Object.assign(g.H(),{hp:9999,hc:{},level:12,echoes:[]});g.H().st={STR:14,GES:12,KON:12,INT:12,WEI:12,CHA:12};g.S().fruitDrop=[];g.S().log=[];g.startCombat([{name,tier:'boss',level:12}]);const c=g.C(),e=c.en.find(x=>g.bossNeu(x));A.ok(e,name);c.g.t={};delete c.g.combat2;delete c.g.z;c.allies=[];c.npcBoden=[];c.round=4;c.scRooted=0;e.hp=e.max;e.bc=0;e.cond={};e.shield=0;const b=g.bossZ(e);delete b.droht;delete b.echo;delete b.frage;b.cd={};b.p=p;g.H().hp=400;g.H().hc={};c.log=[];return[c,e,b]}
+const nr=()=>{g.C().round++},zug=e=>{g.H().hp=400;return g.bossNeuZug(g.C(),e)},hp=()=>g.H().hp;
+const treff=(e,n,el='phys')=>{const U=g.U(),r=g.math.random,l=e.hp;delete e.halt;U.e2src={kind:'weapon',manual:true,it:null};wurf(.99);g.hitEnemy(e,n,el,{});U.e2src=null;g.math.random=r;delete e.halt;return l-e.hp};
+const setz=(c,e,h,x,y)=>{c.g.h=h;e.x=x;e.y=y},sieg=t=>{A.equal(g.endCheck(),true);A.equal(g.S().combat,null);if(t)A.ok(g.S().log.some(x=>x.text===t),t)};
+const S=()=>g.S();
+{ // Bekannte: Minderjährige und Verschwundene kommen nie vor
+ S().npcs={Berta:{role:'Heilerin',rel:60,notes:[],mem:['Du hast ihr Brot gebracht (Tag 3)']},Otmar:{role:'Hauptmann der Wache',rel:50,notes:[],mem:['Ihr habt am Tor gestritten (Tag 5)']},Fips:{role:'Kind, zwölf Jahre',rel:90,minor:1,notes:[],mem:['Ihr habt Murmeln gespielt (Tag 2)']},Runa:{role:'Runenmagierin',rel:45,notes:[]},Kalt:{role:'Händler',rel:5,notes:[]}};
+ const n=g.bossBekannte().map(x=>x[0]);A.ok(!n.includes('Fips'));A.ok(n.includes('Berta'));A.ok(!g.naevyraErinnert().some(([w,t])=>w==='Fips'||/Murmeln/.test(t)));
+ S().bossFreunde=['Tamberlin'];A.deepEqual(g.gefaessFreunde().map(x=>[x.n,x.a]),[['Tamberlin','lenkt'],['Berta','heilt'],['Otmar','schlägt']]);S().bossFreunde=[]}
+{ // Naevyra: Erinnerungen aus dem Spielstand, richtige Antwort öffnet sie, ohne Rundenkosten
+ let[c,e,b]=auf('Naevyra');for(let i=0;i<40;i++){g.naevyraFrage(c,e,b);A.equal(b.frage.art,'wort');const m=S().npcs[b.frage.n].mem.some(t=>t.startsWith(b.frage.t));A.equal(m,!!b.frage.wahr,'wahr heißt: diese Person hat es wirklich erlebt')}
+ A.equal(g.bossTatFrei('wahr'),true);A.match(g.bossKnoepfe(c),/genau so war es/);const r=b.frage.wahr?'wahr':'falsch';g.bossTat(r);A.equal(b.offen,c.round);A.equal(treff(e,10),15);g.naevyraFrage(c,e,b);const v=hp();g.bossTat(b.frage.wahr?'falsch':'wahr');A.ok(hp()<v);
+ const alt=S().npcs;S().npcs={};g.naevyraFrage(c,e,b);A.equal(b.frage.art,'blick');wurf(.95);g.bossTat('blick');A.equal(b.offen,c.round);S().npcs=alt;
+ // fünf Phasen in der Reihenfolge der Nebengeschichte
+ [c,e,b]=auf('Naevyra');const N=['Vertraute Gesichter','Zerbrochene Herzen','Goldene Ketten','Wahre Gestalt','Letzte Versuchung'];wurf(.3);[1,.7,.5,.3,.1].forEach((f,i)=>{e.hp=Math.floor(e.max*f);zug(e);nr();A.equal(b.p,i+1);A.match(g.bossChips(e),new RegExp(N[i]))});
+ for(const[weg,k,t]of[['frei','befreit','Naevyra ist frei.'],['siegel','versiegelt','Der Raum der Leidenschaft ist versiegelt.'],['tod','vernichtet',null]]){[c,e,b]=auf('Naevyra',4);g.SQS().q.M05={ph:'aktiv',st:10,log:[],sc:[],dn:[]};e.hp=Math.floor(e.max*.5);b.p=2;wurf(.3);zug(e);A.equal(b.schalter.length,3);if(weg==='frei')for(const s of b.schalter){c.g.h=[s.x,s.y];wurf(.95);g.bossSchalten()}A.equal(g.bossTat('frei'),false);b.p=4;e.hp=Math.floor(e.max*.1);nr();wurf(.3);zug(e);A.equal(b.p,5);nr();zug(e);A.equal(hp(),400,'sie wartet auf eine Antwort');if(weg==='tod')e.hp=0;else{wurf(.95);A.equal(g.bossTat(weg),true)}sieg(t);A.equal(g.sqQ('M05').end,k)}
+ [c,e,b]=auf('Naevyra',5);A.equal(g.bossTat('frei'),false,'mit Ketten kann sie nicht gehen')}
+{ // Paradoxritter: genau ein stimmiger Schatten, Treffer auf falsche Umrisse verpuffen
+ const G={N:'S',S:'N',O:'W',W:'O'};let[c,e,b]=auf('Der Paradoxritter');const bild=()=>g.paraBilder(c,e);A.equal(bild().length,2);
+ for(let i=0;i<25;i++){wurf(.2);g.math.random=zufall;zug(e);delete b.droht;nr();const alle=[e,...bild()];A.equal(alle.filter(x=>x.schatten===G[b.anker]).length,1);A.equal(e.schatten,G[b.anker]);A.equal(new Set(alle.map(x=>x.x+','+x.y)).size,3)}
+ const s=bild()[0];A.equal(s.tier,e.tier);A.equal(s.name,e.name);A.equal(g.foeImg(s),g.foeImg(e));A.equal(g.bossChips(s).replace(/Schatten nach \w+/,''),g.bossChips(e).replace(/Schatten nach \w+/,''),'nur der Schatten unterscheidet sie');A.notEqual(g.bossChips(s),g.bossChips(e));const l=e.hp;A.equal(treff(s,20),0);A.equal(e.hp,l);treff(e,20);g.bossProbe(c);A.equal(s.hp,e.hp);
+ // Echo: eine Runde Vorwarnung; stehen bleiben trifft dich, weggehen trifft ihn
+ for(const bleibt of[1,0]){[c,e,b]=auf('Der Paradoxritter');setz(c,e,[0,0],1,0);for(const q of g.paraBilder(c,e))q.hp=0;A.equal(treff(e,20),20);wurf(.05);zug(e);A.equal(b.droht.art,'echo');A.deepEqual([...b.droht.z[0]],[0,0]);A.equal(b.droht.n,20);A.match(g.npcFeld(c,0,0),/npc-wucht/);if(!bleibt)c.g.h=[0,2];nr();const v=e.hp;c.log=[];zug(e);const eigen=c.log.some(x=>/kommt zurück und trifft dich/.test(x));A.equal(eigen,!!bleibt);A.equal(v-e.hp,bleibt?0:12)}
+ // Zuordnung ohne Kampf
+ [c,e,b]=auf('Der Paradoxritter');c.target=g.paraBilder(c,e)[0].id;b.zu=1;g.bossTat('zuordnen');A.equal(b.zu,0);for(let i=0;i<3;i++){c.target=e.id;g.bossTat('zuordnen')}A.equal(e.hp,0);sieg('Der Durchgang ist stabil.')}
+{ // Gefäß: Risse lassen immer ein Feld frei, Freunde helfen einmal, der Mensch kann loslassen
+ let[c,e,b]=auf('Gefäß des Dreizehnten',3);e.hp=Math.floor(e.max*.3);g.math.random=zufall;for(let i=0;i<60;i++){b.cd={};delete b.droht;e.hp=Math.floor(e.max*.3);setz(c,e,[i%5,(i*3)%5],2,2);if(c.g.h[0]===2&&c.g.h[1]===2)c.g.h=[2,3];zug(e);A.equal(b.droht.art,'riss');let frei=0;for(let x=-1;x<2;x++)for(let y=-1;y<2;y++){const p=[c.g.h[0]+x,c.g.h[1]+y];if((x||y)&&p[0]>=0&&p[1]>=0&&p[0]<5&&p[1]<5&&g.gFree(...p)&&!b.droht.z.some(q=>q[0]===p[0]&&q[1]===p[1]))frei++}A.ok(frei>0);nr()}
+ [c,e,b]=auf('Gefäß des Dreizehnten',2);b.freunde=[{n:'Berta',a:'heilt'},{n:'Otmar',a:'schlägt'},{n:'Runa',a:'schirmt'}];g.H().hp=10;A.equal(g.bossTatFrei('freund0'),true);g.bossTat('freund0');A.ok(hp()>10);A.equal(g.bossTat('freund1'),false,'einer je Runde');nr();const l=e.hp;g.bossTat('freund1');A.ok(e.hp<l);nr();b.droht={art:'riss',z:[[0,0]],r:c.round};g.bossTat('freund2');A.ok(!b.droht);nr();A.equal(g.bossTat('freund0'),false,'jeder nur einmal');
+ A.equal(g.bossTat('stelle'),false);const m=g.meta().tafel;g.metaSet({tafel:1});g.bossTat('stelle');A.equal(treff(e,10),18);g.metaSet({tafel:m||0});
+ [c,e,b]=auf('Gefäß des Dreizehnten',2);wurf(.95);setz(c,e,[2,4],2,2);e.hp=Math.floor(e.max*.5);g.bossTat('mensch');A.equal(g.bossTat('mensch'),false,'braucht eine Pause');c.round+=3;g.bossTat('mensch');A.equal(b.mensch,2);c.round+=3;b.p=3;S().flags.portal='kanalisiert';A.match(g.bossKnoepfe(c),/Lass los/);g.bossTat('mensch');sieg('Der Mensch im Gefäß lebt.')}
+{ // Wer in früheren Bosskämpfen gerettet wurde, steht später bei
+ S().bossFreunde=[];const[c,e,b]=auf('Der Rattenfänger',3);b.aus='gerettet';e.yielded=1;e.hp=0;sieg('Der Dämon ist fort, Tamberlin lebt.');A.deepEqual([...S().bossFreunde],['Tamberlin'])}
+{ // Hinweise an den Spielleiter ohne Erklärungen, Bilder, Speichern
+ delete g.SQS().q.M05;S().srt={on:1,cur:'H32-S05',done:[]};A.match(g.bossEndeDM(),/Paradoxritter/);delete S().srt;A.equal(g.bossEndeDM(),'');
+ for(const n of['Naevyra','Der Paradoxritter','Gefäß des Dreizehnten']){const[c,e]=auf(n);A.ok(fs.existsSync(path.join(__dirname,'..',g.foeImg(e))),n);for(let i=0;i<8;i++){wurf([.1,.4,.7,.95][i%4]);e.hp=Math.max(1,Math.floor(e.max*(1-i*.12)));zug(e);nr()}const s=JSON.stringify(c);A.equal(JSON.stringify(JSON.parse(s)),s,n)}
+ const q=fs.readFileSync(path.join(__dirname,'../data/app/04z-bosse-ende.js'),'utf8');A.ok(!/ARK-?\d|Etage \d/.test(q))}
+console.log('PASS Bosse Paket 3 · Naevyra, Paradoxritter, Gefäß des Dreizehnten');

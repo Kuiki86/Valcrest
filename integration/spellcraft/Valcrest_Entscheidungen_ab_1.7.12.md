@@ -2658,14 +2658,6 @@ Die Entwürfe aus #503 sind eingebaut, ohne neue Rätselmechanik: Sie laufen im 
 - **Geheimrezepte bleiben geheim.** Band IV nannte alle Namen, Band VI auch Zutaten und Stufen. Band VI erklärt jetzt die offenen Rezepte und deutet das Verborgene nur an.
 - **Zahlen** zu Preisen, Feilschen, Aufträgen und Sammelgebieten sind mit dem Code verglichen und in Alltagssprache gebracht. Aus Magister Fen wurde Magister Fenwick, wie im Spiel.
 
-## 245 · Sonderausgabe am Spieltisch im Hafen (31.12.2026, Autor 07:53: „Ja die sonderausgabe die den samtschleier aufdeckt und einen +1 boni auf gassenwissen gibt“)
-
-- **Spieltisch:** nachts (18 bis 4 Uhr) in der Taverne zum Ertrunkenen König (HAF-035), unabhängig von der Goldenen Ratte. „Der Ertrunkene König“: Würfel lassen das Wasser steigen, die Krone liegt bei 15, die Bank hält ab 12, Gleichstand gehört der Bank. Wer klug hält, gewinnt gut 44 von 100 Runden.
-- **Preis:** Ab 5 Silber Einsatz steht nach einem Sieg die Wahl zwischen Geld und Buch. Beim Buch kommt der Einsatz zurück. Es wird nur einmal vergeben.
-- **Lesen bis zum Ende** gibt einmal Gassenwissen dauerhaft +1. Das ist eine ausdrückliche Ausnahme des Autors von der Regel, dass Lesen keine Fertigkeit gibt (233).
-- **Samtener Schleier:** Nur die Sonderausgabe nennt ihn, und nur im Erwachsenenmodus. Danach steht er auf der Karte, ohne Einladung. Wer den Erwachsenenmodus später einschaltet, schlägt das Buch noch einmal auf.
-- **Gewöhnlicher Band I** (Pilgerherberge) enthält den Eintrag nicht mehr und nennt nur das Gerücht vom Spieltisch.
-
 ## 185 · Die Lehren der Straße, Schritt 4: Nicht zwei fallen (27.12.2026, Vorschlag 27.12., Autor 11:31: „Ja“)
 
 - **Spiel:** Jemand hängt an der Dachkante. Wer hinrennt und zupackt, hängt daneben. Der Held baut eine Sicherung: etwas suchen, das hält, das Seil herumlegen, eine Blechkante mit der Jacke polstern, sich selbst am Eisenring anbinden, die Schlinge im richtigen Augenblick werfen und das Seil langsam durch die Hände laufen lassen.
@@ -3257,3 +3249,57 @@ Auswahl des Autors: Baronin Ball, Spiegel und Sarg (öffnen erlöst: „ja“); 
 Selbst festgelegt (bitte prüfen): alle Zahlen und Kampftexte; Kampfwerte für den Wächter von Niewinter gelten nur für diesen Kampf; Wurzelkönig in der Hainmauer; Platzhalterbilder.
 
 Tests: `boss-paket-zwei.cjs`, `npc-gegner-browser.cjs`.
+
+## 243 · Zwei feste Echos je Boss (31.12.2026, Autor 06:41: „Sind den bossen mindesten 2 echos zugeordnet“, 07:01 zum Vorschlag: „Ok“)
+
+| Boss | Echo 1 (18 %) | Echo 2 (7 %) |
+|---|---|---|
+| Der Blob | Regeneration | Lebenskraft |
+| Eisenbart | Donnerklaue | Klingentanz (Legende) |
+| Kurbelkopf | Panzerhaut | Donnerbüchse (Legende) |
+| Gorrak | Kriegsschrei | Wuchttanz (Legende) |
+| Stille Klinge | Schattenschritt | Schattenklinge (Legende) |
+| Rattenkönig | Giftzahn | Seuchenatem |
+| Oberhaupt | Eisenwille | Gabe: Einschüchtern |
+| Kern der Anlage | Manafluss | Arkansturm (Legende) |
+
+Paket 2 (Nr. 242), Autor 07:54 zum Vorschlag: „Ja“
+
+| Boss | Echo 1 (18 %) | Echo 2 (7 %) |
+|---|---|---|
+| Baronin Nachtweih | Vampirhauch | Blutwacht (Legende) |
+| Der Vollendete | Standhaftigkeit | Erdbrecher (Legende) |
+| Rattenfänger | Gabe: Auftreten | Seuchenfürst (Legende) |
+| Kopfloser Reiter | Mut der Verzweiflung | Todesbote (Legende) |
+| Nachtfürst | Blutdurst | Blutsturm (Legende) |
+| Wächter von Niewinter | Steinhaut | Schildmeister (Legende) |
+| General der Verschwörer | Wachsamkeit | Kriegsgeist (Legende) |
+| Wurzelkönig | Dornenhaut | Naturhirte (Legende) |
+| Glockenzehrer | Seelenhunger | Leerenseher (Legende) |
+
+Paket 3 (Nr. 244), Autor 09:04 zum Vorschlag: „Die A's so umsetzen“
+
+| Boss | Echo 1 (18 %) | Echo 2 (7 %) |
+|---|---|---|
+| Naevyra | Gabe: Täuschung | Peitschentanz (Legende) |
+| Paradoxritter | Arkanklaue | Duellkunst (Legende) |
+| Gefäß des Dreizehnten | Leerenherz | Leerensturm (Legende) |
+
+Zusammen 25 % je Sieg, höchstens eines. Was der Held schon kennt, scheidet aus; dann gehen die vollen 25 % an das andere (selbst festgelegt, bitte prüfen). Gewöhnliche Bosse behalten ihr zufälliges Echo mit 12 %.
+
+Test: `boss-paket-finale.cjs`.
+
+## 244 · Bosse, Paket 3: Naevyra, Paradoxritter, Gefäß des Dreizehnten (31.12.2026, Autor 07:23)
+„Naevyra aund b; paradox ritter alle; 13. Alle 3“: Naevyra echte Gefühle und goldene Ketten; Paradoxritter drei Schatten, Echo und Zuordnung ohne Kampf; Gefäß Risse, der Mensch darin und die Hilfe aus der eigenen Geschichte. Regeln und Messwerte in `integration/npc-encounter/bosse/PAKET-3.md`.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen und Kampftexte; Freunde ab Beziehung 40; wer in früheren Bosskämpfen gerettet wurde, hilft im Endkampf; Platzhalterbilder.
+
+Tests: `boss-paket-drei.cjs`, `npc-gegner-browser.cjs`.
+
+## 245 · Sonderausgabe am Spieltisch im Hafen (31.12.2026, Autor 07:53: „Ja die sonderausgabe die den samtschleier aufdeckt und einen +1 boni auf gassenwissen gibt“)
+
+- **Spieltisch:** nachts (18 bis 4 Uhr) in der Taverne zum Ertrunkenen König (HAF-035), unabhängig von der Goldenen Ratte. „Der Ertrunkene König“: Würfel lassen das Wasser steigen, die Krone liegt bei 15, die Bank hält ab 12, Gleichstand gehört der Bank. Wer klug hält, gewinnt gut 44 von 100 Runden.
+- **Preis:** Ab 5 Silber Einsatz steht nach einem Sieg die Wahl zwischen Geld und Buch. Beim Buch kommt der Einsatz zurück. Es wird nur einmal vergeben.
+- **Lesen bis zum Ende** gibt einmal Gassenwissen dauerhaft +1. Das ist eine ausdrückliche Ausnahme des Autors von der Regel, dass Lesen keine Fertigkeit gibt (233).
+- **Samtener Schleier:** Nur die Sonderausgabe nennt ihn, und nur im Erwachsenenmodus. Danach steht er auf der Karte, ohne Einladung. Wer den Erwachsenenmodus später einschaltet, schlägt das Buch noch einmal auf.
+- **Gewöhnlicher Band I** (Pilgerherberge) enthält den Eintrag nicht mehr und nennt nur das Gerücht vom Spieltisch.
