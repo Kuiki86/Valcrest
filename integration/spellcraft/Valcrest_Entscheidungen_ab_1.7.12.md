@@ -3355,3 +3355,13 @@ Im Testlauf war das Gossenkind nach Akt 2 erst Stufe 4, die meisten Nebengeschic
 - **Bande:** Rika, Ole, Fips und Kesh beginnen mit Beziehung 20 („Bekannt“). Ältere Spielstände bekommen die 20 einmal dazu, Kesh nur, solange seine Geschichte nicht entschieden ist. Fips ist als Kind eingetragen.
 
 Test: `magier-lauf-browser.cjs`, Abschnitte 7 und 14.
+
+## 251 · Menümusik und Finale im Endkampf (31.12.2026, Autor 15:00: „Time ereases everything sollte im menü spielen final time rease sollte die Musik in der letzten stufe des Kampfes gegen das gefäß des 13. Die standard boss battlenusik darf nicht spielen“)
+
+- **Menü:** „Time Erases Everything“ läuft auf dem Titelbildschirm und beim Erstellen des Helden (`audio/valcrest_thema.mp3`).
+- **Gefäß des Dreizehnten:** Im letzten Abschnitt läuft „Finale – Time Erases“ (`audio/finale.mp3`). Die Bossmusik der Herkunft spielt in diesem Kampf nie.
+- **Größe** („noch kleiner kriegen?“): 72 statt 182 kbit/s, zusammen 7,0 statt 17,4 MB, volle Länge.
+
+Selbst festgelegt (bitte prüfen): In den ersten zwei Abschnitten des Endkampfs läuft das Menüthema. Im Menü gibt es den Knopf „Musik an/aus“; wer im Spiel stumm schaltet, hört auch im Menü nichts. Das Spiel zeigt die Titel nur als „Valcrest“ und „Finale“, weil die echten Titel verraten, dass der Dreizehnte mit der Zeit zu tun hat.
+
+Tests: `musik-zuordnung.cjs`, `musik-wechsel-browser.cjs`.

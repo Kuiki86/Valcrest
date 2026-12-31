@@ -46,6 +46,36 @@ const {chromium}=require('playwright');
   await quiet();
   await page.waitForFunction(()=>SND.ambLoc==='trk:knappe');
   assert(!(await playing()).includes('verfKnappe'),'scene track stops at once on the way back');
+
+  // 3. Endkampf: Thema, ab dem letzten Abschnitt das Finale, nie die übliche Bossmusik.
+  const lauf=k=>page.waitForFunction(k=>Object.values(SND.trks).filter(a=>!a.paused).map(a=>a.dataset.k).join()===k,k,{timeout:15000});
+  await page.evaluate(()=>{H().level=12;H().hp=400;startCombat([{name:'Gefäß des Dreizehnten',tier:'boss',level:12,element:'leere'}]);render()});
+  await lauf('menue');
+  await page.evaluate(()=>{const e=C().en.find(e=>e.boss==='gefaess');e.hp=Math.floor(e.max*.2);bossNeuZug(C(),e);render()});
+  await lauf('finale');
+  assert(!(await page.evaluate(()=>Object.keys(SND.trks))).some(k=>/^boss/.test(k)),'keine Bossmusik geladen');
+
+  // 4. Menü: eigenes Thema, eigener Knopf, und wer im Spiel stumm schaltet, hört auch dort nichts.
+  await page.evaluate(()=>{S.combat=null;S=null;U.screen='title';render()});
+  await lauf('menue');
+  await page.click('[data-a="menueMusik"]');await lauf('');
+  assert.match(await page.textContent('[data-a="menueMusik"]'),/aus/);
+  await page.reload();await page.waitForFunction(()=>typeof U!=='undefined'&&!U.loading);await page.waitForTimeout(400);
+  assert.equal(await page.evaluate(()=>SND.ambLoc),null,'aus bleibt aus');
+  await page.click('[data-a="menueMusik"]');await lauf('menue');
+  await page.evaluate(()=>{tutOpen=()=>{};dm=()=>{};newGame({name:'M',gender:'w',origin:'gosse',mature:false,look:1,st:{STR:10,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[]});closeModal();S.settings=S.settings||{};S.settings.amb=false;U.screen='game';render()});
+  await lauf('');
+  await page.evaluate(()=>{S=null;U.screen='title';render()});await page.waitForTimeout(400);
+  assert.equal(await page.evaluate(()=>SND.ambLoc),null,'im Spiel stumm, im Menü stumm');
+
+  // 5. Der Browser sperrt Ton bis zur ersten Berührung: danach läuft das Thema, auch wenn erst das Loslassen zählt.
+  const p2=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});p2.on('pageerror',e=>errors.push(e.message));
+  await p2.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
+  await p2.addInitScript(()=>{const play=HTMLMediaElement.prototype.play;let frei=false;addEventListener('pointerup',()=>{frei=true},true);HTMLMediaElement.prototype.play=function(){return frei?play.call(this):Promise.reject(new DOMException('gesperrt','NotAllowedError'))}});
+  await p2.goto('http://127.0.0.1:8765/index.html');await p2.evaluate(()=>localStorage.clear());await p2.reload();
+  await p2.waitForFunction(()=>typeof U!=='undefined'&&!U.loading&&SND.trkWait===1);
+  await p2.mouse.click(195,30);
+  await p2.waitForFunction(()=>SND.trk&&!SND.trk.paused&&SND.trk.dataset.k==='menue'&&!SND.trkWait,undefined,{timeout:8000});
   assert.deepEqual(errors,[]);
   console.log('Musikwechsel: Szenenmusik ersetzt die Ambient-Musik (Überblendung bzw. sofort ohne Lautstärkesteuerung)');
  }finally{await browser.close()}
