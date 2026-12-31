@@ -6,7 +6,9 @@ host.combat(g);g.U().sim=false;const zufall=g.math.random,wurf=v=>{g.math.random
 function auf(name,o={}){g.math.random=zufall;g.S().combat=null;Object.assign(g.H(),{hp:9999,hc:{},level:10,echoes:[]});g.H().st={STR:14,GES:12,KON:12,INT:12,WEI:12,CHA:12};g.S().fruitDrop=[];g.startCombat([{name,tier:'boss',level:10,...o}]);const c=g.C(),e=c.en.find(x=>g.bossNeu(x));A.ok(e,name);
  c.en=[e];c.g.t={};delete c.g.combat2;delete c.g.z;delete c.g.cp;c.allies=[];c.npcBoden=[];c.g.h=[2,4];e.x=2;e.y=e.sz===2?1:2;e.hp=e.max;delete e.bz;delete e.f;e.bc=0;e.cond={};e.shield=0;c.round=4;c.scRooted=0;g.H().hp=400;g.H().hc={};c.log=[];const b=g.bossZ(e);return[c,e,b]}
 const nr=()=>{g.C().round++},zug=e=>{g.H().hp=400;return g.bossNeuZug(g.C(),e)},hp=()=>g.H().hp,sieg=()=>{g.S().log=[];A.equal(g.endCheck(),true);A.equal(g.S().combat,null)},chronik=t=>A.ok(g.S().log.some(x=>x.text===t),t);
-const treff=(e,n,el='phys',src={kind:'weapon'})=>{const U=g.U(),l=e.hp,r=g.math.random;U.e2src={manual:true,it:null,...src};wurf(.99);g.hitEnemy(e,n,el,{});U.e2src=null;g.math.random=r;return l-e.hp};
+const treff=(e,n,el='phys',src={kind:'weapon'})=>{const U=g.U(),r=g.math.random,vor=e.hp,max=e.max;delete e.halt;if(!e.bossDing){e.max=9999;e.hp=9000}const l=e.hp;U.e2src={manual:true,it:null,...src};wurf(.99);g.hitEnemy(e,n,el,{});U.e2src=null;g.math.random=r;const weg=l-e.hp;if(!e.bossDing){e.max=max;e.hp=Math.max(1,vor-weg);delete e.halt}return weg};
+// Kein Boss überspringt einen Abschnitt (Entscheidung 241)
+for(const n of['Baronin Ysmeralda Nachtweih','Der Vollendete','Der Rattenfänger','Kopfloser Reiter','Der Nachtfürst','Wächter von Niewinter','General der Verschwörer','Wurzelkönig','Glockenzehrer']){const[c,e]=auf(n);g.U().e2src={kind:'weapon',manual:true,it:null};wurf(.99);g.hitEnemy(e,9999,'phys',{});g.U().e2src=null;A.ok(e.hp>e.max*.55&&e.hp<e.max*.66,n)}
 const ev=k=>{g.EVS()[k]={st:'aktiv',notes:[],day:1}},ende=(k,x)=>A.equal(g.EVS()[k].end,x);
 const phase=(e,f)=>{e.hp=Math.floor(e.max*f)};
 { // Baronin: Gäste schützen sie, Spiegel zeigen sie, der Sarg hält sie; öffnen erlöst

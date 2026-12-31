@@ -48,5 +48,13 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',out='test-
   await f.locator('button',{hasText:'Siegelstein nach Niewinter'}).click();const t=await p.locator('#modal').innerText();A.match(t,/Ziel: Niewinter/);A.match(t,/Transport: Schiff/);A.match(t,/Ausgestellt von: Rektorin Maelis Sternwart/);await p.waitForTimeout(350);await p.screenshot({path:out+name+'-'+kleid+'-stein.png'});A.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  }
  await p.locator('#modal [data-a=reiseLos]').click();await p.evaluate(()=>fertig());A.deepEqual(await p.evaluate(()=>[S.loc,S.log.filter(l=>l.who==='you').pop().text]),['fern','Ich breche mit dem Schiff nach Niewinter auf.']);await p.waitForTimeout(400);await p.screenshot({path:out+name+'-unterwegs.png'});
+ // 7: Verkaufen, während der Erzähler schreibt, verwirft seine Antwort nicht mehr
+ const v=await p.evaluate(async()=>{neu('gildenring','Markt');S.inv.items=S.inv.items.filter(i=>i.base);const it=makeItem('langschwert',0);S.inv.items.push(it);U.sel=it.uid;const alt=dmSample;let los;dmSample=async()=>{await new Promise(r=>los=r);return{j:{narration:'Ankunft.',options:[{text:'Weiter',check:null}]}}};
+  const knopf=()=>{U.sel=it.uid;const b=document.createElement('button');b.dataset.a='sell';document.body.append(b);b.click();b.remove()},da=()=>S.inv.items.includes(it);
+  dm({kind:'free',text:'Ich warte.',say:'Ich warte.'});while(!los)await new Promise(r=>setTimeout(r,20));knopf();const waehrend=da();los();await fertig();dmSample=alt;const l=S.log.filter(x=>x.who==='dm').at(-1),txt=l.text,err=l.err||'';knopf();return{waehrend,txt,err,danach:da()}});
+ A.deepEqual(v,{waehrend:true,txt:'Ankunft.',err:'',danach:false});
+ // 8: Legendäre Belohnung zeigt vor der Wahl, was die Stücke können
+ const w8=await p.evaluate(()=>{S.rc11Pend=[{k:'probe',o:['IX-B23','IX-C21']}];const vor=S.inv.items.length;modal(rc11PickModal());return[[...document.querySelectorAll('#modal [data-a=rc11Pick]')].map(b=>b.querySelectorAll('.small').length>0),S.inv.items.length===vor]});
+ A.deepEqual(w8,[[true,true],true]);await p.waitForTimeout(300);await p.screenshot({path:out+name+'-belohnung.png'});
  A.deepEqual(err,[]);console.log('PASS Siegelsteine '+name);
 }finally{await b.close()}}})().catch(e=>{console.error(e);process.exit(1)});

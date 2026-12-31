@@ -34,16 +34,18 @@ Baronin: Wer den Sarg öffnet, statt ihn zu zerstören, kann sie erlösen (Autor
 
 Wurzelkönig und Glockenzehrer kommen über das Bestiarium und sind dort jetzt Bosse. Gerüchte über den Wurzelkönig gibt es in der Hainmauer statt im Messingviertel.
 
-## Gemessen (31.12.2026, je 100 Kämpfe, Stufe 8 und 12, Testheld nur mit Langschwert)
+## Gemessen (31.12.2026, je 60 Kämpfe, Stufe 8 und 12, Testheld nur mit Langschwert, schon mit der Regel aus Entscheidung 241)
 
-| Boss | achtet nicht | achtet | gerüstet | friedlicher Weg |
-|---|---|---|---|---|
-| Baronin | 0 % (ohne den Sarg geht es nicht) | 60–78 % | 98 % | 85–90 % |
-| Vollendeter | 52–59 % | 95–97 % | 100 % | – |
-| Rattenfänger | 13–35 % | 85–87 % | 100 % | 44–57 % |
-| Reiter | 25–35 % | 86–88 % | 100 % | sofort, wenn die Wahrheit bekannt ist |
-| Nachtfürst | 45–52 % | 96–99 % | 100 % | 93–100 % |
-| Wächter | 46–64 % | 89–90 % | 100 % | 82–86 % |
-| General | 7–36 % | 53–64 % | 100 % | 99–100 % |
-| Wurzelkönig | 0–4 % | 43–46 % | 99–100 % | 94–96 % |
-| Glockenzehrer | 44–47 % | 43–44 % | 95–97 % | Glocken: 50–57 % |
+| Boss | achtet | gerüstet | friedlicher Weg |
+|---|---|---|---|
+| Baronin | 75 % | 98–100 % | 82–87 % |
+| Vollendeter | 78–85 % | 98–100 % | – |
+| Rattenfänger | 73–83 % | 100 % | 40–60 % |
+| Reiter | 60–67 % | 100 % | sofort, wenn die Wahrheit bekannt ist |
+| Nachtfürst | 93–95 % | 100 % | 92–100 % |
+| Wächter | 78–90 % | 97–100 % | 82 % |
+| General | 35–55 % | 100 % | 100 % |
+| Wurzelkönig | 32–35 % | 98–100 % | 85–92 % |
+| Glockenzehrer | 25–32 % | 92 % | mit Glocken vorher 50–57 % |
+
+Wer jede Ansage ignoriert, gewinnt deutlich seltener; bei der Baronin geht es ohne den Sarg gar nicht.
