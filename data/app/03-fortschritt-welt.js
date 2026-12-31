@@ -355,6 +355,8 @@ function spellcraftMountHostedArcane(root,launch,{submitAnswer,requestHelp,newId
  // reservation or reward is created until the player explicitly enters the exam.
 // Eine neue Lehre beginnt mit der Vorlesung, danach immer mit der Übung (Entscheidung 144). Nur eine Anzeigehilfe je Gerät, kein Spielstand.
 function lehreGelesen(id,merke){const k='valcrest.lehren.'+(S?.persist?.run_id||'');let l=[];try{l=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(l))l=[]}catch{}if(!merke)return l.includes(id);if(!l.includes(id))try{localStorage.setItem(k,JSON.stringify([...l,id].slice(-200)))}catch{}return true}
+/* Gespräch mit dem Lehrmeister: nur im Speicher, bis eine andere Lektion aufgeschlagen wird. */
+let lehrGespraech={id:null};const lehrMerk=id=>lehrGespraech.id===id&&lehrGespraech.s===S?lehrGespraech:(lehrGespraech={id,s:S});
 function spellcraftMountResearchLesson(root,row,{onClose,onExam}){
  const frame=root.ownerDocument.createElement('iframe');frame.title='Unterricht · '+row.name;frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.className='lehre-frame';
  let closed=false;
@@ -362,7 +364,7 @@ function spellcraftMountResearchLesson(root,row,{onClose,onExam}){
  frame.addEventListener('load',()=>{
   if(closed)return;
   const d=frame.contentDocument,w=frame.contentWindow,script=d.createElement('script');script.src=new URL('integration/spellcraft/ports/hosted-arcane-presenter.js',document.baseURI).href;
-  script.onload=()=>{if(!closed)try{w.ValcrestHostedArcanePresenter.mountLesson({taskId:row.taskId,mentorName:row.mentorName,lecture:!lehreGelesen(row.taskId),onRead:()=>lehreGelesen(row.taskId,true),onClose:close,onExam:()=>{if(closed)return;closed=true;frame.remove();onExam();}});}catch(e){close();}};
+  script.onload=()=>{if(!closed)try{w.ValcrestHostedArcanePresenter.mountLesson({taskId:row.taskId,mentorName:row.mentorName,lecture:!lehreGelesen(row.taskId),onRead:()=>lehreGelesen(row.taskId,true),onFragen:(ort,stoff)=>typeof lehrFeld==='function'&&lehrFeld(ort,{id:row.taskId,titel:row.name,lehrer:row.mentorName,stoff},lehrMerk(row.taskId)),onClose:close,onExam:()=>{if(closed)return;closed=true;frame.remove();onExam();}});}catch(e){close();}};
   script.onerror=close;d.head.append(script);
  },{once:true});
  frame.src=new URL('integration/arcane-research/core/index.html',document.baseURI).href;root.replaceChildren(frame);return {dispose:close};
@@ -2438,7 +2440,9 @@ function squirePracticeRender(q){
   body+='<h3>'+esc(l.title)+'</h3><p>'+esc(l.mentorText)+'</p><p class="small">'+esc(l.exercise)+'</p><hr><h3>Praktische Übung</h3><p>'+esc(p.scenario)+'</p><p>Budget: <b>'+r.remaining+' / '+p.budget+'</b> · Ziele: '+r.completed+' / '+r.total+' · Variante '+(q.seed+1)+'</p><div class="opts">'+p.actions.map(a=>btn('pick:'+a.id,a.label+' · '+a.cost+' P',q.answer.includes(a.id))).join('')+'</div><h3>Handlungsfolge</h3><ol>'+q.answer.map(id=>'<li>'+esc(p.actions.find(a=>a.id===id).label)+'</li>').join('')+'</ol><div class="row">'+btn('undo','Rückgängig',!q.answer.length)+btn('reset','Neustart')+btn('next','Nächste Variante')+btn('check','Auswerten')+btn('record',squirePracticeKnown(l.id)?'Bereits vermerkt':'Übung vermerken',!r.passed||squirePracticeKnown(l.id))+'</div><p role="status" aria-live="polite">'+esc(q.feedback||'')+'</p><div class="row">'+(LESSON_GAME[l.id]?btn('spiel','Spiel zur Lehre: '+LESSON_GAME[l.id][2]):'')+btn('list','Zurück zur Lehrauswahl')+'</div>';
   }
  }
- modal(body+'</div><div class="row">'+close+'</div>');
+ const lies=q.lesson&&q.lessons.find(l=>l.id===q.lesson&&l.section!=='practice');
+ modal(body+'</div>'+(lies?'<div data-lehrort></div>':'')+'<div class="row">'+close+'</div>');
+ if(lies&&typeof lehrFeld==='function')lehrFeld($('#mbox').querySelector('[data-lehrort]'),{id:lies.id,titel:lies.title,lehrer:'der Lehrmeister',stoff:[lies.mentorText,lies.objective,lies.exercise,lies.rubric].filter(Boolean).join('\n')},lehrMerk(lies.id));
 }
 async function squirePracticeOpen(){
  if(!squirePracticeAllowed())return;

@@ -3355,3 +3355,13 @@ Im Testlauf war das Gossenkind nach Akt 2 erst Stufe 4, die meisten Nebengeschic
 - **Bande:** Rika, Ole, Fips und Kesh beginnen mit Beziehung 20 („Bekannt“). Ältere Spielstände bekommen die 20 einmal dazu, Kesh nur, solange seine Geschichte nicht entschieden ist. Fips ist als Kind eingetragen.
 
 Test: `magier-lauf-browser.cjs`, Abschnitte 7 und 14.
+
+## 254 · Den Lehrmeister fragen (31.12.2026, Autor 15:49: „#234 und #231 angehen“)
+
+Neubau des Entwurfs #234 auf dem heutigen Stand. Unter jeder Vorlesung der Magier und jeder Leselektion im Liber Disciplinae steht „Frag …“: freie Frage oder zwei Vorschläge, Antwort in der Stimme des Lehrers.
+
+- Grundlage ist nur der Lehrtext der Lektion, bei 15 Lektionen dazu geprüfte Belege mit Link. Deckt der Text die Frage nicht, sagt der Lehrer das.
+- Keine Spielzeit, keine EP, kein Eintrag im Spielstand. In Übungen und Prüfungen gibt es das Feld nicht.
+- Eine Frage im Freitext („Was macht Funke?“) wirkt den genannten Zauber nicht mehr, sondern geht an den Erzähler.
+
+Test: `lehrfragen-browser.cjs`.

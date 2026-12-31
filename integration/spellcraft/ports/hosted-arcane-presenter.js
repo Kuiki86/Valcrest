@@ -668,7 +668,7 @@ const VcWave=(()=>{
  }
  // Instruction is entirely local and deliberately has no submit/help/save
  // host callbacks. The original fixed guided example and prediction remain.
- function mountLesson({taskId,mentorName,lecture:reading=false,onRead,onClose,onExam}){
+ function mountLesson({taskId,mentorName,lecture:reading=false,onRead,onFragen,onClose,onExam}){
   must(!current&&M.ids.includes(taskId)&&typeof onClose==='function'&&typeof onExam==='function','HOSTED_LESSON');
   $('lesson').value=taskId;$('seed').value='17';start(true);
   const lecture=$('lecture-section'),bank=$('experiment').closest('section'),main=bank.closest('main');
@@ -686,6 +686,8 @@ const VcWave=(()=>{
   exit.classList.add('vcs-leave');VcStage.tool(exit,'leave','');exam.className='vcs-side';exam.setAttribute('aria-label',exam.textContent);exam.textContent='Prüfung';VcStage.tool(back,'book','Lesen');VcStage.tool($('reset'),'reset','Neu');
   bank.classList.add('vcs-bank');const view=VcStage.mount({bank,title,leave:exit,side:[exam],tools:[back,$('reset')],submit:$('submit')});
   // The lecture is a book page of its own. A new lesson opens with it, a known one with the bench (Decision 144).
+  // Questions to the mentor belong to the lecture, never to the exam. The host answers; here only the text of this lecture is handed over.
+  if(typeof onFragen==='function')try{onFragen(lecture,L[taskId].name+'\n'+[...lecture.querySelectorAll('.lecture-line,p,li')].filter(n=>!n.querySelector('p,li')).map(n=>n.textContent.trim()).filter(Boolean).join('\n'));}catch(e){}
   const foot=document.createElement('div');foot.className='vcs-reader-foot';foot.append(practiceBtn);lecture.append(foot);lecture.classList.add('vcs-reader');
   function show(practiceMode){lecture.style.display=practiceMode?'none':'';bank.style.setProperty('display',practiceMode?'grid':'none','important');if(practiceMode)view.speak();else{view.hush();lecture.scrollTop=0;}}
   const style=document.createElement('style');style.textContent='.vcs .vcs-reader{box-sizing:border-box;height:100%;overflow:auto;margin:0;padding:18px max(18px,calc(50% - 340px)) 0;border:0;border-radius:0;background:#1a140e;font-size:1.02rem;line-height:1.6}.vcs-reader h2{font-size:1.5rem;margin:0}.vcs-reader .lecture-line{margin:12px 0}.vcs-reader-foot{position:sticky;bottom:0;margin:14px -18px 0;padding:8px 18px max(10px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#1a140e 26%)}.vcs-reader-foot button{width:100%;min-height:48px;font-weight:700;color:#241603;background:linear-gradient(#f3d48c,#c8953e);border-color:#ffe9b8}#visual .deep-lab>p.small{display:none}';document.head.append(style);

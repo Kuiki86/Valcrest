@@ -10,6 +10,8 @@ on:
       - 'tests/native-nexus-story-browser.cjs'
       - 'tests/nexus-vollbild-browser.cjs'
       - 'tests/lehren-vollbild-browser.cjs'
+      - 'tests/lehrfragen-browser.cjs'
+      - 'data/lehrfragen/**'
       - 'tests/feinschliff-browser.cjs'
       - 'tests/admin-research-browser.cjs'
       - 'tests/admin-research-models.cjs'
@@ -151,4 +153,5 @@ jobs:
           node tests/native-nexus-story-browser.cjs
           node tests/nexus-vollbild-browser.cjs
           node tests/lehren-vollbild-browser.cjs
+          node tests/lehrfragen-browser.cjs
           node tests/feinschliff-browser.cjs
