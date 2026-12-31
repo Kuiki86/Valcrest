@@ -52,7 +52,6 @@ function reiseDM(a){const r=reiseVon(a),x=r?.typ==='hin'&&questDinge().find(x=>x
  return`\n\nREISE (verbindlich): Der Held ist mit Siegelstein ${S.reise?.da?'in '+S.reise.ziel:T[2]+' unterwegs nach '+S.reise?.ziel}, außerhalb der Stadt. Er bleibt dort, bis der Spieler selbst heimreist; andere Ziele gibt der Stein nicht her. Setze "loc":null und nenne den genauen Ort in szene.ort${S.reise?.da?'':'; ist er angekommen, steht darin „'+S.reise?.ziel+'“'}. Einrichtungen der Stadt (Händler, Unterricht, Aushang) gibt es hier nicht. Biete ab und zu die Heimreise an.`}
 /* Wendepunkte außerhalb der Stadt */
 const BEAT_FERN={n2c:['Niewinter','Schiff'],n2d:['Niewinter','Schiff']};
-const beatErlaubt=b=>!BEAT_FERN[b]||S.loc==='fern';
 function beatReise(next){const f=next&&BEAT_FERN[next[0]];if(!f||S.loc==='fern')return'';return steineOffen().some(x=>x.ziel===f[0])?` Er spielt auf der Reise nach ${f[0]}; den Siegelstein hat der Held schon.`:` Er spielt auf der Reise nach ${f[0]}, der Held braucht dafür zuerst einen Siegelstein (Ziel ${f[0]}, Transport ${f[1]}). Lass ihn zu ${REKTORIN} rufen, die ihn ausstellt; den Wendepunkt setzt du erst unterwegs.`}
 
 /* ---- Ansicht ---- */

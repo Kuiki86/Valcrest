@@ -3303,3 +3303,17 @@ Tests: `boss-paket-drei.cjs`, `npc-gegner-browser.cjs`.
 - **Lesen bis zum Ende** gibt einmal Gassenwissen dauerhaft +1. Das ist eine ausdrückliche Ausnahme des Autors von der Regel, dass Lesen keine Fertigkeit gibt (233).
 - **Samtener Schleier:** Nur die Sonderausgabe nennt ihn, und nur im Erwachsenenmodus. Danach steht er auf der Karte, ohne Einladung. Wer den Erwachsenenmodus später einschaltet, schlägt das Buch noch einmal auf.
 - **Gewöhnlicher Band I** (Pilgerherberge) enthält den Eintrag nicht mehr und nennt nur das Gerücht vom Spieltisch.
+
+## 247 · Ende der Hauptgeschichte und Tempo von Akt 3 (31.12.2026, Autor 10:23 zum Vorschlag: „Ja“)
+
+- **Tempo:** Wendepunkte zählen nur der Reihe nach. In Akt 3 liegt zwischen zwei Wendepunkten mindestens eine Nacht. Das Finale des Magiers braucht die Tafel auf 3 von 5 und den Stadtschutz auf 2 von 5. Rattenkönig (Gossenkind) und Oberhaupt des verschwörenden Hauses (Knappe) müssen im Kampf überwunden sein, auch friedlich. Was fehlt, steht in der Chronik.
+- **Schlusskapitel:** Nach dem letzten Wendepunkt steht die Karte „Das Schlusskapitel“ bereit. Der Erzähler schreibt 350 bis 500 Wörter. Danach öffnet sich die Seite „Ende des ersten Bandes“ mit Kapitel, Stadt, Weggefährten, Bossen und Zahlen. In der Chronik lässt sie sich wieder lesen.
+- **Lohn:** ein Titel nach Herkunft und Ausgang und einmal eine halbe Stufe EP.
+- **Friede:** Der Bürgerkrieg endet und flammt nicht wieder auf. Vorher kamen nach dem geheimen Akt wieder Kriegsmeldungen, beim Magier auch die drei Pflichten.
+- **Drahtzieher des Magiers:** wird im Schlusskapitel enttarnt und flieht mit dem Buch in die Tiefe. Er taucht erst im Bogen „Das Portal unter Valcrest“ wieder auf.
+- **Geheimer Akt:** eigenes Ende „Ende des zweiten Bandes“ mit Titel für „verbannt“ und „besiegt“.
+- Fertige alte Spielstände bekommen Schlusskapitel und Lohn nachträglich.
+
+Selbst festgelegt (bitte prüfen): die Titel, die Sätze zur Stadt und die sechs Friedensmeldungen in `data/app/08zd-schluss.js`; die Reihenfolge gilt in allen Akten; auch der geheime Akt gibt eine halbe Stufe EP.
+
+Test: `schluss-browser.cjs`.

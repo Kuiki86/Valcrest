@@ -27,6 +27,7 @@ on:
       - 'tests/magier-restpunkte-browser.cjs'
       - 'tests/magier-lauf-browser.cjs'
       - 'tests/siegelsteine-browser.cjs'
+      - 'tests/schluss-browser.cjs'
       - 'tests/schneiderin-browser.cjs'
       - 'tests/ui-fein-browser.cjs'
       - 'tests/rucksack-browser.cjs'
@@ -86,7 +87,7 @@ jobs:
             spiele: schloss:chromium siebte-lampe vertrag strasse nest
           - name: "Street, shadows, roofs and tidy screens"
             bilder: strasse
-            spiele: luege lehren lehren-rest kommt schatten daecher sicherung admin-stufe startwerte magier-restpunkte magier-lauf siegelsteine schneiderin ui-fein rucksack kurze-texte spiele-kleid fenster
+            spiele: luege lehren lehren-rest kommt schatten daecher sicherung admin-stufe startwerte magier-restpunkte magier-lauf siegelsteine schluss schneiderin ui-fein rucksack kurze-texte spiele-kleid fenster
     steps:
       - uses: actions/checkout@v4
         with:
@@ -131,5 +132,6 @@ jobs:
             test-results/magier-restpunkte
             test-results/magier-lauf
             test-results/siegelsteine
+            test-results/schluss
             test-results/schneiderin
             test-results/rucksack
