@@ -9,5 +9,5 @@
 **Selbst festgelegt (bitte prüfen):** Spielregeln, Einsätze (1 und 5 Silber, 1 Gold), Buch ab 5 Silber, das Schlusskapitel „Am Rand, in anderer Tinte“
 
 **Offen:**
-- [ ] `beilagen-browser` wurde auf GitHub einmal mitten im Test verlassen, Ursache unbekannt; der Test schreibt jetzt jede Navigation mit
+- [x] `beilagen-browser` meldete auf GitHub „navigation“, obwohl keine war: Chromium räumt ein wartendes Versprechen weg, Playwright 1.58 übersetzt das falsch. Lange Aufrufe in `page.evaluate` deshalb an `window` hängen
 - [ ] „Die siebte Glocke“ (Beilage zu Band I) führt weiterhin auch zum Samtenen Schleier; bei Bedarf an die Sonderausgabe binden

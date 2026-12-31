@@ -16,7 +16,7 @@ const ORT={'kir-glaubenslehren':['tempel','Bibliothek der Glaubenslehren'],'kir-
  const browser=await chromium.launch({headless:true});
  try{
   const page=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'}),errors=[];
-  page.on('framenavigated',f=>{if(f===page.mainFrame())console.log('Seite geladen:',f.url())}); // on 31.12.2026 the page was once left in mid-test, reason unknown
+  // window.offen keeps the pending promise alive: Chromium may collect it, and Playwright 1.58 then reports a navigation that never happened
   page.on('pageerror',e=>errors.push(e.message));await page.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
   await page.goto('http://127.0.0.1:8765/index.html');
   const setup=()=>page.evaluate(()=>{tutOpen=()=>{};window.dmN=0;dm=()=>{window.dmN++}});
@@ -24,7 +24,7 @@ const ORT={'kir-glaubenslehren':['tempel','Bibliothek der Glaubenslehren'],'kir-
   await page.waitForFunction(()=>!!libEditions);
   const at=l=>page.evaluate(([loc,ort])=>{S.loc=loc;S.scene={loc,ort};U.view='story';render();return {pick:libPick(),dm:libDM({kind:'free',text:'Ich suche nach Büchern.'})}},ORT[l]);
   const bereit=id=>page.waitForFunction(id=>U.book?.id===id&&!U.book.loading&&document.querySelector('[data-folio-reader]')?.dataset.folioReady==='1',id,{timeout:20000});
-  const open=async id=>{await page.evaluate(id=>{U.view='story';render();return libOpen(id)},id);await bereit(id)};
+  const open=async id=>{await page.evaluate(id=>{U.view='story';render();return window.offen=libOpen(id)},id);await bereit(id)};
   const kapitel=()=>page.evaluate(()=>U.book.manuscript.chapters.map(c=>c.id+'|'+c.title)),next=page.locator('[data-folio-nav="next"]');
   const lesen=async()=>{await page.locator('[data-folio-nav="contents"]').click();while(await next.isEnabled())await next.click()};
   const echos=()=>page.evaluate(()=>[...new Set([...H().echoes,...(H().echoBook||[])])]);
