@@ -3365,3 +3365,10 @@ Test: `magier-lauf-browser.cjs`, Abschnitte 7 und 14.
 Selbst festgelegt (bitte prüfen): In den ersten zwei Abschnitten des Endkampfs läuft das Menüthema. Im Menü gibt es den Knopf „Musik an/aus“; wer im Spiel stumm schaltet, hört auch im Menü nichts. Das Spiel zeigt die Titel nur als „Valcrest“ und „Finale“, weil die echten Titel verraten, dass der Dreizehnte mit der Zeit zu tun hat.
 
 Tests: `musik-zuordnung.cjs`, `musik-wechsel-browser.cjs`.
+
+## 252 · 35 EP für verlangte Proben (31.12.2026, Autor 14:57: „Wir sollten 35ep vergeben wenn man eine durch den dm erzwungene probe gemacht hat“)
+
+- Verlangt der Dungeonmaster eine Probe („Probe nötig“, W20 würfeln), gibt sie fest 35 EP, gelungen oder misslungen. Gutgeschrieben wird mit der Antwort des Erzählers, genau einmal, auch wenn er ausfällt und man es erneut versucht.
+- Proben, die an einer Auswahl hängen, geben diese EP nicht: Die wählt der Spieler selbst (so gelesen, bitte prüfen).
+
+Code: `EP_PROBE` (`03-fortschritt-welt.js`). Test: `magier-lauf-browser.cjs`, Abschnitt 15.
