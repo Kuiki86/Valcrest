@@ -11,4 +11,5 @@
 **Offen:**
 - [x] Bosse gemeinsam mit dem Autor entwerfen, danach die Elite
 - [x] Geisterrufer (Schamane) war zu stark: Wolf mit halben LP, Schild bleibt (Entscheidung 249)
-- [ ] Neues Bild für die Evakuiererin ohne Kind und eine älter wirkende Barrikadenläuferin
+- [x] Neues Bild für die Evakuiererin ohne Kind
+- [x] Eine älter wirkende Barrikadenläuferin

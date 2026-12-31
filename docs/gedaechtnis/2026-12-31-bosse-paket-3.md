@@ -9,4 +9,4 @@
 **Selbst festgelegt (bitte prüfen):** alle Zahlen und Texte; Freunde ab Beziehung 40 (bestätigt, 249) und ihre Hilfe nach Beruf; Tamberlin, Kesh und der Wurzelkönig helfen nur, wenn sie friedlich gerettet wurden; Tafelwissen als Schwachstelle.
 
 **Offen:**
-- [ ] Eigene Bilder für Naevyra, Paradoxritter und Gefäß (bis dahin Platzhalter)
+- [x] Eigene Bilder für Naevyra, Paradoxritter und Gefäß (bis dahin Platzhalter)
