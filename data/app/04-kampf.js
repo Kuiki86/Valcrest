@@ -329,7 +329,7 @@ function enemyApplyControlAware(e,k,n,profileId=null,kind='set',options){
  * Grenzen: gewöhnliche Raserei bei der Hälfte, Bosse mit eigenen Abschnitten bringen ihre mit. e.halt = {n: überschrittene Grenzen, r: Runde}. */
 const bossGrenzen=e=>e?.tier!=='boss'||e.npcTrug||e.summon?[]:istBlob(e)?[BLOB.phase2,BLOB.phase3]:(typeof bossNeu==='function'&&bossNeu(e)?.teile)||[.5];
 function bossHaelt(c,e,x,notes){if(x<=0||e.hp<=0)return x;const G=bossGrenzen(e),q=e.halt;if(!G.length)return x;if(q&&q.r===c.round){notes.push('hält dem Schlag stand');return 0}
- const n=G.findIndex((g,i)=>i>=(q?.n||0)&&e.hp>=e.max*g);if(n<0)return x;const boden=Math.max(1,Math.ceil(e.max*G[n])-1);if(e.hp-x>boden)return x;
+ const ab=Math.max(q?.n||0,((e.bz||e.blob)?.p||1)-1),n=G.findIndex((g,i)=>i>=ab&&e.hp>=e.max*g);if(n<0)return x;const boden=Math.max(1,Math.ceil(e.max*G[n])-1);if(e.hp-x>boden)return x;
  e.halt={n:n+1,r:c.round};if(e.hp-x<boden)notes.push('wankt, fällt aber noch nicht');return Math.min(x,e.hp-boden)}
 function hitEnemy(e,dmg,el,o={}){const c=C(),m=M();if(c.schleich)c.schleich.tat=1;if(e.hp<=0)return 0;const pre={...e.cond},SR=U.e2in?null:U.e2src;sfx('hit');let x=dmg;const rc11B08=SR?.manual&&!U.e2in&&!U.hexOn&&globalThis.VC_RC11?.activeArmor(S.inv.items,'B08');const notes=[],rc11ShieldBefore=e.shield||0;
  if(el!=='schall'&&SR?.manual&&SR.kind==='weapon'&&SR.it&&IT[SR.it.def].tags.includes('Feuerwaffe')&&e.shield>0&&!c.rc11A08&&rc11Neighbors('A08').some(i=>i.uid===SR.it.uid)){const p=rc11Special('A08',1);if(p){c.rc11A08=true;const n=Math.min(e.shield,Math.round(6*p.mul));e.shield-=n;notes.push('Belagerungskern: '+n+' Schild abgebaut');}}
