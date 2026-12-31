@@ -1210,7 +1210,15 @@ function codexModal(){const t=U.ctab||'gegner';S.codex=S.codex||{gegner:{},orte:
 
 /* ============ Klang ============ */
 const SND={ctx:null,amb:null,ambLoc:null};
-function sndOn(){return(S&&S.settings||{}).snd!==false}
+/* Im Menü ist kein Spielstand geladen. Dort gilt, was zuletzt im Spiel eingestellt war, dazu der eigene Knopf für die Menümusik. */
+const klangLies=(k,d)=>{try{return localStorage.getItem('vc-'+k)??d}catch(e){return d}};
+const klangGemerkt=()=>{try{return JSON.parse(klangLies('klang','{}'))||{}}catch(e){return{}}};
+const klangE=()=>S?S.settings||{}:klangGemerkt();
+function klangMerk(){const E=S.settings||{},t=JSON.stringify({snd:E.snd,amb:E.amb,vol:E.vol});if(t!==SND.merk){SND.merk=t;try{localStorage.setItem('vc-klang',t)}catch(e){}}}
+const menueMusikAn=()=>klangLies('menuemusik','1')!=='0'&&klangGemerkt().snd!==false&&klangGemerkt().amb!==false;
+function menueMusikTog(){if(menueMusikAn()&&SND.trkWait){SND.trkGo();return}/* wartet nur auf die erste Berührung */
+ const an=!menueMusikAn();try{localStorage.setItem('vc-menuemusik',an?'1':'0');if(an)localStorage.setItem('vc-klang',JSON.stringify({vol:klangGemerkt().vol}))}catch(e){}SND.merk=null;ambient()}
+function sndOn(){return klangE().snd!==false}
 function actx(){if(!SND.ctx){try{SND.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(SND.ctx&&SND.ctx.state==='suspended')SND.ctx.resume();return SND.ctx}
 function tone(f,d,type='sine',v=.15,when=0,slide=0){const a=actx();if(!a||!sndOn())return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+when);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),a.currentTime+when+d);g.gain.setValueAtTime(0,a.currentTime+when);g.gain.linearRampToValueAtTime(v*(((S&&S.settings)||{}).vol??.7),a.currentTime+when+.01);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+when+d);o.connect(g).connect(a.destination);o.start(a.currentTime+when);o.stop(a.currentTime+when+d+.05)}
 function noise(d,v=.15,freq=1200){const a=actx();if(!a||!sndOn())return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.type='bandpass';f.frequency.value=freq;g.gain.value=v*(((S&&S.settings)||{}).vol??.7);s.buffer=b;s.connect(f).connect(g).connect(a.destination);s.start()}
@@ -1222,14 +1230,16 @@ const AMBM={kronhuegel:[[196,247,294,392],5200,'triangle'],arkanum:[[220,277,330
 /* Ein Eintrag ist [Titel, Datei] oder eine Playlist [Titel, [[Titel, Datei], …]].
    Playlists laufen nacheinander und beginnen danach von vorn; Einzeltitel laufen in Schleife.
    Novizen-Ambient: Liste unter 'schule', Knappen-Ambient: Liste unter 'knappe'.
-   Welches Stück je Herkunft in Kampf, Bosskampf, Romanze und Verführung läuft, steht in MUSIK. */
-const TRACKS={battle:['Battlemage','audio/battlemage.mp3'],boss:['Battlemage Epic','audio/battlemage_epic.mp3'],schule:['Novizen-Ambient',[['Way of the Novice','audio/way_of_the_novice.mp3'],['Halls of Ancient Knowledge','audio/halls_of_ancient_knowledge.mp3']]],knappe:['Knappen-Ambient',[['Oath of the Squire','audio/oath_of_the_squire.mp3'],['Where the River Flows','audio/where_the_river_flows.mp3']]],
+   Welches Stück je Herkunft in Kampf, Bosskampf, Romanze und Verführung läuft, steht in MUSIK.
+   Das Thema läuft im Menü und im Endkampf bis zum letzten Abschnitt, dort das Finale (endMusik).
+   Beide heißen absichtlich neutral: Die Optionen zeigen den Titel, und der echte verriete etwas. */
+const TRACKS={menue:['Valcrest','audio/valcrest_thema.mp3'],finale:['Finale','audio/finale.mp3'],battle:['Battlemage','audio/battlemage.mp3'],boss:['Battlemage Epic','audio/battlemage_epic.mp3'],schule:['Novizen-Ambient',[['Way of the Novice','audio/way_of_the_novice.mp3'],['Halls of Ancient Knowledge','audio/halls_of_ancient_knowledge.mp3']]],knappe:['Knappen-Ambient',[['Oath of the Squire','audio/oath_of_the_squire.mp3'],['Where the River Flows','audio/where_the_river_flows.mp3']]],
  romNovize:['Burning Desire','audio/burning_desire.mp3'],verfNovize:['Seduction of the Flame','audio/seduction_of_the_flame.mp3'],
  gosse:['A Stolen Tomorrow','audio/a_stolen_tomorrow.mp3'],kampfGosse:['The Streets Fight Back','audio/the_streets_fight_back.mp3'],bossGosse:['No Mercy for the Crown','audio/no_mercy_for_the_crown.mp3'],romGosse:['A Moment the World Cannot Steal','audio/a_moment_the_world_cannot_steal.mp3'],verfGosse:['A Thief’s Dirty Little Secret','audio/a_thiefs_dirty_little_secret.mp3'],
  kampfKnappe:['The Weight of Steel','audio/the_weight_of_steel.mp3'],bossKnappe:['And Still We Stand','audio/and_still_we_stand.mp3'],romKnappe:['For you I would break my Oath','audio/for_you_i_would_break_my_oath.mp3'],verfKnappe:['Forbidden Intimacy','audio/forbidden_intimacy.mp3']};
 const MUSIK={novize:{kampf:'battle',boss:'boss',rom:'romNovize',verf:'verfNovize'},gosse:{kampf:'kampfGosse',boss:'bossGosse',rom:'romGosse',verf:'verfGosse'},knappe:{kampf:'kampfKnappe',boss:'bossKnappe',rom:'romKnappe',verf:'verfKnappe'}};
 const musik=()=>S&&S.hero&&MUSIK[S.hero.origin]||{};
-const isFightTrk=k=>Object.values(MUSIK).some(m=>m.kampf===k||m.boss===k);
+const isFightTrk=k=>k==='finale'||Object.values(MUSIK).some(m=>m.kampf===k||m.boss===k);
 /* Stimmung außerhalb des Kampfes: 'verf' (nur 18+), 'rom' oder null. Sind Minderjährige in der Szene, immer null.
    Romanze: Gespräch mit einer Romanze oder allein mit ihr in der Szene. Der Begleiter zählt nur im Gespräch, sonst liefe das Lied dauernd. */
 function trackMood(){if(!S||S.combat)return null;const sc=S.scene||{},N=S.npcs||{},tk=S.talk&&S.talk.n;
@@ -1242,7 +1252,9 @@ const trkList=k=>{const p=TRACKS[k][1];return Array.isArray(p)?p:[[TRACKS[k][0],
 const trkTitle=k=>{const a=SND.trks&&SND.trks[k],l=trkList(k);return l[a?(+a.dataset.i||0)%l.length:0][0]};
 const baseTrack=()=>S&&S.hero&&S.hero.origin==='novize'?'schule':S&&S.hero&&S.hero.origin==='knappe'?'knappe':S&&S.hero&&S.hero.origin==='gosse'?'gosse':null;
 const trackFor=()=>musik()[trackMood()]||baseTrack();
-const fightTrack=()=>S&&S.combat&&musik()[(S.combat.en||[]).some(e=>e.tier==='boss')?'boss':'kampf']||null;
+/* Gefäß des Dreizehnten: nie die übliche Bossmusik. Der letzte Abschnitt ist bz.p 3. */
+const endMusik=()=>{const e=S&&S.combat&&(S.combat.en||[]).find(e=>e.boss==='gefaess');return e?e.bz&&e.bz.p>=3?'finale':'menue':null};
+const fightTrack=()=>endMusik()||S&&S.combat&&musik()[(S.combat.en||[]).some(e=>e.tier==='boss')?'boss':'kampf']||null;
 /* iPhone and iPad (Safari/WebKit on iOS) ignore HTMLMediaElement.volume: it stays 1. A fade
    then changes nothing audible, and on a track change both tracks played at full volume
    until the fade timer ended. Where volume cannot be set, a fade completes at once, so the
@@ -1253,17 +1265,17 @@ function fadeTo(a,to,ms,done){clearInterval(a._f);a._f=null;if(!volCtl()){done&&
 /* play() resolves only once the file has loaded, on a phone often seconds later. If the
    scene changed meanwhile (e.g. ambient -> seduction), this track is already fading out:
    fading it back in made both tracks play on. Only the current track is faded in. */
-function trkStart(a,v,ms){if(document.hidden)return;a.volume=Math.min(a.volume,v);const pr=a.play();if(pr&&pr.then)pr.then(()=>{if(SND.trk===a)fadeTo(a,v,ms)}).catch(()=>{if(SND.trk!==a||SND.trkWait)return;SND.trkWait=1;const go=()=>{SND.trkWait=0;document.removeEventListener('pointerdown',go,true);document.removeEventListener('keydown',go,true);if(SND.trk&&SND.ambLoc&&String(SND.ambLoc).startsWith('trk:')){SND.trk.volume=0;SND.trk.play().then(()=>fadeTo(SND.trk,trkVol(),1500)).catch(()=>{})}};document.addEventListener('pointerdown',go,true);document.addEventListener('keydown',go,true)})}
-const trkVol=()=>clamp((((S&&S.settings)||{}).vol??.7)*.4,0,1);
-function trackPlay(k){const v=trkVol(),old=SND.trk,fight=isFightTrk(k)||(old&&isFightTrk(old.dataset.k));const ms=fight?1200:4000;
+function trkStart(a,v,ms){if(document.hidden)return;a.volume=Math.min(a.volume,v);const pr=a.play();if(pr&&pr.then)pr.then(()=>{/* inzwischen ausgeschaltet: nicht wieder einblenden */if(SND.trk===a&&SND.ambLoc==='trk:'+a.dataset.k)fadeTo(a,v,ms)}).catch(()=>{if(SND.trk!==a||SND.trkWait)return;SND.trkWait=1;/* Bei Berührung zählt oft erst das Loslassen als Erlaubnis. Deshalb warten, bis es wirklich spielt. */const EV=['pointerdown','pointerup','click','keydown'],weg=()=>{SND.trkWait=0;for(const x of EV)document.removeEventListener(x,go,true)};const go=ev=>{if(ev?.target?.closest?.('[data-a="menueMusik"]'))return;const t=SND.trk;if(!t||!t.paused||!String(SND.ambLoc||'').startsWith('trk:')){weg();return}t.volume=0;t.play().then(()=>{weg();if(SND.trk===t&&SND.ambLoc==='trk:'+t.dataset.k)fadeTo(t,trkVol(),1500)}).catch(()=>{})};SND.trkGo=go;for(const x of EV)document.addEventListener(x,go,true)})}
+const trkVol=()=>clamp((klangE().vol??.7)*.4,0,1);
+function trackPlay(k){const v=trkVol(),old=SND.trk,kampf=!!(S&&S.combat),fight=kampf||isFightTrk(k)||(old&&isFightTrk(old.dataset.k));const ms=fight?1200:4000;
  if(!k){if(old&&!old.paused)fadeTo(old,0,600,()=>old.pause());return}
  if(old&&old.dataset.k===k){if(old.paused){old.volume=0;trkStart(old,v,1200)}else fadeTo(old,v,300);return}
  SND.trks=SND.trks||{};let a=SND.trks[k];if(!a){const l=trkList(k);a=new Audio(l[0][1]);a.loop=l.length===1;a.preload='auto';a.dataset.k=k;a.dataset.i='0';a.title=l[0][0];SND.trks[k]=a;
   if(l.length>1)a.addEventListener('ended',()=>{const i=(+a.dataset.i+1)%l.length;a.dataset.i=String(i);a.src=l[i][1];a.title=l[i][0];if(SND.trk===a&&SND.ambLoc==='trk:'+k&&!document.hidden)a.play().catch(()=>{})})}
- if(isFightTrk(k))a.currentTime=0;a.volume=0;SND.trk=a;
+ if(kampf||isFightTrk(k))a.currentTime=0;a.volume=0;SND.trk=a;
  if(old&&!old.paused)fadeTo(old,0,ms,()=>old.pause());trkStart(a,v,old&&!old.paused?ms:1500)}
 document.addEventListener('visibilitychange',()=>{if(!SND.trk)return;if(document.hidden)SND.trk.pause();else if(SND.ambLoc&&String(SND.ambLoc).startsWith('trk:')){SND.trk.volume=0;trkStart(SND.trk,trkVol(),800)}});
-function ambient(){let want=sndOn()&&(S.settings||{}).amb!==false&&S.hero&&U.screen==='game'?(S.combat?'kampf':S.loc):null;if(want==='kampf'&&fightTrack())want='trk:'+fightTrack();else if(want&&want!=='kampf'&&trackFor())want='trk:'+trackFor();if(want===SND.ambLoc)return;SND.ambLoc=want;if(SND.amb){clearInterval(SND.amb.t);try{SND.amb.drone.stop()}catch(e){}SND.amb=null}
+function ambient(){const spiel=!!(S&&S.hero&&U.screen==='game');if(spiel)klangMerk();let want=spiel?(sndOn()&&(S.settings||{}).amb!==false?(S.combat?'kampf':S.loc):null):menueMusikAn()?'trk:menue':null;if(want==='kampf'&&fightTrack())want='trk:'+fightTrack();else if(spiel&&want&&want!=='kampf'&&trackFor())want='trk:'+trackFor();if(want===SND.ambLoc)return;SND.ambLoc=want;if(SND.amb){clearInterval(SND.amb.t);try{SND.amb.drone.stop()}catch(e){}SND.amb=null}
  if(want&&want.startsWith('trk:')){trackPlay(want.slice(4));return}trackPlay(null);if(!want)return;const a=actx();if(!a)return;
  const cfg=want==='kampf'?[[110,131,147,165,196],1100,'sawtooth']:AMBM[want]||AMBM.steinbezirk;const vol=(((S&&S.settings)||{}).vol??.7)*.035;
  const o=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter();o.type='sine';o.frequency.value=cfg[0][0]/2;f.type='lowpass';f.frequency.value=400;g.gain.value=vol;o.connect(f).connect(g).connect(a.destination);o.start();
