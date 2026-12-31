@@ -34,7 +34,7 @@ function npcFamilieZu(name){const n=String(name||'');if(!n)return null;const tot
 const NPC_AB=[['plattenpanzer',5,'kettenhemd'],['kettenhemd',2,'lederwams']]; // schwere Rüstung erst ab dieser Stufe, sonst die nächstleichtere
 function npcKram(def,units){const it=makeItem(def,0);if(units!=null)it.units=units;return it}
 function npcAuftritt(e,o={}){
- if(!e||e.tier!=='normal'||e.npcProfile||e.boss||e.mon||e.krampus||e.sh)return false;
+ if(!e||!npcRang(e)||e.npcProfile||e.boss||e.mon||e.krampus||e.sh)return false;
  const q=o.fam?{id:o.fam,f:NPC_FAM[o.fam],v:NPC_FAM[o.fam].v.find(v=>v.k===o.var)||null}:npcFamilieZu(e.name);if(!q)return false;const {id,f}=q;if(e.L<f.min||e.undead&&!f.tot||e.construct&&!f.bau)return false;
  let v=q.v,waffe;
  if(!v){if(id==='NPC-028'&&(S.loc==='tempel'||o.kirche)&&npcProz(20))v=f.v.find(x=>x.k==='INQUISITOR');
@@ -42,12 +42,12 @@ function npcAuftritt(e,o={}){
   else v=npcWahl(f.v.filter(x=>x.w||x.g).map(x=>[x,x.w?x.w.reduce((a,w)=>a+w[1],0):x.g]))[0]}
  waffe=npcWahl(v.waffen||f.waffen||v.w);
  const st=[...f.st];if(v.str)st[0]=v.str;let hp=f.hp;if(f.streu){for(let i=0;i<6;i++)st[i]+=rnd(5)-2;hp=Math.max(1,Math.round(hp*(.9+Math.random()*.2)))}
- hp+=3*(e.L-1);const mana=f.mana?f.mana+2*(e.L-1):0;
+ hp+=3*(e.L-1);const elite=e.tier==='elite';if(elite)hp=Math.round(hp*1.25);const mana=f.mana?f.mana+2*(e.L-1):0;
  // Ausrüstung: nur echte Gegenstände, jeder mit eigener Kennung
- const items=[],slots={main:null,off:null,armor:null},lege=(def,units)=>{const it=npcKram(def,units);items.push(it);return it};
+ const items=[],slots={main:null,off:null,armor:null},lege=(def,units)=>{const it=npcKram(def,units);items.push(it);return it},eigen=def=>{if(!elite)return lege(def);const it=makeItem(def,ELITE_WAFFE(e.L));items.push(it);return it};
  let r=npcWahl(f.r)[0];if(r==='*robe')r=f.robe;for(const [k,ab,statt] of NPC_AB)if(r===k&&e.L<ab)r=statt;if(r&&IT[r])slots.armor=lege(r).uid;
  let hand=0;
- if(waffe[0]&&IT[waffe[0]]?.k==='waffe'){const w=lege(waffe[0]);slots.main=w.uid;hand=npcGearHands(waffe[0]);const mr=npcGearAmmoRule(waffe[0]);if(mr)npcMunition(e,f,v,waffe[0],mr,lege)}
+ if(waffe[0]&&IT[waffe[0]]?.k==='waffe'){const w=eigen(waffe[0]);slots.main=w.uid;hand=npcGearHands(waffe[0]);const mr=npcGearAmmoRule(waffe[0]);if(mr)npcMunition(e,f,v,waffe[0],mr,lege)}
  if(waffe[2])slots.off=lege(waffe[2]).uid;
  const frei=()=>slots.main&&hand===1&&!slots.off;
  if((v.schild||f.sch)&&frei()&&!npcGearAmmoRule(waffe[0])&&npcProz(v.schild||f.sch))slots.off=lege('holzschild').uid;
@@ -66,7 +66,7 @@ function npcAuftritt(e,o={}){
  const name=e.name,alt={role:e.role,undead:e.undead};
  const ok=npcProfileInit(e,{familyId:id,variantId:id+'-'+v.k,name,level:e.L,attributes:Object.fromEntries(['STR','GES','KON','INT','WEI','CHA'].map((k,i)=>[k,st[i]])),hp,mana,move:f.mv,unarmed:!slots.main},gear);
  if(!ok){e.role=alt.role;return false}
- e.npcProfile.variante=v.k;e.npcProfile.manaMax=mana;e.role=null;e.npcZ={cd:{},r:0,einmal:{}};
+ if(elite)e.atk+=1;e.npcProfile.variante=v.k;e.npcProfile.manaMax=mana;e.role=null;e.npcZ={cd:{},r:0,einmal:{}};
  if(id==='NPC-003'&&v.a.includes('taschendiebstahl'))e.npcZ.handReserve=5;
  npcEigenStart(e,v);npcFanatisch(e);npcInfiziert(e);npcBardenPraefixe(e);if(id==='NPC-029'||id==='NPC-030'||id==='NPC-031')e.npcZ.portrait=['m1','m2','w1','w2'][rnd(4)];else if(npcNeuesBild(id))e.npcZ.portrait=FOEFRAU.test(name)?'w1':['m1','w1'][rnd(2)];
  if(f.fest)e.res={...(e.res||{}),...f.fest};if(v.fest)e.res={...(e.res||{}),...v.fest};if(id==='NPC-021'){e.res={...(e.res||{}),[v.el]:30,[v.gegen]:-20}}
@@ -100,8 +100,8 @@ function npcAuftritte(c,liste){
   }
   return 0;
  }
- npcAlarmDazu(c,liste);let n=0,frei=npcSpielraum(H().level,c.en.length);for(let i=0;i<c.en.length;i++){const e=c.en[i],x=liste[i]||{},q=x.npc===false?null:npcFamilieZu(e.name);if(!q||npcGewicht(q.f,e.L)>frei)continue;frei-=npcGewicht(q.f,e.L);try{if(npcAuftritt(e,{kirche:/kirche/i.test(String(x.fraktion||''))}))n++}catch(err){console.warn('NPC-Auftritt',err)}}
- for(const e of c.en)for(const g of e.npcGear?.items||[])delete g.placed;return n}
+ eliteFeindRein(c);npcAlarmDazu(c,liste);let n=0,frei=npcSpielraum(H().level,c.en.length);for(let i=0;i<c.en.length;i++){const e=c.en[i],x=liste[i]||{},q=x.npc===false?null:e.ezF?{id:e.ezF.fam,f:NPC_FAM[e.ezF.fam]}:npcFamilieZu(e.name);if(!q||e.tier==='boss'||e.tier==='normal'&&npcGewicht(q.f,e.L)>frei)continue;frei-=npcGewicht(q.f,e.L);try{if(npcAuftritt(e,{kirche:/kirche/i.test(String(x.fraktion||'')),...(e.ezF?{fam:e.ezF.fam,var:e.ezF.var}:{})})){n++;if(e.ezF?.bild)e.npcZ.portrait=e.ezF.bild}}catch(err){console.warn('NPC-Auftritt',err)}}
+ for(const e of c.en)for(const g of e.npcGear?.items||[])delete g.placed;eliteAuftritt(c,liste);return n}
 /* ---- kleine Helfer ---- */
 const npcMod=(e,k)=>md(e.npcProfile.attributes[k]);
 const npcSG=(e,k)=>8+combatProficiency(e.L)+npcMod(e,k);
@@ -414,7 +414,7 @@ function npcBann(c,e,m,name){const ziel=c.shield>0?'schild':c.buff?.r>0?'staerku
 const npcSchritt=e=>{const f=npcF(e);if(!f)return e.cond.slowed||e.cond.chilled?1:e.npcMv||2;let n=f.mv+(e.marschBis>=C().round?1:0)+(npcZ(e).wild?1:0)+(f.n==='Berserker'&&e.hp<=e.max*.25?1:0)+(npcZ(e).wolf?1:0);if(e.cond.slowed||e.cond.chilled)n--;return Math.max(1,n)};
 /* Wie viele Fähigkeiten jemand beherrscht: eine auf Stufe 1, je zwei Stufen eine mehr. Zauberkundige kennen ihr ganzes Fach. */
 const npcKoennen=e=>{const f=npcF(e),v=npcV(e),frei=v.a.filter(k=>['zweiter_atem','letztes_gebet','rum','krafttrank','rauchbombe','blendpulver','wachruf','taschendiebstahl','untote_erheben'].includes(k)),rest=v.a.filter(k=>!frei.includes(k));return f.zauber||f.fallen||f.pfeile?v.a:[...frei,...rest.slice(0,1+Math.floor(e.L/2))]};
-function npcEnde(c,e,f){const z=npcZ(e),p=e.hp/e.max*100;if(!f.flucht||p>=f.flucht||z.mut===c.round)return false;z.mut=c.round;
+function npcEnde(c,e,f){const z=npcZ(e),p=e.hp/e.max*100;if(e.ez||!f.flucht||p>=f.flucht||z.mut===c.round)return false;z.mut=c.round;
  const allein=!npcFreunde(e).length,ch=allein?.5:.3;if(Math.random()>=ch)return false;
  const weg=['Dieb','Meuchler','Jäger','Fallensteller'].includes(f.n)||z.beute>0||npcProz(35);
  if(weg&&!e.scRooted&&!e.heldBy){e.fled=1;e.hp=0;gCombat2EnemyHighlight(c,e,'escape',null,e.el,'Flucht',e.name);clog(`💨 ${e.name} flieht${z.beute?' mit deinem Geld ('+fm(z.beute)+')':''}!`);return true}
@@ -462,7 +462,7 @@ const NPC_TIERE=[{n:'Jagdfalke',wen:'einen Jagdfalken',g:27,hp:L=>4+L,dmg:[1,4],
 /* Tier des Jägers und vorbereitete Fallen stehen schon da, wenn der Kampf beginnt. */
 function npcAufstellung(c){if(c.npcGewarnt)clog('Ein Spion hat sie gewarnt: Sie sind einer mehr.');for(const e of [...c.en]){const f=npcF(e),v=npcV(e);if(!f||e.x==null)continue;if(v.tierart)npcTierDazu(c,e,v);if(v.tier&&npcProz(v.tier)){const T=npcWahl(NPC_TIERE.map(t=>[t,t.g]))[0],s=npcRufe(c,e,{name:T.n,el:'phys',hp:T.hp(e.L),dmg:T.dmg,db:T.db(e.L)});if(s)clog(`${e.name} hat ${T.wen} dabei.`)}}}
 /* Echo der Familie: drei Prozent, nur vorhandene Echos mit passender Art, höchstens eines. */
-function npcEcho(c,e){const f=npcF(e);if(!f||!(f.echo||f.echoId)||U.echoOffer||!npcProz(3*M().echo))return;const frei=k=>ECHO[k]&&!ECHO_VERBORGEN.includes(k)&&!echoOwned(k);const L=f.echoId&&frei(f.echoId)?[f.echoId]:f.echo?Object.keys(ECHO).filter(k=>frei(k)&&ECHO[k][4]!=='L'&&f.echo.some(t=>JSON.stringify(ECHO[k][2]||{}).includes('"'+t+'"')||(ECHO[k][3]||[]).includes(t))):[];if(L.length)offerEcho(pick(L),e.name)}
+function npcEcho(c,e){const f=npcF(e);if(!f||e.tier==='elite'||!(f.echo||f.echoId)||U.echoOffer||!npcProz(3*M().echo))return;const frei=k=>ECHO[k]&&!ECHO_VERBORGEN.includes(k)&&!echoOwned(k);const L=f.echoId&&frei(f.echoId)?[f.echoId]:f.echo?Object.keys(ECHO).filter(k=>frei(k)&&ECHO[k][4]!=='L'&&f.echo.some(t=>JSON.stringify(ECHO[k][2]||{}).includes('"'+t+'"')||(ECHO[k][3]||[]).includes(t))):[];if(L.length)offerEcho(pick(L),e.name)}
 /* Mehr als acht Bezeichnungen: jeden Tag ein anderer Ausschnitt, damit alle Familien einmal an die Reihe kommen. */
 const npcAuswahlTag=l=>{if(l.length<=8)return l;const s=((Math.max(1,Math.floor(S.day||1))-1)*3)%l.length;return[...l.slice(s),...l.slice(0,s)].slice(0,8)};
 /* Für den Spielleiter: welche Leute hier gewöhnlich Ärger machen. Nur die Bezeichnungen, keine Werte. */
