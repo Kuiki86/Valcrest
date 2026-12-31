@@ -3365,3 +3365,14 @@ Test: `magier-lauf-browser.cjs`, Abschnitte 7 und 14.
 Selbst festgelegt (bitte prüfen): In den ersten zwei Abschnitten des Endkampfs läuft das Menüthema. Im Menü gibt es den Knopf „Musik an/aus“; wer im Spiel stumm schaltet, hört auch im Menü nichts. Das Spiel zeigt die Titel nur als „Valcrest“ und „Finale“, weil die echten Titel verraten, dass der Dreizehnte mit der Zeit zu tun hat.
 
 Tests: `musik-zuordnung.cjs`, `musik-wechsel-browser.cjs`.
+
+## 256 · „Wer kommt mit?“ vor dem Portal, Musik für Aufbruch und Epilog (31.12.2026, Autor 16:05 zum Vorschlag „ab 30 Punkten“ und „Wer kommt mit?“: „1 Nein 2. Ja und dann wird The last Echo Ascension gespielt. The requiem musik soll im Epilog gespielt werden“)
+
+- **Freunde** helfen im Endkampf weiter ab Beziehung 40, nicht ab 30.
+- **„Wer kommt mit?“:** Vor dem Gang durch das Portal (ab Stufe 18) wählt der Spieler bis zu drei Gefährten und sieht, was jeder kann. Danach erzählt der Dungeonmaster die Nacht vor dem Aufbruch. Erst nach der Wahl zählt der Wendepunkt „Durch das Portal in die Leere“. Allein gehen ist möglich. Genau die Gewählten helfen gegen das Gefäß.
+- **„The Last Echo – Ascension“** (`audio/aufbruch.mp3`) läuft ab dieser Szene, auf der anderen Seite und im Endkampf bis zum letzten Abschnitt. Dort bleibt das Finale (Entscheidung 251).
+- **„The Last Echo – Requiem“** (`audio/nachklang.mp3`) läuft im letzten Kapitel, auch beim Nachlesen in der Chronik.
+
+Selbst festgelegt (bitte prüfen): In den ersten zwei Abschnitten des Endkampfs läuft „Ascension“ statt des Menüthemas. „Requiem“ läuft nur am Ende des zweiten Bandes, nicht nach dem ersten. Gefährten sterben in der Leere nicht. Im Spiel heißen die Lieder „Aufbruch“ und „Nachklang“. Größe wie bei 251: 72 statt 182 kbit/s, zusammen 5,8 statt 16,6 MB.
+
+Tests: `schluss-browser.cjs` (Abschnitt 9), `musik-zuordnung.cjs`, `musik-wechsel-browser.cjs`.
