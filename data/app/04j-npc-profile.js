@@ -2,7 +2,7 @@
  * Die Angriffswerte des Helden stammen noch von der alten Skala mit RK 11; den Ausgleich von −11 rechnet nur attackTargetCheck, sonst niemand. */
 function npcProfileDefense(e){
  const p=e?.npcProfile,s=e?.npcGear;
- if(p?.schema!==1||e.tier!=='normal'||!Number.isInteger(e.L)||e.L<1||!Number.isInteger(p.attributes?.GES)||s?.owner!==e.id||!npcGearValid(s))return null;
+ if(p?.schema!==1||!npcRang(e)||!Number.isInteger(e.L)||e.L<1||!Number.isInteger(p.attributes?.GES)||s?.owner!==e.id||!npcGearValid(s))return null;
  const active=slot=>s.items.find(i=>i.uid===s.slots[slot]&&i.dur!==0);
  const armor=active('armor'),off=active('off'),shield=off&&IT[off.def]?.k==='schild'?off:null;
  const armorPoints=armor?rkVon(armor):0,shieldPoints=shield?rkVon(shield):0;
@@ -59,7 +59,7 @@ function npcProfileMeleeReach(e){return npcProfileCombatStats(e)?.reach??1;}
  * Family/variant validation and all inventory choices belong to the group gate.
  * No actor insertion, no RNG for stats, no change to legacy enemies or hero resources. */
 function npcProfileInit(e,p,gear){
- if(!e||e.tier!=='normal'||!Number.isSafeInteger(e.L)||e.L<1||e.npcProfile!==undefined||e.npcGear!==undefined||C()?.en?.includes(e))return false;
+ if(!e||!npcRang(e)||!Number.isSafeInteger(e.L)||e.L<1||e.npcProfile!==undefined||e.npcGear!==undefined||C()?.en?.includes(e))return false;
  if(!p||!/^NPC-0(?:0[1-9]|[1-7]\d|80)$/.test(p.familyId)||typeof NPC_FAM!=='undefined'&&!Object.hasOwn(NPC_FAM,p.familyId)||typeof p.variantId!=='string'||!p.variantId.startsWith(p.familyId+'-')||typeof p.name!=='string'||!p.name||p.level!==e.L)return false;
  if(!p.attributes||!['STR','GES','KON','INT','WEI','CHA'].every(k=>Number.isInteger(p.attributes[k])&&p.attributes[k]>=1)||!Number.isInteger(p.hp)||p.hp<=0||!Number.isInteger(p.mana)||p.mana<0||!Number.isInteger(p.move)||p.move<0)return false;
  if(gear?.owner!==e.id||gear.revision!==0||gear.claimed||!npcGearValid(gear))return false;

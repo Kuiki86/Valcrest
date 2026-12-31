@@ -37,7 +37,7 @@ function bossNeuZug(c,e){const B=bossNeu(e),b=bossZ(e),r=e.hp/e.max,neu=Math.max
  const d=b.droht;if(d){delete b.droht;if(d.r===c.round-1){B.loest(c,e,b,d);return true}clog(`${e.name} verliert den Faden. Der angesagte Angriff verpufft.`)}
  B.zug(c,e,b);return true}
 /* Vor jeder Prüfung auf das Kampfende: Wechsel, die sofort passieren, und Gefolge ohne Anführer gibt auf. */
-function bossProbe(c){for(const e of [...c.en]){const B=bossNeu(e);if(!B)continue;B.probe?.(c,e,bossZ(e));if(npcAktiv(e))continue;let k=0;for(const s of c.en)if(s.bossVon===e.id&&npcAktiv(s)){s.hp=0;s.fled=1;if(!s.npcTrug&&!s.bossDing)k++}if(k)clog(B.gefolge||'Ohne Anführer gibt das Gefolge auf und läuft davon.')}}
+function bossProbe(c){eliteProbe(c);for(const e of [...c.en]){const B=bossNeu(e);if(!B)continue;B.probe?.(c,e,bossZ(e));if(npcAktiv(e))continue;let k=0;for(const s of c.en)if(s.bossVon===e.id&&npcAktiv(s)){s.hp=0;s.fled=1;if(!s.npcTrug&&!s.bossDing)k++}if(k)clog(B.gefolge||'Ohne Anführer gibt das Gefolge auf und läuft davon.')}}
 const bossFeld=(c,x,y)=>c.en.some(e=>bossNeu(e)&&npcAktiv(e)&&e.bz?.droht&&bossIn(e.bz.droht.z,x,y));
 const bossHerr=e=>(e.npcTrug||e.bossSchemen)&&e.bossVon?C().en.find(x=>x.id===e.bossVon):e;
 function bossChips(q){const e=bossHerr(q),B=bossNeu(e);if(!B)return'';const b=bossZ(e);return[B.namen[b.p],...(B.chips?.(C(),e,b,q)||[])].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')+(q!==e&&q.npcEntlarvt?'<span class="chip">nur ein Trugbild</span>':'')}

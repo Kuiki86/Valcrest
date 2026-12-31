@@ -25,7 +25,7 @@ for(const v of f.variants){
  const img=g.foeImg(e);A.match(img,/^img\/npc\/029\//);A.equal(g.foeImg(reload()[0]),img);
  A.ok(!String(g.foeImg({...e,boss:'boss'})).includes('/029/'));
 }
-A.ok(!start('Hospitalpriester',5,'elite').npcProfile);
+A.ok(start('Hospitalpriester',5,'elite').npcProfile);/* Entscheidung 246 */A.ok(!start('Hospitalpriester',5,'boss').npcProfile);
 A.ok(!start('Untoter Hospitalpriester').npcProfile);
 A.equal(start('Exorzist',5).variantId,'NPC-010-EXORZIST');
 const counts={};

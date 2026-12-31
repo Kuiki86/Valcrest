@@ -93,7 +93,7 @@ const NPC_FADEN={draht:'Draht',netz:'Netz'};
 const npcTrugVon=(c,e)=>c.en.filter(x=>x.npcTrug&&x.npcHerr===e.id&&x.hp>0);
 function npcDoppelTakt(c){for(const e of [...c.en]){if(e.familyId!=='NPC-069'||!npcAktiv(e)||npcStarr(e)||e.scRooted||e.heldBy)continue;const z=npcZ(e),v=npcV(e);if(z.cd.doppel>c.round||z.wandel||npcTrugVon(c,e).length||dHero(e)>6)continue;const neu=[];
   for(let i=0;i<v.doppel&&c.en.filter(npcAktiv).length<6;i++){const f=[];for(let x=0;x<gW();x++)for(let y=0;y<gH();y++)if(gFree(x,y)&&gDistP(x,y,e)<=2)f.push([x,y]);if(!f.length)break;
-   const s=mkEnemy({name:e.name,tier:'normal',element:e.el,level:e.L});[s.x,s.y]=pick(f);Object.assign(s,{sz:1,hp:e.hp,max:e.max,ac:e.ac,atk:e.atk,dmg:e.dmg,db:e.db,role:null,summon:1,npcHerr:e.id,npcTrug:1,npcSeit:c.round,npcBildPfad:foeImg(e).replace('img/npc/',''),npcAbgang:'löst sich auf'});
+   const s=mkEnemy({name:e.name,tier:e.tier,element:e.el,level:e.L});[s.x,s.y]=pick(f);Object.assign(s,{sz:1,sig:null,hp:e.hp,max:e.max,ac:e.ac,atk:e.atk,dmg:e.dmg,db:e.db,role:null,summon:1,npcHerr:e.id,npcTrug:1,npcSeit:c.round,npcBildPfad:foeImg(e).replace('img/npc/',''),npcAbgang:'löst sich auf'});
    c.en.push(s);neu.push(s)}
   if(!neu.length)continue;z.cd.doppel=c.round+5;z.doppelR=c.round;const alle=[e,...neu],t=pick(alle);[e.x,e.y,t.x,t.y]=[t.x,t.y,e.x,e.y];
   c.en=c.en.filter(x=>!alle.includes(x));const da=alle.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]);for(const [,x] of da)c.en.push(x);if(alle.some(x=>x.id===c.target))c.target=pick(alle).id;
