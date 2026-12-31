@@ -23,7 +23,7 @@ const ID='book-bestiarium-valcrestis.01-bestiae-silvestres';
   const state=()=>page.evaluate(()=>JSON.stringify({h:H(),mats:S.mats,best:S.best,know:S.rc11Knowledge,flags:S.flags,quests:S.quests,sq:S.sq,log:S.log.length,mon:Object.keys(MON),mat:Object.keys(MATS)}));
   // Rendering after the move adds the location strip and the first save fills in default fields; take the baseline after both.
   await page.evaluate(async()=>{U.view='story';render();save();await flush()});
-  const before=await state(),open=async()=>{await page.evaluate(id=>{U.view='story';render();return libOpen(id)},ID);await page.waitForFunction(()=>document.querySelector('[data-folio-reader]')?.dataset.folioReady==='1',undefined,{timeout:20000})};
+  const before=await state(),open=async()=>{await page.evaluate(id=>{U.view='story';render();return window.offen=libOpen(id)},ID);await page.waitForFunction(()=>document.querySelector('[data-folio-reader]')?.dataset.folioReady==='1',undefined,{timeout:20000})};
   await open();
   const r=await page.evaluate(()=>{const b=document.querySelector('#book'),t=b.textContent;return{n:U.book.manuscript.chapters.filter(c=>/^\d\d – /.test(c.title)).length,figs:[...b.querySelectorAll('figure.book-plate.gemalt img')].filter(i=>/^assets\/bestiarium\/01_\d\d\.webp$/.test(i.getAttribute('src'))).length,h3:b.querySelectorAll('h3').length,raw:/!\[|\]\(|https?:|###/.test(t),notes:/Vorläufige|noch zu ersetzen|proposal|unverified|Balance|Resistenz|Elementarschwäche|im Spiel|Kampfmechanik/i.test(t),mark:S.libRead}});
   assert.equal(r.n,16);assert.equal(r.figs,16);assert(r.h3>=80,'sub-headings: '+r.h3);assert.equal(r.raw,false);assert.equal(r.notes,false,'no editorial or DM-only data');

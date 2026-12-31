@@ -49,9 +49,9 @@ const ID='sonderausgabe-wege-und-orte-valcrestis.01-kirchenviertel',BAND='book-w
   // adult mode later: the entry appears, the place is on the map, no invitation comes with it
   await page.evaluate(()=>{U.view='story';U.book=null;S.mature=true;render()});await page.evaluate(id=>libOpen(id),ID);await bereit();assert((await titel()).includes('12. Der Samtene Schleier'));
   assert.deepEqual(await page.evaluate(()=>[libGateOpen('KIR-002'),!!S.mapDiscovery['KIR-002'],!!S.perm?.schleier]),[true,true,false]);
-  await page.evaluate(id=>{U.view='story';U.book=null;render();return libOpen(id)},BAND);await page.waitForFunction(id=>U.book?.id===id&&document.querySelector('[data-folio-reader]')?.dataset.folioReady==='1',BAND);assert.equal((await titel()).some(t=>/Samtene/.test(t)),false,'the ordinary volume never names it');
+  await page.evaluate(id=>{U.view='story';U.book=null;render();return window.offen=libOpen(id)},BAND);await page.waitForFunction(id=>U.book?.id===id&&document.querySelector('[data-folio-reader]')?.dataset.folioReady==='1',BAND);assert.equal((await titel()).some(t=>/Samtene/.test(t)),false,'the ordinary volume never names it');
   // adult from the start: both at once
-  await page.evaluate(id=>{U.view='story';U.book=null;newGame({name:'Zwei',gender:'m',origin:'knappe',mature:true,look:1,st:{STR:10,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[]});closeModal();S.prolog={phase:'main'};U.view='story';htBuchGeben();render();return libOpen(id)},ID);await bereit();const v2=await gw();await lesen();await fertig.click();
+  await page.evaluate(id=>{U.view='story';U.book=null;newGame({name:'Zwei',gender:'m',origin:'knappe',mature:true,look:1,st:{STR:10,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[]});closeModal();S.prolog={phase:'main'};U.view='story';htBuchGeben();render();return window.offen=libOpen(id)},ID);await bereit();const v2=await gw();await lesen();await fertig.click();
   assert.deepEqual(await page.evaluate(()=>[libGateOpen('KIR-002'),!!S.mapDiscovery['KIR-002'],S.log.at(-1).chips.length]),[true,true,2]);assert.equal(await gw(),v2+1);
   assert.deepEqual(errors,[]);
   console.log('Hafentisch: Würfeln, Wahl zwischen Geld und Buch, Neuladen, Gassenwissen +1 einmal, Schleier nur für Erwachsene. Siegquote '+(quote[0]*100).toFixed(1)+' %');
