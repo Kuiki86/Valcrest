@@ -1,0 +1,19 @@
+name: Browser aus dem Zwischenspeicher
+description: Holt Playwright-Browser und ihre Systempakete aus dem Zwischenspeicher. Danach install.sh aufrufen, das nur lädt, was fehlt.
+inputs:
+  browsers:
+    description: chromium oder "chromium webkit"
+    default: chromium webkit
+runs:
+  using: composite
+  steps:
+    # Genau gleiche Fassung des Rechners, sonst passen die Systempakete nicht
+    - id: rechner
+      shell: bash
+      run: echo "fassung=${ImageOS:-linux}-${ImageVersion:-0}" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cache/ms-playwright
+          ~/.cache/vc-debs
+        key: browser-1-playwright-1.58-${{ inputs.browsers }}-${{ steps.rechner.outputs.fassung }}
