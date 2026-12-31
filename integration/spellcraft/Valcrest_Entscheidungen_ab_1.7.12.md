@@ -3346,6 +3346,16 @@ Test: `schluss-browser.cjs`.
 
 Tests: `npc-gruppe-k.cjs`, `magier-lauf-browser.cjs`.
 
+## 250 · Gossenkind: Akt 2 länger, Akt 3 ab Stufe 8, Bande beginnt mit Beziehung 20 (31.12.2026, Autor 13:35: „1 ja 2. Ja mit 20 pkt“)
+
+Im Testlauf war das Gossenkind nach Akt 2 erst Stufe 4, die meisten Nebengeschichten ruhten dann bis Stufe 10.
+
+- **Akt 2** hat fünf statt drei Wendepunkte. Neu nach „Meister Brann gerät ins Visier“: eine Botschaft des Rattenkönigs, dann sperrt die Krone die Brücken und der erste Stein fliegt. Inhalt selbst festgelegt.
+- **Akt 3** beginnt beim Gossenkind ab Stufe 8, bei Knappe und Novize weiter ab 10. Der Rang Bandenkopf folgt mit (Stufe 8 statt 10, selbst festgelegt), weil er am Ende von Akt 3 vergeben wird.
+- **Bande:** Rika, Ole, Fips und Kesh beginnen mit Beziehung 20 („Bekannt“). Ältere Spielstände bekommen die 20 einmal dazu, Kesh nur, solange seine Geschichte nicht entschieden ist. Fips ist als Kind eingetragen.
+
+Test: `magier-lauf-browser.cjs`, Abschnitte 7 und 14.
+
 ## 251 · Portal noch im Bau, 1 EP für gerufene Tiere (31.12.2026, Autor 15:04)
 
 - **Portal:** „Portal wird es erst im zweiten Abenteuer geben in dieser Geschichte ist das portal nicht fertig“. Rektorin und König stellen im ersten Band keinen Siegelstein für das Portal aus, und der Erzähler weiß, dass es noch gebaut wird. Nach dem Ende der Hauptgeschichte (`hauptFertig`) steht es offen. Ein schon ausgestellter Portalstein gilt bis dahin für das Luftschiff. Die übrigen Reisezeiten bleiben (Schiff und Kutsche 8, Pferd 6, Luftschiff 4 Stunden je Weg).
