@@ -7,5 +7,5 @@
 - **Fallen:** Unschärfe hinter Fenstern (`backdrop-filter`) bremst Safari. Hinter Spielen, Büchern und ganzen Seiten ist sie aus.
 - **Selbst festgelegt (bitte prüfen):** Wer das alte Kleid schon bewusst gewählt hatte, behält es.
 - **Offen:**
-  - [ ] Schriften mit dem Spiel ausliefern statt aus dem Netz
+  - [x] Schriften mit dem Spiel ausliefern statt aus dem Netz
   - [ ] Altes CSS zusammenlegen, wenn das alte Kleid entfällt

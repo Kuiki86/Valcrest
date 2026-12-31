@@ -2,7 +2,7 @@
 /* EP als Anteil der Stufe (Entscheidung 228): Kämpfe, Aufträge und Ereignisse zählen auf jeder Stufe gleich viel; die alten festen Werte bleiben die Untergrenze. */
 const EPW={gegner:.05,duell:.03,quest:.12,neben:.25,ereignis:.2,auftrag:.1,wende:.1,turnier:.15,etappe:.02};
 const epTeil=(p,L=H().level)=>Math.round(xpNeed(Math.max(1,L))*p);
-const epGegner=e=>Math.round(Math.max(15+e.L*5,epTeil(EPW.gegner,Math.min(e.L,H().level+2)))*({normal:1,elite:4,boss:12}[e.tier]||1));
+const epGegner=e=>Math.round(Math.max(15+e.L*5,epTeil(EPW.gegner,Math.min(e.L,H().level+2)))*({normal:1,elite:4,boss:7}[e.tier]||1));
 const epDuell=(win,sieg=20,sonst=8)=>win?Math.max(sieg,epTeil(EPW.duell)):Math.max(sonst,epTeil(EPW.duell/3));
 const RX_EV_OHNE=/^(zu_spaet|gescheitert|verpasst|geflohen|abgelehnt|entkommen|durchbruch|abgebrochen)$/;
 function gainXP(n,ch,quiet=false){const h=H();n=Math.round(n*(1+M().xpPct/100));h.xp+=n;ch&&ch.push(['+'+n+' EP',1]);while(h.xp>=xpNeed(h.level)){h.xp-=xpNeed(h.level);h.level++;const L=h.level;pendSync(h);if(L%5===0)h.pend.attr++;if(L%2===0)h.pend.tal++;if(L%4===0)h.pend.core++;if(L===2)h.pend.path=1;if(L===5)h.pend.sub=1;h.hp=maxHp();h.mana=maxMana();ch&&ch.push(['Stufe '+L+'!',1]);if(!quiet){toast('Stufenaufstieg: Stufe '+L);sfx('level')}}}
@@ -1895,6 +1895,9 @@ function vcFolioPaginate(source,manuscript,probe){
  }
  // Title page, then an understated, actual paginated table of contents.
  const cover=[vcFolioEl('h1','folio-title',manuscript.title),vcFolioEl('p','folio-subtitle',manuscript.subtitle??'Die Lehren der zwölf Götter'),...(manuscript.notes??['Redaktionelle Vorschau · Kapitel II–XIII · Kanon nicht freigegeben']).map(t=>vcFolioEl('p','folio-editorial',t))];
+ // A long title shrinks a little until the cover holds it, then the longest line of the small print stays off it; the book must not fall back to plain text because of that.
+ for(const k of [.9,.8,.7]){if(check(cover))break;cover.forEach((n,i)=>{n.style.fontSize=(i?k*(i>1?.85:1):1.4*k)+'em';n.style.margin='0 0 '+.35*k+'em'})}
+ while(!check(cover)&&cover.length>2)cover.splice(cover.indexOf(cover.slice(2).reduce((a,b)=>b.textContent.length>a.textContent.length?b:a)),1);
  if(!check(cover))throw Error('FOLIO_COVER_TOO_SMALL');
  // Animal drawing of the volume: only as large as the page has room for, otherwise left out.
  if(manuscript.tier)for(const part of [.5,.42,.34,.27]){
@@ -1992,6 +1995,7 @@ function vcFolioMount(q){
   }
   show(raw,anchor);
  }
+ let schrift=false;
  function reflow(){
   if(!active()){cleanup();return}
   const pending=pendingTurn;clearTurn();if(pending)show(pending.raw,pending.anchor);
@@ -2033,6 +2037,8 @@ function vcFolioMount(q){
    layout=vcFolioPaginate(source,q.manuscript,probe);signature=sig;
    // Only the transient view owns these measured nodes, never S or its save.
    root.__folioLayout=layout;root.dataset.folioReady='1';root.dataset.folioSize=root.clientWidth+'x'+root.clientHeight;show(vcFolioAnchorIndex(layout,previous),previous);
+   // Measured before the book's typeface was there: measure once more when it is.
+   if(document.fonts?.status==='loading'&&!schrift){schrift=true;document.fonts.ready.then(()=>{schrift=false;if(active()){signature='';schedule()}})}
   }catch(e){layout=null;signature='';delete root.dataset.folioLayout;delete root.dataset.folioReady;root.style.cssText='';console.warn('Folio layout fallback',String(e))}
  }
  function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(reflow)}

@@ -25,6 +25,7 @@ LP20 Mana24; 12/12/14/14/18/14; Bewegung3. Holzstab35/Magierstab30/Speer20/Ritua
 
 ### Bestätigte Passiven
 
+- Der Geisterwolf hat 3 + Stufe LP (Entscheidung 249, vorher 6 + 2 × Stufe).
 - Geisterrufer (30 %) teilt den Schaden nach Schutz mit dem eigenen lebenden Geist mit den meisten LP. Dieser übernimmt die abgerundete Hälfte, höchstens seine verbleibenden LP. Den Rest trägt der Rufer. Ohne Geist voller Schaden. Keine erneute Umleitung.
 - Sturmschamane (30 %) lässt den Blitz auf den nächsten weiteren Gegner innerhalb von 3 Feldern überspringen. Halber Schaden und 20 % Chance auf 1 Runde Betäubung. Keine doppelte Betäubungsprobe und kein erneuter Sprung.
 - Totemmeister (25 %) lässt das Sturmtotem jede dritte eigene Runde vor Ablauf 2W6 Blitz auf den nächsten sichtbaren Gegner in 3 Feldern schießen. Bei drei Runden Lebensdauer ist das der letzte Tick.

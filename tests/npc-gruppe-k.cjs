@@ -54,6 +54,8 @@ const bild=s=>A.ok(fs.existsSync(path.join(__dirname,'..',g.foeImg(s))),g.foeImg
  const [c,e]=auf('NPC-078','KANAL');c.g.h=[2,2];const f=()=>g.npcTon(c,e,null).flat,f0=f();dazu('NPC-078','KANAL',2,3);A.equal(f(),f0+1);dazu('NPC-078','KANAL',3,2);dazu('NPC-078','KANAL',1,2);A.equal(f(),f0+2);
  const [c1,e1,z1]=auf('NPC-078','SCHWARM');for(let i=0;i<9;i++){nr();zug(e1);for(const s of c1.en)if(s.summon){bild(s);s.hp=0}}A.equal(z1.gerufen,2);
 }
+for(const L of [5,10]){ // Geisterrufer (Gruppe C, Entscheidung 249): schwacher Geist, der weiter den halben Schaden trägt
+ const [c]=auf('NPC-070','IMP',L);g.math.random=zufall;const e=neu('NPC-025','GEISTERRUFER',L);g.math.random=()=>.6;c.en=[e];e.x=3;e.y=3;e.npcProfile.mana=20;g.NPC_K.geisterbegleiter.tu(c,e);const w=c.en.find(x=>x.npcHerr===e.id);A.equal(w.max,3+L);const vor=w.hp;A.equal(g.npcSchadenRein(e,8,'phys'),4);A.equal(vor-w.hp,4)}
 { // Spinne: Netz hält fest, Feuer verbrennt es; Gelege schlüpft nach zwei Runden, zerstört nicht
  const [c,e,z]=auf('NPC-079','NETZ');c.g.h=[1,1];e.x=5;e.y=5;g.npcPhase(c);A.equal(zug(e),true);const n=g.npcFelder(c,'netz');A.equal(n.length,1);g.npcMinenTritt(c,[[n[0].x,n[0].y]]);A.ok(c.scRooted>0);delete c.scRooted;z.cd={netzwurf:9};nr();zug(e);A.ok(g.npcFelder(c,'netz').length);g.hitEnemy(e,3,'feuer',{});A.equal(g.npcFelder(c,'netz').length,0);
  for(const kaputt of [false,true]){const [c1,e1]=auf('NPC-079','BRUT');g.npcPhase(c1);A.equal(zug(e1),true);const s=c1.en.find(x=>x.npcGeraet==='gelege');bild(s);if(kaputt)s.hp=0;for(let i=0;i<2;i++){nr();if(s.hp>0)g.npcGeraetZug(c1,s)}const k=c1.en.find(x=>x.name==='Spinnling');A.equal(!!k,!kaputt);if(k)bild(k)}

@@ -23,7 +23,7 @@ const ALT=M.editions.filter(e=>!e.raetsel&&!e.preis); // the prize has hafentisc
   await page.goto('http://127.0.0.1:8765/index.html');
   const fresh=()=>page.evaluate(()=>{tutOpen=()=>{};dm=()=>{};newGame({name:'Test',gender:'w',origin:'gosse',mature:false,look:1,st:{STR:10,GES:14,KON:12,INT:14,WEI:12,CHA:10},skills:[]});closeModal();window.slotB=U.slot||1});
   const at=(loc,ort)=>page.evaluate(([loc,ort])=>{S.loc=loc;S.scene={loc,ort};U.view='story';render();return {pick:libPick(),dm:libDM({kind:'free',text:'Ich suche nach Büchern.'})}},[loc,ort]);
-  const open=async id=>{await page.evaluate(id=>{U.view='story';render();return libOpen(id)},id);await page.waitForFunction(()=>document.querySelector('[data-folio-reader]')?.dataset.folioReady==='1',undefined,{timeout:20000})};
+  const open=async id=>{await page.evaluate(id=>{U.view='story';render();return window.offen=libOpen(id)},id);await page.waitForFunction(()=>document.querySelector('[data-folio-reader]')?.dataset.folioReady==='1',undefined,{timeout:20000})};
   const echoes=()=>page.evaluate(()=>({on:H().echoes.slice(),book:H().echoBook.slice(),xp:H().xp,skills:H().skills.length}));
   const finish=page.locator('[data-a="libFinish"]');
   await fresh();await page.waitForFunction(()=>!!libEditions);

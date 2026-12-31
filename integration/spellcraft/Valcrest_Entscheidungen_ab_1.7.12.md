@@ -3073,7 +3073,7 @@ Test: `magier-restpunkte-browser.cjs`.
 
 | Wofür | Anteil | Stufe 2 | Stufe 5 | Stufe 10 |
 |---|---|---|---|---|
-| normaler Gegner (Elite vierfach, Boss zwölffach) | 5 % | 52 (vorher 25) | 272 (40) | 946 (65) |
+| normaler Gegner (Elite vierfach, Boss siebenfach, siehe 249) | 5 % | 52 (vorher 25) | 272 (40) | 946 (65) |
 | gewonnenes Duell, Übungs- und Arenakampf | 3 % | 31 (20) | 163 (20) | 568 (20) |
 | Auftrag der Geschichte erfüllt | 12 % | 125 (0) | 652 (0) | 2.271 (0) |
 | Auftrag vom Aushang | 10 % | 105 (40) | 544 (70) | 1.893 (120) |
@@ -3337,6 +3337,14 @@ Den Ton der Sätze hat der Autor an einem Beispiel bestätigt (11:26: „Ja“).
 
 Test: `schluss-browser.cjs`.
 - Nachtrag aus dem Portal-Test (Fehlerbehebung, kein neuer Auftrag): Der Sieg über das Gefäß, den Rattenkönig oder das Oberhaupt des Hauses zählt den Wendepunkt selbst; ist er schon gewonnen, soll der Erzähler den Kampf nicht wiederholen. Der zweite Band wiederholt keinen vorgegebenen Satz des ersten. Dafür vier neue Sätze (selbst festgelegt).
+
+## 249 · Geisterrufer und EP der Bosse (31.12.2026, Autor 10:15 zum Vorschlag: „Ja“)
+
+- **Geisterrufer:** Sein Geisterwolf hat 3 + Stufe LP statt 6 + 2 × Stufe. Der Geisterschild (halber Schaden auf den Geist) bleibt, wie vom Autor entworfen. Gemessen mit je 250 Kämpfen auf Stufe 6 (Schwert / gerüstet / Magier): vorher 32 / 42 / 70 % Siege, jetzt 66 / 75 / 88 %, Sturmschamane zum Vergleich 88 / 92 / 96 %.
+- **Bosse** geben siebenmal statt zwölfmal so viel EP wie ein normaler Gegner: 35 % einer Stufe statt 60 % bei gleicher Stufe. Elite bleibt beim Vierfachen.
+- **Bestätigt (Autor 12:18, je „Ja“):** Fenster schließen sich per Wischen nur, wenn man oben am Kopf zieht. Kennt der Held eines der zwei Boss-Echos, gehen die vollen 25 % an das andere. Gelesene Reiseführer machen ihre Orte als Hörensagen bekannt. Im Kampf gegen das Gefäß des Dreizehnten helfen Freunde ab Beziehung 40.
+
+Tests: `npc-gruppe-k.cjs`, `magier-lauf-browser.cjs`.
 
 ## 250 · Gossenkind: Akt 2 länger, Akt 3 ab Stufe 8, Bande beginnt mit Beziehung 20 (31.12.2026, Autor 13:35: „1 ja 2. Ja mit 20 pkt“)
 
