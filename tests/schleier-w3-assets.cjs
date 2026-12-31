@@ -31,4 +31,12 @@ for(const [def,k] of [['robe','n'],['novizengewand','n'],['erzmagier_sterne','er
  A.equal(context.armorImageKey({def,schnitt:1},'w',3,false,true),wanted);
 }
 A.equal(context.armorImageKey({def:'kettenhemd',schnitt:1},'w',3,false,true),'char_kette_w3');
-console.log('PASS 19 W3 WebPs, alpha and resolution, 57 school/rank selectors; W1/W2, original, mature gate and general robe fallback unchanged.');
+// The author's backs (decision 258): every school and every heroine, same canvas as the front, only behind the switch and in mature mode.
+let backs=0;
+for(const k of keys)for(const [look,fig] of [[1,'w'],[2,'w2'],[3,'w3']]){
+ const key='char_schleier_robe_'+k+'_back_'+fig,b=fs.readFileSync(path.join(root,'img',key+'.webp'));
+ A.ok(names.includes(key),key);A.ok(b.length<700*1024&&b[20]&16&&b.readUIntLE(24,3)+1===1024&&b.readUIntLE(27,3)+1===1536,key);
+ for(const rank of ['n','m','a']){A.equal(context.armorImageKey({def:'robe_'+k+'_'+rank,schnitt:1},'w',look,true,true),key);A.ok(!String(context.armorImageKey({def:'robe_'+k+'_'+rank,schnitt:1},'w',look,true,false)).includes('schleier'))}backs++;
+}
+A.equal(backs,57);
+console.log('PASS 19 W3 WebPs, alpha and resolution, 57 school/rank selectors; W1/W2, original, mature gate and general robe fallback unchanged; 57 backs.');

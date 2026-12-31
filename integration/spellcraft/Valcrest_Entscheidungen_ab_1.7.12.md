@@ -3394,3 +3394,11 @@ Aus dem Lehrplan #231 (104 Lektionen, eine geschrieben) sind acht Lektionen spie
 - Keine EP, keine Freischaltung. Die zehn vorhandenen Lektionen der Überlebenskunde bleiben, doppelte Themen (Spuren, Revier, Wasser, Lager) wurden ausgelassen.
 
 Test: `lehrfragen-browser.cjs`.
+
+## 258 · Schleier-Schnitt: Rückansichten für alle drei Heldinnen (31.12.2026, Autor 17:05: „Das sind die rückansichten der Samtschleier Rüstungen für alle 3 weiblichen modelle“)
+
+- 57 Bilder des Autors: jede der 19 Zauberschulen hat im Schleier-Schnitt jetzt auch eine Rückseite, für die rothaarige, die brünette und die blonde Heldin. Gedreht wird mit dem vorhandenen Knopf an der Figur.
+- Verteilt nach dem Gewand der Vorderseite, nicht nach dem Dateinamen (`RUECKEN` in `tools/figuren/schleier.py`).
+- Regeln wie in 177: nur im Erwachsenenmodus und nur, wenn die Robe im Schleier-Schnitt gezeigt wird.
+
+Test: `schleier-w3-assets.cjs`, `schneiderin-browser.cjs`.
