@@ -1932,7 +1932,7 @@ function vcFolioMount(q){
  vcFolioCleanup?.();
  const source=root.querySelector('#book[data-manuscript]'),holder=root.querySelector('.folio-holder'),stage=root.querySelector('.folio-stage'),fields=Array.from(stage.querySelectorAll('.folio-field:not(.folio-measure)')),probe=stage.querySelector('.folio-measure .folio-flow'),count=root.querySelector('[data-folio-count]'),prev=root.querySelector('[data-folio-nav="prev"]'),next=root.querySelector('[data-folio-nav="next"]');
  let skin=VC_FOLIO_SKINS[vcFolioSkinId(q.manuscript.id)];
- let layout=null,index=0,step=1,signature='',frame=0,turnTimer=0,leaf=null,pendingTurn=null,down=null,observer=null,dead=false,observed='';
+ let layout=null,index=0,step=1,signature='',frame=0,turnTimer=0,leaf=null,pendingTurn=null,down=null,swiped=false,observer=null,dead=false,observed='';
  const active=()=>!dead&&root.isConnected&&vcBookCurrent(q);
  const clearTurn=()=>{clearTimeout(turnTimer);turnTimer=0;leaf?.remove();leaf=null;pendingTurn=null;delete stage.dataset.turning;delete stage.dataset.turnDirection};
  const renderPage=(field,page,n)=>{
@@ -2045,9 +2045,12 @@ function vcFolioMount(q){
   else if(b.dataset.folioNav==='contents')turn(1,false,{kind:'toc',entry:0});
  });
  root.addEventListener('keydown',e=>{if(!active()||!layout||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(index+(e.key==='ArrowRight'?step:-step))}});
- stage.addEventListener('pointerdown',e=>{if(!active()||leaf||e.button!==0||e.target.closest('button,a'))return;down={id:e.pointerId,x:e.clientX,y:e.clientY};try{stage.setPointerCapture(e.pointerId)}catch(_){}});
+ stage.addEventListener('pointerdown',e=>{swiped=false;if(!active()||leaf||e.button!==0||e.target.closest('a'))return;down={id:e.pointerId,x:e.clientX,y:e.clientY};
+  // The contents page is made of buttons: a swipe over them turns the page, a tap still opens the chapter.
+  if(!e.target.closest('button'))try{stage.setPointerCapture(e.pointerId)}catch(_){}});
+ stage.addEventListener('click',e=>{if(swiped){swiped=false;e.preventDefault();e.stopPropagation()}},true);
  stage.addEventListener('pointercancel',()=>{down=null});
- stage.addEventListener('pointerup',e=>{if(!down||down.id!==e.pointerId)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;down=null;if(Math.abs(dx)>=35&&Math.abs(dx)>Math.abs(dy)*1.25)turn(index+(dx<0?step:-step))});
+ stage.addEventListener('pointerup',e=>{if(!down||down.id!==e.pointerId)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;down=null;if(Math.abs(dx)>=35&&Math.abs(dx)>Math.abs(dy)*1.25){swiped=!!e.target.closest('button');turn(index+(dx<0?step:-step))}});
  window.addEventListener('resize',schedule,{passive:true});window.addEventListener('orientationchange',schedule,{passive:true});window.visualViewport?.addEventListener('resize',schedule,{passive:true});
  observer=typeof ResizeObserver==='function'?new ResizeObserver(()=>{if(!active()){cleanup();return}if(!root.dataset.folioLayout)return;const now=root.clientWidth+'x'+root.clientHeight;if(now!==observed){observed=now;if(now!==root.dataset.folioSize)schedule()}}):null;observer?.observe(root);
  // Offline a binding may not be stored yet; parchment always is.

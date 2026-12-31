@@ -197,8 +197,25 @@ function ilIndex(){const key=S.mature?1:0;if(ILX&&ILX.k===key)return ILX;const m
  const names=Object.keys(map).sort((a,b)=>b.length-a.length),muster=names.map(n=>ilMuster(IT[map[n]].n)),einzeln=[],merk=new Map();
  const finde=t=>{const m=t.toLowerCase();if(map[m])return map[m];if(!merk.has(m)){const j=muster.findIndex((q,i)=>(einzeln[i]??=new RegExp('^(?:'+q+')$','iu')).test(m));merk.set(m,j<0?null:map[names[j]])}return merk.get(m)};
  ILX={k:key,map,finde,re:names.length?new RegExp('(?<![\\p{L}\\p{N}])(?:'+muster.join('|')+')(?![\\p{L}])','giu'):null};return ILX}
-function linkItems(html){const ix=ilIndex();if(!ix.re)return html;const seen=new Set();
- return html.split(/(<[^>]+>)/).map(part=>part.startsWith('<')?part:part.replace(ix.re,m=>{const k=ix.finde(m);if(!k||seen.has(k))return m;seen.add(k);return`<button type="button" class="ilink" data-a="itemInfo" data-v="${k}" aria-label="${esc(IT[k].n)}: Infos anzeigen">${m}</button>`})).join('')}
+/* Eigennamen gehen vor: In „eine Wache der Silbernen Lanze" ist der Orden gemeint, nicht die Waffe. Gesammelt werden nur Namen, in denen ein Gegenstand steckt: Orden, Häuser, Banden, Orte, Bücher, Lehrer und bekannte Figuren.
+   Eigennamen beginnen groß, „eine silberne Lanze" bleibt also ein Gegenstand. */
+let ILE=null,ILF=null;
+const ilEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function ilEigen(name){const w=esc(String(name).trim()).split(' ');if(w.length>1&&/^(Der|Die|Das)$/.test(w[0]))w.shift();
+ return w.map((x,i)=>i<w.length-1&&/^\p{Lu}/u.test(w[i+1])&&/..(er|es|en|e)$/.test(x)?ilEsc(x.replace(/(er|es|en|e)$/,''))+'(?:er|es|en|em|e)':ilEsc(x)+(i===w.length-1?'(?:es|en|s|n)?':'')).join(' ')}
+const ilSteckt=(ix,n)=>{ix.re.lastIndex=0;const t=esc(n).replace(/^(Der|Die|Das) /,'');return[...t.matchAll(ix.re)].some(m=>m[0].length<t.length)};
+const ilRe=l=>l.length?new RegExp('(?<![\\p{L}\\p{N}])(?:'+[...new Set(l)].sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}])','gu'):null;
+function ilNamen(ix){const orte=globalThis.ValcrestPlaces?.rows||[];
+ if(!ILE||ILE.k!==ix.k||ILE.o!==orte.length){const fest=[...FACTIONS,...Object.values(HOUSES).map(x=>x[0]),...Object.values(GANGS).map(x=>x[0]),...Object.values(MENTORS).map(x=>x[0]),...Object.values(MERCH).map(x=>x[0]),...LIB_BOOKS.map(b=>b.t),...orte.flatMap(r=>[r.n.de,...(r.alt||[])])].filter(n=>n&&ilSteckt(ix,n));
+  ILE={k:ix.k,o:orte.length,re:ilRe([...fest.map(ilEigen),/* the order is also called by its last word alone */'(?:Ritter|Knappen?|Wachen?|Gardisten?|Orden|Banner|Kaserne|Hauptmann|Hauptfrau|Meister|Dienste?)(?:in|innen|s|n)? (?:der|von der) Lanze',/* an inn the narrator names himself */'Zu(?:m|r) \\p{Lu}\\p{L}+(?: \\p{Lu}\\p{L}+)+'])}}
+ const L=[...Object.keys(S.npcs||{}),...(S.scene?.anwesend||S.scene?.anw||[]).map(x=>x?.wer).filter(Boolean)],key=ix.k+L.join('\u0001');
+ if(ILF?.key!==key){const wort=new Set(),ganz=[];for(const n of L){if(ilSteckt(ix,n))ganz.push(ilEigen(n));/* „Brann Hammer": alone, too, „Hammer" is the man */const w=n.split(' ');if(w.length>1&&w.every(x=>/^\p{Lu}/u.test(x))){const z=w[w.length-1];if(ix.finde(z)&&!/^(Der|Die|Das|Ein|Eine)$/.test(w[0]))wort.add(z)}else if(w.length===1&&ix.finde(n))wort.add(n)}ILF={key,re:ilRe(ganz),wort}}
+ return{re:[ILE.re,ILF.re].filter(Boolean),wort:ILF.wort}}
+function linkItems(html){const ix=ilIndex();if(!ix.re)return html;const seen=new Set(),N=ilNamen(ix);
+ return html.split(/(<[^>]+>)/).map(part=>{if(part.startsWith('<'))return part;let namen=null;
+  return part.replace(ix.re,(m,...r)=>{const k=ix.finde(m);if(!k||seen.has(k))return m;const von=r.find(x=>typeof x==='number'),bis=von+m.length;
+   if(N.wort.has(m)||(namen??=N.re.flatMap(q=>[...part.matchAll(q)].map(x=>[x.index,x.index+x[0].length]))).some(([a,b])=>a<=von&&bis<=b))return m;
+   seen.add(k);return`<button type="button" class="ilink" data-a="itemInfo" data-v="${k}" aria-label="${esc(IT[k].n)}: Infos anzeigen">${m}</button>`})}).join('')}
 /*A5*/
 /* Links the first mention of each known figure (S.npcs) in already escaped story HTML.
    Text inside existing <button> elements (e.g. item links) is left alone.
