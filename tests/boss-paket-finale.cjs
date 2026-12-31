@@ -1,7 +1,7 @@
 'use strict';
 // Bosse, Paket 1: die drei Finalkämpfe des dritten Akts. Was die Geschichte vorher erledigt hat, fehlt im Kampf.
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const host=require('./helpers/host.cjs'),g=host.load(['C','H','STY','court','HOUSES','bossNeu','bossZ','newGame','startCombat','endCheck','hitEnemy','npcFeld','bossNeuZug','bossLeute','bossRede','bossSchalten','bossKnoepfe','bossChips','bossAbsicht','bossListe','bossFinaleDM','hausBlick','hausZahlen','gFree','gDistP','hurtHero','flee','foeImg']);
+const host=require('./helpers/host.cjs'),g=host.load(['C','H','STY','court','HOUSES','bossNeu','bossZ','newGame','startCombat','endCheck','hitEnemy','npcFeld','bossNeuZug','bossLeute','bossRede','bossSchalten','bossKnoepfe','bossChips','bossAbsicht','bossListe','bossFinaleDM','hausBlick','hausZahlen','gFree','gDistP','hurtHero','flee','foeImg','ECHO','BOSS_ECHOS','BOSSNEU','bossEchos','bossEchoWurf']);
 host.combat(g);g.U().sim=false;const zufall=g.math.random,wurf=v=>{g.math.random=()=>v};
 function auf(name,o={}){g.math.random=zufall;g.S().combat=null;Object.assign(g.H(),{hp:400,hc:{},level:12,echoes:[]});g.H().st={STR:14,GES:12,KON:12,INT:12,WEI:12,CHA:10};g.S().fruitDrop=[];g.startCombat([{name,tier:'boss',level:12,...o}]);const c=g.C(),e=c.en.find(x=>g.bossNeu(x));c.g.t={};delete c.g.combat2;delete c.g.z;delete c.g.cp;c.allies=[];c.npcBoden=[];c.scRooted=0;return neu(c,e,name,o)}
 function neu(c,e){c.en=[e];c.g.h=[2,4];e.x=2;e.y=2;e.hp=e.max;delete e.bz;delete e.yielded;e.bc=0;e.cond={};e.shield=0;c.round=2;g.H().hp=400;g.H().hc={};c.log=[];return[c,e,g.bossZ(e)]}
@@ -43,4 +43,11 @@ const treff=(e,n,el='phys',kind='weapon')=>{const U=g.U(),l=e.hp,r=g.math.random
 { // Spielleiter: Hinweis nur in der passenden Szene, das Haus nur nach der Enthüllung
  const S=g.S();S.srt={on:1,cur:'HG24-S03',done:[]};A.equal(g.bossFinaleDM(),'');S.srt.cur='HG24-S04';A.match(g.bossFinaleDM(),/Der Rattenkönig/);S.srt.cur='HN24-S05';A.match(g.bossFinaleDM(),/Kern der Anlage/);S.srt.cur='HK24-S03';const c=g.court();c.traitor='vell';c.traitorRevealed=false;const arc=g.STY().arc;if(!(arc.done||[]).includes('k3a'))A.equal(g.bossFinaleDM(),'');c.traitorRevealed=true;A.match(g.bossFinaleDM(),/„Gräfin Odilia Vell“/);delete S.srt}
 for(const n of['Der Rattenkönig','Herzog Corvus Morvaine','Markgräfin Hedda Ashgrove','Fürst Balthas Drakemoor','Gräfin Odilia Vell','Kern der Anlage']){const[,e]=auf(n),b=g.foeImg(e);A.ok(!/typ_ratte|gegner_phys/.test(b),n);A.ok(fs.existsSync(path.join(__dirname,'..',b)),b)}
+{ // Zwei feste Echos je Boss: zusammen 25 %, 18 zu 7, höchstens eines je Sieg, Bekanntes scheidet aus
+ A.deepEqual(Object.keys(g.BOSS_ECHOS).sort(),['blob',...Object.keys(g.BOSSNEU)].sort());for(const l of Object.values(g.BOSS_ECHOS)){A.equal(new Set(l).size,2);for(const k of l)A.ok(g.ECHO[k],k)}
+ const h=g.H();h.echoes=[];h.echoBook=[];const[x,y]=g.BOSS_ECHOS.orc,n={[x]:0,[y]:0,'':0};g.math.random=zufall;for(let i=0;i<40000;i++)n[g.bossEchoWurf(g.BOSS_ECHOS.orc)]++;A.ok(Math.abs(n[x]/40000-.18)<.012&&Math.abs(n[y]/40000-.07)<.01,JSON.stringify(n));
+ h.echoBook=[x];wurf(.1);A.equal(g.bossEchoWurf(g.BOSS_ECHOS.orc),y);h.echoes=[y];A.equal(g.bossEchoWurf(g.BOSS_ECHOS.orc),'');
+ // Im Sieg selbst: das eigene Echo statt des zufälligen; gewöhnliche Bosse behalten ihr zufälliges
+ const[,e]=auf('Der Rattenkönig');h.echoBook=[];e.sig='goldnase';e.hp=0;wurf(.1);g.endCheck();A.deepEqual([...h.echoes],['giftzahn']);
+ A.equal(g.bossEchos({tier:'boss',boss:null}),null);A.equal(g.bossEchos({tier:'elite',boss:'orc'}),null)}
 console.log('PASS Bosse Paket 1 · Rattenkönig, Oberhaupt, Kern der Anlage');
