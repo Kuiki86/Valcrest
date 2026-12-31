@@ -16,6 +16,8 @@ function npcGearLoadCount(l){return l.count===undefined?1:Number.isSafeInteger(l
 function npcGearReserved(loads,uid){return loads.filter(l=>l.ammo===uid).reduce((n,l)=>n+npcGearLoadCount(l),0);}
 function npcGearNpcCapacity(s,w){return s.items.some(i=>i.def==='armbrust_autolader'&&i.npcAttachedTo===w.uid&&i.dur!==0)?3:1;}
 function npcGearClone(x){return JSON.parse(JSON.stringify(x));}
+/* Ausgerüstet kämpfen gewöhnliche Gegner und Elitegegner, Bosse nicht. */
+function npcRang(e){return e?.tier==='normal'||e?.tier==='elite'}
 function npcGearValid(state){
  if(!state||state.schema!==1||typeof state.owner!=='string'||!state.owner||!Number.isSafeInteger(state.revision)||state.revision<0||typeof state.claimed!=='boolean'||!Array.isArray(state.items)||!state.slots||!Array.isArray(state.loaded))return false;
  const seen=new Set(),by=new Map();
@@ -148,7 +150,7 @@ function npcGearHeroRecover(c,uid){
 }
 function npcGearThrowPlan(c,e){
  const x=npcGearThrowEquipped(e);
- if(!x||c!==C()||!c.en.includes(e)||e.tier!=='normal'||!Number.isFinite(e.hp)||e.hp<=0||e.fled||e.summon||e.scStasis||!c.g?.h||!npcGearGroundValid(c))return null;
+ if(!x||c!==C()||!c.en.includes(e)||!npcRang(e)||!Number.isFinite(e.hp)||e.hp<=0||e.fled||e.summon||e.scStasis||!c.g?.h||!npcGearGroundValid(c))return null;
  const [tx,ty]=c.g.h,dist=dHero(e),reach=NPC_THROW_REACH[x.def],line=gCombat2Line(e,c.g.h);
  if(!Number.isInteger(tx)||!Number.isInteger(ty)||!inG(tx,ty)||!(dist>=1&&dist<=reach)||!line||line.blocked!==false)return null;
  if(c.en.some(other=>other!==e&&other.npcGear?.items?.some(i=>i.uid===x.uid))||c.npcGround?.some(g=>g.item.uid===x.uid))return null;
@@ -189,7 +191,7 @@ function npcGearArrowAvailable(id){
 }
 function npcGearRangedPlan(c,e){
  const w=npcGearRangedWeapon(e),s=e?.npcGear,d=w&&IT[w.def],rule=w&&npcGearAmmoRule(w.def);
- if(!w||!rule||c!==C()||!c.en.includes(e)||e.tier!=='normal'||!Number.isFinite(e.hp)||e.hp<=0||e.fled||e.summon||e.scStasis||!Array.isArray(d.dice)||d.dice.length!==2||!d.dice.every(n=>Number.isSafeInteger(n)&&n>0))return null;
+ if(!w||!rule||c!==C()||!c.en.includes(e)||!npcRang(e)||!Number.isFinite(e.hp)||e.hp<=0||e.fled||e.summon||e.scStasis||!Array.isArray(d.dice)||d.dice.length!==2||!d.dice.every(n=>Number.isSafeInteger(n)&&n>0))return null;
  const l=s.loaded.find(x=>x.weapon===w.uid);
  const a=l?s.items.find(x=>x.uid===l.ammo):s.items.find(x=>rule.ids.includes(x.def)&&x.units>npcGearReserved(s.loaded,x.uid));
  if(!a||!rule.ids.includes(a.def))return null;
@@ -243,7 +245,7 @@ function npcGearConsumable(e,id){
  return s.items.find(i=>i.def===id&&IT[i.def]?.k==='trank'&&i.dur!==0)||null;
 }
 function npcGearConsumableActor(c,e){
- return c===C()&&c.en.includes(e)&&e.tier==='normal'&&Number.isFinite(e.hp)&&e.hp>0&&!e.fled&&!e.summon&&!e.scStasis&&!e.cond?.stunned&&!e.cond?.frozen&&H().hp>0;
+ return c===C()&&c.en.includes(e)&&npcRang(e)&&Number.isFinite(e.hp)&&e.hp>0&&!e.fled&&!e.summon&&!e.scStasis&&!e.cond?.stunned&&!e.cond?.frozen&&H().hp>0;
 }
 function npcGearBottleOpening(c){
  if(c!==C()||c.npcBottleOpeningSeen||!c.en.some(e=>e.familyId==='NPC-001'))return false;
@@ -411,7 +413,7 @@ function npcGearTrapDisarm(c,uid){
  t.state=q.n===20&&c.npcTrapStock?.some(i=>i.uid===t.uid)?'recovered':'disarmed';clog(IT[t.def].n+' entschärft.');return true;
 }
 // Claim up to one carried equipment instance per normal foe (35%), with separate special stocks and recovered traps.
-function npcGearLootProfile(e){return !!e&&e.tier==='normal'&&/^NPC-[0-9]{3}$/.test(e.familyId||'')&&e.npcGear!==undefined;}
+function npcGearLootProfile(e){return !!e&&npcRang(e)&&/^NPC-[0-9]{3}$/.test(e.familyId||'')&&e.npcGear!==undefined;}
 function npcGearLootDead(e){return Number.isFinite(e?.hp)&&e.hp<=0&&!e.fled&&!e.yielded&&!e.summon;}
 function npcGearVictoryReady(c){
  return c===C()&&!c.duel&&H().hp>0&&Array.isArray(c.en)&&c.en.every(e=>Number.isFinite(e.hp)&&(e.hp<=0||e.fled||e.yielded))&&Array.isArray(S.inv?.items);
@@ -464,7 +466,8 @@ function npcGearClaimVictory(c){
    }
    if(remainder>0)out.push(npcGearLootItem({...i,units:remainder}));
   }
-  if(candidates.length&&Math.random()<.35)out.push(wbeute(npcGearLootItem(candidates[Math.floor(Math.random()*candidates.length)])));
+  const eigen=e.ez&&candidates.find(i=>i.uid===s.slots.main); // Ein Elitegegner lässt seine eigene Waffe sicher zurück.
+  if(eigen)out.push(npcGearLootItem(eigen));else if(candidates.length&&Math.random()<.35)out.push(wbeute(npcGearLootItem(candidates[Math.floor(Math.random()*candidates.length)])));
   for(const g of c.npcGround||[])if(g.from===e.id)ground.add(g);
  }
  const traps=(c.npcTraps||[]).filter(t=>t.state==='recovered').map(t=>({t,i:c.npcTrapStock?.find(q=>q.uid===t.uid)}));

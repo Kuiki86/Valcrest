@@ -3256,3 +3256,10 @@ Tests: `boss-paket-zwei.cjs`, `npc-gegner-browser.cjs`.
 Selbst festgelegt (bitte prüfen): alle Zahlen und Kampftexte; Freunde ab Beziehung 40; wer in früheren Bosskämpfen gerettet wurde, hilft im Endkampf; Platzhalterbilder.
 
 Tests: `boss-paket-drei.cjs`, `npc-gegner-browser.cjs`.
+
+## 246 · Elitegegner: Meistertechnik, Merkmal, Anführer, Erzfeind, Beute (31.12.2026, Autor 08:46)
+„Wie dein vorschlag“: Meistertechnik, Merkmal und besondere Beute für alle, Anführer nur für Gruppen, Erzfeind nur für Menschen und selten. Dazu Ausrüstung und Fähigkeiten der eigenen Familie und ein Wechsel bei halbem Leben. Ersetzt für Elitegegner des Spielleiters den zufälligen Wuchtschlag. Regeln und Messwerte in `integration/npc-encounter/ELITE.md`.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen und Texte; zehn Techniken und neun Merkmale; Erzfeind zu 15 %, ab Stufe 3, höchstens drei Rückkehren; dreimal ausweichen, um die Technik zu lernen.
+
+Tests: `elite-gegner.cjs`, `techniken-browser.cjs`, `npc-gegner-browser.cjs`.
