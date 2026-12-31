@@ -3324,6 +3324,6 @@ Test: `schluss-browser.cjs`.
 - **Weggefährten:** Sind weniger als fünf Menschen vertraut oder verfeindet, rücken die Bekanntesten nach (Beziehung ab 5).
 - **Satzgerüst:** Das Spiel gibt sechs bis neun Sätze vor, in denen Namen und Tatsachen schon stehen. Der Erzähler füllt nur die Lücken und schreibt dazwischen frei. Je Stelle zwei oder drei Fassungen. Auch der geheime Akt hat eigene Sätze.
 
-Selbst festgelegt (bitte prüfen): alle Sätze in `SCHLUSS_SAETZE` (`data/app/08zd-schluss.js`).
+Den Ton der Sätze hat der Autor an einem Beispiel bestätigt (11:26: „Ja“). Alle Fassungen stehen in `SCHLUSS_SAETZE` (`data/app/08zd-schluss.js`).
 
 Test: `schluss-browser.cjs`.
