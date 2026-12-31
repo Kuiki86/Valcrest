@@ -9,7 +9,7 @@ function lehrPrompt({titel,lehrer,stoff},belege,verlauf,frage){
  return`Du bist ${lehrer}, Lehrmeister in Valcrest, und beantwortest eine Frage zu deiner Lektion „${titel}“.
 LEHRSTOFF (deine einzige Grundlage):
 ${stoff.slice(0,7000)}
-${belege.length?`GEPRÜFTE SACHAUSSAGEN:\n${belege.map(b=>'- '+b.text).join('\n')}\n`:''}${verlauf.length?`BISHER GEFRAGT (nur zum Verständnis, kein Beleg):\n${verlauf.slice(-2).map(x=>`Frage: ${x.frage}\nAntwort: ${x.text.slice(0,500)}`).join('\n')}\n`:''}
+${belege.length?`GEPRÜFTE SACHAUSSAGEN:\n${[...new Set(belege.map(b=>'- '+b.text))].join('\n')}\n`:''}${verlauf.length?`BISHER GEFRAGT (nur zum Verständnis, kein Beleg):\n${verlauf.slice(-2).map(x=>`Frage: ${x.frage}\nAntwort: ${x.text.slice(0,500)}`).join('\n')}\n`:''}
 REGELN:
 - Antworte in deiner Stimme, freundlich und klar, in einfachem Deutsch, 40 bis 160 Wörter. Ein Vergleich aus dem Alltag oder ein kleines Beispiel hilft.
 - Behaupte nur, was der Lehrstoff trägt. Erkläre ihn gern anders, in Schritten oder mit einem Bild. Reicht er für die Frage nicht aus, sag ehrlich, dass diese Lektion das nicht behandelt, und setze "gedeckt":false. Rate nicht.
@@ -20,7 +20,7 @@ REGELN:
 FRAGE: ${JSON.stringify(frage)}
 Antworte NUR mit JSON: {"antwort":"…","gedeckt":true}`}
 /* Fragt den eingerichteten Erzähler-Dienst. Wirft bei Ausfall, gibt sonst {text,gedeckt,belege}. */
-async function lehrFragen(L,verlauf,frage){const belege=(await lehrBelegeLaden())[L.id]||[],s=await getSample();if(!s)throw Error('kein-dienst');
+async function lehrFragen(L,verlauf,frage){const belege=[...(L.belege||[]),...((await lehrBelegeLaden())[L.id]||[])],s=await getSample();if(!s)throw Error('kein-dienst');
  const j=parseJSON((await s(lehrPrompt(L,belege,verlauf,frage),{modelTier:'default',cache:false,max:1200}))?.text),t=String(j?.antwort||'').trim();if(t.length<15)throw Error('leer');
  return{text:t.slice(0,2400),gedeckt:j.gedeckt!==false,belege:j.gedeckt!==false?belege:[]}}
 /* Baut das Fragefeld in ein Element, auch im Rahmen der Forschungslektion. merk behält Verlauf und Entwurf, solange die Lektion offen ist. */

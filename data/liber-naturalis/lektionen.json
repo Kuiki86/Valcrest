@@ -1,0 +1,147 @@
+{
+ "version": 1,
+ "title": "Liber Naturalis",
+ "status": "Redaktioneller Entwurf, Fachprüfung durch den Autor ausstehend",
+ "lessons": [
+  {
+   "id": "CAM-001",
+   "fach": "Lagerkunde",
+   "title": "Die Vorbereitung einer Reise",
+   "mentorText": "„Zwei Wanderer stehen am Tor. Der eine keucht unter seinem Rucksack und weiß nicht, wozu er die Hälfte davon trägt. Der andere hat wenig dabei, doch er sagt dir, wo er Wasser findet, wann er umkehrt und wer nach ihm sucht, wenn er ausbleibt. Mit wem gehst du?\n\nEin guter Plan hat drei Spalten. In die erste schreibst du, was du weißt: Die Brücke stand gestern noch. In die zweite, was du nur vermutest: Bis zum Pass sind es wohl drei Stunden. In die dritte, was du beschließt: Sind wir mittags nicht oben, kehren wir um. Wer die Spalten vermischt, hält Hoffnung für Wissen.\n\nUnd packe nach Aufgaben, nicht nach Dingen. Womit finde ich den Weg? Womit bleibe ich trocken? Was tue ich, wenn es dunkel wird? Was keine Aufgabe hat, bleibt hier. Umkehren ist übrigens keine Schande. Es ist der Teil des Plans, der dich heimbringt.“",
+   "objective": "Wissen, Vermutung und Entscheidung in einem Reiseplan trennen.",
+   "exercise": "Drei Wegstücke dauern 45, 70 und 35 Minuten, der Rückweg noch einmal 150. Dazu kommen 30 Minuten Pause. Bis zur Dunkelheit sind es 360 Minuten. Unterwegs zwingt euch ein Hochwasser zu 50 Minuten Umweg. Was tust du?",
+   "rubric": "150 hin, 150 zurück und 30 Pause sind 330 Minuten. Es bleiben 30 Reserve, der Umweg kostet 50. Der Plan trägt nicht mehr: rechtzeitig umkehren oder ein näheres Ziel wählen.",
+   "heute": "Sag vor einer echten Tour jemandem, wohin du gehst und wann du zurück bist. Nimm zur Karte auf dem Handy eine aus Papier mit.",
+   "quellen": [
+    {
+     "quelle": "National Park Service – Ten Essentials (englisch)",
+     "url": "https://www.nps.gov/articles/10essentials.htm"
+    }
+   ]
+  },
+  {
+   "id": "NAV-003",
+   "fach": "Orientierung",
+   "title": "Die Nadel lügt nicht, aber sie schielt",
+   "mentorText": "„Leg den Kompass flach auf die Hand und warte, bis die Nadel ruhig steht. Jetzt dreh die Karte, bis ihr oberer Rand dorthin zeigt, wohin die Nadel weist. Das nennen wir Einnorden. Liegt der Fluss auf der Karte nun links von dir, dann liegt er auch in der Welt links von dir. Erst danach lohnt sich das Lesen.\n\nSiehst du die Nadel zittern, wenn ich mein Messer daneben lege? Sie folgt dem Eisen. Schwert, Schnalle und Kettenhemd gehören beim Peilen ein paar Schritte weg.\n\nUnd noch etwas. Die Nadel zeigt zum magnetischen Norden, die Karte zum geografischen. Beide liegen nicht am selben Ort. Dieser Unterschied heißt Missweisung, er ist in jeder Gegend anders und wandert mit den Jahren. Auf einem kurzen Weg merkst du ihn kaum. Auf einem langen Marsch läufst du am Dorf vorbei.“",
+   "objective": "Eine Karte einnorden und erklären, warum die Nadel abweichen kann.",
+   "exercise": "Du gehst eine Stunde streng nach der Nadel und kommst zu weit rechts heraus. Nenne zwei mögliche Ursachen und sag, wie du jede prüfst.",
+   "rubric": "Möglich sind Eisen in der Nähe (Kompass mit Abstand noch einmal ablesen) und Missweisung (Wert auf der Karte nachsehen). Auch ein Ausweichen immer zur selben Seite zählt.",
+   "heute": "Auch Handy, Autotür und Schlüsselbund lenken die Nadel ab. Den Wert der Missweisung findest du am Rand guter Wanderkarten.",
+   "quellen": [
+    {
+     "quelle": "Uni Halle – Einnorden mit Kompass (PDF)",
+     "url": "https://outdooredu.geo.uni-halle.de/sites/default/files/Lehrerhandreichung_Einnorden.pdf"
+    }
+   ]
+  },
+  {
+   "id": "WET-005",
+   "fach": "Wetterkunde",
+   "title": "Zählen zwischen Blitz und Donner",
+   "mentorText": "„Da, ein Blitz! Zähl mit mir. Eins, zwei, drei … neun. Jetzt der Donner. Teile durch drei: Das Gewitter steht drei Kilometer entfernt. Das Licht ist sofort da, der Schall braucht für jeden Kilometer rund drei Sekunden.\n\nSchon wenn du auf weniger als dreißig kommst, suchst du Schutz und gehst nicht mehr weiter. Der nächste Blitz kann bei dir einschlagen. Fester Stein und ein Dach sind gut. Ein einzelner Baum ist das Schlechteste, was du wählen kannst.\n\nDie Alten sagen: Eichen sollst du weichen, Buchen sollst du suchen. Das ist ein hübscher Reim und ein tödlicher Rat. Der Blitz fragt nicht nach der Baumart.\n\nIst es still geworden, bleib noch sitzen. Erst eine halbe Stunde nach dem letzten Donner ist es vorbei.“",
+   "objective": "Die Entfernung eines Gewitters abschätzen und danach handeln.",
+   "exercise": "Du zählst zuerst 24 Sekunden, einige Minuten später 12. Wie weit ist das Gewitter jeweils entfernt, was bedeutet das, und was hättest du wann tun sollen?",
+   "rubric": "Acht Kilometer, dann vier. Es kommt näher. Schon bei der ersten Zahl war Schutz nötig, denn sie liegt unter 30.",
+   "heute": "Schutz bieten feste Gebäude und Autos mit Metalldach. Gibt es beides nicht: weg von Bäumen, Gipfeln und Wasser, in einer Mulde mit geschlossenen Füßen hocken, nicht hinlegen.",
+   "quellen": [
+    {
+     "quelle": "ADAC – Richtig reagieren bei Blitzschlag",
+     "url": "https://www.adac.de/gesundheit/gesund-unterwegs/vorsorge/blitzschlag/"
+    },
+    {
+     "quelle": "VDE – Blitzschutz im Freien",
+     "url": "https://www.vde.com/de/blitzschutz/infos/blitzschutz-im-freien-in-freizeit-beim-sport"
+    }
+   ]
+  },
+  {
+   "id": "DEN-006",
+   "fach": "Dendrologie",
+   "title": "Fichte oder Tanne?",
+   "mentorText": "„Schließ die Augen und gib mir die Hand. Pikst es? Dann hältst du einen Fichtenzweig. Ihre Nadeln sind spitz und stehen rings um den Zweig. Die Tanne fühlt sich weicher an, ihre Nadeln sind stumpf und liegen flacher. Dreh eine um: zwei helle Streifen auf der Unterseite.\n\nNun schau nach oben. Bei der Fichte hängen die Zapfen herab, bei der Tanne stehen sie aufrecht wie Kerzen. Und was liegt hier am Boden? Ein Tannenzapfen, sagst du. Nein. Der Tannenzapfen zerfällt oben am Baum, Schuppe für Schuppe, und nur eine dünne Spindel bleibt stehen. Was ganz herunterfällt, stammt von der Fichte oder einem anderen Nadelbaum.\n\nVerlass dich nie auf ein einziges Zeichen. Zwei, die zusammenpassen, sind ein Anfang. Drei sind eine Bestimmung.“",
+   "objective": "Fichte und Tanne an mindestens zwei Merkmalen unterscheiden.",
+   "exercise": "Am Waldboden liegt ein ganzer, länglicher Zapfen. Der Baum darüber hat stumpfe Nadeln mit zwei hellen Streifen. Was schließt du daraus?",
+   "rubric": "Der Baum ist wohl eine Tanne, der Zapfen stammt aber nicht von ihr. Vermutlich steht in der Nähe eine Fichte. Ein Fund am Boden verrät nicht sicher, was darüber wächst.",
+   "heute": "Verwechsle die Tanne nicht mit der Eibe: Auch sie hat weiche, flache Nadeln, ist aber sehr giftig.",
+   "quellen": [
+    {
+     "quelle": "BUND – Nadelbäume bestimmen (PDF)",
+     "url": "https://www.bund.net/fileadmin/user_upload_bund/publikationen/tiere_und_pflanzen/Baeume/Nadelbaeume-bestimmen-BUND.pdf"
+    },
+    {
+     "quelle": "SDW – Faltblatt Weißtanne (PDF)",
+     "url": "https://www.sdw.de/fileadmin/Bundesverband/01_Dateien/Infobl%C3%A4tter/Faltblatt_Wei%C3%9Ftanne.pdf"
+    }
+   ]
+  },
+  {
+   "id": "NAT-004",
+   "fach": "Naturkunde",
+   "title": "Wohin verschwindet das Laub?",
+   "mentorText": "„Jeden Herbst fallen hier mehr Blätter, als zehn Karren fassen. Und doch versinkt der Wald nicht darin. Heb das nasse Laub an und schau.\n\nOben liegt das Blatt von gestern, noch ganz. Darunter eines mit kleinen Fenstern, das haben winzige Springschwänze und Milben angenagt. Noch tiefer nur Adern wie ein Netz, dort waren Asseln, Schnecken und Larven am Werk. Ganz unten ist es dunkel, krümelig und riecht nach Regen. Das war einmal ein Blatt.\n\nRegenwürmer ziehen die Reste in die Tiefe. Pilze und Bakterien, zu klein für dein Auge, zerlegen den Rest, bis die Wurzeln ihn wieder aufnehmen können. Der Baum isst im Frühling, was er im Herbst verloren hat.\n\nWer den Waldboden kahl fegt, damit es ordentlich aussieht, nimmt dem Wald sein Brot.“",
+   "objective": "Die Schritte vom Blatt zum Humus in die richtige Reihenfolge bringen.",
+   "exercise": "Ordne: Skelett aus Blattadern, ganzes Blatt, dunkle Krümel, Blatt mit kleinen Fenstern. Wer hat bei jedem Schritt gearbeitet?",
+   "rubric": "Ganzes Blatt, Fenster (Springschwänze, Milben), Adern (Asseln, Schnecken, Larven), Krümel (Regenwürmer, Pilze, Bakterien).",
+   "heute": "In einem einzigen Gramm Boden leben Milliarden von Kleinstlebewesen. Ein Laubhaufen im Garten hilft ihnen und dem Igel.",
+   "quellen": [
+    {
+     "quelle": "Bayerisches Landesamt für Umwelt – Humus",
+     "url": "https://www.lfu.bayern.de/boden/was_sind_boeden/humus/index.htm"
+    },
+    {
+     "quelle": "Umweltbundesamt – Biodiversität im Boden",
+     "url": "https://www.umweltbundesamt.de/themen/boden-flaeche/bodenbelastungen/verlust-der-biodiversitaet-im-boden"
+    }
+   ]
+  },
+  {
+   "id": "BOT-009",
+   "fach": "Pflanzenkunde",
+   "title": "Der giftige Zwilling",
+   "mentorText": "„Hier wächst Bärlauch, dort Maiglöckchen, und da unten am Bach Herbstzeitlose. Drei grüne Blätter, fast gleich. Eines würzt die Suppe. Die anderen beiden können dich töten.\n\nDie meisten reiben ein Blatt zwischen den Fingern und riechen daran. Riecht es nach Knoblauch, sind sie zufrieden. Beim ersten Blatt ist das ein guter Hinweis. Beim zehnten riechen deine Finger längst selbst nach Knoblauch, und dann duftet dir auch das Gift.\n\nDarum prüfst du jede Pflanze einzeln und kennst noch andere Merkmale als den Geruch. Darum greifst du nie mit der ganzen Hand in den Bestand. Und darum gilt in meiner Küche eine Regel ohne Ausnahme: Was du nicht sicher kennst, isst du nicht. Hunger geht vorbei.“",
+   "objective": "Erklären, warum ein einzelnes Merkmal bei Doppelgängern nicht reicht.",
+   "exercise": "Eine Gefährtin hat einen Korb voll Blätter gesammelt und sagt: „Alles gut, alle riechen nach Knoblauch.“ Was antwortest du ihr?",
+   "rubric": "Der Geruch kann von den Fingern oder den Nachbarblättern kommen. Jedes Blatt müsste einzeln und an weiteren Merkmalen geprüft sein. Im Zweifel den ganzen Korb nicht essen.",
+   "heute": "Diese Lektion ersetzt keine Bestimmung. Bei Verdacht auf Vergiftung sofort einen Giftnotruf oder die 112 anrufen und Pflanzenreste aufheben.",
+   "quellen": [
+    {
+     "quelle": "BfR – Bärlauch, Vorsicht vor Verwechslungen",
+     "url": "https://www.bfr.bund.de/presseinformation/baerlauch-vorsicht-vor-verwechslungen/"
+    }
+   ]
+  },
+  {
+   "id": "MYK-006",
+   "fach": "Pilzkunde",
+   "title": "Frag, bevor du isst",
+   "mentorText": "„Du bringst mir einen Pilz und fragst, ob man ihn essen kann. Ich frage zurück: Wo stand er? Unter welchem Baum? Wie roch er? Was war unten am Stiel? Du hast ihn oben abgeschnitten und weißt es nicht mehr. Gerade dort sitzt bei manchen Giftpilzen das wichtigste Zeichen.\n\nEin Pilz sieht jung anders aus als alt, nass anders als trocken. Darum genügt kein Bild aus einem Buch, und sei es noch so schön gemalt. Auch die Schnecke, die daran frisst, beweist nichts. Sie verträgt, was dich umbringt.\n\nWas also tust du? Du sammelst, was du sicher kennst. Was du bestimmen lassen willst, legst du getrennt in den Korb, ganz und mit dem Fuß. Dann gehst du zu jemandem, der es gelernt hat. Fragen kostet dich Stolz. Raten kostet mehr.“",
+   "objective": "Begründen, wann ein Fund zur Beratung gehört.",
+   "exercise": "Welche Angaben und welche Teile des Pilzes nimmst du zur Beratung mit?",
+   "rubric": "Den ganzen Pilz mit Stielbasis, möglichst junge und alte Stücke, getrennt von anderen Funden. Dazu Fundort, Bäume in der Nähe und Geruch.",
+   "heute": "Auch Apps und Fotos reichen nicht. Pilzsachverständige findest du über die Deutsche Gesellschaft für Mykologie. Bei Beschwerden nach einer Pilzmahlzeit sofort Giftnotruf oder 112, Reste aufheben.",
+   "quellen": [
+    {
+     "quelle": "Öko-Test – Pilzvergiftung, nicht allein auf Apps verlassen",
+     "url": "https://www.oekotest.de/gesundheit-medikamente/risiko-pilzvergiftung-nicht-allein-auf-apps-verlassen_12163_1.html"
+    }
+   ]
+  },
+  {
+   "id": "MED-002",
+   "fach": "Wildnis-Erste-Hilfe",
+   "title": "Wenn die Kälte leise wird",
+   "mentorText": "„Solange einer zittert, wehrt sich sein Körper noch. Gefährlich wird es, wenn das Zittern aufhört und er müde sagt, ihm sei gar nicht mehr kalt.\n\nZittert er und ist wach, dann bring ihn aus dem Wind. Nasse Kleider weg, trockene Decken her, auch über den Kopf. Gib ihm etwas Warmes, Süßes zu trinken und bleib bei ihm.\n\nIst er schläfrig, starr oder kaum noch wach, dann wärmst du ihn nicht mehr selbst. Deck ihn zu, bewege ihn so wenig wie möglich, achte auf seinen Atem und schick nach Hilfe.\n\nUnd vergiss die Ratschläge aus der Schänke. Kein Branntwein: Er fühlt sich warm an und kostet doch Wärme. Kein Reiben, kein heißer Stein auf die Haut. Gut gemeint hat schon manchen umgebracht.“",
+   "objective": "Zwei Stufen der Unterkühlung unterscheiden und richtig reagieren.",
+   "exercise": "Nach einem Sturz in den Bach zittert dein Gefährte stark. Eine halbe Stunde später ist er still und will schlafen. Was hat sich geändert, und was tust du jetzt anders?",
+   "rubric": "Er ist von der ersten in die zweite Stufe gekommen. Jetzt nicht mehr aufwärmen oder zu trinken geben, sondern zudecken, wenig bewegen, Atem prüfen und Hilfe holen.",
+   "heute": "Bei jeder Unterkühlung die 112 rufen. Atmet jemand nicht normal, sofort mit der Wiederbelebung beginnen. Ein Erste-Hilfe-Kurs ersetzt diese Lektion, nicht umgekehrt.",
+   "quellen": [
+    {
+     "quelle": "DRK – Erfrierungen und Unterkühlungen",
+     "url": "https://www.drk.de/hilfe-in-deutschland/erste-hilfe/erfrierungen-und-unterkuehlungen/"
+    }
+   ]
+  }
+ ]
+}

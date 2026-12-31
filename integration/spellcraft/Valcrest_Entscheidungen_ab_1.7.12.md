@@ -3365,3 +3365,12 @@ Neubau des Entwurfs #234 auf dem heutigen Stand. Unter jeder Vorlesung der Magie
 - Eine Frage im Freitext („Was macht Funke?“) wirkt den genannten Zauber nicht mehr, sondern geht an den Erzähler.
 
 Test: `lehrfragen-browser.cjs`.
+
+## 255 · Liber Naturalis, erstes Paket (31.12.2026, Autor 15:49: „#234 und #231 angehen“)
+
+Aus dem Lehrplan #231 (104 Lektionen, eine geschrieben) sind acht Lektionen spielbar, als eigener Bereich im Liber Disciplinae: Reiseplanung, Kompass, Gewitter, Fichte und Tanne, Laub und Humus, Bärlauch und seine Doppelgänger, Pilzberatung, Unterkühlung.
+
+- Jede hat einen Vortrag, eine Aufgabe mit Selbstkontrolle, einen Hinweis für die Welt außerhalb des Spiels und Quellen. Fragen an den Lehrmeister (254) gehen auch hier.
+- Keine EP, keine Freischaltung. Die zehn vorhandenen Lektionen der Überlebenskunde bleiben, doppelte Themen (Spuren, Revier, Wasser, Lager) wurden ausgelassen.
+
+Test: `lehrfragen-browser.cjs`.

@@ -8,7 +8,7 @@ CORE.push('assets/fonts/cinzel-latin-500-normal.woff2','assets/fonts/cinzel-lati
 // Eight files at a time, each with three tries: one hiccup in the wifi must not throw the whole update away.
 const holen=async(c,p)=>{const url=new URL(p,self.registration.scope);for(let n=1;;n++)try{const r=await fetch(new Request(url,{cache:'reload'}));if(!r.ok)throw Error(r.status+' '+p);await c.put(url,r);return}catch(e){if(n===3)throw e;await new Promise(f=>setTimeout(f,400*n))}};
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(V),l=[...CORE];await Promise.all(Array.from({length:8},async()=>{while(l.length)await holen(c,l.shift())}));await self.skipWaiting()})())});
-CORE.push('data/media.json','data/lehrfragen/belege.json');
+CORE.push('data/media.json','data/lehrfragen/belege.json','data/liber-naturalis/lektionen.json');
 /* Stadtkarte in eigener Zeile, damit neue Einträge oben nicht mit ihr kollidieren. Die Teile der alten Karte gibt es nicht mehr. */
 CORE.push('data/locations/orte.js','data/locations/ebenen.js','data/locations/stadtkarte.js');
 for(const f of ['campus-map.js','depth-sea-map.js','map-projection.js','map-ui.js','master-map.svg']){const i=CORE.indexOf('data/locations/'+f);if(i>=0)CORE.splice(i,1)}
