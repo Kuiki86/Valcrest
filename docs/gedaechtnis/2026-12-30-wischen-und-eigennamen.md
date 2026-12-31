@@ -8,4 +8,6 @@
 
 **Selbst festgelegt (bitte prüfen):** Fenster schließen sich per Zug nur noch, wenn man oben am Kopf zieht, vorher überall. „Ritter der Lanze“ und Gasthäuser mit „Zum …“ gelten auch als Namen.
 
+**Test:** Der Jägertest scheiterte auch auf main etwa jedes achte Mal, weil sein Roboter den Finger vor dem ersten Messen aufsetzte. Er setzt jetzt neu an.
+
 **Offen:** nichts
