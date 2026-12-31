@@ -3249,3 +3249,10 @@ Auswahl des Autors: Baronin Ball, Spiegel und Sarg (öffnen erlöst: „ja“); 
 Selbst festgelegt (bitte prüfen): alle Zahlen und Kampftexte; Kampfwerte für den Wächter von Niewinter gelten nur für diesen Kampf; Wurzelkönig in der Hainmauer; Platzhalterbilder.
 
 Tests: `boss-paket-zwei.cjs`, `npc-gegner-browser.cjs`.
+
+## 244 · Bosse, Paket 3: Naevyra, Paradoxritter, Gefäß des Dreizehnten (31.12.2026, Autor 07:23)
+„Naevyra aund b; paradox ritter alle; 13. Alle 3“: Naevyra echte Gefühle und goldene Ketten; Paradoxritter drei Schatten, Echo und Zuordnung ohne Kampf; Gefäß Risse, der Mensch darin und die Hilfe aus der eigenen Geschichte. Regeln und Messwerte in `integration/npc-encounter/bosse/PAKET-3.md`.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen und Kampftexte; Freunde ab Beziehung 40; wer in früheren Bosskämpfen gerettet wurde, hilft im Endkampf; Platzhalterbilder.
+
+Tests: `boss-paket-drei.cjs`, `npc-gegner-browser.cjs`.

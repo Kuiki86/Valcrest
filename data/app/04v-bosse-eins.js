@@ -31,7 +31,7 @@ const bossKnoepfe=c=>{const e=bossIm(c);return e?bossRedeKnopf(c)+bossTatKnoepfe
 /* ---- Anschlüsse an den Kampf ---- */
 function bossRein(c,e,n,el,SR){if(el==='licht')bossLicht(c);return Math.max(1,Math.round(bossNeu(e).rein?.(c,e,bossZ(e),n,el,SR)??n))}
 function bossLicht(c){for(const s of c.en)if(s.npcTrug&&s.bossVon&&s.hp>0)s.npcTrug=2}
-function bossNeuZug(c,e){const B=bossNeu(e),b=bossZ(e),r=e.hp/e.max,neu=Math.max(b.p,r<B.teile[1]?3:r<B.teile[0]?2:1);e.bc=(e.bc||0)+1;
+function bossNeuZug(c,e){const B=bossNeu(e),b=bossZ(e),r=e.hp/e.max,neu=Math.max(b.p,1+B.teile.filter(t=>r<t).length);e.bc=(e.bc||0)+1;
  if(neu>b.p){b.p=neu;if(!B.haelt)delete b.droht;gCombat2EnemyHighlight(c,e,'phase');if(B.wechsel?.(c,e,b))return true}
  if(b.stockt===c.round&&npcAktiv(e)){clog(B.stockt);if(b.droht)b.droht.r=c.round;return true}
  const d=b.droht;if(d){delete b.droht;if(d.r===c.round-1){B.loest(c,e,b,d);return true}clog(`${e.name} verliert den Faden. Der angesagte Angriff verpufft.`)}
@@ -39,8 +39,8 @@ function bossNeuZug(c,e){const B=bossNeu(e),b=bossZ(e),r=e.hp/e.max,neu=Math.max
 /* Vor jeder Prüfung auf das Kampfende: Wechsel, die sofort passieren, und Gefolge ohne Anführer gibt auf. */
 function bossProbe(c){for(const e of [...c.en]){const B=bossNeu(e);if(!B)continue;B.probe?.(c,e,bossZ(e));if(npcAktiv(e))continue;let k=0;for(const s of c.en)if(s.bossVon===e.id&&npcAktiv(s)){s.hp=0;s.fled=1;if(!s.npcTrug&&!s.bossDing)k++}if(k)clog(B.gefolge||'Ohne Anführer gibt das Gefolge auf und läuft davon.')}}
 const bossFeld=(c,x,y)=>c.en.some(e=>bossNeu(e)&&npcAktiv(e)&&e.bz?.droht&&bossIn(e.bz.droht.z,x,y));
-const bossHerr=e=>e.npcTrug&&e.bossVon?C().en.find(x=>x.id===e.bossVon):e;
-function bossChips(q){const e=bossHerr(q),B=bossNeu(e);if(!B)return'';const b=bossZ(e);return[B.namen[b.p],...(B.chips?.(C(),e,b)||[])].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')+(q!==e&&q.npcEntlarvt?'<span class="chip">nur ein Trugbild</span>':'')}
+const bossHerr=e=>(e.npcTrug||e.bossSchemen)&&e.bossVon?C().en.find(x=>x.id===e.bossVon):e;
+function bossChips(q){const e=bossHerr(q),B=bossNeu(e);if(!B)return'';const b=bossZ(e);return[B.namen[b.p],...(B.chips?.(C(),e,b,q)||[])].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')+(q!==e&&q.npcEntlarvt?'<span class="chip">nur ein Trugbild</span>':'')}
 function bossAbsicht(q){const e=bossHerr(q),B=bossNeu(e);if(!B)return'';const t=B.absicht?.(C(),e,bossZ(e));return t?`<span class="chip" title="Absicht">⚠ ${esc(t)}</span>`:''}
 /* Was am Boden steht und kein Angriff ist: Schalter, Seile, Rinnen. */
 const bossSchalter=(c,x,y)=>{for(const e of c.en)if(bossNeu(e)&&npcAktiv(e)){const s=e.bz?.schalter?.find(s=>s.x===x&&s.y===y);if(s)return{e,s}}return null};
