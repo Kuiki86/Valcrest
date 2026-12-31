@@ -48,5 +48,17 @@ const KAP=['Der Regen hat aufgehört, und zum ersten Mal seit Wochen hörst du w
  // 6: alter Spielstand ohne Eintrag bekommt den Abschluss nachträglich; geheimer Akt hat ein eigenes Ende ohne neuen Krieg
  const alt=await p.evaluate(async k=>{neu('novize',19);S.meta4={akt4:1};Object.assign(STY().arc,{n:1,act:2,done:['p1a','p1b','p1c','p2a','p2b','p2c','p2d']});S.flags.portal='verbannt';render();const o=[schlussOffen()];antworten.push({narration:k,options:[]});document.querySelector('[data-a=schluss]').click();await fertig();await new Promise(r=>setTimeout(r,150));closeModal();render();o.push(schlussOffen());antworten.push({narration:k,options:[]});document.querySelector('[data-a=schluss]').click();await fertig();await new Promise(r=>setTimeout(r,150));o.push(document.querySelector('#mbox .tut-prog').textContent,schlussVon('portal').titel,/TOBT|DREI PFLICHTEN/.test(civilPrompt()+novizePrompt()),schlussOffen());closeModal();return o},KAP);
  A.deepEqual(alt,['haupt','portal','Ende des zweiten Bandes','Hüter des Siegels',false,null]);
- A.deepEqual(err,[]);console.log('Schlusskapitel '+name+': Reihenfolge, Nächte, Bedingungen, Seite, Friede, geheimer Akt');
+ // 7: Der Sieg über den Boss zählt den Wendepunkt selbst; am selben Tag wie der letzte zählt er nicht, und der Erzähler weiß vom Sieg. Verbannen zählt ebenso.
+ const sieg=await p.evaluate(async()=>{const r=[],los=(n,boss)=>{HOME().troph.push(n);const ch=[];bossFolge({en:[{name:n,tier:'boss',boss,hp:0,bz:{}}]},ch);return ch.map(x=>x[0]).filter(x=>/^Wendepunkt/.test(x)).join()};
+  const tief=()=>{neu('novize',18);S.meta4={akt4:1};Object.assign(STY().arc,{n:1,act:1,done:['p2a','p2b'],tag:S.day})};
+  tief();S.flags.portal='kanalisiert';r.push(los('Gefäß des Dreizehnten','gefaess'),da(),S.flags.portal,arcNow().next[0]);
+  tief();await zug({portal:'verbannt'});r.push(da(),/Das Ritual der ewigen Verbannung/.test(arcPrompt()));
+  neu('knappe');court().traitor='vell';Object.assign(STY().arc,{done:['k3a','k3b'],tag:S.day});r.push(los('Gräfin Odilia Vell','haus'),da(),/SCHON GEWONNEN: Starte ihn nicht noch einmal\. NOCH NICHT/.test(arcPrompt()));S.day++;r.push(/SCHON GEWONNEN[^N]*Erzähle die Folgen/.test(arcPrompt()));return r});
+ A.deepEqual(sieg,['Wendepunkt: Der Kampf gegen das Gefäß der göttlichen Macht','p2a,p2b,p2c','besiegt','p2d','p2a,p2b,p2c',true,'','k3a,k3b',true,true]);
+ // 8: Der zweite Band wiederholt keinen Satz, keine Nebengeschichte und kein Andenken des ersten
+ const zwei=await p.evaluate(()=>{neu('novize',19);S.sq={...S.sq,q:{...S.sq.q,A02:{ph:'ende',st:9,log:[],end:SQ.A02.en[0].k,td:3},A04:{ph:'ende',st:9,log:[],end:SQ.A04.en[0].k,td:4}}};S.dinge=[{id:'x1',n:'Jorins Hut',tag:3},{id:'x3',n:'Wims Kelle',tag:4}];const r=[];
+  for(const n of 'Ada,Bela,Cato,Dorn,Emil,Finja,Gero,Hanno,Ilse,Jost,Kuno,Lene'.split(',')){H().name=n;S.schluss=['haupt','portal'].map(art=>({art,titel:'T',tag:art==='haupt'?20:40,stadt:[],leute:[['Oda','Magd','Freund'],['Cassian','Mitschüler','Rivale']],bosse:[],zahlen:[]}));const a=schlussSaetze('haupt'),b=schlussSaetze('portal'),q=schlussVon('haupt').wahl,z=schlussVon('portal').wahl;
+   r.push(a.some(x=>b.includes(x))||q[0]===z[0]||q[1]===z[1]||[...a,...b].some(x=>/undefined|\{/.test(x))||b.length!==8)}return r.filter(Boolean).length});
+ A.equal(zwei,0,'Sätze oder Einzelheiten doppelt');
+ A.deepEqual(err,[]);console.log('Schlusskapitel '+name+': Reihenfolge, Nächte, Bedingungen, Seite, Friede, geheimer Akt, Sieg zählt, zweiter Band');
 }finally{await b.close()}}})().catch(e=>{console.error(e);process.exit(1)});

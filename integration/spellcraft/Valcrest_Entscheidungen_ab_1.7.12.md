@@ -3327,3 +3327,4 @@ Test: `schluss-browser.cjs`.
 Den Ton der Sätze hat der Autor an einem Beispiel bestätigt (11:26: „Ja“). Alle Fassungen stehen in `SCHLUSS_SAETZE` (`data/app/08zd-schluss.js`).
 
 Test: `schluss-browser.cjs`.
+- Nachtrag aus dem Portal-Test (Fehlerbehebung, kein neuer Auftrag): Der Sieg über das Gefäß, den Rattenkönig oder das Oberhaupt des Hauses zählt den Wendepunkt selbst; ist er schon gewonnen, soll der Erzähler den Kampf nicht wiederholen. Der zweite Band wiederholt keinen vorgegebenen Satz des ersten. Dafür vier neue Sätze (selbst festgelegt).
