@@ -27,7 +27,8 @@ python3 tools/vc.py pruefe NAME --mit-main     # rot: war er das auf main auch s
 ## 3. Festhalten, im selben Push wie der Code
 
 - **Notiz**, eine je PR: `python3 tools/vc.py notiz "Kurztitel"` legt eine Datei in `docs/gedaechtnis/` an. Höchstens 15 Zeilen: gebaut, wo, Fallen, selbst festgelegt, offen (`- [ ] …`, später `- [x]`). Eine reine Fehlerkorrektur ohne Falle braucht keine.
-- **Entscheidungen des Autors** kommen mit Datum und Zitat in `integration/spellcraft/Valcrest_Entscheidungen_ab_1.7.12.md`. Die Nummer holt `python3 tools/vc.py nummer` erst direkt vor dem Push, und vor dem Zusammenführen noch einmal prüfen.
+- **Entscheidungen des Autors** bekommen je eine eigene Datei: `python3 tools/vc.py entscheidung "Titel"` legt sie direkt vor dem Push in `docs/entscheidungen/` mit der nächsten freien Nummer an. Datum, Uhrzeit und Zitat eintragen. Vor dem Zusammenführen mit `python3 tools/vc.py nummer` prüfen, ob die Nummer doppelt ist; dann Datei und Überschrift umnummerieren.
+- Das alte Protokoll `integration/spellcraft/Valcrest_Entscheidungen_ab_1.7.12.md` (bis 258) bleibt gültig, dort kommt nichts Neues mehr hinein. `suche` und `nummer` lesen beides.
 
 ## 4. Regeln des Autors
 
