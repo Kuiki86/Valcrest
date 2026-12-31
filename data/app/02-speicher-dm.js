@@ -809,7 +809,7 @@ function dmFaultHtml(){
  return title+list+dmFaultsPhraseHtml(o.days)+'<button class="ghost sm" data-a="dmxFaultsClear">Fehlerkatalog leeren</button>'
 }
 function dmNarrativeOnlyTurn(a){
- return ['combatEnd','fled','duel','parley','surrender','survived'].includes(a?.kind)
+ return ['combatEnd','fled','duel','parley','surrender','survived','schluss'].includes(a?.kind)
   ||(a?.kind==='wake'&&!!a.combatFinale)
 }
 function buildPrompt(a){const narrativeOnly=dmNarrativeOnlyTurn(a);return slimPrompt(buildPrompt0(a)+e2DM()+garDM()+DISDM+NOCDM2+uaDM()+bestDM()+expDM()+curseDM()+(narrativeOnly?'':ordDM()),a)+srtDM()+locDM(a)+dmHomeChestContext(a)+dmWorldChestContext(a)+(typeof spellcraftStoryFormDM==='function'?spellcraftStoryFormDM():'')+(typeof spellcraftSealDM==='function'?spellcraftSealDM():'')+inputDM(a)+sleepDM(a)+(typeof libDM==='function'?libDM(a):'')+vioDM(a)+geoLocationDM(a)+gCombat2NarrativeDM(a)+(narrativeOnly?'':rc11SceneArtifactDM(a)+rc11ContextDM()+rc11ResonanceDM())}
@@ -856,6 +856,7 @@ function buildPromptCore(a){const h=H(),o=O(),dist=DIST[S.loc];
   case 'gift':act=`Der Held schenkt ${tk||'der Figur'} ${a.text}. Die Reaktion ist vom Spiel festgelegt: ${a.reac}. Erzähle sie in der Stimme der Figur; die Beziehung ist schon angepasst (rel für diese Figur 0 lassen).`;break;
   case 'survived':act=`Der Held ging im Kampf zu Boden, überlebte aber knapp (bewusstlos, ausgeraubt: ${a.text}). Erzähle, wie und wo er wieder zu sich kommt.`;break;
   case 'work':act=`${a.text} Erzähle eine kurze Alltagsszene bei dieser Arbeit: Kundschaft, Kollegen, Lehrmeister, Gerüchte, vielleicht ein Haken für ein Abenteuer. Vergib kein zusätzliches Geld (geld leer).`;break;
+  case 'schluss':act=schlussDM(a.art);break;
   case 'spellcraftStory':act=`${a.text} Erzähle, was der Zauber in der Szene zeigt, und biete danach Optionen an.`;break;
   case 'reveal':act=`Der Held wirkt einen Enthüllungszauber. Ergebnis (vom Spiel festgelegt): ${a.text} Erzähle, was der Zauber zeigt. Bei Erfolg: enthülle, was die Verschleierung verborgen hat. Gab es keine bekannte Verschleierung, darfst du höchstens etwas Kleines zeigen, dessen Stufe ${a.rank} nicht übersteigt, oder nichts.`;break;
   case 'wake':act=`Der Held hat geschlafen und erwacht am Morgen von Tag ${S.day} in ${DIST[S.loc].n}. Beginne einen neuen Tag, greife offene Fäden auf.${a.text?' '+a.text:''}`;break;
@@ -993,7 +994,7 @@ function dmTurnFailed(err,fails,tries){const n=new Map();for(const[m,c]of fails)
 const DMM={auto:['Automatik','passt sich der Szene an'],quick:['Schnell','kurze Wartezeit'],default:['Standard','ausgewogen'],complex:['Stark','beste Erzählqualität, langsamer']};
 const dmMode=()=>((S&&S.settings)||{}).dmModel||'auto';
 const DMQ=['start','travel','work','training','lesson','wake','gift','betoeren','offer','survived','fled','visit'];
-const DMK=['reveal','surrender','parley','tutq','sq'];
+const DMK=['reveal','surrender','parley','tutq','sq','schluss'];
 function dmTier(a,prompt,t){const m=dmMode();let k;
  if(m!=='auto')k=m;
  else if(a.kind==='start')k='quick';
@@ -1172,8 +1173,8 @@ function applyEffects(j,e,a){const finale=dmNarrativeOnlyTurn(a);if(finale){S.op
  if(j.begleiter){if(j.begleiter==='geht'){if(S.comp){ch.push([S.comp.n+' geht eigene Wege',0]);S.memory.push(S.comp.n+' hat den Helden verlassen.');S.comp=null}}else if(S.npcs[j.begleiter]&&!(S.comp&&S.comp.n===j.begleiter)&&S.npcs[j.begleiter].rel>=10){S.comp={n:j.begleiter,since:S.day};ch.push([j.begleiter+' begleitet dich',1]);S.memory.push(j.begleiter+' begleitet den Helden.')}}
  if(j.auftrag&&j.auftrag.id){const jb=(S.jobs||[]).find(x=>x.id===j.auftrag.id&&!x.done);if(jb){if(j.auftrag.ok!==false)auftragFertig(jb,ch);else{jb.done=1;jb.fail=1;ch.push(['Auftrag gescheitert',0])}}}
  {const st=STY();const dmT=S.log.filter(x=>x.who==='dm'&&x.text);if(dmT.length>=2){st.redund=overlapScore(dmT[dmT.length-1].text,dmT[dmT.length-2].text)>.18}if(!inPrologue()){st.arc.since++;st.heat=j.haupt===true?Math.max(4,(st.heat||0)):Math.max(0,(st.heat||0)-1)}
-  const {act,next}=arcNow();if(!inPrologue()&&j.wendepunkt&&act&&H().level>=act.lvl&&act.beats.some(b=>b[0]===j.wendepunkt)&&(typeof beatErlaubt!=='function'||beatErlaubt(j.wendepunkt))&&!st.arc.done.includes(j.wendepunkt)){st.arc.done.push(j.wendepunkt);st.arc.since=0;st.heat=6;arcHook(j.wendepunkt,ch);arcHook2(j.wendepunkt,ch);const b=act.beats.find(b=>b[0]===j.wendepunkt);ch.push(['Wendepunkt: '+b[1],1]);S.memory.push('Wendepunkt der Haupthandlung: '+b[1]);gainXP(Math.max(30+10*H().level,epTeil(EPW.wende)),ch);
-   if(act.beats.every(b=>st.arc.done.includes(b[0]))){st.arc.act++;const na=arcNow().a.acts[st.arc.act];if(!na){const nx=arcList()[(st.arc.n||0)+1];if(nx){st.arc.n=(st.arc.n||0)+1;st.arc.act=0;st.arc.done=[];S.memory.push('Ein neuer großer Handlungsbogen kündigt sich an: '+nx.t)}else S.memory.push('Die Hauptgeschichte ist abgeschlossen; der Held lebt frei in Valcrest weiter.')}ch.push([na?'Akt '+(st.arc.act+1)+': '+na.n:'Hauptgeschichte abgeschlossen',1]);if(na&&H().level<na.lvl)S.memory.push(`Akt ${st.arc.act+1} „${na.n}“ beginnt, sobald der Held Stufe ${na.lvl} erreicht hat; bis dahin Nebengeschichten.`)}}
+  const {act,next}=arcNow();if(!inPrologue()&&j.wendepunkt&&act&&H().level>=act.lvl&&act.beats.some(b=>b[0]===j.wendepunkt)&&(typeof beatErlaubt!=='function'||beatErlaubt(j.wendepunkt))&&!st.arc.done.includes(j.wendepunkt)){st.arc.done.push(j.wendepunkt);st.arc.tag=S.day;st.arc.since=0;st.heat=6;arcHook(j.wendepunkt,ch);arcHook2(j.wendepunkt,ch);const b=act.beats.find(b=>b[0]===j.wendepunkt);ch.push(['Wendepunkt: '+b[1],1]);S.memory.push('Wendepunkt der Haupthandlung: '+b[1]);gainXP(Math.max(30+10*H().level,epTeil(EPW.wende)),ch);
+   if(act.beats.every(b=>st.arc.done.includes(b[0]))){const bogenVor=arcNow().a.id;st.arc.act++;const na=arcNow().a.acts[st.arc.act];if(!na){const nx=arcList()[(st.arc.n||0)+1];if(nx){st.arc.n=(st.arc.n||0)+1;st.arc.act=0;st.arc.done=[];S.memory.push('Ein neuer großer Handlungsbogen kündigt sich an: '+nx.t)}else S.memory.push('Die Hauptgeschichte ist abgeschlossen; der Held lebt frei in Valcrest weiter.')}ch.push([na?'Akt '+(st.arc.act+1)+': '+na.n:'Hauptgeschichte abgeschlossen',1]);if(!na&&typeof schlussAnlegen==='function')schlussAnlegen(bogenVor==='portal'?'portal':'haupt',ch);if(na&&H().level<na.lvl)S.memory.push(`Akt ${st.arc.act+1} „${na.n}“ beginnt, sobald der Held Stufe ${na.lvl} erreicht hat; bis dahin Nebengeschichten.`)}}
   if(j.front&&FRONTS[j.front.id]){const d=clamp(Math.round(num(j.front.d)),-2,1);st.fronts[j.front.id]=clamp((st.fronts[j.front.id]||0)+d,0,6);ch.push([FRONTS[j.front.id][0]+(d<0?' gebremst':' verschärft'),d<0])}
   if(j.faeden&&typeof j.faeden==='object'){for(const t of(Array.isArray(j.faeden.neu)?j.faeden.neu:[]).slice(0,3)){if(!t||!t.t)continue;st.threads.push({id:'f'+(++st.tid),t:String(t.t).slice(0,140),art:['faden','versprechen','geheimnis','andeutung','schluessel'].includes(t.art)?t.art:'faden',day:S.day,last:S.day*1000+(S.min||0)})}
    for(const id of(Array.isArray(j.faeden.zu)?j.faeden.zu:[])){const t=st.threads.find(x=>x.id===id);if(t&&!t.done){t.done=1;ch.push(['Faden geschlossen: '+t.t.slice(0,40),1])}const c=st.conseq.find(x=>x.id===id);if(c)c.done=1}
