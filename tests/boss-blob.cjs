@@ -14,7 +14,7 @@ const nr=()=>{g.C().round++},zug=e=>g.blobZug(g.C(),e),hp=()=>g.H().hp,wurf=v=>{
  let [c,e,b]=auf();b.cd.spuck=99;wurf(.3);e.hp=e.max-10;zug(e);A.equal(e.hp,e.max-10);nr();A.ok(g.blobSatt(c,e));A.match(g.blobChips(e),/heilt sich/);zug(e);A.equal(e.hp,e.max-6);c.g.h=[2,5].map((v,i)=>i?4:0);e.x=2;nr();c.npcBoden=c.npcBoden.filter(q=>q.x===3);A.ok(!g.blobSatt(c,e));const a=e.hp;zug(e);A.equal(e.hp,a);
  [c,e,b]=auf();b.cd.spuck=99;wurf(.3);zug(e);nr();e.hp=e.max-12;wurf(.99);g.hitEnemy(e,2,'feuer',{});e.cond={};A.equal(g.npcFelder(c,'schleim').length,0);const l=e.hp;wurf(.3);zug(e);A.equal(e.hp,l)}
 { // Waffen versinken, Frost macht ihn hart
- const [c,e]=auf();wurf(.99);let a=e.hp;g.hitEnemy(e,20,'phys',{});A.equal(a-e.hp,18);g.hitEnemy(e,1,'frost',{});e.cond={};a=e.hp;g.hitEnemy(e,20,'phys',{});A.equal(a-e.hp,25);c.round+=2;e.hp=e.max;a=e.hp;g.hitEnemy(e,10,'phys',{});A.equal(a-e.hp,9);A.equal(e.phase,1,'keine gewöhnliche Raserei')}
+ const [c,e]=auf();wurf(.99);e.max=e.hp=200;let a=e.hp;g.hitEnemy(e,20,'phys',{});A.equal(a-e.hp,18);g.hitEnemy(e,1,'frost',{});e.cond={};a=e.hp;g.hitEnemy(e,20,'phys',{});A.equal(a-e.hp,25);c.round+=2;e.hp=e.max;a=e.hp;g.hitEnemy(e,10,'phys',{});A.equal(a-e.hp,9);A.equal(e.phase,1,'keine gewöhnliche Raserei')}
 { // Phase 2: Brocken kommen weit weg an, kriechen zurück und heilen genau um ihre LP; höchstens zwei Wellen
  const [c,e,b]=auf(8);wurf(.4);e.hp=Math.floor(e.max*.6);zug(e);A.equal(b.p,2);const t=g.blobTeile(c,e);A.equal(t.length,2);for(const s of t){A.ok(g.gDistP(s.x,s.y,e)>=1);A.equal(s.summon,1);A.ok(fs.existsSync(path.join(__dirname,'..',g.foeImg(s))))}
  const s=t[0];s.x=0;s.y=0;let n=0;while(s.hp>0&&n++<9){const vor=e.hp,lp=s.hp;g.blobTeilZug(c,s);if(!s.hp)A.equal(e.hp,Math.min(e.max,vor+lp))}A.ok(n>=2&&n<9);t[1].hp=0;for(let i=0;i<14;i++){nr();zug(e);for(const q of g.blobTeile(c,e))q.hp=0;g.H().hp=300}A.equal(b.wellen,2)}
@@ -31,6 +31,13 @@ const nr=()=>{g.C().round++},zug=e=>g.blobZug(g.C(),e),hp=()=>g.H().hp,wurf=v=>{
 { // Erlösung: erst in Phase 3, jeder Versuch macht es leichter, Misserfolg lässt ihn zögern; Ende, Frucht und Ruf wie beim Sieg
  for(const art of ['erloest','besiegt']){const [c,e,b]=auf(6);g.EVS().blob={st:'aktiv',notes:[],day:1};const S=g.S();S.rep=S.rep||{};A.equal(g.blobRufbar(c),null);A.equal(g.blobRuf(),false);wurf(.05);e.hp=Math.floor(e.max*.29);zug(e);A.match(g.blobKnoepfe(c),/Wim beim Namen/);const lp=e.hp;A.equal(g.blobRuf(),true);A.equal(e.hp,lp);A.equal(b.ruf,1);nr();c.round--;const h=hp();
   const ruf0=S.rep['Bürgerschaft']||0;wurf(.95);if(art==='erloest'){A.equal(g.blobRuf(),true);A.equal(e.hp,0);A.ok(g.blobErloest(c))}else e.hp=0;A.equal(g.endCheck(),true);A.equal(S.combat,null);A.equal(g.EVS().blob.st,'ende');A.equal(g.EVS().blob.end,art);A.equal((S.rep['Bürgerschaft']||0)-ruf0,10);A.ok(S.inv.items.some(i=>i.def==='frucht_schleim'));A.equal(S.log.some(x=>x.text==='Der alte Wim ist erlöst.'),art==='erloest');S.log=[]}}
+{ // Kein Treffer überspringt eine Phase: höchstens knapp unter die Grenze, dann hält er bis zum Ende der Runde
+ const [c,e,b]=auf(7);wurf(.4);e.ac=0;const lp=[],p=[];for(let i=0;i<3;i++){g.hitEnemy(e,500,'arkan',{});const eins=e.hp;g.hitEnemy(e,500,'arkan',{});A.equal(e.hp,eins,'zweites Geschoss derselben Runde');lp.push(e.hp);if(e.hp>0)zug(e);p.push(b.p);for(const q of g.blobTeile(c,e))q.hp=0;g.H().hp=300;nr()}
+ A.deepEqual(lp,[Math.ceil(e.max*.65)-1,Math.ceil(e.max*.3)-1,0]);A.deepEqual(p,[2,3,3]);
+ // Geheilt über die Grenze zurück: kein zweiter Halt an derselben Stelle
+ const [c2,e2]=auf(7);wurf(.4);g.hitEnemy(e2,500,'arkan',{});nr();e2.hp=e2.max;g.hitEnemy(e2,500,'arkan',{});A.equal(e2.hp,Math.ceil(e2.max*.3)-1);
+ // Gewöhnlicher Boss hält bei der Hälfte und gerät in Raserei, normale Gegner fallen wie bisher
+ g.S().combat=null;g.startCombat([{name:'Türwächter',tier:'boss',level:12},{name:'Türsteher',tier:'normal',level:12}]);const [t,k]=g.C().en;t.shield=0;wurf(.4);g.hitEnemy(t,999,'arkan',{});A.equal(t.hp,Math.ceil(t.max/2)-1);A.equal(t.phase,2);nr();g.hitEnemy(t,999,'arkan',{});A.equal(t.hp,0);k.shield=0;g.hitEnemy(k,999,'arkan',{});A.equal(k.hp,0)}
 { // Spielstand mitten im Kampf bleibt lesbar, alte Stände ohne blob-Feld auch
  const [c,e]=auf();zug(e);const s=JSON.stringify(c);A.equal(JSON.stringify(JSON.parse(s)),s);delete e.blob;e.split=1;e.phase=2;A.equal(zug(e),true)}
 console.log('PASS Der Blob · Säureschwall, Schleim, Feuer, Frost, Brocken, Verschlingen, Befreien, Erlösung');
