@@ -10,7 +10,7 @@ Object.assign(BOSSDEF,{
 /* Ein Ding auf dem Feld: Es steht da, handelt nicht und zählt nicht als Gefolge. */
 function bossStell(c,e,name,x,y,hp,mehr={}){const s=mkEnemy({name,tier:'normal',element:'phys',level:Math.max(1,Math.ceil(e.L/2))});Object.assign(s,{x,y,sz:1,hp,max:hp,role:null,boss:null,sig:null,summon:1,bossVon:e.id,bossDing:1,npcAbgang:'zerbricht',construct:true},mehr);delete s.npcProfile;delete s.npcZ;delete s.npcGear;delete s.familyId;c.en.push(s);return s}
 /* Treffer auf ein Ding, und Gefolge, das nach einem falschen Befehl nicht weiß, was es tun soll. */
-function bossDingRein(c,s,n,el){const e=c.en.find(x=>x.id===s.bossVon),B=e&&bossNeu(e);return Math.max(1,Math.round(B?.dingTreffer?.(c,e,bossZ(e),s,n,el)??n))}
+function bossDingRein(c,s,n,el){const e=c.en.find(x=>x.id===s.bossVon),B=e&&bossNeu(e);return Math.max(s.bossSchemen?0:1,Math.round(B?.dingTreffer?.(c,e,bossZ(e),s,n,el)??n))}
 function bossWirr(c,s){const e=c.en.find(x=>x.id===s.bossVon);if(e?.bz?.wirr!==c.round||s.npcTrug)return false;clog(`${s.name} sieht sich ratlos um.`);return true}
 const bossDinge=(c,e,k)=>c.en.filter(x=>x.bossDing&&x.bossVon===e.id&&x.hp>0&&(!k||x.bossArt===k));
 /* Ein Schritt nach Wahl: das beste freie Feld im Umkreis. */
