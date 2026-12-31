@@ -3317,3 +3317,13 @@ Tests: `boss-paket-drei.cjs`, `npc-gegner-browser.cjs`.
 Selbst festgelegt (bitte prüfen): die Titel, die Sätze zur Stadt und die sechs Friedensmeldungen in `data/app/08zd-schluss.js`; die Reihenfolge gilt in allen Akten; auch der geheime Akt gibt eine halbe Stufe EP.
 
 Test: `schluss-browser.cjs`.
+
+## 248 · Das Schlusskapitel kennt das ganze Buch, Satzgerüst mit Lücken (31.12.2026, Autor 10:59: „Ja“ und „Vll auch sätze vorformulieren die er Lückentextartig ergänzt“)
+
+- **Ganzes Buch:** Der Erzähler bekommt für das Schlusskapitel alle Wendepunkte, die beendeten Nebengeschichten mit Ausgang, Reisen, überwundene Bosse, Andenken und je Mensch eine Erinnerung. Vorher kannte er nur die letzten 30 Notizen, im Testlauf zwei von 20 Tagen.
+- **Weggefährten:** Sind weniger als fünf Menschen vertraut oder verfeindet, rücken die Bekanntesten nach (Beziehung ab 5).
+- **Satzgerüst:** Das Spiel gibt sechs bis neun Sätze vor, in denen Namen und Tatsachen schon stehen. Der Erzähler füllt nur die Lücken und schreibt dazwischen frei. Je Stelle zwei oder drei Fassungen. Auch der geheime Akt hat eigene Sätze.
+
+Selbst festgelegt (bitte prüfen): alle Sätze in `SCHLUSS_SAETZE` (`data/app/08zd-schluss.js`).
+
+Test: `schluss-browser.cjs`.

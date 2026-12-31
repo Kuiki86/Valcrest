@@ -6,6 +6,8 @@
 
 **Fallen:** Nach dem Ende springt der Bogen auf das Portal und `arc.act` beginnt wieder bei 0, am Ende des Portals steht es auf 2. Wer nach dem Krieg oder Akt 3 fragt, prüft deshalb zuerst `hauptFertig()`. Das Schlusskapitel ist ein reiner Erzählzug (`dmNarrativeOnlyTurn`), Wirkungen des Erzählers gelten dort nicht.
 
+**Danach (Entscheidung 248):** `schlussVerlauf` gibt dem Erzähler das ganze Buch, `schlussSaetze` ein Satzgerüst mit ⟨Lücken⟩; `schlussGlatt` entfernt stehen gebliebene Zeichen. `S.memory` reicht nur 30 Einträge zurück, für Rückblicke immer den Spielstand nehmen.
+
 **Selbst festgelegt (bitte prüfen):** Titel, Sätze zur Stadt, Friedensmeldungen
 
 **Offen:**
