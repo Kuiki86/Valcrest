@@ -3241,3 +3241,20 @@ Gemessen mit einem Magier (Funke als Strahl, Spaltung, Verstärkung +2, je 30 K�
 Selbst festgelegt (bitte prüfen): 1 Mana (wie die Rune Weite) und der Halt bis zum Ende der Runde.
 
 Tests: `boss-blob.cjs`.
+
+## 243 · Zwei feste Echos je Boss (31.12.2026, Autor 06:41: „Sind den bossen mindesten 2 echos zugeordnet“, 07:01 zum Vorschlag: „Ok“)
+
+| Boss | Echo 1 (18 %) | Echo 2 (7 %) |
+|---|---|---|
+| Der Blob | Regeneration | Lebenskraft |
+| Eisenbart | Donnerklaue | Klingentanz (Legende) |
+| Kurbelkopf | Panzerhaut | Donnerbüchse (Legende) |
+| Gorrak | Kriegsschrei | Wuchttanz (Legende) |
+| Stille Klinge | Schattenschritt | Schattenklinge (Legende) |
+| Rattenkönig | Giftzahn | Seuchenatem |
+| Oberhaupt | Eisenwille | Gabe: Einschüchtern |
+| Kern der Anlage | Manafluss | Arkansturm (Legende) |
+
+Zusammen 25 % je Sieg, höchstens eines. Was der Held schon kennt, scheidet aus; dann gehen die vollen 25 % an das andere (selbst festgelegt, bitte prüfen). Gewöhnliche Bosse behalten ihr zufälliges Echo mit 12 %.
+
+Test: `boss-paket-finale.cjs`.
