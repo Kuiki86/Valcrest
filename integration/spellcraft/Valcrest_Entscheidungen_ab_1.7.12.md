@@ -3373,6 +3373,17 @@ Tests: `musik-zuordnung.cjs`, `musik-wechsel-browser.cjs`.
 
 Code: `EP_PROBE` (`03-fortschritt-welt.js`). Test: `magier-lauf-browser.cjs`, Abschnitt 15.
 
+## 256 · „Wer kommt mit?“ vor dem Portal, Musik für Aufbruch und Epilog (31.12.2026, Autor 16:05 zum Vorschlag „ab 30 Punkten“ und „Wer kommt mit?“: „1 Nein 2. Ja und dann wird The last Echo Ascension gespielt. The requiem musik soll im Epilog gespielt werden“)
+
+- **Freunde** helfen im Endkampf weiter ab Beziehung 40, nicht ab 30.
+- **„Wer kommt mit?“:** Vor dem Gang durch das Portal (ab Stufe 18) wählt der Spieler bis zu drei Gefährten und sieht, was jeder kann. Danach erzählt der Dungeonmaster die Nacht vor dem Aufbruch. Erst nach der Wahl zählt der Wendepunkt „Durch das Portal in die Leere“. Allein gehen ist möglich. Genau die Gewählten helfen gegen das Gefäß.
+- **„The Last Echo – Ascension“** (`audio/aufbruch.mp3`) läuft ab dieser Szene, auf der anderen Seite und im Endkampf bis zum letzten Abschnitt. Dort bleibt das Finale (Entscheidung 251).
+- **„The Last Echo – Requiem“** (`audio/nachklang.mp3`) läuft im letzten Kapitel, auch beim Nachlesen in der Chronik.
+
+Selbst festgelegt (bitte prüfen): In den ersten zwei Abschnitten des Endkampfs läuft „Ascension“ statt des Menüthemas. „Requiem“ läuft nur am Ende des zweiten Bandes, nicht nach dem ersten. Gefährten sterben in der Leere nicht. Im Spiel heißen die Lieder „Aufbruch“ und „Nachklang“. Größe wie bei 251: 72 statt 182 kbit/s, zusammen 5,8 statt 16,6 MB.
+
+Tests: `schluss-browser.cjs` (Abschnitt 9), `musik-zuordnung.cjs`, `musik-wechsel-browser.cjs`.
+
 ## 253 · Portal noch im Bau, 1 EP für gerufene Tiere (31.12.2026, Autor 15:04)
 
 - **Portal:** „Portal wird es erst im zweiten Abenteuer geben in dieser Geschichte ist das portal nicht fertig“. Rektorin und König stellen im ersten Band keinen Siegelstein für das Portal aus, und der Erzähler weiß, dass es noch gebaut wird. Nach dem Ende der Hauptgeschichte (`hauptFertig`) steht es offen. Ein schon ausgestellter Portalstein gilt bis dahin für das Luftschiff. Die übrigen Reisezeiten bleiben (Schiff und Kutsche 8, Pferd 6, Luftschiff 4 Stunden je Weg).
