@@ -1645,7 +1645,7 @@ const GANGS={ratten:['Kupferratten','Gosse, unter der Kupferbrücke','#d9a441'],
 const GRIVAL='kraehen';
 const GCREW=['Rika Zwirn (21, Bandenkopf der Kupferratten, hart und gerecht)','Ole Kettenbrecher (20, stark und still)','Fips (12, kleiner Läufer, schaut zum Helden auf – ein Kind: beschützen, nie Romantik)'];
 const GFIGHT={kraehen:['Lasse Teerhand','Mina Möwenschrei'],zaehne:['Brock Eisenzahn','Hilde Knochenbrech'],nebel:['Schleusen-Tam','Wispernde Ys']};
-const GRANKS=[['Laufbursche',0,0,{}],['Späher',25,3,{check:{Gassenwissen:1}}],['Messer',55,6,{wdmg:1,init:1}],['Bandenkopf',85,10,{hp:5,check:{'Einschüchtern':2}}]];
+const GRANKS=[['Laufbursche',0,0,{}],['Späher',25,3,{check:{Gassenwissen:1}}],['Messer',55,6,{wdmg:1,init:1}],['Bandenkopf',85,8,{hp:5,check:{'Einschüchtern':2}}]];
 const TRICKS={federgriff:['Federgriff','Mutter Ratte','Fingerfertigkeit','Taschendiebstahl an der Glöckchenpuppe: ablenken, anrempeln, Zwei-Finger-Griff (Psychologie der Ablenkung)',{check:{Fingerfertigkeit:2}}],
  falsch:['Falsches Spiel','Mutter Ratte','Täuschung','Hütchenspiel und Lügen mit Wahrheitskern (warum Menschen Mustern trauen)',{check:{'Täuschung':2}}],
  dachlauf:['Dachläufer','Krähe Lin','Akrobatik','Dächerklettern: Dreipunktregel, Abrollen, morsche Ziegel erkennen (Schwerpunkt, Reibung)',{check:{Akrobatik:2,Athletik:1}}],

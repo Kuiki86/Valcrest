@@ -6,8 +6,9 @@
 
 **Fallen:** Szenen des Story-Rückgrats heißen beim Gossenkind wie der Alltag („Unter den Brücken“, „Rattennest“, „Branns Esse“). `dmJump` hielt das für einen Szenensprung, fragte neu und zeigte beim zweiten Mal „Der Dungeonmaster ist gerade nicht erreichbar“. `S.log[].chips` verlangt Paare `[Text, gut]`; ein bloßer Text erscheint als einzelner Buchstabe.
 
-**Selbst festgelegt (bitte prüfen):** Der Bürgerkrieg „tobt“ für den Erzähler erst ab Stufe 10, vorher nur Vorzeichen (alle Herkünfte). „Was unter unseren Füßen lebt“ läuft erst ab Akt 3 ohne den Helden weiter statt ab Akt 2, weil es Stufe 4 verlangt.
+**Selbst festgelegt (bitte prüfen):** Der Bürgerkrieg „tobt“ für den Erzähler erst, wenn Akt 3 begonnen hat, vorher nur Vorzeichen (alle Herkünfte). „Was unter unseren Füßen lebt“ läuft erst ab Akt 3 ohne den Helden weiter statt ab Akt 2, weil es Stufe 4 verlangt.
+
+**Dazu (Entscheidung 250):** `ARCS.gosse` mit g2d und g2e, Akt 3 ab Stufe 8, `bandeStart` (`01-basis.js`). Die Stufe von Akt 3 ist je Herkunft verschieden, nie „10“ fest schreiben, sondern `ARCS[herkunft].acts[2].lvl`.
 
 **Offen:**
-- [ ] Gossenkind ist nach Akt 2 erst etwa Stufe 4, Akt 3 beginnt ab Stufe 10: Lücke mit wenig Inhalt (Autor fragen)
-- [ ] Rika, Ole, Fips und Kesh beginnen als „Fremd“, obwohl sie Fenjas Bande und ältester Freund sind (Autor fragen)
+- [ ] Nachspielen, ob das Gossenkind ohne Nachhilfe von Stufe 4 auf 8 kommt

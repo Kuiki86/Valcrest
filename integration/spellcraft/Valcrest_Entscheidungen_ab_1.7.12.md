@@ -3337,3 +3337,13 @@ Den Ton der Sätze hat der Autor an einem Beispiel bestätigt (11:26: „Ja“).
 
 Test: `schluss-browser.cjs`.
 - Nachtrag aus dem Portal-Test (Fehlerbehebung, kein neuer Auftrag): Der Sieg über das Gefäß, den Rattenkönig oder das Oberhaupt des Hauses zählt den Wendepunkt selbst; ist er schon gewonnen, soll der Erzähler den Kampf nicht wiederholen. Der zweite Band wiederholt keinen vorgegebenen Satz des ersten. Dafür vier neue Sätze (selbst festgelegt).
+
+## 250 · Gossenkind: Akt 2 länger, Akt 3 ab Stufe 8, Bande beginnt mit Beziehung 20 (31.12.2026, Autor 13:35: „1 ja 2. Ja mit 20 pkt“)
+
+Im Testlauf war das Gossenkind nach Akt 2 erst Stufe 4, die meisten Nebengeschichten ruhten dann bis Stufe 10.
+
+- **Akt 2** hat fünf statt drei Wendepunkte. Neu nach „Meister Brann gerät ins Visier“: eine Botschaft des Rattenkönigs, dann sperrt die Krone die Brücken und der erste Stein fliegt. Inhalt selbst festgelegt.
+- **Akt 3** beginnt beim Gossenkind ab Stufe 8, bei Knappe und Novize weiter ab 10. Der Rang Bandenkopf folgt mit (Stufe 8 statt 10, selbst festgelegt), weil er am Ende von Akt 3 vergeben wird.
+- **Bande:** Rika, Ole, Fips und Kesh beginnen mit Beziehung 20 („Bekannt“). Ältere Spielstände bekommen die 20 einmal dazu, Kesh nur, solange seine Geschichte nicht entschieden ist. Fips ist als Kind eingetragen.
+
+Test: `magier-lauf-browser.cjs`, Abschnitte 7 und 14.
