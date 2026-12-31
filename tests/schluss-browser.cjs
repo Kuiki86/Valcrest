@@ -1,0 +1,46 @@
+'use strict';
+// Ende der Hauptgeschichte (Entscheidung 247): Reihenfolge, eine Nacht zwischen den Wendepunkten in Akt 3, Bedingungen des Finales,
+// Schlusskapitel genau einmal, Seite zum Wiederlesen, Friede statt Kriegsmeldungen, geheimer Akt mit eigenem Ende.
+const A=require('node:assert/strict'),pw=require('playwright'),fs=require('node:fs');
+const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',out='test-results/schluss/';fs.mkdirSync(out,{recursive:true});
+const KAP=['Der Regen hat aufgehört, und zum ersten Mal seit Wochen hörst du wieder den Fluss.','Am Tor sägen zwei Männer eine Barrikade klein. „Gutes Holz“, sagt der eine.','Oda wartet auf der Treppe. „Du bist spät“, sagt sie und rückt ein Stück.','Auf der letzten Stufe steht eine Kerze. Du siehst zu, wie der Wind sie nicht findet.'].join('\n\n').repeat(3);
+(async()=>{for(const name of (process.env.VC_ENGINES||'chromium,webkit').split(',').filter(Boolean)){const b=await pw[name].launch({headless:true});try{
+ const p=await (await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'})).newPage(),err=[];p.on('pageerror',e=>err.push(e.message));
+ await p.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
+ await p.addInitScript(()=>{window.antworten=[];window.prompts=[];window.text='Der Gang ist still, und die Kerzen brennen so gerade, als hielte jemand den Atem an. Irgendwo über dir schlägt eine Glocke, und niemand außer dir scheint sie zu hören, bis sie verstummt.';window.claude={use:async k=>k==='sample'?async t=>{prompts.push(t);const a=antworten.shift();if(a==='aus')throw Object.assign(Error('weg'),{code:'offline'});return{text:JSON.stringify(a||{narration:text,options:[{text:'Weiter',check:null},{text:'Ich sehe mich um',check:null}]})}}:null}});
+ await p.goto(url);await p.waitForFunction(()=>typeof U!=='undefined'&&!U.loading&&!U.busy);
+ await p.evaluate(()=>{window.__noPlay=1;tutOpen=()=>{};recapOpen=()=>{};hausOpen=()=>{};localStorage.removeItem('valcrest_meta');
+  window.neu=(o='novize',lv=12)=>{localStorage.removeItem('valcrest_meta');const k=dm;dm=()=>{};newGame({name:'Tarin',gender:'m',origin:o,mature:false,look:1,st:{...ORIG[o].rec},skills:[]});dm=k;closeModal();H().level=lv;S.prolog={phase:'main'};S.opts=[];S.log=S.log.filter(x=>x.who!=='dm');antworten.length=0;prompts.length=0;S.min=720;S.scene={loc:S.loc,ort:'Hof',anw:[],lage:'ruhig',t:1};if(o==='novize')ACAD().house='nacht';const a=STY().arc;a.act=2;a.done=[]};
+  window.fertig=()=>new Promise(r=>{const f=()=>U.busy?setTimeout(f,30):r();setTimeout(f,120)});
+  window.zug=async(x={},t='Ich sehe mich um.')=>{antworten.push({narration:text,options:[{text:'Weiter',check:null}],...x});S.opts=[{t,c:null,lock:null}];render();document.querySelector('[data-a=opt]').click();await fertig()};
+  window.da=()=>STY().arc.done.join()});
+ // 1: nur der Reihe nach, höchstens einer am Tag, Finale mit Bedingungen
+ const t=await p.evaluate(async()=>{neu();const r=[],w=async id=>{await zug({wendepunkt:id});r.push(da())};
+  await w('n3d');await w('n3a');await w('n3b');const warte=arcPrompt();S.day++;await w('n3b');S.day++;await w('n3c');S.day++;await w('n3d');const p1=arcPrompt(),h=storyChronik();myst().tafel=3;await w('n3d');myst().stadt=2;const frei=arcPrompt();
+  return{r,warte:/NOCH NICHT MÖGLICH: Seit dem letzten Wendepunkt/.test(warte),p1:/1\/5|0\/5 entschlüsselt, nötig sind 3/.test(p1)&&/Stadtschutz steht erst bei 0\/5/.test(p1),h:/Tafel entschlüsseln: 0 von 3/.test(h)&&/Die Stadt schützen: 0 von 2/.test(h),frei:!/NOCH NICHT/.test(frei),akt4:!!meta().akt4}});
+ A.deepEqual(t,{r:['','n3a','n3a','n3a,n3b','n3a,n3b,n3c','n3a,n3b,n3c','n3a,n3b,n3c'],warte:true,p1:true,h:true,frei:true,akt4:false});
+ // 2: Abschluss des Magiers: Titel, halbe Stufe EP, Friede, Karte; das Finale selbst ist noch ein gewöhnlicher Zug
+ const e=await p.evaluate(async()=>{STY().fronts.gilden=5;S.npcs['Oda Rehwinkel']={role:'Heilerin',rel:60,notes:[],g:'w'};HOME().troph.push('Käpt’n Eisenbart Vorn');const x=()=>H().xp+[...Array(H().level-1)].reduce((n,_,i)=>n+xpNeed(i+1),0),vor=x(),halb=Math.round(xpNeed(H().level)*.6);await zug({wendepunkt:'n3d'});const l=S.log.filter(z=>z.who==='dm').pop();
+  render();return{ep:Math.abs(x()-vor-halb)<40,chips:l.chips.map(c=>c[0]).filter(c=>/abgeschlossen|Titel/.test(c)),n:S.schluss.length,gilden:STY().fronts.gilden,portal:arcNow().a.id,karte:document.querySelectorAll('[data-a=schluss][data-v=kapitel]').length,civil:/BÜRGERKRIEG IST VORBEI/.test(civilPrompt())&&!/TOBT/.test(civilPrompt()),duty:/DREI PFLICHTEN/.test(novizePrompt()),karte3:mystCard()}});
+ A.deepEqual(e,{ep:true,chips:['Hauptgeschichte abgeschlossen','Titel: Heimgekehrter des Arkanums'],n:1,gilden:1,portal:'portal',karte:1,civil:true,duty:false,karte3:''});
+ // 3: Fällt der Erzähler aus, bleibt die Karte; danach öffnet sich die Seite, der Drahtzieher ist enttarnt
+ const aus=await p.evaluate(async()=>{for(let i=0;i<6;i++)antworten.push('aus');render();document.querySelector('[data-a=schluss]').click();await fertig();antworten.length=0;closeModal();render();return[!!S.schluss[0].kap,document.querySelectorAll('[data-a=schluss][data-v=kapitel]').length,S.schluss.length]});A.deepEqual(aus,[false,1,1]);
+ await p.evaluate(k=>{prompts.length=0;U.retry=null;antworten.push({narration:k,options:[{text:'Ich gehe an den Fluss.',check:null}],xp:40,wendepunkt:'p1a',npcs:[]});window.epVor=H().xp},KAP);
+ await p.locator('[data-a=schluss][data-v=kapitel]').first().click();await p.waitForSelector('#modal.on.tut .sl-kap');
+ const s=await p.evaluate(()=>{const m=document.querySelector('#mbox'),q=prompts[0];return{kopf:m.querySelector('.tut-prog').textContent,name:m.querySelector('.sl-name b').textContent,oda:/Oda Rehwinkel/.test(m.textContent),boss:/Eisenbart/.test(m.textContent),spur:!!m.querySelector('.sl-spur'),breit:m.scrollWidth<=m.clientWidth+1,p:/SCHLUSSKAPITEL von „Das verbotene Buch“/.test(q)&&/350 bis 500 Wörter/.test(q)&&q.includes('Drahtzieher ist: '+myst().drahtzieher),ent:myst().enttarnt,ep:H().xp-epVor,arc:da(),opt:S.opts.map(o=>o.t),flucht:civilPrompt().includes(myst().drahtzieher+' ist mit dem verbotenen Buch in die Tiefe')}});
+ A.deepEqual(s,{kopf:'Ende des ersten Bandes',name:'Heimgekehrter des Arkanums',oda:true,boss:true,spur:true,breit:true,p:true,ent:1,ep:0,arc:'',opt:['Ich gehe an den Fluss.'],flucht:true});
+ await p.waitForTimeout(300);await p.screenshot({path:out+name+'-seite.png'});await p.evaluate(()=>{const x=document.querySelector('.tut-body');x.scrollTop=x.scrollHeight});await p.screenshot({path:out+name+'-seite-unten.png'});
+ await p.locator('#modal .tut-b.gold').click();
+ // 4: genau einmal; in der Chronik wieder zu lesen; auch nach dem Laden; nur noch Friedensmeldungen
+ const n=await p.evaluate(async()=>{render();const k=document.querySelectorAll('[data-a=schluss]').length;const ep=H().xp;schlussAct('kapitel');const c=chronikModal();S=JSON.parse(JSON.stringify(S));U.mc=null;render();const news=new Set();for(let i=0;i<60;i++){STY().news=[];civilDay();STY().news.forEach(x=>news.add(x))}return{k,ep:H().xp-ep,n:S.schluss.length,c:/data-a="schluss" data-v="haupt">Ende des ersten Bandes lesen/.test(c),frieden:[...news].every(x=>FRIEDEN.includes(x))&&news.size>0}});
+ A.deepEqual(n,{k:0,ep:0,n:1,c:true,frieden:true});
+ // 5: Knappe und Gossenkind brauchen den wirklichen Sieg über den Boss
+ const boss=await p.evaluate(async()=>{const r=[];neu('gosse');STY().arc.done=['g3a'];await zug({wendepunkt:'g3b'});r.push(da());HOME().troph.push('Der Rattenkönig');await zug({wendepunkt:'g3b'});r.push(da());
+  neu('knappe');court().traitor='vell';STY().arc.done=['k3a','k3b'];HOME().troph.push('Corvus Morvaine');await zug({wendepunkt:'k3c'});r.push(da(),/Gräfin Odilia Vell/.test(arcPrompt()));HOME().troph.push('Gräfin Odilia Vell');await zug({wendepunkt:'k3c'});r.push(da());
+  S.day++;await zug({wendepunkt:'k3d',finale:{koenig:true,stadt:true,liebe:true}});r.push(schlussVon('haupt')?.titel);return r});
+ A.deepEqual(boss,['g3a','g3a,g3b','k3a,k3b',true,'k3a,k3b,k3c','Retter von Valcrest']);
+ // 6: alter Spielstand ohne Eintrag bekommt den Abschluss nachträglich; geheimer Akt hat ein eigenes Ende ohne neuen Krieg
+ const alt=await p.evaluate(async k=>{neu('novize',19);S.meta4={akt4:1};Object.assign(STY().arc,{n:1,act:2,done:['p1a','p1b','p1c','p2a','p2b','p2c','p2d']});S.flags.portal='verbannt';render();const o=[schlussOffen()];antworten.push({narration:k,options:[]});document.querySelector('[data-a=schluss]').click();await fertig();await new Promise(r=>setTimeout(r,150));closeModal();render();o.push(schlussOffen());antworten.push({narration:k,options:[]});document.querySelector('[data-a=schluss]').click();await fertig();await new Promise(r=>setTimeout(r,150));o.push(document.querySelector('#mbox .tut-prog').textContent,schlussVon('portal').titel,/TOBT|DREI PFLICHTEN/.test(civilPrompt()+novizePrompt()),schlussOffen());closeModal();return o},KAP);
+ A.deepEqual(alt,['haupt','portal','Ende des zweiten Bandes','Hüter des Siegels',false,null]);
+ A.deepEqual(err,[]);console.log('Schlusskapitel '+name+': Reihenfolge, Nächte, Bedingungen, Seite, Friede, geheimer Akt');
+}finally{await b.close()}}})().catch(e=>{console.error(e);process.exit(1)});

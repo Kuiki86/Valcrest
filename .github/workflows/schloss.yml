@@ -27,6 +27,7 @@ on:
       - 'tests/magier-restpunkte-browser.cjs'
       - 'tests/magier-lauf-browser.cjs'
       - 'tests/siegelsteine-browser.cjs'
+      - 'tests/schluss-browser.cjs'
       - 'tests/schneiderin-browser.cjs'
       - 'tests/ui-fein-browser.cjs'
       - 'tests/rucksack-browser.cjs'
