@@ -9,5 +9,5 @@
 **Selbst festgelegt (bitte prüfen):** alle Zahlen und Texte; Wurzelkönig in der Hainmauer statt im Messingviertel; beide Bestiariumswesen sind jetzt Bosse; beim Sieg mit Gewalt überlebt Tamberlin nicht zwingend, das bleibt der Erzählung überlassen.
 
 **Offen:**
-- [ ] Eigene Bilder für Wächter, General, Wurzelkönig, Glockenzehrer, Sarg und Wurzelanker (bis dahin Platzhalter)
+- [x] Eigene Bilder für Wächter, General, Wurzelkönig, Glockenzehrer, Sarg und Wurzelanker (bis dahin Platzhalter)
 - [x] Paket 3: Naevyra, Paradoxritter, Gefäß des Dreizehnten

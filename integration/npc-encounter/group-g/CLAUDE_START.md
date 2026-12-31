@@ -22,7 +22,7 @@ Grundlage: Arbeitsliste `../LISTE_NPC_032_BIS_080.md` und der Bildkatalog des Au
 
 ## Zu den Bildern
 
-- NPC-044 Evakuierer: Die Frau trägt ein Kind auf dem Arm. Als Gegnerin wird dieses Porträt nicht verwendet; der Evakuierer bekommt nur das andere Bild, bis ein neues da ist.
+- NPC-044 Evakuierer: Die Frau hat seit dem 31.12.2026 ein neues Bild ohne Kind und kommt wieder vor.
 - NPC-052 Drohnenführer: Hologramm und Funkgerät wirken moderner als der Rest von Valcrest. Frage an den Autor.
 
 ## NPC-033 bis 037 (Kernideen vom Autor freigegeben am 30.12.2026, 14:52: „Ja“)

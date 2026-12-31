@@ -5,7 +5,7 @@ Object.assign(BOSSDEF,{
  naevyra:{n:'Naevyra',rx:/\bnaevyra/i,needBoss:1,el:'schatten'},
  paradox:{n:'Der Paradoxritter',rx:/\bparadoxritter/i,needBoss:1,el:'arkan'},
  gefaess:{n:'Gefäß des Dreizehnten',rx:/gefäß des dreizehnten/i,needBoss:1,el:'leere'}});
-BOSS_BILD.push([/naevyra/i,'img/gegner_schatten.webp'],[/paradoxritter/i,'img/gegner_typ_ritter.webp'],[/gefäß des dreizehnten/i,'img/gegner_leere.webp']);
+BOSS_BILD.push([/naevyra/i,'img/gegner_naevyra.webp'],[/paradoxritter/i,'img/gegner_der-paradoxritter.webp'],[/gefäß des dreizehnten/i,'img/gegner_gefaess-des-dreizehnten.webp']);
 /* Erwachsene Bekannte des Helden, die noch da sind. Minderjährige kommen in diesen Kämpfen nie vor. */
 function bossBekannte(){const weg=new Set(Object.entries(S.sq?.npc||{}).filter(([,v])=>v?.st&&!['lebt','verletzt'].includes(v.st)).map(([k])=>sqNpcN(k)));return Object.entries(S.npcs||{}).filter(([n,v])=>v&&!v.minor&&!fskMinor(n)&&!weg.has(n))}
 

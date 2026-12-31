@@ -91,8 +91,8 @@ function npcDaemonZug(c,s,still){
 function npcDaemonFrei(c,s,h){if(!s.npcDaemon||!h||h.hp>0||h.fled||h.yielded)return false;if(s.npcFrei==null){s.npcFrei=c.round;clog(`Niemand hält den ${s.name} mehr. Er ist frei und greift den Nächsten an!`)}return s.npcFrei===c.round}
 /* Porträts der Familien ab NPC-032: img/npc/<Nummer>/<variante>_m1|w1.webp */
 const NPC_BILDNAME=n=>n.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'_');
-/* Die Evakuiererin trägt auf ihrem Bild ein Kind: Als Gegnerin wird es nicht gezeigt. */
-const NPC_NUR_MANN=new Set(['Evakuierer','Barrikadenläufer']);
+/* Die Barrikadenläuferin wirkt auf ihrem Bild zu jung: Bis zum neuen Bild zeigt das Spiel nur den Mann. */
+const NPC_NUR_MANN=new Set(['Barrikadenläufer']);
 const npcNeuesBild=id=>/^NPC-0(?:3[2-9]|[4-7]\d|80)$/.test(id||'');
 /* Mitläufer ohne eigene Ausrüstung zeigen ein festes Bild ihrer Familie. */
 function npcMitlaeuferBild(e){if(e.summon||!e.name)return null;const q=npcFamilieZu(e.name);if(!q||!npcNeuesBild(q.id))return null;const h=[...String(e.id)].reduce((a,x)=>(a*31+x.charCodeAt(0))>>>0,7),v=q.v||q.f.v[h%q.f.v.length];return`img/npc/${q.id.slice(4)}/${NPC_BILDNAME(v.n)}_${!NPC_NUR_MANN.has(v.n)&&(FOEFRAU.test(e.name)||h%7<3)?'w1':'m1'}.webp`}
