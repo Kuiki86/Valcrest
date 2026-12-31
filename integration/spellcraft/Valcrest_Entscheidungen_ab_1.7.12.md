@@ -3383,3 +3383,15 @@ Code: `EP_PROBE` (`03-fortschritt-welt.js`). Test: `magier-lauf-browser.cjs`, Ab
 Selbst festgelegt (bitte prüfen): In den ersten zwei Abschnitten des Endkampfs läuft „Ascension“ statt des Menüthemas. „Requiem“ läuft nur am Ende des zweiten Bandes, nicht nach dem ersten. Gefährten sterben in der Leere nicht. Im Spiel heißen die Lieder „Aufbruch“ und „Nachklang“. Größe wie bei 251: 72 statt 182 kbit/s, zusammen 5,8 statt 16,6 MB.
 
 Tests: `schluss-browser.cjs` (Abschnitt 9), `musik-zuordnung.cjs`, `musik-wechsel-browser.cjs`.
+
+## 257 · Der erste Band heißt „Chronicles of Time“ und umfasst Akt 1 bis 4 (31.12.2026, Autor 16:33: „Der erste Band ist Akt 1 bis 4 er wird Chronicles of Time heißen, der zweite Band kommt vll später als chronicles of unity“)
+
+- **Band 1:** Akt 1 bis 4. „Das Portal unter Valcrest“ ist Akt 4 und hat zwei Teile. Band 2, „Chronicles of Unity“, kommt vielleicht später und ist nirgends eingebaut.
+- **Namen im Spiel:** nach dem Bürgerkrieg „Ende des dritten Akts“, nach dem Portal „Ende des ersten Bandes“ mit dem Titel „Chronicles of Time“. In der Chronik steht „Akt 4, Teil 1“ statt wieder „Akt 1“.
+- **Epilog:** Er kennt jetzt alle vier Akte und alle drei Ausgänge: besiegt, zum Loslassen überredet, verbannt (Autor 16:28: „wenn die zeit besiegt überedet oder alles ein ende gefunden hat“). Beim Überreden hieß es vorher trotzdem, das Gefäß sei gefallen. „Requiem“ läuft bei jedem Ausgang.
+
+Selbst festgelegt (bitte prüfen): Der Bandtitel steht nur auf der letzten Seite, weil er etwas verrät; der Dungeonmaster nennt ihn nicht.
+
+Frühere Einträge, die mit „zweitem Band“ das Portal meinen (247, 248), sind damit überholt.
+
+Test: `schluss-browser.cjs`, Abschnitt 10.
