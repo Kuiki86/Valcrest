@@ -8,7 +8,7 @@ const bossNeu=e=>e?.tier==='boss'&&!e.npcTrug&&BOSSNEU[e.boss]||null;
 const bossZ=e=>{if(!e.bz){const B=bossNeu(e);e.bz={p:1,cd:{},ruf:0};e.dmg=[...(B.dmg||[1,8])];e.db=2+Math.floor(e.L*(B.db||.45));B.start?.(C(),e,e.bz)}return e.bz};
 const bossIm=(c,k)=>c?.en?.find(e=>bossNeu(e)&&(!k||e.boss===k)&&npcAktiv(e));
 const bossSG=e=>11+Math.floor(e.L/2);
-const bossLeute=(c,e)=>c.en.filter(x=>x.bossVon===e.id&&npcAktiv(x));
+const bossLeute=(c,e)=>c.en.filter(x=>x.bossVon===e.id&&!x.bossDing&&npcAktiv(x));
 const bossKreuz=(x,y)=>[[x,y],[x+1,y],[x-1,y],[x,y+1],[x,y-1]].filter(p=>inG(...p));
 const bossIn=(z,x,y)=>z.some(p=>p[0]===x&&p[1]===y);
 function bossDroht(c,e,art,z,name,text){bossZ(e).droht={art,z,r:c.round};npcSag(c,e,name,'blocked');clog('⚠ '+text)}
@@ -27,7 +27,7 @@ function bossSchlag(c,e,o){if(dHero(e)>(o.weit||1))gMoveEnemyToward(e,o.mv??2,o.
 function bossRede(k){const c=C(),e=bossIm(c),B=bossNeu(e),q=e&&B.rede?.(c,e,bossZ(e));if(!q)return false;const b=bossZ(e),st=q.st.reduce((a,x)=>H().st[x]>H().st[a]?x:a),p=q.sicher?{ok:true}:npcProbe(st,q.sg-2*(b.worte||0));clog(q.sagt);
  if(p.ok){b.aus=q.aus;e.yielded=1;e.hp=0;delete b.droht;gCombat2EnemyHighlight(c,e,'surrender',null,e.el,'Kapitulation',e.name);clog(q.gut)}else{b.worte=(b.worte||0)+1;clog(`${q.schlecht} (${p.t})`)}return true}
 const bossRedeKnopf=c=>{const e=bossIm(c),q=e&&bossNeu(e).rede?.(c,e,bossZ(e));return q?`<button class="bt-item" data-a="bossRede"><span>${q.knopf}</span><span class="bt-cost">${q.sicher||q.st.map(x=>STL[x]).join(' oder ')}</span></button>`:''};
-const bossKnoepfe=c=>{const e=bossIm(c);return e?bossRedeKnopf(c)+(bossNeu(e).knoepfe?.(c,e,bossZ(e))||''):''};
+const bossKnoepfe=c=>{const e=bossIm(c);return e?bossRedeKnopf(c)+bossTatKnoepfe(c,e)+(bossNeu(e).knoepfe?.(c,e,bossZ(e))||''):''};
 /* ---- Anschlüsse an den Kampf ---- */
 function bossRein(c,e,n,el,SR){if(el==='licht')bossLicht(c);return Math.max(1,Math.round(bossNeu(e).rein?.(c,e,bossZ(e),n,el,SR)??n))}
 function bossLicht(c){for(const s of c.en)if(s.npcTrug&&s.bossVon&&s.hp>0)s.npcTrug=2}
@@ -37,7 +37,7 @@ function bossNeuZug(c,e){const B=bossNeu(e),b=bossZ(e),r=e.hp/e.max,neu=Math.max
  const d=b.droht;if(d){delete b.droht;if(d.r===c.round-1){B.loest(c,e,b,d);return true}clog(`${e.name} verliert den Faden. Der angesagte Angriff verpufft.`)}
  B.zug(c,e,b);return true}
 /* Vor jeder Prüfung auf das Kampfende: Wechsel, die sofort passieren, und Gefolge ohne Anführer gibt auf. */
-function bossProbe(c){for(const e of [...c.en]){const B=bossNeu(e);if(!B)continue;B.probe?.(c,e,bossZ(e));if(npcAktiv(e))continue;let k=0;for(const s of c.en)if(s.bossVon===e.id&&npcAktiv(s)){s.hp=0;s.fled=1;if(!s.npcTrug)k++}if(k)clog(B.gefolge||'Ohne Anführer gibt das Gefolge auf und läuft davon.')}}
+function bossProbe(c){for(const e of [...c.en]){const B=bossNeu(e);if(!B)continue;B.probe?.(c,e,bossZ(e));if(npcAktiv(e))continue;let k=0;for(const s of c.en)if(s.bossVon===e.id&&npcAktiv(s)){s.hp=0;s.fled=1;if(!s.npcTrug&&!s.bossDing)k++}if(k)clog(B.gefolge||'Ohne Anführer gibt das Gefolge auf und läuft davon.')}}
 const bossFeld=(c,x,y)=>c.en.some(e=>bossNeu(e)&&npcAktiv(e)&&e.bz?.droht&&bossIn(e.bz.droht.z,x,y));
 const bossHerr=e=>e.npcTrug&&e.bossVon?C().en.find(x=>x.id===e.bossVon):e;
 function bossChips(q){const e=bossHerr(q),B=bossNeu(e);if(!B)return'';const b=bossZ(e);return[B.namen[b.p],...(B.chips?.(C(),e,b)||[])].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')+(q!==e&&q.npcEntlarvt?'<span class="chip">nur ein Trugbild</span>':'')}
@@ -47,9 +47,9 @@ const bossSchalter=(c,x,y)=>{for(const e of c.en)if(bossNeu(e)&&npcAktiv(e)){con
 function bossBodenZeichen(c,x,y){const q=bossSchalter(c,x,y);return q?`<span class="boss-schalter${q.s.aus?' aus':''}" title="${esc(q.s.n)}" aria-label="${esc(q.s.n+(q.s.aus?', erledigt':''))}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="${q.s.aus?'M12 20h16':'M20 9v13M20 28v1'}"/></svg></span>`:''}
 /* Freie Randfelder, möglichst weit auseinander und nicht dort, wo der Held oder der Boss gerade steht. */
 function bossRandplaetze(c,e,n){const f=[];for(let x=0;x<gW();x++)for(let y=0;y<gH();y++)if((!x||!y||x===gW()-1||y===gH()-1)&&gFree(x,y))f.push([x,y]);const o=[];while(o.length<n&&f.length){f.sort((a,b)=>{const w=p=>Math.min(9,...o.map(q=>cheb(...q,...p)))*10+Math.min(3,cheb(...p,...c.g.h));return w(b)-w(a)});o.push(f.shift())}return o}
-function bossSchalten(){const c=C(),q=bossSchalter(c,...c.g.h);if(!q||q.s.aus)return false;const b=bossZ(q.e),B=bossNeu(q.e),st=B.schalterSt.reduce((a,x)=>H().st[x]>H().st[a]?x:a),p=npcProbe(st,bossSG(q.e)-1-(B.schalterHilfe||0)-2*(q.s.v||0));
+function bossSchalten(){const c=C(),q=bossSchalter(c,...c.g.h);if(!q||q.s.aus||q.s.fest)return false;const b=bossZ(q.e),B=bossNeu(q.e);if(B.schaltbar&&!B.schaltbar(c,q.e,b))return false;if(B.schalte){B.schalte(c,q.e,b,q.s);return true}const st=B.schalterSt.reduce((a,x)=>H().st[x]>H().st[a]?x:a),p=npcProbe(st,bossSG(q.e)-1-(B.schalterHilfe||0)-2*(q.s.v||0));
  if(p.ok){q.s.aus=1;clog(`${q.s.n}: geschafft (${p.t}).`);if(B.stockt)b.stockt=c.round;B.geschaltet(c,q.e,b,q.s)}else{q.s.v=(q.s.v||0)+1;clog(`${q.s.n}: Es klemmt noch (${p.t}).`)}return true}
-const bossSchalterKnopf=c=>{const q=bossSchalter(c,...c.g.h);return q&&!q.s.aus?`<button class="bt-item" data-a="bossSchalten"><span>${esc(q.s.tun)}</span><span class="bt-cost">${bossNeu(q.e).schalterSt.map(x=>STL[x]).join(' oder ')}</span></button>`:''};
+const bossSchalterKnopf=c=>{const q=bossSchalter(c,...c.g.h);if(!q||q.s.aus||q.s.fest)return'';const B=bossNeu(q.e),zu=B.schaltbar&&!B.schaltbar(c,q.e,bossZ(q.e));return`<button class="bt-item" data-a="bossSchalten" ${zu?'disabled':''}><span>${esc(q.s.tun)}</span><span class="bt-cost">${zu?esc(B.gesperrt):B.schalte?'eine Runde':B.schalterSt.map(x=>STL[x]).join(' oder ')}</span></button>`};
 /* Besonderer Ausgang für Chronik, Ereignis und Spielleiter. */
 const bossAus=c=>{for(const e of c?.en||[]){const B=bossNeu(e),q=e.bz?.aus&&B?.ausgaenge?.[e.bz.aus];if(q)return{e,k:e.bz.aus,...q}}return null};
 

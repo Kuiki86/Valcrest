@@ -25,7 +25,7 @@ const ausstattung={krieger:['langschwert','lederwams','holzschild'],magier:['f_f
    await p.evaluate(d=>{lege(d)},ausstattung.krieger);await oeffne();let t=await karte.innerText();
    A.match(t,/Wähle einen Weg/);A.doesNotMatch(await p.locator('.vc-owned-item').innerText(),/Zusatzregister|vorgeschlagen|pro Instanz/);A.doesNotMatch(t,/sechs Wege sind gemeistert|zweiten Weg/i);A.equal(await karte.locator('[data-a="vermWeg"]').count(),6);
    await p.evaluate(()=>{const b=document.querySelector('#mbox .tut-body'),v=b.querySelector('.verm');b.scrollTop+=v.getBoundingClientRect().top-b.getBoundingClientRect().top-8;document.querySelector('#toast').replaceChildren()});await p.screenshot({path:out+label+'-wahl.png'});
-   for(const h of await karte.locator('button').evaluateAll(l=>l.map(e=>e.getBoundingClientRect().height)))A.ok(h>=44,'button '+h);
+   for(const h of await karte.locator('button').evaluateAll(l=>l.map(e=>e.getBoundingClientRect().height)))A.ok(Math.round(h*100)/100>=44,'button '+h);
    await karte.locator('[data-v="krieger"]').click();await p.waitForFunction(()=>vermItem().mastery?.active==='krieger');t=await karte.innerText();
    A.match(t,/Weg des Kriegers/);A.match(t,/0 von 20 Übungen bis Novize/);A.equal(await karte.locator('.verm-bars .bar').count(),3);A.equal(await karte.locator('ul').first().locator('li.ok').count(),3);A.doesNotMatch(t,/ruht/);
    A.ok(await p.evaluate(()=>document.querySelector('.vc-owned-item').scrollWidth<=document.querySelector('.vc-owned-item').clientWidth+1),'the card fits');

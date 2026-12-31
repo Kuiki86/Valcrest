@@ -3242,6 +3242,14 @@ Selbst festgelegt (bitte prüfen): 1 Mana (wie die Rune Weite) und der Halt bis 
 
 Tests: `boss-blob.cjs`.
 
+## 242 · Bosse, Paket 2: neun Bosse mit gewählten Mechaniken (30.12.2026, Autor 23:04, 23:09 und 23:48)
+
+Auswahl des Autors: Baronin Ball, Spiegel und Sarg (öffnen erlöst: „ja“); Vollendeter Körperteile und Takt; Rattenfänger Melodien und Tamberlin; Reiter Ross und Name; Nachtfürst Versuchung und Morgengrauen; Wächter Nischen, toter Winkel und Losung; General Befehle und Loyalität. Beim Wurzelkönig (Anker, Holzfäller, Frieden) und beim Glockenzehrer (Stille, Resonanz) hat er die Wahl freigestellt: „wie du meinst“. Regeln und Messwerte in `integration/npc-encounter/bosse/PAKET-2.md`.
+
+Selbst festgelegt (bitte prüfen): alle Zahlen und Kampftexte; Kampfwerte für den Wächter von Niewinter gelten nur für diesen Kampf; Wurzelkönig in der Hainmauer; Platzhalterbilder.
+
+Tests: `boss-paket-zwei.cjs`, `npc-gegner-browser.cjs`.
+
 ## 243 · Zwei feste Echos je Boss (31.12.2026, Autor 06:41: „Sind den bossen mindesten 2 echos zugeordnet“, 07:01 zum Vorschlag: „Ok“)
 
 | Boss | Echo 1 (18 %) | Echo 2 (7 %) |
@@ -3254,6 +3262,20 @@ Tests: `boss-blob.cjs`.
 | Rattenkönig | Giftzahn | Seuchenatem |
 | Oberhaupt | Eisenwille | Gabe: Einschüchtern |
 | Kern der Anlage | Manafluss | Arkansturm (Legende) |
+
+Paket 2 (Nr. 242) kam nach dem „Ok“ dazu. Nach demselben Muster zugeordnet:
+
+| Boss | Echo 1 (18 %) | Echo 2 (7 %) |
+|---|---|---|
+| Baronin Nachtweih | Vampirhauch | Blutwacht (Legende) |
+| Der Vollendete | Standhaftigkeit | Erdbrecher (Legende) |
+| Rattenfänger | Gabe: Auftreten | Seuchenfürst (Legende) |
+| Kopfloser Reiter | Mut der Verzweiflung | Todesbote (Legende) |
+| Nachtfürst | Blutdurst | Blutsturm (Legende) |
+| Wächter von Niewinter | Steinhaut | Schildmeister (Legende) |
+| General der Verschwörer | Wachsamkeit | Kriegsgeist (Legende) |
+| Wurzelkönig | Dornenhaut | Naturhirte (Legende) |
+| Glockenzehrer | Seelenhunger | Leerenseher (Legende) |
 
 Zusammen 25 % je Sieg, höchstens eines. Was der Held schon kennt, scheidet aus; dann gehen die vollen 25 % an das andere (selbst festgelegt, bitte prüfen). Gewöhnliche Bosse behalten ihr zufälliges Echo mit 12 %.
 
