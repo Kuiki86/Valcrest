@@ -3366,6 +3366,13 @@ Selbst festgelegt (bitte prüfen): In den ersten zwei Abschnitten des Endkampfs 
 
 Tests: `musik-zuordnung.cjs`, `musik-wechsel-browser.cjs`.
 
+## 252 · 35 EP für verlangte Proben (31.12.2026, Autor 14:57: „Wir sollten 35ep vergeben wenn man eine durch den dm erzwungene probe gemacht hat“)
+
+- Verlangt der Dungeonmaster eine Probe („Probe nötig“, W20 würfeln), gibt sie fest 35 EP, gelungen oder misslungen. Gutgeschrieben wird mit der Antwort des Erzählers, genau einmal, auch wenn er ausfällt und man es erneut versucht.
+- Proben, die an einer Auswahl hängen, geben diese EP nicht: Die wählt der Spieler selbst (so gelesen, bitte prüfen).
+
+Code: `EP_PROBE` (`03-fortschritt-welt.js`). Test: `magier-lauf-browser.cjs`, Abschnitt 15.
+
 ## 253 · Portal noch im Bau, 1 EP für gerufene Tiere (31.12.2026, Autor 15:04)
 
 - **Portal:** „Portal wird es erst im zweiten Abenteuer geben in dieser Geschichte ist das portal nicht fertig“. Rektorin und König stellen im ersten Band keinen Siegelstein für das Portal aus, und der Erzähler weiß, dass es noch gebaut wird. Nach dem Ende der Hauptgeschichte (`hauptFertig`) steht es offen. Ein schon ausgestellter Portalstein gilt bis dahin für das Luftschiff. Die übrigen Reisezeiten bleiben (Schiff und Kutsche 8, Pferd 6, Luftschiff 4 Stunden je Weg).
