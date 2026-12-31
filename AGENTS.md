@@ -43,3 +43,5 @@ python3 tools/vc.py pruefe NAME --mit-main     # rot: war er das auf main auch s
 - `integration/` wird nur zum Teil ausgeliefert: Was das Spiel lädt, muss in `.github/workflows/pages-release.yml` stehen.
 - `variants.json` eines NPC geändert: die Werte in `data/app/04k` bis `04s` nachziehen.
 - Neue Testdatei: auch in einen Workflow eintragen, sonst läuft sie auf GitHub nie.
+- Browser in einem Workflow: `uses: ./.github/actions/browser`, danach `install.sh` aufrufen wie in `schloss.yml`, nicht selbst `playwright install`. Rechner immer `ubuntu-24.04`, nie `ubuntu-latest`.
+- Technische Aufgaben (Prüfungen, Geschwindigkeit, Aufräumen) macht der Technik-Chat. Offene Punkte dafür in Notizen mit „Technik:“ beginnen.

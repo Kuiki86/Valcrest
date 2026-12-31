@@ -83,12 +83,18 @@ jobs:
           # unchanged for its original integration contracts.
           git show "$RESEARCH_HEAD:integration/spellcraft/ports/arcane-source-pin.cjs" > "$RUNNER_TEMP/research-source-pin.cjs"
           node -e 'require(process.env.RUNNER_TEMP+"/research-source-pin.cjs").assertApprovedTree(process.cwd(),process.env.ARCANE_RESEARCH_SHA,process.env.RESEARCH_HEAD)'
+      # Dieser Auftrag arbeitet auf einem alten Stand, der den Baustein noch nicht kennt
+      - run: |
+          mkdir -p .github/actions/browser
+          echo '.github/actions/browser/' >> .git/info/exclude
+          for f in action.yml install.sh; do git show "$RESEARCH_HEAD:.github/actions/browser/$f" > ".github/actions/browser/$f"; done
+      - uses: ./.github/actions/browser
       - name: Install Chromium and WebKit
         run: |
           python3 -m venv "$RUNNER_TEMP/research-venv"
           source "$RUNNER_TEMP/research-venv/bin/activate"
           pip install playwright==1.58.0
-          for n in 1 2 3; do timeout -k 10 300 python -m playwright install --with-deps chromium webkit && break; [ $n -lt 3 ] || exit 1; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true; sudo sed -i 's#azure.archive.ubuntu.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true; sleep 5; done
+          bash .github/actions/browser/install.sh python -m playwright -- chromium webkit
           echo "$RUNNER_TEMP/research-venv/bin" >> "$GITHUB_PATH"
       - name: Stage current Research assets against approved runtime
         run: |
