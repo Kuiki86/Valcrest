@@ -5,6 +5,8 @@ set -u
 pw=(); while [ "$1" != -- ]; do pw+=("$1"); shift; done; shift
 debs="$HOME/.cache/vc-debs"; archiv=/var/cache/apt/archives
 sudo rm -f /var/lib/man-db/auto-update # Handbuchseiten braucht hier niemand
+echo force-unsafe-io | sudo tee /etc/dpkg/dpkg.cfg.d/99vc > /dev/null # Wegwerf-Rechner: nicht nach jeder Datei auf die Platte warten
+printf 'path-exclude=/usr/share/doc/*\npath-exclude=/usr/share/man/*\npath-exclude=/usr/share/locale/*\n' | sudo tee -a /etc/dpkg/dpkg.cfg.d/99vc > /dev/null
 if [ -f "$debs/fertig" ]; then
   shopt -s nullglob; pakete=("$debs"/*.deb)
   einspielen(){ # erst alles auspacken (Reihenfolge egal), dann einrichten
