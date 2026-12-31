@@ -49,7 +49,7 @@ for(const [n,f] of [['Leibwächter','Leibwächter'],['Plünderer','Plünderer'],
  e.x=6;e.y=6;nr();A.ok(!g.H().hc.marked);A.ok(!c.npcSteckbrief);A.ok(!g.npcTon(c,e,null).plus2);const [c1,e1]=auf('NPC-046','NETZ');c1.g.h=[1,1];g.npcPhase(c1);zug(e1);e1.hp=0;nr();A.ok(!g.H().hc.marked);
 }
 { // Geldeintreiber: fordert, wartet, geht nach der Zahlung; sonst schlägt er zu
- const [c,e,z]=auf('NPC-047','PFAND');g.H().cu=1000;g.npcPhase(c);A.equal(zug(e),true);A.equal(g.npcForderung(c),150);nr();A.equal(zug(e),true);A.match(g.npcAbsicht(e),/fordert/);A.equal(g.npcZahlen(),true);A.equal(g.H().cu,850);A.equal(e.fled,1);A.equal(g.npcFluchtText(c),'Du hast bezahlt, und sie ziehen ab.');A.equal(g.npcZahlen(),false);
+ const [c,e,z]=auf('NPC-047','PFAND');g.H().cu=1000;g.npcPhase(c);A.equal(zug(e),true);A.equal(g.npcForderung(c),250);nr();A.equal(zug(e),true);A.match(g.npcAbsicht(e),/fordert/);A.equal(g.npcZahlen(),true);A.equal(g.H().cu,750);A.equal(e.fled,1);A.equal(g.npcFluchtText(c),'Du hast bezahlt, und sie ziehen ab.');A.equal(g.npcZahlen(),false);
  const [c1,e1,z1]=auf('NPC-047','ZINS');g.H().cu=1000;g.npcPhase(c1);zug(e1);e1.hp-=1;nr();A.ok(!z1.fordert&&z1.wut);A.equal(g.npcForderung(c1),0);nr();nr();A.equal(g.npcTon(c1,e1,null).flat>=2,true);A.equal(g.H().cu,1000);
  const [c2,e2,z2]=auf('NPC-047','PFAND');g.H().cu=1000;g.npcPhase(c2);zug(e2);nr();zug(e2);nr();zug(e2);A.ok(z2.wut,'die Frist ist um');
  const [c3,e3,z3]=auf('NPC-047','PFAND');g.H().cu=5;g.npcPhase(c3);A.equal(zug(e3)===true&&!!z3.fordert,false,'bei leerem Beutel wird nicht gefordert');

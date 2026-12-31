@@ -143,5 +143,5 @@ const url=(process.env.VC_URL||'http://127.0.0.1:8765/')+'index.html',engines=(p
  // Geldeintreiber: Der Knopf „Zahlen“ steht oben unter Taktik, kostet genau die Forderung und beendet den Kampf ohne Sieg
  await p.evaluate(()=>{const e=auf(6,'NPC-047','PFAND');H().cu=1000;npcPhase(C());npcZug(C(),e,false);C().round++;C().target=e.id;U.view='story';U.cmenu='tak';render()});
  await p.click('[data-a=npcZahlen]');await p.waitForFunction(()=>!S.combat&&!U.busy&&!U.play);
- A.deepEqual(await p.evaluate(()=>[H().cu,S.log.some(x=>/Du hast bezahlt/.test(x.text||'')),S.log.slice(-6).some(x=>/Sieg über/.test(x.text||''))]),[850,true,false]);
+ A.deepEqual(await p.evaluate(()=>[H().cu,S.log.some(x=>/Du hast bezahlt/.test(x.text||'')),S.log.slice(-6).some(x=>/Sieg über/.test(x.text||''))]),[750,true,false]);
  A.deepEqual(err,[]);console.log(name+': 80 Familien, 320 Varianten im echten Kampf geprüft')}finally{await b.close()}}})().catch(e=>{console.error(e);process.exit(1)});

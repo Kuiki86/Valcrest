@@ -2,7 +2,7 @@
 /* ============ Auftragsbriefe und Stadtschlüssel (Entscheidungen 200 und 206) ============
  * Was besiegte Söldner und Wachen bei sich tragen. Beides ist keine Beute für den Rucksack, sondern ein Fund mit fester Bedeutung:
  * Der Brief ist eine Spur und nie eine Pflicht, der Schlüssel passt zu genau einem Schloss der Stadt. Gespeichert unter S.funde. */
-const FUND={brief:20,briefPause:3,schluessel:12,fahndung:10,merken:12};
+const FUND={brief:20,briefPause:3,schluessel:10,fahndung:10,merken:12};
 /** Reads old and foreign saves safely; nothing is written here. */
 function fundeStand(o=S?.funde){const s=o&&typeof o==='object'&&!Array.isArray(o)?o:{},t=(x,n)=>typeof x==='string'?x.slice(0,n):'';
  return{v:1,nr:Number.isSafeInteger(s.nr)&&s.nr>0?s.nr:0,briefe:(Array.isArray(s.briefe)?s.briefe:[]).filter(b=>b&&Number.isSafeInteger(b.nr)).slice(-FUND.merken).map(b=>({nr:b.nr,tag:Number.isSafeInteger(b.tag)?b.tag:0,ort:DIST[b.ort]?b.ort:'gosse',von:t(b.von,60),lohn:Number.isSafeInteger(b.lohn)&&b.lohn>0?b.lohn:0,wer:t(b.wer,60),ziel:t(b.ziel,140),...(b.los?{los:Math.min(9,b.los|0)}:{})})),
