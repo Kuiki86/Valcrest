@@ -3345,3 +3345,13 @@ Test: `schluss-browser.cjs`.
 - **Bestätigt (Autor 12:18, je „Ja“):** Fenster schließen sich per Wischen nur, wenn man oben am Kopf zieht. Kennt der Held eines der zwei Boss-Echos, gehen die vollen 25 % an das andere. Gelesene Reiseführer machen ihre Orte als Hörensagen bekannt. Im Kampf gegen das Gefäß des Dreizehnten helfen Freunde ab Beziehung 40.
 
 Tests: `npc-gruppe-k.cjs`, `magier-lauf-browser.cjs`.
+
+## 250 · Gossenkind: Akt 2 länger, Akt 3 ab Stufe 8, Bande beginnt mit Beziehung 20 (31.12.2026, Autor 13:35: „1 ja 2. Ja mit 20 pkt“)
+
+Im Testlauf war das Gossenkind nach Akt 2 erst Stufe 4, die meisten Nebengeschichten ruhten dann bis Stufe 10.
+
+- **Akt 2** hat fünf statt drei Wendepunkte. Neu nach „Meister Brann gerät ins Visier“: eine Botschaft des Rattenkönigs, dann sperrt die Krone die Brücken und der erste Stein fliegt. Inhalt selbst festgelegt.
+- **Akt 3** beginnt beim Gossenkind ab Stufe 8, bei Knappe und Novize weiter ab 10. Der Rang Bandenkopf folgt mit (Stufe 8 statt 10, selbst festgelegt), weil er am Ende von Akt 3 vergeben wird.
+- **Bande:** Rika, Ole, Fips und Kesh beginnen mit Beziehung 20 („Bekannt“). Ältere Spielstände bekommen die 20 einmal dazu, Kesh nur, solange seine Geschichte nicht entschieden ist. Fips ist als Kind eingetragen.
+
+Test: `magier-lauf-browser.cjs`, Abschnitte 7 und 14.

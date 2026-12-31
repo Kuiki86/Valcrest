@@ -47,12 +47,12 @@ const schlussNah=v=>Math.abs(v.rel||0)>=20||v.rom||v.rival;
 const schlussLeute=()=>{const l=Object.entries(S.npcs||{}).filter(([,v])=>v&&(schlussNah(v)||Math.abs(v.rel||0)>=5)).sort((x,y)=>!!schlussNah(y[1])-!!schlussNah(x[1])||Math.abs(y[1].rel||0)-Math.abs(x[1].rel||0)),n=l.filter(x=>schlussNah(x[1])).length;return l.slice(0,clamp(n,5,8)).map(([n,v])=>[n,String(v.role||'').slice(0,60),stageOf(v)])};
 /* Legt den Abschluss genau einmal an: Lohn, Friede, Titel. Das Kapitel schreibt der Erzähler danach. */
 function schlussAnlegen(art,ch){if(schlussVon(art))return null;const st=STY(),sq=Object.values(S.sq?.q||{}).filter(x=>x?.ph==='ende').length;
- const r={art,titel:schlussTitel(art),bogen:art==='portal'?PORTAL_ARC.t:ARCS[H().origin].t,tag:S.day,lv:H().level,stadt:schlussStadt(art),leute:schlussLeute(),bosse:[...new Set(HOME().troph||[])].slice(-12),zahlen:[['Tage in Valcrest',S.day],['Stufe',H().level],['Nebengeschichten',sq],['Seelenechos',new Set([...(H().echoes||[]),...(H().echoBook||[])]).size],['Neues Wissen',(S.wissen||[]).length]].filter(x=>x[1])};
+ const r={art,titel:schlussTitel(art),bogen:art==='portal'?PORTAL_ARC.t:ARCS[H().origin].t,tag:S.day,lv:H().level,stadt:schlussStadt(art),leute:schlussLeute(),bosse:[...new Set(HOME().troph||[])].slice(-12),zahlen:[['Tage in Valcrest',S.day],['Stufe',H().level],['Neben\u00adgeschichten',sq],['Seelenechos',new Set([...(H().echoes||[]),...(H().echoBook||[])]).size],['Neues Wissen',(S.wissen||[]).length]].filter(x=>x[1])};
  (S.schluss||(S.schluss=[])).push(r);
  if(art==='haupt')for(const[k,v]of[['gilden',1],['senat',2]])st.fronts[k]=Math.min(st.fronts[k]||0,v);
  st.news=(st.news||[]).filter(x=>!CWNEWS.includes(x));st.news.push(r.stadt[0]);
  S.memory.push(`Tag ${S.day}: „${r.bogen}“ ist zu Ende. Man nennt ${H().name} jetzt „${r.titel}“.`);
- gainXP(Math.round(epTeil(.5)),ch);ch&&ch.push(['Titel: '+r.titel,1]);return r}
+ gainXP(Math.round(epTeil(.5)),ch);r.lv=H().level;const lz=r.zahlen.find(x=>x[0]==='Stufe');if(lz)lz[1]=r.lv;ch&&ch.push(['Titel: '+r.titel,1]);return r}
 /* Was als Nächstes offen ist: das Kapitel zu einem fertigen Bogen, auch in alten Spielständen ohne Eintrag. */
 const schlussOffen=()=>inPrologue()?null:['haupt','portal'].find(k=>(k==='haupt'?hauptFertig():portalFertig())&&!schlussVon(k)?.kap)||null;
 function schlussOffers(){const k=schlussOffen();if(!k||S.combat||S.talk||S.pending)return[];return[`<button class="opt sl-karte" data-a="schluss" data-v="kapitel" ${U.busy?'disabled':''}><span><b>★ ${k==='portal'?'Das letzte Kapitel':'Das Schlusskapitel'}</b><br><span class="small mute">${esc(k==='portal'?PORTAL_ARC.t:ARCS[H().origin].t)} endet hier. Danach lebst du frei weiter.</span></span></button>`]}
