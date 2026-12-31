@@ -106,7 +106,7 @@ BOSSNEU.gefaess={teile:[.7,.35],mensch:1,dmg:[1,10],db:1.05,namen:['','Das Gefä
 /* Wer in einem früheren Bosskampf gerettet wurde und kommen würde. */
 const BOSS_DANKBAR={faenger:{gerettet:'Tamberlin'},klinge:{erinnert:'Kesh Rabenfeder'},wurzel:{beruhigt:'Der Wurzelkönig'}};
 /* Folgen eines Siegs, die das Spiel selbst kennt. Läuft genau einmal beim Sieg. */
-function bossFolge(c,ch){for(const e of c.en){const B=bossNeu(e);if(!B||e.fled)continue;const n=BOSS_DANKBAR[e.boss]?.[e.bz?.aus];if(n){S.bossFreunde=S.bossFreunde||[];if(!S.bossFreunde.includes(n))S.bossFreunde.push(n)}B.folge?.(e.bz?.aus,ch)}}
+function bossFolge(c,ch){for(const e of c.en){const B=bossNeu(e);if(!B||e.fled)continue;const n=BOSS_DANKBAR[e.boss]?.[e.bz?.aus];if(n){S.bossFreunde=S.bossFreunde||[];if(!S.bossFreunde.includes(n))S.bossFreunde.push(n)}B.folge?.(e.bz?.aus,ch)}if(typeof beatNach==='function')beatNach(ch)}
 function bossEndeDM(){let t='';if(sqQ('M05')?.ph==='aktiv'&&sqCurSt('M05')?.id==='M05.11')t+='\nBOSS DIESER STUFE: Kommt es zum Kampf, heißt die Gegnerin genau „Naevyra“ mit "tier":"boss", allein. Trugbilder und Ketten bringt das Spiel selbst mit. Nur Erwachsene, nichts Intimes. Den Ausgang trägt das Spiel ein.';
  if(S?.srt?.on&&S.srt.cur==='H32-S05')t+='\nRITTER DIESER SZENE: Nur falls es wirklich zum Kampf kommt, heißt der Gegner genau „Der Paradoxritter“ mit "tier":"boss", allein; die drei Gestalten bringt das Spiel mit. Zuordnung und Rückzug bleiben ohne Kampf möglich.';
  if(inPortal()&&S.flags.portal==='kanalisiert')t+='\nENDKAMPF: Der Gegner heißt genau „Gefäß des Dreizehnten“ mit "tier":"boss", allein. Verbündete bringt das Spiel selbst mit. "portal":"besiegt" setzt das Spiel nach dem Sieg.';return t}
