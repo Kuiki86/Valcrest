@@ -1,0 +1,470 @@
+# Valcrest Schmiede – Master-Roadmap und Chat-Übergabe
+Stand V35, 1. Januar 2027. Referenz-Commit main: 9182e916fa5ec6d78e25408d504839cf3f8e3c4d.
+Repo: Kuiki86/Valcrest. Backup-Branch: backup/schmiedesystem. Draft-PR #553.
+**Nur Backup. Niemals mergen, deployen oder main beschreiben ohne neue ausdrückliche Autorenfreigabe.**
+
+## 0. Start im nächsten Chat / für Claude
+1. Öffne Draft-PR #553 (https://github.com/Kuiki86/Valcrest/pull/553), Ordner
+   backups/schmiedesystem. Prüfe, welche ZIP-Version am neuesten ist, und
+   entpacke genau diese. Frühere Versionen nicht überschreiben.
+2. Lies diese Roadmap, ROADMAP.md, MATERIAL_DESIGN.md, MATERIAL_ABGLEICH_V10.md,
+   MATERIAL_V07.md bis V09.md, FORGE_V11.md, NATIVE_FORGE_V12.md,
+   DECORATION_V13.md, GEM_NATIVE_V14.md, PROFESSION_BOUNDARY_V15.md, RENDER_DECORATION_V16.md, STORY_SCENES_V17.md, SCENE_ART_V18.md. Alle sind im aktuellen Vollpaket enthalten.
+3. Vergleiche main erneut mit dem referenzierten Commit, insbesondere IT/MATS,
+   Persistenz, Buch-/Lehrsystem und Spellcraft. Autorisierte neue Änderungen
+   anderer Entwickler auf main sind maßgeblich; nichts zurücksetzen.
+4. npm test im entpackten valcrest_itemkit ausführen. Lokale Browser-Demo
+   mit python -m http.server 8000 und /forge-demo.html. Browser-Test nur bei
+   vorhandenem Chromium/Playwright. Nicht als native Integration ausgeben.
+5. Arbeite die nächste offene Phase ab. Sichere neue vollständige ZIP-Version
+   als weiteren Commit auf demselben Backup-Branch; bestehende ZIPs bewahren.
+   Keine produktiven Dateien in diesem Backup-PR hinzufügen.
+6. Ergebnisbericht: tatsächliche Änderungen, Tests, Abweichungen,
+   offene Autorentscheidungen, keine unbewiesenen Fertigmeldungen.
+
+## 1. Ziel und Designentscheidungen
+Eigenständiges, spielbares modular aufgebautes Schmiede-Handwerk für Valcrest.
+Inspiration: handwerklicher Spielablauf und austauschbare Teile, keine Kopie
+von Jacksmith, Asciilands oder Tinkers Construct. Entwerfen, Gießen, Schmieden,
+Abschrecken/Anlassen, Schleifen, Montage, Runengravur, Wappen/Verzierungen,
+Fassung, Schmuckstein. Material, Wertigkeit, Reinheit und Verarbeitungsqualität
+getrennt; positive Boni können verloren gehen, natürliche negative Traits
+bleiben. Qualitätsgrenzen Q0–19 misslungen, 20–39 Grundwerte, 40–59 halbe
+skalierbare Boni, 60–74 volle Bauteilboni, höherwertige Passiven ab 75–100.
+Erster manueller Erfolg schaltet Würfelmodus rezeptbezogen frei; Würfelmodus
+soll keine epischen/legendären Schmiedestücke erzeugen. Schmied-Beruf
+verbindlich; Buch-/Lehrergeheimnisse und Werkstattorte. Vorhandene native
+Berufe Juwelier/Runenschreiber sinnvoll verzahnen, keine zweite Berufswirtschaft.
+**Verbindliche Autorentscheidung V15:** Edelsteine herstellen, schleifen,
+veredeln bzw. aufwerten gehört ausschließlich zum vorhandenen Juwelier.
+Die Schmiede fertigt Fassungen und setzt vorhandene native Juwelen ein;
+keine eigene Edelsteinherstellung, Schliffpflicht, Rangsteigerung oder
+Rohsteinrezepte. Die native Entnahme bleibt mit unverändertem Rang erhalten.
+**Autorentscheidung V17:** Drei Ausstattungsklassen als gerenderte
+Geschichtsszenen mit Werkbank-Hotspots; Klick öffnet eine eigene Seite
+wie Buchnavigation. Gosse ohne Verzierungen oder Runen. Händler ebenfalls
+als Wimmelbild im Geschichtsfenster mit tatsächlichem Bestand.
+PixiJS v8 für Bauteil-/Verzierungs-Layer, Inventar-Ansicht und Händler-Wimmelbild,
+mit nativer Inventarinstanz als einzige Wahrheit. Fallback für schwache Geräte
+und barrierefreie Listendarstellung. Touch/iPad und Offline sind Pflicht.
+
+## 2. Materialentscheidungen (nicht neu nummerieren)
+25 bestätigte Einträge: 001 Kupfer, 002 Zinn, 003 Bronze, 004 Eisen, 005 Stahl,
+006 Silber, 007 Gold, 008 Titan, 009 Obsidian, 010 Mithril, 011 Adamantit,
+012 Sternenerz, 013 Frostsilber, 014 Orichalkum, 015 Sternenstahl,
+016 Runentitan, 017 Mondsilber, 018 Resonanzgold, 019 Sturmbronze,
+020 Geisterstahl, 021 Schattenstahl, 022 Blutstahl, 023 Nullstahl,
+024 Phönixstahl, 025 Lebensholz.
+Gestrichen aus NEUEM Materialkatalog: Drachenknochen, Hexmessing,
+Memoriummetall, Drachenstahl, Drachenbluterz, Leereneisen. Keine existierenden
+Spielgegenstände aus diesem Grund löschen.
+Wichtige Autorentscheidungen:
+- Silber: Treffer auf Geisterwesen hält es 1 Runde körperlich; auslösender
+  Treffer wirkt, erneuert, stapelt nicht. Mondsilber separat prüfen.
+- Gold: angrenzende Hextech-Gegenstände im Rucksack +5 % Stärke je
+  eigenständigem Goldgegenstand, max. +60 %, orthogonal; keine Chance-/
+  Ladungs-Verstärkung. Multizellen und Konflikte mit vorhandenen Auren prüfen.
+- Titan: Boni auf Bewegungs- und Konter-Spezialattacken.
+- Obsidian: nur Klingen/Schneiden (Spitzen gesondert klären); im Fantasyspiel
+  Guss und Hammerschritt. Splitter bei geringer Haltbarkeit: 16–25% → 5%,
+  6–15% → 15%, 1–5% → 30%; Träger und umliegende Gegner je 50% Trefferchance,
+  1W4 physischer Schaden, Klinge danach zerstört, Verbundträger bleibt.
+- Mithril absorbiert Magie, begrenzte Speicherung; Nullzone unterdrückt.
+- Elementarmetalle pauschal akzeptiert, exakte Effektwerte noch nicht alle
+  schriftlich freigegeben. MATERIAL_DESIGN.md enthält den vollständigen
+  vorhandenen Detailstand, nicht durch allgemeine Ersatzwerte überschreiben.
+- Reale Basis + magischer Zusatz: Bronze 90/10, Sternenstahl 70/20/10,
+  Runentitan 90/6/4 (plus Arkanstaub); Mond-Silber/Orichalkum etc.
+  Alchemistische Zusätze, Abschreckmittel, Formgedächtnis als Designprinzipien.
+- V11-Rezepte und Werte sind vorläufige Spielbalance; erst Quellen und
+  Preise/Verfügbarkeit prüfen und dem Autor größere Änderungen vorlegen.
+Rohstoffbestand H().mats/MATS; Geld H().cu; fertige Gegenstände IT/S.inv.items.
+Eisenerz erz ist KEIN fertiges Eisen; Edelstein edelstein ist NICHT Juwel
+gem.g/t; Arkankristall MATS ist NICHT Manakristall-Juwel.
+V10 schützt vorhandene Glutstahl-Klinge x0, Donnerhammer x1, Reifpanzer x2,
+Sternring x7, Plasmakugeln x8, Sturmrevolver x9, Resonanzstein x12 und
+bestehende Gegenstände IX-B19, IX-C25. Keine Rezept-IDs oder Boni ersetzen.
+
+## 3. Ist-Stand / vorhandene Module
+V01–V06: catalog.json, assets/, renderer.mjs, item-lock.mjs, layered-v2.mjs,
+families.mjs, pixi-adapter.mjs, texture-cache.mjs, merchant.mjs, parts-v06.mjs.
+Legacy-Demo mit einzelnen englischen Materialschlüsseln und Platzhalter-SVGs;
+keine Live-Migration. Vier Waffenfamilien (Schwert/Axt/Speer/Hammer).
+V07–V09: material-catalog.json, material-quality.mjs, material-combat.mjs,
+material-status.mjs, material-abilities.mjs, material-resources.mjs,
+material-event-processor.mjs, material-resonance.mjs, material-durability.mjs,
+material-nullzone.mjs, material-companions.mjs. Lokale Teilmechaniken; nicht
+alle Werte vollständig, keine native Eventausführung. Status-/Schadenstyp-
+IDs und Kraft-/Konzentrationseffekte noch abgleichen. Begleiter nur Teil-KI.
+V10: native-material-map.mjs + material-native-links.json, Abgleich 25
+Materialien/16 Gems/7 vorhandene Produkte, alte Aliase und Registerprüfungen.
+V11: forge-recipes.mjs + forge-production.mjs, 16 ausführbare Entwurfsrezepte,
+Chargen, Wissensgates, Reservierung, Phasenbewertung, vier Familien, Würfel-
+Freischaltung; forge-demo.html/mjs, Original-Timing-Demo.
+V12: native-forge-host.mjs, forge-native-install.js, Host-Ports für native tx,
+Run-ID, Revision, H().mats, IT, makeItem, autoPlace, advMin, profXP, Wissen.
+Standardmäßig deaktivierte Installationsvorlage. Live-Save-/UI-Integration
+nicht ausgeführt; native Mengen und Chargenmetadaten erfordern lot-aware Handel.
+V13: forge-fusion-catalog.json (144 echte freigegebene Fusionsprofile =
+134 Kernpaare + 10 klassische, 59 Grundkernprofile separat); forge-decoration.mjs,
+forge-decoration-host.mjs, decoration-native-reference.js, decoration-pixi.mjs,
+16 gem_native_*.svg. 12 native Runen, 16 native GEMS, 2 Fassungs-/3 Gravuranker
+für Schwert, Quality-/Ownership-Gates, Transaktionen, Pixi-Overlay-/Cache-Mock.
+Keine native Runen-/Fusionsausführung; V13 ohne gemFx-Patch.
+V14: native-gem-v14.mjs, native-gem-patch.mjs, Quelltextfixture und
+Tests. GemFx-Quelltexttransformation auf echten main-Dateien getestet;
+1920 Vergleichskombinationen grün. Noch nicht live eingebunden.
+V15: V14-Schliffmodul und Schliffpflicht aus aktivem Schmiedepaket entfernt;
+Prototyp ausschließlich in historischer V14-ZIP archiviert.
+64 native Typ-/Rang-Kombinationen und Berufsgrenzen getestet.
+V16: vier Familien mit 24 Ankern, Ornament-Tx, 92 Basisassets im nativen
+Composite-Layerplan, Pixi-v8-Adapter und Canvas-Fallback, lokale
+decoration-demo.html. 2320 Offline-Rastervergleiche ohne sichtbaren Überstand
+bei Alpha >40, 16 Demo-Aktionen im DOM/Canvas-Harness. Native UI offen.
+V17: 3 Ausstattungsprofile/4 native Orte, Werkbank-Hotspot-Router,
+Geschichtsszenen-Mount, native UID-/Preis-Händlervorschau und job-location-
+Bindung. V18: drei originale WebP-Geschichtsszenen (1672×941), 12
+kalibrierte Hotspots und lokale Szenen-/Seitenwechsel-Demo. Bild-/
+Dimensionsprüfung, DOM-Klicks und Fehlerfallback erfolgreich; native
+storyView-Einhängung, Händlerbilder und Browser-QA noch offen.
+
+## 4. Technische Roadmap (in Abhängigkeitsreihenfolge)
+### A. Daten und Materialregeln – teilweise erledigt
+[ ] Vollständige Materialeffekt-Tabelle: je Material/Slot Q-Schwellen,
+negativer Trait, Schadensart, Resistenz, Spellcraft-Hook, Status-ID, Dauer,
+Auslöser, Stack-Cap, Nullzone, Loot/Preis, Wissensquelle und Test.
+[ ] Alle Werte aus bestätigten Entscheidungen abgleichen; offene
+Elementarmetallwerte, 017–025, Verbundstoffe und Raffination finalisieren.
+[ ] Verbindliche Register-IDs und Händlerpreise; neue Zutaten forge_roh_*
+nicht ungefragt einführen, vorhandene MATS-Rohstoffe zuerst prüfen.
+[ ] Wissensprofile mit echten Buchseiten/Lehrereignissen verknüpfen:
+bestehende Gilden-Handwerk-Bände IV–VI sind Kontext, KEINE Freischaltung
+für neue Rezepte ohne neue genehmigte Lehrdaten.
+Abnahme: 25 durchgängige Materialprofile, keine ID-Kollision, alle
+Inputs/Outputs registriert, Rezeptrouten und Werte nachvollziehbar.
+
+### B. Native Wirtschaft und Persistenz – V12 Port vorhanden, Integration offen
+[ ] Alle MATS-Mutationen für neue forge_* Werkstoffe lot-aware machen:
+Händlerankauf/-verkauf, Loot, Craft, Experiment, Alchemie, Buchgeschenke,
+Zerlegung. H().mats einzige Mengenautorität; Chargen nur Qualitätsmetadaten.
+Keine Qualitätsexploits durch Verkaufen/Zurückkaufen, Save/Reload, Abbruch.
+[ ] Native tx + persistInit, run_id, revision, saveGuard, vcSaveFork, Save/Flush
+im echten Host prüfen. Feature-Flag aus bis Freigabe. Keine parallele Save-Schema.
+[ ] Native Werkstatt-/Zeit-/Berufs-/EP-/Raritäts-Policy festlegen; V12 fertige
+Waffen vorläufig rar=0/noSalv, nicht als Endbalance übernehmen.
+[ ] Native Waffen-/Schild-/Rüstungs-Def, Instanzfelder, Auftragssystem,
+Reparatur, Handel und tatsächliche Platzierung/Überlauf mitführen.
+[ ] Atomare Rückgabe, Zerlegung, Austausch von Einzelteilen, keine Gratis-
+Materialgewinnung; Erhaltung gem-/Rune-/Verzauberungs-/Mastery-Metadaten.
+Abnahme: alte Saves öffnen ohne Änderung, neue Saves Reload identisch,
+Doppelclick, Stale, Rollback, Mehrfenster, Inventar voll, Verlust/Verkauf,
+Abbruch vor/nach Bearbeitung, Wiederherstellung getestet.
+
+### C. Schmiede-Spiel & alle Gegenstandsfamilien
+[ ] Aus Timing-Prototyp echte abwechslungsreiche Phasen: Temperaturfenster,
+Gussform/Fluss, gezielte Hammerschläge, Härten/Anlassen, Schleifen, Montage.
+[ ] Guss-/Schlag-Zwang Obsidian, Werkstoff-spezifische Prozessrouten,
+benötigte Werkzeuge, Rezeptwissen, Ausdauer/Spielzeit, Fehlerfeedback.
+[ ] Touch-/Tastatur-/Barrierefrei-Modus, faire Schwierigkeit (kein bloßer
+Zufall), erste erfolgreiche manuelle Herstellung -> Würfel, EP/Legendär
+nur echte manuelle Leistung; Rarität und Masterwork-Policy bestätigen.
+[ ] Familien erweitern: Dolch/Kurz-/Langschwertformen, Hieb-/Stangenwaffen,
+Bogen/Armbrust/Hextech nur mit nativen Munitions-/Sonderregeln, Schilde,
+Rüstungen, Foki/Stäbe/Schmuck. Slots/Anker/Gewicht/Materialrestriktionen.
+[ ] Eigene hochwertige Valcrest-Layer-Assets mit einheitlichen Koordinaten,
+Masken, Farbfamilien, Winkel, transparenten Rändern. Renderer-Keys
+deterministisch; vorhandene Item-Icons als Fallback.
+Abnahme: alle zulässigen Kombinationen rendern ohne Überlappungsartefakte,
+illegalen Slot blockieren, hohe Qualität hat spielerische Bedeutung.
+
+### D. Magische Dekoration – V13 Grundlagen, nächste praktische Etappe
+[x] Berufsgrenze V15: Schmiede nimmt ausschließlich fertige native Juwelen
+(GEMS 16, GEMT 4) entgegen. GEMS, GEMT, gemMerge und native Juwelier-
+Rezepte unverändert. Kein Schliff im Schmied; keine neuen Juwelier-
+Mechaniken im Rahmen dieses Projekts. sockCount/gemFx/GEM_EXT respektieren.
+[ ] Native UI gemIn/gemOut für geschmiedete Instanzen künftig über
+Decoration-Tx; native Kapazität respektieren, feste IT.sockN nicht erhöhen,
+max 4, kein unautorisierter extraSock, Extraktion erhält gem.g/t.
+[~] Native gemFx mit skalarem Faktor an genau EINER Stelle erweitern (V14 geprüfter Patch, Installation offen);
+native Resonanz/Meisterschaft/Cap/Rundung und qualitative Fälle prüfen.
+Q<40 null, Q40–59 halb, Q60+ voll, Materialboni gezielt. Keine qfx-Doppelung.
+[ ] Fassung, Einsetzarbeit, Gravur, Wappen, Ornament mit Qualitäts-/Reinheits-
+Metadaten je Slot. Juwelier-Rang unverändert. Zinn +5pp Bonuserhalt Montage, Gold/Kupfer Fassungsbonus
+korrekt abbilden. Eigenständige, spielbare Minigame-UI für Dekoration (V16 lokale Demo
+vorhanden; native Werkbank und echte Transaktionen offen).
+[ ] Runen: 12 native RUNES sind Zaubermodifikatoren, nicht automatisch
+On-Hit-Passiven. Jede erlaubte Trigger-/Form-/Mana-/Aktions-/Abklingzeit-
+Kombination schriftlich definieren und im Spellcraft-Host ausführen.
+[ ] Fusionsgravur: V13 exakte 144 Profile/IDs/Rollen. Runentitan,
+Q90/95/98/100 -> Rank I/II/III/IV vorläufig, durch permanent erforschten Rang
+gedeckelt, experimentell verboten, Nullzone/unterbrochen/zerbrochen aus.
+Kein automatisches Freischalten/Zaubern, kein zweiter Fusion-Executor.
+Native Auswahl, Cast-Kosten, Ziel, Kernrolle, Rank und Prerequisite prüfen.
+Abnahme: kein doppelter Gem-Effekt, Entsockeln unverändert, alle IDs gegen
+native Kataloge, keine unberechtigte Fusion, in Nullzone keine Fusionswirkung.
+
+### E. Kampf-/Gefährtenintegration
+[ ] Bestehende zentrale Treffer-/Schaden-/Status-/Schutz-/Initiative-
+Funktionen verwenden. Native item technique IDs und Konter-/Bewegungs-
+Spezialattacken, keine zweite Attacke-Engine. Materialeffekte je Ereignis
+einmal, Reihenfolge pre-hit, post-hit, Schadensminderung, Schild, tatsächlicher
+Schaden, Status, Heilung, Tod, Haltbarkeit, passive Procs.
+[ ] Silberanker gegen Geisterwesen korrekt für Treffer und nächsten Zug.
+Obsidian Splitter passive mit exaktem Restdurability, Träger + Umfeld,
+Klinge bricht, keine doppelte Kritfehlschlag-Zerstörung.
+[ ] Mithril Magiespeicher, Sternenerz Ladung, Geister-/Blutstahl Fähigkeiten,
+Nullstahl/Nullzone, Magische Wunde: native Status-Registry, Dauer,
+Dispel, Resistenz, Mana-Mehrkosten, Tooltip, Persistenz.
+[ ] Geistergefährten/Lebensholz-Wächter als native Beschwörung/Unit,
+Eigentum, HP, AI/Pfadfindung, Runden, Reichweite, Tod, Loot, Kampfende,
+Save/Load und Nullzone. Keine frei erfundene Kampf-KI neben vorhandener.
+[ ] Gold-/Resonanzgold-Rucksacksystem über echte mehrzellige Platzierung
+shapeOf/occ, orthogonale Nachbarn, +5% bis +60% Hextech; bestehende
+RC11-Netze/Auren nicht doppelt zählen.
+[ ] Neues/Altes Item ohne material metadata verhält sich wie vorher;
+Renderer und Spielwerte für gebrochene/zerlegte Komponenten synchron.
+Abnahme: deterministische Kampf-Fälle, Multi-Hit, AoE, Geister, Nullzone,
+Runde/Tod, Lagerinventar und bestehende Buffs/Status-Regression.
+
+### F. PixiJS und Händler-Wimmelbilder
+[ ] Pixi v8 als injizierte/offline gebündelte Komponente (kein globaler
+Rendererwechsel), Cache/Destroy/Asset-Hash/Lifecycle, Canvas-Fallback.
+[~] V16 Item-Composite für vier Waffenfamilien deterministisch rendern: Schaft, Klinge, Kopf, Griff,
+Parierstange, Knauf, Materialtextur, Ornament, Rune, Fassung, Stein.
+Renderer skalierbar für Inventar, Werkbank, Händler, Loot, Tooltip.
+[~] V17 Szenenrouter und DOM-Mount vorhanden, Händlerstand als echte interaktive Szenerie: Item-Instanz-UID,
+Klick-/Touch-Hotspots, Kategorien (Waffen, Rüstung, Ressourcen, Gem,
+Hextech), Preisschild, Auswahl, Kauf/Verkauf über native Transaktionen,
+Echtbestand, Such-/Listenfallback, Überlauf, kein künstlicher Bestand.
+[ ] Valcrest-Stil: Pergament/gedämpfte Naturfarben, feine Konturen;
+kein greller generischer Glow. Assets modular und legal/eigenständig.
+Abnahme: Render-Screenshots aller Familien, Zoom/Touch/iPad,
+Memory/Texture-Lifecycle, keine leeren/klickfalschen Waren,
+Offline/Service Worker und native Händlerpreise.
+
+### G. Release, Integration, Freigabe
+[ ] Erst nach A–F inkrementell in isolierten Arbeitsbranch integrieren,
+Feature-Flag standardmäßig aus, nicht im Backup-PR.
+[ ] Native Testabläufe: alte Saves verschiedener Klassen; Handwerk
+Schmied/Juwelier/Runenschreiber; Quest-/Shop-/Order-/Loot-/Recycling;
+Kampf und Echos; Nexus/Discovery; Performance/Save/Offline/iPad.
+[ ] Statistische Balancing-Tests für Q, Erfolg, Preis und Proc-Caps.
+[ ] Admin_dev-only Debug/Test-Menüs gemäß Autorvorgabe.
+[ ] Integration/Asset-Manifest, Changelog, Migration/Notfallrollback,
+Testmatrix mit Status und echter Browserprüfung, Autorentscheidung.
+[ ] Erst mit expliziter Freigabe normalen PR erstellen und mergen/deployen.
+
+## 5. Aktuell wichtigste Risiken und offene Entscheidungen
+- Native Wirtschaft kennt Chargenmetadaten noch nicht; bestehende
+Verkaufs-/Kaufkombinationen können Qualität falsch erhalten. Vor Aktivierung
+alle betroffenen Mutationseingänge lot-aware machen.
+- V12 native rar=0, V13 extraSock nur bei Hostfreigabe; Endrarität,
+Meisterstück, Sockelzahl, Materialspezialbonusse noch abstimmen.
+- V14 gemFx-Patch bereit, tatsächliche Live-Wirkung noch nicht abgenommen; Rune/Fusion-Cast und Status-/Gefährten-Hooks fehlen.
+- V11 Rezept-/Zeit-/EP-/Ausschusswerte sind provisorisch, nicht abgesegnet.
+- V16 deckt Schwert/Axt/Speer/Hammer ab; Schilde, Rüstungen, Foki und
+finales Artwork fehlen. SVGs sind Prototypen. Kein echter Pixi-/Browser-Test.
+- Browser-Binärdatei im Arbeitscontainer fehlt; Node/DOM-/Pixi-Mock-
+Tests sind keine native visuelle oder spielerische Vollabnahme.
+- Keine zusätzlichen parallel laufenden Speichersysteme, keine
+automatische Migration oder überschreibende Branch-Aktion.
+- Keine weiteren irreversiblen Aktionen ohne ausdrückliche Freigabe.
+
+## 6. Referenzdateien in main (prüfen, nicht blind kopieren)
+data/app/01-basis.js: MATS/MP/IT, GEMS/GEMT, RUNES, FUSION, sockCount,
+gemFx, makeItem, autoPlace, tx, Persistenz.
+data/app/02-speicher-dm.js: Save/Flush, Mehrfenster, Wissen.
+data/app/03-fortschritt-welt.js: advMin, RCPX, Nexus, Bibliothek.
+data/app/04a-spellcraft-grundlagen.js: spellcraftPersonalKnown/Rank.
+data/app/04g-fusionszauber.js: native klassische Fusions-Felder.
+data/app/05-orte-darstellung.js: RCP, profHere/profLv/profXP, doCraft.
+data/app/08-oberflaeche.js: sockUI, gemIn, gemOut.
+integration/arcane-research/core/NEXUS_APPROVED_PROFILES.json:
+203 genehmigte Profile (59 Grundkern, 134 Paarfusion, 10 klassische).
+integration/spellcraft/valcrest_spellcraft_work/registry.json,
+fusion_profiles.js, fusion_catalog.js, fusion_engine.js.
+integration/spellcraft/ports/catalog.js, nexus-fusion-policy.js,
+nexus-fusion-requirements.cjs: autoritative Kernrollen, Requirements,
+Ranks und Lernpolitik.
+integration/item-expansion/canonical/Items_Aktuell.json (RC11).
+data/books/bibliotheca-valcrestis/catalog.json (Gilden-Handwerk IV–VI).
+
+## 7. Definition of Done
+Ein lokaler Prototyp gilt nicht als live integriert. Ein Modul ist erst
+abgenommen, wenn es in der echten Valcrest-Version ohne Regression
+funktioniert, seine native Mechanik und Persistenz geprüft sind, seine
+Assets überprüft sind, der Autor offene Entscheidungen bestätigt hat
+und Tests/Commit nachvollziehbar dokumentiert wurden.
+
+## 8. Nächster Schritt ab V18
+Drei originale Schmiedeszenen und tatsächliche Hotspots vorhanden (V18).
+Native Story-Einhängung,
+Werkbank-Transaktionsinstallation sowie Renderer in Inventar,
+Werkbank, Tooltip und Handel mit echten Item-UIDs und Icon-Fallback.
+Rang-/Qualitäts-tooltip, Native-Tests; anschließend weitere Familien und
+Kampf-Hooks. Alle offenen Punkte aus A–G bleiben maßgeblich. V18
+verändert keine produktiven Dateien.
+
+## V19 – Arkane Meisterfassung und Schmelzofen-Rendering
+- V18 vollständig übernommen. Drei Schmiedestufen, zwölf kalibrierte Arbeitsplätze, Produktionskette, Verzierungs- und Juweliergrenze, Material- und Fusionsdaten bleiben bestehen.
+- Meisterfassung: tatsächliche acht Goldnieten als Zielanker; Stahl- und Messing-Dreiflügelschieber über dem Außenring, gegenläufig. Kollisionsprüfung aus Alpha-Masken. Unterschiedliche Mindestschlagkräfte, drei Hämmer beeinflussen drei Wellen, Qualitätsverlust bei gelber/roter Resonanz und Fehlversuchen. Öffnungsfenster für alle Nieten geprüft.
+- Renderer: 11 PNG-Layer plus Glühen, Wellen, dynamische Impulse, Zielmarkierungen. Canvas-Spieltest und injizierbarer PixiJS-8-Adapter. Mobil-Zoom, ruhiger Modus. Meisterfassung über Gildenring-Verzierungsbank im Szenen-Demo erreichbar, freie Prototyp-Navigation ebenfalls vorhanden.
+- Schmelzofen: neues Valcrest-Hintergrundbild, zwei anklickbare Messinstrumente mit grünem Zielfenster, Glut/Funken, Start/Fixieren; Renderer greift auf unveränderte echte Produktionsdemo-Handler zurück. Weitere Produktionsschritte behalten den bisherigen Werkzeug-/Item-Renderer. Kein zweiter Qualitätsalgorithmus.
+- Offline-Hub und Buildskript mit eingebetteten Assets, vier Demos. Lokaler Arbeitsstand, keine Live-Integration, kein PR-Merge. Meisterfassung noch ohne verbindliche Übergabe der Qualität an native Fassungstransaktion; Runen- und Juwelier-APIs bleiben unangetastet. PixiJS- und echter Browser-Laufzeittest ausstehend; Core-, Masken- und DOM-Harness-Tests grün.
+
+## V20 – Ruhige, sequenzielle Meisterfassung
+Pro Werkstück zufälliges, gespeichertes Seed-Muster: feste Schraubenreihenfolge und Hammerzuordnung, vor Start auf lösbaren Resonanzverlauf mit Q>=80 geprüft. Nur der nächste freie Zielpunkt leuchtet statisch. Kupfer, Bronze und Gold: eine Scheibe und farbige Hammerhilfe. Silber/Stahl: zwei Scheiben und farbige Hilfe. Orichalkum/Mithril/Runentitan: zwei Scheiben, weißer Zielring; Schraubensymbol bestimmt Hammer. Material-Tiering ist vorläufiger Balancingvorschlag. Die drei Hammersymbole sind Schlitz (Treibhammer), Kreuz (Planierhammer), Dreieck (Resonanzhammer). Falscher Hammer: −5 Qualität und kein Fortschritt; falsche Reihenfolge wird abgelehnt. Pointer-Touch auf Schrauben, Handy-Zoom, ruhiger Modus. Stabile Glühkreise statt fortlaufenden Blinkens; Wellenimpuls ausschließlich nach tatsächlichem Schlag. Canvas/Pixi nutzen denselben Spielzustand und dieselbe Maskenlogik. 100 Seeds in automatisiertem End-to-End-Test gelöst; Touch-Handler im DOM-Harness getestet. Reale Browser-/Pixi-Laufzeit und native Transaktion bleiben ausstehend.
+
+## V21 – Touch-Temperatur und Resonanz-Zugschlag
+- Schmelztemperatur: rendererunabhängiger Impuls-/Abkühlungskern `forge-temperature.mjs`, 145 ms Mindestabstand der Luftstöße, Ober-/Untergrenze 0–100. Beim Tippen auf den Blasebalg steigt die Geschwindigkeit, ohne Pumpen fällt die Temperatur. Direktes Antippen der Temperaturanzeige fixiert den aktuellen Wert, auch eine Verfehlung zählt. Das unveränderte Produktionsmodul bewertet die beiden Werte; keine zweite Qualitätsformel. Luftzufuhr und weitere Phasen bleiben vorerst unverändert; die normale Schmelzszene verwendet keine Start-/Schlagknöpfe. Assistenzmodus bleibt optional.
+- Meisterfassung: alle drei Hämmer farbig eingefasst; ausschließlich aktiver, freier Zielring in Hammerfarbe; Meisterstufe weiß, Hammerwahl anhand der drei Resonanzen. Keine neuen Schraubensymbole. Ziehen vom Zielpunkt, loslassen; 180 logische Pixel entsprechen 100 %, Startpräzision bis 7 px perfekt, über 35 px daneben. Haltezeit 1,5 s für einfache, 1,3 s für fortgeschrittene und 1,1 s für Meistermaterialien. Abdeckung beim Loslassen erneut geprüft. Prognose für drei Wellen während der Geste. Seed und Materialregeln beibehalten.
+- V21 ist ein lokaler Teststand; Pixi-Adapter aktualisiert, aber nicht mit Valcrest-Live-Host verifiziert. Weitere unterschiedliche Schmelzphasen separat abstimmen.
+
+## V22 – Einzelansicht und Fehlhammer
+- Eine einzige große, mobile Canvas-Szene (800×1000 logische Pixel): drei Wellen oben, drei farbige Hammer-Sprites direkt darunter, die drehende Fassung darunter. Keine Wiederholung von Werkzeugen/Wellen, kein Zoom-Doppelbild, keine Regler. Der Pixi-Adapter verwendet dieselbe neue Anordnung.
+- Ein mit ausreichender Kraft auf den richtigen freien Haltepunkt ausgeführter Schlag zählt auch mit falschem Hammer. Resonanzwirkung bleibt erhalten; zusätzlicher Qualitätsabzug 5 Punkte (plus ggf. Resonanz-/Präzisionsabzug). Zu schwache, ungenaue, überlange oder verdeckte Schläge bleiben Fehlversuche ohne Fortschritt.
+- Farbige Ringe: feste gesteuerte Hammerzuordnung. Weiße Meisterringe: bester Hammer anhand aktueller Resonanzen und gezogener Stärke (rote Wellen vor gelben, dann Gesamtabstand zu 50 % minimieren; Gleichstand akzeptiert). Musterreihenfolge bleibt seed-fest. Keine zufällige unsichtbare Antwort.
+- 100 Muster erfolgreich lösbar; Test für Fehlhammerfortschritt und Einzelflächen-Touch bei 50 % Anzeigeskalierung. Kein nativer Pixi-/Gerätetest.
+
+## V23 – Dekorativer Werkbank-Hintergrund
+- Ursprüngliche Holz-/Messingoptik rund um die Drehscheiben wiederhergestellt: Zahnradrelief, gravierte magische Ornamente und metallischer Außenring. Wiederverwendung des vorhandenen Board-Assets (statischer Ausschnitt), reproduzierbar mit `resonance/build-inlay.mjs`.
+- Neue nicht-interaktive Renderlage `workbench_inlay` (z=0); die beweglichen Sprites, Drehmasken, Hammer-Hitboxen, acht Haltepunkte, Qualität, Zeit und Touch-Zugmechanik bleiben exakt unverändert. Funktioniert im Canvas-Renderer und als zusätzliche Texturlage im Pixi-Adapter. Kein Live-Patch.
+
+## V24 – Runenschreiben als magischer Schreibfluss
+- Vier Glyphenfamilien entsprechen den 24 vorhandenen Rune-Overlay-Varianten (je sechs Positionen): gekreuzte Linien, Raute, Zickzack und Kreuz. Abhängig von Material und festem Auftragsseed variiert Tempo/Toleranz; Vorlage ist im Spiel sichtbar, aktiven Strich startet man am leuchtenden Funken. Finger kontinuierlich mitführen und am Ende lösen; goldene Spur bei genauer Führung, rotkupfern bei Abweichung. Mehrstrichformen werden in Reihenfolge graviert. Kein Schlagknopf/Regler im Touchmodus.
+- `rune-writing.mjs`: deterministischer, rendererunabhängiger Challenge- und Replay-Score. 40-ms-Abtastung, positions- und zeitabhängige Qualität, Zeitlimit, fehlende/zu weit auseinanderliegende Samples zählen nicht. `rune-writing-view.mjs`: Canvas-Touch-Eingabe mit Pointer Capture und Animation; keine parallele Geräteansicht. Die Waffe/Setup werden während der Gravur ausgeblendet und danach wieder angezeigt.
+- `planRune` prüft die tatsächliche Spur mit Material und Variante und nutzt weiter die bestehende Bauteilqualitätsgrenze, Runentitan-Regel und Tintenverbrauch. Optionaler Host-Schalter `requireRuneTrace`; alte Traces und Tastaturassistenz bleiben für Kompatibilität, Host muss bei späterer Integration den Schalter setzen. Neue Fusionen und andere Verzierungsphasen bleiben unverändert. Kein Live-Patch; Pixi-Adapter für das neue Runenschreiben noch nicht erstellt (Canvas-Prototyp).
+- Tests: 72 Varianten/Material-Kombinationen, frühes Loslassen, Stillstand, Replays, Planner, mobile Touch-Koordinaten und bestehende Produktions-/Verzierungstests.
+
+## V25 – Einsteiger ohne Drehplatte, Meister-Funken
+- Kupfer/Bronze: 0 bewegliche Abdeckscheiben, stets freie Schrauben, farbige Hammerhilfe, Haltezeit 1,8 s. Gold: 1 Scheibe; bisherige weitere Materialstufen unverändert.
+- Weißer Zielring: bei Freigabe des nächsten Haltepunkts funkelt die zum passenden Hammer gehörende Welle für 850 ms (Hammer-Rahmenfarbe, kurze Sternfunken). Bei erneuter Freigabe nach Verdeckung wiederholt sich der Hinweis; keine Daueranimation oder Wiederholung durch Hammerwechsel. Nur Meistermodus. Canvas und Pixi verwenden denselben rein visuellen Hinweiszustand.
+- Empfehlung und Fehlhammerbewertung verwenden dieselbe Resonanzbewertung bei erforderlicher Mindestschlagkraft. Dadurch bleibt die kurz gezeigte Hammerwahl trotz Zugstärkenänderung korrekt; tatsächliche Resonanzänderung/Qualitätsabzüge richten sich weiter nach der ausgeführten Schlagstärke. Gleichwertige Hammerwahl wird akzeptiert.
+- Tests: alle Einsteigerpunkte offen, keine Hinweise bei farbigen Zielringen, einmaliger Impuls, Ablauf, erneute Freigabe und 100 lösbare Muster. Gerätetest/Pixi-Laufzeit noch offen. Keine Live-Integration.
+
+## V26 – Guss repariert und Bestandsprüfung
+- Die Schmelzansicht verwendete bisher für Guss weiterhin zwei generische Messinstrumente; der Tiegel war nicht bedienbar. V26 besitzt einen eigenen interaktiven Gussbereich (in vorhandener Ofengrafik, funktionale Canvas-Vektorillustration).
+- Tiegel antippen, nach unten ziehen zur Dosierung des Gussflusses, halten zum Füllen, im grünen Zielbereich loslassen. Die tatsächliche mittlere Gussrate und der Füllstand fließen als x/y in die unveränderte Produktionsbewertung ein. Zielanzeige für beide Werte; 18s Zeitgrenze, 100 % Überlaufgrenze. Abbruch der Pointer-Geste setzt nur diesen Gussversuch zurück. Bestehende Assistenz-Timing-Fallbacks bleiben.
+- Separates lokales Übungsziel „Guss direkt üben“ überspringt ausschließlich im Offline-Prototyp die beiden Erwärmungsrunden. Kein nativer Shortcut oder Materialverbrauch.
+- 169 Durchfluss-/Füllstand-Kombinationen und durchgängiger Canvas-Touch-Test (Start, Erhitzen zweimal, Gießen zweimal, Abkühlen zweimal, fertige Bronze sowie Abbruch und Übungsstart) bestanden. Keine echte Geräte-/Pixi-Laufzeitprüfung.
+
+### Minispiel-Bestandsaufnahme (V26)
+| Arbeitsschritt | Aktueller Offline-Stand | Weiterer Bedarf |
+|---|---|---|
+| Schmelztemperatur | Eigenes Blasebalg-Impulsspiel | Native Einbindung, weitere Material-/Phasenrouten |
+| Schmelz-Luftzufuhr | Generischer Timing-Zeiger | Eigenes Spiel gestalten |
+| Gießen | Eigener Touch-Zug / Füllstand V26 | Gussformen/Materialabhängigkeit, hochwertige Sprites, native Replay-Validierung |
+| Abkühlen/Härten/Anlassen | Zwei Timing-Zeiger | Eigenständige Abschreck-/Anlassmechanik und Medien |
+| Schmieden am Amboss | Timing-Prototyp (Treffpunkt/Kraft) | Echtes Hammer-/Formspiel |
+| Holz-/Lederformgebung | Timing-Prototyp | Eigenständiges Zieh-/Formspiel |
+| Magische Bindung (Lebensholz) | Prozessregel und Timing | Eigene Mechanik + Szene |
+| Feinschliff/Polieren | Timing-Prototyp | Eigene Mechanik |
+| Montage | Timing-Prototyp; echte Teileverwaltung | Visuelles Einpassen/Verbinden |
+| Fassung/Resonanz | Eigenes Meister-Minispiel V25 mit 0–2 Scheiben, 3 Wellen/Hämmern | Native Verbindung zur Fassungs-Transaktion; einfache Fassung in Dekorationsdemo noch 3 Zielpunkte |
+| Juwel einsetzen | 3-Zielpunkte-Interaktion; fertige native Juwelen | Eigenes Einsetzspiel; Schliff verbleibt beim Juwelier |
+| Rune gravieren | Eigenes Schreibfluss-Spiel V24 | Pixi-Adapter / native Replay-Validierung |
+| Ornament | 3-Zielpunkte-Interaktion | Eigenes Verzierungs-/Gravierspiel |
+| Runenfusion | Katalog, Besitz-/Rang-/Qualitätsprüfung | Eigene Fusionsinteraktion und nativer Spellcraft-Hook |
+
+Produktionssystem, Chargen und 16 Entwurfsrezepte, Werkstoff-/Qualitätsregeln, 4 Waffenfamilien, Layer-System und 3 Schmiedeszenen existieren. Nicht alle Waffen-/Rüstungsfamilien, Schadens-/Kampf-Hooks, Lehrer/Bücher, Händler-Wimmelbilder oder Spielstandmigration sind integriert; alles weiterhin ein lokales Paket.
+
+## V27 – Ofen und Guss als große, perspektivische Szenen
+- Eigenständige hochwertige Ofen- und Gusswerkbankbilder (WebP, 1536 × 1024), perspektivisch eingebauter Holzbälge-Blasebalg und eingehängter Kessel; beweglicher transparenter Tiegel als eigenes PNG. Blasebalg bleibt Teil des Hintergrunds, Druckfeedback durch Leuchtimpuls; mechanische Kompressionsanimation noch offen.
+- Ein gemeinsamer logischer 1000 × 1000 Canvas: Szene nimmt die oberen 667 Einheiten ein, beide Instrumente liegen darunter und erstrecken sich nahezu über die volle Breite. Touch-Hotspots aus derselben Layoutdefinition, auch bei mobiler Skalierung.
+- Temperaturphase: Blasebalg auf dem Bild antippen, Temperatur in den grünen Zielbereich bringen, dann direkt die gesamte aktive Temperaturanzeige antippen. Im Ziel: grün leuchtende Umrandung und „JETZT HIER TIPPEN“. Zweite Anzeige wartet bis zur Fixierung, anschließend analog antippen. Außerhalb des Zielbereichs bleibt Fixieren möglich, aber der bestehende Qualitätsscore bewertet die Abweichung.
+- Guss: Tiegel ziehen und halten, sobald Durchfluss und Füllstand stimmen loslassen. Tiegelrotation, Gussstrahl und perspektivische Füllfläche sind gerendert; der Produktionsscore bleibt unverändert.
+- Lokale Offline-Vorschau, Canvas- und Produktions-Regressionstests. Native Geräte-/Pixi-Laufzeit und Integration ins Geschichtsfenster weiterhin offen; keine Live-Änderung.
+
+## V28 – aktive Wärmebehandlung und handwerkliche Produktionsspiele
+### Erhitzen / Lüften
+- Temperatur speichert den während der Runde erreichten Maximalwert. Oberhalb der oberen grünen Grenze entsteht ein irreversibler Abzug von 0,8 Q-Punkten je normiertem Überschreitungspunkt (aufgerundet, max. 35 je Runde); selbst späteres Abkühlen entfernt den Abzug nicht. Anzeige rot und Überhitzungshinweis. Temperatur weiter direkt über die Messanzeige fixieren.
+- Statt des bisherigen zweiten Zufallszeigers: echtes Drehventil auf der Ofenszene; antippen öffnet die große Interaktion. Finger kreisförmig im Uhrzeigersinn führen. Gegenrichtung kann die bereits erzielte Öffnung nicht reduzieren und wiederholtes Hin-und-her-Drehen erweitert die Öffnung nicht. Maximal eine Umdrehung; pro Versuch zufällig unveränderlicher Durchlassfaktor 0,80–1,28, tatsächliche Luftmenge 0–100. Messanzeige unten antippen fixiert. Abweichung vom grünen Fenster vermindert ausschließlich Haltbarkeit (0,65 Punkte je Abweichungspunkt, aufgerundet, maximal 35 je Runde).
+- Dünne goldene Silhouettenkontur an Blasebalg und Ventil, kein großer Zielkreis am Blasebalg. Mechanische Blasebalganimation bleibt offen.
+- Haltbarkeit separat von Verarbeitung/Reinheit/Bonusfaktor. Verluste innerhalb eines Auftrags addieren; mindestens 25 % des eingehenden Faktors je Auftrag, anschließend Faktor über Chargen, Teile und fertigen Gegenstand (Minimum der Bauteile). Alte Datensätze ohne Faktor bleiben 100 %. Beispiel: zwei Luftfehler à 20 Punkte ergeben 60 % der Basis-Haltbarkeit. craftedMaxDurability übersetzt Faktor auf einen kanonischen Basis-Maximalwert; tatsächliche native Anwendung und Host-verifiziertes Gestenreplay noch offen.
+
+### Abschrecken
+- Eigene gerenderte Szene mit Tauchbad, fünf wählbaren Medien. Werkstoffabhängiges Medium und zufälliges festes Tempo-Ziel innerhalb materialspezifischer Profile; siehe COOLING_KNOWLEDGE_V28.md. Keine echten metallurgischen Rezepte. Zusätzliche Übungswahl Bronze, Stahl, Mithril, Runentitan und Phönixstahl. Medium vor dem ersten Eintauchen wählbar, danach fest. Kein Juwelier-Eingriff.
+- Werkstück greifen, nach unten ziehen und halten. Je tiefer, desto schneller. Hochziehen reduziert Tempo; Finger loslassen hebt Werkstück an; die Abkühlrunde endet automatisch bei 12 % Restwärme oder nach 24 Sekunden. Fehler werden über die ganze Zeit integriert, zu schnelle und zu langsame Abschnitte heben sich nicht auf. Falsche Flüssigkeit und unvollständiges Abkühlen kosten Qualität und Haltbarkeit.
+- Katalog ist vorgeschlagen, Buch-/Lehrertexte und native Medienbestände müssen später mit Valcrest abgeglichen/freigeschaltet werden.
+
+### Weitere Handarbeit – originäre Gesten statt zweiter Timing-Zeiger
+- Amboss: leuchtenden Zielpunkt am Rohling antippen, nach oben ziehen für Kraft, innerhalb 2,2 s loslassen. Positionsfehler, Schlagstärke und Zeit zählen. Vier Schläge je Schmiederunde.
+- Formgebung: Holz-/Lederkontur in richtiger Reihenfolge mit dem Finger nachfahren, wechselnde gekrümmte Pfade, Präzision und Abdeckung. Drei Züge.
+- Feinschliff: acht abrasive Zonen auf der Schneide; jede braucht einen Hin- und Rückzug. Überhöhte Geschwindigkeit zählt nicht; unpolierte Stellen mindern Qualität. Zwei Durchgänge.
+- Montage: aus reservierten Bauteilen die aktive Komponente (bei Langschwert Parierstange, Griff, Knauf) in die goldene Zielkontur ziehen und loslassen. Echte SVG-Teile aus Layerkatalog, vereinfachter sichtbarer Rohling, Sitzgenauigkeit. Drei Verbindungen.
+- Magische Bindung: lebendes Holz, Funken im Kreis mit gleichmäßigem Tempo zur Zielspur führen; wechselnde Richtung, Zeit und Präzision. Drei Durchgänge; eigene lokale Übung.
+- Alle fünf Handarbeitsaufgaben gehen über forge-handwork.mjs (Logik) und forge-handwork-view.mjs (Canvas). Art: Ofen/Tiegel aus V27, neue Quench-, Amboss- und Werkbankbilder. Materialstufen verschärfen Toleranzen; prototypische Overlays auf gemalten Szenen, nicht finale Spriteanimationen.
+- Alle Produktionsphasen jetzt mit eigener manueller Interaktion im lokalen Hub. Fertige Meisterfassung und Runenschreiben unangetastet. Bestehende einfache Juwel-Einsetzung/Ornamente/Runenfusion bleiben noch separat zu verbessern: bewegliche Fassungslaschen für fertige Juwelen (keine Herstellung), kontrollierte Gravur/Verzierung nach vorgegebenen Bahnen und zwei Resonanzfrequenzen aus validierten echten Fusionskernen synchronisieren. Keine neue Fusionstabelle erfinden.
+- Native Host nimmt keine vom Spieler gemeldeten thermischen oder Handarbeits-Scoringwerte an. Replay/Validierung ist vor der echten Integration erforderlich; optionale alte Präzisionsassistenz im lokalen Hub bleibt als Übungsmodus nutzbar.
+- Teststand: vollständige Node-Regressionen, reine Simulation, mobiles 400px-Koordinatenmodell und echtes NAPI-Raster mit den tatsächlichen Ereignishandlern; echte Chromium-Tests sind mitgeliefert, aber Laufzeit hier nicht ausführbar (Chromium-Programm fehlt). Native Geräte-/Pixi-/Live-Integration offen.
+
+## V29 – Ventil, adaptive Abkühlkurve, geordnete Politur und Reaktionsschmieden
+- Umstellung Hitzeprozess: zuerst Ventil wählen, im Uhrzeigersinn öffnen und Luftzufuhr oben fixieren; erst dann Blasebalg/Temperatur unten. Ein vorheriger Pumpversuch hat keinen Effekt. Gesperrte Werte bleiben fixiert. Der ursprüngliche Produktionsvertrag x=Temperatur/y=Luftmenge bleibt unverändert. V28-Haltbarkeits-/Überhitzungsregeln bleiben aktiv.
+- Eigenes gerendertes Messingventil mit transparentem Hintergrund (forge_valve_v29.png). Drehung um festen Mittelpunkt, sowohl kleines Ventil an der Ofenleitung als auch große Detailansicht; kein gerendertes Ventil fest in den Hintergrund eingebrannt.
+- Materialabhängige Schwierigkeiten 0–3 in forge-difficulty.mjs; anfängliche/letzte Kühlung abhängig von Runde und verbleibender Hitze: Bronze stabil, Eisen/Stahl leicht verschiebend, Mithril etc. stärker, Adamantit/Runentitan/Phönixstahl sehr stark. Ungerade Runden schnell nach langsam, gerade umgekehrt. Bei schwierigeren Stoffen schrumpft Toleranz mit Fortschritt. Die grüne Anzeige und Bewertung nutzen dasselbe Modell, kleine Integrationsschritte; korrekte Geschwindigkeit bleibt physisch erreichbar im Spielmodell.
+- Falsches Kühlmittel erzeugt ab Eintauchen eine sichtbare und mechanische Störung: Wasser Dampfstöße, Öl Schaum/Wärmestau, Mondwasser Frostkruste, Mana Manaschwankungen, Alchemistenbad ätzende Blasen. Individuelle pulsierende Geschwindigkeitsfaktoren, zusätzliche Fehler während der Reaktion und dauerhafte Qualität-/Haltbarkeitsverluste. Alles fiktive abstrakte Spielwerte.
+- Polieren: vollständig leerer, gerenderter Werkbankhintergrund (forge_polish_v29.webp), ohne feste Klinge. 92 eigene hochauflösende transparente Renderlayer aus dem vorhandenen Bauteilkatalog; anhand der Alpha-Maske vermessene Positionen. Aktueller Slot/Shape bestimmt Bild, Maßstab, Ausrichtung, Polierzonen; keine doppelte Bauteil-Mutation. 3–5 Zonen, einfache Reihenfolge links/rechts (bei Stufe 1 auch hoch/runter), bei schweren Materialien deterministisch gemischt, Richtungspfeile/Startpunkte und rechts-/linksdrehende Kreiszüge. Nur aktiver, nummerierter Bereich zählt; falsche Starts oder unvollständiges Loslassen kosten Qualität; Wiederholung bis Zeitgrenze. Mehrere getrennte Fingerzüge pro Runde. Prüfsumme über Verlauf wird lokal ausgewertet; native Replayvalidierung weiter ausstehend.
+- Schmieden: Hammer wird nicht über Zielpunkte bewegt, leuchtende Zielpunkte erscheinen auf Rohling. Erst Amboss antippen, dann vier Treffer; zeitversetzte Anzeige, je Material 3600/2400/1500/1050 ms Reaktionszeit. Auf Stufe 2–3 jeder zweite Treffer geladen (violetter Doppelring mit eigenem Diamant-Aufladesymbol). Finger auf Punkt halten, Ring erreicht grünes Zeitfenster, lösen. Falscher, verspäteter, zu kurz/zu lang geladener oder verpasster Treffer mindert Score; Halten außerhalb des Punktes hilft nicht. Native Valcrest-Zauberaufladegrafik war in diesem Paket nicht verfügbar; verwendetes Symbol ist ein neuer Vorschlag. Kein PR/Merge.
+- Direkte Übungen für alle Produktionsphasen; Materialwahl (Bronze, Stahl, Mithril, Runentitan, Phönixstahl, Adamantit) und Polierbauteil (Klinge, Parierstange, Griff, Knauf) im lokalen Test.
+- Tests: 368 Shape/Difficulty-Polierkombinationen (92×4), beide Kreisrichtungen, verpasste und geladene Schläge, Ventil-Reihenfolge, Kühlkurven und falsche Medien. Raster- und Pointer-Harness bei 400px, alle vorhandenen Regressionen. Tatsächlicher Mobilbrowser/Pixi-Laufzeit und natives Ergebnisreplay weiterhin offen. Die hochaufgelösten Itemlayer sind Renderderivate der bestehenden modularen Grafik, keine neuen finalen photorealistischen Einzelteilillustrationen.
+
+## V30 – Präzisionslupe beim Runenschreiben
+- Live-Lupe mit tatsächlicher vergrößerter Rune, gelb/roter Bewegungsspur, cyanfarbenem Funken und feinem Fadenkreuz genau auf der registrierten Fingerspitze. Kein Zusatzfinger, keine Buttons. Sichtbar während einer aktiven Spur; beim Lösen/Abbruch verschwindet sie.
+- Messingrahmen, grüne bzw. kupferrote Rückmeldung anhand derselben Toleranz wie in V29. 1,1–2,5-fache Vergrößerung; starke Abweichung außerhalb des Sichtfelds zeigt einen cyanfarbenen Richtungspfeil. Automatische freie Ecke, mit Hysterese zur Vermeidung unnötiger Positionssprünge.
+- Renderer zeichnet denselben Rune-Field-Layer zweimal (einmal normal, einmal mit kreisförmiger Maske und Transformation). Die reine Funktion runeLoupeLayout kann auch von einem Pixi-Adapter benutzt werden. Keine Änderung an Trace-Vertrag, Materialschwierigkeit, Zeitlimit, Bewertungslogik, Rune-Fusionskernen oder Juweliergrenzen.
+- Test: 605 Geometrie-Fälle plus 400px-Pointer-Harness (richtiger/falscher Pfad, Abschluss und Cleanup); NAPI-Raster zeigt tatsächlich gerendertes Spiel. Native Touch-Geräte und Pixi-Adapter bleiben zur späteren Integration zu prüfen. Kein PR oder Merge.
+
+## V31 – Runenschreiber-Beruf und magische Schreibwerkbank
+- Getrenntes, ausschließlich serverseitig vertrauenswürdiges Berufsprofil (0–5) und individuell erlernte Buchzeichen. Stufe 0 kennt anfangs kein Zeichen. Jedes gelesene Runenbuch gewährt genau sein registriertes Funktionszeichen, auch oberhalb der eigenen Berufsstufe; keine weiteren Vorteile oder Zauber/Kerne werden damit erlernt. Lehrplan als Vorschlag in rune-scribe.mjs: I Echo/Bindung, II Weite/Stille, III Spaltung/Kette/Verzögerung, IV Umkehr/Siphon/Resonanz, V Blutzoll/Überladung. 24 bestehende optische Varianten bleiben reine Darstellungsvarianten; individuelle finale Rune-Symbolgrafiken stehen noch aus.
+- II +15 % Zeit pro Strich; III Präzisionslupe und Live-Fehlerrückmeldung; IV +20 % relative Präzisionstoleranz; V nachträgliche Autokorrektur bei Rohqualität >=55, jedem Strich >=55 und mindestens 85 % der Strichdauer. 40 % des Fehlbetrags bis 100 %, höchstens +10 Prozentpunkte, niemals bei übersprungenen/zu schlechten Strichen; finale Qualität bleibt durch Bauteilqualität gedeckelt. Alle Vorteile kumulativ. Kein Beruf = normaler Funke und neutrale Spur ohne Lupe, farbigen Fehlerhinweis oder Korrektur.
+- Native Host übernimmt Profil ausschließlich aus getState()/runeScribe-Adapter, nie aus Request. Normales Runenzeichnen braucht echtes Replay; die alte Drei-Punkte-Übung ist nur noch in ausdrücklich markierten Legacy-Testfixtures erlaubt, nicht im normalen Demo- oder Hostpfad. Separate Freischaltung von echten Fusionskernen unverändert. learnRuneFromBook erwartet vertrauenswürdige Buchregistrierung/Lesenachweis; echte Buch- und Berufs-IDs, Persistenz und EP-Verknüpfung müssen bei Integration gemappt werden, kein erfundener nativer API-Vertrag.
+- Neue leere hochauflösende Schiefertafel aus Bildrender (rune_slate_v31.webp), Dunkelholz-/Messingrahmen. Alle Glyphen, Spuren, rotierende/pulsierende Funkenpartikel, Lupeninhalt und Abschlusswelle sind dynamische Canvas-Layer; Meisterkorrektur glättet den sichtbaren Strich und hat violette Partikelwelle. Keine dauerhaft eingebrannten Ziele. Effekte ändern nicht die Replay-Bewertung.
+- Offline-Demo: Testprofil wählbar, einzelne Buchfreischaltungen ausdrücklich simuliert; Start gesperrt wenn keine Rune bekannt, keine Tastatur-/Reglerumgehung der Rune. Keine Änderung des Juwelierberufs. Native Integration und Mobilgerät/Pixi-Rendering weiter offen; kein Push/PR/Merge.
+
+## V32 – Qualitätabhängiges Runenfeuer
+- Bei Abschluss entzündet sich die tatsächlich nachgezogene (ggf. meisterkorrigierte) Linie entlang des gesamten Pfads. 380 ms Zündung, dann flackernde Flammen und aufsteigende Partikel; 1,85 s Ergebniszeit. Kein statisches Feuerbild oder neue Symbole. Eigene wiederverwendbare reine Effektparameter in rune-fire.mjs und Canvas-Adapter; Pixi-Migration kann dieselben Parameter und Pfadpunkte übernehmen.
+- 0–19: Fehlschlag, schwache Glut statt Feuer; 20–39 rotorange; 40–59 bernstein; 60–79 türkis; 80–94 violett; 95–100 goldweiß. Helligkeit, Leuchthof und Flammenhöhe steigen kontinuierlich über alle 101 Qualitätswerte. Diese Farbstufen sind ein visueller Vorschlag, keine neue Seltenheitsmechanik.
+- Die Anzeige basiert auf finalRuneQuality, also derselben durch Bauteilqualität und ggf. Runentitanbonus begrenzten Endqualität wie das Item. Keine Änderung der eigentlichen Handwerkswertung, Buchfreischaltungen oder Berufsvorteile. Replay-Auswertung bleibt unabhängig vom visuellen Effekt.
+- Neu: PNG-Vergleich und GIF des tatsächlichen Renderers unter previews/. Vollständiges Paket mit allen 281 Spielassets und Quellen. Reine Effekt- und Pfadtests, bestehende Rune-/Touch-/Produktionsregressionen.
+- Auf Wunsch in bestehenden Backup-Branch backup/schmiedesystem (Draft-PR #553) sichern; keine Änderungen an main, kein Merge/Deploy. Native Anbindung weiterhin offen.
+
+## V33 – Rote Verzierungswerkbank und Metallblechgravur
+- Direkter HTML-Spieltest startet nach dem Laden unmittelbar im Goldblech-Gravierspiel, ohne Auswahlmaske/iframe. Abbrechen öffnet die Werkzeuge und Variantenauswahl; übrige Verzierungsaufgaben und Runenschreiben bleiben zugänglich. Im Hub und regulären Modul übernimmt die neue Gravur den bisherigen Ornament-Dreipunktmodus.
+- Bestehendes gerendertes rotes Werkbankbild forge_workbench_v28.webp; neues separates transparentes Goldblech ornament_plate_v33.png. Andere Metalle nutzen per Canvas Filter gefärbtes Blech; alle Striche und Funken sind dynamisch. Keine vorgerenderte Gravur auf der Platte.
+- 20 benannte geometrische Ornamentmuster, 4 Formfamilien (Wellen, Blätter, Rauten, Ringe), je mehrere geordnete Striche. Ein aktiver goldener Start-/Folgepunkt, echter Touchpfad, erfasste Spur mit Gravurnut, 12 s je Strich, materialspezifische Toleranz. Keine Rune/kein magischer Berufsbonus für weltliche Ornamente. Geordnete Abdeckung und Präzision bestimmen Qualität, gedeckelt durch Werkstück und Material. Vorzeitiges Lösen zählt als unvollständig; kein automatisches Nachzeichnen.
+- Ornamentmuster und 20 überarbeitete SVG-Overlays nutzen dieselbe Pfadquelle, bestehende Anker und Asset-IDs bleiben erhalten. Die Variante wird somit nach Abschluss an der verwendeten Waffe dargestellt. Test: 2320 Raster-Kombinationen mit 100 % Überdeckung; 80 reine Muster/Material-Tests und Touch-Harness.
+- planOrnament verlangt Ornament-Replay; nativer Transaktionsadapter akzeptiert ornamentTrace, alte Punktprüfung nur in explizit markierten Legacy-Testfixtures. Keine freie Qualitätseingabe, keine Änderung der bisherigen Materialkosten. UI-Render nutzt gleiche Endqualitätsgrenze.
+- Edelstein-Einsetzen und einfache Fassung verbleiben als alte Übung, Resonanz-Meisterfassung bleibt getrennt, Runenschreiben V32 unverändert. Nächster Schritt: separate Einsetz-/Fassungsmechanik auf roter Werkbank, danach Fusion. Native Valcrest-/Pixi-/Mobilgeräteprüfung weiterhin offen. Kein Merge oder Live-Deployment.
+
+## V34 – Edelstein-Einfassung auf der roten Werkbank (01.01.2027)
+
+- Die Edelsteine stammen aus dem bestehenden Juwelier- und Inventarsystem. Kein Schleifen, Fusionieren oder Erzeugen im Schmiedemodul.
+- Drei Touch-Phasen: fertigen Stein in die tatsächliche Fassung ziehen, durch Bewegung am Außenring ausrichten (goldene und grüne Orientierungspunkte), Krallen der Reihenfolge nach durch kurzes Halten und Loslassen im grünen Druckfenster schließen.
+- Native Ränge 1–4: 3/4/6/8 Krallen. Ab Rang 2 fest geseedete Reihenfolge, ab Rang 3 individuelle Druckdauer, Rang 4 bewegte Fassung (Position während Druckgeste fixiert). Stahl/Mithril/Runentitan engeres Druckfenster. Platzierungs- und Winkelgrenzen ebenfalls rangabhängig.
+- Falsche Reihenfolge, verfehlte Platzierung, falsche Ausrichtung und zu wenig/zu viel Druck verringern die Qualität. Starker Überdruck verursacht Haarrissanzeige und kann den Versuch beenden; bei misslungener Einfassung bleibt der native Juwelengegenstand unverändert erhalten. Dauerhafte Beschädigung des Juwelenrangs ist **nicht** implementiert, da dies eine separate native Inventarregel benötigt.
+- gem-inlay.mjs: deterministische Challenge, Replay der Rohaktionen (Koordinaten, Zeit, Drehpfad, Druckdauer), terminale Zustände, Qualität. Kein vom Client übermittelter Qualitätsscore. gem-inlay-view.mjs: reine Canvas-Ansicht (Pointer Events, dynamische separate Krallen und farbige Stein-Facetten), gerenderte Goldfassung in assets/scenes/gem_mount_v34.png und bestehende rote Werkbank. Keine Pixi-Abhängigkeit; bestehende Layer-/Pixi-Gegenstandsdarstellung bleibt.
+- forge-decoration.mjs: planGem prüft den Replay und begrenzt Installationsqualität durch Bauteil-/Fassungsqualität; native Juwelen-ID und -Rang erhalten, existing gemEffectFactor unverändert. forge-decoration-host.mjs: gemTrace im transaktionalen Payload. Legacy-Punktspiel ausschließlich über explizites legacyGemPreview-Flag für frühere Testfixtures, nicht Standard.
+- Direkter HTML-Spieltest: vorbereitete Übungsfassung, keine Änderung an realem Inventar. Andere Arbeiten weiterhin über Schnellzugriff und Auswahl erreichbar. Vollständiger Schmiede-Spieltest verwendet normale Fassungs-/Juwelenauswahl.
+- Prüfungen: gem-inlay-test.mjs, build-v34-gem-proof.mjs, DOM- und Standalone-Harness; echter Touch-Browsertest gem-inlay-browser-test.cjs. Live-Integration/Deployment/Git-Backup weiterhin separat; keine automatische Migration oder Freischaltung.
+- V34 Prüfstand: gesamtes npm test erfolgreich; tatsächlicher Canvas-Rastertest mit 390 px Touch-Koordinaten erfolgreich. Browser-Start in dieser Umgebung nicht möglich (Chromium-Binärdatei fehlt); CDP-Test liegt zur Ausführung in einer geeigneten Umgebung bei.
+
+## V35 – freier Teilebau, echte Montage, Materialatlanten und Perspektiv-Juwelen (01.01.2027)
+
+### Fertigung und Montage
+- Kein Montagespiel mehr in der Fertigungskette. Montagebank ist eine Teileauswahl: für Schwert Klinge/Parierstange/Griff/Knauf; Axt, Speer, Hammer haben ihre eigenen Slots. Nur tatsächliche, vorhandene und kompatible Teilinstanzen wählbar. Ausgewählte IDs atomar verbrauchen; keine neue Qualitätsprüfung, keine heimliche Nachfertigung. Live-Vorschau = dieselbe Statistikfunktion wie Commit. Ausgewählte Teilqualität bleibt unverändert.
+- Pro Charakter und exakt `part:family:slot:variant:material` wird in `S.forge.mastery` der beste erfolgreich erreichte effektive Q-Wert und die zugehörige Haltbarkeit gespeichert. Nur manuelle Fertigung kann den Rekord erhöhen. Schwächere Wiederholung senkt Rekord nicht. Keine Freischaltung anderer Materialien/Formen/Slots. Bestehende alte diceUnlocked-Flags enthalten keine Rekordqualität und werden nicht als solche migriert; alte vorhandene Teile sind weiter montierbar.
+- Nachfertigung: registrierte Rezeptrohstoffe exakt reservieren, native W20-Probe. SG = 8 + Materialschwierigkeit×2 + floor(Bestqualität/20) (Balanceentwurf), nat.20 Erfolg, nat.1 Misserfolg. Native Bonusberechnung aus Beruf, effektivem Berufs-Attribut, Meister und Vermächtnis. Erfolg erzeugt exakt den erreichten Q-Wert, begrenzt durch neue Chargengüte/Reinheit/Haltbarkeit; bessere Materialien erhöhen ihn nicht. Misserfolg verliert wie native doCraft ceil(Hälfte) pro Rohstoff, Rest zurück in genau die Lose. Kein neuer Rekord durch Probe. Refining-Dice unverändert.
+- Werkstatt UI: Werkbank-Hotspot direkt zu passender Ansicht, freie Auswahl von Familie, Teil, Form, Material; Rekordliste, Minispiel bzw. Probe, Montageauswahl mit gerenderter Live-Waffe; lokaler expliziter Übungsbestand simuliert bereits erfolgreiche Fertigungen ohne echten Spielstand.
+- Qualitäts-/Gewichtsstatistik in forge-assembly.mjs: gewichtete Qualität über Teile, schwächstes Haltbarkeitsglied (Obsidian-Klinge natürliche Halbierung), native Grundwürfel aus IT, bestätigte Materialschadensregeln in DESIGN. Gewichtsindex und Slotgewichtung sind neue vorläufige Werte, Initiative/Anforderung aus dokumentierten Materialregeln. Formen bleiben geometrische/visuelle Varianten; keine frei erfundenen Form-DPS-Werte.
+
+### Render
+- 27 Materialtexturen in 3 generierten 3×3-Quellatlanten, daraus anhand existierender Teil-Silhouetten/Anker **1844** erlaubte Form/Material-Kombinationen in **252** 3×3-WebP-Atlanten à 768×1536. Zinn nur Legierung; Obsidian nur Klinge, Holz/Leder nur zulässige Slots. Jede Zelle 256×512 transparent, identische Anker, kein individueller Versatz. Reproduzierbar mit build-part-atlases.mjs ohne weitere Bildgenerierung. Keine frei erfundenen Waffengeometrien.
+- part-atlas.mjs liefert den Frame nach tatsächlichen Recipe-IDs. forge-composite-canvas.mjs liest genau den Bildausschnitt, forge-composite.mjs vorbereitet PIXI v8 Texture-Frames mit gemeinsamem Atlas-Cache und gezieltem Freigeben; SVG-Fallback bei fehlendem Atlas. Der Rendersatz ist auch offline eingebettet.
+- Neue Juwelenwerkbank: gerenderte leicht schräge Fassung, 16 individuelle fertige Juwelen-Assets, 2 Krallen-Zustandsassets, ursprünglicher Sprite-Sheet als Quelle. Gemeinsame Y-Projektion für Position, Winkel und Touch-Hitbox; Farb-/Rang-ID bleibt nativ. Waffeninventar verwendet weiterhin frontal ausgerichtete Ornament-/Juwelen-Layer (nicht die perspektivischen Werkbanksprites). Keine Juwelenerstellung beim Schmied.
+
+### Native Connector-Abgleich (aktuelle main-Dateien gelesen)
+- forge-native-connectors.mjs enthält sechs verifizierte aktuelle Git-Blob-SHAs und drei eindeutig vorhandene Patch-Anker: 01-basis.js M().wpn[uid] für flachen Schadensbonus; 04-kampf.js attack0 vor nativen Waffenprozent-Modifikatoren; 08-oberflaeche.js itemLines für Schmiedestatistik.
+- Native IT: langschwert 1W8, streitaxt 1W10, speer 1W8, hammer 2W6; Host prüft tatsächliche IT-Würfel gegen Preview. Native makeItem erzeugt auch für rar0 zufällige q (85–115) und +/-1 Schaden. Ausschließlich neue gefertigte Waffen: diesen Zufalls-Q-Anteil neutralisieren, Rarität/Affixe/IT unverändert. Flacher Schmiedebonus gehört in M().wpn, nicht it.bonus (doCraft überschreibt bei Upgrades); native ItemInfo zeigt zusätzliche Schmiedewerte.
+- native-forge-host.mjs: S.forge.mastery pro Run/Revision, H().mats bleibt einzige Rohstoffmengenautorität, neue atomare op=assemble mit Native-Level (3/3/2/5), nativer Factory/autoPlace/tx/save. Bereits begonnene alte Montage auf process=[] migrieren. forge-native-install.js rechnet Probe nach tatsächlich gelesenem doCraft mit profLv, PROF, rc11EffectiveStat, md, MASTERS, vermCraft, rnd; bindet S.loc. Keine parallele Währung oder Items.
+- forge-native-stats.js und forge-native-connectors.mjs sind **Einbauadapter**, nicht automatisch auf main geladen. Native Edit-Plan bricht bei geänderten/mehrfachen Ankern ab. Drei Anker im gelesenen Code jeweils exakt einmal vorhanden. Native Kampfprozesse für alle Materialpassiven, Initiativ-/Anforderungs-/Haltbarkeits-Hooks, neue forge_* MATS-Registrierung, lot-aware Wirtschaft, Freischaltung realer Buch-/Lehrquellen, native Touch-Replay-Anbindung aller Schmiedephasen und vollständige Spielstand-/Browser-Regression bleiben LIVE-Einbauaufgaben. Alte RCP/RCPX, normale Waffen und native Juwelier-IDs nicht ändern. Keine produktive Integration/kein Merge/kein Deploy.
+- Prüfstand: npm test grün, V35 Replay-/Mastery-/Inventory-/Atlas-Fixtures und Canvas-Rasterproof grün. Chromium lokal nicht verfügbar (V34-Browserstartfehler), kein echter Valcrest-Live-Playtest. Alle Renderdateien sind im Backup enthalten.
