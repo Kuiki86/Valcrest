@@ -1,5 +1,5 @@
 # Valcrest Schmiede – Master-Roadmap und Chat-Übergabe
-Stand V16, 1. Januar 2027. Referenz-Commit main: 9182e916fa5ec6d78e25408d504839cf3f8e3c4d.
+Stand V17, 1. Januar 2027. Referenz-Commit main: 9182e916fa5ec6d78e25408d504839cf3f8e3c4d.
 Repo: Kuiki86/Valcrest. Backup-Branch: backup/schmiedesystem. Draft-PR #553.
 **Nur Backup. Niemals mergen, deployen oder main beschreiben ohne neue ausdrückliche Autorenfreigabe.**
 
@@ -9,7 +9,7 @@ Repo: Kuiki86/Valcrest. Backup-Branch: backup/schmiedesystem. Draft-PR #553.
    entpacke genau diese. Frühere Versionen nicht überschreiben.
 2. Lies diese Roadmap, ROADMAP.md, MATERIAL_DESIGN.md, MATERIAL_ABGLEICH_V10.md,
    MATERIAL_V07.md bis V09.md, FORGE_V11.md, NATIVE_FORGE_V12.md,
-   DECORATION_V13.md, GEM_NATIVE_V14.md, PROFESSION_BOUNDARY_V15.md, RENDER_DECORATION_V16.md. Alle sind im aktuellen Vollpaket enthalten.
+   DECORATION_V13.md, GEM_NATIVE_V14.md, PROFESSION_BOUNDARY_V15.md, RENDER_DECORATION_V16.md, STORY_SCENES_V17.md. Alle sind im aktuellen Vollpaket enthalten.
 3. Vergleiche main erneut mit dem referenzierten Commit, insbesondere IT/MATS,
    Persistenz, Buch-/Lehrsystem und Spellcraft. Autorisierte neue Änderungen
    anderer Entwickler auf main sind maßgeblich; nichts zurücksetzen.
@@ -40,6 +40,10 @@ veredeln bzw. aufwerten gehört ausschließlich zum vorhandenen Juwelier.
 Die Schmiede fertigt Fassungen und setzt vorhandene native Juwelen ein;
 keine eigene Edelsteinherstellung, Schliffpflicht, Rangsteigerung oder
 Rohsteinrezepte. Die native Entnahme bleibt mit unverändertem Rang erhalten.
+**Autorentscheidung V17:** Drei Ausstattungsklassen als gerenderte
+Geschichtsszenen mit Werkbank-Hotspots; Klick öffnet eine eigene Seite
+wie Buchnavigation. Gosse ohne Verzierungen oder Runen. Händler ebenfalls
+als Wimmelbild im Geschichtsfenster mit tatsächlichem Bestand.
 PixiJS v8 für Bauteil-/Verzierungs-Layer, Inventar-Ansicht und Händler-Wimmelbild,
 mit nativer Inventarinstanz als einzige Wahrheit. Fallback für schwache Geräte
 und barrierefreie Listendarstellung. Touch/iPad und Offline sind Pflicht.
@@ -117,6 +121,9 @@ V16: vier Familien mit 24 Ankern, Ornament-Tx, 92 Basisassets im nativen
 Composite-Layerplan, Pixi-v8-Adapter und Canvas-Fallback, lokale
 decoration-demo.html. 2320 Offline-Rastervergleiche ohne sichtbaren Überstand
 bei Alpha >40, 16 Demo-Aktionen im DOM/Canvas-Harness. Native UI offen.
+V17: 3 Ausstattungsprofile/4 native Orte, Werkbank-Hotspot-Router,
+Geschichtsszenen-Mount, native UID-/Preis-Händlervorschau und job-location-
+Bindung. Drei Bildassets und native storyView-Einhängung noch offen.
 
 ## 4. Technische Roadmap (in Abhängigkeitsreihenfolge)
 ### A. Daten und Materialregeln – teilweise erledigt
@@ -222,7 +229,7 @@ Rendererwechsel), Cache/Destroy/Asset-Hash/Lifecycle, Canvas-Fallback.
 [~] V16 Item-Composite für vier Waffenfamilien deterministisch rendern: Schaft, Klinge, Kopf, Griff,
 Parierstange, Knauf, Materialtextur, Ornament, Rune, Fassung, Stein.
 Renderer skalierbar für Inventar, Werkbank, Händler, Loot, Tooltip.
-[ ] Händlerstand als echte interaktive Szenerie: Item-Instanz-UID,
+[~] V17 Szenenrouter und DOM-Mount vorhanden, Händlerstand als echte interaktive Szenerie: Item-Instanz-UID,
 Klick-/Touch-Hotspots, Kategorien (Waffen, Rüstung, Ressourcen, Gem,
 Hextech), Preisschild, Auswahl, Kauf/Verkauf über native Transaktionen,
 Echtbestand, Such-/Listenfallback, Überlauf, kein künstlicher Bestand.
@@ -286,9 +293,11 @@ funktioniert, seine native Mechanik und Persistenz geprüft sind, seine
 Assets überprüft sind, der Autor offene Entscheidungen bestätigt hat
 und Tests/Commit nachvollziehbar dokumentiert wurden.
 
-## 8. Nächster Schritt ab V16
-Native Werkbank-Transaktionsinstallation sowie Renderer in Inventar,
+## 8. Nächster Schritt ab V17
+Drei originale Schmiedeszenen nach STORY_SCENES_V17.md rendern und
+Hotspots am tatsächlichen Bild kalibrieren. Native Story-Einhängung,
+Werkbank-Transaktionsinstallation sowie Renderer in Inventar,
 Werkbank, Tooltip und Handel mit echten Item-UIDs und Icon-Fallback.
 Rang-/Qualitäts-tooltip, Native-Tests; anschließend weitere Familien und
-Kampf-Hooks. Alle offenen Punkte aus A–G bleiben maßgeblich. V16
+Kampf-Hooks. Alle offenen Punkte aus A–G bleiben maßgeblich. V17
 verändert keine produktiven Dateien.
