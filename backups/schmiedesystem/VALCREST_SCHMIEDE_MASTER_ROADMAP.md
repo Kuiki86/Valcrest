@@ -1,5 +1,5 @@
 # Valcrest Schmiede – Master-Roadmap und Chat-Übergabe
-Stand V17, 1. Januar 2027. Referenz-Commit main: 9182e916fa5ec6d78e25408d504839cf3f8e3c4d.
+Stand V18, 1. Januar 2027. Referenz-Commit main: 9182e916fa5ec6d78e25408d504839cf3f8e3c4d.
 Repo: Kuiki86/Valcrest. Backup-Branch: backup/schmiedesystem. Draft-PR #553.
 **Nur Backup. Niemals mergen, deployen oder main beschreiben ohne neue ausdrückliche Autorenfreigabe.**
 
@@ -9,7 +9,7 @@ Repo: Kuiki86/Valcrest. Backup-Branch: backup/schmiedesystem. Draft-PR #553.
    entpacke genau diese. Frühere Versionen nicht überschreiben.
 2. Lies diese Roadmap, ROADMAP.md, MATERIAL_DESIGN.md, MATERIAL_ABGLEICH_V10.md,
    MATERIAL_V07.md bis V09.md, FORGE_V11.md, NATIVE_FORGE_V12.md,
-   DECORATION_V13.md, GEM_NATIVE_V14.md, PROFESSION_BOUNDARY_V15.md, RENDER_DECORATION_V16.md, STORY_SCENES_V17.md. Alle sind im aktuellen Vollpaket enthalten.
+   DECORATION_V13.md, GEM_NATIVE_V14.md, PROFESSION_BOUNDARY_V15.md, RENDER_DECORATION_V16.md, STORY_SCENES_V17.md, SCENE_ART_V18.md. Alle sind im aktuellen Vollpaket enthalten.
 3. Vergleiche main erneut mit dem referenzierten Commit, insbesondere IT/MATS,
    Persistenz, Buch-/Lehrsystem und Spellcraft. Autorisierte neue Änderungen
    anderer Entwickler auf main sind maßgeblich; nichts zurücksetzen.
@@ -123,7 +123,10 @@ decoration-demo.html. 2320 Offline-Rastervergleiche ohne sichtbaren Überstand
 bei Alpha >40, 16 Demo-Aktionen im DOM/Canvas-Harness. Native UI offen.
 V17: 3 Ausstattungsprofile/4 native Orte, Werkbank-Hotspot-Router,
 Geschichtsszenen-Mount, native UID-/Preis-Händlervorschau und job-location-
-Bindung. Drei Bildassets und native storyView-Einhängung noch offen.
+Bindung. V18: drei originale WebP-Geschichtsszenen (1672×941), 12
+kalibrierte Hotspots und lokale Szenen-/Seitenwechsel-Demo. Bild-/
+Dimensionsprüfung, DOM-Klicks und Fehlerfallback erfolgreich; native
+storyView-Einhängung, Händlerbilder und Browser-QA noch offen.
 
 ## 4. Technische Roadmap (in Abhängigkeitsreihenfolge)
 ### A. Daten und Materialregeln – teilweise erledigt
@@ -293,11 +296,11 @@ funktioniert, seine native Mechanik und Persistenz geprüft sind, seine
 Assets überprüft sind, der Autor offene Entscheidungen bestätigt hat
 und Tests/Commit nachvollziehbar dokumentiert wurden.
 
-## 8. Nächster Schritt ab V17
-Drei originale Schmiedeszenen nach STORY_SCENES_V17.md rendern und
-Hotspots am tatsächlichen Bild kalibrieren. Native Story-Einhängung,
+## 8. Nächster Schritt ab V18
+Drei originale Schmiedeszenen und tatsächliche Hotspots vorhanden (V18).
+Native Story-Einhängung,
 Werkbank-Transaktionsinstallation sowie Renderer in Inventar,
 Werkbank, Tooltip und Handel mit echten Item-UIDs und Icon-Fallback.
 Rang-/Qualitäts-tooltip, Native-Tests; anschließend weitere Familien und
-Kampf-Hooks. Alle offenen Punkte aus A–G bleiben maßgeblich. V17
+Kampf-Hooks. Alle offenen Punkte aus A–G bleiben maßgeblich. V18
 verändert keine produktiven Dateien.
