@@ -1,5 +1,5 @@
 # Valcrest Schmiede – Master-Roadmap und Chat-Übergabe
-Stand V15, 1. Januar 2027. Referenz-Commit main: 9182e916fa5ec6d78e25408d504839cf3f8e3c4d.
+Stand V16, 1. Januar 2027. Referenz-Commit main: 9182e916fa5ec6d78e25408d504839cf3f8e3c4d.
 Repo: Kuiki86/Valcrest. Backup-Branch: backup/schmiedesystem. Draft-PR #553.
 **Nur Backup. Niemals mergen, deployen oder main beschreiben ohne neue ausdrückliche Autorenfreigabe.**
 
@@ -9,7 +9,7 @@ Repo: Kuiki86/Valcrest. Backup-Branch: backup/schmiedesystem. Draft-PR #553.
    entpacke genau diese. Frühere Versionen nicht überschreiben.
 2. Lies diese Roadmap, ROADMAP.md, MATERIAL_DESIGN.md, MATERIAL_ABGLEICH_V10.md,
    MATERIAL_V07.md bis V09.md, FORGE_V11.md, NATIVE_FORGE_V12.md,
-   DECORATION_V13.md, GEM_NATIVE_V14.md, PROFESSION_BOUNDARY_V15.md. Alle sind im aktuellen Vollpaket enthalten.
+   DECORATION_V13.md, GEM_NATIVE_V14.md, PROFESSION_BOUNDARY_V15.md, RENDER_DECORATION_V16.md. Alle sind im aktuellen Vollpaket enthalten.
 3. Vergleiche main erneut mit dem referenzierten Commit, insbesondere IT/MATS,
    Persistenz, Buch-/Lehrsystem und Spellcraft. Autorisierte neue Änderungen
    anderer Entwickler auf main sind maßgeblich; nichts zurücksetzen.
@@ -113,6 +113,10 @@ Tests. GemFx-Quelltexttransformation auf echten main-Dateien getestet;
 V15: V14-Schliffmodul und Schliffpflicht aus aktivem Schmiedepaket entfernt;
 Prototyp ausschließlich in historischer V14-ZIP archiviert.
 64 native Typ-/Rang-Kombinationen und Berufsgrenzen getestet.
+V16: vier Familien mit 24 Ankern, Ornament-Tx, 92 Basisassets im nativen
+Composite-Layerplan, Pixi-v8-Adapter und Canvas-Fallback, lokale
+decoration-demo.html. 2320 Offline-Rastervergleiche ohne sichtbaren Überstand
+bei Alpha >40, 16 Demo-Aktionen im DOM/Canvas-Harness. Native UI offen.
 
 ## 4. Technische Roadmap (in Abhängigkeitsreihenfolge)
 ### A. Daten und Materialregeln – teilweise erledigt
@@ -176,7 +180,8 @@ native Resonanz/Meisterschaft/Cap/Rundung und qualitative Fälle prüfen.
 Q<40 null, Q40–59 halb, Q60+ voll, Materialboni gezielt. Keine qfx-Doppelung.
 [ ] Fassung, Einsetzarbeit, Gravur, Wappen, Ornament mit Qualitäts-/Reinheits-
 Metadaten je Slot. Juwelier-Rang unverändert. Zinn +5pp Bonuserhalt Montage, Gold/Kupfer Fassungsbonus
-korrekt abbilden. Eigenständige, spielbare Minigame-UI für Dekoration.
+korrekt abbilden. Eigenständige, spielbare Minigame-UI für Dekoration (V16 lokale Demo
+vorhanden; native Werkbank und echte Transaktionen offen).
 [ ] Runen: 12 native RUNES sind Zaubermodifikatoren, nicht automatisch
 On-Hit-Passiven. Jede erlaubte Trigger-/Form-/Mana-/Aktions-/Abklingzeit-
 Kombination schriftlich definieren und im Spellcraft-Host ausführen.
@@ -214,7 +219,7 @@ Runde/Tod, Lagerinventar und bestehende Buffs/Status-Regression.
 ### F. PixiJS und Händler-Wimmelbilder
 [ ] Pixi v8 als injizierte/offline gebündelte Komponente (kein globaler
 Rendererwechsel), Cache/Destroy/Asset-Hash/Lifecycle, Canvas-Fallback.
-[ ] Item-Composite deterministisch rendern: Schaft, Klinge, Kopf, Griff,
+[~] V16 Item-Composite für vier Waffenfamilien deterministisch rendern: Schaft, Klinge, Kopf, Griff,
 Parierstange, Knauf, Materialtextur, Ornament, Rune, Fassung, Stein.
 Renderer skalierbar für Inventar, Werkbank, Händler, Loot, Tooltip.
 [ ] Händlerstand als echte interaktive Szenerie: Item-Instanz-UID,
@@ -247,8 +252,8 @@ alle betroffenen Mutationseingänge lot-aware machen.
 Meisterstück, Sockelzahl, Materialspezialbonusse noch abstimmen.
 - V14 gemFx-Patch bereit, tatsächliche Live-Wirkung noch nicht abgenommen; Rune/Fusion-Cast und Status-/Gefährten-Hooks fehlen.
 - V11 Rezept-/Zeit-/EP-/Ausschusswerte sind provisorisch, nicht abgesegnet.
-- V13 nur Schwert-Verzierungsanker; die anderen Familien und finales
-Artwork fehlen. SVGs sind Prototypen. Kein echter Pixi-/Browser-Test.
+- V16 deckt Schwert/Axt/Speer/Hammer ab; Schilde, Rüstungen, Foki und
+finales Artwork fehlen. SVGs sind Prototypen. Kein echter Pixi-/Browser-Test.
 - Browser-Binärdatei im Arbeitscontainer fehlt; Node/DOM-/Pixi-Mock-
 Tests sind keine native visuelle oder spielerische Vollabnahme.
 - Keine zusätzlichen parallel laufenden Speichersysteme, keine
@@ -281,8 +286,9 @@ funktioniert, seine native Mechanik und Persistenz geprüft sind, seine
 Assets überprüft sind, der Autor offene Entscheidungen bestätigt hat
 und Tests/Commit nachvollziehbar dokumentiert wurden.
 
-## 8. Nächster Schritt ab V15
-Fassungs-/Einsetz-UI und vollständige Werkbank-Transaktionsinstallation mit echter
-Inventar-UI, Rang-/Qualitäts-tooltip und Native-Tests; anschließend weitere
-Familienanker und native Kampf-Hooks. Alle offenen Punkte aus A–G bleiben
-maßgeblich. V15 verändert keine produktiven Dateien.
+## 8. Nächster Schritt ab V16
+Native Werkbank-Transaktionsinstallation sowie Renderer in Inventar,
+Werkbank, Tooltip und Handel mit echten Item-UIDs und Icon-Fallback.
+Rang-/Qualitäts-tooltip, Native-Tests; anschließend weitere Familien und
+Kampf-Hooks. Alle offenen Punkte aus A–G bleiben maßgeblich. V16
+verändert keine produktiven Dateien.
