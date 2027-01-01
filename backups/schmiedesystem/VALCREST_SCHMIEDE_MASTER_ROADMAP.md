@@ -1,5 +1,5 @@
 # Valcrest Schmiede – Master-Roadmap und Chat-Übergabe
-Stand V14, 1. Januar 2027. Referenz-Commit main: 9182e916fa5ec6d78e25408d504839cf3f8e3c4d.
+Stand V15, 1. Januar 2027. Referenz-Commit main: 9182e916fa5ec6d78e25408d504839cf3f8e3c4d.
 Repo: Kuiki86/Valcrest. Backup-Branch: backup/schmiedesystem. Draft-PR #553.
 **Nur Backup. Niemals mergen, deployen oder main beschreiben ohne neue ausdrückliche Autorenfreigabe.**
 
@@ -9,7 +9,7 @@ Repo: Kuiki86/Valcrest. Backup-Branch: backup/schmiedesystem. Draft-PR #553.
    entpacke genau diese. Frühere Versionen nicht überschreiben.
 2. Lies diese Roadmap, ROADMAP.md, MATERIAL_DESIGN.md, MATERIAL_ABGLEICH_V10.md,
    MATERIAL_V07.md bis V09.md, FORGE_V11.md, NATIVE_FORGE_V12.md,
-   DECORATION_V13.md, GEM_NATIVE_V14.md. Alle sind im aktuellen Vollpaket enthalten.
+   DECORATION_V13.md, GEM_NATIVE_V14.md, PROFESSION_BOUNDARY_V15.md. Alle sind im aktuellen Vollpaket enthalten.
 3. Vergleiche main erneut mit dem referenzierten Commit, insbesondere IT/MATS,
    Persistenz, Buch-/Lehrsystem und Spellcraft. Autorisierte neue Änderungen
    anderer Entwickler auf main sind maßgeblich; nichts zurücksetzen.
@@ -35,6 +35,11 @@ Erster manueller Erfolg schaltet Würfelmodus rezeptbezogen frei; Würfelmodus
 soll keine epischen/legendären Schmiedestücke erzeugen. Schmied-Beruf
 verbindlich; Buch-/Lehrergeheimnisse und Werkstattorte. Vorhandene native
 Berufe Juwelier/Runenschreiber sinnvoll verzahnen, keine zweite Berufswirtschaft.
+**Verbindliche Autorentscheidung V15:** Edelsteine herstellen, schleifen,
+veredeln bzw. aufwerten gehört ausschließlich zum vorhandenen Juwelier.
+Die Schmiede fertigt Fassungen und setzt vorhandene native Juwelen ein;
+keine eigene Edelsteinherstellung, Schliffpflicht, Rangsteigerung oder
+Rohsteinrezepte. Die native Entnahme bleibt mit unverändertem Rang erhalten.
 PixiJS v8 für Bauteil-/Verzierungs-Layer, Inventar-Ansicht und Händler-Wimmelbild,
 mit nativer Inventarinstanz als einzige Wahrheit. Fallback für schwache Geräte
 und barrierefreie Listendarstellung. Touch/iPad und Offline sind Pflicht.
@@ -102,10 +107,12 @@ forge-decoration-host.mjs, decoration-native-reference.js, decoration-pixi.mjs,
 16 gem_native_*.svg. 12 native Runen, 16 native GEMS, 2 Fassungs-/3 Gravuranker
 für Schwert, Quality-/Ownership-Gates, Transaktionen, Pixi-Overlay-/Cache-Mock.
 Keine native Runen-/Fusionsausführung; V13 ohne gemFx-Patch.
-V14: gem-cutting.mjs, native-gem-v14.mjs, native-gem-patch.mjs,
-Quelltextfixture und Tests. Schliffpflicht im Decoration-Host, Rang bleibt
-unverändert. GemFx-Quelltexttransformation auf echten main-Dateien getestet;
+V14: native-gem-v14.mjs, native-gem-patch.mjs, Quelltextfixture und
+Tests. GemFx-Quelltexttransformation auf echten main-Dateien getestet;
 1920 Vergleichskombinationen grün. Noch nicht live eingebunden.
+V15: V14-Schliffmodul und Schliffpflicht aus aktivem Schmiedepaket entfernt;
+Prototyp ausschließlich in historischer V14-ZIP archiviert.
+64 native Typ-/Rang-Kombinationen und Berufsgrenzen getestet.
 
 ## 4. Technische Roadmap (in Abhängigkeitsreihenfolge)
 ### A. Daten und Materialregeln – teilweise erledigt
@@ -157,17 +164,18 @@ Abnahme: alle zulässigen Kombinationen rendern ohne Überlappungsartefakte,
 illegalen Slot blockieren, hohe Qualität hat spielerische Bedeutung.
 
 ### D. Magische Dekoration – V13 Grundlagen, nächste praktische Etappe
-[~] Schmuckstein-Schliff als eigenständige Arbeitsphase (V14 Logik fertig, UI offen), kein freier
-nativer Rangaufstieg; GEMS (16 Typen), GEMT (4 Stufen), gemMerge,
-sockCount, gemFx, GEM_EXT unverändert bzw. bewusst erweitern.
+[x] Berufsgrenze V15: Schmiede nimmt ausschließlich fertige native Juwelen
+(GEMS 16, GEMT 4) entgegen. GEMS, GEMT, gemMerge und native Juwelier-
+Rezepte unverändert. Kein Schliff im Schmied; keine neuen Juwelier-
+Mechaniken im Rahmen dieses Projekts. sockCount/gemFx/GEM_EXT respektieren.
 [ ] Native UI gemIn/gemOut für geschmiedete Instanzen künftig über
 Decoration-Tx; native Kapazität respektieren, feste IT.sockN nicht erhöhen,
 max 4, kein unautorisierter extraSock, Extraktion erhält gem.g/t.
 [~] Native gemFx mit skalarem Faktor an genau EINER Stelle erweitern (V14 geprüfter Patch, Installation offen);
 native Resonanz/Meisterschaft/Cap/Rundung und qualitative Fälle prüfen.
 Q<40 null, Q40–59 halb, Q60+ voll, Materialboni gezielt. Keine qfx-Doppelung.
-[ ] Fassung, Stein, Gravur, Wappen, Ornament mit Qualitäts-/Reinheits-
-Metadaten je Slot. Zinn +5pp Bonuserhalt Montage, Gold/Kupfer Fassungsbonus
+[ ] Fassung, Einsetzarbeit, Gravur, Wappen, Ornament mit Qualitäts-/Reinheits-
+Metadaten je Slot. Juwelier-Rang unverändert. Zinn +5pp Bonuserhalt Montage, Gold/Kupfer Fassungsbonus
 korrekt abbilden. Eigenständige, spielbare Minigame-UI für Dekoration.
 [ ] Runen: 12 native RUNES sind Zaubermodifikatoren, nicht automatisch
 On-Hit-Passiven. Jede erlaubte Trigger-/Form-/Mana-/Aktions-/Abklingzeit-
@@ -273,8 +281,8 @@ funktioniert, seine native Mechanik und Persistenz geprüft sind, seine
 Assets überprüft sind, der Autor offene Entscheidungen bestätigt hat
 und Tests/Commit nachvollziehbar dokumentiert wurden.
 
-## 8. Nächster Schritt ab V14
-Schliff-UI und vollständige Werkbank-Transaktionsinstallation mit echter
+## 8. Nächster Schritt ab V15
+Fassungs-/Einsetz-UI und vollständige Werkbank-Transaktionsinstallation mit echter
 Inventar-UI, Rang-/Qualitäts-tooltip und Native-Tests; anschließend weitere
 Familienanker und native Kampf-Hooks. Alle offenen Punkte aus A–G bleiben
-maßgeblich. V14 verändert keine produktiven Dateien.
+maßgeblich. V15 verändert keine produktiven Dateien.
