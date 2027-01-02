@@ -1,0 +1,36 @@
+# Valcrest Schmiede V42 – Native clientseitige Anbindung
+02.01.2027 · Backup-Kandidat · V35–V41 vorausgesetzt. Main-Referenz 9182e916fa5ec6d78e25408d504839cf3f8e3c4d, vorheriger Draft-Head 00ffb9c825efc00a81bd87782ed63c480d6555c2.
+V41 ZIP SHA-256 7c4df4e93dcfbf82adbe334988a93604e2c0d59e1bfbac1efb3a90d7499627a3.
+
+## Architekturentscheidung des Autors
+Ausschließlich existierende Valcrest-Webapp / JavaScript / lokale Transaktionen. **Kein zusätzlicher Gameserver, kein neues Speichersystem, keine externe API für die Schmiede.** Serverseitiger Manipulationsschutz ist aus der Roadmap entfernt. Ein clientseitiger Spielstand bleibt grundsätzlich vom Spieler manipulierbar; V42 schützt vor versehentlichen Doppelbuchungen, konkurrierenden/alten Ansichten und ungültigen Operationen über die bestehende native tx-Schnittstelle. Keine absolute Cheat-Sicherheit behaupten.
+
+## V42 tatsächlich implementiert
+- Gemeinsame native Ports: S.hero.mats als einzige Mengenquelle, S.inv.items als einzige Itemquelle, vorhandene tx/save/autoPlace/makeItem/advMin/profXP/rollD20. Echte UID, vorhandene Schema-/Revision-/Run-ID, natives Ledger-Retry/Rollback. Forge-Metadaten innerhalb S.forge/it.forge, keine zusätzliche Speicherung. Lokale Simulatorergebnisse für Hitze/Kühlung/Handarbeit werden begrenzt und im bestehenden Produktionsplan ausgewertet; frühere Hosts ohne Opt-in behalten Verhalten.
+- Vorhandene Schmiede-/Verzierungs-/Fusionsansichten mit nativer Betriebsart (same-origin Frame innerhalb des normalen Handwerk-Tabs), keine Übungsbestände, kein künstliches Auffüllen, keine gefälschten Buch-/Rangfreischaltungen; native Metallverarbeitung, manuelle Teilfertigung, W20-Nachfertigung, optionale Wicklung, direkte Montage, Klingenersatz. Status zeigt nicht registrierte Stoffe. Bestand neu laden und laufenden Job fortsetzen.
+- Fassungen/Ornamente, Einsetzen/Entnahme fertiger Juwelen beim Schmied, Gravuren/Fusion beim Runenschreiber am echten Berufs-Ort (inkl. vorhandener Heimwerkbank-Regel). Juwelier bleibt für Erzeugung/Schliff zuständig. Gem-In/-Out von geschmiedeten Instanzen wird zur Werkbank geleitet, normale Items unverändert; gemFx-Transformation aus V14 verwendet die echte native Funktion. Fusion verlangt tatsächlichen permanenten bekannten Effekt und echten Runentitan. Kein neuer Zauber, keine Kampfregel erfunden.
+- Native Buchschnittstelle: optional explizit genehmigte Zuordnung von forge.metallurgy.* zu realem S.libRead-Buch; Abgleich über native tx. Runenzeichen per genehmigter Buchzuordnung, native Runenschreiberstufe bis 5. Quellenlisten nicht eigenmächtig befüllt. Spezialstationen explizit freizugeben.
+- Gemeinsamer V41-Canvas-Renderer in nativer Gegenstandsdetailkarte; sichtbare Canvas-Instanz per echter UID, Zeitparameter, Nullzone und reduced motion; statisches Originalbild bei nicht ladbarer Grafik. PixiJS-Adapter beibehalten, kein unautorisierter Enginewechsel.
+- Installer und Quelltextplan mit überprüften Git-Blob-SHAs; 7 native JS-Dateien und index.html in einem neu erzeugten Overlay. V35-/V38-/V39-Hooks und V14-Qualitätsskalierung gemeinsam; unveränderte Legacy-Items. Stage wird **deaktiviert** erzeugt, kein Kopieren auf main, kein Deployment.
+- Reproduzierbarer Test mit originalem nativen tx/dig-Quelltext in VM; simulierte übrige Runtime-Ports. Vier Bauteile aus Fixture-Bestand, reale Iteminstanz, Fassung, Rang-IV-Fusion, Zeit, Verbrauch, Orts-/Berufsgrenze, Revision/Retry, Save-JSON-Roundtrip und acht Quellenänderungen geprüft. Nativer DOM-Handler-Test bestätigt außerdem: keine Übungsbestandsinjektion, echter manueller Griff mit nativem Abbuchen/Speichern. Grafischer Beleg aus beiden tatsächlich erzeugten/testweise dekorierten Iteminstanzen (previews/v42-native-inventory-proof.png).
+
+## Zehn Punkte (Stand V42)
+| Nr. | Stand / nächste Abnahme |
+|---|---|
+| 1 Register | Vor Implementierung V40-Registeraudit und unveränderte main-Base überprüft. 30 tatsächliche MATS-IDs; 25 geplante Metalle plus Rohreagenzien sind noch nicht als vollständiges natives Register belegt. Keine erfundenen Preise, IDs oder Quellen. Fehlende Einträge bleiben gesperrt. |
+| 2 Waffenformen | V35–41 unverändert; hochwertige neue Kopfvarianten bleiben offen. |
+| 3 Renderer | V41 dynamische Waffenprojektion in nativer Gegenstandsdetailkarte, alle Familien; GPU-/Browser-/mobile Abnahme offen. |
+| 4 Juwelier/Runenschreiber | Reale native Rollen-/Ortsprüfung, gemFx, Werkbankzugriff, echtes Inventar und Fusionseigentum. Buch-/Lehrzuordnung benötigt noch bestätigte Inhalte. |
+| 5 Montage/Stats | Native UI/Host-Port für manuelle Teile, Würfelprobe, Wicklung, Montage, Ersatz, Materialreservierung und Werte; native save/tx genutzt. |
+| 6 Kampf/Status | V35/V38/V39-Hooks gemeinsam im Overlay; Verschleißrate bleibt 0. Vollständiger echter Kampfspieltest und nicht implementierte Status-/Mana-Hooks weiter offen. |
+| 7 Minispiele | V41 Werkbankspiele in nativer Betriebsart, kein isolierter Übungsbestand. Meisterfassung/Resonanzspiel weiterhin separat, nicht mit nativer Fassungsqualität verknüpft. Finale Eingabe-/Balancingabnahme offen. |
+| 8 Welt | Native Handwerk-Tab und Orts-/Heimwerkbank-Gate; Werkbank als Unteransicht. Story-Hotspots, Spezialstationen, Händler/Loot/Orders nicht vollständig angebunden. |
+| 9 Tests | Vollständige lokale Suite, zusätzliche V42 native tx/dig-VM, Rasterproof und 8 überprüfte Quelltextänderungen. Kein vollständiger Browserlauf des echten Valcrest, keine Geräte-/PWA-/Save-Regression auf realen Spielständen. |
+| 10 Backup | V42 Differenzpaket, Native-Source-Patch, Installer, Stage-Script, Tests, Grafik, Roadmap. Nur bestehender Draft. |
+
+## Staging und offene Blocker
+- Rebuild V35–V42. Aus Kit: `npm test`; `npm run stage:v42 -- /pfad/zum/verifizierten/Valcrest /pfad/zu/neuem/overlay`. Stage überprüft alle auditierte JS-/Index-Blob-SHAs, erzeugt nur neue Zielordner und kopiert Assets. V42_NATIVE_SOURCE.patch enthält die acht nativen Quelltextdifferenzen, alternativ zum Generator für Review; nicht doppelt anwenden.
+- Overlay auf eine **separate vollständige Kopie** von main 9182e916 anwenden, niemals auf main/live. Konfiguration in data/forge-v42/forge-v42-config.js standardmäßig enabled:false.
+- Für einen vollständigen Spieltest: genehmigte Registry-Einträge einschließlich economy/loot und materialMapping (nur eindeutige registrierte IDs); genehmigte knowledgeBooks und runeBooks als echte Buch-IDs, optional station/verifyKnowledge für echte Lehrer-/Stationsereignisse. Keine Ersetzung von Metall durch Erz, kein automatisches Erstellen fehlender Materialien. Native Werkbank meldet fehlende Materialregister. Ohne Freigaben sind viele Metallrezepte nicht verfügbar.
+- V42 arbeitet ohne neuen Gameserver; die vorhandene Webapp muss lediglich ihre statischen Module/Assets wie sonst ausliefern. Same-origin Frame ist eine bewusst gewählte Integration der vorhandenen Grafikszenen ohne erneute Kopie der Minigame-Views. Nicht endgültig auf Mobilbedienung abgenommen.
+- Native vollständige Laufzeit-/PWA-Tests, tatsächliche Material-/Buch-/Lehrer-/Händler-/Lootregister und endgültige Kampf/Resonanz/Storyintegration bleiben offen. Kein Anspruch auf vollständige Live-Reife. Kein echtes Spielsave verändert.
