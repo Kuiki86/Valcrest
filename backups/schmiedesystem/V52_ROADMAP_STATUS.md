@@ -1,0 +1,8 @@
+# V52 – Lebendige Ladenregale und Berufs-Roadmap
+02.01.2027 · Backup-Kandidat · V35–V51 vorausgesetzt.
+- Drei bestehende Shopbilder/Stockregister unverändert; maximal zwölf tatsächliche Angebote pro Auslage, zwei pro Fach, UID-deterministisch versetzte, geneigte und verschieden skalierte Kindgrafiken. Keine Dummy-Waren, Namen/Preise über zugängliche Liste, Tooltip und Popup statt permanenter Textschilder. Nicht überlappende Berührflächen; nur aktuell sichtbare Angebote zulässig. Keine Preis- oder Transaktionsänderung. Bei kleinem Bestand bleiben Fächer leer.
+- Neuer autarker V52-Spieltest auf Basis der bestehenden nativen Original-Itembilder und V50-Teilraster. Testbestand, kein echter Spielstand; kleinere Hitflächen auf schmalen Displays, zugängliche Warenliste als Alternative.
+- Neue priorisierte Berufsroadmap (VALCREST_SCHMIEDE_BERUFSROADMAP_V52.md) anhand existierender RCP/PROF/MASTERS/profHere/profXP/Brann/Aufträge. Native Berufsklassen Waffenschmied und Rüstungsschmied sowie Dolch/Kurzschwert/Wetzstein/Rüstung/Schild vervollständigen; keine stillschweigende Orts-/Berufsfreigabe. Register-, Buch-, Preis-, Zeit-/EP-, Kampf-/Reparatur-, Auftrags- und Geräteabnahme bleiben offene Arbeitspakete; Magie später.
+- Kein neuer Material-/Waren-/Berufs-ID-Eintrag. V51_NATIVE_SOURCE.patch weiterhin gültig; unveränderte native Quellen. V52 Delta und Roadmap nur im Draft #553; kein Merge/Deployment.
+
+- Abnahme: vollständige npm-Regression, finale V52-Layout-/Scope-/Pagination-Tests, 950px/390px echte Chromium-Testansichten mit Kauf und Filter, ursprünglicher nativer W49-Kaufpfad mit TX-Fixture, 8 Staging-Quellen syntaxgrün (enabled:false). Hardware-/PWA-/Vollspieltest offen.

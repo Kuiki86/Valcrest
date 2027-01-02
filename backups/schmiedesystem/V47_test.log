@@ -1,0 +1,75 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node test.mjs && node merchant-test.mjs && node lock-test.mjs && node layered-test.mjs && node v05-test.mjs && node parts-test.mjs && node material-tests.mjs && node material-v08-test.mjs && node material-v09-test.mjs && node native-material-test.mjs && node forge-production-test.mjs && node forge-demo-test.mjs && node native-forge-host-test.mjs && node decoration-test.mjs && node native-gem-v14-test.mjs && node profession-boundary-test.mjs && node decoration-family-test.mjs && node decoration-demo-test.mjs && node story-scene-router-test.mjs && node workshop-scene-images-test.mjs && node forge-art-test.mjs && node resonance/resonance-test.mjs && node resonance/preview-harness-test.mjs && node forge-temperature-test.mjs && node rune-writing-test.mjs && node forge-casting-test.mjs && node forge-touch-chain-test.mjs && node forge-thermal-test.mjs && node forge-handwork-test.mjs && node forge-v29-test.mjs && node rune-loupe-test.mjs && node rune-scribe-test.mjs && node rune-fire-test.mjs && node ornament-engraving-test.mjs && node gem-inlay-test.mjs && node forge-v35-test.mjs && node forge-v36-test.mjs && node forge-v37-test.mjs && node forge-v38-test.mjs && node forge-v39-test.mjs && node forge-v40-test.mjs && node forge-v41-test.mjs && node forge-v42-test.mjs && node forge-v43-story-test.mjs && node forge-v44-services-test.mjs && node forge-v45-story-test.mjs && node forge-v46-test.mjs && node forge-v47-test.mjs && npm run test:decoration-direct
+
+36864 combinations passed
+5 merchant tests passed
+124 canvas checks + 6 contract assertions passed
+8 V2 assertions passed
+192 family combinations; cache reference test passed
+9 part assertions passed
+23 material assertions passed
+10 combat and ability assertions passed
+11 V09 assertions passed
+native material compatibility tests passed
+V11: recipe coverage, slot/asset checks, knowledge, reservations, stale-write rejection, cancellation, quality propagation, assembly, dice and Obsidian tests passed
+demo handlers: retry + six-step production + assembled preview pass (DOM harness)
+V35 demo: manual first, mastery visible and one-click W20 repeat at recorded quality
+V12: native-shaped host transaction, stock authority, save migration/read, replay, rollback, book/lesson guard, time/XP, assembly and host RNG passed
+V39: native replacement transaction, missing stock rollback, replay and stock conservation passed
+V13: 144 real fusion mappings; gem grade retention, decoration quality, ownership, nullzone, tx replay, extraction, Pixi cache/overlay tests passed
+V14: 1920 native legacy/full/lost combinations, RC11 multiplier, cap, grade, drift, UI guards and callback passed
+V15: 64 native jewel type/grade pairs, insertion only, failed insertion retention, raw/invalid rejection and prohibited job operations passed
+V16: 92 base part assets, four family composites, 24 anchors, ornament & gem/rune/fusion ops, origin and shared texture disposal passed
+V16 demo DOM/canvas harness: 16 operations, redraw and family switching passed
+rune touch event harness: profession gating, single book unlock, no keyboard bypass, all strokes and quality passed
+V17: 3 equipment tiers, 4 locations, workbench authorization, stale scene and native UID/price trade preview passed
+V18: 3 real WebP assets/hash/dimensions, 12 calibrated hotspots and routed clicks, dimension-mismatch and image-error fallback passed
+large furnace scene, lower instruments and calibrated bellows hitbox passed
+resonance math, boundaries, independent animation, reduced motion passed
+100 seeded ordered patterns solved; wrong hammer, wrong order, material plates and colors verified
+all 8 golden stud anchors physically covered/released by BOTH shutters
+drag precision, limited holding time, strength and white ring resonance-based hammer choice passed
+uncovered beginner tier, one-shot matching wave hint, expiry, no selection retrigger and reopening verified
+single-board mobile touch, wrong hammer counts, material switch and layout passed
+master hint appears at free target, finishes once and does not restart after hammer selection
+temperature: cooling, impulses, debounce, attainable window, fix and loss
+rune writing: 72 material/variant combinations, early release, stationary touch, deterministic replay, planner quality and legacy guard passed
+casting: 169 flow/fill target pairs, changing tilt, bounds and timeout passed
+touch canvas: furnace start, two heat rounds, two real pours, cooling, completed ingot and direct practice/cancel passed
+thermal: irreversible peak damage, 101 valve variants, one-way reverse guard, material cooling 92 profiles, wrong liquid, speed variation, timeout and independent lot-to-item durability passed
+five handwork phases: valid gestures, incomplete path, rushed polish, wrong hammer and incorrect insert, basic+master tolerances passed
+V29: 368 shape/difficulty polish combinations, wrong rotation, timed and charged strikes, four reactive wrong media passed
+rune loupe: 605 layout samples, stable corner, exact crosshair, touch feedback, completion and cleanup passed
+V31: 72 curriculum cases, book-only access, perks, bounded correction, material cap, forged client level and trace bypass rejected
+V31 native-shaped host: request-supplied profession ignored, trusted book data succeeds
+V32 rune fire: 101 quality profiles, six colors, monotonic intensity, material cap, no false line between strokes, failed embers only
+V33: 80 variant/material comparisons, ordered coverage, missing and timed traces rejected, real item quality cap passed
+V34: 64 native grade/type pairs, difficulty, bad trace, wrong claw, critical pressure, original item retention passed
+V35: mastery exact recipe, non-regression, native critical probe outcomes, half stock refund, instant assembly, native stats anchors, 1844 atlas frames passed
+V36: material registry collision/audit gating, explicit approval, alias resolution, transactional wrap, trait QA gates, 48 gem visuals and 44 part sprite IDs passed
+V37: 192 joints, 48 ornaments, 20 new grip/pommel rasters, 3 independent anchors, nullzone and stats passed
+12 wood core profiles, two directional passes and incomplete gesture loss passed
+V38: 192 long-family joints, silver round refresh, true multidimensional Hextech adjacency/cap, Titan, Mithril spell dedup, status expiry, Obsidian attack dedup, native anchor guards
+V39: explicit spell identity, final mitigation, nullzone, status expiry, titan context, obsidian fracture, fractional wear, replacement and guards passed
+V40: 12 fracture raster silhouettes, no intact tip, retained seat, host preview/commit identity, stale, idempotency, exact stock conservation
+V40: 24 wood profiles/passes, monotone visible removal; scoring unchanged
+V40: legacy gem bypass guards, live permanent fusion ownership, no experimental or non-live grant
+V41: 8 winding forms, 576 rank/profile cases, 12 raster compositions; nullzone, durability, motion, alpha, negative traces verified
+V42: real Valcrest tx source (VM), local simulator results, four parts and actual item, decoration/replay, native roles/locations, fusion ownership/materials, save roundtrip and eight source overlays checked
+V42 native-mode DOM: no demo stock injection, actual manual part, native debit and save passed
+V43: historical 3-cell reference atlas alpha verified; routing superseded by V45 tests
+V44: existing shop/orders/gather, only discovered native books, escaped markup, stale/revoked/active-bench guards passed
+V44: all existing refining recipe lesson proposals mapped without granting knowledge
+V45: direct originals, unchanged pixel-coordinate hotspots, no second click, story-view/role/revision/job guards, feather alpha and fully opaque hotspot centers passed
+V46: all 11 native visual elements, external alpha, frame change, original base, 4 families, reduced motion, nullzone and zero durability verified
+V47: 192 geometry configurations; 12 actual 512x1024 renders, continuous center seam and material/FX verified
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test:decoration-direct
+> node build-decoration-direct.mjs && node decoration-direct-test.mjs
+
+Direct HTML: 41045636 bytes, 31 modules, 176 SVG assets, no iframe or imports
+V16 demo DOM/canvas harness: 16 operations, redraw and family switching passed
+rune touch event harness: profession gating, single book unlock, no keyboard bypass, all strokes and quality passed
